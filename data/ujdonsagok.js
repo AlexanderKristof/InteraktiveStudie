@@ -3,6 +3,19 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-28-hullam2', date: '2026-11-28', title: '🗺️ Térképjáték, 📕 irodalom, 🧫 biológia, 🚗 KRESZ, 🎉 kvízest és még sok más',
+    plus: [['+10', 'új oldal'], ['+214', 'saját KRESZ-kérdés'], ['+150', 'szakmai helyzetfeladat'], ['+12', 'kötelező olvasmány kalauza'], ['+8', 'biológiai szimuláció'], ['+8', 'többhetes projekt'], ['+54', 'jeles nap'], ['+23', 'kérdésjavítás']],
+    items: [
+      ['🗺️ Térképjáték: 195 ország, Európa, megyék, folyók, hegyek – „Hol van?”, „Mi ez?”, fővárosok, térképes tipp (pl. hol volt a thermopülai csata?)', '#/terkep'],
+      ['📕 Irodalmi kalauz: 12 kötelező olvasmány szereplőhálóval, cselekmény-idővonallal, értelmezéssel és kvízzel', '#/irodalom'],
+      ['🧫 Biológiai szimulációk: róka–nyúl populáció, Punnett-tábla és családfák, járványmodell, természetes szelekció', '#/biosim'],
+      ['🚗 KRESZ-gyakorló (214 saját kérdés, rajzos táblák és kereszteződések, vizsgamód) és szakmai próbavizsgák 18 szakmához', '#/vizsga'],
+      ['🧰 Szakmai szimulátorok: multiméteres hibakeresés, OBD-II autódiagnosztika, ápolói NEWS2 esetek', '#/szakmasim'],
+      ['🏕️ Táborok és projektek (8 többhetes projekt, tábor mód) és 🎉 Családi kvízest (2–8 játékos, korosztályos kérdések)', '#/projektek'],
+      ['🪄 Jegyzetből kártya, 🗓️ Jeles napok naptára (kezdőlapi „Ma” kártya), 📡 RSS-hírcsatorna', '#/naptar'],
+      ['🔍 5454 kérdés átnézve, 23 kétértelmű vagy hibás kérdés javítva', '']
+    ] });
+
   N({ id: '2026-11-28-hullam1', date: '2026-11-28', title: '🎉 Nagy bővítés: kicsiknek, felnőtteknek, szülőknek – 12 új oldal, 4 új tantárgy, 8 képes füzet',
     plus: [['+12', 'új oldal'], ['+4', 'tantárgy'], ['+40', 'lecke'], ['+142', 'leckekvíz-kérdés'], ['+272', 'tesztkérdés'], ['+29', '„Tudtad?” tény'], ['+8', 'képes füzet'], ['+6', 'interaktív mese']],
     items: [
