@@ -3,6 +3,20 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-28-angol-fuzetek', date: '2026-11-28', title: '🇬🇧 Angolul is, 📚 8 új képes füzet, 🧩 6 új szétszedhető modell',
+    plus: [['+8', 'képes füzet (összesen 16)'], ['+6', 'szétszedhető modell'], ['+1', 'Dühöngő-játékfajta'], ['+8087', 'angol szövegrész'], ['+34', 'angol kereshető oldal'], ['+1952', 'kvízkérdés javítva']],
+    items: [
+      ['🇬🇧 Angol nyelv: a felület, 4 tantárgy (matek, fizika, kémia, biológia), 5 modell és 38 eszköz, játék angolul is', '#/en/'],
+      ['💾 Angol offline változat is letölthető', '#/nevjegy'],
+      ['📚 Új képes füzetek: vulkánok, rovarok, ókori Egyiptom, növények, vonatok-autók-repülők, számok és mérés, hangok és zene, sport és a test', '#/fuzetek'],
+      ['🚲 Kerékpár – váz, lánc, váltó, fékek, és mennyit gurulsz egy tekeréssel', '#/felfedezo/kerekpar'],
+      ['📡 Mikrohullámú sütő – magnetron, Faraday-kalitka, és miért ne szedd szét soha', '#/felfedezo/mikrohullamu'],
+      ['👂 Az emberi fül – dobhártyától a csigáig', '#/felfedezo/ful'],
+      ['🌿 Növényi sejt, 🚆 villanymozdony és 🍽️ mosogatógép modell', '#/felfedezo/novenyisejt'],
+      ['🔥 Dühöngő: új „Keresd meg a rajzon!” feladat – a modellek rajzán kell rábökni a kért alkatrészre', '#/szoba'],
+      ['✅ 1952 kvízkérdésben a rossz válaszok átírva, hogy a helyes ne legyen árulkodóan a leghosszabb – független ellenőrzéssel', '']
+    ] });
+
   N({ id: '2026-11-28-mitudi', date: '2026-11-28', title: '✨ Új név: MiTudi – új logó, kalauz-figura, szebb képes füzetek',
     plus: [['+1', 'új név és logó'], ['+1', 'kalauz-figura'], ['+99', 'újrarajzolt ábra a képes füzetekben'], ['+542', 'kereshető oldal a Google-nek']],
     items: [
