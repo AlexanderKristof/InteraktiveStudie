@@ -123,6 +123,7 @@
       ['rajz', '🎨', 'Rajz', 'Rajztechnikák lépésenként, mellette rajzvászon mentéssel'],
       ['agytorna', '🧩', 'Agytorna', 'Sudoku, mintázatok, memória, téri látás és logikai rejtvények – napi feladvánnyal'],
       ['gepeles', '⌨️', 'Gépelés-tanuló', 'Tízujjas gépírás magyar billentyűzeten, ékezetekkel és sebességméréssel'],
+      ['digi', '🖱️', 'Digitális gyakorló', 'Táblázatkezelés, e-mail-írás, jelszómérő és adathalász-kvíz – lépésről lépésre, időseknek is'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {
