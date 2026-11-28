@@ -25,11 +25,138 @@
     var dy = Math.round(size * 1.15);
     return parts.map(function (p, i) { return '<tspan x="' + x + '" dy="' + (i ? dy : -Math.round(dy * (parts.length - 1) / 2)) + '">' + xesc(p) + '</tspan>'; }).join('');
   }
+  /* ---------- rajz-kiegészítők: színkeverés, gradiens, kitöltésminta (az id-k egyediek: kfg1, kfg2, …) ---------- */
+  var defBuf = [], defKey = {}, defN = 0;
+  function flushDefs() { var d = defBuf.length ? '<defs>' + defBuf.join('') + '</defs>' : ''; defBuf = []; defKey = {}; return d; }
+  function addDef(key, make) {
+    if (defKey[key]) return 'url(#' + defKey[key] + ')';
+    var id = 'kfg' + (++defN); defKey[key] = id; defBuf.push(make(id)); return 'url(#' + id + ')';
+  }
+  function hex(c) {
+    c = String(c || '#888').replace('#', '');
+    if (c.length === 3) c = c.charAt(0) + c.charAt(0) + c.charAt(1) + c.charAt(1) + c.charAt(2) + c.charAt(2);
+    return [parseInt(c.substr(0, 2), 16), parseInt(c.substr(2, 2), 16), parseInt(c.substr(4, 2), 16)];
+  }
+  /* mix('#c0392b', 0.4) → világosabb (fehér felé), mix(c, -0.3) → sötétebb (fekete felé) */
+  function mix(c, k) {
+    var a = hex(c), t = k > 0 ? 255 : 0, m = Math.abs(k);
+    return '#' + a.map(function (v) { var x = Math.round(v + (t - v) * m); return (x < 16 ? '0' : '') + Math.max(0, Math.min(255, x)).toString(16); }).join('');
+  }
+  function stopsOf(st) {
+    return st.map(function (x, i) {
+      if (typeof x === 'string') x = [st.length > 1 ? i / (st.length - 1) : 0, x];
+      return '<stop offset="' + x[0] + '" stop-color="' + x[1] + '"' + (x[2] != null ? ' stop-opacity="' + x[2] + '"' : '') + '/>';
+    }).join('');
+  }
+  /* minták: 20×20 körüli csempék, átlátszó háttérrel – egy alakzat fölé másodszor rárajzolva textúrát adnak */
+  var PATS = {
+    scales: [10, 8, function (c, w) { return '<path d="M0 8 Q5 2 10 8 M-5 4 Q0 -2 5 4 M5 4 Q10 -2 15 4" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    feather: [12, 10, function (c, w) { return '<path d="M0 10 Q6 1 12 10 M-6 5 Q0 -4 6 5 M6 5 Q12 -4 18 5" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    dots: [10, 10, function (c, w) { return '<circle cx="3" cy="3" r="' + (w * 1.2) + '" fill="' + c + '"/><circle cx="8" cy="8" r="' + (w * 0.9) + '" fill="' + c + '"/>'; }],
+    bricks: [20, 10, function (c, w) { return '<path d="M0 0 H20 M0 5 H20 M5 0 V5 M15 5 V10" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    stones: [28, 16, function (c, w) { return '<path d="M1 1 h11 q2 0 2 2 v3 q0 2 -2 2 h-11 q-2 0 -2 -2 v-3 q0 -2 2 -2 Z M16 1 h10 q2 0 2 2 v3 q0 2 -2 2 h-10 q-2 0 -2 -2 v-3 q0 -2 2 -2 Z M8 9 h11 q2 0 2 2 v3 q0 2 -2 2 h-11 q-2 0 -2 -2 v-3 q0 -2 2 -2 Z M23 9 h6 M-6 9 h4" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    waves: [24, 9, function (c, w) { return '<path d="M0 5 Q6 1 12 5 T24 5" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    hatch: [6, 6, function (c, w) { return '<path d="M-1 7 L7 -1 M-4 4 L4 -4 M2 10 L10 2" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    cross: [7, 7, function (c, w) { return '<path d="M-1 8 L8 -1 M-1 -1 L8 8" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    grass: [16, 10, function (c, w) { return '<path d="M2 10 L3 5 M4 10 L6 4 M6 10 L6 6 M11 10 L10 6 M12 10 L14 5" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }],
+    wood: [40, 8, function (c, w) { return '<path d="M0 3 Q10 1 20 3 T40 3 M0 7 Q12 9 24 7 T40 7" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }],
+    fur: [10, 9, function (c, w) { return '<path d="M2 8 l2 -5 M6 9 l1 -5 M8 4 l2 -4" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }],
+    sand: [12, 12, function (c, w) { return '<circle cx="2" cy="3" r="' + (w * .7) + '" fill="' + c + '"/><circle cx="8" cy="5" r="' + (w * .5) + '" fill="' + c + '"/><circle cx="5" cy="10" r="' + (w * .6) + '" fill="' + c + '"/><circle cx="11" cy="11" r="' + (w * .4) + '" fill="' + c + '"/>'; }],
+    cells: [14, 12, function (c, w) { return '<path d="M0 6 L3.5 0 H10.5 L14 6 L10.5 12 H3.5 Z" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }]
+  };
+  function patOf(kind, c, o) {
+    o = o || {};
+    var P = PATS[kind] || PATS.dots, s = o.s || 1, w = o.w || 0.9, op = o.op == null ? 0.45 : o.op, r = o.r || 0;
+    return addDef('p|' + kind + '|' + c + '|' + s + '|' + w + '|' + op + '|' + r, function (id) {
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + P[0] + '" height="' + P[1] + '" patternTransform="scale(' + s + ')' + (r ? ' rotate(' + r + ')' : '') + '"><g opacity="' + op + '">' + P[2](c, w) + '</g></pattern>';
+    });
+  }
+
   S.kf = {
     esc: xesc,
-    svg: function (inner, alt, vb) {
-      return '<svg viewBox="' + (vb || '0 0 400 300') + '" class="kf-svg" role="img" aria-label="' + xesc(alt || '') + '" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
+    mix: mix,
+    /* K.grad('l', ['#fff', '#888'], { x1: 0, y1: 0, x2: 0, y2: 1 }) vagy K.grad('r', [[0, '#fff'], [1, '#c00', .8]], { cx: .35, cy: .3, r: .75 })
+     * → 'url(#kfgN)' – fill/stroke értéknek; a definíció a következő K.svg-be kerül. Arányos (objectBoundingBox) koordináták; o.u = true: rajzlap-koordináták. */
+    grad: function (kind, stops, o) {
+      o = o || {};
+      return addDef('g|' + kind + '|' + JSON.stringify(stops) + '|' + JSON.stringify(o), function (id) {
+        var u = o.u ? ' gradientUnits="userSpaceOnUse"' : '';
+        if (kind === 'r') return '<radialGradient id="' + id + '"' + u + ' cx="' + (o.cx == null ? 0.5 : o.cx) + '" cy="' + (o.cy == null ? 0.5 : o.cy) + '" r="' + (o.r == null ? 0.5 : o.r) + '"' +
+          (o.fx != null ? ' fx="' + o.fx + '" fy="' + o.fy + '"' : '') + '>' + stopsOf(stops) + '</radialGradient>';
+        return '<linearGradient id="' + id + '"' + u + ' x1="' + (o.x1 || 0) + '" y1="' + (o.y1 || 0) + '" x2="' + (o.x2 == null ? 0 : o.x2) + '" y2="' + (o.y2 == null ? 1 : o.y2) + '">' + stopsOf(stops) + '</linearGradient>';
+      });
     },
+    /* testárnyalás egy alapszínből: világos fent-balra, sötét lent-jobbra (fill értéknek) */
+    body: function (c, o) {
+      o = o || {};
+      var k = o.k == null ? 0.28 : o.k;
+      return S.kf.grad('l', [mix(c, k), c, mix(c, -k)], { x1: o.x1 == null ? 0.15 : o.x1, y1: o.y1 == null ? 0 : o.y1, x2: o.x2 == null ? 0.55 : o.x2, y2: o.y2 == null ? 1 : o.y2 });
+    },
+    /* gömbárnyalás (bolygó, gyümölcs, fej): fénypont balra fent */
+    ball: function (c, o) {
+      o = o || {};
+      var k = o.k == null ? 0.45 : o.k;
+      return S.kf.grad('r', [[0, mix(c, k)], [0.55, c], [1, mix(c, -k * 0.8)]], { cx: o.cx == null ? 0.38 : o.cx, cy: o.cy == null ? 0.34 : o.cy, r: o.r == null ? 0.75 : o.r });
+    },
+    /* kitöltésminta: K.pat('scales'|'feather'|'dots'|'bricks'|'stones'|'waves'|'hatch'|'cross'|'grass'|'wood'|'fur'|'sand'|'cells', szín, { s: méret, w: vonalvastagság, op: átlátszóság, r: forgatás }) */
+    pat: patOf,
+    /* árnyék a talajon */
+    shadow: function (cx, cy, rx, ry, op) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + (ry || rx * 0.18) + '" fill="#000" opacity="' + (op || 0.16) + '"/>'; },
+    /* teljes lapos háttér függőleges színátmenettel (ég, víz, papír) */
+    sky: function (c1, c2, vb) {
+      var w = vb ? vb[0] : 400, h = vb ? vb[1] : 300;
+      return '<rect width="' + w + '" height="' + h + '" fill="' + S.kf.grad('l', [c1, c2 || mix(c1, 0.5)]) + '"/>';
+    },
+    /* talaj y-tól lefelé, enyhén hullámos felszínnel; o: { c, pat: 'grass'|'sand'|…, w: szélesség } */
+    ground: function (y, o) {
+      o = o || {};
+      var c = o.c || '#b9cf8a', w = o.w || 400, d = 'M0 ' + y + ' C' + (w * 0.2) + ' ' + (y - 4) + ' ' + (w * 0.4) + ' ' + (y + 3) + ' ' + (w * 0.6) + ' ' + y + ' S' + (w * 0.9) + ' ' + (y - 3) + ' ' + w + ' ' + y + ' V' + (y + 400) + ' H0 Z';
+      return '<path d="' + d + '" fill="' + S.kf.grad('l', [mix(c, 0.15), mix(c, -0.12)]) + '" stroke="#2b2b2b" stroke-width="1.5"/>' + (o.pat ? '<path d="' + d + '" fill="' + patOf(o.pat, mix(c, -0.45), { op: 0.5 }) + '"/>' : '');
+    },
+    sun: function (x, y, r) {
+      var h = '', i;
+      for (i = 0; i < 12; i++) { var a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a); h += 'M' + (x + c * (r + 5)).toFixed(1) + ' ' + (y + s * (r + 5)).toFixed(1) + 'L' + (x + c * (r + (i % 2 ? 11 : 15))).toFixed(1) + ' ' + (y + s * (r + (i % 2 ? 11 : 15))).toFixed(1); }
+      return '<path d="' + h + '" stroke="#f0a92b" stroke-width="3" stroke-linecap="round"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + S.kf.grad('r', ['#fff6c2', '#ffd447', '#f4a92a'], { cx: 0.4, cy: 0.38, r: 0.7 }) + '" stroke="#c9861a" stroke-width="1.5"/>';
+    },
+    /* gomolyfelhő: (x, y) a felhő alja-közepe, s méret (1 = kb. 80 széles); c: alapszín */
+    cloud: function (x, y, s, c) {
+      s = s || 1; c = c || '#ffffff';
+      var d = 'M' + (x - 40 * s) + ' ' + y + ' C' + (x - 52 * s) + ' ' + y + ' ' + (x - 52 * s) + ' ' + (y - 18 * s) + ' ' + (x - 36 * s) + ' ' + (y - 18 * s) +
+        ' C' + (x - 36 * s) + ' ' + (y - 36 * s) + ' ' + (x - 12 * s) + ' ' + (y - 40 * s) + ' ' + (x - 4 * s) + ' ' + (y - 28 * s) +
+        ' C' + (x + 2 * s) + ' ' + (y - 46 * s) + ' ' + (x + 32 * s) + ' ' + (y - 44 * s) + ' ' + (x + 32 * s) + ' ' + (y - 22 * s) +
+        ' C' + (x + 50 * s) + ' ' + (y - 24 * s) + ' ' + (x + 54 * s) + ' ' + y + ' ' + (x + 40 * s) + ' ' + y + ' Z';
+      return '<path d="' + d + '" fill="' + S.kf.grad('l', [c, mix(c, -0.16)]) + '" stroke="#5b6670" stroke-width="1.3" stroke-linejoin="round"/>';
+    },
+    /* ember (szemből), talppont (x, y), magasság h; o: { c: felső ruha, p: nadrág, skin, hair, arm: 'up' (integet) } */
+    human: function (x, y, h, o) {
+      o = o || {};
+      var c = o.c || '#4f86c6', p = o.p || '#3d4a66', sk = o.skin || '#f1c7a1', hr = o.hair || '#5a3b22', k = h / 100, I = '#2b2b2b';
+      var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + k.toFixed(3) + ')" stroke="' + I + '" stroke-width="' + (1.5 / k).toFixed(2) + '" stroke-linejoin="round">';
+      g += '<path d="M-10 -50 L-11 -3 L-2 -3 L-1 -38 L1 -38 L2 -3 L11 -3 L10 -50 Z" fill="' + S.kf.body(p) + '"/>' +
+        '<path d="M-12 -3 h11 v3 h-13 Z M1 -3 h11 l2 3 h-13 Z" fill="#3a2a20"/>' +
+        (o.arm === 'up' ? '<path d="M11 -80 C18 -84 22 -96 24 -106 L19 -107 C17 -98 14 -90 9 -86 Z" fill="' + c + '"/><circle cx="22" cy="-109" r="3.4" fill="' + sk + '"/>'
+          : '<path d="M11 -80 C16 -76 16 -62 16 -48 L11 -48 C11 -60 10 -70 8 -74 Z" fill="' + S.kf.body(c) + '"/><circle cx="13.5" cy="-45" r="3.3" fill="' + sk + '"/>') +
+        '<path d="M-11 -80 C-16 -76 -16 -62 -16 -48 L-11 -48 C-11 -60 -10 -70 -8 -74 Z" fill="' + S.kf.body(c) + '"/><circle cx="-13.5" cy="-45" r="3.3" fill="' + sk + '"/>' +
+        '<path d="M-6 -84 C-10 -84 -12 -80 -12 -76 L-11 -48 L11 -48 L12 -76 C12 -80 10 -84 6 -84 Z" fill="' + S.kf.body(c) + '"/>' +
+        '<rect x="-2.5" y="-89" width="5" height="6" fill="' + sk + '" stroke="none"/>' +
+        '<ellipse cx="0" cy="-95" rx="7" ry="8" fill="' + S.kf.ball(sk, { k: 0.25 }) + '"/>' +
+        '<path d="M-7.2 -95 C-8 -103 -3 -105 0 -105 C5 -105 8 -102 7.2 -96 C5 -100 -2 -101 -7.2 -95 Z" fill="' + hr + '"/></g>';
+      return g;
+    },
+    /* fa: (x, y) a törzs alja, s méret (1 = kb. 60 magas); kind: 'lomb' | 'fenyo' */
+    tree: function (x, y, s, kind) {
+      s = s || 1;
+      var T = 'translate(' + x + ' ' + y + ') scale(' + s + ')';
+      if (kind === 'fenyo') return '<g transform="' + T + '" stroke="#2b2b2b" stroke-width="' + (1.3 / s).toFixed(2) + '"><rect x="-3" y="-10" width="6" height="10" fill="#7a5233"/><path d="M0 -62 L14 -36 L8 -37 L20 -16 L12 -17 L24 -8 L-24 -8 L-12 -17 L-20 -16 L-8 -37 L-14 -36 Z" fill="' + S.kf.grad('l', ['#5f9a58', '#2f6b3a'], { x1: 0, x2: 1, y2: 0 }) + '"/></g>';
+      return '<g transform="' + T + '" stroke="#2b2b2b" stroke-width="' + (1.3 / s).toFixed(2) + '"><path d="M-3 0 L-2 -24 L-8 -32 L-6 -33 L0 -27 L5 -36 L7 -35 L2 -24 L3 0 Z" fill="#7a5233"/>' +
+        '<path d="M-18 -30 C-30 -32 -30 -50 -18 -50 C-18 -62 -2 -66 4 -58 C14 -64 28 -56 22 -44 C32 -38 26 -24 14 -28 C8 -20 -10 -22 -18 -30 Z" fill="' + S.kf.ball('#6aa84f', { k: 0.3 }) + '"/></g>';
+    },
+    svg: function (inner, alt, vb) {
+      /* a rajz közben K.grad / K.pat stb. által kért definíciók ide kerülnek (egyedi id-vel) */
+      var d = flushDefs();
+      return '<svg viewBox="' + (vb || '0 0 400 300') + '" class="kf-svg" role="img" aria-label="' + xesc(alt || '') + '" xmlns="http://www.w3.org/2000/svg">' + d + inner + '</svg>';
+    },
+    defs: function () { return flushDefs(); },
     t: function (x, y, s, o) {
       o = o || {};
       var size = o.s || 13;
