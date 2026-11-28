@@ -11,7 +11,7 @@
   - **Hibajelentés e-mailben:** „✉️ Hibát jelzek” gomb a láblécben és minden leckénél → megnyitja a levelezőt, a tárgyban és a levélben előre kitöltve az oldal címe és linkje. Címzett: **mitudi.hibak@gmail.com**.
 - **Saját arculat:** igen – logó, színpaletta, egy kalauz-figura, egységes ikonok.
 - **Új név: „MiTudi”** (írásmód: MiTudi – nagy M és nagy T; a „Tudásműhely” túl általános, nehezen védhető). Ellenőrizni: SZTNH e-kutatás (41-es áruosztály), `mitudi.hu` szabad-e, Google-keresés. Ha rendben: átnevezés mindenhol (fejléc, cím, manifest, offline fájl neve, README, GoatCounter-oldal neve), a domain erre a névre.
-- **Kalauz-figura: gepárd vagy farkas** (a bagoly helyett) – a végleges választás az arculattervezéskor; a figura vezet végig a képes füzeteken is.
+- **Kalauz-figura: GEPÁRD** (döntés: 2026-11-28; a farkas-változat is elkészült, de nem használjuk).
 
 
 ## Kicsiknek (6–10 év)
