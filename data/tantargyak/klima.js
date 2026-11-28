@@ -41,9 +41,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. mennyi lenne a Föld átlaghőmérséklete üvegházhatás nélkül?', options: ['+15 °C', '−18 °C', '0 °C', '−60 °C'], answer: 1, explain: 'A sugárzási egyensúlyból kb. −18 °C adódik. A természetes üvegházhatás emeli kb. +15 °C-ra.' },
-        { q: 'Melyik sugárzást nyelik el az üvegházgázok erősen?', options: ['A látható napfényt', 'A rádióhullámokat', 'A felszín infravörös hősugárzását', 'A röntgensugárzást'], answer: 2, explain: 'A napfény nagy része átjut, a felszín infravörös kisugárzását viszont a CO₂, a vízgőz és a metán elnyeli.' },
-        { q: 'Miért nem üvegházgáz a nitrogén (N₂)?', options: ['Mert túl kevés van belőle', 'Mert két egyforma atomból álló molekulája nem nyeli el az infravöröst', 'Mert nehezebb a levegőnél', 'Mert színes'], answer: 1, explain: 'A kétatomos, egyforma atomokból álló molekulák (N₂, O₂) rezgése nem kelt elektromos dipólusváltozást, ezért nem nyelik el a hősugárzást.' },
-        { q: 'Mit jelent a jég–albedó visszacsatolás?', options: ['A jég hűti a tengert', 'Olvadáskor sötétebb felszín kerül elő, ami több fényt nyel el, és ez tovább melegít', 'A jég elnyeli a CO₂-t', 'A hó növeli a csapadékot'], answer: 1, explain: 'A fehér jég sok fényt ver vissza. Ha elolvad, a sötétebb víz vagy talaj több energiát nyel el, ez erősíti a melegedést.' }
+        { q: 'Melyik sugárzást nyelik el az üvegházgázok erősen?', options: ['A látható napfényt', 'A rádióhullámokat', 'A felszín infravörös hősugárzását', 'A kozmikus röntgensugárzást'], answer: 2, explain: 'A napfény nagy része átjut, a felszín infravörös kisugárzását viszont a CO₂, a vízgőz és a metán elnyeli.' },
+        { q: 'Miért nem üvegházgáz a nitrogén (N₂)?', options: ['Mert túl kevés van belőle a légkörben, alig 1%', 'Két egyforma atomos molekulája nem nyeli el az infravöröst', 'Mert nehezebb a levegőnél, és a felszínre ül', 'Mert színes, és visszaveri a beérkező napfényt'], answer: 1, explain: 'A kétatomos, egyforma atomokból álló molekulák (N₂, O₂) rezgése nem kelt elektromos dipólusváltozást, ezért nem nyelik el a hősugárzást.' },
+        { q: 'Mit jelent a jég–albedó visszacsatolás?', options: ['A jég a tengert alulról lehűti, és több jég képződik', 'Olvadáskor sötétebb felszín kerül elő, több fényt nyel el, tovább melegít', 'A jég elnyeli a légköri CO₂-t, és megköti a vízben', 'A hó és a jég növeli a csapadék mennyiségét a sarkokon'], answer: 1, explain: 'A fehér jég sok fényt ver vissza. Ha elolvad, a sötétebb víz vagy talaj több energiát nyel el, ez erősíti a melegedést.' }
       ]
     },
     /* ---------------------------------------------------------------- 2 */
@@ -74,8 +74,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Nagyjából mekkora része marad a légkörben az ember által kibocsátott CO₂-nek?', options: ['Kb. 5%', 'Kb. a fele', 'Az egész', 'Semennyi, mert a fák elnyelik'], answer: 1, explain: 'Kb. fele marad a légkörben, a többit az óceán és a szárazföldi növényzet nyeli el.' },
-        { q: 'Mi okozza az óceánok savasodását?', options: ['A műanyag', 'A sós víz párolgása', 'A vízben oldódó CO₂ szénsavvá alakul', 'Az olajszennyezés'], answer: 2, explain: 'A CO₂ a vízben szénsavat képez, ez csökkenti a pH-t (kb. 8,2-ről 8,1-re).' },
-        { q: 'Miért „lélegzik” a CO₂-görbe évente?', options: ['A nyári turizmus miatt', 'Az északi félteke növényzete nyáron több CO₂-t vesz fel', 'Mert télen kevesebbet fűtünk', 'A Hold járása miatt'], answer: 1, explain: 'Az északi féltekén van a szárazföldek többsége: tavasszal–nyáron a fotoszintézis csökkenti, ősszel–télen a bomlás növeli a CO₂-t.' }
+        { q: 'Mi okozza az óceánok savasodását?', options: ['A tengerbe kerülő műanyag', 'A sós víz erős párolgása', 'A vízben oldódó CO₂ szénsavvá alakul', 'A tankhajók olajszennyezése'], answer: 2, explain: 'A CO₂ a vízben szénsavat képez, ez csökkenti a pH-t (kb. 8,2-ről 8,1-re).' },
+        { q: 'Miért „lélegzik” a CO₂-görbe évente?', options: ['A nyári turizmus és a sok repülés miatt', 'Az északi félteke növényzete nyáron több CO₂-t vesz fel', 'Mert télen az emberek kevesebbet fűtenek', 'A Hold járása és az árapály erőssége miatt'], answer: 1, explain: 'Az északi féltekén van a szárazföldek többsége: tavasszal–nyáron a fotoszintézis csökkenti, ősszel–télen a bomlás növeli a CO₂-t.' }
       ]
     },
     /* ---------------------------------------------------------------- 3 */
@@ -111,8 +111,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik időszakhoz viszonyítjuk az „ipar előtti” hőmérsékletet?', options: ['1850–1900', '1961–1990', '1991–2020', '2000–2010'], answer: 0, explain: 'Az IPCC és a Párizsi Megállapodás az 1850–1900 közötti átlagot használja.' },
-        { q: 'Mit mutat a jégmagokba zárt levegő?', options: ['A régi széljárást', 'A régi légkör összetételét, pl. a CO₂-szintet', 'A régi napfoltokat', 'A régi tengerszintet'], answer: 1, explain: 'A buborékok a régi levegő mintái; 800 000 évre visszamenőleg kimutatják a CO₂-t és a metánt.' },
-        { q: 'Melyik bizonyítja, hogy nem a Nap okozza a mai melegedést?', options: ['A tengerszint emelkedése', 'Hogy a sztratoszféra hűl, miközben a felszín melegszik', 'Hogy több a felhő', 'Hogy nyáron meleg van'], answer: 1, explain: 'Erősebb Nap mindkét réteget melegítené. Az erősödő üvegházhatás a felszínt melegíti, a felső légkört hűti.' },
+        { q: 'Mit mutat a jégmagokba zárt levegő?', options: ['A régi széljárást és viharokat', 'A régi légkör összetételét, pl. a CO₂-szintet', 'A régi napfoltok számát', 'A régi tengerszint magasságát'], answer: 1, explain: 'A buborékok a régi levegő mintái; 800 000 évre visszamenőleg kimutatják a CO₂-t és a metánt.' },
+        { q: 'Melyik bizonyítja, hogy nem a Nap okozza a mai melegedést?', options: ['A tengerszint egyre gyorsabb emelkedése', 'Hogy a sztratoszféra hűl, miközben a felszín melegszik', 'Hogy egyre több a felhő az égen', 'Hogy nyáron melegebb van, mint télen'], answer: 1, explain: 'Erősebb Nap mindkét réteget melegítené. Az erősödő üvegházhatás a felszínt melegíti, a felső légkört hűti.' },
         { q: 'Mi történt 2025-ben a Copernicus szerint?', options: ['A legmelegebb év volt', 'A harmadik legmelegebb év volt, kb. +1,47 °C-kal', 'Hidegebb volt az ipar előtti szintnél', 'Pontosan +1,0 °C volt'], answer: 1, explain: '2025 kb. 1,47 °C-kal volt melegebb az 1850–1900-as átlagnál, 2024 és 2023 mögött a harmadik.' }
       ]
     },
@@ -147,7 +147,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik volt Magyarország legmelegebb éve 1901 óta (a HungaroMet szerint)?', options: ['2003', '2015', '2024', '1950'], answer: 2, explain: '2024 országos középhőmérséklete 12,94 °C volt, 2,16 °C-kal az 1991–2020-as átlag fölött.' },
-        { q: 'Miért gyakoribbak a heves esőzések melegebb éghajlatban?', options: ['Mert több a felhő a sarkokon', 'Mert a melegebb levegő több vízgőzt tud tartani', 'Mert erősebb a gravitáció', 'Mert kevesebb a szél'], answer: 1, explain: 'Fokonként kb. 7%-kal több vízgőz fér a levegőbe, ami heves zivatarokban egyszerre hullhat le.' },
+        { q: 'Miért gyakoribbak a heves esőzések melegebb éghajlatban?', options: ['Mert több a felhő a sarkvidékeken', 'Mert a melegebb levegő több vízgőzt tud tartani', 'Mert erősebb lett a gravitáció', 'Mert kevesebb a szél és a vihar'], answer: 1, explain: 'Fokonként kb. 7%-kal több vízgőz fér a levegőbe, ami heves zivatarokban egyszerre hullhat le.' },
         { q: 'Miért reagál gyorsan a Balaton a melegedésre?', options: ['Mert sós', 'Mert sekély', 'Mert a Duna táplálja', 'Mert hegyek veszik körül'], answer: 1, explain: 'Átlagosan kb. 3 m mély, kevés vízzel, így gyorsan felmelegszik, és sokat párolog.' }
       ]
     },
@@ -180,7 +180,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. mekkora a földgázerőmű életciklus-kibocsátása kWh-nként?', options: ['Kb. 12 g', 'Kb. 490 g', 'Kb. 2000 g', 'Kb. 50 g'], answer: 1, explain: 'Az IPCC összegzése szerint a kombinált ciklusú gázerőmű mediánja kb. 490 g CO₂e/kWh, a széné kb. 820.' },
-        { q: 'Miért nehéz a magyar rendszernek a téli este?', options: ['Mert akkor a legolcsóbb az áram', 'Mert akkor nagy a fogyasztás, a napelem pedig nem termel', 'Mert Paks este leáll', 'Mert ilyenkor tilos az import'], answer: 1, explain: 'A csúcsterhelés téli estéken van, amikor nincs napfény; ilyenkor Paks, a gáz és az import tartja a rendszert.' },
+        { q: 'Miért nehéz a magyar rendszernek a téli este?', options: ['Mert este a legolcsóbb az áram a tőzsdén', 'Akkor nagy a fogyasztás, a napelem pedig nem termel', 'Mert a paksi atomerőmű minden este leáll', 'Mert ilyenkor jogszabály tiltja az áramimportot'], answer: 1, explain: 'A csúcsterhelés téli estéken van, amikor nincs napfény; ilyenkor Paks, a gáz és az import tartja a rendszert.' },
         { q: 'Mekkora volt a napenergia aránya a hazai áramtermelésben 2025-ben (Ember)?', options: ['Kb. 3%', 'Kb. 28%', 'Kb. 75%', 'Kb. 50%'], answer: 1, explain: 'Kb. 28%, ami az EU-ban a legmagasabb arány volt.' }
       ]
     },
@@ -215,9 +215,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit jelent a „nettó nulla” kibocsátás?', options: ['Senki nem bocsát ki semmit', 'Amennyit kibocsátunk, annyit el is távolítunk a légkörből', 'Csak az ipar nem bocsát ki', 'A kibocsátást áthelyezzük más országba'], answer: 1, explain: 'A maradék kibocsátást erdők, talaj vagy technológia ellensúlyozza, így a légköri mennyiség nem nő tovább.' },
-        { q: 'Miért hatékonyabb a hőszivattyú a villanyfűtésnél?', options: ['Mert gázt éget', 'Mert a környezetből hőt szállít, így 1 kWh áramból 3–4 kWh hőt ad', 'Mert nincs benne kompresszor', 'Mert csak nyáron működik'], answer: 1, explain: 'A hőszivattyú nem hőt termel, hanem a levegőből, földből vagy vízből „szivattyúzza” a hőt.' },
-        { q: 'Az élelmiszerek kibocsátásában általában mi számít a legtöbbet?', options: ['A szállítás távolsága', 'A csomagolás', 'Hogy mit eszünk (pl. marhahús vagy hüvelyes)', 'A bolt mérete'], answer: 2, explain: 'A termelés (állattartás, földhasználat) a meghatározó; a szállítás általában csak kis rész.' },
-        { q: 'Mi az EU 2040-es célja a módosított klímatörvény szerint?', options: ['−20%', '−55%', '−90% (1990-hez képest)', 'Nincs célja'], answer: 2, explain: 'A 2026-ban elfogadott módosítás 90%-os nettó csökkentést ír elő 2040-re (legfeljebb 5% nemzetközi kreditekkel).' }
+        { q: 'Miért hatékonyabb a hőszivattyú a villanyfűtésnél?', options: ['Mert földgázt éget el a lakás belsejében', 'A környezetből szállít hőt: 1 kWh áramból 3–4 kWh hő', 'Mert nincs benne kompresszor, ami fogyasztana', 'Mert csak nyáron, melegben működik igazán'], answer: 1, explain: 'A hőszivattyú nem hőt termel, hanem a levegőből, földből vagy vízből „szivattyúzza” a hőt.' },
+        { q: 'Az élelmiszerek kibocsátásában általában mi számít a legtöbbet?', options: ['A szállítás távolsága a boltig', 'A termék csomagolása', 'Hogy mit eszünk (pl. marhahús vagy hüvelyes)', 'A bolt mérete és fűtése'], answer: 2, explain: 'A termelés (állattartás, földhasználat) a meghatározó; a szállítás általában csak kis rész.' },
+        { q: 'Mi az EU 2040-es célja a módosított klímatörvény szerint?', options: ['−20% (1990-hez képest)', '−55% (1990-hez képest)', '−90% (1990-hez képest)', 'Nincs számszerű célja'], answer: 2, explain: 'A 2026-ban elfogadott módosítás 90%-os nettó csökkentést ír elő 2040-re (legfeljebb 5% nemzetközi kreditekkel).' }
       ]
     },
     /* ---------------------------------------------------------------- 7 */
@@ -246,9 +246,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a különbség a mérséklés és az alkalmazkodás között?', options: ['Nincs különbség', 'A mérséklés a kibocsátás csökkentése, az alkalmazkodás felkészülés a változásra', 'Az alkalmazkodás csak az állatokra vonatkozik', 'A mérséklés a hőség elviselése'], answer: 1, explain: 'Mitigáció = kevesebb kibocsátás; adaptáció = felkészülés a már elkerülhetetlen hatásokra.' },
-        { q: 'Mi csökkenti a legjobban a városi hőszigetet?', options: ['Több aszfalt', 'Fák, zöldfelületek és világos felületek', 'Sötét tetők', 'Több parkoló'], answer: 1, explain: 'Az árnyék és a növények párologtatása hűt, a világos felületek visszaverik a napfényt.' },
-        { q: 'Mit jelent aszályos éghajlatban a „vízmegtartás”?', options: ['A víz minél gyorsabb elvezetését', 'A csapadék tájban tartását: vizes élőhelyek, esővízgyűjtés, jó talaj', 'Több mélyfúrású kutat', 'A Balaton lecsapolását'], answer: 1, explain: 'Ahelyett, hogy elvezetnénk, a vizet a tájban és a talajban tartjuk, így az aszály kevésbé súlyos.' }
+        { q: 'Mi a különbség a mérséklés és az alkalmazkodás között?', options: ['Nincs különbség, a kettő pontosan ugyanaz', 'Mérséklés: kibocsátáscsökkentés; alkalmazkodás: felkészülés a változásra', 'Az alkalmazkodás csak az állatokra és növényekre vonatkozik', 'A mérséklés a hőség türelmes elviselése, az alkalmazkodás a hűtés'], answer: 1, explain: 'Mitigáció = kevesebb kibocsátás; adaptáció = felkészülés a már elkerülhetetlen hatásokra.' },
+        { q: 'Mi csökkenti a legjobban a városi hőszigetet?', options: ['Több aszfaltozott út és tér', 'Fák, zöldfelületek, világos felületek', 'Sötét, fekete tetők', 'Több parkoló és garázs'], answer: 1, explain: 'Az árnyék és a növények párologtatása hűt, a világos felületek visszaverik a napfényt.' },
+        { q: 'Mit jelent aszályos éghajlatban a „vízmegtartás”?', options: ['A víz minél gyorsabb elvezetése a tájból', 'A csapadék tájban tartása: vizes élőhely, esővízgyűjtés, jó talaj', 'Minél több mélyfúrású kút a talajvízhez', 'A Balaton és a tavak lecsapolása öntözésre'], answer: 1, explain: 'Ahelyett, hogy elvezetnénk, a vizet a tájban és a talajban tartjuk, így az aszály kevésbé súlyos.' }
       ]
     },
     /* ---------------------------------------------------------------- 8 */
@@ -277,9 +277,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a biodiverzitás-csökkenés legfőbb oka világszerte?', options: ['A vulkánok', 'Az élőhelyvesztés (földhasználat)', 'A napfoltok', 'A városi galambok'], answer: 1, explain: 'Az IPBES szerint a földhasználat változása (főleg a mezőgazdaság terjeszkedése) a vezető ok.' },
-        { q: 'Mit jelent az Élő Bolygó Index 73%-os csökkenése?', options: ['Az állatok 73%-a kihalt', 'A követett gerinces állományok mérete átlagosan 73%-kal csökkent 1970 óta', '73 faj halt ki', 'A növények 73%-a eltűnt'], answer: 1, explain: 'Az index az állományok átlagos változását méri, nem az összes állat számát.' },
-        { q: 'Mi történik a korallokkal túl meleg vízben?', options: ['Gyorsabban nőnek', 'Kifehérednek, és elpusztulhatnak', 'Átváltoznak halakká', 'Semmi'], answer: 1, explain: 'Hőstressz esetén kiűzik a velük együtt élő algákat, kifehérednek, és tartós hőségben elpusztulnak.' }
+        { q: 'Mi a biodiverzitás-csökkenés legfőbb oka világszerte?', options: ['A vulkánkitörések hamuja', 'Az élőhelyvesztés (földhasználat)', 'A napfoltok ciklusa', 'A városi galambok terjedése'], answer: 1, explain: 'Az IPBES szerint a földhasználat változása (főleg a mezőgazdaság terjeszkedése) a vezető ok.' },
+        { q: 'Mit jelent az Élő Bolygó Index 73%-os csökkenése?', options: ['Az állatok 73%-a már teljesen kihalt a Földön', 'A követett gerinces állományok átlag 73%-kal csökkentek 1970 óta', 'Pontosan 73 állatfaj halt ki 1970 óta világszerte', 'A növényfajok 73%-a végleg eltűnt a Földről'], answer: 1, explain: 'Az index az állományok átlagos változását méri, nem az összes állat számát.' },
+        { q: 'Mi történik a korallokkal túl meleg vízben?', options: ['Gyorsabban, erősebben nőnek', 'Kifehérednek, és elpusztulhatnak', 'Halakká alakulnak át', 'Semmi, a meleg nem hat rájuk'], answer: 1, explain: 'Hőstressz esetén kiűzik a velük együtt élő algákat, kifehérednek, és tartós hőségben elpusztulnak.' }
       ]
     },
     /* ---------------------------------------------------------------- 9 */
@@ -310,7 +310,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik áll a hulladékhierarchia csúcsán?', options: ['Újrahasznosítás', 'Égetés', 'Megelőzés', 'Lerakás'], answer: 2, explain: 'A legjobb hulladék az, ami nem keletkezik: megelőzés, aztán újrahasználat, csak utána újrahasznosítás.' },
         { q: 'Mennyi betétdíj jár egy visszaváltható palackért Magyarországon (2024 óta)?', options: ['5 Ft', '20 Ft', '50 Ft', '100 Ft'], answer: 2, explain: 'A REpont rendszerben a betétdíj 50 Ft.' },
-        { q: 'Miért kibocsátó a hulladéklerakó?', options: ['Mert világít', 'Mert a lebomló szerves anyagból metán keletkezik', 'Mert sok rajta a madár', 'Nem kibocsátó'], answer: 1, explain: 'Oxigén nélkül bomló szerves hulladékból metán keletkezik, ami erős üvegházgáz.' }
+        { q: 'Miért kibocsátó a hulladéklerakó?', options: ['Mert éjjel világít a gáztól, fényszennyez', 'A lebomló szerves anyagból metán keletkezik', 'Mert sok madár él rajta, és szén-dioxidot lélegez', 'Nem kibocsátó, csak csúnya és büdös'], answer: 1, explain: 'Oxigén nélkül bomló szerves hulladékból metán keletkezik, ami erős üvegházgáz.' }
       ]
     },
     /* ---------------------------------------------------------------- 10 */
@@ -343,7 +343,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kb. mekkora a világátlag egy főre jutó üvegházgáz-kibocsátás?', options: ['Kb. 0,5 t CO₂e/év', 'Kb. 6,5 t CO₂e/év', 'Kb. 50 t CO₂e/év', 'Kb. 200 kg CO₂e/év'], answer: 1, explain: 'A kb. 53 milliárd tonnás globális kibocsátás és a kb. 8 milliárdos népesség hányadosa kb. 6,5 t.' },
         { q: 'Melyik lépésnek a legnagyobb általában a hatása?', options: ['A töltő kihúzása', 'A műanyag szívószál elhagyása', 'Egy hosszú távú repülőút elhagyása', 'A papírzacskó'], answer: 2, explain: 'Egy interkontinentális oda-vissza út 1,5–3 t CO₂e is lehet, ez az éves lábnyom jelentős része.' },
-        { q: 'Mit jelent a CO₂-egyenérték?', options: ['Csak a CO₂-t számolja', 'A különböző üvegházgázokat a melegítő hatásuk alapján CO₂-mennyiségre számolja át', 'Az oxigén mennyiségét', 'A szén árát'], answer: 1, explain: 'A metánt, dinitrogén-oxidot stb. a GWP értékükkel szorozva CO₂-re váltjuk, így összeadhatók.' }
+        { q: 'Mit jelent a CO₂-egyenérték?', options: ['Csak a CO₂-t számolja, semmilyen más gázt nem', 'A gázokat melegítő hatásuk szerint CO₂-mennyiségre váltja át', 'Az oxigén mennyiségét méri a légkörben, százalékban', 'A szén tonnánkénti piaci árát mutatja a tőzsdén'], answer: 1, explain: 'A metánt, dinitrogén-oxidot stb. a GWP értékükkel szorozva CO₂-re váltjuk, így összeadhatók.' }
       ]
     }
   ]

@@ -113,13 +113,13 @@
       var s = '<defs><pattern id="kp-gy" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#2f9e6a"/><rect width="5" height="10" fill="#e8c425"/></pattern>' +
         '<radialGradient id="kp-glow"><stop offset="0" stop-color="#ffe066" stop-opacity=".95"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient></defs>';
       // táp
-      s += '<rect x="20" y="80" width="90" height="180" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="65" y="74" text-anchor="middle" class="svg-muted" font-size="12">elosztó (230 V)</text>';
+      s += '<rect x="20" y="80" width="90" height="180" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text x="65" y="74" text-anchor="middle" class="svg-muted" font-size="12">' + S.t('elosztó (230 V)') + '</text>';
       // lámpa
       s += '<circle cx="545" cy="200" r="70" fill="url(#kp-glow)" opacity="' + (st.lit ? 1 : 0) + '"/>' +
         '<path d="M505 250 h80 v-14 a40 34 0 0 0 -80 0z" fill="#8d96a8" stroke="var(--fg-2)" stroke-width="2"/>' +
         '<circle cx="545" cy="196" r="26" fill="' + (st.lit ? '#ffd43b' : 'var(--surface)') + '" stroke="var(--fg-2)" stroke-width="2"/>' +
         '<path d="M535 202 q5 -16 10 0 q5 -16 10 0" fill="none" stroke="' + (st.lit ? '#b8860b' : 'var(--muted)') + '" stroke-width="2"/>' +
-        '<text x="545" y="300" text-anchor="middle" class="svg-muted" font-size="12">lámpa (fém házas)</text>';
+        '<text x="545" y="300" text-anchor="middle" class="svg-muted" font-size="12">' + S.t('lámpa (fém házas)') + '</text>';
       // kapcsolók
       T.switches.forEach(function (k, i) {
         var on = sw[i];
@@ -134,7 +134,7 @@
       wires.forEach(function (w, i) {
         var a = t[w.a], b = t[w.b], col = COLORS.filter(function (c) { return c[0] === w.c; })[0][1];
         var mx = (a[0] + b[0]) / 2, my = Math.max(a[1], b[1]) + 30 + (i % 3) * 8;
-        s += '<path class="kp-wire" data-w="' + i + '" d="M' + a[0] + ' ' + a[1] + ' Q' + mx + ' ' + my + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="' + col + '" stroke-width="6" stroke-linecap="round" style="cursor:pointer"><title>Kattints a törléshez</title></path>';
+        s += '<path class="kp-wire" data-w="' + i + '" d="M' + a[0] + ' ' + a[1] + ' Q' + mx + ' ' + my + ' ' + b[0] + ' ' + b[1] + '" fill="none" stroke="' + col + '" stroke-width="6" stroke-linecap="round" style="cursor:pointer"><title>' + S.t('Kattints a törléshez') + '</title></path>';
       });
       // kapcsok
       Object.keys(t).forEach(function (k) {
@@ -142,7 +142,7 @@
         s += '<g class="kp-term" data-t="' + k + '" style="cursor:pointer"><circle class="kp-hit" cx="' + p[0] + '" cy="' + p[1] + '" r="18" fill="transparent"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (pick === k ? 11 : 8) + '" fill="' + fill + '" stroke="' + (pick === k ? 'var(--accent)' : 'var(--fg-2)') + '" stroke-width="' + (pick === k ? 4 : 2) + '"/>' +
           '<text x="' + (p[0] + (['L', 'N', 'PE'].indexOf(k) >= 0 ? 16 : 0)) + '" y="' + (p[1] + (['L', 'N', 'PE'].indexOf(k) >= 0 ? 4 : -13)) + '" text-anchor="' + (['L', 'N', 'PE'].indexOf(k) >= 0 ? 'start' : 'middle') + '" font-size="12" font-weight="700" class="svg-text">' + esc(p[2]) + '</text></g>';
       });
-      if (st.short) s += '<text x="320" y="330" text-anchor="middle" font-size="16" font-weight="800" fill="#e5484d">⚡ ZÁRLAT – a kismegszakító leoldana!</text>';
+      if (st.short) s += '<text x="320" y="330" text-anchor="middle" font-size="16" font-weight="800" fill="#e5484d">' + S.t('⚡ ZÁRLAT – a kismegszakító leoldana!') + '</text>';
       el.querySelector('#kp').innerHTML = s;
       el.querySelectorAll('.kp-term').forEach(function (g) {
         g.addEventListener('click', function () {
@@ -163,15 +163,15 @@
     }
 
     function paint() {
-      el.innerHTML = '<div class="w-title">🔌 Kapcsolás-építő</div><div class="row" style="margin-bottom:8px">' +
+      el.innerHTML = '<div class="w-title">' + S.t('🔌 Kapcsolás-építő') + '</div><div class="row" style="margin-bottom:8px">' +
         '<div class="seg" id="kp-task">' + Object.keys(TASKS).map(function (k) { return '<button type="button" data-k="' + k + '" class="' + (k === taskId ? 'on' : '') + '">' + (k === 'egyszeru' ? '1. Egy kapcsoló' : '2. Váltókapcsolás') + '</button>'; }).join('') + '</div></div>' +
         '<p class="w-help"><b>' + esc(T.title) + '.</b> ' + S.inline(T.help) + '</p>' +
-        '<div class="row" style="gap:6px;margin-bottom:8px"><span class="muted" style="font-size:.9rem">Vezeték színe:</span>' + COLORS.map(function (c) {
+        '<div class="row" style="gap:6px;margin-bottom:8px"><span class="muted" style="font-size:.9rem">' + S.t('Vezeték színe:') + '</span>' + COLORS.map(function (c) {
           return '<button type="button" class="kp-col' + (c[0] === color ? ' on' : '') + '" data-c="' + c[0] + '" title="' + c[0] + '"><i style="background:' + (c[0] === 'zöld-sárga' ? 'repeating-linear-gradient(45deg,#2f9e6a 0 5px,#e8c425 5px 10px)' : c[1]) + '"></i>' + c[0] + '</button>';
         }).join('') + '</div>' +
         '<svg class="w-svg" viewBox="0 0 640 340" id="kp"></svg><p class="muted" id="kp-hint" style="font-size:.88rem;margin:6px 0"></p>' +
-        '<div class="row"><button type="button" class="btn primary" id="kp-check">Ellenőrzés</button><button type="button" class="btn" id="kp-clear">Minden vezeték törlése</button></div><div id="kp-res" style="margin-top:10px;display:grid;gap:6px"></div>' +
-        '<div class="note warn" style="margin-top:12px"><b class="t">⚠ Ez csak szimuláció</b><p>Valódi hálózati szerelést csak képesítéssel rendelkező villanyszerelő végezhet, feszültségmentes állapotban.</p></div>';
+        '<div class="row"><button type="button" class="btn primary" id="kp-check">' + S.t('Ellenőrzés') + '</button><button type="button" class="btn" id="kp-clear">' + S.t('Minden vezeték törlése') + '</button></div><div id="kp-res" style="margin-top:10px;display:grid;gap:6px"></div>' +
+        '<div class="note warn" style="margin-top:12px"><b class="t">' + S.t('⚠ Ez csak szimuláció') + '</b><p>' + S.t('Valódi hálózati szerelést csak képesítéssel rendelkező villanyszerelő végezhet, feszültségmentes állapotban.') + '</p></div>';
       el.querySelectorAll('#kp-task button').forEach(function (b) { b.addEventListener('click', function () { taskId = b.dataset.k; reset(); paint(); }); });
       el.querySelectorAll('.kp-col').forEach(function (b) { b.addEventListener('click', function () { color = b.dataset.c; el.querySelectorAll('.kp-col').forEach(function (x) { x.classList.toggle('on', x === b); }); }); });
       el.querySelector('#kp-check').addEventListener('click', function () {

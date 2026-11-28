@@ -125,7 +125,7 @@
     if (!q) return null;
     var b = 4, n = q.size + b * 2, d = '';
     for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++) if (q.modules[y][x]) d += 'M' + (x + b) + ',' + (y + b) + 'h1v1h-1z';
-    return '<svg class="sy-qr" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="QR-kód"><rect width="' + n + '" height="' + n + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+    return '<svg class="sy-qr" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" role="img" aria-label="' + S.esc(S.t('QR-kód')) + '"><rect width="' + n + '" height="' + n + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
   };
 
   /* ================= adatok csomagolása ================= */
@@ -200,25 +200,25 @@
 
   /* ================= oldal ================= */
   function page(main, rest, params) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/haladas">Haladásom</a><span>›</span><span>Átvitel</span></nav>' +
-      '<h1>🔄 Haladás átvitele másik eszközre</h1>' +
-      '<p class="lead">Fiók és jelszó nélkül: a haladásod egy linkbe vagy QR-kódba kerül, amit a másik eszközön megnyitsz. Semmi nem megy fel szerverre – az adat csak a linkben utazik.</p>' +
-      (params.d ? '<section class="card pad sy-in" id="sy-in"><h2 style="margin-top:0">📥 Érkezett haladás</h2><div id="sy-in-b" class="muted">Kicsomagolás…</div></section>' : '') +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/haladas">' + S.t('Haladásom') + '</a><span>›</span><span>' + S.t('Átvitel') + '</span></nav>' +
+      '<h1>' + S.t('🔄 Haladás átvitele másik eszközre') + '</h1>' +
+      '<p class="lead">' + S.t('Fiók és jelszó nélkül: a haladásod egy linkbe vagy QR-kódba kerül, amit a másik eszközön megnyitsz. Semmi nem megy fel szerverre – az adat csak a linkben utazik.') + '</p>' +
+      (params.d ? '<section class="card pad sy-in" id="sy-in"><h2 style="margin-top:0">' + S.t('📥 Érkezett haladás') + '</h2><div id="sy-in-b" class="muted">' + S.t('Kicsomagolás…') + '</div></section>' : '') +
       '<div class="sy-grid">' +
-      '<section class="card pad"><h2 style="margin-top:0">📤 Küldés erről az eszközről</h2>' +
+      '<section class="card pad"><h2 style="margin-top:0">' + S.t('📤 Küldés erről az eszközről') + '</h2>' +
       '<p class="muted" id="sy-sum"></p>' +
-      '<div class="row"><button type="button" class="btn primary" id="sy-make">Link és QR-kód készítése</button></div>' +
+      '<div class="row"><button type="button" class="btn primary" id="sy-make">' + S.t('Link és QR-kód készítése') + '</button></div>' +
       '<div id="sy-out" hidden><div id="sy-qr" class="sy-qrbox"></div>' +
       '<p class="muted sy-tip" id="sy-qrtip"></p>' +
       '<label class="sy-l">Link<input type="text" id="sy-link" readonly></label>' +
-      '<div class="row"><button type="button" class="btn" id="sy-copy">📋 Link másolása</button>' + (navigator.share ? '<button type="button" class="btn" id="sy-share">📨 Küldés magadnak…</button>' : '') + '</div>' +
-      '<p class="muted sy-tip">A link a teljes haladásodat tartalmazza (leckék, teszteredmények, jegyzetek, saját kérdések). Csak magadnak küldd el, pl. e-mailben vagy üzenetben saját magadnak.</p></div></section>' +
-      '<section class="card pad"><h2 style="margin-top:0">📥 Fogadás ezen az eszközön</h2>' +
-      '<ol class="sy-steps"><li>A másik eszközön nyisd meg ezt az oldalt, és nyomd meg a „Link és QR-kód készítése” gombot.</li><li>Ezzel a telefonnal olvasd be a QR-kódot a kamerával – vagy nyisd meg a linket, ha elküldted magadnak.</li><li>Válaszd az <b>Összefésülést</b>: így egyik eszközön elért haladásod sem vész el.</li></ol>' +
-      '<label class="sy-l">…vagy illeszd be ide a linket / kódot<textarea id="sy-paste" rows="3" placeholder="https://…#/szinkron?d=z…"></textarea></label>' +
-      '<div class="row"><button type="button" class="btn" id="sy-read">Betöltés</button></div><div id="sy-paste-b"></div></section>' +
+      '<div class="row"><button type="button" class="btn" id="sy-copy">' + S.t('📋 Link másolása') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="sy-share">' + S.t('📨 Küldés magadnak…') + '</button>' : '') + '</div>' +
+      '<p class="muted sy-tip">' + S.t('A link a teljes haladásodat tartalmazza (leckék, teszteredmények, jegyzetek, saját kérdések). Csak magadnak küldd el, pl. e-mailben vagy üzenetben saját magadnak.') + '</p></div></section>' +
+      '<section class="card pad"><h2 style="margin-top:0">' + S.t('📥 Fogadás ezen az eszközön') + '</h2>' +
+      '<ol class="sy-steps"><li>' + S.t('A másik eszközön nyisd meg ezt az oldalt, és nyomd meg a „Link és QR-kód készítése” gombot.') + '</li><li>' + S.t('Ezzel a telefonnal olvasd be a QR-kódot a kamerával – vagy nyisd meg a linket, ha elküldted magadnak.') + '</li><li>' + S.t('Válaszd az') + ' <b>' + S.t('Összefésülést') + '</b>' + S.t(': így egyik eszközön elért haladásod sem vész el.') + '</li></ol>' +
+      '<label class="sy-l">' + S.t('…vagy illeszd be ide a linket / kódot') + '<textarea id="sy-paste" rows="3" placeholder="' + S.esc(S.t('https://…#/szinkron?d=z…')) + '"></textarea></label>' +
+      '<div class="row"><button type="button" class="btn" id="sy-read">' + S.t('Betöltés') + '</button></div><div id="sy-paste-b"></div></section>' +
       '</div>' +
-      '<p class="muted" style="margin-top:16px">Fájlba mentés és betöltés továbbra is működik a <a href="#/haladas">Haladásom</a> oldalon.</p>';
+      '<p class="muted" style="margin-top:16px">' + S.t('Fájlba mentés és betöltés továbbra is működik a') + ' <a href="#/haladas">' + S.t('Haladásom') + '</a> ' + S.t('oldalon.') + '</p>';
     var mine = collect(), sm = summarize(mine);
     main.querySelector('#sy-sum').textContent = 'Ezen az eszközön: ' + sm.done + ' kész lecke, ' + sm.keys + ' mentett adatcsoport.';
     var url = '';
@@ -229,10 +229,10 @@
         main.querySelector('#sy-link').value = url;
         var svg = url.length <= 2900 ? S.qrSvg(url) : null;
         main.querySelector('#sy-qr').innerHTML = svg || '<div class="sy-noqr">🗂 Túl sok adat egy QR-kódhoz (' + Math.round(url.length / 1000) + ' ezer karakter). Használd a linket, vagy a fájlba mentést.</div>';
-        main.querySelector('#sy-qrtip').innerHTML = svg ? 'Olvasd be a másik eszköz kamerájával. Ha nehezen olvassa be, <button type="button" class="btn sm" id="sy-big">🔍 nagyítsd ki</button>, és növeld a képernyő fényerejét.' : '';
+        main.querySelector('#sy-qrtip').innerHTML = svg ? 'Olvasd be a másik eszköz kamerájával. Ha nehezen olvassa be, <button type="button" class="btn sm" id="sy-big">' + S.t('🔍 nagyítsd ki') + '</button>, és növeld a képernyő fényerejét.' : '';
         var big = main.querySelector('#sy-big');
         if (big) big.addEventListener('click', function () {
-          var ov = document.createElement('div'); ov.className = 'sy-full'; ov.innerHTML = svg + '<p>Koppints bárhova a bezáráshoz</p>';
+          var ov = document.createElement('div'); ov.className = 'sy-full'; ov.innerHTML = svg + '<p>' + S.t('Koppints bárhova a bezáráshoz') + '</p>';
           ov.addEventListener('click', function () { ov.remove(); }); document.body.appendChild(ov);
         });
       });
@@ -247,13 +247,13 @@
     if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'MiTudi – haladásom', url: url }).catch(function () {}); });
     function flash(t) { var b = main.querySelector('#sy-copy'), o = b.textContent; b.textContent = '✔ ' + t; setTimeout(function () { b.textContent = o; }, 1500); }
     function offer(box, code) {
-      box.innerHTML = '<p class="muted">Kicsomagolás…</p>';
+      box.innerHTML = '<p class="muted">' + S.t('Kicsomagolás…') + '</p>';
       unpack(code, function (err, j) {
         if (err) { box.innerHTML = '<p class="sy-err">' + (err === 'old' ? 'Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.' : 'Ez nem érvényes MiTudi-link vagy -kód (lehet, hogy nem másolódott ki teljesen).') + '</p>'; return; }
         var s = summarize(j.data);
-        box.innerHTML = '<p>Mentés ideje: <b>' + esc(new Date(j.date).toLocaleString('hu-HU')) + '</b> · ' + s.done + ' kész lecke · ' + s.keys + ' adatcsoport.</p>' +
-          '<div class="row"><button type="button" class="btn primary" data-m="merge">🔀 Összefésülés (ajánlott)</button><button type="button" class="btn" data-m="over">♻️ Felülírás</button></div>' +
-          '<p class="muted sy-tip">Összefésülés: mindkét eszköz haladása megmarad. Felülírás: ezen az eszközön minden a kapott állapotra cserélődik.</p>';
+        box.innerHTML = '<p>' + S.t('Mentés ideje:') + ' <b>' + esc(new Date(j.date).toLocaleString(S.locale || 'hu-HU')) + '</b> · ' + s.done + ' kész lecke · ' + s.keys + ' adatcsoport.</p>' +
+          '<div class="row"><button type="button" class="btn primary" data-m="merge">' + S.t('🔀 Összefésülés (ajánlott)') + '</button><button type="button" class="btn" data-m="over">' + S.t('♻️ Felülírás') + '</button></div>' +
+          '<p class="muted sy-tip">' + S.t('Összefésülés: mindkét eszköz haladása megmarad. Felülírás: ezen az eszközön minden a kapott állapotra cserélődik.') + '</p>';
         box.addEventListener('click', function (e) {
           var m = e.target.getAttribute && e.target.getAttribute('data-m'); if (!m) return;
           if (m === 'over' && !confirm('Biztosan felülírod az ezen az eszközön lévő haladást?')) return;
@@ -261,7 +261,7 @@
           if (m === 'over') { Object.keys(cur).forEach(function (k) { try { localStorage.removeItem(PREFIX + k); } catch (x) { /* */ } }); }
           Object.keys(j.data).forEach(function (k) { S.store.set(k, m === 'merge' && k in cur ? merge(cur[k], j.data[k]) : j.data[k]); });
           S.store.set('szinkron.last', new Date().toISOString());
-          box.innerHTML = '<p class="sy-ok">✔ Kész! A haladásod betöltve (' + (m === 'merge' ? 'összefésülve' : 'felülírva') + ').</p><div class="row"><a class="btn primary" href="#/haladas">Haladásom megnézése →</a></div>';
+          box.innerHTML = '<p class="sy-ok">✔ Kész! A haladásod betöltve (' + (m === 'merge' ? 'összefésülve' : 'felülírva') + ').</p><div class="row"><a class="btn primary" href="#/haladas">' + S.t('Haladásom megnézése →') + '</a></div>';
           if (S.applySettings) try { S.applySettings(); } catch (x) { /* */ }
         });
       });

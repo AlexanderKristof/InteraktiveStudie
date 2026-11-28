@@ -185,6 +185,7 @@ STUDIE.addSubject({
     {
       id: 'ber-ado',
       title: 'Munka, bér és adó',
+      region: 'HU', /* 🌍 magyar adórendszer */
       level: 2, minutes: 12,
       summary: 'Bruttó és nettó bér, járulékok, személyi jövedelemadó, és mire figyelj az első munkahelyeden.',
       tags: ['bér', 'fizetés', 'bruttó', 'nettó', 'SZJA', 'járulék', 'TB-járulék', 'munkáltatói költség', 'bérjegyzék', 'diákmunka', 'adókedvezmény', 'munkaszerződés'],

@@ -15,7 +15,7 @@
     len: [['m', 1], ['km', 1000], ['dm', 0.1], ['cm', 0.01], ['mm', 1e-3], ['µm', 1e-6], ['nm', 1e-9]],
     area: [['m²', 1], ['dm²', 1e-2], ['cm²', 1e-4], ['mm²', 1e-6], ['km²', 1e6], ['ha', 1e4]],
     vol: [['m³', 1], ['dm³', 1e-3], ['L', 1e-3], ['cm³', 1e-6], ['mL', 1e-6], ['mm³', 1e-9]],
-    time: [['s', 1], ['ms', 1e-3], ['perc', 60], ['h', 3600], ['nap', 86400], ['év', 31557600]],
+    time: [['s', 1], ['ms', 1e-3], ['perc', 60], ['h', 3600], ['nap', 86400], [S.t('év'), 31557600]],
     speed: [['m/s', 1], ['km/h', 1 / 3.6]],
     acc: [['m/s²', 1]],
     mass: [['kg', 1], ['g', 1e-3], ['mg', 1e-6], ['t', 1000]],
@@ -31,19 +31,19 @@
     cap: [['F', 1], ['mF', 1e-3], ['µF', 1e-6], ['nF', 1e-9], ['pF', 1e-12]],
     ind: [['H', 1], ['mH', 1e-3], ['µH', 1e-6]],
     charge: [['C', 1], ['mC', 1e-3], ['µC', 1e-6], ['nC', 1e-9], ['mAh', 3.6], ['Ah', 3600]],
-    freq: [['Hz', 1], ['kHz', 1e3], ['MHz', 1e6], ['GHz', 1e9], ['1/perc', 1 / 60]],
+    freq: [['Hz', 1], ['kHz', 1e3], ['MHz', 1e6], ['GHz', 1e9], [S.t('1/perc'), 1 / 60]],
     angle: [['°', Math.PI / 180], ['rad', 1]],
-    angvel: [['rad/s', 1], ['°/s', Math.PI / 180], ['fordulat/perc', 2 * Math.PI / 60]],
+    angvel: [['rad/s', 1], ['°/s', Math.PI / 180], [S.t('fordulat/perc'), 2 * Math.PI / 60]],
     dens: [['kg/m³', 1], ['g/cm³', 1000], ['kg/dm³', 1000], ['g/dm³', 1]],
     mol: [['mol', 1], ['mmol', 1e-3], ['kmol', 1e3]],
     molm: [['kg/mol', 1], ['g/mol', 1e-3]],
     molv: [['m³/mol', 1], ['dm³/mol', 1e-3]],
     conc: [['mol/m³', 1], ['mol/dm³', 1000], ['mmol/dm³', 1]],
     mconc: [['kg/m³', 1], ['g/dm³', 1], ['mg/dm³', 1e-3], ['g/cm³', 1000]],
-    pct: [['%', 0.01], ['(tizedes tört)', 1]],
+    pct: [['%', 0.01], [S.t('(tizedes tört)'), 1]],
     prob: [['', 1], ['%', 0.01]],
     num: [['', 1]],
-    money: [['Ft', 1], ['ezer Ft', 1e3], ['millió Ft', 1e6]],
+    money: [['Ft', 1], [S.t('ezer Ft'), 1e3], [S.t('millió Ft'), 1e6]],
     shc: [['J/(kg·K)', 1], ['kJ/(kg·K)', 1e3]],
     latent: [['J/kg', 1], ['kJ/kg', 1e3], ['MJ/kg', 1e6]],
     emol: [['J/mol', 1], ['kJ/mol', 1e3]],
@@ -51,10 +51,10 @@
     momentum: [['kg·m/s', 1]],
     torque: [['N·m', 1], ['kN·m', 1e3]],
     stiff: [['N/m', 1], ['N/cm', 100], ['kN/m', 1e3]],
-    rate: [['1/s', 1], ['1/perc', 1 / 60], ['1/h', 1 / 3600], ['1/nap', 1 / 86400], ['1/év', 1 / 31557600]],
+    rate: [['1/s', 1], [S.t('1/perc'), 1 / 60], ['1/h', 1 / 3600], [S.t('1/nap'), 1 / 86400], [S.t('1/év'), 1 / 31557600]],
     resist: [['Ω·m', 1], ['Ω·mm²/m', 1e-6]],
     flux: [['T', 1], ['mT', 1e-3], ['µT', 1e-6]],
-    flow: [['m³/s', 1], ['L/s', 1e-3], ['L/perc', 1e-3 / 60], ['m³/h', 1 / 3600]],
+    flow: [['m³/s', 1], ['L/s', 1e-3], [S.t('L/perc'), 1e-3 / 60], ['m³/h', 1 / 3600]],
     lpm: [['1/m', 1], ['dpt', 1]],
     db: [['dB', 1]],
     intens: [['W/m²', 1], ['mW/m²', 1e-3], ['µW/m²', 1e-6]],
@@ -105,7 +105,7 @@
     while (i < s.length) {
       var rest = s.slice(i);
       m = /^\s*(?:(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+(?:[eE][+-]?\d+)?)|([A-Za-z_][A-Za-z0-9_]*)|([-+*\/^(),]))/.exec(rest);
-      if (!m) throw new Error('Értelmezhetetlen rész: „' + rest.trim().slice(0, 12) + '”');
+      if (!m) throw new Error(S.t('Értelmezhetetlen rész: „') + rest.trim().slice(0, 12) + '”');
       if (m[1] != null) out.push({ t: 'n', v: parseFloat(m[1]) });
       else if (m[2] != null) out.push({ t: 'id', v: m[2] });
       else out.push({ t: m[3] });
@@ -116,7 +116,7 @@
   function parse(src) {
     var tk = tokenize(src), p = 0;
     function peek() { return tk[p] && tk[p].t; }
-    function eat(t) { if (peek() !== t) throw new Error('Hiányzik: ' + t); return tk[p++]; }
+    function eat(t) { if (peek() !== t) throw new Error(S.t('Hiányzik: ') + t); return tk[p++]; }
     function expr() {
       var a = term();
       while (peek() === '+' || peek() === '-') { var o = tk[p++].t; a = { t: o, a: a, b: term() }; }
@@ -139,13 +139,13 @@
     }
     function atom() {
       var x = tk[p];
-      if (!x) throw new Error('Váratlan vége');
+      if (!x) throw new Error(S.t('Váratlan vége'));
       if (x.t === 'n') { p++; return { t: 'n', v: x.v }; }
       if (x.t === '(') { p++; var e = expr(); eat(')'); return e; }
       if (x.t === 'id') {
         p++;
         if (peek() === '(') {
-          if (!FUN[x.v]) throw new Error('Ismeretlen függvény: ' + x.v);
+          if (!FUN[x.v]) throw new Error(S.t('Ismeretlen függvény: ') + x.v);
           p++; var args = [expr()];
           while (peek() === ',') { p++; args.push(expr()); }
           eat(')');
@@ -154,10 +154,10 @@
         if (x.v === 'pi') return { t: 'pi' };
         return { t: 'v', n: x.v };
       }
-      throw new Error('Váratlan jel: ' + x.t);
+      throw new Error(S.t('Váratlan jel: ') + x.t);
     }
     var r = expr();
-    if (p < tk.length) throw new Error('Felesleges rész a végén');
+    if (p < tk.length) throw new Error(S.t('Felesleges rész a végén'));
     return r;
   }
   K.parse = parse;
@@ -166,7 +166,7 @@
     switch (n.t) {
       case 'n': return n.v;
       case 'pi': return Math.PI;
-      case 'v': if (!(n.n in env)) throw new Error('Hiányzó érték: ' + n.n); return env[n.n];
+      case 'v': if (!(n.n in env)) throw new Error(S.t('Hiányzó érték: ') + n.n); return env[n.n];
       case '+': return ev(n.a, env) + ev(n.b, env);
       case '-': return ev(n.a, env) - ev(n.b, env);
       case '*': return ev(n.a, env) * ev(n.b, env);
@@ -201,7 +201,7 @@
     if (ax >= 1e9 || ax < 1e-4) {
       var m = x / Math.pow(10, e), mr = +m.toFixed(sig - 1);
       if (Math.abs(mr) >= 10) { mr /= 10; e++; }
-      s = String(+mr.toFixed(sig - 1)).replace('.', ',').replace('-', '−') + '·10' + String(e).split('').map(function (c) { return SUP[c]; }).join('');
+      s = S.fmtNum(+mr.toFixed(sig - 1), null, 'raw').replace('-', '−') + '·10' + String(e).split('').map(function (c) { return SUP[c]; }).join('');
       return s;
     }
     var d = Math.max(0, sig - 1 - e);
@@ -409,15 +409,15 @@
     if (pairs) {
       var P = String(txt).split(/\n|;/).map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) {
         var p = l.replace(/,(?=\d)/g, '.').split(/[\s\t]+|\s*[|]\s*/).filter(Boolean).map(K.parseInput);
-        if (p.length !== 2 || isNaN(p[0]) || isNaN(p[1])) throw new Error('Minden sorba egy x és egy y kell, szóközzel elválasztva (pl. „1 2,5”). Hibás sor: ' + l);
+        if (p.length !== 2 || isNaN(p[0]) || isNaN(p[1])) throw new Error(S.t('Minden sorba egy x és egy y kell, szóközzel elválasztva (pl. „1 2,5”). Hibás sor: ') + l);
         return p;
       });
-      if (P.length < 2) throw new Error('Legalább két adatpár kell.');
+      if (P.length < 2) throw new Error(S.t('Legalább két adatpár kell.'));
       return P;
     }
     var xs = String(txt).replace(/(\d),(\d)/g, '$1.$2').split(/[\s;]+/).filter(Boolean).map(K.parseInput);
-    if (xs.some(isNaN)) throw new Error('Csak számokat adj meg (tizedesvessző is jó), szóközzel vagy pontosvesszővel elválasztva.');
-    if (xs.length < 2) throw new Error('Legalább két adat kell.');
+    if (xs.some(isNaN)) throw new Error(S.t('Csak számokat adj meg (tizedesvessző is jó), szóközzel vagy pontosvesszővel elválasztva.'));
+    if (xs.length < 2) throw new Error(S.t('Legalább két adat kell.'));
     return xs;
   };
 
@@ -431,7 +431,7 @@
   function toggleFav(id) { var f = favs(), i = f.indexOf(id); if (i >= 0) f.splice(i, 1); else f.push(id); S.store.set('kepletek.fav', f); return i < 0; }
   function uni() { return S.level === 'egyetem'; }
   function unitLabel(u) { return u ? ' ' + esc(u) : ''; }
-  function crumbs(extra) { return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (extra ? '<a href="#/kepletek">Képletgyűjtemény</a><span>›</span>' + extra : '<span>Képletgyűjtemény</span>') + '</nav>'; }
+  function crumbs(extra) { return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (extra ? S.t('<a href="#/kepletek">Képletgyűjtemény</a><span>›</span>') + extra : S.t('<span>Képletgyűjtemény</span>')) + '</nav>'; }
   function searchText(F) {
     if (F._st) return F._st;
     var cc = catOf(F);
@@ -446,7 +446,7 @@
         if (le) out.push('<a class="chip" href="#/lecke/' + s.id + '/' + le.id + '">' + (s.icon || '📘') + ' ' + esc(le.title) + '</a>');
       } else if ((m = /^C:([\w-]+)$/.exec(l))) {
         var c = S.courseById && S.courseById(m[1]);
-        if (c) out.push('<a class="chip" href="#/egyetem/' + c.id + '/kepletek">' + (c.icon || '🎓') + ' ' + esc(c.title) + ' – képletek</a>');
+        if (c) out.push('<a class="chip" href="#/egyetem/' + c.id + '/kepletek">' + (c.icon || '🎓') + ' ' + esc(c.title) + S.t(' – képletek</a>'));
       } else if ((m = /^R:([\w-]+)(.*)$/.exec(l))) {
         if (S.routes && S.routes[m[1]]) out.push('<a class="chip" href="#/' + m[1] + m[2].split('|')[0] + '">' + esc(m[2].split('|')[1] || m[1]) + '</a>');
       }
@@ -474,20 +474,20 @@
     var q = (params && params.q) || '';
     var list = DATA.list.map(prep);
     var calcN = list.filter(function (F) { return F.list || K.targets(F).length; }).length;
-    main.innerHTML = crumbs() + '<h1>∑ Képletgyűjtemény és kalkulátorok</h1>' +
-      '<p class="lead">' + list.length + ' képlet matematikából, fizikából, kémiából, pénzügyből és egyetemi tárgyakból. Mindegyiknél ' + (uni() ? 'érvényességi feltételek, változók és mértékegységek, valamint kalkulátor: bármelyik mennyiség kiszámítható a többiből, lépésenként.' : 'elmagyarázzuk, mit jelentenek a betűk, és van hozzá számológép: azt számolja ki, amit keresel, lépésről lépésre.') + '</p>' +
-      '<div class="kp-tools"><input type="search" id="kp-q" class="filter" placeholder="🔎 Keresés: pl. sebesség, kamat, pH, henger…" value="' + esc(q) + '" aria-label="Keresés a képletek között">' +
-      '<a class="btn" href="#/kepletek/lap">🖨️ Nyomtatható képletlap</a></div>' +
+    main.innerHTML = crumbs() + S.t('<h1>∑ Képletgyűjtemény és kalkulátorok</h1>') +
+      '<p class="lead">' + list.length + S.t(' képlet matematikából, fizikából, kémiából, pénzügyből és egyetemi tárgyakból. Mindegyiknél ') + (uni() ? S.t('érvényességi feltételek, változók és mértékegységek, valamint kalkulátor: bármelyik mennyiség kiszámítható a többiből, lépésenként.') : S.t('elmagyarázzuk, mit jelentenek a betűk, és van hozzá számológép: azt számolja ki, amit keresel, lépésről lépésre.')) + '</p>' +
+      S.t('<div class="kp-tools"><input type="search" id="kp-q" class="filter" placeholder="🔎 Keresés: pl. sebesség, kamat, pH, henger…" value="') + esc(q) + S.t('" aria-label="Keresés a képletek között">') +
+      S.t('<a class="btn" href="#/kepletek/lap">🖨️ Nyomtatható képletlap</a></div>') +
       '<div class="chips kp-chips" id="kp-cats"></div><div class="chips kp-chips kp-subs" id="kp-subs"></div>' +
       '<p class="muted kp-count" id="kp-count"></p><div class="kp-grid" id="kp-list"></div>';
     var qi = main.querySelector('#kp-q');
     function paintChips() {
       var fc = favs().length;
       main.querySelector('#kp-cats').innerHTML = '<button type="button" class="chip' + (!st.c ? ' on' : '') + '" data-c="">Mind</button>' +
-        '<button type="button" class="chip' + (st.c === 'fav' ? ' on' : '') + '" data-c="fav">★ Kedvencek (' + fc + ')</button>' +
+        '<button type="button" class="chip' + (st.c === 'fav' ? ' on' : '') + S.t('" data-c="fav">★ Kedvencek (') + fc + ')</button>' +
         cats().map(function (c) { var n = list.filter(function (F) { return F.c.split('/')[0] === c.id; }).length; return '<button type="button" class="chip' + (st.c === c.id ? ' on' : '') + '" data-c="' + c.id + '">' + c.icon + ' ' + esc(c.title) + ' <small>' + n + '</small></button>'; }).join('');
       var C = cats().filter(function (x) { return x.id === st.c; })[0];
-      main.querySelector('#kp-subs').innerHTML = C ? '<button type="button" class="chip' + (!st.s ? ' on' : '') + '" data-s="">Minden ' + esc(C.title.toLowerCase()) + '</button>' + (C.subs || []).map(function (s) {
+      main.querySelector('#kp-subs').innerHTML = C ? '<button type="button" class="chip' + (!st.s ? ' on' : '') + S.t('" data-s="">Minden ') + esc(C.title.toLowerCase()) + '</button>' + (C.subs || []).map(function (s) {
         var n = list.filter(function (F) { return F.c === C.id + '/' + s[0]; }).length;
         return n ? '<button type="button" class="chip' + (st.s === s[0] ? ' on' : '') + '" data-s="' + s[0] + '">' + esc(s[1]) + ' <small>' + n + '</small></button>' : '';
       }).join('') : '';
@@ -503,9 +503,9 @@
         var t = searchText(F);
         return words.every(function (w) { return t.indexOf(w) >= 0; });
       });
-      main.querySelector('#kp-count').textContent = res.length + ' képlet' + (words.length || st.c ? ' a szűrésnek megfelelően' : '') + ' · ' + calcN + ' kalkulátor';
+      main.querySelector('#kp-count').textContent = res.length + S.t(' képlet') + (words.length || st.c ? S.t(' a szűrésnek megfelelően') : '') + ' · ' + calcN + S.t(' kalkulátor');
       var box = main.querySelector('#kp-list');
-      if (!res.length) { box.innerHTML = '<div class="empty card">' + (st.c === 'fav' ? 'Még nincs kedvenc képleted. A ☆ csillaggal jelölheted meg őket.' : 'Nincs ilyen képlet. Próbálj más szót (ékezet nélkül is jó).') + '</div>'; return; }
+      if (!res.length) { box.innerHTML = '<div class="empty card">' + (st.c === 'fav' ? S.t('Még nincs kedvenc képleted. A ☆ csillaggal jelölheted meg őket.') : S.t('Nincs ilyen képlet. Próbálj más szót (ékezet nélkül is jó).')) + '</div>'; return; }
       if (!words.length && !st.s && st.c !== 'fav') {
         var groups = {}, order = [];
         res.forEach(function (F) { if (!groups[F.c]) { groups[F.c] = []; order.push(F.c); } groups[F.c].push(F); });
@@ -522,27 +522,27 @@
 
   /* ---------- egy képlet oldala ---------- */
   function varTable(F) {
-    return '<table class="kp-vars"><thead><tr><th>Jel</th><th>Jelentés</th><th>Mértékegység</th></tr></thead><tbody>' + F.vars.map(function (v) {
+    return S.t('<table class="kp-vars"><thead><tr><th>Jel</th><th>Jelentés</th><th>Mértékegység</th></tr></thead><tbody>') + F.vars.map(function (v) {
       var units = dimUnits(v.dim).map(function (u) { return u[0]; }).filter(Boolean);
-      return '<tr><td><var>' + v.s + '</var></td><td>' + esc(v.name) + (v.c ? ' <small class="muted">(állandó: ' + fmtNum(v.ex, 6) + unitLabel(v.unit) + ')</small>' : '') + '</td><td>' + (units.length ? esc(units[0]) + (units.length > 1 ? ' <small class="muted">(' + esc(units.slice(1, 5).join(', ')) + ')</small>' : '') : 'mértékegység nélküli') + '</td></tr>';
+      return '<tr><td><var>' + v.s + '</var></td><td>' + esc(v.name) + (v.c ? S.t(' <small class="muted">(állandó: ') + fmtNum(v.ex, 6) + unitLabel(v.unit) + ')</small>' : '') + '</td><td>' + (units.length ? esc(units[0]) + (units.length > 1 ? ' <small class="muted">(' + esc(units.slice(1, 5).join(', ')) + ')</small>' : '') : S.t('mértékegység nélküli')) + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
   function exampleText(F) {
     if (F.list) return F.p ? S.inline(F.p) : '';
     var v = K.exampleSI(F), y = F.byK[F.y];
     var given = F.vars.filter(function (x) { return x.k !== F.y && !x.c; }).map(function (x) { return '<var>' + x.s + '</var> = ' + fmtNum(x.ex, 6) + unitLabel(x.unit); });
-    return (F.p ? S.inline(F.p) + ' ' : '') + 'Ha ' + given.join(', ') + ', akkor <b><var>' + y.s + '</var> ≈ ' + fmtNum(K.fromSI(v[F.y], y.dim, y.unit)) + unitLabel(y.unit) + '</b>.';
+    return (F.p ? S.inline(F.p) + ' ' : '') + 'Ha ' + given.join(', ') + S.t(', akkor <b><var>') + y.s + '</var> ≈ ' + fmtNum(K.fromSI(v[F.y], y.dim, y.unit)) + unitLabel(y.unit) + '</b>.';
   }
   function rearranged(F) {
     var keys = Object.keys(F.invA || {});
     if (!keys.length) return '';
-    return '<p class="kp-rearr"><b>Átrendezve:</b> ' + keys.map(function (k) { return '<span class="kp-f"><var>' + F.sym[k] + '</var> = ' + F.invA[k].map(function (a) { return K.html(a, { sym: F.sym }); }).join(' <span class="muted">vagy</span> ') + '</span>'; }).join('<span class="muted"> · </span>') + '</p>';
+    return S.t('<p class="kp-rearr"><b>Átrendezve:</b> ') + keys.map(function (k) { return '<span class="kp-f"><var>' + F.sym[k] + '</var> = ' + F.invA[k].map(function (a) { return K.html(a, { sym: F.sym }); }).join(S.t(' <span class="muted">vagy</span> ')) + '</span>'; }).join('<span class="muted"> · </span>') + '</p>';
   }
 
   function unitSelect(v, cls, cur) {
     var us = dimUnits(v.dim);
     if (us.length < 2) return us[0][0] ? '<span class="kp-u1">' + esc(us[0][0]) + '</span>' : '';
-    return '<select class="' + cls + '" data-k="' + v.k + '" aria-label="Mértékegység">' + us.map(function (u) { return '<option' + (u[0] === cur ? ' selected' : '') + '>' + esc(u[0]) + '</option>'; }).join('') + '</select>';
+    return '<select class="' + cls + '" data-k="' + v.k + S.t('" aria-label="Mértékegység">') + us.map(function (u) { return '<option' + (u[0] === cur ? ' selected' : '') + '>' + esc(u[0]) + '</option>'; }).join('') + '</select>';
   }
 
   function calcBox(main, F) {
@@ -556,7 +556,7 @@
     F.vars.forEach(function (v) { units[v.k] = v.unit; vals[v.k] = fmtNum(K.fromSI(ex[v.k], v.dim, v.unit), 6).replace(/ /g, ''); });
     function render() {
       var tv = F.byK[target];
-      box.innerHTML = '<div class="kp-tg"><span class="kp-lbl">Mit keresel?</span><div class="kp-seg" role="radiogroup">' + tg.map(function (k) {
+      box.innerHTML = S.t('<div class="kp-tg"><span class="kp-lbl">Mit keresel?</span><div class="kp-seg" role="radiogroup">') + tg.map(function (k) {
         return '<button type="button" role="radio" aria-checked="' + (k === target) + '" class="' + (k === target ? 'on' : '') + '" data-t="' + k + '" title="' + esc(F.byK[k].name) + '"><var>' + F.byK[k].s + '</var></button>';
       }).join('') + '</div><span class="muted kp-tgname">' + esc(tv.name) + '</span></div>' +
         '<div class="kp-inputs">' + F.vars.filter(function (v) { return v.k !== target; }).map(function (v) {
@@ -576,37 +576,37 @@
         var siU = siLabel(v.dim);
         lines.push('<var>' + v.s + '</var> = ' + fmtNum(x, 8) + unitLabel(units[v.k]) + (units[v.k] !== siU ? ' = ' + fmtNum(si[v.k], 6) + unitLabel(siU) : ''));
       });
-      if (err.length) { out.innerHTML = '<p class="muted">Add meg: ' + err.map(function (v) { return '<var>' + v.s + '</var> (' + esc(v.name) + ')'; }).join(', ') + '. Tizedesvessző is jó, pl. 2,5 vagy 1,6·10^-19.</p>'; return; }
+      if (err.length) { out.innerHTML = S.t('<p class="muted">Add meg: ') + err.map(function (v) { return '<var>' + v.s + '</var> (' + esc(v.name) + ')'; }).join(', ') + S.t('. Tizedesvessző is jó, pl. 2,5 vagy 1,6·10^-19.</p>'); return; }
       var r;
-      try { r = K.solve(F, target, si); } catch (e) { out.innerHTML = '<p class="kp-bad">Hiba: ' + esc(e.message) + '</p>'; return; }
+      try { r = K.solve(F, target, si); } catch (e) { out.innerHTML = S.t('<p class="kp-bad">Hiba: ') + esc(e.message) + '</p>'; return; }
       var roots = r.roots.filter(function (x) { return isFinite(x); }).sort(function (a, b) { return a - b; });
       var siU = siLabel(tv.dim);
       var ru = resUnit || units[target] || tv.unit;
-      var st = '<ol class="kp-steps"><li><b>Adatok' + (lines.some(function (l) { return l.indexOf(' = ') !== l.lastIndexOf(' = '); }) ? ' (SI-alapegységre váltva)' : '') + ':</b><br>' + lines.join('<br>') + '</li>';
+      var st = S.t('<ol class="kp-steps"><li><b>Adatok') + (lines.some(function (l) { return l.indexOf(' = ') !== l.lastIndexOf(' = '); }) ? S.t(' (SI-alapegységre váltva)') : '') + ':</b><br>' + lines.join('<br>') + '</li>';
       if (r.how === 'num') {
-        st += '<li><b>Rendezés:</b> <var>' + tv.s + '</var> nem fejezhető ki egyszerűen, ezért a gép numerikusan keresi meg: addig próbálgat (felezéses módszerrel), amíg <span class="kp-f">' + headHtml(F) + '</span> teljesül.</li>';
+        st += S.t('<li><b>Rendezés:</b> <var>') + tv.s + S.t('</var> nem fejezhető ki egyszerűen, ezért a gép numerikusan keresi meg: addig próbálgat (felezéses módszerrel), amíg <span class="kp-f">') + headHtml(F) + S.t('</span> teljesül.</li>');
       } else {
-        st += '<li><b>Képlet' + (r.how === 'inv' ? ' (átrendezve)' : '') + ':</b> ' + r.asts.map(function (a) { return '<span class="kp-f"><var>' + tv.s + '</var> = ' + K.html(a, { sym: F.sym }) + '</span>'; }).join(' <span class="muted">vagy</span> ') + '</li>';
-        st += '<li><b>Behelyettesítés:</b> ' + r.asts.map(function (a) { var x = NaN; try { x = ev(a, si); } catch (e) { /* */ } return '<span class="kp-f"><var>' + tv.s + '</var> = ' + K.html(a, { sym: F.sym, vals: si }) + '</span> = ' + (isFinite(x) ? fmtNum(x, 6) + unitLabel(siU) : '<i>nincs valós érték</i>'); }).join('<br>') + '</li>';
+        st += S.t('<li><b>Képlet') + (r.how === 'inv' ? S.t(' (átrendezve)') : '') + ':</b> ' + r.asts.map(function (a) { return '<span class="kp-f"><var>' + tv.s + '</var> = ' + K.html(a, { sym: F.sym }) + '</span>'; }).join(S.t(' <span class="muted">vagy</span> ')) + '</li>';
+        st += S.t('<li><b>Behelyettesítés:</b> ') + r.asts.map(function (a) { var x = NaN; try { x = ev(a, si); } catch (e) { /* */ } return '<span class="kp-f"><var>' + tv.s + '</var> = ' + K.html(a, { sym: F.sym, vals: si }) + '</span> = ' + (isFinite(x) ? fmtNum(x, 6) + unitLabel(siU) : S.t('<i>nincs valós érték</i>')); }).join('<br>') + '</li>';
       }
       if (!roots.length) {
-        out.innerHTML = st + '</ol><p class="kp-bad">Ezekkel az adatokkal nincs (valós) megoldás. Nézd át a számokat és a mértékegységeket – például negatív szám nem lehet gyök alatt, a szinusz nem lehet 1-nél nagyobb.</p>';
+        out.innerHTML = st + S.t('</ol><p class="kp-bad">Ezekkel az adatokkal nincs (valós) megoldás. Nézd át a számokat és a mértékegységeket – például negatív szám nem lehet gyök alatt, a szinusz nem lehet 1-nél nagyobb.</p>');
         return;
       }
       if (r.how === 'num') {
         var chk = {}; Object.keys(si).forEach(function (k) { chk[k] = si[k]; }); chk[target] = roots[0];
-        st += '<li><b>Ellenőrzés:</b> visszahelyettesítve <var>' + F.sym[F.y] + '</var> = ' + fmtNum(ev(F.rhs, chk), 6) + unitLabel(siLabel(F.byK[F.y].dim)) + ' ✓</li>';
+        st += S.t('<li><b>Ellenőrzés:</b> visszahelyettesítve <var>') + F.sym[F.y] + '</var> = ' + fmtNum(ev(F.rhs, chk), 6) + unitLabel(siLabel(F.byK[F.y].dim)) + ' ✓</li>';
       }
       var resTxt = roots.map(function (x) {
         var v = K.fromSI(x, tv.dim, ru), s = fmtNum(v);
-        if (tv.int && Math.abs(v - Math.round(v)) > 1e-6) s += ' <small class="muted">(nem egész szám – a feladat szerint kerekíts)</small>';
+        if (tv.int && Math.abs(v - Math.round(v)) > 1e-6) s += S.t(' <small class="muted">(nem egész szám – a feladat szerint kerekíts)</small>');
         return s;
       });
-      if (ru !== siU || roots.length > 1) st += '<li><b>Eredmény' + (ru !== siU ? ' a választott mértékegységben' : '') + ':</b> <var>' + tv.s + '</var> = ' + resTxt.join(' vagy ') + unitLabel(ru) + '</li>';
+      if (ru !== siU || roots.length > 1) st += S.t('<li><b>Eredmény') + (ru !== siU ? S.t(' a választott mértékegységben') : '') + ':</b> <var>' + tv.s + '</var> = ' + resTxt.join(S.t(' vagy ')) + unitLabel(ru) + '</li>';
       vals[target] = fmtNum(K.fromSI(roots[0], tv.dim, ru), 6).replace(/ /g, ''); units[target] = ru;
-      out.innerHTML = '<div class="kp-answer"><span><var>' + tv.s + '</var> ' + (roots.length > 1 ? '=' : '≈') + ' <b>' + resTxt.join('</b> vagy <b>') + '</b></span> ' + unitSelect({ k: target, dim: tv.dim }, 'kp-ru', ru) + '</div>' +
-        (roots.length > 1 ? '<p class="muted">Több megoldás is van – a feladat szövege dönti el, melyik illik (pl. hegyes- vagy tompaszög).</p>' : '') +
-        '<details class="kp-det"' + (S.store.get('kepletek.steps', true) ? ' open' : '') + '><summary>Lépések</summary>' + st + '</ol></details>';
+      out.innerHTML = '<div class="kp-answer"><span><var>' + tv.s + '</var> ' + (roots.length > 1 ? '=' : '≈') + ' <b>' + resTxt.join(S.t('</b> vagy <b>')) + '</b></span> ' + unitSelect({ k: target, dim: tv.dim }, 'kp-ru', ru) + '</div>' +
+        (roots.length > 1 ? S.t('<p class="muted">Több megoldás is van – a feladat szövege dönti el, melyik illik (pl. hegyes- vagy tompaszög).</p>') : '') +
+        '<details class="kp-det"' + (S.store.get('kepletek.steps', true) ? ' open' : '') + S.t('><summary>Lépések</summary>') + st + '</ol></details>';
       var ds = out.querySelector('.kp-det'); ds.addEventListener('toggle', function () { S.store.set('kepletek.steps', ds.open); });
     }
     box.addEventListener('click', function (e) {
@@ -629,7 +629,7 @@
 
   function listCalc(main, F) {
     var box = main.querySelector('#kp-calc');
-    box.innerHTML = '<label class="kp-in kp-list"><span class="kp-nm">' + esc(F.li || 'Adatok (szóközzel, pontosvesszővel vagy új sorral elválasztva)') + '</span><textarea rows="4" id="kp-ta" spellcheck="false">' + esc(F.lx || '') + '</textarea></label><div class="kp-res" id="kp-res" aria-live="polite"></div>';
+    box.innerHTML = '<label class="kp-in kp-list"><span class="kp-nm">' + esc(F.li || S.t('Adatok (szóközzel, pontosvesszővel vagy új sorral elválasztva)')) + '</span><textarea rows="4" id="kp-ta" spellcheck="false">' + esc(F.lx || '') + '</textarea></label><div class="kp-res" id="kp-res" aria-live="polite"></div>';
     var ta = box.querySelector('#kp-ta');
     function go() {
       var out = box.querySelector('#kp-res'), r;
@@ -651,14 +651,14 @@
       '<div class="kp-layout"><div class="kp-main">' +
       '<div class="card kp-show"><div class="kp-big kp-f">' + headHtml(F) + '</div>' + (F.list ? '' : rearranged(F)) + '</div>' +
       '<section class="card pad kp-text">' +
-      (u ? (F.u ? '<p>' + S.inline(F.u) + '</p>' : '') + (F.e ? '<details><summary>🎒 Egyszerűen elmagyarázva</summary><p>' + S.inline(F.e) + '</p></details>' : '')
-        : (F.e ? '<p>' + S.inline(F.e) + '</p>' : '') + (F.u ? '<details><summary>🎓 Pontosabban (egyetemi szint, érvényesség)</summary><p>' + S.inline(F.u) + '</p></details>' : '')) +
-      '<p class="kp-ex"><b>Példa:</b> ' + exampleText(F) + '</p></section>' +
-      (F.vars && F.vars.length ? '<section class="card pad"><h2 class="kp-h2">Mit jelentenek a betűk?</h2>' + varTable(F) + '</section>' : '') +
-      (links.length ? '<section class="kp-links"><b>📚 Kapcsolódó tananyag:</b> ' + links.join(' ') + '</section>' : '') +
-      '</div><aside class="card pad kp-calcwrap"><h2 class="kp-h2">🧮 Kalkulátor</h2>' + (F.list ? '' : '<p class="muted kp-hint">Válaszd ki, mit keresel, és írd be a többit. A mértékegység a mezők mellett átváltható.</p>') + '<div id="kp-calc"></div></aside></div>' +
+      (u ? (F.u ? '<p>' + S.inline(F.u) + '</p>' : '') + (F.e ? S.t('<details><summary>🎒 Egyszerűen elmagyarázva</summary><p>') + S.inline(F.e) + '</p></details>' : '')
+        : (F.e ? '<p>' + S.inline(F.e) + '</p>' : '') + (F.u ? S.t('<details><summary>🎓 Pontosabban (egyetemi szint, érvényesség)</summary><p>') + S.inline(F.u) + '</p></details>' : '')) +
+      S.t('<p class="kp-ex"><b>Példa:</b> ') + exampleText(F) + '</p></section>' +
+      (F.vars && F.vars.length ? S.t('<section class="card pad"><h2 class="kp-h2">Mit jelentenek a betűk?</h2>') + varTable(F) + '</section>' : '') +
+      (links.length ? S.t('<section class="kp-links"><b>📚 Kapcsolódó tananyag:</b> ') + links.join(' ') + '</section>' : '') +
+      S.t('</div><aside class="card pad kp-calcwrap"><h2 class="kp-h2">🧮 Kalkulátor</h2>') + (F.list ? '' : S.t('<p class="muted kp-hint">Válaszd ki, mit keresel, és írd be a többit. A mértékegység a mezők mellett átváltható.</p>')) + '<div id="kp-calc"></div></aside></div>' +
       '<nav class="pager">' + (prev ? '<a class="btn" href="#/kepletek/' + prev.id + '">← ' + esc(prev.n) + '</a>' : '<span></span>') +
-      (next ? '<a class="btn" href="#/kepletek/' + next.id + '">' + esc(next.n) + ' →</a>' : '<a class="btn" href="#/kepletek">Vissza a gyűjteményhez</a>') + '</nav>';
+      (next ? '<a class="btn" href="#/kepletek/' + next.id + '">' + esc(next.n) + ' →</a>' : S.t('<a class="btn" href="#/kepletek">Vissza a gyűjteményhez</a>')) + '</nav>';
     bindStars(main.querySelector('.kp-head'));
     if (F.list) listCalc(main, F); else calcBox(main, F);
     return true;
@@ -674,11 +674,11 @@
           (c.subs || []).map(function (s) { var k = c.id + '/' + s[0]; var n = list.filter(function (F) { return F.c === k; }).length; return n ? '<label><input type="checkbox" data-sub="' + k + '"' + (sel.c.indexOf(c.id) >= 0 || sel.c.indexOf(k) >= 0 ? ' checked' : '') + '> ' + esc(s[1]) + ' <small class="muted">(' + n + ')</small></label>' : ''; }).join('') + '</fieldset>';
       }).join('');
     }
-    main.innerHTML = '<div class="kp-noprint">' + crumbs('<span>Nyomtatható képletlap</span>') + '<h1>🖨️ Nyomtatható képletlap</h1>' +
-      '<p class="lead">Jelöld be, mely témakörök kerüljenek a lapra, majd nyomtasd ki (vagy mentsd PDF-be a nyomtatási ablakban).</p>' +
-      '<div class="card pad kp-sheetopts">' + opts() + '<div class="kp-sheetbar"><label><input type="checkbox" id="kp-favonly"' + (sel.fav ? ' checked' : '') + '> csak a kedvenceim (★)</label>' +
-      '<label><input type="checkbox" id="kp-withvars"' + (sel.vars ? ' checked' : '') + '> változók jelentése is</label>' +
-      '<button type="button" class="btn primary" id="kp-print">🖨️ Nyomtatás</button></div></div></div><div id="kp-sheet" class="kp-sheet"></div>';
+    main.innerHTML = '<div class="kp-noprint">' + crumbs(S.t('<span>Nyomtatható képletlap</span>')) + S.t('<h1>🖨️ Nyomtatható képletlap</h1>') +
+      S.t('<p class="lead">Jelöld be, mely témakörök kerüljenek a lapra, majd nyomtasd ki (vagy mentsd PDF-be a nyomtatási ablakban).</p>') +
+      '<div class="card pad kp-sheetopts">' + opts() + '<div class="kp-sheetbar"><label><input type="checkbox" id="kp-favonly"' + (sel.fav ? ' checked' : '') + S.t('> csak a kedvenceim (★)</label>') +
+      '<label><input type="checkbox" id="kp-withvars"' + (sel.vars ? ' checked' : '') + S.t('> változók jelentése is</label>') +
+      S.t('<button type="button" class="btn primary" id="kp-print">🖨️ Nyomtatás</button></div></div></div><div id="kp-sheet" class="kp-sheet"></div>');
     function readSel() {
       var c = [];
       main.querySelectorAll('[data-sub]').forEach(function (x) { if (x.checked) c.push(x.dataset.sub); });
@@ -688,7 +688,7 @@
     function paint() {
       var fv = favs();
       var chosen = list.filter(function (F) { return (sel.c.indexOf(F.c) >= 0 || sel.c.indexOf(F.c.split('/')[0]) >= 0) && (!sel.fav || fv.indexOf(F.id) >= 0); });
-      var out = '<h2 class="kp-sheet-t">Képletlap <small>– MiTudi · ' + chosen.length + ' képlet</small></h2>', last = '';
+      var out = S.t('<h2 class="kp-sheet-t">Képletlap <small>– MiTudi · ') + chosen.length + S.t(' képlet</small></h2>'), last = '';
       chosen.forEach(function (F) {
         var cc = catOf(F), g = (cc.cat ? cc.cat.title : '') + (cc.sub ? ' · ' + cc.sub[1] : '');
         if (g !== last) { out += (last ? '</div>' : '') + '<h3>' + esc(g) + '</h3><div class="kp-sheet-g">'; last = g; }
@@ -696,7 +696,7 @@
           (sel.vars && F.vars.length ? '<small>' + F.vars.map(function (v) { var u0 = v.unit; return '<var>' + v.s + '</var>: ' + esc(v.name) + (u0 ? ' [' + esc(u0) + ']' : ''); }).join('; ') + '</small>' : '') + '</div>';
       });
       if (last) out += '</div>';
-      if (!chosen.length) out += '<p class="muted">Nincs kiválasztott képlet.</p>';
+      if (!chosen.length) out += S.t('<p class="muted">Nincs kiválasztott képlet.</p>');
       main.querySelector('#kp-sheet').innerHTML = out;
     }
     main.querySelector('.kp-sheetopts').addEventListener('change', function (e) {
@@ -711,7 +711,7 @@
   }
 
   S.addRoute('kepletek', {
-    title: 'Képletgyűjtemény', nav: '',
+    title: S.t('Képletgyűjtemény'), nav: '',
     page: function (main, rest, params) {
       if (!rest.length) return hub(main, params);
       if (rest[0] === 'lap') return sheet(main);

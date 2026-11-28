@@ -9,7 +9,13 @@
   var S = window.STUDIE;
   var state = 0, waiting = []; /* 0: nem indult, 1: folyamatban, 2: kész */
   S.lazyReady = false;
-  function items() { return [].slice.call(document.querySelectorAll('script[data-lazy]')); }
+  /* nyelvi csoportok (pl. data-lazy="en"): csak a választott nyelvé töltődik le (js/i18n.js) */
+  function items() {
+    return [].slice.call(document.querySelectorAll('script[data-lazy]')).filter(function (el) {
+      var g = el.getAttribute('data-lazy');
+      return !(S.isLangGroup && S.isLangGroup(g)) || g === S.lang;
+    });
+  }
   function finish() {
     state = 2; S.lazyReady = true;
     var w = waiting; waiting = [];

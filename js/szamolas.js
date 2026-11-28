@@ -15,9 +15,9 @@
     if (!ttsOk || !text) return;
     try {
       speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(String(text)); u.lang = 'hu-HU';
+      var u = new SpeechSynthesisUtterance(String(text)); u.lang = S.speechLang || 'hu-HU';
       u.rate = ((S.store.get('settings', {}) || {}).rate) || 0.95;
-      var v = speechSynthesis.getVoices().filter(function (x) { return /^hu/i.test(x.lang); })[0]; if (v) u.voice = v;
+      var v = speechSynthesis.getVoices().filter(function (x) { return (S.lang === 'en' ? /^en/i : /^hu/i).test(x.lang); })[0]; if (v) u.voice = v;
       speechSynthesis.speak(u);
     } catch (e) { /* nincs felolvasó */ }
   }
@@ -42,25 +42,25 @@
     document.body.appendChild(box);
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 1300);
   }
-  function praise() { return pick(['Szuper!', 'Ügyes vagy!', 'Így van!', 'Hibátlan!', 'Nagyszerű!', 'Telitalálat!', 'Bravó!', 'Ez az!']); }
+  function praise() { return pick([S.t('Szuper!'), S.t('Ügyes vagy!'), S.t('Így van!'), S.t('Hibátlan!'), S.t('Nagyszerű!'), S.t('Telitalálat!'), S.t('Bravó!'), 'Ez az!']); }
   S.kicsi = S.kicsi || {};
   S.kicsi.speak = speak; S.kicsi.hush = hush; S.kicsi.burst = burst; S.kicsi.ttsOk = ttsOk; S.kicsi.praise = praise;
   function autoRead() { return !!S.store.get('kicsi.felolvas', false); }
 
   function readBtn(id, text) { return ttsOk ? '<button type="button" class="kk-say" id="' + id + '" aria-label="Felolvasom">🔊</button>' : ''; }
   function crumbs(last, mid) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (mid ? '<a href="#/szamolas">Számolás játszva</a><span>›</span>' : '') + '<span>' + esc(last) + '</span></nav>';
+    return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (mid ? S.t('<a href="#/szamolas">Számolás játszva</a><span>›</span>') : '') + '<span>' + esc(last) + '</span></nav>';
   }
   function bestAll() { return S.store.get('szamolas.best', {}) || {}; }
   function settings() { return S.store.get('szamolas.beall', {}) || {}; }
   function saveSet(k, v) { var s = settings(); s[k] = v; S.store.set('szamolas.beall', s); }
 
   var GAMES = [
-    { id: 'szorzo', ico: '✖️', title: 'Szorzótábla', sub: 'Válaszd ki a sorokat, gyűjts csillagot, és próbáld ki a gyorsasági kört!', col: '#ff8a3d' },
-    { id: 'fejszamolas', ico: '➕', title: 'Fejszámolás-verseny', sub: 'Összeadás és kivonás 10-ig, 20-ig, 100-ig – minél gyorsabban!', col: '#2fb36d' },
-    { id: 'ora', ico: '🕒', title: 'Hány óra van?', sub: 'Olvasd le az órát, és állítsd be a mutatókat húzással!', col: '#3d7bff' },
-    { id: 'penz', ico: '🪙', title: 'Pénz számolása', sub: 'Forintérmék és bankjegyek: számold meg, fizess pontosan, mennyi a visszajáró?', col: '#d4a017' },
-    { id: 'tortek', ico: '🍕', title: 'Törtek pizzával', sub: 'Hány szelet? Melyik a nagyobb? Adjunk össze pizzaszeleteket!', col: '#e2453c' }
+    { id: 'szorzo', ico: '✖️', title: S.t('Szorzótábla'), sub: S.t('Válaszd ki a sorokat, gyűjts csillagot, és próbáld ki a gyorsasági kört!'), col: '#ff8a3d' },
+    { id: 'fejszamolas', ico: '➕', title: S.t('Fejszámolás-verseny'), sub: S.t('Összeadás és kivonás 10-ig, 20-ig, 100-ig – minél gyorsabban!'), col: '#2fb36d' },
+    { id: 'ora', ico: '🕒', title: S.t('Hány óra van?'), sub: S.t('Olvasd le az órát, és állítsd be a mutatókat húzással!'), col: '#3d7bff' },
+    { id: 'penz', ico: '🪙', title: S.t('Pénz számolása'), sub: S.t('Forintérmék és bankjegyek: számold meg, fizess pontosan, mennyi a visszajáró?'), col: '#d4a017' },
+    { id: 'tortek', ico: '🍕', title: S.t('Törtek pizzával'), sub: S.t('Hány szelet? Melyik a nagyobb? Adjunk össze pizzaszeleteket!'), col: '#e2453c' }
   ];
   function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
 
@@ -70,10 +70,10 @@
     hush();
     var st = { i: 0, c: 0, tot: 0, score: 0, t0: Date.now(), qT: 0, tries: 0, q: null, over: false, streak: 0 };
     var timer = null;
-    root.innerHTML = '<div class="kk-hud card"><div class="kk-hud-l"><b class="kk-pts" id="kk-pts">0</b><small>pont</small></div>' +
+    root.innerHTML = S.t('<div class="kk-hud card"><div class="kk-hud-l"><b class="kk-pts" id="kk-pts">0</b><small>pont</small></div>') +
       '<div class="kk-hud-m"><div class="kk-prog"><i id="kk-bar"></i></div><small id="kk-cnt"></small></div>' +
       '<div class="kk-hud-r"><span id="kk-stars" class="kk-starrow" aria-label="Csillagok"></span>' +
-      '<button type="button" class="btn sm" id="kk-quit">✖ Kilépek</button></div></div>' +
+      S.t('<button type="button" class="btn sm" id="kk-quit">✖ Kilépek</button></div></div>') +
       '<div class="kk-stage card" id="kk-stage"></div><div class="kk-fb" id="kk-fb" aria-live="polite"></div>';
     var stage = root.querySelector('#kk-stage'), fb = root.querySelector('#kk-fb');
     function alive() { return document.body.contains(root) && !st.over; }
@@ -81,7 +81,7 @@
       root.querySelector('#kk-pts').textContent = fmt(st.score);
       var p = cfg.time ? Math.max(0, 1 - (Date.now() - st.t0) / (cfg.time * 1000)) : st.i / cfg.n;
       root.querySelector('#kk-bar').style.width = Math.round(p * 100) + '%';
-      root.querySelector('#kk-cnt').textContent = cfg.time ? '⏱ ' + Math.max(0, Math.ceil(cfg.time - (Date.now() - st.t0) / 1000)) + ' mp' : (Math.min(st.i + 1, cfg.n)) + '. kérdés / ' + cfg.n;
+      root.querySelector('#kk-cnt').textContent = cfg.time ? '⏱ ' + Math.max(0, Math.ceil(cfg.time - (Date.now() - st.t0) / 1000)) + ' mp' : (Math.min(st.i + 1, cfg.n)) + S.t('. kérdés / ') + cfg.n;
       root.querySelector('#kk-stars').textContent = st.c > 12 ? '⭐ × ' + st.c : new Array(st.c + 1).join('⭐');
     }
     root.querySelector('#kk-quit').addEventListener('click', function () { st.over = true; clearInterval(timer); hush(); cfg.back(); });
@@ -94,7 +94,7 @@
         if (ok) {
           var first = st.tries === 0, pts = first ? 100 + bonus(Date.now() - st.qT) : 50;
           st.score += pts; st.tot++; if (first) { st.c++; st.streak++; } else st.streak = 0;
-          fb.className = 'kk-fb ok'; fb.innerHTML = '<b>' + praise() + '</b> +' + pts + ' pont' + (st.streak >= 3 ? ' · 🔥 ' + st.streak + ' egymás után!' : '');
+          fb.className = 'kk-fb ok'; fb.innerHTML = '<b>' + praise() + '</b> +' + pts + S.t(' pont') + (st.streak >= 3 ? ' · 🔥 ' + st.streak + S.t(' egymás után!') : '');
           burst(anchor || stage);
           hud(); st.i++;
           setTimeout(function () { if (alive()) next(); }, 1100);
@@ -103,13 +103,13 @@
         st.streak = 0;
         if (st.tries === 0 && cfg.retry !== false) {
           st.tries++;
-          fb.className = 'kk-fb try'; fb.innerHTML = '<b>Majdnem!</b> Próbáld újra! 💪';
+          fb.className = 'kk-fb try'; fb.innerHTML = S.t('<b>Majdnem!</b> Próbáld újra! 💪');
           stage.classList.remove('kk-shake'); void stage.offsetWidth; stage.classList.add('kk-shake');
           return 'retry';
         }
         st.tot++; st.i++; hud();
-        fb.className = 'kk-fb no'; fb.innerHTML = 'A helyes válasz: <b>' + right + '</b>. Semmi baj, a következő sikerülni fog! ' +
-          '<button type="button" class="btn primary kk-next" id="kk-next">Tovább ➜</button>';
+        fb.className = 'kk-fb no'; fb.innerHTML = S.t('A helyes válasz: <b>') + right + S.t('</b>. Semmi baj, a következő sikerülni fog! ') +
+          S.t('<button type="button" class="btn primary kk-next" id="kk-next">Tovább ➜</button>');
         var nb = fb.querySelector('#kk-next'); nb.focus();
         nb.addEventListener('click', function () { if (alive()) next(); });
         if (cfg.time) setTimeout(function () { if (alive() && fb.querySelector('#kk-next')) next(); }, 1500);
@@ -143,20 +143,20 @@
       if (cfg.onEnd) cfg.onEnd(st);
       if (S.classEvent && st.tot > 0) {
         S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'szamolas-' + cfg.game, subject: 'kicsiknek', topic: 'szamolas-' + cfg.game,
-          sn: '🧸 Kicsiknek', tn: '🧮 ' + cfg.label, score: st.score, correct: st.c, total: st.tot, ms: ms, stars: stars, mode: cfg.key,
-          label: '🧮 Számolás játszva – ' + cfg.label, href: '#/szamolas/' + cfg.game });
+          sn: S.t('🧸 Kicsiknek'), tn: '🧮 ' + cfg.label, score: st.score, correct: st.c, total: st.tot, ms: ms, stars: stars, mode: cfg.key,
+          label: S.t('🧮 Számolás játszva – ') + cfg.label, href: '#/szamolas/' + cfg.game });
       }
-      var msg = stars === 3 ? 'Fantasztikus voltál!' : stars === 2 ? 'Nagyon ügyes!' : stars === 1 ? 'Szép munka! Gyakorolj még, és több csillagod lesz!' : 'Jó kezdés! Próbáld újra, minden körrel ügyesebb leszel!';
+      var msg = stars === 3 ? S.t('Fantasztikus voltál!') : stars === 2 ? S.t('Nagyon ügyes!') : stars === 1 ? S.t('Szép munka! Gyakorolj még, és több csillagod lesz!') : S.t('Jó kezdés! Próbáld újra, minden körrel ügyesebb leszel!');
       stage.innerHTML = '<div class="kk-end">' + (stars === 3 && S.kabala ? '<div class="mt-kabala-c">' + S.kabala('unnepel', 88) + '</div>' : '') + '<div class="kk-bigstars">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= stars ? 'on' : '') + '" style="animation-delay:' + (k * 220) + 'ms">★</span>'; }).join('') + '</div>' +
         '<h2>' + msg + '</h2>' +
-        '<p class="kk-endpts"><b>' + fmt(st.score) + '</b> pont</p>' +
-        '<p class="muted">' + st.c + ' jó válasz elsőre' + (cfg.time ? ' ' + cfg.time + ' másodperc alatt' : ' / ' + cfg.n) + ' · ' + Math.round(ms / 1000) + ' mp' + '</p>' +
-        (rec && st.tot > 0 ? '<p class="kk-rec">🏆 Új rekord!' + (old ? ' (az eddigi: ' + fmt(old.s) + ')' : '') + '</p>' : (old ? '<p class="muted">A rekordod: ' + fmt(old.s) + ' pont</p>' : '')) +
-        '<p class="kk-endbtns"><button type="button" class="btn primary kk-big" id="kk-again">🔁 Még egyszer!</button> <button type="button" class="btn kk-big" id="kk-back">⬅ Vissza</button></p></div>';
+        '<p class="kk-endpts"><b>' + fmt(st.score) + S.t('</b> pont</p>') +
+        '<p class="muted">' + st.c + S.t(' jó válasz elsőre') + (cfg.time ? ' ' + cfg.time + S.t(' másodperc alatt') : ' / ' + cfg.n) + ' · ' + Math.round(ms / 1000) + ' mp' + '</p>' +
+        (rec && st.tot > 0 ? S.t('<p class="kk-rec">🏆 Új rekord!') + (old ? S.t(' (az eddigi: ') + fmt(old.s) + ')' : '') + '</p>' : (old ? S.t('<p class="muted">A rekordod: ') + fmt(old.s) + S.t(' pont</p>') : '')) +
+        S.t('<p class="kk-endbtns"><button type="button" class="btn primary kk-big" id="kk-again">🔁 Még egyszer!</button> <button type="button" class="btn kk-big" id="kk-back">⬅ Vissza</button></p></div>');
       fb.className = 'kk-fb'; fb.innerHTML = '';
       root.querySelector('#kk-bar').style.width = '100%';
       if (stars) setTimeout(function () { burst(stage.querySelector('.kk-bigstars'), ['⭐', '🌟', '🎉', '🏆', '✨']); }, 500);
-      if (autoRead()) speak(msg + ' ' + st.score + ' pontot szereztél.');
+      if (autoRead()) speak(msg + ' ' + st.score + S.t(' pontot szereztél.'));
       stage.querySelector('#kk-again').addEventListener('click', function () { again(); });
       stage.querySelector('#kk-back').addEventListener('click', function () { cfg.back(); });
     }
@@ -191,7 +191,7 @@
     var box = document.createElement('div'); box.className = 'kk-padwrap';
     box.innerHTML = '<div class="kk-input" id="kk-in" aria-live="polite">?</div><div class="kk-pad">' +
       [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button type="button" data-d="' + d + '">' + d + '</button>'; }).join('') +
-      '<button type="button" data-d="del" class="del" aria-label="Törlés">⌫</button><button type="button" data-d="0">0</button><button type="button" data-d="ok" class="ok">OK</button></div>';
+      S.t('<button type="button" data-d="del" class="del" aria-label="Törlés">⌫</button><button type="button" data-d="0">0</button><button type="button" data-d="ok" class="ok">OK</button></div>');
     stage.appendChild(box);
     var val = '', inp = box.querySelector('#kk-in'), done = false;
     function show() { inp.textContent = val || '?'; inp.classList.toggle('empty', !val); }
@@ -227,7 +227,7 @@
       cb(b.dataset.v);
     });
   }
-  function bestLine(key) { var b = bestAll()[key]; return b ? '🏆 Rekord: <b>' + fmt(b.s) + '</b> pont ' + new Array((b.st || 0) + 1).join('⭐') : 'Még nincs rekordod – legyél az első!'; }
+  function bestLine(key) { var b = bestAll()[key]; return b ? S.t('🏆 Rekord: <b>') + fmt(b.s) + S.t('</b> pont ') + new Array((b.st || 0) + 1).join('⭐') : S.t('Még nincs rekordod – legyél az első!'); }
   function shell(main, g, inner) {
     main.innerHTML = crumbs(g.title, true) + '<div class="kk-page" style="--kk:' + g.col + '"><h1 class="kk-h1"><span>' + g.ico + '</span> ' + esc(g.title) + '</h1><div id="kk-root">' + inner + '</div></div>';
     return main.querySelector('#kk-root');
@@ -241,14 +241,14 @@
   function pageSzorzo(main) {
     var g = gameById('szorzo'), set = settings(), rows = set.rows || [2, 5, 10], mode = set.szmode || 'gyak';
     function setup() {
-      var root = shell(main, g, '<div class="card kk-setup"><h2>1. Melyik sorokat gyakorlod?</h2>' +
+      var root = shell(main, g, S.t('<div class="card kk-setup"><h2>1. Melyik sorokat gyakorlod?</h2>') +
         '<div class="kk-rows" id="kk-rows">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (r) {
           var s = rowStars(r);
           return '<button type="button" class="kk-row' + (rows.indexOf(r) >= 0 ? ' on' : '') + '" data-r="' + r + '"><b>' + r + '-es</b><small>' + (s ? new Array(s + 1).join('⭐') : '☆') + '</small></button>'; }).join('') + '</div>' +
-        '<p class="kk-mini"><button type="button" class="btn sm" id="kk-allr">Mind</button> <button type="button" class="btn sm" id="kk-easy">Könnyűk (2, 5, 10)</button></p>' +
-        '<h2>2. Milyen kör legyen?</h2>' + seg('kk-mode', [['gyak', '🐢 Gyakorló kör (10 kérdés)'], ['gyors', '⚡ Gyorsasági kör (60 mp)']], mode) +
-        '<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Indulhat!</button></p>' +
-        '<p class="muted">Minden sor csillagot gyűjt: 1 ⭐ 5 jó válasz után, 2 ⭐ 15 után, 3 ⭐ 30 jó válasz után (ha jól megy).</p></div>');
+        S.t('<p class="kk-mini"><button type="button" class="btn sm" id="kk-allr">Mind</button> <button type="button" class="btn sm" id="kk-easy">Könnyűk (2, 5, 10)</button></p>') +
+        S.t('<h2>2. Milyen kör legyen?</h2>') + seg('kk-mode', [['gyak', S.t('🐢 Gyakorló kör (10 kérdés)')], ['gyors', S.t('⚡ Gyorsasági kör (60 mp)')]], mode) +
+        S.t('<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Indulhat!</button></p>') +
+        S.t('<p class="muted">Minden sor csillagot gyűjt: 1 ⭐ 5 jó válasz után, 2 ⭐ 15 után, 3 ⭐ 30 jó válasz után (ha jól megy).</p></div>'));
       function key() { return 'szorzo-' + mode; }
       function upd() { root.querySelector('#kk-bestl').innerHTML = bestLine(key()); root.querySelector('#kk-go').disabled = !rows.length; }
       root.querySelector('#kk-rows').addEventListener('click', function (e) {
@@ -268,7 +268,7 @@
       var root = shell(main, g, ''), last = '';
       var rowAcc = {};
       play(root, {
-        game: 'szorzo', key: 'szorzo-' + mode, label: 'Szorzótábla (' + (mode === 'gyors' ? 'gyorsasági kör' : 'gyakorló kör') + ')',
+        game: 'szorzo', key: 'szorzo-' + mode, label: S.t('Szorzótábla (') + (mode === 'gyors' ? S.t('gyorsasági kör') : S.t('gyakorló kör')) + ')',
         n: mode === 'gyors' ? 0 : 10, time: mode === 'gyors' ? 60 : 0, retry: mode !== 'gyors', fast: [3000, 5000, 8000],
         make: function () {
           var a, b, k = 0;
@@ -276,16 +276,16 @@
           last = a + 'x' + b;
           return { a: a, b: b, r: a * b, row: rows.indexOf(a) >= 0 ? a : b };
         },
-        say: function (q) { return q.a + '-szor ' + q.b + ', az mennyi?'; },
+        say: function (q) { return q.a + S.t('-szor ') + q.b + S.t(', az mennyi?'); },
         render: function (q, stage, api) {
           stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.a + ' × ' + q.b + ' = ?</span>' + readBtn('kk-s') + '</div>' +
-            (mode !== 'gyors' ? '<p class="kk-hintp"><button type="button" class="btn sm" id="kk-hint">🔍 Mutasd pöttyökkel</button></p><div id="kk-dots"></div>' : '');
+            (mode !== 'gyors' ? S.t('<p class="kk-hintp"><button type="button" class="btn sm" id="kk-hint">🔍 Mutasd pöttyökkel</button></p><div id="kk-dots"></div>') : '');
           var hb = stage.querySelector('#kk-hint');
           if (hb) hb.addEventListener('click', function () {
             hb.disabled = true;
             var h = '<div class="kk-dots" style="grid-template-columns:repeat(' + q.b + ',auto)">';
             for (var i = 0; i < q.a * q.b; i++) h += '<i class="' + (Math.floor(i / q.b) % 2 ? 'b' : '') + '"></i>';
-            stage.querySelector('#kk-dots').innerHTML = h + '</div><p class="muted kk-c">' + q.a + ' sor, mindegyikben ' + q.b + ' pötty.</p>';
+            stage.querySelector('#kk-dots').innerHTML = h + '</div><p class="muted kk-c">' + q.a + ' sor, mindegyikben ' + q.b + S.t(' pötty.</p>');
           });
           var c = [q.a * (q.b + 1), q.a * (q.b - 1), (q.a + 1) * q.b, (q.a - 1) * q.b, q.r + 1, q.r - 1, q.r + 10, q.r - 10, q.a + q.b].filter(function (x) { return x > 0 && x !== q.r; });
           var orig = api.answer;
@@ -308,14 +308,14 @@
   }
 
   /* ================= (b) fejszámolás ================= */
-  var FL = [['10', '🌱 10-ig'], ['20', '🌿 20-ig'], ['100k', '🌳 100-ig kerek tízesekkel'], ['100', '🏔️ 100-ig']];
+  var FL = [['10', '🌱 10-ig'], ['20', '🌿 20-ig'], ['100k', S.t('🌳 100-ig kerek tízesekkel')], ['100', '🏔️ 100-ig']];
   function pageFej(main) {
     var g = gameById('fejszamolas'), set = settings(), lv = set.fl || '10', op = set.fop || 'mix';
     function setup() {
-      var root = shell(main, g, '<div class="card kk-setup"><h2>1. Válassz szintet!</h2>' + seg('kk-lv', FL, lv) +
-        '<h2>2. Mit számolunk?</h2>' + seg('kk-op', [['+', '➕ Összeadás'], ['-', '➖ Kivonás'], ['mix', '🔀 Vegyesen']], op) +
+      var root = shell(main, g, S.t('<div class="card kk-setup"><h2>1. Válassz szintet!</h2>') + seg('kk-lv', FL, lv) +
+        S.t('<h2>2. Mit számolunk?</h2>') + seg('kk-op', [['+', S.t('➕ Összeadás')], ['-', S.t('➖ Kivonás')], ['mix', '🔀 Vegyesen']], op) +
         '<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Rajt!</button></p>' +
-        '<p class="muted">10 feladat. Írd be a választ a nagy gombokkal (vagy a billentyűzettel), és nyomd meg az OK-t. Minél gyorsabb vagy, annál több bónuszpont jár!</p></div>');
+        S.t('<p class="muted">10 feladat. Írd be a választ a nagy gombokkal (vagy a billentyűzettel), és nyomd meg az OK-t. Minél gyorsabb vagy, annál több bónuszpont jár!</p></div>'));
       function upd() { root.querySelector('#kk-bestl').innerHTML = bestLine('fej-' + lv + '-' + op); }
       bindSeg(root, 'kk-lv', function (v) { lv = v; saveSet('fl', v); upd(); });
       bindSeg(root, 'kk-op', function (v) { op = v; saveSet('fop', v); upd(); });
@@ -335,10 +335,10 @@
     function start() {
       var root = shell(main, g, ''), big = lv === '100' || lv === '100k';
       play(root, {
-        game: 'fejszamolas', key: 'fej-' + lv + '-' + op, label: 'Fejszámolás ' + (FL.filter(function (x) { return x[0] === lv; })[0][1].replace(/^\S+\s/, '')),
+        game: 'fejszamolas', key: 'fej-' + lv + '-' + op, label: S.t('Fejszámolás ') + (FL.filter(function (x) { return x[0] === lv; })[0][1].replace(/^\S+\s/, '')),
         n: 10, fast: big ? [6000, 12000, 20000] : [3000, 6000, 10000],
         make: makeQ,
-        say: function (q) { return q.a + (q.o === '+' ? ' meg ' : ' mínusz ') + q.b + ', az mennyi?'; },
+        say: function (q) { return q.a + (q.o === '+' ? S.t(' meg ') : S.t(' mínusz ')) + q.b + S.t(', az mennyi?'); },
         render: function (q, stage, api) {
           stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.a + ' ' + (q.o === '+' ? '+' : '−') + ' ' + q.b + ' = ?</span>' + readBtn('kk-s') + '</div>';
           numpad(stage, q.r, api, 3);
@@ -350,19 +350,19 @@
   }
 
   /* ================= (c) óra ================= */
-  var HW = ['tizenkettő', 'egy', 'kettő', 'három', 'négy', 'öt', 'hat', 'hét', 'nyolc', 'kilenc', 'tíz', 'tizenegy', 'tizenkettő'];
+  var HW = [S.t('tizenkettő'), 'egy', S.t('kettő'), S.t('három'), S.t('négy'), S.t('öt'), 'hat', S.t('hét'), 'nyolc', 'kilenc', S.t('tíz'), 'tizenegy', S.t('tizenkettő')];
   function nx(h) { return h % 12 + 1; }
   function hword(h) { return HW[h % 12 === 0 ? 12 : h % 12]; }
   function phrase(h, m) {
-    if (m === 0) return hword(h) + ' óra';
+    if (m === 0) return hword(h) + S.t(' óra');
     if (m === 15) return 'negyed ' + hword(nx(h));
-    if (m === 30) return 'fél ' + hword(nx(h));
-    if (m === 45) return 'háromnegyed ' + hword(nx(h));
-    return hword(h) + ' óra ' + m + ' perc';
+    if (m === 30) return S.t('fél ') + hword(nx(h));
+    if (m === 45) return S.t('háromnegyed ') + hword(nx(h));
+    return hword(h) + S.t(' óra ') + m + S.t(' perc');
   }
   function digital(h, m) { return h + ':' + (m < 10 ? '0' : '') + m; }
   function clockSvg(h, m, live) {
-    var t = '<svg class="kk-clock' + (live ? ' live' : '') + '" viewBox="0 0 200 200" role="img" aria-label="Analóg óra">' +
+    var t = '<svg class="kk-clock' + (live ? ' live' : '') + S.t('" viewBox="0 0 200 200" role="img" aria-label="Analóg óra">') +
       '<circle cx="100" cy="100" r="94" class="kk-cl-rim"/><circle cx="100" cy="100" r="86" class="kk-cl-face"/>';
     for (var i = 0; i < 60; i++) {
       var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 80 : 74, x1 = 100 + Math.sin(a) * r1, y1 = 100 - Math.cos(a) * r1, x2 = 100 + Math.sin(a) * 84, y2 = 100 - Math.cos(a) * 84;
@@ -374,19 +374,19 @@
       '<circle cx="100" cy="100" r="6" class="kk-cl-pin"/></svg>';
     return t;
   }
-  var OL = [['60', '🕐 Egész órák'], ['30', '🕧 Fél órák is'], ['15', '🕒 Negyedórák is'], ['5', '⏱ 5 percenként']];
+  var OL = [['60', S.t('🕐 Egész órák')], ['30', S.t('🕧 Fél órák is')], ['15', S.t('🕒 Negyedórák is')], ['5', S.t('⏱ 5 percenként')]];
   function randTime(step) { return { h: rnd(1, 12), m: rnd(0, 60 / step - 1) * step }; }
   function pageOra(main) {
     var g = gameById('ora'), set = settings(), step = +(set.ostep || 30), mode = set.omode || 'olvas';
     function setup() {
-      var root = shell(main, g, '<div class="card kk-setup"><div class="kk-setup-split"><div><h2>1. Milyen játék legyen?</h2>' +
-        seg('kk-mode', [['olvas', '👀 Hány óra van?'], ['allit', '✋ Állítsd be a mutatókat!']], mode) +
-        '<h2>2. Milyen nehéz legyen?</h2>' + seg('kk-lv', OL, step) +
-        '<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Kezdjük!</button></p></div>' +
-        '<div class="kk-cl-help">' + clockSvg(3, 30) + '<ul><li><b class="kk-red">Kis mutató</b> = az óra</li><li><b class="kk-blue">Nagy mutató</b> = a perc</li>' +
-        '<li>Ha a nagy mutató a <b>12</b>-n áll: egész óra (pl. <i>három óra</i>).</li><li>A <b>3</b>-on: <i>negyed</i> (3:15 = negyed négy)</li>' +
-        '<li>A <b>6</b>-on: <i>fél</i> (3:30 = fél négy)</li><li>A <b>9</b>-en: <i>háromnegyed</i> (3:45 = háromnegyed négy)</li></ul>' +
-        '<p class="muted">A képen: 3:30, vagyis fél négy. A kis mutató félúton van a 3 és a 4 között.</p></div></div></div>');
+      var root = shell(main, g, S.t('<div class="card kk-setup"><div class="kk-setup-split"><div><h2>1. Milyen játék legyen?</h2>') +
+        seg('kk-mode', [['olvas', S.t('👀 Hány óra van?')], ['allit', S.t('✋ Állítsd be a mutatókat!')]], mode) +
+        S.t('<h2>2. Milyen nehéz legyen?</h2>') + seg('kk-lv', OL, step) +
+        S.t('<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Kezdjük!</button></p></div>') +
+        '<div class="kk-cl-help">' + clockSvg(3, 30) + S.t('<ul><li><b class="kk-red">Kis mutató</b> = az óra</li><li><b class="kk-blue">Nagy mutató</b> = a perc</li>') +
+        S.t('<li>Ha a nagy mutató a <b>12</b>-n áll: egész óra (pl. <i>három óra</i>).</li><li>A <b>3</b>-on: <i>negyed</i> (3:15 = negyed négy)</li>') +
+        S.t('<li>A <b>6</b>-on: <i>fél</i> (3:30 = fél négy)</li><li>A <b>9</b>-en: <i>háromnegyed</i> (3:45 = háromnegyed négy)</li></ul>') +
+        S.t('<p class="muted">A képen: 3:30, vagyis fél négy. A kis mutató félúton van a 3 és a 4 között.</p></div></div></div>'));
       function upd() { root.querySelector('#kk-bestl').innerHTML = bestLine('ora-' + mode + '-' + step); }
       bindSeg(root, 'kk-mode', function (v) { mode = v; saveSet('omode', v); upd(); });
       bindSeg(root, 'kk-lv', function (v) { step = +v; saveSet('ostep', step); upd(); });
@@ -396,13 +396,13 @@
     function start() {
       var root = shell(main, g, ''), last = '';
       play(root, {
-        game: 'ora', key: 'ora-' + mode + '-' + step, label: (mode === 'olvas' ? 'Óra leolvasása' : 'Mutatók beállítása') + ' (' + OL.filter(function (x) { return +x[0] === step; })[0][1].replace(/^\S+\s/, '') + ')',
+        game: 'ora', key: 'ora-' + mode + '-' + step, label: (mode === 'olvas' ? S.t('Óra leolvasása') : S.t('Mutatók beállítása')) + ' (' + OL.filter(function (x) { return +x[0] === step; })[0][1].replace(/^\S+\s/, '') + ')',
         n: 10, fast: mode === 'olvas' ? [4000, 8000, 12000] : [6000, 12000, 20000],
         make: function () { var t, k = 0; do { t = randTime(step); k++; } while (digital(t.h, t.m) === last && k < 20); last = digital(t.h, t.m); return t; },
-        say: function (q) { return mode === 'olvas' ? 'Hány óra van?' : 'Állítsd be az órát: ' + phrase(q.h, q.m) + '!'; },
+        say: function (q) { return mode === 'olvas' ? S.t('Hány óra van?') : S.t('Állítsd be az órát: ') + phrase(q.h, q.m) + '!'; },
         render: function (q, stage, api) {
           if (mode === 'olvas') {
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">Hány óra van?</span>' + readBtn('kk-s') + '</div><div class="kk-clockbox">' + clockSvg(q.h, q.m) + '</div>';
+            stage.innerHTML = S.t('<div class="kk-qline"><span class="kk-big-q">Hány óra van?</span>') + readBtn('kk-s') + '</div><div class="kk-clockbox">' + clockSvg(q.h, q.m) + '</div>';
             var c = [digital(nx(q.h), q.m), digital(q.h === 1 ? 12 : q.h - 1, q.m)];
             if (q.m % 60 && (q.m / 5) % 12) { var sh = q.m / 5, sm = (q.h % 12) * 5; if (sh >= 1 && sh <= 12 && sm % step === 0) c.push(digital(sh, sm)); }
             if (step < 60) c.push(digital(q.h, (q.m + step) % 60), digital(q.h, (q.m + 60 - step) % 60));
@@ -411,18 +411,18 @@
             choices(stage, uniqOpts(digital(q.h, q.m), c, 4), digital(q.h, q.m), api, fmtT);
           } else {
             var cur = { h: 12, m: 0 }, done = false;
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">Állítsd be: ' + phrase(q.h, q.m) + '!</span>' + readBtn('kk-s') + '</div>' +
-              '<p class="muted kk-c">(' + digital(q.h, q.m) + ') Húzd a mutatókat az ujjaddal vagy az egérrel – vagy használd a gombokat.</p>' +
+            stage.innerHTML = S.t('<div class="kk-qline"><span class="kk-big-q">Állítsd be: ') + phrase(q.h, q.m) + '!</span>' + readBtn('kk-s') + '</div>' +
+              '<p class="muted kk-c">(' + digital(q.h, q.m) + S.t(') Húzd a mutatókat az ujjaddal vagy az egérrel – vagy használd a gombokat.</p>') +
               '<div class="kk-clockbox">' + clockSvg(cur.h, cur.m, true) + '</div>' +
-              '<div class="kk-handbtns"><span><b class="kk-red">Kis mutató</b> <button type="button" class="btn" data-a="h-">◀</button><button type="button" class="btn" data-a="h+">▶</button></span>' +
-              '<span><b class="kk-blue">Nagy mutató</b> <button type="button" class="btn" data-a="m-">◀</button><button type="button" class="btn" data-a="m+">▶</button></span></div>' +
-              '<p class="kk-c"><span class="kk-now" id="kk-now"></span></p><p class="kk-c"><button type="button" class="btn primary kk-big" id="kk-check">✔ Kész, ellenőrizd!</button></p>';
+              S.t('<div class="kk-handbtns"><span><b class="kk-red">Kis mutató</b> <button type="button" class="btn" data-a="h-">◀</button><button type="button" class="btn" data-a="h+">▶</button></span>') +
+              S.t('<span><b class="kk-blue">Nagy mutató</b> <button type="button" class="btn" data-a="m-">◀</button><button type="button" class="btn" data-a="m+">▶</button></span></div>') +
+              S.t('<p class="kk-c"><span class="kk-now" id="kk-now"></span></p><p class="kk-c"><button type="button" class="btn primary kk-big" id="kk-check">✔ Kész, ellenőrizd!</button></p>');
             var svg = stage.querySelector('svg'), hh = svg.querySelector('.kk-hand-h'), mh = svg.querySelector('.kk-hand-m'), drag = null;
             var ms = step === 5 ? 5 : 15;
             function draw() {
               hh.setAttribute('transform', 'rotate(' + ((cur.h % 12) * 30 + cur.m * 0.5) + ' 100 100)');
               mh.setAttribute('transform', 'rotate(' + (cur.m * 6) + ' 100 100)');
-              stage.querySelector('#kk-now').textContent = 'Most ezt mutatja: ' + digital(cur.h, cur.m);
+              stage.querySelector('#kk-now').textContent = S.t('Most ezt mutatja: ') + digital(cur.h, cur.m);
             }
             function ang(e) {
               var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 200 - 100, y = (e.clientY - r.top) / r.height * 200 - 100;
@@ -460,8 +460,8 @@
                 done = true; this.disabled = true;
                 if (!ok) { cur = { h: q.h, m: q.m }; draw(); svg.classList.add('shown'); }
               } else {
-                var hint = cur.m !== q.m ? 'Nézd meg a nagy mutatót (perc)!' : 'A nagy mutató jó! Most a kis mutatót (óra) nézd meg!';
-                if (cur.m === q.m && q.m >= 30 && cur.h === nx(q.h)) hint = 'Vigyázz: „' + phrase(q.h, q.m) + '” még ' + hword(q.h) + ' óra után van, a kis mutató a ' + q.h + ' és a ' + nx(q.h) + ' között áll!';
+                var hint = cur.m !== q.m ? S.t('Nézd meg a nagy mutatót (perc)!') : S.t('A nagy mutató jó! Most a kis mutatót (óra) nézd meg!');
+                if (cur.m === q.m && q.m >= 30 && cur.h === nx(q.h)) hint = S.t('Vigyázz: „') + phrase(q.h, q.m) + S.t('” még ') + hword(q.h) + S.t(' óra után van, a kis mutató a ') + q.h + S.t(' és a ') + nx(q.h) + S.t(' között áll!');
                 var fb = document.getElementById('kk-fb'); if (fb) fb.innerHTML += ' <small>' + esc(hint) + '</small>';
               }
             });
@@ -481,7 +481,7 @@
     var fill = gold ? 'url(#kkg)' : 'url(#kks)', inner = '';
     if (v === 100) inner = '<circle cx="30" cy="30" r="' + (r - 7) + '" fill="url(#kkg)"/>';
     if (v === 200) { fill = 'url(#kkg)'; inner = '<circle cx="30" cy="30" r="' + (r - 7) + '" fill="url(#kks)"/>'; }
-    return '<svg class="kk-coin" width="' + Math.round(s * r / 26) + '" height="' + Math.round(s * r / 26) + '" viewBox="' + (30 - r - 1) + ' ' + (30 - r - 1) + ' ' + (2 * r + 2) + ' ' + (2 * r + 2) + '" aria-label="' + v + ' forintos érme">' +
+    return '<svg class="kk-coin" width="' + Math.round(s * r / 26) + '" height="' + Math.round(s * r / 26) + '" viewBox="' + (30 - r - 1) + ' ' + (30 - r - 1) + ' ' + (2 * r + 2) + ' ' + (2 * r + 2) + '" aria-label="' + v + S.t(' forintos érme">') +
       '<defs><radialGradient id="kkg" cx="35%" cy="30%"><stop offset="0" stop-color="#fff3b0"/><stop offset=".6" stop-color="#e2b93b"/><stop offset="1" stop-color="#a87b12"/></radialGradient>' +
       '<radialGradient id="kks" cx="35%" cy="30%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#c4cad3"/><stop offset="1" stop-color="#858d99"/></radialGradient></defs>' +
       '<circle cx="30" cy="30" r="' + r + '" fill="' + fill + '" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/>' + inner +
@@ -497,9 +497,9 @@
       '<text x="12" y="27" font-size="17" font-weight="800" fill="' + c[0] + '">' + v + '</text><text x="12" y="44" font-size="9" font-weight="700" fill="' + c[0] + '">FORINT</text></svg>';
   }
   function moneySvg(v) { return v >= 500 ? noteSvg(v) : coinSvg(v); }
-  var PL = { 1: { max: 100, d: [5, 10, 20, 50, 100], pay: [100], items: [['🍬', 'cukorka'], ['🧽', 'radír'], ['🥨', 'perec'], ['🌟', 'matrica'], ['🥖', 'kifli']] },
-    2: { max: 1000, d: [5, 10, 20, 50, 100, 200, 500, 1000], pay: [500, 1000], items: [['🍦', 'fagyi'], ['✏️', 'színes ceruza'], ['🧃', 'gyümölcslé'], ['🎈', 'lufi'], ['📒', 'füzet'], ['🍎', 'alma']] },
-    3: { max: 5000, d: [10, 20, 50, 100, 200, 500, 1000, 2000, 5000], pay: [2000, 5000], items: [['⚽', 'labda'], ['📚', 'mesekönyv'], ['🧸', 'plüssmaci'], ['🎲', 'társasjáték'], ['🪁', 'sárkány']] } };
+  var PL = { 1: { max: 100, d: [5, 10, 20, 50, 100], pay: [100], items: [['🍬', 'cukorka'], ['🧽', S.t('radír')], ['🥨', 'perec'], ['🌟', 'matrica'], ['🥖', 'kifli']] },
+    2: { max: 1000, d: [5, 10, 20, 50, 100, 200, 500, 1000], pay: [500, 1000], items: [['🍦', 'fagyi'], ['✏️', S.t('színes ceruza')], ['🧃', S.t('gyümölcslé')], ['🎈', 'lufi'], ['📒', S.t('füzet')], ['🍎', 'alma']] },
+    3: { max: 5000, d: [10, 20, 50, 100, 200, 500, 1000, 2000, 5000], pay: [2000, 5000], items: [['⚽', 'labda'], ['📚', S.t('mesekönyv')], ['🧸', S.t('plüssmaci')], ['🎲', S.t('társasjáték')], ['🪁', S.t('sárkány')]] } };
   function decompose(sum, ds) { /* néhány érme/bankjegy, amelyek összege sum */
     var out = [], rest = sum, d = ds.slice().sort(function (a, b) { return b - a; });
     d.forEach(function (x) { while (rest >= x) { if (Math.random() < .25 && x > d[d.length - 1] && rest - x >= 0 && out.length) { break; } out.push(x); rest -= x; } });
@@ -510,13 +510,13 @@
   function pagePenz(main) {
     var g = gameById('penz'), set = settings(), lv = +(set.pl || 1), mode = set.pmode || 'mix';
     function setup() {
-      var root = shell(main, g, '<div class="card kk-setup"><h2>1. Milyen játék legyen?</h2>' +
-        seg('kk-mode', [['szamold', '🔢 Mennyi pénz van itt?'], ['fizess', '🛒 Fizess ki pontosan!'], ['vissza', '🔄 Mennyi a visszajáró?'], ['mix', '🔀 Vegyesen']], mode) +
-        '<h2>2. Mekkora összegek?</h2>' + seg('kk-lv', [[1, '🪙 100 forintig'], [2, '💵 1000 forintig'], [3, '💰 5000 forintig']], lv) +
-        '<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Irány a bolt!</button></p>' +
+      var root = shell(main, g, S.t('<div class="card kk-setup"><h2>1. Milyen játék legyen?</h2>') +
+        seg('kk-mode', [['szamold', S.t('🔢 Mennyi pénz van itt?')], ['fizess', S.t('🛒 Fizess ki pontosan!')], ['vissza', S.t('🔄 Mennyi a visszajáró?')], ['mix', '🔀 Vegyesen']], mode) +
+        S.t('<h2>2. Mekkora összegek?</h2>') + seg('kk-lv', [[1, '🪙 100 forintig'], [2, '💵 1000 forintig'], [3, '💰 5000 forintig']], lv) +
+        S.t('<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Irány a bolt!</button></p>') +
         '<div class="kk-money-row">' + COINS.map(function (v) { return coinSvg(v, 46); }).join('') + NOTES.slice(0, 3).map(noteSvg).join('') + '</div>' +
-        '<p class="muted">Magyarországon ma 5, 10, 20, 50, 100 és 200 forintos érme van, és 500, 1000, 2000, 5000, 10 000, 20 000 forintos bankjegy. ' +
-        '1 és 2 forintos érme 2008 óta nincs, ezért ha készpénzzel fizetünk, a végösszeget 0-ra vagy 5-re végződő összegre kerekítik. A játékban az árak ezért mindig 0-ra vagy 5-re végződnek.</p></div>');
+        S.t('<p class="muted">Magyarországon ma 5, 10, 20, 50, 100 és 200 forintos érme van, és 500, 1000, 2000, 5000, 10 000, 20 000 forintos bankjegy. ') +
+        S.t('1 és 2 forintos érme 2008 óta nincs, ezért ha készpénzzel fizetünk, a végösszeget 0-ra vagy 5-re végződő összegre kerekítik. A játékban az árak ezért mindig 0-ra vagy 5-re végződnek.</p></div>'));
       function upd() { root.querySelector('#kk-bestl').innerHTML = bestLine('penz-' + mode + '-' + lv); }
       bindSeg(root, 'kk-mode', function (v) { mode = v; saveSet('pmode', v); upd(); });
       bindSeg(root, 'kk-lv', function (v) { lv = +v; saveSet('pl', lv); upd(); });
@@ -530,7 +530,7 @@
     function start() {
       var root = shell(main, g, ''), L = PL[lv];
       play(root, {
-        game: 'penz', key: 'penz-' + mode + '-' + lv, label: 'Pénz számolása (' + ({ szamold: 'számold meg', fizess: 'fizess pontosan', vissza: 'visszajáró', mix: 'vegyes' })[mode] + ', ' + L.max + ' Ft-ig)',
+        game: 'penz', key: 'penz-' + mode + '-' + lv, label: S.t('Pénz számolása (') + ({ szamold: S.t('számold meg'), fizess: S.t('fizess pontosan'), vissza: S.t('visszajáró'), mix: 'vegyes' })[mode] + ', ' + L.max + ' Ft-ig)',
         n: 8, fast: [6000, 12000, 20000],
         make: function () {
           var m = mode === 'mix' ? pick(['szamold', 'fizess', 'vissza']) : mode, it = pick(L.items);
@@ -540,33 +540,33 @@
           return { m: m, it: it, p: p, pay: pay, back: pay - p };
         },
         say: function (q) {
-          if (q.m === 'szamold') return 'Mennyi pénz van itt összesen?';
-          if (q.m === 'fizess') return 'A ' + q.it[1] + ' ' + q.p + ' forint. Fizesd ki pontosan!';
-          return 'A ' + q.it[1] + ' ' + q.p + ' forint. ' + q.pay + ' forinttal fizetsz. Mennyi a visszajáró?';
+          if (q.m === 'szamold') return S.t('Mennyi pénz van itt összesen?');
+          if (q.m === 'fizess') return 'A ' + q.it[1] + ' ' + q.p + S.t(' forint. Fizesd ki pontosan!');
+          return 'A ' + q.it[1] + ' ' + q.p + ' forint. ' + q.pay + S.t(' forinttal fizetsz. Mennyi a visszajáró?');
         },
         render: function (q, stage, api) {
           var ft = function (v) { return fmt(v) + ' Ft'; };
           if (q.m === 'szamold') {
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">Mennyi pénz van itt összesen?</span>' + readBtn('kk-s') + '</div><div class="kk-money-row big">' + q.parts.map(moneySvg).join('') + '</div>';
+            stage.innerHTML = S.t('<div class="kk-qline"><span class="kk-big-q">Mennyi pénz van itt összesen?</span>') + readBtn('kk-s') + '</div><div class="kk-money-row big">' + q.parts.map(moneySvg).join('') + '</div>';
             var c = [q.sum + 5, q.sum - 5, q.sum + 10, q.sum - 10, q.sum + 50, q.sum - 50, q.sum + 100, q.sum - 100, q.sum + q.parts[q.parts.length - 1]].filter(function (x) { return x > 0 && x !== q.sum && x <= L.max * 1.2; });
             choices(stage, uniqOpts(q.sum, c, 4), q.sum, api, ft);
           } else if (q.m === 'vissza') {
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.it[0] + ' A ' + esc(q.it[1]) + ' ára: ' + ft(q.p) + '</span>' + readBtn('kk-s') + '</div>' +
-              '<p class="kk-c kk-pay">Ezzel fizetsz: ' + moneySvg(q.pay) + '</p><p class="kk-c"><b>Mennyi a visszajáró?</b></p>';
+            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.it[0] + ' A ' + esc(q.it[1]) + S.t(' ára: ') + ft(q.p) + '</span>' + readBtn('kk-s') + '</div>' +
+              S.t('<p class="kk-c kk-pay">Ezzel fizetsz: ') + moneySvg(q.pay) + S.t('</p><p class="kk-c"><b>Mennyi a visszajáró?</b></p>');
             var c2 = [q.back + 5, q.back - 5, q.back + 10, q.back - 10, q.back + 100, q.back - 100, q.pay - q.back, q.back + 50].filter(function (x) { return x > 0 && x !== q.back; });
             choices(stage, uniqOpts(q.back, c2, 4), q.back, api, ft);
           } else {
             var tray = [], done = false, showSum = lv < 3;
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.it[0] + ' A ' + esc(q.it[1]) + ' ára: ' + ft(q.p) + '</span>' + readBtn('kk-s') + '</div>' +
-              '<p class="kk-c"><b>Fizesd ki pontosan!</b> Koppints a pénzekre, hogy a tálcára tedd. A tálcán koppintva visszaveheted.</p>' +
-              '<div class="kk-tray" id="kk-tray" aria-label="Tálca"><span class="muted">A tálca üres.</span></div>' +
-              '<p class="kk-c">' + (showSum ? 'A tálcán: <b id="kk-sum">0 Ft</b>' : '<small class="muted">Most fejben számolj – nem írjuk ki, mennyi van a tálcán!</small>') + '</p>' +
+            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + q.it[0] + ' A ' + esc(q.it[1]) + S.t(' ára: ') + ft(q.p) + '</span>' + readBtn('kk-s') + '</div>' +
+              S.t('<p class="kk-c"><b>Fizesd ki pontosan!</b> Koppints a pénzekre, hogy a tálcára tedd. A tálcán koppintva visszaveheted.</p>') +
+              S.t('<div class="kk-tray" id="kk-tray" aria-label="Tálca"><span class="muted">A tálca üres.</span></div>') +
+              '<p class="kk-c">' + (showSum ? S.t('A tálcán: <b id="kk-sum">0 Ft</b>') : S.t('<small class="muted">Most fejben számolj – nem írjuk ki, mennyi van a tálcán!</small>')) + '</p>' +
               '<div class="kk-wallet" id="kk-wallet">' + L.d.map(function (v) { return '<button type="button" data-v="' + v + '" aria-label="' + v + ' forint">' + moneySvg(v) + '</button>'; }).join('') + '</div>' +
-              '<p class="kk-c"><button type="button" class="btn" id="kk-clear">🧹 Tálca ürítése</button> <button type="button" class="btn primary kk-big" id="kk-pay">💳 Fizetek!</button></p>';
+              S.t('<p class="kk-c"><button type="button" class="btn" id="kk-clear">🧹 Tálca ürítése</button> <button type="button" class="btn primary kk-big" id="kk-pay">💳 Fizetek!</button></p>');
             var trayEl = stage.querySelector('#kk-tray');
             function sum() { return tray.reduce(function (a, b) { return a + b; }, 0); }
             function paint() {
-              trayEl.innerHTML = tray.length ? tray.map(function (v, i) { return '<button type="button" data-i="' + i + '" aria-label="' + v + ' forint visszavétele">' + moneySvg(v) + '</button>'; }).join('') : '<span class="muted">A tálca üres.</span>';
+              trayEl.innerHTML = tray.length ? tray.map(function (v, i) { return '<button type="button" data-i="' + i + '" aria-label="' + v + S.t(' forint visszavétele">') + moneySvg(v) + '</button>'; }).join('') : S.t('<span class="muted">A tálca üres.</span>');
               var se = stage.querySelector('#kk-sum'); if (se) se.textContent = fmt(sum()) + ' Ft';
             }
             stage.querySelector('#kk-wallet').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b || done || tray.length >= 30) return; tray.push(+b.dataset.v); tray.sort(function (a, c) { return c - a; }); paint(); });
@@ -575,9 +575,9 @@
             stage.querySelector('#kk-pay').addEventListener('click', function () {
               if (done || !tray.length) return;
               var s = sum(), ok = s === q.p;
-              var r = api.answer(ok, ft(q.p) + ' (például: ' + bestWay(q.p, L.d) + ')', trayEl);
+              var r = api.answer(ok, ft(q.p) + S.t(' (például: ') + bestWay(q.p, L.d) + ')', trayEl);
               if (ok || r === 'next') { done = true; this.disabled = true; }
-              else { var fb = document.getElementById('kk-fb'); if (fb) fb.innerHTML += ' <small>' + (s > q.p ? 'Ez ' + fmt(s - q.p) + ' forinttal több a kelleténél.' : 'Még ' + fmt(q.p - s) + ' forint hiányzik.') + '</small>'; }
+              else { var fb = document.getElementById('kk-fb'); if (fb) fb.innerHTML += ' <small>' + (s > q.p ? 'Ez ' + fmt(s - q.p) + S.t(' forinttal több a kelleténél.') : S.t('Még ') + fmt(q.p - s) + S.t(' forint hiányzik.')) + '</small>'; }
             });
             paint();
           }
@@ -593,13 +593,13 @@
   }
 
   /* ================= (e) törtek pizzával ================= */
-  var FW = { 2: 'ketted', 3: 'harmad', 4: 'negyed', 5: 'ötöd', 6: 'hatod', 8: 'nyolcad', 10: 'tized', 12: 'tizenketted' };
-  var NW = ['nulla', 'egy', 'két', 'három', 'négy', 'öt', 'hat', 'hét', 'nyolc', 'kilenc', 'tíz', 'tizenegy', 'tizenkét'];
+  var FW = { 2: 'ketted', 3: 'harmad', 4: 'negyed', 5: S.t('ötöd'), 6: 'hatod', 8: 'nyolcad', 10: 'tized', 12: 'tizenketted' };
+  var NW = ['nulla', 'egy', S.t('két'), S.t('három'), S.t('négy'), S.t('öt'), 'hat', S.t('hét'), 'nyolc', 'kilenc', S.t('tíz'), 'tizenegy', S.t('tizenkét')];
   function fracWord(k, n) { return NW[k] + ' ' + FW[n]; }
   function fracHtml(k, n) { return '<span class="kk-frac"><b>' + k + '</b><i>' + n + '</i></span>'; }
   function pizzaSvg(k, n, opt) {
     opt = opt || {};
-    var cx = 100, cy = 100, R = 84, t = '<svg class="kk-pizza" viewBox="0 0 200 200" role="img" aria-label="Pizza ' + n + ' szeletre vágva, ebből ' + k + ' szelet színes">' +
+    var cx = 100, cy = 100, R = 84, t = '<svg class="kk-pizza" viewBox="0 0 200 200" role="img" aria-label="Pizza ' + n + S.t(' szeletre vágva, ebből ') + k + S.t(' szelet színes">') +
       '<circle cx="100" cy="100" r="94" class="kk-plate"/>';
     for (var i = 0; i < n; i++) {
       var a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, on = i < k, extra = opt.extra && i >= k && i < k + opt.extra;
@@ -613,7 +613,7 @@
     }
     return t + '<circle cx="100" cy="100" r="84" class="kk-crust"/></svg>';
   }
-  var TL = [['1', '🍕 Könnyű'], ['2', '🍕🍕 Közepes'], ['3', '🍕🍕🍕 Nehéz']];
+  var TL = [['1', S.t('🍕 Könnyű')], ['2', S.t('🍕🍕 Közepes')], ['3', S.t('🍕🍕🍕 Nehéz')]];
   function gcd(a, b) { return b ? gcd(b, a % b) : a; }
   /* tört-válaszlehetőségek: egyetlen helyes ÉRTÉK (pl. 2/4 nem lehet rossz válasz, ha 1/2 a helyes) */
   function fracOpts(right, cands, proper) {
@@ -627,12 +627,12 @@
   function pageTortek(main) {
     var g = gameById('tortek'), set = settings(), lv = set.tl || '1', mode = set.tmode || 'mix';
     function setup() {
-      var root = shell(main, g, '<div class="card kk-setup"><div class="kk-setup-split"><div><h2>1. Milyen játék legyen?</h2>' +
-        seg('kk-mode', [['mennyi', '🔢 Mennyi a pizzából?'], ['nagyobb', '⚖️ Melyik a nagyobb?'], ['osszead', '➕ Adjuk össze!'], ['mix', '🔀 Vegyesen']], mode) +
-        '<h2>2. Milyen nehéz legyen?</h2>' + seg('kk-lv', TL, lv) +
-        '<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Jöhet a pizza!</button></p></div>' +
-        '<div class="kk-cl-help">' + pizzaSvg(3, 8) + '<p>Ezt a pizzát <b>8</b> egyforma szeletre vágtuk, és <b>3</b> szelet a miénk: ez a pizza ' + fracHtml(3, 8) + ' része, vagyis <i>három nyolcada</i>.</p>' +
-        '<p class="muted">A vonal alatti szám (nevező) mondja meg, hány egyforma részre vágtuk. A vonal feletti szám (számláló) azt, hogy hány részt veszünk.</p></div></div></div>');
+      var root = shell(main, g, S.t('<div class="card kk-setup"><div class="kk-setup-split"><div><h2>1. Milyen játék legyen?</h2>') +
+        seg('kk-mode', [['mennyi', S.t('🔢 Mennyi a pizzából?')], ['nagyobb', S.t('⚖️ Melyik a nagyobb?')], ['osszead', S.t('➕ Adjuk össze!')], ['mix', '🔀 Vegyesen']], mode) +
+        S.t('<h2>2. Milyen nehéz legyen?</h2>') + seg('kk-lv', TL, lv) +
+        S.t('<p class="kk-bestl" id="kk-bestl"></p><p><button type="button" class="btn primary kk-big kk-go" id="kk-go">▶ Jöhet a pizza!</button></p></div>') +
+        '<div class="kk-cl-help">' + pizzaSvg(3, 8) + S.t('<p>Ezt a pizzát <b>8</b> egyforma szeletre vágtuk, és <b>3</b> szelet a miénk: ez a pizza ') + fracHtml(3, 8) + S.t(' része, vagyis <i>három nyolcada</i>.</p>') +
+        S.t('<p class="muted">A vonal alatti szám (nevező) mondja meg, hány egyforma részre vágtuk. A vonal feletti szám (számláló) azt, hogy hány részt veszünk.</p></div></div></div>'));
       function upd() { root.querySelector('#kk-bestl').innerHTML = bestLine('tort-' + mode + '-' + lv); }
       bindSeg(root, 'kk-mode', function (v) { mode = v; saveSet('tmode', v); upd(); });
       bindSeg(root, 'kk-lv', function (v) { lv = v; saveSet('tl', v); upd(); });
@@ -643,7 +643,7 @@
     function start() {
       var root = shell(main, g, '');
       play(root, {
-        game: 'tortek', key: 'tort-' + mode + '-' + lv, label: 'Törtek pizzával (' + ({ mennyi: 'mennyi a pizzából', nagyobb: 'melyik a nagyobb', osszead: 'összeadás', mix: 'vegyes' })[mode] + ')',
+        game: 'tortek', key: 'tort-' + mode + '-' + lv, label: S.t('Törtek pizzával (') + ({ mennyi: S.t('mennyi a pizzából'), nagyobb: S.t('melyik a nagyobb'), osszead: S.t('összeadás'), mix: 'vegyes' })[mode] + ')',
         n: 10, fast: [5000, 10000, 16000],
         make: function () {
           var m = mode === 'mix' ? pick(['mennyi', 'nagyobb', 'osszead']) : mode, D = dens(), n, k;
@@ -660,33 +660,33 @@
           return { m: m, A: A, B: B, r: cmp > 0 ? 'bal' : cmp < 0 ? 'jobb' : 'egy' };
         },
         say: function (q) {
-          if (q.m === 'mennyi') return 'Mekkora része a pizzának a szalámis rész?';
-          if (q.m === 'osszead') return fracWord(q.a, q.n) + ' meg ' + fracWord(q.b, q.n) + ', az mennyi?';
-          return 'Melyik a nagyobb: ' + fracWord(q.A[0], q.A[1]) + ', vagy ' + fracWord(q.B[0], q.B[1]) + '?';
+          if (q.m === 'mennyi') return S.t('Mekkora része a pizzának a szalámis rész?');
+          if (q.m === 'osszead') return fracWord(q.a, q.n) + S.t(' meg ') + fracWord(q.b, q.n) + S.t(', az mennyi?');
+          return S.t('Melyik a nagyobb: ') + fracWord(q.A[0], q.A[1]) + S.t(', vagy ') + fracWord(q.B[0], q.B[1]) + '?';
         },
         render: function (q, stage, api) {
           var fh = function (s) { var p = String(s).split('/'); return fracHtml(p[0], p[1]); };
           if (q.m === 'mennyi') {
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">Mekkora része a pizzának a szalámis rész?</span>' + readBtn('kk-s') + '</div><div class="kk-clockbox">' + pizzaSvg(q.k, q.n) + '</div>';
+            stage.innerHTML = S.t('<div class="kk-qline"><span class="kk-big-q">Mekkora része a pizzának a szalámis rész?</span>') + readBtn('kk-s') + '</div><div class="kk-clockbox">' + pizzaSvg(q.k, q.n) + '</div>';
             var right = q.k + '/' + q.n, c = [(q.n - q.k) + '/' + q.n, q.k + '/' + (q.n + 1), (q.k + 1) + '/' + q.n, (q.k - 1) + '/' + q.n, q.n + '/' + q.k, q.k + '/' + (q.n * 2), (q.k + 1) + '/' + (q.n + 2)];
             choices(stage, fracOpts(right, c, true), right, api, fh);
           } else if (q.m === 'osszead') {
             var s = q.a + q.b, rt = s + '/' + q.n;
             stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">' + fracHtml(q.a, q.n) + ' + ' + fracHtml(q.b, q.n) + ' = ?</span>' + readBtn('kk-s') + '</div>' +
               '<div class="kk-pizzas"><div>' + pizzaSvg(q.a, q.n) + '</div><b>+</b><div>' + pizzaSvg(q.b, q.n) + '</div></div>' +
-              '<p class="muted kk-c">Ugyanakkora szeletek: csak meg kell számolni, összesen hány szelet lesz!</p>';
+              S.t('<p class="muted kk-c">Ugyanakkora szeletek: csak meg kell számolni, összesen hány szelet lesz!</p>');
             var c3 = [s + '/' + (q.n * 2), (s + 1) + '/' + q.n, (s - 1) + '/' + q.n, q.a + '/' + q.n, q.b + '/' + q.n, s + '/' + (q.n + 1)];
             choices(stage, fracOpts(rt, c3, false), rt, {
               answer: function (ok, r, el) {
                 var res = api.answer(ok, r, el);
-                if (ok || res === 'next') { var g2 = gcd(s, q.n), wrap = stage.querySelector('.kk-pizzas'); wrap.insertAdjacentHTML('beforeend', '<b>=</b><div>' + pizzaSvg(q.a, q.n, { extra: q.b }) + '</div>'); if (g2 > 1 && s !== q.n) wrap.insertAdjacentHTML('afterend', '<p class="kk-c muted">Tudtad? ' + fracHtml(s, q.n) + ' ugyanannyi, mint ' + fracHtml(s / g2, q.n / g2) + '.</p>'); if (s === q.n) wrap.insertAdjacentHTML('afterend', '<p class="kk-c">🎉 Ez egy egész pizza!</p>'); }
+                if (ok || res === 'next') { var g2 = gcd(s, q.n), wrap = stage.querySelector('.kk-pizzas'); wrap.insertAdjacentHTML('beforeend', '<b>=</b><div>' + pizzaSvg(q.a, q.n, { extra: q.b }) + '</div>'); if (g2 > 1 && s !== q.n) wrap.insertAdjacentHTML('afterend', S.t('<p class="kk-c muted">Tudtad? ') + fracHtml(s, q.n) + S.t(' ugyanannyi, mint ') + fracHtml(s / g2, q.n / g2) + '.</p>'); if (s === q.n) wrap.insertAdjacentHTML('afterend', S.t('<p class="kk-c">🎉 Ez egy egész pizza!</p>')); }
                 return res;
               }
             }, fh);
           } else {
-            stage.innerHTML = '<div class="kk-qline"><span class="kk-big-q">Melyik a nagyobb?</span>' + readBtn('kk-s') + '</div>' +
+            stage.innerHTML = S.t('<div class="kk-qline"><span class="kk-big-q">Melyik a nagyobb?</span>') + readBtn('kk-s') + '</div>' +
               '<div class="kk-pizzas"><div>' + pizzaSvg(q.A[0], q.A[1]) + '<p class="kk-c">' + fracHtml(q.A[0], q.A[1]) + '</p></div><b>?</b><div>' + pizzaSvg(q.B[0], q.B[1]) + '<p class="kk-c">' + fracHtml(q.B[0], q.B[1]) + '</p></div></div>';
-            var lab = { bal: '⬅ A bal oldali', egy: '🟰 Egyformák', jobb: 'A jobb oldali ➡' };
+            var lab = { bal: S.t('⬅ A bal oldali'), egy: S.t('🟰 Egyformák'), jobb: S.t('A jobb oldali ➡') };
             choices(stage, ['bal', 'egy', 'jobb'], q.r, api, function (x) { return lab[x]; });
           }
         },
@@ -699,26 +699,26 @@
   /* ================= választó (hub) ================= */
   function pageHub(main) {
     var b = bestAll(), stars = +S.store.get('szamolas.csillag', 0) || 0, uni = S.level === 'egyetem';
-    function gb(id) { var m = 0, st = 0; Object.keys(b).forEach(function (k) { if (k.indexOf(id === 'fejszamolas' ? 'fej-' : id === 'tortek' ? 'tort-' : id + '-') === 0) { if (b[k].s > m) m = b[k].s; st = Math.max(st, b[k].st || 0); } }); return m ? '🏆 ' + fmt(m) + ' pont ' + new Array(st + 1).join('⭐') : 'Még nem játszottad'; }
-    main.innerHTML = crumbs('Számolás játszva') +
-      '<div class="kk-page"><section class="kk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('koszon', 104) + '</span>' : '') + '<h1>🧮 Számolás játszva</h1><p class="lead">Szorzótábla, fejszámolás, óra, pénz és pizzatörtek – játékosan, 6–10 éveseknek. Minden jó válasz pontot és csillagot ér!</p>' +
-      '<div class="kk-jar"><span class="kk-jar-ico">🫙</span><span><b>' + fmt(stars) + ' ⭐</b><small>csillag a befőttesüvegben</small></span></div>' +
-      (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="kk-auto"' + (autoRead() ? ' checked' : '') + '> 🔊 Olvassa fel a kérdéseket magától</label>' : '') + '</section>' +
+    function gb(id) { var m = 0, st = 0; Object.keys(b).forEach(function (k) { if (k.indexOf(id === 'fejszamolas' ? 'fej-' : id === 'tortek' ? 'tort-' : id + '-') === 0) { if (b[k].s > m) m = b[k].s; st = Math.max(st, b[k].st || 0); } }); return m ? '🏆 ' + fmt(m) + S.t(' pont ') + new Array(st + 1).join('⭐') : S.t('Még nem játszottad'); }
+    main.innerHTML = crumbs(S.t('Számolás játszva')) +
+      '<div class="kk-page"><section class="kk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('koszon', 104) + '</span>' : '') + S.t('<h1>🧮 Számolás játszva</h1><p class="lead">Szorzótábla, fejszámolás, óra, pénz és pizzatörtek – játékosan, 6–10 éveseknek. Minden jó válasz pontot és csillagot ér!</p>') +
+      '<div class="kk-jar"><span class="kk-jar-ico">🫙</span><span><b>' + fmt(stars) + S.t(' ⭐</b><small>csillag a befőttesüvegben</small></span></div>') +
+      (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="kk-auto"' + (autoRead() ? ' checked' : '') + S.t('> 🔊 Olvassa fel a kérdéseket magától</label>') : '') + '</section>' +
       '<div class="kk-games">' + GAMES.map(function (g) {
         return '<a class="kk-game" href="#/szamolas/' + g.id + '" style="--kk:' + g.col + '"><span class="ico">' + g.ico + '</span><b>' + esc(g.title) + '</b><small>' + esc(g.sub) + '</small><em>' + gb(g.id) + '</em></a>'; }).join('') + '</div>' +
-      (S.routes && S.routes.mesek ? '<p style="margin-top:18px"><a class="btn" href="#/mesek">📖 Felfedező mesék – interaktív történetek →</a></p>' : '') +
-      '<details class="card pad kk-parent"' + (uni ? ' open' : '') + '><summary><b>👪 Szülőknek, tanítóknak</b></summary>' +
-      '<ul><li><b>Pontozás:</b> elsőre jó válasz 100 pont + gyorsasági bónusz (10–50), másodikra jó válasz 50 pont. Rossz válasznál nincs levonás – a hibából tanulni lehet.</li>' +
-      '<li><b>Csillagok:</b> 10 kérdésből 9 jó = 3 ⭐, 7 jó = 2 ⭐, 4 jó = 1 ⭐. A gyorsasági körben 20 / 12 / 5 jó válasz.</li>' +
-      '<li><b>Szorzótábla:</b> érdemes a 2-es, 5-ös és 10-es sorral kezdeni, majd a 3-as, 4-es, 9-es jön; a 6-os, 7-es, 8-as a legnehezebb. A „pöttyös” segítség a szorzást ismételt összeadásként mutatja.</li>' +
-      '<li><b>Óra:</b> a magyar „negyed / fél / háromnegyed” a következő órára utal (3:30 = fél négy) – ez a leggyakoribb hiba, ezért a játék külön figyelmeztet rá.</li>' +
-      '<li><b>Pénz:</b> a valódi forintcímletekkel dolgozunk; a „fizess pontosan” feladatban több helyes megoldás is van – bármelyik pontos kifizetés jó.</li>' +
-      '<li><b>Törtek:</b> előbb azonos nevezőjű törteket hasonlítsunk és adjunk össze; a nehéz szinten jönnek az egyenlő értékű törtek (pl. ½ = 2/4).</li>' +
-      '<li>Minden eredmény csak ezen az eszközön marad. Ha a gyerek osztályterembe lépett be, a kör végeredménye oda is bekerül.</li></ul></details></div>';
+      (S.routes && S.routes.mesek ? S.t('<p style="margin-top:18px"><a class="btn" href="#/mesek">📖 Felfedező mesék – interaktív történetek →</a></p>') : '') +
+      '<details class="card pad kk-parent"' + (uni ? ' open' : '') + S.t('><summary><b>👪 Szülőknek, tanítóknak</b></summary>') +
+      S.t('<ul><li><b>Pontozás:</b> elsőre jó válasz 100 pont + gyorsasági bónusz (10–50), másodikra jó válasz 50 pont. Rossz válasznál nincs levonás – a hibából tanulni lehet.</li>') +
+      S.t('<li><b>Csillagok:</b> 10 kérdésből 9 jó = 3 ⭐, 7 jó = 2 ⭐, 4 jó = 1 ⭐. A gyorsasági körben 20 / 12 / 5 jó válasz.</li>') +
+      S.t('<li><b>Szorzótábla:</b> érdemes a 2-es, 5-ös és 10-es sorral kezdeni, majd a 3-as, 4-es, 9-es jön; a 6-os, 7-es, 8-as a legnehezebb. A „pöttyös” segítség a szorzást ismételt összeadásként mutatja.</li>') +
+      S.t('<li><b>Óra:</b> a magyar „negyed / fél / háromnegyed” a következő órára utal (3:30 = fél négy) – ez a leggyakoribb hiba, ezért a játék külön figyelmeztet rá.</li>') +
+      S.t('<li><b>Pénz:</b> a valódi forintcímletekkel dolgozunk; a „fizess pontosan” feladatban több helyes megoldás is van – bármelyik pontos kifizetés jó.</li>') +
+      S.t('<li><b>Törtek:</b> előbb azonos nevezőjű törteket hasonlítsunk és adjunk össze; a nehéz szinten jönnek az egyenlő értékű törtek (pl. ½ = 2/4).</li>') +
+      S.t('<li>Minden eredmény csak ezen az eszközön marad. Ha a gyerek osztályterembe lépett be, a kör végeredménye oda is bekerül.</li></ul></details></div>');
     var ab = main.querySelector('#kk-auto'); if (ab) ab.addEventListener('change', function () { S.store.set('kicsi.felolvas', ab.checked); });
   }
 
-  S.addRoute('szamolas', { title: 'Számolás játszva', nav: '', page: function (main, rest) {
+  S.addRoute('szamolas', { title: S.t('Számolás játszva'), nav: '', page: function (main, rest) {
     hush();
     var id = rest && rest[0];
     if (!id) { pageHub(main); return; }

@@ -63,21 +63,21 @@
   }
 
   /* ---------------------------------------------------------------- térképek */
-  var KONT = { eu: 'Európa', as: 'Ázsia', af: 'Afrika', na: 'Észak- és Közép-Amerika', sa: 'Dél-Amerika', oc: 'Óceánia' };
+  var KONT = { eu: S.t('Európa'), as: S.t('Ázsia'), af: S.t('Afrika'), na: S.t('Észak- és Közép-Amerika'), sa: S.t('Dél-Amerika'), oc: S.t('Óceánia') };
   var MAPS = {
-    europa: { t: 'Európa országai', ico: '🇪🇺', layer: 'eu', proj: [15, 52], view: [-24, 34, 47, 71], maxKm: 1200, kind: 'orszag', caps: 'Fővárosok' },
-    vilag: { t: 'A világ országai', ico: '🌍', layer: 'world', proj: 'miller', view: [-180, -57, 180, 83], maxKm: 4000, kind: 'orszag', caps: 'Fővárosok' },
-    afrika: { t: 'Afrika országai', ico: '🦁', layer: 'world', proj: [18, 3], view: [-19, -36, 53, 38], maxKm: 2500, kind: 'orszag', kont: 'af', caps: 'Fővárosok' },
-    azsia: { t: 'Ázsia országai', ico: '🐼', layer: 'world', proj: [88, 32], view: [26, -11, 148, 56], maxKm: 3000, kind: 'orszag', kont: 'as', caps: 'Fővárosok' },
-    amerika: { t: 'Észak- és Közép-Amerika', ico: '🦅', layer: 'world', proj: [-96, 38], view: [-168, 7, -52, 72], maxKm: 3000, kind: 'orszag', kont: 'na', caps: 'Fővárosok' },
-    delamerika: { t: 'Dél-Amerika országai', ico: '🦙', layer: 'world', proj: [-60, -22], view: [-84, -56, -33, 13], maxKm: 2500, kind: 'orszag', kont: 'sa', caps: 'Fővárosok' },
-    oceania: { t: 'Óceánia országai', ico: '🦘', layer: 'world', proj: [155, -18], view: [110, -48, 192, 12], maxKm: 3000, kind: 'orszag', kont: 'oc', caps: 'Fővárosok' },
-    magyarorszag: { t: 'Magyarország megyéi', ico: '🇭🇺', layer: 'hu', proj: [19.5, 47.2], view: [16.05, 45.72, 22.95, 48.6], maxKm: 200, kind: 'megye', caps: 'Megyeszékhelyek', deco: true },
-    huviz: { t: 'Magyarország vizei és hegyei', ico: '🏞️', layer: 'huw', base: 'hu', proj: [19.5, 47.2], view: [15.9, 45.6, 23.1, 48.7], maxKm: 200, kind: 'termeszet' },
-    euviz: { t: 'Európa folyói, tavai, hegyei', ico: '🏔️', layer: 'euw', base: 'eu', proj: [15, 52], view: [-24, 34, 62, 71], maxKm: 1000, kind: 'termeszet' }
+    europa: { t: S.t('Európa országai'), ico: '🇪🇺', layer: 'eu', proj: [15, 52], view: [-24, 34, 47, 71], maxKm: 1200, kind: 'orszag', caps: S.t('Fővárosok') },
+    vilag: { t: S.t('A világ országai'), ico: '🌍', layer: 'world', proj: 'miller', view: [-180, -57, 180, 83], maxKm: 4000, kind: 'orszag', caps: S.t('Fővárosok') },
+    afrika: { t: S.t('Afrika országai'), ico: '🦁', layer: 'world', proj: [18, 3], view: [-19, -36, 53, 38], maxKm: 2500, kind: 'orszag', kont: 'af', caps: S.t('Fővárosok') },
+    azsia: { t: S.t('Ázsia országai'), ico: '🐼', layer: 'world', proj: [88, 32], view: [26, -11, 148, 56], maxKm: 3000, kind: 'orszag', kont: 'as', caps: S.t('Fővárosok') },
+    amerika: { t: S.t('Észak- és Közép-Amerika'), ico: '🦅', layer: 'world', proj: [-96, 38], view: [-168, 7, -52, 72], maxKm: 3000, kind: 'orszag', kont: 'na', caps: S.t('Fővárosok') },
+    delamerika: { t: S.t('Dél-Amerika országai'), ico: '🦙', layer: 'world', proj: [-60, -22], view: [-84, -56, -33, 13], maxKm: 2500, kind: 'orszag', kont: 'sa', caps: S.t('Fővárosok') },
+    oceania: { t: S.t('Óceánia országai'), ico: '🦘', layer: 'world', proj: [155, -18], view: [110, -48, 192, 12], maxKm: 3000, kind: 'orszag', kont: 'oc', caps: S.t('Fővárosok') },
+    magyarorszag: { t: S.t('Magyarország megyéi'), ico: '🇭🇺', layer: 'hu', proj: [19.5, 47.2], view: [16.05, 45.72, 22.95, 48.6], maxKm: 200, kind: 'megye', caps: S.t('Megyeszékhelyek'), deco: true },
+    huviz: { t: S.t('Magyarország vizei és hegyei'), ico: '🏞️', layer: 'huw', base: 'hu', proj: [19.5, 47.2], view: [15.9, 45.6, 23.1, 48.7], maxKm: 200, kind: 'termeszet' },
+    euviz: { t: S.t('Európa folyói, tavai, hegyei'), ico: '🏔️', layer: 'euw', base: 'eu', proj: [15, 52], view: [-24, 34, 62, 71], maxKm: 1000, kind: 'termeszet' }
   };
   var MAP_ORDER = ['europa', 'vilag', 'afrika', 'azsia', 'amerika', 'delamerika', 'oceania', 'magyarorszag', 'huviz', 'euviz'];
-  var KIND = { orszag: 'ország', megye: 'megye', folyo: 'folyó', to: 'tó', hegyseg: 'hegység', csucs: 'hegycsúcs' };
+  var KIND = { orszag: S.t('ország'), megye: 'megye', folyo: S.t('folyó'), to: S.t('tó'), hegyseg: S.t('hegység'), csucs: S.t('hegycsúcs') };
   function G() { return S.terkepGeo; }
 
   var cache = {};
@@ -195,14 +195,14 @@
   var uid = 0;
   function render(container, mapId, opts) {
     opts = opts || {};
-    var M = prepMap(mapId); if (!M) { container.innerHTML = '<p class="muted">A térkép nem tölthető be.</p>'; return null; }
+    var M = prepMap(mapId); if (!M) { container.innerHTML = S.t('<p class="muted">A térkép nem tölthető be.</p>'); return null; }
     var my = ++uid, H = M.H, hide = opts.hide || [];
     var view = { x: 0, y: 0, w: W, h: H };
     function pathEl(o, cls) {
       if (o.t === 'p') return '';
       return '<path class="' + cls + (o.t === 'l' ? ' tj-ln tj-k-' + o.k : '') + (o.raw.mc && cls.indexOf('tj-ar') === 0 ? ' tj-c' + (o.raw.mc % 4) : '') + '" data-id="' + esc(o.id) + '" d="' + o.d + '"/>';
     }
-    var svg = '<svg class="tj-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(M.m.t) + ' – térkép" style="aspect-ratio:' + W + '/' + H + '">' +
+    var svg = '<svg class="tj-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(M.m.t) + S.t(' – térkép" style="aspect-ratio:') + W + '/' + H + '">' +
       '<rect class="tj-sea" x="-5000" y="-5000" width="' + (W + 10000) + '" height="' + (H + 10000) + '"/>' +
       '<g class="tj-back">' + M.back.filter(function (o) { return o.t === 'a'; }).map(function (o) { return pathEl(o, 'tj-bk'); }).join('') + '</g>' +
       '<g class="tj-ctx">' + M.ctx.map(function (o) { return pathEl(o, 'tj-cx'); }).join('') + '</g>' +
@@ -214,7 +214,7 @@
       '<g class="tj-pts">' + (hide.indexOf('p') >= 0 ? '' : M.items.filter(function (o) { return o.t === 'p'; }).map(function (o) { return '<circle class="tj-pt tj-k-' + o.k + '" data-id="' + esc(o.id) + '" data-r="4" cx="' + o.xy[0].toFixed(1) + '" cy="' + o.xy[1].toFixed(1) + '" r="4"/>'; }).join('')) + '</g>' +
       '<g class="tj-labels"></g><g class="tj-marks"></g></svg>';
     container.innerHTML = '<div class="tj-map" id="tjm' + my + '"><div class="tj-svgbox">' + svg + '</div>' +
-      '<div class="tj-zoom"><button type="button" class="tj-zb" data-z="in" aria-label="Nagyítás">+</button><button type="button" class="tj-zb" data-z="out" aria-label="Kicsinyítés">−</button><button type="button" class="tj-zb" data-z="reset" aria-label="Teljes térkép">⟲</button></div>' +
+      S.t('<div class="tj-zoom"><button type="button" class="tj-zb" data-z="in" aria-label="Nagyítás">+</button><button type="button" class="tj-zb" data-z="out" aria-label="Kicsinyítés">−</button><button type="button" class="tj-zb" data-z="reset" aria-label="Teljes térkép">⟲</button></div>') +
       '<div class="tj-tip" hidden></div></div>';
     var root = container.querySelector('.tj-map'), el = root.querySelector('svg'), marks = el.querySelector('.tj-marks'), labG = el.querySelector('.tj-labels'), tip = root.querySelector('.tj-tip');
     var NS = 'http://www.w3.org/2000/svg';
@@ -423,85 +423,85 @@
    * p: [hosszúság, szélesség] (valós koordináták, kerekítve); m: térkép; i: rövid magyarázat a válasz után. */
   var TIPP = [
     /* történelem */
-    { id: 'thermopulai', m: 'europa', c: 'tort', q: 'Hol volt a thermopülai csata (Kr. e. 480), ahol a spártaiak feltartóztatták a perzsa sereget?', p: [22.537, 38.797], i: 'A Thermopülai-szoros Közép-Görögországban, a Maliai-öböl partján van.' },
-    { id: 'karthago', m: 'europa', c: 'tort', q: 'Hol feküdt Karthágó, Róma nagy ellenfele a pun háborúkban?', p: [10.323, 36.853], i: 'Karthágó romjai a mai Tunisz (Tunézia) mellett, a tengerparton vannak.' },
-    { id: 'troja', m: 'europa', c: 'tort', q: 'Hol feküdt Trója, az Iliász városa (a mai Hisarlik-domb)?', p: [26.239, 39.958], i: 'Trója a mai Törökország északnyugati sarkában, a Dardanellák bejáratánál feküdt.' },
-    { id: 'marathon', m: 'europa', c: 'tort', q: 'Hol volt a marathóni csata (Kr. e. 490)?', p: [23.978, 38.118], i: 'Marathón síksága Athéntól északkeletre, kb. 40 km-re van – innen ered a maratoni futás távja.' },
-    { id: 'szalamisz', m: 'europa', c: 'tort', q: 'Hol volt a szalamiszi tengeri csata (Kr. e. 480)?', p: [23.565, 37.955], i: 'A csata a Szalamisz-sziget és Attika partja közötti szorosban zajlott, Athén közelében.' },
-    { id: 'cannae', m: 'europa', c: 'tort', q: 'Hol aratott Hannibál nagy győzelmet a rómaiak felett (cannae-i csata, Kr. e. 216)?', p: [16.132, 41.306], i: 'Cannae Dél-Olaszországban, Apuliában, az Ofanto folyó mellett feküdt.' },
-    { id: 'pompeji', m: 'europa', c: 'tort', q: 'Hol van Pompeji, amelyet Kr. u. 79-ben a Vezúv kitörése temetett be?', p: [14.485, 40.749], i: 'Pompeji Nápoly mellett, a Vezúv lábánál fekszik.' },
-    { id: 'konstantinapoly', m: 'europa', c: 'tort', q: 'Melyik várost foglalták el a törökök 1453-ban, a Bizánci Birodalom fővárosát? Bökj a helyére!', p: [28.980, 41.009], i: 'Konstantinápoly a mai Isztambul, a Boszporusz partján.' },
-    { id: 'hastings', m: 'europa', c: 'tort', q: 'Hol volt a hastingsi csata (1066), amely után Hódító Vilmos Anglia királya lett?', p: [0.488, 50.913], i: 'A csata helyén ma Battle városka áll, Dél-Angliában, Hastings közelében.' },
-    { id: 'wittenberg', m: 'europa', c: 'tort', q: 'Melyik városban tette közzé Luther Márton a 95 tételét (1517)? Bökj a helyére!', p: [12.643, 51.866], i: 'Wittenberg Németország keleti részén, az Elba partján fekszik.' },
-    { id: 'austerlitz', m: 'europa', c: 'tort', q: 'Hol volt Napóleon austerlitzi győzelme („három császár csatája”, 1805)?', p: [16.762, 49.128], i: 'Austerlitz (ma Slavkov u Brna) Csehországban, Brno közelében van.' },
-    { id: 'waterloo', m: 'europa', c: 'tort', q: 'Hol szenvedett végső vereséget Napóleon 1815-ben?', p: [4.412, 50.680], i: 'Waterloo Belgiumban, Brüsszeltől délre fekszik.' },
-    { id: 'verdun', m: 'europa', c: 'tort', q: 'Hol volt az első világháború egyik legvéresebb csatája, a verduni csata (1916)?', p: [5.388, 49.160], i: 'Verdun Északkelet-Franciaországban, a Meuse (Maas) folyó partján van.' },
-    { id: 'doberdo', m: 'europa', c: 'tort', q: 'Hol volt a Doberdó-fennsík, ahol az első világháborúban sok magyar katona harcolt az olasz fronton?', p: [13.542, 45.844], i: 'A Doberdó-fennsík az Isonzó folyó alsó szakaszánál, a mai Olaszország és Szlovénia határán van.' },
-    { id: 'trianon', m: 'europa', c: 'tort', q: 'Hol írták alá 1920-ban a trianoni békeszerződést (a Nagy-Trianon palota)?', p: [2.105, 48.814], i: 'A Nagy-Trianon palota a versailles-i kastélypark része, Párizs mellett.' },
-    { id: 'normandia', m: 'europa', c: 'tort', q: 'Hol volt a normandiai partraszállás egyik leghíresebb partszakasza, az Omaha Beach (1944)?', p: [-0.880, 49.370], i: 'Az Omaha Beach Észak-Franciaországban, Normandia partján van.' },
-    { id: 'sztalingrad', m: 'europa', c: 'tort', q: 'Hol volt a második világháború fordulópontját jelentő sztálingrádi csata (1942–1943)?', p: [44.513, 48.708], i: 'Sztálingrád ma Volgográd, Oroszországban, a Volga partján.' },
-    { id: 'berlinifal', m: 'europa', c: 'tort', q: 'Hol áll a Brandenburgi kapu, amely mellett 1989-ig a berlini fal húzódott?', p: [13.378, 52.516], i: 'A Brandenburgi kapu Berlin közepén van – a fal leomlása után a német egység jelképe lett.' },
-    { id: 'csernobil', m: 'europa', c: 'tort', q: 'Hol történt 1986-ban a csernobili atomerőmű-baleset?', p: [30.099, 51.389], i: 'Az erőmű Észak-Ukrajnában, a fehérorosz határ közelében, Pripjaty város mellett van.' },
-    { id: 'rodosto', m: 'europa', c: 'tort', q: 'Hol élt száműzetésben II. Rákóczi Ferenc és Mikes Kelemen (Rodostó)?', p: [27.511, 40.978], i: 'Rodostó a mai Tekirdağ, Törökország európai részén, a Márvány-tenger partján.' },
-    { id: 'nandorfehervar', m: 'europa', c: 'tort', q: 'Hol aratott győzelmet Hunyadi János a török felett 1456-ban (nándorfehérvári diadal)?', p: [20.450, 44.823], i: 'Nándorfehérvár a mai Belgrád, a Száva és a Duna találkozásánál. Ennek emlékére szól a déli harangszó.' },
-    { id: 'muhi', m: 'magyarorszag', c: 'tort', q: 'Hol volt a tatárjárás idején a muhi csata (1241)?', p: [20.928, 47.979], i: 'Muhi a Sajó partján, Miskolctól délkeletre fekszik.' },
-    { id: 'mohacs', m: 'magyarorszag', c: 'tort', q: 'Hol volt a mohácsi csata (1526)? (A Mohácsi Nemzeti Emlékhely a csatatér egy részén áll.)', p: [18.647, 45.942], i: 'Az emlékhely Sátorhely mellett, Mohácstól délnyugatra van.' },
-    { id: 'eger', m: 'magyarorszag', c: 'tort', q: 'Hol áll az a vár, amelyet Dobó István 1552-ben megvédett a török ellen?', p: [20.378, 47.904], i: 'Az egri vár a Bükk lábánál, Eger belvárosa felett áll.' },
-    { id: 'szigetvar', m: 'magyarorszag', c: 'tort', q: 'Hol esett el Zrínyi Miklós a vár védelmében (1566)?', p: [17.802, 46.048], i: 'Szigetvár Somogy megyében, Pécstől nyugatra fekszik.' },
-    { id: 'koszeg', m: 'magyarorszag', c: 'tort', q: 'Melyik várat védte meg Jurisics Miklós 1532-ben a török fősereg ellen? Bökj a helyére!', p: [16.540, 47.389], i: 'Kőszeg Vas megyében, az osztrák határ mellett, a Kőszegi-hegység lábánál van.' },
-    { id: 'arad', m: 'magyarorszag', c: 'tort', q: 'Hol végezték ki 1849. október 6-án a 13 honvédtisztet?', p: [21.319, 46.176], i: 'Arad ma Romániában van, a Maros partján.' },
-    { id: 'szekesfehervar', m: 'magyarorszag', c: 'tort', q: 'Hol volt a középkori magyar királyok koronázó- és temetkezési temploma?', p: [18.410, 47.191], i: 'Székesfehérváron – a királyi bazilika romjai a Nemzeti Emlékhelyen láthatók.' },
-    { id: 'tihany', m: 'magyarorszag', c: 'tort', q: 'Hol áll az az apátság, amelynek alapítólevele (1055) az első ismert magyar nyelvű szavakat őrzi?', p: [17.889, 46.914], i: 'A Tihanyi Bencés Apátság a Balaton északi partján, a Tihanyi-félszigeten áll.' },
-    { id: 'pannonhalma', m: 'magyarorszag', c: 'tort', q: 'Hol van Magyarország legrégebbi bencés főapátsága (996)?', p: [17.755, 47.553], i: 'Pannonhalma Győr közelében, egy domb tetején áll. A világörökség része.' },
-    { id: 'kolumbusz', m: 'vilag', c: 'tort', q: 'Hol lépett partra Kolumbusz Kristóf először 1492-ben (Guanahani, a mai San Salvador-sziget)?', p: [-74.480, 24.050], i: 'San Salvador a Bahama-szigeteken van, a Karib-térség északi szélén.' },
-    { id: 'tenochtitlan', m: 'vilag', c: 'tort', q: 'Hol állt az aztékok fővárosa, Tenochtitlán?', p: [-99.133, 19.433], i: 'Tenochtitlán helyén ma Mexikóváros belvárosa áll.' },
-    { id: 'machupicchu', m: 'vilag', c: 'tort', q: 'Hol van az inkák hegyi városa, Machu Picchu?', p: [-72.545, -13.163], i: 'Machu Picchu Peruban, az Andokban, Cuzco közelében van.' },
-    { id: 'piramisok', m: 'vilag', c: 'tort', q: 'Hol állnak a gízai piramisok?', p: [31.134, 29.979], i: 'Gíza Kairó mellett, a Nílus nyugati partján van, Egyiptomban.' },
-    { id: 'babilon', m: 'vilag', c: 'tort', q: 'Hol feküdt az ókori Babilon?', p: [44.421, 32.536], i: 'Babilon romjai a mai Irakban, az Eufrátesz mellett, Bagdadtól délre vannak.' },
-    { id: 'alexandria', m: 'vilag', c: 'tort', q: 'Hol van Alexandria, amelyet Nagy Sándor alapított, és ahol a híres könyvtár állt?', p: [29.919, 31.200], i: 'Alexandria Egyiptomban, a Nílus-delta nyugati szélén, a Földközi-tenger partján van.' },
-    { id: 'pearlharbor', m: 'vilag', c: 'tort', q: 'Hol van Pearl Harbor, amelyet Japán 1941-ben megtámadott?', p: [-157.950, 21.364], i: 'Pearl Harbor a Hawaii-szigeteken, Oahu szigetén van, a Csendes-óceán közepén.' },
-    { id: 'hirosima', m: 'vilag', c: 'tort', q: 'Melyik várost érte 1945. augusztus 6-án az első atombomba? Bökj a helyére!', p: [132.454, 34.395], i: 'Hirosima Japánban, Honsú szigetének délnyugati részén van.' },
+    { id: 'thermopulai', m: 'europa', c: 'tort', q: S.t('Hol volt a thermopülai csata (Kr. e. 480), ahol a spártaiak feltartóztatták a perzsa sereget?'), p: [22.537, 38.797], i: S.t('A Thermopülai-szoros Közép-Görögországban, a Maliai-öböl partján van.') },
+    { id: 'karthago', m: 'europa', c: 'tort', q: S.t('Hol feküdt Karthágó, Róma nagy ellenfele a pun háborúkban?'), p: [10.323, 36.853], i: S.t('Karthágó romjai a mai Tunisz (Tunézia) mellett, a tengerparton vannak.') },
+    { id: 'troja', m: 'europa', c: 'tort', q: S.t('Hol feküdt Trója, az Iliász városa (a mai Hisarlik-domb)?'), p: [26.239, 39.958], i: S.t('Trója a mai Törökország északnyugati sarkában, a Dardanellák bejáratánál feküdt.') },
+    { id: 'marathon', m: 'europa', c: 'tort', q: S.t('Hol volt a marathóni csata (Kr. e. 490)?'), p: [23.978, 38.118], i: S.t('Marathón síksága Athéntól északkeletre, kb. 40 km-re van – innen ered a maratoni futás távja.') },
+    { id: 'szalamisz', m: 'europa', c: 'tort', q: S.t('Hol volt a szalamiszi tengeri csata (Kr. e. 480)?'), p: [23.565, 37.955], i: S.t('A csata a Szalamisz-sziget és Attika partja közötti szorosban zajlott, Athén közelében.') },
+    { id: 'cannae', m: 'europa', c: 'tort', q: S.t('Hol aratott Hannibál nagy győzelmet a rómaiak felett (cannae-i csata, Kr. e. 216)?'), p: [16.132, 41.306], i: S.t('Cannae Dél-Olaszországban, Apuliában, az Ofanto folyó mellett feküdt.') },
+    { id: 'pompeji', m: 'europa', c: 'tort', q: S.t('Hol van Pompeji, amelyet Kr. u. 79-ben a Vezúv kitörése temetett be?'), p: [14.485, 40.749], i: S.t('Pompeji Nápoly mellett, a Vezúv lábánál fekszik.') },
+    { id: 'konstantinapoly', m: 'europa', c: 'tort', q: S.t('Melyik várost foglalták el a törökök 1453-ban, a Bizánci Birodalom fővárosát? Bökj a helyére!'), p: [28.980, 41.009], i: S.t('Konstantinápoly a mai Isztambul, a Boszporusz partján.') },
+    { id: 'hastings', m: 'europa', c: 'tort', q: S.t('Hol volt a hastingsi csata (1066), amely után Hódító Vilmos Anglia királya lett?'), p: [0.488, 50.913], i: S.t('A csata helyén ma Battle városka áll, Dél-Angliában, Hastings közelében.') },
+    { id: 'wittenberg', m: 'europa', c: 'tort', q: S.t('Melyik városban tette közzé Luther Márton a 95 tételét (1517)? Bökj a helyére!'), p: [12.643, 51.866], i: S.t('Wittenberg Németország keleti részén, az Elba partján fekszik.') },
+    { id: 'austerlitz', m: 'europa', c: 'tort', q: S.t('Hol volt Napóleon austerlitzi győzelme („három császár csatája”, 1805)?'), p: [16.762, 49.128], i: S.t('Austerlitz (ma Slavkov u Brna) Csehországban, Brno közelében van.') },
+    { id: 'waterloo', m: 'europa', c: 'tort', q: S.t('Hol szenvedett végső vereséget Napóleon 1815-ben?'), p: [4.412, 50.680], i: S.t('Waterloo Belgiumban, Brüsszeltől délre fekszik.') },
+    { id: 'verdun', m: 'europa', c: 'tort', q: S.t('Hol volt az első világháború egyik legvéresebb csatája, a verduni csata (1916)?'), p: [5.388, 49.160], i: S.t('Verdun Északkelet-Franciaországban, a Meuse (Maas) folyó partján van.') },
+    { id: 'doberdo', m: 'europa', c: 'tort', q: S.t('Hol volt a Doberdó-fennsík, ahol az első világháborúban sok magyar katona harcolt az olasz fronton?'), p: [13.542, 45.844], i: S.t('A Doberdó-fennsík az Isonzó folyó alsó szakaszánál, a mai Olaszország és Szlovénia határán van.') },
+    { id: 'trianon', m: 'europa', c: 'tort', q: S.t('Hol írták alá 1920-ban a trianoni békeszerződést (a Nagy-Trianon palota)?'), p: [2.105, 48.814], i: S.t('A Nagy-Trianon palota a versailles-i kastélypark része, Párizs mellett.') },
+    { id: 'normandia', m: 'europa', c: 'tort', q: S.t('Hol volt a normandiai partraszállás egyik leghíresebb partszakasza, az Omaha Beach (1944)?'), p: [-0.880, 49.370], i: S.t('Az Omaha Beach Észak-Franciaországban, Normandia partján van.') },
+    { id: 'sztalingrad', m: 'europa', c: 'tort', q: S.t('Hol volt a második világháború fordulópontját jelentő sztálingrádi csata (1942–1943)?'), p: [44.513, 48.708], i: S.t('Sztálingrád ma Volgográd, Oroszországban, a Volga partján.') },
+    { id: 'berlinifal', m: 'europa', c: 'tort', q: S.t('Hol áll a Brandenburgi kapu, amely mellett 1989-ig a berlini fal húzódott?'), p: [13.378, 52.516], i: S.t('A Brandenburgi kapu Berlin közepén van – a fal leomlása után a német egység jelképe lett.') },
+    { id: 'csernobil', m: 'europa', c: 'tort', q: S.t('Hol történt 1986-ban a csernobili atomerőmű-baleset?'), p: [30.099, 51.389], i: S.t('Az erőmű Észak-Ukrajnában, a fehérorosz határ közelében, Pripjaty város mellett van.') },
+    { id: 'rodosto', m: 'europa', c: 'tort', q: S.t('Hol élt száműzetésben II. Rákóczi Ferenc és Mikes Kelemen (Rodostó)?'), p: [27.511, 40.978], i: S.t('Rodostó a mai Tekirdağ, Törökország európai részén, a Márvány-tenger partján.') },
+    { id: 'nandorfehervar', m: 'europa', c: 'tort', q: S.t('Hol aratott győzelmet Hunyadi János a török felett 1456-ban (nándorfehérvári diadal)?'), p: [20.450, 44.823], i: S.t('Nándorfehérvár a mai Belgrád, a Száva és a Duna találkozásánál. Ennek emlékére szól a déli harangszó.') },
+    { id: 'muhi', m: 'magyarorszag', c: 'tort', q: S.t('Hol volt a tatárjárás idején a muhi csata (1241)?'), p: [20.928, 47.979], i: S.t('Muhi a Sajó partján, Miskolctól délkeletre fekszik.') },
+    { id: 'mohacs', m: 'magyarorszag', c: 'tort', q: S.t('Hol volt a mohácsi csata (1526)? (A Mohácsi Nemzeti Emlékhely a csatatér egy részén áll.)'), p: [18.647, 45.942], i: S.t('Az emlékhely Sátorhely mellett, Mohácstól délnyugatra van.') },
+    { id: 'eger', m: 'magyarorszag', c: 'tort', q: S.t('Hol áll az a vár, amelyet Dobó István 1552-ben megvédett a török ellen?'), p: [20.378, 47.904], i: S.t('Az egri vár a Bükk lábánál, Eger belvárosa felett áll.') },
+    { id: 'szigetvar', m: 'magyarorszag', c: 'tort', q: S.t('Hol esett el Zrínyi Miklós a vár védelmében (1566)?'), p: [17.802, 46.048], i: S.t('Szigetvár Somogy megyében, Pécstől nyugatra fekszik.') },
+    { id: 'koszeg', m: 'magyarorszag', c: 'tort', q: S.t('Melyik várat védte meg Jurisics Miklós 1532-ben a török fősereg ellen? Bökj a helyére!'), p: [16.540, 47.389], i: S.t('Kőszeg Vas megyében, az osztrák határ mellett, a Kőszegi-hegység lábánál van.') },
+    { id: 'arad', m: 'magyarorszag', c: 'tort', q: S.t('Hol végezték ki 1849. október 6-án a 13 honvédtisztet?'), p: [21.319, 46.176], i: S.t('Arad ma Romániában van, a Maros partján.') },
+    { id: 'szekesfehervar', m: 'magyarorszag', c: 'tort', q: S.t('Hol volt a középkori magyar királyok koronázó- és temetkezési temploma?'), p: [18.410, 47.191], i: S.t('Székesfehérváron – a királyi bazilika romjai a Nemzeti Emlékhelyen láthatók.') },
+    { id: 'tihany', m: 'magyarorszag', c: 'tort', q: S.t('Hol áll az az apátság, amelynek alapítólevele (1055) az első ismert magyar nyelvű szavakat őrzi?'), p: [17.889, 46.914], i: S.t('A Tihanyi Bencés Apátság a Balaton északi partján, a Tihanyi-félszigeten áll.') },
+    { id: 'pannonhalma', m: 'magyarorszag', c: 'tort', q: S.t('Hol van Magyarország legrégebbi bencés főapátsága (996)?'), p: [17.755, 47.553], i: S.t('Pannonhalma Győr közelében, egy domb tetején áll. A világörökség része.') },
+    { id: 'kolumbusz', m: 'vilag', c: 'tort', q: S.t('Hol lépett partra Kolumbusz Kristóf először 1492-ben (Guanahani, a mai San Salvador-sziget)?'), p: [-74.480, 24.050], i: S.t('San Salvador a Bahama-szigeteken van, a Karib-térség északi szélén.') },
+    { id: 'tenochtitlan', m: 'vilag', c: 'tort', q: S.t('Hol állt az aztékok fővárosa, Tenochtitlán?'), p: [-99.133, 19.433], i: S.t('Tenochtitlán helyén ma Mexikóváros belvárosa áll.') },
+    { id: 'machupicchu', m: 'vilag', c: 'tort', q: S.t('Hol van az inkák hegyi városa, Machu Picchu?'), p: [-72.545, -13.163], i: S.t('Machu Picchu Peruban, az Andokban, Cuzco közelében van.') },
+    { id: 'piramisok', m: 'vilag', c: 'tort', q: S.t('Hol állnak a gízai piramisok?'), p: [31.134, 29.979], i: S.t('Gíza Kairó mellett, a Nílus nyugati partján van, Egyiptomban.') },
+    { id: 'babilon', m: 'vilag', c: 'tort', q: S.t('Hol feküdt az ókori Babilon?'), p: [44.421, 32.536], i: S.t('Babilon romjai a mai Irakban, az Eufrátesz mellett, Bagdadtól délre vannak.') },
+    { id: 'alexandria', m: 'vilag', c: 'tort', q: S.t('Hol van Alexandria, amelyet Nagy Sándor alapított, és ahol a híres könyvtár állt?'), p: [29.919, 31.200], i: S.t('Alexandria Egyiptomban, a Nílus-delta nyugati szélén, a Földközi-tenger partján van.') },
+    { id: 'pearlharbor', m: 'vilag', c: 'tort', q: S.t('Hol van Pearl Harbor, amelyet Japán 1941-ben megtámadott?'), p: [-157.950, 21.364], i: S.t('Pearl Harbor a Hawaii-szigeteken, Oahu szigetén van, a Csendes-óceán közepén.') },
+    { id: 'hirosima', m: 'vilag', c: 'tort', q: S.t('Melyik várost érte 1945. augusztus 6-án az első atombomba? Bökj a helyére!'), p: [132.454, 34.395], i: S.t('Hirosima Japánban, Honsú szigetének délnyugati részén van.') },
     /* földrajz */
-    { id: 'balatonmely', m: 'magyarorszag', c: 'fold', q: 'Hol van a Balaton legmélyebb pontja (a Tihanyi-kút, kb. 11–13 m)?', p: [17.893, 46.893], i: 'A Tihanyi-félsziget és Szántód közötti szorosban, a komp útvonala közelében – itt a legkeskenyebb és legmélyebb a tó.' },
-    { id: 'kekes', m: 'magyarorszag', c: 'fold', q: 'Hol van Magyarország legmagasabb pontja, a Kékes (1014 m)?', p: [20.009, 47.873], i: 'A Kékes a Mátrában van, Heves megyében.' },
-    { id: 'legalacsonyabb', m: 'magyarorszag', c: 'fold', q: 'Hol van Magyarország legalacsonyabb pontja (kb. 76 m, Gyálarét)?', p: [20.10, 46.20], i: 'Szeged déli részén, a Tisza mentén, a szerb határ közelében.' },
-    { id: 'tokaj', m: 'magyarorszag', c: 'fold', q: 'Hol ömlik a Bodrog a Tiszába?', p: [21.408, 48.122], i: 'Tokajnál – a település a Tokaji-hegy lábánál, a két folyó találkozásánál fekszik.' },
-    { id: 'hevizto', m: 'magyarorszag', c: 'fold', q: 'Hol van Európa legnagyobb, fürdésre alkalmas természetes termálvizű tava?', p: [17.190, 46.790], i: 'A Hévízi-tó Zala megyében, Keszthelytől néhány kilométerre van.' },
-    { id: 'baradla', m: 'magyarorszag', c: 'fold', q: 'Hol van a Baradla-barlang, az Aggteleki Nemzeti Park cseppkőbarlangja?', p: [20.495, 48.472], i: 'Aggtelek a szlovák határ mellett, Borsod-Abaúj-Zemplén megye északi részén fekszik.' },
-    { id: 'hortobagy', m: 'magyarorszag', c: 'fold', q: 'Hol van Hortobágy, Magyarország első nemzeti parkjának névadó települése (a Kilenclyukú híddal)?', p: [21.151, 47.583], i: 'Hortobágy Hajdú-Bihar megyében, Debrecentől nyugatra van.' },
-    { id: 'dunaforras', m: 'europa', c: 'fold', q: 'Hol „ered” a Duna (ahol a Breg és a Brigach összefolyik)?', p: [8.500, 47.950], i: 'Donaueschingennél, Németország délnyugati részén, a Fekete-erdőben.' },
-    { id: 'dunatorkolat', m: 'europa', c: 'fold', q: 'Hol ömlik a Duna középső ága (a Sulina-ág) a Fekete-tengerbe?', p: [29.660, 45.155], i: 'Sulinánál, Romániában – a Duna-delta Európa egyik legnagyobb vizes élőhelye.' },
-    { id: 'gibraltar', m: 'europa', c: 'fold', q: 'Hol van a Gibraltári-szoros, amely Európát és Afrikát elválasztja?', p: [-5.600, 35.960], i: 'Spanyolország déli csúcsa és Marokkó között – a legkeskenyebb pontján kb. 14 km széles.' },
-    { id: 'greenwich', m: 'europa', c: 'fold', q: 'Hol halad át a kezdő hosszúsági kör (0°) a róla elnevezett csillagvizsgálónál?', p: [0.000, 51.477], i: 'Greenwichben, London délkeleti részén.' },
-    { id: 'elbrusz', m: 'europa', c: 'fold', q: 'Hol van az Elbrusz (5642 m), amelyet gyakran Európa legmagasabb hegyének tartanak?', p: [42.439, 43.355], i: 'Az Elbrusz a Kaukázusban, Oroszország déli részén emelkedik.' },
-    { id: 'montblanc', m: 'europa', c: 'fold', q: 'Hol van a Mont Blanc, az Alpok legmagasabb csúcsa?', p: [6.865, 45.833], i: 'Franciaország és Olaszország határán, Chamonix közelében.' },
-    { id: 'eyjafjalla', m: 'europa', c: 'fold', q: 'Hol van az Eyjafjallajökull vulkán, amelynek 2010-es kitörése miatt napokig leállt az európai légi forgalom?', p: [-19.620, 63.630], i: 'Izland déli részén, egy gleccser alatt.' },
-    { id: 'everest', m: 'vilag', c: 'fold', q: 'Hol van a Föld legmagasabb hegye, a Mount Everest?', p: [86.925, 27.988], i: 'A Himalájában, Nepál és Kína (Tibet) határán.' },
-    { id: 'challenger', m: 'vilag', c: 'fold', q: 'Hol van az óceánok legmélyebb pontja, a Challenger-mélység (Mariana-árok)?', p: [142.200, 11.350], i: 'A Csendes-óceán nyugati részén, Guam szigetétől délnyugatra – közel 11 km mély.' },
-    { id: 'holttenger', m: 'vilag', c: 'fold', q: 'Hol van a Holt-tenger, a szárazföld legmélyebb pontja (kb. 430 m-rel a tengerszint alatt)?', p: [35.500, 31.500], i: 'Izrael, Ciszjordánia és Jordánia között.' },
-    { id: 'kilimandzsaro', m: 'vilag', c: 'fold', q: 'Hol van Afrika legmagasabb hegye, a Kilimandzsáró?', p: [37.356, -3.067], i: 'Tanzánia északi részén, a kenyai határ közelében.' },
-    { id: 'viktoria', m: 'vilag', c: 'fold', q: 'Hol van a Viktória-vízesés?', p: [25.857, -17.924], i: 'A Zambézi folyón, Zambia és Zimbabwe határán.' },
-    { id: 'niagara', m: 'vilag', c: 'fold', q: 'Hol van a Niagara-vízesés?', p: [-79.075, 43.080], i: 'Az Egyesült Államok és Kanada határán, az Erie- és az Ontario-tó között.' },
-    { id: 'bajkal', m: 'vilag', c: 'fold', q: 'Hol van a Föld legmélyebb tava, a Bajkál-tó?', p: [108.000, 53.500], i: 'Oroszországban, Dél-Szibériában, a mongol határtól északra.' },
-    { id: 'uluru', m: 'vilag', c: 'fold', q: 'Hol van az Uluru (Ayers Rock), az őslakosok szent vörös sziklája?', p: [131.037, -25.344], i: 'Ausztrália közepén, a sivatagban.' },
-    { id: 'grandcanyon', m: 'vilag', c: 'fold', q: 'Hol van a Grand Canyon, a Colorado folyó által kivájt kanyon?', p: [-112.113, 36.107], i: 'Az Egyesült Államok délnyugati részén, Arizonában.' },
-    { id: 'ararat', m: 'vilag', c: 'fold', q: 'Hol van az Ararát hegy, ahol a hagyomány szerint Noé bárkája megfeneklett?', p: [44.298, 39.702], i: 'Törökország keleti csücskében, az örmény és az iráni határ közelében.' },
-    { id: 'krakatau', m: 'vilag', c: 'fold', q: 'Hol van a Krakatau vulkán, amelynek 1883-as kitörése az egész Földön hatott?', p: [105.423, -6.102], i: 'Indonéziában, Szumátra és Jáva között, a Szunda-szorosban.' },
-    { id: 'nullpont', m: 'vilag', c: 'fold', q: 'Hol metszi egymást az Egyenlítő és a kezdő hosszúsági kör (0° szélesség, 0° hosszúság)?', p: [0, 0], i: 'A Guineai-öbölben, a nyílt óceánon, Ghánától délre.' }
+    { id: 'balatonmely', m: 'magyarorszag', c: 'fold', q: S.t('Hol van a Balaton legmélyebb pontja (a Tihanyi-kút, kb. 11–13 m)?'), p: [17.893, 46.893], i: S.t('A Tihanyi-félsziget és Szántód közötti szorosban, a komp útvonala közelében – itt a legkeskenyebb és legmélyebb a tó.') },
+    { id: 'kekes', m: 'magyarorszag', c: 'fold', q: S.t('Hol van Magyarország legmagasabb pontja, a Kékes (1014 m)?'), p: [20.009, 47.873], i: S.t('A Kékes a Mátrában van, Heves megyében.') },
+    { id: 'legalacsonyabb', m: 'magyarorszag', c: 'fold', q: S.t('Hol van Magyarország legalacsonyabb pontja (kb. 76 m, Gyálarét)?'), p: [20.10, 46.20], i: S.t('Szeged déli részén, a Tisza mentén, a szerb határ közelében.') },
+    { id: 'tokaj', m: 'magyarorszag', c: 'fold', q: S.t('Hol ömlik a Bodrog a Tiszába?'), p: [21.408, 48.122], i: S.t('Tokajnál – a település a Tokaji-hegy lábánál, a két folyó találkozásánál fekszik.') },
+    { id: 'hevizto', m: 'magyarorszag', c: 'fold', q: S.t('Hol van Európa legnagyobb, fürdésre alkalmas természetes termálvizű tava?'), p: [17.190, 46.790], i: S.t('A Hévízi-tó Zala megyében, Keszthelytől néhány kilométerre van.') },
+    { id: 'baradla', m: 'magyarorszag', c: 'fold', q: S.t('Hol van a Baradla-barlang, az Aggteleki Nemzeti Park cseppkőbarlangja?'), p: [20.495, 48.472], i: S.t('Aggtelek a szlovák határ mellett, Borsod-Abaúj-Zemplén megye északi részén fekszik.') },
+    { id: 'hortobagy', m: 'magyarorszag', c: 'fold', q: S.t('Hol van Hortobágy, Magyarország első nemzeti parkjának névadó települése (a Kilenclyukú híddal)?'), p: [21.151, 47.583], i: S.t('Hortobágy Hajdú-Bihar megyében, Debrecentől nyugatra van.') },
+    { id: 'dunaforras', m: 'europa', c: 'fold', q: S.t('Hol „ered” a Duna (ahol a Breg és a Brigach összefolyik)?'), p: [8.500, 47.950], i: S.t('Donaueschingennél, Németország délnyugati részén, a Fekete-erdőben.') },
+    { id: 'dunatorkolat', m: 'europa', c: 'fold', q: S.t('Hol ömlik a Duna középső ága (a Sulina-ág) a Fekete-tengerbe?'), p: [29.660, 45.155], i: S.t('Sulinánál, Romániában – a Duna-delta Európa egyik legnagyobb vizes élőhelye.') },
+    { id: 'gibraltar', m: 'europa', c: 'fold', q: S.t('Hol van a Gibraltári-szoros, amely Európát és Afrikát elválasztja?'), p: [-5.600, 35.960], i: S.t('Spanyolország déli csúcsa és Marokkó között – a legkeskenyebb pontján kb. 14 km széles.') },
+    { id: 'greenwich', m: 'europa', c: 'fold', q: S.t('Hol halad át a kezdő hosszúsági kör (0°) a róla elnevezett csillagvizsgálónál?'), p: [0.000, 51.477], i: S.t('Greenwichben, London délkeleti részén.') },
+    { id: 'elbrusz', m: 'europa', c: 'fold', q: S.t('Hol van az Elbrusz (5642 m), amelyet gyakran Európa legmagasabb hegyének tartanak?'), p: [42.439, 43.355], i: S.t('Az Elbrusz a Kaukázusban, Oroszország déli részén emelkedik.') },
+    { id: 'montblanc', m: 'europa', c: 'fold', q: S.t('Hol van a Mont Blanc, az Alpok legmagasabb csúcsa?'), p: [6.865, 45.833], i: S.t('Franciaország és Olaszország határán, Chamonix közelében.') },
+    { id: 'eyjafjalla', m: 'europa', c: 'fold', q: S.t('Hol van az Eyjafjallajökull vulkán, amelynek 2010-es kitörése miatt napokig leállt az európai légi forgalom?'), p: [-19.620, 63.630], i: S.t('Izland déli részén, egy gleccser alatt.') },
+    { id: 'everest', m: 'vilag', c: 'fold', q: S.t('Hol van a Föld legmagasabb hegye, a Mount Everest?'), p: [86.925, 27.988], i: S.t('A Himalájában, Nepál és Kína (Tibet) határán.') },
+    { id: 'challenger', m: 'vilag', c: 'fold', q: S.t('Hol van az óceánok legmélyebb pontja, a Challenger-mélység (Mariana-árok)?'), p: [142.200, 11.350], i: S.t('A Csendes-óceán nyugati részén, Guam szigetétől délnyugatra – közel 11 km mély.') },
+    { id: 'holttenger', m: 'vilag', c: 'fold', q: S.t('Hol van a Holt-tenger, a szárazföld legmélyebb pontja (kb. 430 m-rel a tengerszint alatt)?'), p: [35.500, 31.500], i: S.t('Izrael, Ciszjordánia és Jordánia között.') },
+    { id: 'kilimandzsaro', m: 'vilag', c: 'fold', q: S.t('Hol van Afrika legmagasabb hegye, a Kilimandzsáró?'), p: [37.356, -3.067], i: S.t('Tanzánia északi részén, a kenyai határ közelében.') },
+    { id: 'viktoria', m: 'vilag', c: 'fold', q: S.t('Hol van a Viktória-vízesés?'), p: [25.857, -17.924], i: S.t('A Zambézi folyón, Zambia és Zimbabwe határán.') },
+    { id: 'niagara', m: 'vilag', c: 'fold', q: S.t('Hol van a Niagara-vízesés?'), p: [-79.075, 43.080], i: S.t('Az Egyesült Államok és Kanada határán, az Erie- és az Ontario-tó között.') },
+    { id: 'bajkal', m: 'vilag', c: 'fold', q: S.t('Hol van a Föld legmélyebb tava, a Bajkál-tó?'), p: [108.000, 53.500], i: S.t('Oroszországban, Dél-Szibériában, a mongol határtól északra.') },
+    { id: 'uluru', m: 'vilag', c: 'fold', q: S.t('Hol van az Uluru (Ayers Rock), az őslakosok szent vörös sziklája?'), p: [131.037, -25.344], i: S.t('Ausztrália közepén, a sivatagban.') },
+    { id: 'grandcanyon', m: 'vilag', c: 'fold', q: S.t('Hol van a Grand Canyon, a Colorado folyó által kivájt kanyon?'), p: [-112.113, 36.107], i: S.t('Az Egyesült Államok délnyugati részén, Arizonában.') },
+    { id: 'ararat', m: 'vilag', c: 'fold', q: S.t('Hol van az Ararát hegy, ahol a hagyomány szerint Noé bárkája megfeneklett?'), p: [44.298, 39.702], i: S.t('Törökország keleti csücskében, az örmény és az iráni határ közelében.') },
+    { id: 'krakatau', m: 'vilag', c: 'fold', q: S.t('Hol van a Krakatau vulkán, amelynek 1883-as kitörése az egész Földön hatott?'), p: [105.423, -6.102], i: S.t('Indonéziában, Szumátra és Jáva között, a Szunda-szorosban.') },
+    { id: 'nullpont', m: 'vilag', c: 'fold', q: S.t('Hol metszi egymást az Egyenlítő és a kezdő hosszúsági kör (0° szélesség, 0° hosszúság)?'), p: [0, 0], i: S.t('A Guineai-öbölben, a nyílt óceánon, Ghánától délre.') }
   ];
 
   /* ---------------------------------------------------------------- közös segédek */
   function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
-  function kmTxt(km) { return km < 10 ? km.toFixed(1).replace('.', ',') + ' km' : fmt(km) + ' km'; }
+  function kmTxt(km) { return km < 10 ? S.fmtNum(km, 1, 'fix') + ' km' : fmt(km) + ' km'; }
   function db() { var d = S.store.get('terkep', null); if (!d || typeof d !== 'object') d = { rek: {}, pont: 0, db: 0 }; d.rek = d.rek || {}; return d; }
   var MODES = {
-    holvan: { t: 'Hol van?', ico: '📍', d: 'Megnevezünk egy országot, megyét, folyót vagy hegyet – bökj rá a térképen! Minél közelebb, annál több pont.' },
-    mieza: { t: 'Mi ez?', ico: '❓', d: 'Kiemelünk egy területet vagy helyet – válaszd ki a 4 lehetőség közül, mi az!' },
-    fovaros: { t: 'Fővárosok párosítása', ico: '🏛️', d: 'Párosítsd az országokat a fővárosukkal (Magyarországon: a megyéket a megyeszékhellyel)!' },
-    tipp: { t: 'Térképes tipp', ico: '🎯', d: 'Történelmi helyszínek és földrajzi csodák: hol volt a csata, hol van a mélypont? Tippelj – a távolság számít!' },
-    verseny: { t: 'Időre!', ico: '⏱️', d: '60 másodperc: hány területet találsz meg? Sorozatban egyre több pont jár.' },
-    felfedez: { t: 'Felfedező', ico: '🔎', d: 'Böngészd szabadon a térképet: bökj bárhová, és megtudod, mi az.' }
+    holvan: { t: S.t('Hol van?'), ico: '📍', d: S.t('Megnevezünk egy országot, megyét, folyót vagy hegyet – bökj rá a térképen! Minél közelebb, annál több pont.') },
+    mieza: { t: 'Mi ez?', ico: '❓', d: S.t('Kiemelünk egy területet vagy helyet – válaszd ki a 4 lehetőség közül, mi az!') },
+    fovaros: { t: S.t('Fővárosok párosítása'), ico: '🏛️', d: S.t('Párosítsd az országokat a fővárosukkal (Magyarországon: a megyéket a megyeszékhellyel)!') },
+    tipp: { t: S.t('Térképes tipp'), ico: '🎯', d: S.t('Történelmi helyszínek és földrajzi csodák: hol volt a csata, hol van a mélypont? Tippelj – a távolság számít!') },
+    verseny: { t: S.t('Időre!'), ico: '⏱️', d: S.t('60 másodperc: hány területet találsz meg? Sorozatban egyre több pont jár.') },
+    felfedez: { t: S.t('Felfedező'), ico: '🔎', d: S.t('Böngészd szabadon a térképet: bökj bárhová, és megtudod, mi az.') }
   };
   function finish(mode, mapId, o) {
     var d = db(), key = mode + (mapId ? '-' + mapId : ''), r = d.rek[key] || { pont: 0, db: 0 }, prev = r.pont, p = Math.max(0, Math.round(o.pont));
@@ -510,17 +510,17 @@
     S.store.set('terkep', d);
     var title = MODES[mode].t + (mapId && MAPS[mapId] ? ' – ' + MAPS[mapId].t : '');
     if (S.classEvent && p > 0) {
-      try { S.classEvent({ type: 'terkep', gid: 'terkep', tid: key, sn: '🗺️ Térképjáték', tn: title, score: p, correct: o.correct, total: o.total, label: '🗺️ ' + title + ' – ' + fmt(p) + ' pont', href: '#/terkep/' + mode + (mapId ? '?m=' + mapId : '') }); } catch (e) {}
+      try { S.classEvent({ type: 'terkep', gid: 'terkep', tid: key, sn: S.t('🗺️ Térképjáték'), tn: title, score: p, correct: o.correct, total: o.total, label: '🗺️ ' + title + ' – ' + fmt(p) + S.t(' pont'), href: '#/terkep/' + mode + (mapId ? '?m=' + mapId : '') }); } catch (e) {}
     }
     return { p: p, rec: p > prev && prev > 0, first: !prev && p > 0, prev: prev };
   }
   function resultCard(mode, mapId, res, lines, max) {
-    return '<div class="card pad tj-result" role="status"><div class="tj-big">' + (res.p > 0 ? fmt(res.p) + ' pont' : 'Most nem lett pont') + (max ? '<small> / ' + fmt(max) + '</small>' : '') + '</div>' +
-      (res.rec ? '<p class="tj-rec">🏆 Új rekord! (az eddigi: ' + fmt(res.prev) + ')</p>' : res.prev ? '<p class="muted">Rekordod: ' + fmt(Math.max(res.prev, res.p)) + ' pont</p>' : '') +
+    return '<div class="card pad tj-result" role="status"><div class="tj-big">' + (res.p > 0 ? fmt(res.p) + S.t(' pont') : S.t('Most nem lett pont')) + (max ? '<small> / ' + fmt(max) + '</small>' : '') + '</div>' +
+      (res.rec ? S.t('<p class="tj-rec">🏆 Új rekord! (az eddigi: ') + fmt(res.prev) + ')</p>' : res.prev ? S.t('<p class="muted">Rekordod: ') + fmt(Math.max(res.prev, res.p)) + S.t(' pont</p>') : '') +
       (lines || '') +
-      '<p class="tj-actions"><button type="button" class="btn primary" data-again>🔁 Újra</button> <a class="btn" href="#/terkep">🗺️ Vissza a térképjátékokhoz</a></p></div>';
+      S.t('<p class="tj-actions"><button type="button" class="btn primary" data-again>🔁 Újra</button> <a class="btn" href="#/terkep">🗺️ Vissza a térképjátékokhoz</a></p></div>');
   }
-  function crumbs(t) { return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (t ? '<a href="#/terkep">Térképjáték</a><span>›</span><span>' + esc(t) + '</span>' : '<span>Térképjáték</span>') + '</nav>'; }
+  function crumbs(t) { return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (t ? S.t('<a href="#/terkep">Térképjáték</a><span>›</span><span>') + esc(t) + '</span>' : S.t('<span>Térképjáték</span>')) + '</nav>'; }
   function mapOk(mode, id) {
     var m = MAPS[id]; if (!m) return false;
     if (mode === 'fovaros') return !!m.caps;
@@ -529,7 +529,7 @@
     return true;
   }
   function mapChips(mode, cur) {
-    return '<div class="tj-maps" role="group" aria-label="Térkép választása">' + MAP_ORDER.filter(function (id) { return mapOk(mode, id); }).map(function (id) {
+    return S.t('<div class="tj-maps" role="group" aria-label="Térkép választása">') + MAP_ORDER.filter(function (id) { return mapOk(mode, id); }).map(function (id) {
       var m = MAPS[id]; return '<a class="chip' + (id === cur ? ' on' : '') + '" href="#/terkep/' + mode + '?m=' + id + '">' + m.ico + ' ' + esc(m.t) + '</a>';
     }).join('') + '</div>';
   }
@@ -544,23 +544,23 @@
   function hub(main) {
     var d = db(), nQ = TIPP.length;
     var w = G().layers.world.items.filter(function (i) { return i.q; }).length, e = G().layers.eu.items.filter(function (i) { return i.q; }).length;
-    main.innerHTML = crumbs() + '<h1>🗺️ Földrajzi térképjáték</h1>' +
-      '<p class="lead">' + (S.level === 'egyetem' ? 'Valós koordinátákból vetített térképek (Natural Earth): ' + w + ' ország, ' + e + ' európai állam, Magyarország 19 megyéje és Budapest, folyók, tavak, hegységek. A távolságot gömbi (haversine) képlettel számoljuk.' :
-        'Országok, fővárosok, megyék, folyók és hegyek – bökj a térképre, és gyűjts pontot! Nagyíthatsz is: két ujjal vagy a + gombbal.') + '</p>' +
-      (d.pont ? '<p class="tj-total">🏅 Eddig összesen: <b>' + fmt(d.pont) + '</b> pont · ' + fmt(d.db) + ' játék</p>' : '') +
+    main.innerHTML = crumbs() + S.t('<h1>🗺️ Földrajzi térképjáték</h1>') +
+      '<p class="lead">' + (S.level === 'egyetem' ? S.t('Valós koordinátákból vetített térképek (Natural Earth): ') + w + S.t(' ország, ') + e + S.t(' európai állam, Magyarország 19 megyéje és Budapest, folyók, tavak, hegységek. A távolságot gömbi (haversine) képlettel számoljuk.') :
+        S.t('Országok, fővárosok, megyék, folyók és hegyek – bökj a térképre, és gyűjts pontot! Nagyíthatsz is: két ujjal vagy a + gombbal.')) + '</p>' +
+      (d.pont ? S.t('<p class="tj-total">🏅 Eddig összesen: <b>') + fmt(d.pont) + S.t('</b> pont · ') + fmt(d.db) + S.t(' játék</p>') : '') +
       '<div class="tj-modes">' + Object.keys(MODES).map(function (k) {
         var md = MODES[k], best = 0;
         Object.keys(d.rek).forEach(function (rk) { if (rk.indexOf(k) === 0 && (rk === k || rk.charAt(k.length) === '-')) best = Math.max(best, d.rek[rk].pont); });
         var href = '#/terkep/' + k + (k === 'tipp' ? '' : '?m=' + (k === 'verseny' || k === 'fovaros' ? 'europa' : S.store.get('terkep.map', 'europa')));
         return '<a class="card pad tj-mode" href="' + href + '"><span class="tj-mico">' + md.ico + '</span><b>' + esc(md.t) + '</b><span class="muted">' + esc(md.d) + '</span>' +
-          (k === 'tipp' ? '<span class="chip">' + nQ + ' kérdés</span>' : '') + (best ? '<span class="tj-best">🏆 ' + fmt(best) + '</span>' : '') + '</a>';
+          (k === 'tipp' ? '<span class="chip">' + nQ + S.t(' kérdés</span>') : '') + (best ? '<span class="tj-best">🏆 ' + fmt(best) + '</span>' : '') + '</a>';
       }).join('') + '</div>' +
-      '<h2>Térképek</h2><div class="tj-maplist">' + MAP_ORDER.map(function (id) {
+      S.t('<h2>Térképek</h2><div class="tj-maplist">') + MAP_ORDER.map(function (id) {
         var m = MAPS[id], M = prepMap(id);
-        return '<div class="card pad tj-mapcard"><b>' + m.ico + ' ' + esc(m.t) + '</b><span class="muted">' + M.pool.length + ' ' + (m.kind === 'termeszet' ? 'objektum' : m.kind === 'megye' ? 'terület' : 'ország') + '</span>' +
-          '<span class="tj-mlinks"><a href="#/terkep/holvan?m=' + id + '">📍 Hol van?</a><a href="#/terkep/mieza?m=' + id + '">❓ Mi ez?</a><a href="#/terkep/felfedez?m=' + id + '">🔎 Böngész</a>' + (m.caps ? '<a href="#/terkep/fovaros?m=' + id + '">🏛️ ' + esc(m.caps) + '</a>' : '') + '</span></div>';
+        return '<div class="card pad tj-mapcard"><b>' + m.ico + ' ' + esc(m.t) + '</b><span class="muted">' + M.pool.length + ' ' + (m.kind === 'termeszet' ? 'objektum' : m.kind === 'megye' ? S.t('terület') : S.t('ország')) + '</span>' +
+          '<span class="tj-mlinks"><a href="#/terkep/holvan?m=' + id + S.t('">📍 Hol van?</a><a href="#/terkep/mieza?m=') + id + '">❓ Mi ez?</a><a href="#/terkep/felfedez?m=' + id + S.t('">🔎 Böngész</a>') + (m.caps ? '<a href="#/terkep/fovaros?m=' + id + '">🏛️ ' + esc(m.caps) + '</a>' : '') + '</span></div>';
       }).join('') + '</div>' +
-      '<p class="muted tj-src">Térképadatok: Natural Earth (közkincs), erősen egyszerűsítve. A határok vázlatosak; a vitatott területeket nem kérdezzük.</p>';
+      S.t('<p class="muted tj-src">Térképadatok: Natural Earth (közkincs), erősen egyszerűsítve. A határok vázlatosak; a vitatott területeket nem kérdezzük.</p>');
     return true;
   }
 
@@ -568,10 +568,10 @@
   function gameHolvan(main, mapId) {
     var M = prepMap(mapId), N = 10, maxKm = M.m.maxKm;
     var qs = shuf(easyPool(M)).slice(0, N), i = 0, total = 0, hits = 0, pin = null, done = false, ctl;
-    main.innerHTML = crumbs(MODES.holvan.t) + '<h1>📍 Hol van? <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('holvan', mapId) +
+    main.innerHTML = crumbs(MODES.holvan.t) + S.t('<h1>📍 Hol van? <small class="muted">') + esc(M.m.t) + '</small></h1>' + mapChips('holvan', mapId) +
       '<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"></div></div><div class="tj-host"></div>' +
-      '<div class="tj-ctrl"><button type="button" class="btn primary" data-ok disabled>✔ Ez az!</button><button type="button" class="btn" data-next hidden>Következő ▶</button></div><div class="tj-res"></div>' +
-      '<p class="muted tj-help">' + (M.m.kind === 'termeszet' ? 'A hegyeket és csúcsokat nem rajzoljuk ki: bökj oda, ahol szerinted vannak – a távolság számít. ' : '') + 'Koppints a térképre (egy pin jelenik meg), szükség esetén nagyíts rá, majd nyomd meg: „Ez az!”.</p>';
+      S.t('<div class="tj-ctrl"><button type="button" class="btn primary" data-ok disabled>✔ Ez az!</button><button type="button" class="btn" data-next hidden>Következő ▶</button></div><div class="tj-res"></div>') +
+      '<p class="muted tj-help">' + (M.m.kind === 'termeszet' ? S.t('A hegyeket és csúcsokat nem rajzoljuk ki: bökj oda, ahol szerinted vannak – a távolság számít. ') : '') + S.t('Koppints a térképre (egy pin jelenik meg), szükség esetén nagyíts rá, majd nyomd meg: „Ez az!”.</p>');
     var q = main.querySelector('.tj-q'), stat = main.querySelector('.tj-stat'), ok = main.querySelector('[data-ok]'), nx = main.querySelector('[data-next]');
     ctl = render(main.querySelector('.tj-host'), mapId, { hide: ['p'], onPick: function (ll) {
       if (done) return;
@@ -580,8 +580,8 @@
     function ask() {
       var o = qs[i]; pin = null; done = false; ctl.clearMarks(); ctl.unhighlight(); ctl.hideTip();
       ok.disabled = true; ok.hidden = false; nx.hidden = true;
-      q.innerHTML = '<span class="tj-qn">' + (i + 1) + '/' + qs.length + '</span> Hol van: <b>' + esc(itemName(o)) + '</b>' + (kindLabel(o) && M.m.kind === 'termeszet' ? ' <span class="muted">(' + kindLabel(o) + ')</span>' : '') + '?';
-      stat.textContent = fmt(total) + ' pont';
+      q.innerHTML = '<span class="tj-qn">' + (i + 1) + '/' + qs.length + S.t('</span> Hol van: <b>') + esc(itemName(o)) + '</b>' + (kindLabel(o) && M.m.kind === 'termeszet' ? ' <span class="muted">(' + kindLabel(o) + ')</span>' : '') + '?';
+      stat.textContent = fmt(total) + S.t(' pont');
     }
     ok.addEventListener('click', function () {
       if (!pin || done) return; done = true;
@@ -589,15 +589,15 @@
       total += pts; if (r.hit || pts >= 900) hits++;
       ctl.highlight(o.id, r.hit ? 'tj-ok' : 'tj-hl');
       if (!r.hit) { ctl.line(pin, r.to); ctl.mark(r.to, 'tj-target'); ctl.focusPoints([pin, r.to]); }
-      ctl.tip((r.hit ? '🎯 Telitalálat! ' : '📏 ' + kmTxt(r.km) + ' – ') + '<b>+' + fmt(pts) + ' pont</b>' + (o.cap ? '<br><span class="muted">' + (M.m.layer === 'hu' ? 'Megyeszékhely' : 'Főváros') + ': ' + esc(o.cap) + '</span>' : ''));
-      stat.textContent = fmt(total) + ' pont';
-      ok.hidden = true; nx.hidden = false; nx.textContent = i + 1 < qs.length ? 'Következő ▶' : 'Eredmény ▶'; nx.focus();
+      ctl.tip((r.hit ? S.t('🎯 Telitalálat! ') : '📏 ' + kmTxt(r.km) + ' – ') + '<b>+' + fmt(pts) + S.t(' pont</b>') + (o.cap ? '<br><span class="muted">' + (M.m.layer === 'hu' ? S.t('Megyeszékhely') : S.t('Főváros')) + ': ' + esc(o.cap) + '</span>' : ''));
+      stat.textContent = fmt(total) + S.t(' pont');
+      ok.hidden = true; nx.hidden = false; nx.textContent = i + 1 < qs.length ? S.t('Következő ▶') : S.t('Eredmény ▶'); nx.focus();
     });
     nx.addEventListener('click', function () {
       i++; if (i < qs.length) { ctl.reset(); ask(); return; }
       var res = finish('holvan', mapId, { pont: total, correct: hits, total: qs.length });
       main.querySelector('.tj-ctrl').hidden = true;
-      main.querySelector('.tj-res').innerHTML = resultCard('holvan', mapId, res, '<p>' + hits + ' / ' + qs.length + ' találat (vagy nagyon közeli tipp).</p>', qs.length * 1000);
+      main.querySelector('.tj-res').innerHTML = resultCard('holvan', mapId, res, '<p>' + hits + ' / ' + qs.length + S.t(' találat (vagy nagyon közeli tipp).</p>'), qs.length * 1000);
       main.querySelector('[data-again]').addEventListener('click', function () { gameHolvan(main, mapId); });
     });
     ask();
@@ -625,8 +625,8 @@
       ctl.highlight(o.id, 'tj-hl');
       if (o.t === 'p') ctl.focus(o.id, 1, W / 2.2);
       else if (o.tiny || Math.max(o.bb[2] - o.bb[0], o.bb[3] - o.bb[1]) < W * 0.05) ctl.focus(o.id, 8);
-      q.innerHTML = '<span class="tj-qn">' + (i + 1) + '/' + qs.length + '</span> Mi a kiemelt ' + (M.m.kind === 'termeszet' ? 'hely' : kindLabel(o)) + ' neve?';
-      stat.textContent = fmt(total) + ' pont';
+      q.innerHTML = '<span class="tj-qn">' + (i + 1) + '/' + qs.length + S.t('</span> Mi a kiemelt ') + (M.m.kind === 'termeszet' ? 'hely' : kindLabel(o)) + S.t(' neve?');
+      stat.textContent = fmt(total) + S.t(' pont');
       var opts = shuf([o].concat(distractors(o)));
       box.innerHTML = opts.map(function (x) { return '<button type="button" class="btn tj-opt" data-id="' + esc(x.id) + '">' + esc(x.n) + '</button>'; }).join('');
       t0 = Date.now();
@@ -639,16 +639,16 @@
       box.dataset.lock = '1';
       [].forEach.call(box.querySelectorAll('.tj-opt'), function (x) { x.disabled = true; if (x.getAttribute('data-id') === o.id) x.classList.add('tj-right'); });
       if (!right) b.classList.add('tj-wrong');
-      ctl.tip((right ? '✅ Helyes! <b>+' + fmt(pts) + ' pont</b>' : '❌ Ez: <b>' + esc(o.n) + '</b>') + (o.cap ? '<br><span class="muted">' + (M.m.layer === 'hu' ? 'Megyeszékhely' : 'Főváros') + ': ' + esc(o.cap) + '</span>' : ''));
-      stat.textContent = fmt(total) + ' pont';
-      var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn primary tj-nextb'; nb.textContent = i + 1 < qs.length ? 'Következő ▶' : 'Eredmény ▶';
+      ctl.tip((right ? S.t('✅ Helyes! <b>+') + fmt(pts) + S.t(' pont</b>') : '❌ Ez: <b>' + esc(o.n) + '</b>') + (o.cap ? '<br><span class="muted">' + (M.m.layer === 'hu' ? S.t('Megyeszékhely') : S.t('Főváros')) + ': ' + esc(o.cap) + '</span>' : ''));
+      stat.textContent = fmt(total) + S.t(' pont');
+      var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn primary tj-nextb'; nb.textContent = i + 1 < qs.length ? S.t('Következő ▶') : S.t('Eredmény ▶');
       box.appendChild(nb); nb.focus();
       nb.addEventListener('click', function () {
         delete box.dataset.lock; i++;
         if (i < qs.length) { ask(); return; }
         box.innerHTML = '';
         var res = finish('mieza', mapId, { pont: total, correct: good, total: qs.length });
-        main.querySelector('.tj-res').innerHTML = resultCard('mieza', mapId, res, '<p>' + good + ' / ' + qs.length + ' helyes válasz.</p>', qs.length * 1000);
+        main.querySelector('.tj-res').innerHTML = resultCard('mieza', mapId, res, '<p>' + good + ' / ' + qs.length + S.t(' helyes válasz.</p>'), qs.length * 1000);
         main.querySelector('[data-again]').addEventListener('click', function () { gameMieza(main, mapId); });
       });
     });
@@ -660,21 +660,21 @@
     var M = prepMap(mapId), ROUNDS = 3, PER = 5;
     var pool = shuf(easyPool(M).filter(function (o) { return o.cap; })), round = 0, total = 0, good = 0, miss = 0, ctl, sel = null, left = 0;
     var hu = M.m.layer === 'hu';
-    main.innerHTML = crumbs(MODES.fovaros.t) + '<h1>🏛️ ' + (hu ? 'Megyék és megyeszékhelyek' : 'Országok és fővárosok') + ' <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('fovaros', mapId) +
+    main.innerHTML = crumbs(MODES.fovaros.t) + '<h1>🏛️ ' + (hu ? S.t('Megyék és megyeszékhelyek') : S.t('Országok és fővárosok')) + ' <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('fovaros', mapId) +
       '<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"></div></div>' +
       '<div class="tj-pairwrap"><div class="tj-pairs"><div class="tj-col" data-col="a"></div><div class="tj-col" data-col="b"></div></div><div class="tj-host tj-small"></div></div><div class="tj-res"></div>' +
-      '<p class="muted tj-help">Válassz ki egy ' + (hu ? 'megyét' : 'országot') + ' (a térképen is látod, hol van), majd a ' + (hu ? 'székhelyét' : 'fővárosát') + '. Jó pár: +200 pont, hibás próba: −50 pont.</p>';
+      S.t('<p class="muted tj-help">Válassz ki egy ') + (hu ? S.t('megyét') : S.t('országot')) + S.t(' (a térképen is látod, hol van), majd a ') + (hu ? S.t('székhelyét') : S.t('fővárosát')) + S.t('. Jó pár: +200 pont, hibás próba: −50 pont.</p>');
     var q = main.querySelector('.tj-q'), stat = main.querySelector('.tj-stat'), A = main.querySelector('[data-col="a"]'), B = main.querySelector('[data-col="b"]');
     ctl = render(main.querySelector('.tj-host'), mapId, { hide: ['p'] });
     function deal() {
       var set = pool.slice(round * PER, round * PER + PER); left = set.length; sel = null;
       ctl.clearMarks(); ctl.unhighlight(); ctl.hideTip();
       set.forEach(function (o) { ctl.highlight(o.id, 'tj-sel'); });
-      q.innerHTML = '<span class="tj-qn">' + (round + 1) + '/' + ROUNDS + '</span> Párosítsd!';
+      q.innerHTML = '<span class="tj-qn">' + (round + 1) + '/' + ROUNDS + S.t('</span> Párosítsd!');
       A.innerHTML = shuf(set).map(function (o) { return '<button type="button" class="btn tj-pa" data-id="' + esc(o.id) + '">' + esc(o.n) + '</button>'; }).join('');
       B.innerHTML = shuf(set).map(function (o) { return '<button type="button" class="btn tj-pb" data-id="' + esc(o.id) + '">' + esc(o.cap) + '</button>'; }).join('');
       if (set.length) ctl.focusPoints(set.map(function (o) { return o.raw.cp || M.inv(o.c); }));
-      stat.textContent = fmt(total) + ' pont';
+      stat.textContent = fmt(total) + S.t(' pont');
     }
     A.addEventListener('click', function (e) {
       var b = e.target.closest('.tj-pa'); if (!b || b.disabled) return;
@@ -685,7 +685,7 @@
     });
     B.addEventListener('click', function (e) {
       var b = e.target.closest('.tj-pb'); if (!b || b.disabled) return;
-      if (!sel) { ctl.tip('Először válassz ' + (hu ? 'megyét' : 'országot') + ' a bal oldali oszlopból!', 1800); return; }
+      if (!sel) { ctl.tip(S.t('Először válassz ') + (hu ? S.t('megyét') : S.t('országot')) + S.t(' a bal oldali oszlopból!'), 1800); return; }
       var o = M.byId[sel];
       if (b.getAttribute('data-id') === sel) {
         total += 200; good++; left--;
@@ -703,11 +703,11 @@
         total = Math.max(0, total - 50); miss++;
         b.classList.add('tj-wrong'); setTimeout(function () { b.classList.remove('tj-wrong'); }, 600);
       }
-      stat.textContent = fmt(total) + ' pont';
+      stat.textContent = fmt(total) + S.t(' pont');
     });
     function end() {
       var res = finish('fovaros', mapId, { pont: total, correct: good, total: good + miss });
-      main.querySelector('.tj-res').innerHTML = resultCard('fovaros', mapId, res, '<p>' + good + ' jó pár, ' + miss + ' hibás próbálkozás.</p>', ROUNDS * PER * 200);
+      main.querySelector('.tj-res').innerHTML = resultCard('fovaros', mapId, res, '<p>' + good + S.t(' jó pár, ') + miss + S.t(' hibás próbálkozás.</p>'), ROUNDS * PER * 200);
       main.querySelector('[data-again]').addEventListener('click', function () { gameFovaros(main, mapId); });
     }
     deal();
@@ -717,11 +717,11 @@
   function gameTipp(main, cat) {
     var N = 10, list = TIPP.filter(function (t) { return !cat || t.c === cat; });
     var qs = shuf(list).slice(0, N), i = 0, total = 0, near = 0, pin = null, done = false, ctl = null, curMap = null;
-    main.innerHTML = crumbs(MODES.tipp.t) + '<h1>🎯 Térképes tipp</h1>' +
-      '<div class="tj-maps"><a class="chip' + (!cat ? ' on' : '') + '" href="#/terkep/tipp">🎲 Vegyes</a><a class="chip' + (cat === 'tort' ? ' on' : '') + '" href="#/terkep/tipp?c=tort">🏛️ Történelem</a><a class="chip' + (cat === 'fold' ? ' on' : '') + '" href="#/terkep/tipp?c=fold">🏔️ Földrajz</a></div>' +
+    main.innerHTML = crumbs(MODES.tipp.t) + S.t('<h1>🎯 Térképes tipp</h1>') +
+      '<div class="tj-maps"><a class="chip' + (!cat ? ' on' : '') + '" href="#/terkep/tipp">🎲 Vegyes</a><a class="chip' + (cat === 'tort' ? ' on' : '') + S.t('" href="#/terkep/tipp?c=tort">🏛️ Történelem</a><a class="chip') + (cat === 'fold' ? ' on' : '') + S.t('" href="#/terkep/tipp?c=fold">🏔️ Földrajz</a></div>') +
       '<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"></div></div><div class="tj-host"></div>' +
-      '<div class="tj-ctrl"><button type="button" class="btn primary" data-ok disabled>✔ Itt van!</button><button type="button" class="btn" data-next hidden>Következő ▶</button></div><div class="tj-info"></div><div class="tj-res"></div>' +
-      '<p class="muted tj-help">Bökj a térképre (nagyíthatsz is), majd nyomd meg az „Itt van!” gombot. A pont a valós helytől mért távolságtól függ (legfeljebb 1000 kérdésenként).</p>';
+      S.t('<div class="tj-ctrl"><button type="button" class="btn primary" data-ok disabled>✔ Itt van!</button><button type="button" class="btn" data-next hidden>Következő ▶</button></div><div class="tj-info"></div><div class="tj-res"></div>') +
+      S.t('<p class="muted tj-help">Bökj a térképre (nagyíthatsz is), majd nyomd meg az „Itt van!” gombot. A pont a valós helytől mért távolságtól függ (legfeljebb 1000 kérdésenként).</p>');
     var q = main.querySelector('.tj-q'), stat = main.querySelector('.tj-stat'), ok = main.querySelector('[data-ok]'), nx = main.querySelector('[data-next]'), info = main.querySelector('.tj-info');
     function ask() {
       var t = qs[i]; pin = null; done = false; info.innerHTML = '';
@@ -731,23 +731,23 @@
       } else { ctl.clearMarks(); ctl.unhighlight(); ctl.hideTip(); ctl.reset(); }
       ok.disabled = true; ok.hidden = false; nx.hidden = true;
       q.innerHTML = '<span class="tj-qn">' + (i + 1) + '/' + qs.length + '</span> ' + esc(t.q) + ' <span class="muted">(' + MAPS[t.m].ico + ' ' + esc(MAPS[t.m].t.replace(' országai', '').replace(' megyéi', '')) + ')</span>';
-      stat.textContent = fmt(total) + ' pont';
+      stat.textContent = fmt(total) + S.t(' pont');
     }
     ok.addEventListener('click', function () {
       if (!pin || done) return; done = true;
       var t = qs[i], km = distanceKm(pin, t.p), pts = score(km, MAPS[t.m].maxKm);
       total += pts; if (pts >= 700) near++;
       ctl.mark(t.p, 'tj-target'); ctl.line(pin, t.p); ctl.focusPoints([pin, t.p]);
-      ctl.tip('📏 ' + kmTxt(km) + ' – <b>+' + fmt(pts) + ' pont</b>');
-      info.innerHTML = '<div class="note tj-note"><b>' + (pts >= 900 ? '🎯 Szinte pontosan!' : pts >= 500 ? '👍 Közel jártál!' : '📍 A helyes válasz') + '</b><p>' + esc(t.i) + '</p></div>';
-      stat.textContent = fmt(total) + ' pont';
-      ok.hidden = true; nx.hidden = false; nx.textContent = i + 1 < qs.length ? 'Következő ▶' : 'Eredmény ▶'; nx.focus();
+      ctl.tip('📏 ' + kmTxt(km) + ' – <b>+' + fmt(pts) + S.t(' pont</b>'));
+      info.innerHTML = '<div class="note tj-note"><b>' + (pts >= 900 ? S.t('🎯 Szinte pontosan!') : pts >= 500 ? S.t('👍 Közel jártál!') : S.t('📍 A helyes válasz')) + '</b><p>' + esc(t.i) + '</p></div>';
+      stat.textContent = fmt(total) + S.t(' pont');
+      ok.hidden = true; nx.hidden = false; nx.textContent = i + 1 < qs.length ? S.t('Következő ▶') : S.t('Eredmény ▶'); nx.focus();
     });
     nx.addEventListener('click', function () {
       i++; if (i < qs.length) { ask(); return; }
       main.querySelector('.tj-ctrl').hidden = true; info.innerHTML = '';
       var res = finish('tipp', cat || '', { pont: total, correct: near, total: qs.length });
-      main.querySelector('.tj-res').innerHTML = resultCard('tipp', cat, res, '<p>' + near + ' / ' + qs.length + ' tipp volt nagyon közel (legalább 700 pont).</p>', qs.length * 1000);
+      main.querySelector('.tj-res').innerHTML = resultCard('tipp', cat, res, '<p>' + near + ' / ' + qs.length + S.t(' tipp volt nagyon közel (legalább 700 pont).</p>'), qs.length * 1000);
       main.querySelector('[data-again]').addEventListener('click', function () { gameTipp(main, cat); });
     });
     ask();
@@ -756,60 +756,60 @@
   /* ---------------------------------------------------------------- IDŐRE */
   function gameVerseny(main, mapId) {
     var M = prepMap(mapId), SEC = 60, pool = shuf(easyPool(M)), i = 0, total = 0, good = 0, bad = 0, streak = 0, end = 0, timer = 0, busy = false, ctl;
-    main.innerHTML = crumbs(MODES.verseny.t) + '<h1>⏱️ Időre! <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('verseny', mapId) +
-      '<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"><span class="tj-time">60</span> mp · <span class="tj-pts">0</span> pont</div></div>' +
-      '<div class="tj-host"></div><div class="tj-ctrl"><button type="button" class="btn primary" data-start>▶ Indulás (60 másodperc)</button></div><div class="tj-res"></div>' +
-      '<p class="muted tj-help">Itt egy koppintás azonnal válasz. Jó válasz: 100 pont, sorozatban +50-nel több (legfeljebb 300). Rossz válasznál megmutatjuk a helyet, és jön a következő.</p>';
+    main.innerHTML = crumbs(MODES.verseny.t) + S.t('<h1>⏱️ Időre! <small class="muted">') + esc(M.m.t) + '</small></h1>' + mapChips('verseny', mapId) +
+      S.t('<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"><span class="tj-time">60</span> mp · <span class="tj-pts">0</span> pont</div></div>') +
+      S.t('<div class="tj-host"></div><div class="tj-ctrl"><button type="button" class="btn primary" data-start>▶ Indulás (60 másodperc)</button></div><div class="tj-res"></div>') +
+      S.t('<p class="muted tj-help">Itt egy koppintás azonnal válasz. Jó válasz: 100 pont, sorozatban +50-nel több (legfeljebb 300). Rossz válasznál megmutatjuk a helyet, és jön a következő.</p>');
     var q = main.querySelector('.tj-q'), tEl = main.querySelector('.tj-time'), pEl = main.querySelector('.tj-pts'), st = main.querySelector('[data-start]');
     ctl = render(main.querySelector('.tj-host'), mapId, { hide: ['p'], onPick: function (ll, info) {
       if (!end || busy) return;
       var o = pool[i % pool.length], r = ctl.distanceTo(o.id, ll, [info.x, info.y]);
       if (r.hit) { streak++; good++; var p = Math.min(300, 100 + 50 * (streak - 1)); total += p; ctl.highlight(o.id, 'tj-ok'); ctl.tip('✅ +' + p, 600); next(350); }
-      else { streak = 0; bad++; ctl.highlight(o.id, 'tj-bad'); var nm = info.item && info.item.n; ctl.tip('❌ ' + (nm ? 'Ez ' + esc(nm) + '. ' : '') + 'Itt van: ' + esc(o.n), 1100); next(1100); }
+      else { streak = 0; bad++; ctl.highlight(o.id, 'tj-bad'); var nm = info.item && info.item.n; ctl.tip('❌ ' + (nm ? 'Ez ' + esc(nm) + '. ' : '') + S.t('Itt van: ') + esc(o.n), 1100); next(1100); }
       pEl.textContent = fmt(total);
     } });
     function next(ms) { busy = true; setTimeout(function () { busy = false; if (!end) return; ctl.unhighlight(); ctl.clearMarks(); i++; ask(); }, ms); }
-    function ask() { var o = pool[i % pool.length]; q.innerHTML = 'Hol van: <b>' + esc(o.n) + '</b>?' + (streak > 1 ? ' <span class="tj-streak">🔥 ' + streak + '</span>' : ''); }
+    function ask() { var o = pool[i % pool.length]; q.innerHTML = S.t('Hol van: <b>') + esc(o.n) + '</b>?' + (streak > 1 ? ' <span class="tj-streak">🔥 ' + streak + '</span>' : ''); }
     function tick() {
       if (!main.contains(tEl)) { clearInterval(timer); return; }
       var left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); tEl.textContent = left;
       if (left <= 0) {
-        clearInterval(timer); end = 0; q.innerHTML = '⏰ Lejárt az idő!'; ctl.unhighlight(); ctl.hideTip();
+        clearInterval(timer); end = 0; q.innerHTML = S.t('⏰ Lejárt az idő!'); ctl.unhighlight(); ctl.hideTip();
         var res = finish('verseny', mapId, { pont: total, correct: good, total: good + bad });
-        main.querySelector('.tj-res').innerHTML = resultCard('verseny', mapId, res, '<p>' + good + ' találat, ' + bad + ' tévedés 60 másodperc alatt.</p>');
+        main.querySelector('.tj-res').innerHTML = resultCard('verseny', mapId, res, '<p>' + good + S.t(' találat, ') + bad + S.t(' tévedés 60 másodperc alatt.</p>'));
         main.querySelector('[data-again]').addEventListener('click', function () { gameVerseny(main, mapId); });
       }
     }
     st.addEventListener('click', function () {
       st.parentNode.hidden = true; end = Date.now() + SEC * 1000; ask(); timer = setInterval(tick, 250);
     });
-    q.innerHTML = 'Készen állsz? A térképet előre is nagyíthatod.';
+    q.innerHTML = S.t('Készen állsz? A térképet előre is nagyíthatod.');
   }
 
   /* ---------------------------------------------------------------- FELFEDEZŐ */
   function explore(main, mapId) {
     var M = prepMap(mapId), ctl;
-    main.innerHTML = crumbs(MODES.felfedez.t) + '<h1>🔎 Felfedező <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('felfedez', mapId) +
-      '<div class="tj-bar"><div class="tj-q" aria-live="polite">Bökj a térképre!</div><label class="tj-lbl"><input type="checkbox" data-lab checked> nevek</label></div><div class="tj-host"></div>' +
-      '<p class="tj-actions"><a class="btn" href="#/terkep/holvan?m=' + mapId + '">📍 Hol van? – játék ezen a térképen</a> <a class="btn" href="#/terkep/mieza?m=' + mapId + '">❓ Mi ez?</a></p>';
+    main.innerHTML = crumbs(MODES.felfedez.t) + S.t('<h1>🔎 Felfedező <small class="muted">') + esc(M.m.t) + '</small></h1>' + mapChips('felfedez', mapId) +
+      S.t('<div class="tj-bar"><div class="tj-q" aria-live="polite">Bökj a térképre!</div><label class="tj-lbl"><input type="checkbox" data-lab checked> nevek</label></div><div class="tj-host"></div>') +
+      '<p class="tj-actions"><a class="btn" href="#/terkep/holvan?m=' + mapId + S.t('">📍 Hol van? – játék ezen a térképen</a> <a class="btn" href="#/terkep/mieza?m=') + mapId + '">❓ Mi ez?</a></p>';
     var q = main.querySelector('.tj-q');
     S.store.set('terkep.map', mapId);
     ctl = render(main.querySelector('.tj-host'), mapId, { labels: true, onPick: function (ll, info) {
       var o = info.near || info.item;
       ctl.unhighlight(); ctl.clearMarks();
-      var coord = Math.abs(ll[1]).toFixed(2).replace('.', ',') + '° ' + (ll[1] >= 0 ? 'É' : 'D') + ', ' + Math.abs(ll[0]).toFixed(2).replace('.', ',') + '° ' + (ll[0] >= 0 ? 'K' : 'Ny');
-      if (!o) { ctl.mark(ll, 'tj-pin'); q.innerHTML = (M.m.layer === 'hu' ? 'Határon túli terület' : 'Tenger, óceán vagy nem kérdezett terület') + ' · <span class="muted">' + coord + '</span>'; return; }
+      var coord = S.fmtNum(Math.abs(ll[1]), 2, 'fix') + '° ' + (ll[1] >= 0 ? S.t('É') : 'D') + ', ' + S.fmtNum(Math.abs(ll[0]), 2, 'fix') + '° ' + (ll[0] >= 0 ? 'K' : 'Ny');
+      if (!o) { ctl.mark(ll, 'tj-pin'); q.innerHTML = (M.m.layer === 'hu' ? S.t('Határon túli terület') : S.t('Tenger, óceán vagy nem kérdezett terület')) + ' · <span class="muted">' + coord + '</span>'; return; }
       ctl.highlight(o.id, 'tj-hl');
       q.innerHTML = '<b>' + esc(o.n) + '</b>' + (kindLabel(o) && M.m.kind === 'termeszet' ? ' <span class="muted">(' + kindLabel(o) + ')</span>' : '') +
-        (o.cap ? ' · ' + (M.m.layer === 'hu' ? 'székhely' : 'főváros') + ': ' + esc(o.cap) : '') + (o.kont && KONT[o.kont] && M.m.layer === 'world' ? ' · ' + KONT[o.kont] : '') + ' <span class="muted">· ' + coord + '</span>';
+        (o.cap ? ' · ' + (M.m.layer === 'hu' ? S.t('székhely') : S.t('főváros')) + ': ' + esc(o.cap) : '') + (o.kont && KONT[o.kont] && M.m.layer === 'world' ? ' · ' + KONT[o.kont] : '') + ' <span class="muted">· ' + coord + '</span>';
       if (o.raw.cp) ctl.mark(o.raw.cp, 'tj-cap', o.cap);
     } });
     main.querySelector('[data-lab]').addEventListener('change', function (e) { ctl.setLabels(e.target.checked); });
   }
 
   /* ---------------------------------------------------------------- útvonal */
-  S.addRoute('terkep', { title: 'Térképjáték', nav: '', page: function (main, rest, params) {
-    if (!G()) { main.innerHTML = crumbs() + '<h1>🗺️ Földrajzi térképjáték</h1><p class="muted">A térképadatok még töltődnek…</p>'; if (S.need) S.need(function () { if (/^#\/terkep/.test(location.hash)) S.routes.terkep.page(main, rest, params); }); return true; }
+  S.addRoute('terkep', { title: S.t('Térképjáték'), nav: '', page: function (main, rest, params) {
+    if (!G()) { main.innerHTML = crumbs() + S.t('<h1>🗺️ Földrajzi térképjáték</h1><p class="muted">A térképadatok még töltődnek…</p>'); if (S.need) S.need(function () { if (/^#\/terkep/.test(location.hash)) S.routes.terkep.page(main, rest, params); }); return true; }
     var mode = rest[0] || '', mapId = params && params.m && MAPS[params.m] ? params.m : 'europa';
     if (!mode) return hub(main);
     if (!MODES[mode]) return false;

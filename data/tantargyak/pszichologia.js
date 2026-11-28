@@ -50,7 +50,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik módszer segít a legjobban a tartós tanulásban a kutatások szerint?', options: ['Többszöri újraolvasás', 'Színes kiemelés', 'Felidézés fejből, elosztva több napra', 'Egész éjszakás magolás vizsga előtt'], answer: 2, explain: 'A felidézés (tesztelési hatás) és az elosztott ismétlés a legjobban alátámasztott módszerek.' },
-        { q: 'Mi a munkamemória fő korlátja?', options: ['Egyszerre csak kevés dolgot tud kezelni', 'Csak képeket tárol', 'Csak alvás közben működik', 'Nincs korlátja'], answer: 0, explain: 'A munkamemória kis kapacitású: egyszerre kb. 4 egységgel tud jól dolgozni.' },
+        { q: 'Mi a munkamemória fő korlátja?', options: ['Egyszerre csak kevés dolgot tud kezelni', 'Csak képeket és ábrákat tárol', 'Csak alvás közben működik igazán', 'Nincs korlátja, bármennyit tart'], answer: 0, explain: 'A munkamemória kis kapacitású: egyszerre kb. 4 egységgel tud jól dolgozni.' },
         { q: 'Miért fontos az alvás a tanuláshoz?', options: ['Alvás közben új anyagot tanulunk hangfelvételről', 'Nem fontos, csak pihentet', 'Mert alvás közben nem felejtünk semmit', 'Alvás közben az agy megerősíti a napközben tanultakat'], answer: 3, explain: 'Alvás közben zajlik a konszolidáció: a friss emlékek stabilabbá válnak.' }
       ]
     },
@@ -90,8 +90,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit jelent valójában a „multitasking” gondolkodást igénylő feladatoknál?', options: ['Valódi párhuzamos munkát', 'Gyors váltogatást, aminek idő- és hibaköltsége van', 'Azt, hogy a fiatalok agya másképp működik', 'Két agyfélteke külön dolgozik'], answer: 1, explain: 'Két összetett feladat között váltogatunk, és minden váltásnak ára van.' },
-        { q: 'Egy kutatás összefüggést talál a sok görgetés és a rosszabb hangulat között. Mit állíthatunk ebből biztosan?', options: ['Hogy a görgetés okozza a rossz hangulatot', 'Hogy a kettő együtt jár, de az ok-okozati irányt ebből nem tudjuk', 'Hogy a rossz hangulat okozza a görgetést', 'Semmit, mert a kutatás hamis'], answer: 1, explain: 'Az összefüggés (korreláció) nem bizonyít ok-okozatot.' },
-        { q: 'Melyik a legegyszerűbb, kutatásokkal jól alátámasztható lépés a figyelem védelmére tanuláskor?', options: ['Erősebb akarat', 'Kétszer annyi kávé', 'Gyorsabb zene', 'Az értesítések kikapcsolása és a telefon eltétele'], answer: 3, explain: 'A környezet megváltoztatása egyszerűbb és megbízhatóbb, mint folyamatosan ellenállni a késztetésnek.' }
+        { q: 'Egy kutatás összefüggést talál a sok görgetés és a rosszabb hangulat között. Mit állíthatunk ebből biztosan?', options: ['Hogy a görgetés okozza a rossz hangulatot', 'Együtt járnak, de az ok-okozati irány ebből nem derül ki', 'Hogy a rossz hangulat okozza a görgetést', 'Semmit, mert az ilyen kutatás eleve hamis'], answer: 1, explain: 'Az összefüggés (korreláció) nem bizonyít ok-okozatot.' },
+        { q: 'Melyik a legegyszerűbb, kutatásokkal jól alátámasztható lépés a figyelem védelmére tanuláskor?', options: ['Erősebb akarat és önfegyelem', 'Kétszer annyi kávé tanulás előtt', 'Gyorsabb, hangosabb zene a háttérben', 'Az értesítések kikapcsolása, a telefon eltétele'], answer: 3, explain: 'A környezet megváltoztatása egyszerűbb és megbízhatóbb, mint folyamatosan ellenállni a késztetésnek.' }
       ]
     },
     /* ------------------------------------------------------------------ 3 */
@@ -131,7 +131,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik hormon szabadul fel másodperceken belül hirtelen ijedtségkor?', options: ['Adrenalin', 'Melatonin', 'Inzulin', 'Növekedési hormon'], answer: 0, explain: 'Az adrenalin gyorsan indítja az „üss vagy fuss” választ; a kortizol lassabban, de tartósabban hat.' },
-        { q: 'Melyik állítás igaz a stresszről?', options: ['Minden stressz káros', 'Csak a felnőtteknek van stresszük', 'Rövid, kezelhető stressz javíthatja a teljesítményt, a tartós stressz árthat', 'A stressz csak lelki, a testre nem hat'], answer: 2, explain: 'Az akut, kezelhető stressz hasznos lehet; a krónikus stressz árt.' },
+        { q: 'Melyik állítás igaz a stresszről?', options: ['Minden stressz káros, kerülni kell', 'Csak a felnőtteknek van valódi stresszük', 'A rövid, kezelhető stressz segíthet, a tartós árthat', 'A stressz csak lelki, a testre nem hat'], answer: 2, explain: 'Az akut, kezelhető stressz hasznos lehet; a krónikus stressz árt.' },
         { q: 'Mi a lassú légzés lényeges eleme?', options: ['Minél gyorsabb belégzés', 'A levegő legalább egy percig benntartása', 'Hosszú, lassú kilégzés', 'Csak szájon át lélegezni'], answer: 2, explain: 'A hosszú kilégzés a megnyugtató paraszimpatikus idegrendszert segíti.' }
       ]
     },
@@ -169,7 +169,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mennyi alvást ajánlanak 13–18 éveseknek az alvásorvosok (AASM)?', options: ['8–10 órát', '5–6 órát', '6–7 órát', '11–13 órát'], answer: 0, explain: 'Az ajánlás 13–18 éveseknek 8–10 óra éjszakánként.' },
-        { q: 'Miért nehezebb sok kamasznak korán elaludni?', options: ['Mert lusták', 'Mert nem fáradnak el', 'Mert túl sokat esznek', 'Mert a belső óra (melatonin-termelés) kamaszkorban később indul'], answer: 3, explain: 'Kamaszkorban biológiailag eltolódik a cirkadián ritmus.' },
+        { q: 'Miért nehezebb sok kamasznak korán elaludni?', options: ['Mert lusták, és egyszerűen nem akarnak', 'Mert napközben egyáltalán nem fáradnak el', 'Mert este túl sokat és nehezet esznek', 'A belső óra (melatonin) kamaszkorban később indul'], answer: 3, explain: 'Kamaszkorban biológiailag eltolódik a cirkadián ritmus.' },
         { q: 'Melyik segít a legtöbbet a belső óra beállításában?', options: ['Hétvégén délig aludni', 'Nagyjából állandó kelési idő és reggeli fény', 'Késő esti energiaital', 'Lefekvés előtti izgalmas játék'], answer: 1, explain: 'Az állandó ritmus és a reggeli fény a legerősebb jelzés a belső órának.' }
       ]
     },
@@ -242,9 +242,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a halogatás leggyakoribb oka a kutatások szerint?', options: ['Lustaság', 'Túl sok szabadidő', 'A feladat által keltett kellemetlen érzés elkerülése', 'Alacsony intelligencia'], answer: 2, explain: 'A halogatás jórészt érzelemszabályozási probléma.' },
-        { q: 'Melyik egy jó „ha–akkor terv”?', options: ['Majd egyszer tanulok', 'Holnaptól minden nap 5 órát tanulok', 'Ha hazaérek és ettem, akkor leülök és megoldom az első 3 feladatot', 'Akkor tanulok, ha kedvem lesz'], answer: 2, explain: 'Konkrét helyzethez (ha) köt egy konkrét, kicsi cselekvést (akkor).' },
-        { q: 'Mennyi ideig tartott átlagosan (mediánban) egy új napi szokás automatikussá válása Lally és munkatársai vizsgálatában?', options: ['Kb. 66 nap', '7 nap', '21 nap', '1 év'], answer: 0, explain: 'Kb. 66 nap, 18 és több mint 200 nap közötti egyéni eltérésekkel.' }
+        { q: 'Mi a halogatás leggyakoribb oka a kutatások szerint?', options: ['Egyszerű lustaság és kényelem', 'Túl sok szabadidő a hét során', 'A feladat keltette kellemetlen érzés elkerülése', 'Alacsony intelligencia vagy figyelem'], answer: 2, explain: 'A halogatás jórészt érzelemszabályozási probléma.' },
+        { q: 'Melyik egy jó „ha–akkor terv”?', options: ['Majd egyszer, ha lesz időm, tanulok', 'Holnaptól minden nap 5 órát tanulok', 'Ha hazaértem és ettem, megoldom az első 3 feladatot', 'Akkor tanulok, ha végre kedvem lesz'], answer: 2, explain: 'Konkrét helyzethez (ha) köt egy konkrét, kicsi cselekvést (akkor).' },
+        { q: 'Mennyi ideig tartott átlagosan (mediánban) egy új napi szokás automatikussá válása Lally és munkatársai vizsgálatában?', options: ['Kb. 66 nap', 'Kb. 7 nap', 'Kb. 21 nap', 'Kb. 1 év'], answer: 0, explain: 'Kb. 66 nap, 18 és több mint 200 nap közötti egyéni eltérésekkel.' }
       ]
     },
     /* ------------------------------------------------------------------ 7 */
@@ -276,9 +276,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért torz az összehasonlítás a közösségi médiában?', options: ['Mert mindenki hazudik', 'Mert túl kevés képet látunk', 'Nem torz, pontos képet ad', 'Mert mások kiválogatott, gyakran szerkesztett pillanatait a saját hétköznapjainkhoz mérjük'], answer: 3, explain: 'A „kirakat” és a hétköznapok összevetése szisztematikusan rossz érzést kelthet.' },
-        { q: 'Mi az önegyüttérzés?', options: ['Az, hogy mindig megdicséred magad', 'Kudarc után úgy bánni magaddal, ahogy egy jó baráttal tennéd', 'Önsajnálat', 'Mások hibáztatása'], answer: 1, explain: 'Megértő, nem ostorozó hozzáállás saját magunkkal.' },
-        { q: 'Mi segít a pozitívabb testképben a kutatások szerint?', options: ['Napi többszöri mérlegelés', 'A test funkciójára figyelni és változatos tartalmakat követni', 'Influenszerek diétás tanácsai', 'A pattanások folyamatos nézegetése'], answer: 1, explain: 'A funkcióra figyelés és a sokszínű tartalom segít; a súlyra fókuszálás inkább ront.' }
+        { q: 'Miért torz az összehasonlítás a közösségi médiában?', options: ['Mert az interneten mindenki mindig hazudik', 'Mert túl kevés képet látunk mások életéről', 'Nem torz, pontos képet ad mások mindennapjairól', 'Mások válogatott pillanatait a saját hétköznapjainkhoz mérjük'], answer: 3, explain: 'A „kirakat” és a hétköznapok összevetése szisztematikusan rossz érzést kelthet. Ezek a pillanatok gyakran szerkesztettek is.' },
+        { q: 'Mi az önegyüttérzés?', options: ['Az, hogy mindig és mindenért megdicséred magad', 'Kudarc után úgy bánni magaddal, mint egy jó baráttal', 'Önsajnálat és panaszkodás a barátoknak', 'Mások hibáztatása a saját kudarcodért'], answer: 1, explain: 'Megértő, nem ostorozó hozzáállás saját magunkkal.' },
+        { q: 'Mi segít a pozitívabb testképben a kutatások szerint?', options: ['Napi többszöri mérlegelés és mérés', 'A test funkciójára figyelni, változatos tartalmat követni', 'Influenszerek diétás tanácsainak követése', 'A pattanások folyamatos nézegetése tükörben'], answer: 1, explain: 'A funkcióra figyelés és a sokszínű tartalom segít; a súlyra fókuszálás inkább ront.' }
       ]
     },
     /* ------------------------------------------------------------------ 8 */
@@ -317,9 +317,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik egy jó „én-üzenet”?', options: ['Te mindig csak magaddal törődsz!', 'Soha nem lehet rád számítani.', 'Mindenki szerint önző vagy.', 'Rosszul esett, hogy nem szóltál, amikor elmentetek.'], answer: 3, explain: 'Az én-üzenet a saját érzésedről szól, nem vádol.' },
-        { q: 'Mi NEM az iskolai zaklatás jellemzője?', options: ['Egyetlen, kölcsönös vita két egyenrangú barát között', 'Ismétlődő', 'Szándékos', 'Erőkülönbség van a felek között'], answer: 0, explain: 'Egy egyszeri, egyenrangú vita konfliktus, nem zaklatás.' },
-        { q: 'Mit tegyél, ha intim képpel zsarolnak?', options: ['Fizess, hogy leálljon', 'Küldj még képet, hogy megnyugodjon', 'Ne fizess, ments bizonyítékot, szólj felnőttnek és a rendőrségnek', 'Töröld az összes üzenetet és hallgass'], answer: 2, explain: 'A fizetés ritkán állítja le a zsarolást; a bizonyíték és a segítség igen.' }
+        { q: 'Melyik egy jó „én-üzenet”?', options: ['„Te mindig csak magaddal törődsz, senki mással!”', '„Soha, semmiben nem lehet rád számítani.”', '„Mindenki szerint önző vagy, nem csak szerintem.”', '„Rosszul esett, hogy nem szóltál, amikor elmentetek.”'], answer: 3, explain: 'Az én-üzenet a saját érzésedről szól, nem vádol.' },
+        { q: 'Mi NEM az iskolai zaklatás jellemzője?', options: ['Egyetlen, kölcsönös vita két egyenrangú barát között', 'Ismétlődő, újra és újra előforduló bántás', 'Szándékos, ártó szándékkal történik', 'Erőkülönbség van a bántó és a bántott között'], answer: 0, explain: 'Egy egyszeri, egyenrangú vita konfliktus, nem zaklatás.' },
+        { q: 'Mit tegyél, ha intim képpel zsarolnak?', options: ['Fizess, hogy a zsarolás végre leálljon és vége legyen', 'Küldj még képet, hogy a zsaroló megnyugodjon és elengedjen', 'Ne fizess, ments bizonyítékot, szólj felnőttnek és a rendőrségnek', 'Töröld az összes üzenetet, és hallgass róla mindenki előtt'], answer: 2, explain: 'A fizetés ritkán állítja le a zsarolást; a bizonyíték és a segítség igen.' }
       ]
     },
     /* ------------------------------------------------------------------ 9 */
@@ -353,8 +353,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: '„Elrontottam ezt a dolgozatot, úgyis soha semmi nem sikerül.” Melyik gondolati csapda ez?', options: ['Horgonyhatás', 'Viszonosság', 'Túláltalánosítás', 'Csordahatás'], answer: 2, explain: 'Egyetlen esetből általános („soha semmi”) következtetés.' },
-        { q: 'Mi a megerősítési torzítás?', options: ['Hajlam arra, hogy a már meglévő véleményünket igazoló információkat keressük és higgyük el', 'Ha valamit sokszor ismételnek, elfelejtjük', 'Az első szám befolyásolja a becslésünket', 'Mindenki átlag felettinek hiszi magát'], answer: 0, explain: 'A meglévő nézetünket megerősítő infókat részesítjük előnyben.' },
-        { q: 'Egy webshop „még 3 perc és lejár az ajánlat!” visszaszámlálót mutat. Melyik trükköt használja?', options: ['Viszonosság', 'Gázlángozás', 'Önegyüttérzés', 'Szűkösség és sürgetés'], answer: 3, explain: 'A sürgetés azt akarja elérni, hogy ne gondold végig a döntést.' }
+        { q: 'Mi a megerősítési torzítás?', options: ['Hajlam a véleményünket igazoló információ keresésére és elhívésére', 'Ha valamit sokszor ismételnek, azt könnyen elfelejtjük', 'Az elsőként hallott szám befolyásolja a becslésünket', 'Mindenki átlag felettinek hiszi magát a legtöbb dologban'], answer: 0, explain: 'A meglévő nézetünket megerősítő infókat részesítjük előnyben.' },
+        { q: 'Egy webshop „még 3 perc és lejár az ajánlat!” visszaszámlálót mutat. Melyik trükköt használja?', options: ['Viszonosság (ajándék a vásárlásért)', 'Gázlángozás (emlékek megkérdőjelezése)', 'Önegyüttérzés (kedvesség magunkkal)', 'Szűkösség és sürgetés'], answer: 3, explain: 'A sürgetés azt akarja elérni, hogy ne gondold végig a döntést.' }
       ]
     },
     /* ------------------------------------------------------------------ 10 */
@@ -391,8 +391,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik számon érik el a fiatalok ingyenesen, éjjel-nappal a Kék Vonalat?', options: ['112', '116-111', '107', '104'], answer: 1, explain: 'A Kék Vonal 116-111 ingyenes, névtelen, és éjjel-nappal hívható.' },
-        { q: 'Mi a különbség a pszichológus és a pszichiáter között?', options: ['Nincs különbség', 'A pszichiáter orvos, és gyógyszert is felírhat; a pszichológus nem', 'A pszichológus orvos, a pszichiáter nem', 'Csak a pszichológus beszélget'], answer: 1, explain: 'A pszichiáter orvosi végzettségű; gyógyszert csak orvos írhat fel.' },
-        { q: 'A barátod elmondja, hogy bántani akarja magát, és megkér, hogy ne mondd el senkinek. Mit tegyél?', options: ['Tartsd titokban, mert megígérted', 'Ne foglalkozz vele, biztos csak figyelmet akar', 'Írd ki a közösségi médiába', 'Mondd meg neki, hogy szólsz egy felnőttnek, mert fontos neked, és segíts, hogy segítséget kapjon'], answer: 3, explain: 'Veszély esetén a biztonság fontosabb a titoktartásnál; vonj be felnőttet vagy hívd a 116-111-et.' }
+        { q: 'Mi a különbség a pszichológus és a pszichiáter között?', options: ['Nincs különbség, a kettő ugyanazt jelenti', 'A pszichiáter orvos, gyógyszert is felírhat; a pszichológus nem', 'A pszichológus orvos, a pszichiáter viszont nem', 'Csak a pszichológus beszélget, a pszichiáter nem'], answer: 1, explain: 'A pszichiáter orvosi végzettségű; gyógyszert csak orvos írhat fel.' },
+        { q: 'A barátod elmondja, hogy bántani akarja magát, és megkér, hogy ne mondd el senkinek. Mit tegyél?', options: ['Tartsd titokban, mert megígérted neki, és ő kérte', 'Ne foglalkozz vele, biztosan csak figyelmet akar kapni', 'Írd ki a közösségi médiába, hogy mások is segítsenek', 'Mondd meg, hogy szólsz egy felnőttnek, és segíts segítséget kérni'], answer: 3, explain: 'Veszély esetén a biztonság fontosabb a titoktartásnál; vonj be felnőttet vagy hívd a 116-111-et.' }
       ]
     }
   ]

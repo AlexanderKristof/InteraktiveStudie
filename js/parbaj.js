@@ -21,28 +21,28 @@
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, ''); }
   function dec(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
   function groupSelect(cur) {
-    return '<select id="pb-g"><option value="">🎲 Vegyes – az egész tananyagból</option>' + S.testGroups().map(function (g) {
+    return '<select id="pb-g"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.testGroups().map(function (g) {
       return '<option value="' + g.id + '"' + (g.id === cur ? ' selected' : '') + '>' + esc(g.icon + ' ' + g.title) + '</option>'; }).join('') + '</select>';
   }
 
-  S.addRoute('parbaj', { title: 'Párbaj', nav: 'teszt', page: function (main, rest, params) {
+  S.addRoute('parbaj', { title: S.t('Párbaj'), nav: 'teszt', page: function (main, rest, params) {
     if (params && params.c) { var c = dec(params.c); if (c) return challenge(main, c); }
     var st = S.store.get('parbaj.beall', { g: '', n: 10, a: 'Anna', b: 'Bence' });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/teszt">Tesztközpont</a><span>›</span><span>Párbaj</span></nav>' +
-      '<h1>⚔️ Párbaj</h1><p class="lead">Ki tud többet? Válassz témát, és mérkőzzetek meg egymással!</p>' +
-      '<p><a class="btn" href="#/szoba">🌐 Online, távoli barátokkal: Párbajszoba →</a></p>' +
-      '<div class="pb-setup card pad"><label class="pw-f"><span>Téma</span>' + groupSelect(st.g) + '</label>' +
-      '<label class="pw-f"><span>Kérdések száma</span><select id="pb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-      '<div class="pb-modes"><div class="card pad"><h2>👥 Egy eszközön, egymás ellen</h2><p class="muted">Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Aki előbb jól válaszol, viszi a pontot; aki rosszat nyom, arra a kérdésre kiesik.</p>' +
-      '<div class="pw-grid"><label class="pw-f"><span>1. játékos</span><input id="pb-a" value="' + esc(st.a) + '"></label><label class="pw-f"><span>2. játékos</span><input id="pb-b" value="' + esc(st.b) + '"></label></div>' +
-      '<label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pb-flip" checked> szemben ülünk (a felső fél fejjel lefelé)</label>' +
-      '<p><button type="button" class="btn primary" id="pb-start">⚔️ Párbaj indítása</button></p></div>' +
-      '<div class="card pad"><h2>🔗 Kihívás linkkel</h2><p class="muted">Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. A végén megoszthatjátok az eredményt (pontszám + idő), és kiderül, ki nyert.</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/teszt">' + S.t('Tesztközpont') + '</a><span>›</span><span>' + S.t('Párbaj') + '</span></nav>' +
+      '<h1>' + S.t('⚔️ Párbaj') + '</h1><p class="lead">' + S.t('Ki tud többet? Válassz témát, és mérkőzzetek meg egymással!') + '</p>' +
+      '<p><a class="btn" href="#/szoba">' + S.t('🌐 Online, távoli barátokkal: Párbajszoba →') + '</a></p>' +
+      '<div class="pb-setup card pad"><label class="pw-f"><span>' + S.t('Téma') + '</span>' + groupSelect(st.g) + '</label>' +
+      '<label class="pw-f"><span>' + S.t('Kérdések száma') + '</span><select id="pb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+      '<div class="pb-modes"><div class="card pad"><h2>' + S.t('👥 Egy eszközön, egymás ellen') + '</h2><p class="muted">' + S.t('Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Aki előbb jól válaszol, viszi a pontot; aki rosszat nyom, arra a kérdésre kiesik.') + '</p>' +
+      '<div class="pw-grid"><label class="pw-f"><span>' + S.t('1. játékos') + '</span><input id="pb-a" value="' + esc(st.a) + '"></label><label class="pw-f"><span>' + S.t('2. játékos') + '</span><input id="pb-b" value="' + esc(st.b) + '"></label></div>' +
+      '<label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pb-flip" checked> ' + S.t('szemben ülünk (a felső fél fejjel lefelé)') + '</label>' +
+      '<p><button type="button" class="btn primary" id="pb-start">' + S.t('⚔️ Párbaj indítása') + '</button></p></div>' +
+      '<div class="card pad"><h2>' + S.t('🔗 Kihívás linkkel') + S.t('</h2><p class="muted">Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. A végén megoszthatjátok az eredményt (pontszám + idő), és kiderül, ki nyert.</p>') +
       '<label class="pw-f"><span>A neved</span><input id="pb-me" value="' + esc(st.a) + '"></label>' +
-      '<p><button type="button" class="btn" id="pb-link">🔗 Kihívás-link készítése</button></p><div id="pb-linkout"></div></div></div></div>';
-    if (S.searchableSelect) S.searchableSelect(main.querySelector('#pb-g'), '🔎 Keresd a tantárgyat vagy kurzust…');
+      '<p><button type="button" class="btn" id="pb-link">' + S.t('🔗 Kihívás-link készítése') + '</button></p><div id="pb-linkout"></div></div></div></div>';
+    if (S.searchableSelect) S.searchableSelect(main.querySelector('#pb-g'), S.t('🔎 Keresd a tantárgyat vagy kurzust…'));
     function cfg() {
-      var c = { g: main.querySelector('#pb-g').value, n: +main.querySelector('#pb-n').value, a: main.querySelector('#pb-a').value || '1. játékos', b: main.querySelector('#pb-b').value || '2. játékos' };
+      var c = { g: main.querySelector('#pb-g').value, n: +main.querySelector('#pb-n').value, a: main.querySelector('#pb-a').value || S.t('1. játékos'), b: main.querySelector('#pb-b').value || S.t('2. játékos') };
       S.store.set('parbaj.beall', c); return c;
     }
     main.querySelector('#pb-start').addEventListener('click', function () {
@@ -52,10 +52,10 @@
     main.querySelector('#pb-link').addEventListener('click', function () {
       var c = cfg(), code = enc({ g: c.g, n: c.n, s: Math.floor(Math.random() * 1e9), f: main.querySelector('#pb-me').value || '' });
       var url = location.href.split('#')[0] + '#/parbaj?c=' + code;
-      main.querySelector('#pb-linkout').innerHTML = '<input readonly value="' + esc(url) + '" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line)"><p class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn sm" id="pb-copy">📋 Másolás</button>' +
-        (navigator.share ? '<button type="button" class="btn sm" id="pb-share">📤 Megosztás</button>' : '') + '<a class="btn sm primary" href="#/parbaj?c=' + code + '">▶ Én is kitöltöm</a></p>';
-      var cp = main.querySelector('#pb-copy'); cp.addEventListener('click', function () { var i = main.querySelector('#pb-linkout input'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } cp.textContent = '✓ Másolva'; });
-      var sh = main.querySelector('#pb-share'); if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Párbaj-kihívás', text: 'Kihívlak egy ' + c.n + ' kérdéses párbajra a MiTudiban!', url: url }).catch(function () {}); });
+      main.querySelector('#pb-linkout').innerHTML = '<input readonly value="' + esc(url) + '" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line)"><p class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn sm" id="pb-copy">' + S.t('📋 Másolás') + '</button>' +
+        (navigator.share ? '<button type="button" class="btn sm" id="pb-share">' + S.t('📤 Megosztás') + '</button>' : '') + '<a class="btn sm primary" href="#/parbaj?c=' + code + '">' + S.t('▶ Én is kitöltöm') + '</a></p>';
+      var cp = main.querySelector('#pb-copy'); cp.addEventListener('click', function () { var i = main.querySelector('#pb-linkout input'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } cp.textContent = S.t('✓ Másolva'); });
+      var sh = main.querySelector('#pb-share'); if (sh) sh.addEventListener('click', function () { navigator.share({ title: S.t('Párbaj-kihívás'), text: S.t('Kihívlak egy ') + c.n + S.t(' kérdéses párbajra a MiTudiban!'), url: url }).catch(function () {}); });
     });
     return true;
   } });
@@ -70,14 +70,14 @@
           return '<button type="button" class="pb-opt" data-p="' + p + '" data-k="' + k + '"' + (out[p] || locked ? ' disabled' : '') + '>' + S.inline(String(o.t)) + '</button>'; }).join('') + '</div></div>';
     }
     function paint(msg) {
-      main.innerHTML = '<div class="pb-arena">' + side(0) + '<div class="pb-mid"><span>' + (i + 1) + ' / ' + qs.length + '</span>' + (msg || '') + '<button type="button" class="btn sm" id="pb-quit">✕ Kilépés</button></div>' + side(1) + '</div>';
+      main.innerHTML = '<div class="pb-arena">' + side(0) + '<div class="pb-mid"><span>' + (i + 1) + ' / ' + qs.length + '</span>' + (msg || '') + '<button type="button" class="btn sm" id="pb-quit">' + S.t('✕ Kilépés') + '</button></div>' + side(1) + '</div>';
       main.querySelector('#pb-quit').addEventListener('click', function () { clearTimeout(tmr); location.hash = '#/parbaj'; });
       main.querySelectorAll('.pb-opt').forEach(function (b) { b.addEventListener('click', function () { answer(+b.dataset.p, +b.dataset.k); }); });
     }
     function reveal(winner) {
       locked = true;
       var x = qs[i], right = x.opts.filter(function (o) { return o.ok; })[0];
-      paint('<div class="pb-res">' + (winner != null ? '🏅 <b>' + esc(winner ? c.b : c.a) + '</b> nyerte!' : '😅 Senki sem találta el.') + '<br><small>Helyes: ' + S.inline(String(right.t)) + '</small></div>');
+      paint('<div class="pb-res">' + (winner != null ? '🏅 <b>' + esc(winner ? c.b : c.a) + '</b> nyerte!' : S.t('😅 Senki sem találta el.')) + '<br><small>Helyes: ' + S.inline(String(right.t)) + '</small></div>');
       main.querySelectorAll('.pb-opt').forEach(function (b) { if (x.opts[+b.dataset.k].ok) b.classList.add('ok'); });
       tmr = setTimeout(next, 2200);
     }
@@ -100,10 +100,10 @@
     function end() {
       var w = sc[0] === sc[1] ? null : sc[0] > sc[1] ? 0 : 1;
       if (S.logActivity) S.logActivity('game', 'parbaj');
-      main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">' + (w == null ? '🤝' : '🏆') + '</div><h1>' + (w == null ? 'Döntetlen!' : esc(w ? c.b : c.a) + ' nyert!') + '</h1>' +
+      main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">' + (w == null ? '🤝' : '🏆') + '</div><h1>' + (w == null ? S.t('Döntetlen!') : esc(w ? c.b : c.a) + ' nyert!') + '</h1>' +
         '<p class="pb-score">' + esc(c.a) + ' <b>' + sc[0] + '</b> : <b>' + sc[1] + '</b> ' + esc(c.b) + '</p>' +
-        '<p class="muted">A közösen elrontott kérdések bekerültek a <a href="#/ismetles">Mai ismétlésbe</a>.</p>' +
-        '<p><button type="button" class="btn primary" id="pb-again">🔁 Visszavágó</button> <a class="btn" href="#/parbaj">Másik téma</a></p></div>';
+        '<p class="muted">' + S.t('A közösen elrontott kérdések bekerültek a') + ' <a href="#/ismetles">' + S.t('Mai ismétlésbe') + '</a>.</p>' +
+        '<p><button type="button" class="btn primary" id="pb-again">' + S.t('🔁 Visszavágó') + '</button> <a class="btn" href="#/parbaj">' + S.t('Másik téma') + '</a></p></div>';
       main.querySelector('#pb-again').addEventListener('click', function () { duel(main, c, flip); });
     }
     paint();
@@ -113,10 +113,10 @@
   function challenge(main, c) {
     var qs = pick(c.g, c.n, c.s, true), i = 0, ok = 0, t0 = 0, name = S.store.get('parbaj.beall', {}).a || '';
     var g = c.g && S.testGroups().filter(function (x) { return x.id === c.g; })[0];
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/parbaj">Párbaj</a><span>›</span><span>Kihívás</span></nav>' +
-      '<h1>🔗 Párbaj-kihívás</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + ' kérdés</b> · ' + esc(g ? g.icon + ' ' + g.title : 'vegyes téma') + '. Mindenki ugyanazt a kérdéssort kapja. Számít a pontszám, egyenlőségnél az idő.</p>' +
-      '<label class="pw-f"><span>A neved</span><input id="ch-name" value="' + esc(name) + '"></label><p><button type="button" class="btn primary" id="ch-go">▶ Indulás</button></p></div>';
-    main.querySelector('#ch-go').addEventListener('click', function () { name = main.querySelector('#ch-name').value || 'Játékos'; t0 = Date.now(); show(); });
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/parbaj">' + S.t('Párbaj') + '</a><span>›</span><span>' + S.t('Kihívás') + '</span></nav>' +
+      '<h1>' + S.t('🔗 Párbaj-kihívás') + '</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + S.t(' kérdés</b> · ') + esc(g ? g.icon + ' ' + g.title : S.t('vegyes téma')) + S.t('. Mindenki ugyanazt a kérdéssort kapja. Számít a pontszám, egyenlőségnél az idő.</p>') +
+      '<label class="pw-f"><span>A neved</span><input id="ch-name" value="' + esc(name) + '"></label><p><button type="button" class="btn primary" id="ch-go">' + S.t('▶ Indulás') + '</button></p></div>';
+    main.querySelector('#ch-go').addEventListener('click', function () { name = main.querySelector('#ch-name').value || S.t('Játékos'); t0 = Date.now(); show(); });
     function show() {
       if (i >= qs.length) return fin();
       var x = qs[i];
@@ -133,12 +133,12 @@
       });
     }
     function fin() {
-      var secs = Math.round((Date.now() - t0) / 1000), txt = '⚔️ Párbaj (' + (g ? g.title : 'vegyes') + ', ' + c.n + ' kérdés): ' + name + ' – ' + ok + '/' + c.n + ' pont, ' + secs + ' mp';
+      var secs = Math.round((Date.now() - t0) / 1000), txt = S.t('⚔️ Párbaj (') + (g ? g.title : 'vegyes') + ', ' + c.n + S.t(' kérdés): ') + name + ' – ' + ok + '/' + c.n + ' pont, ' + secs + ' mp';
       if (S.logActivity) S.logActivity('game', 'parbaj');
-      main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">🏁</div><h1>' + ok + ' / ' + c.n + '</h1><p>Időd: <b>' + secs + ' mp</b></p>' +
-        '<p>Küldd el az eredményed a kihívónak (vagy írd be a csoportba):</p><textarea readonly style="width:100%;min-height:60px">' + esc(txt) + '</textarea>' +
-        '<p class="row" style="gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn" id="ch-copy">📋 Másolás</button>' + (navigator.share ? '<button type="button" class="btn" id="ch-share">📤 Megosztás</button>' : '') +
-        '<a class="btn primary" href="#/parbaj">⚔️ Saját kihívás</a></p></div>';
+      main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">🏁</div><h1>' + ok + ' / ' + c.n + '</h1><p>' + S.t('Időd:') + ' <b>' + secs + ' mp</b></p>' +
+        '<p>' + S.t('Küldd el az eredményed a kihívónak (vagy írd be a csoportba):') + '</p><textarea readonly style="width:100%;min-height:60px">' + esc(txt) + '</textarea>' +
+        '<p class="row" style="gap:6px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn" id="ch-copy">' + S.t('📋 Másolás') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="ch-share">' + S.t('📤 Megosztás') + '</button>' : '') +
+        '<a class="btn primary" href="#/parbaj">' + S.t('⚔️ Saját kihívás') + '</a></p></div>';
       main.querySelector('#ch-copy').addEventListener('click', function () { var t = main.querySelector('textarea'); t.select(); try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } });
       var sh = main.querySelector('#ch-share'); if (sh) sh.addEventListener('click', function () { navigator.share({ text: txt + '\n' + location.href }).catch(function () {}); });
     }

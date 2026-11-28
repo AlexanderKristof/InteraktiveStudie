@@ -12,11 +12,11 @@
 
   /* minta-színek a választógombokhoz: [világos akcentus, világos felület, sötét akcentus, sötét felület] */
   S.SCHEMES = [
-    { id: '', name: 'Alap', sw: ['#1f4fd1', '#eef1f8', '#7aa2ff', '#171e2d'] },
-    { id: 'ocean', name: 'Óceán', sw: ['#086a80', '#e4f1f5', '#4fc6e0', '#10232a'] },
-    { id: 'forest', name: 'Erdő', sw: ['#246a2b', '#e8f1e4', '#73d07d', '#152019'] },
-    { id: 'sunset', name: 'Naplemente', sw: ['#b3431a', '#f7ebe3', '#ff9d6e', '#251a16'] },
-    { id: 'purple', name: 'Lila', sw: ['#6a3ec2', '#efeaf9', '#b8a0ff', '#1d1929'] }
+    { id: '', name: S.t('Alap'), sw: ['#1f4fd1', '#eef1f8', '#7aa2ff', '#171e2d'] },
+    { id: 'ocean', name: S.t('Óceán'), sw: ['#086a80', '#e4f1f5', '#4fc6e0', '#10232a'] },
+    { id: 'forest', name: S.t('Erdő'), sw: ['#246a2b', '#e8f1e4', '#73d07d', '#152019'] },
+    { id: 'sunset', name: S.t('Naplemente'), sw: ['#b3431a', '#f7ebe3', '#ff9d6e', '#251a16'] },
+    { id: 'purple', name: S.t('Lila'), sw: ['#6a3ec2', '#efeaf9', '#b8a0ff', '#1d1929'] }
   ];
   function schemeOk(id) { return S.SCHEMES.some(function (x) { return x.id === id; }) ? id : ''; }
 
@@ -87,25 +87,25 @@
     var wrap = document.createElement('section');
     wrap.className = 'mj-panel';
     wrap.setAttribute('aria-labelledby', 'mj-h');
-    wrap.innerHTML = '<h3 id="mj-h" style="margin:0">🎨 Megjelenés</h3>' +
-      '<div class="mj-row"><b id="mj-mode-l">Világos vagy sötét</b><div class="seg" id="mj-mode" role="group" aria-labelledby="mj-mode-l">' +
-      [['light', '☀️ Világos'], ['dark', '🌙 Sötét'], ['auto', '🖥 Rendszer szerint']].map(function (x) {
+    wrap.innerHTML = '<h3 id="mj-h" style="margin:0">' + S.t('🎨 Megjelenés') + '</h3>' +
+      '<div class="mj-row"><b id="mj-mode-l">' + S.t('Világos vagy sötét') + '</b><div class="seg" id="mj-mode" role="group" aria-labelledby="mj-mode-l">' +
+      [['light', S.t('☀️ Világos')], ['dark', S.t('🌙 Sötét')], ['auto', S.t('🖥 Rendszer szerint')]].map(function (x) {
         return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (mode === x[0]) + '" class="' + (mode === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
       }).join('') + '</div></div>' +
-      '<div class="mj-row"><b id="mj-sc-l">Színtéma</b><div class="mj-schemes" role="radiogroup" aria-labelledby="mj-sc-l">' + S.SCHEMES.map(function (x) {
+      '<div class="mj-row"><b id="mj-sc-l">' + S.t('Színtéma') + '</b><div class="mj-schemes" role="radiogroup" aria-labelledby="mj-sc-l">' + S.SCHEMES.map(function (x) {
         var on = x.id === sc;
         return '<button type="button" role="radio" class="mj-sch' + (on ? ' on' : '') + '" data-v="' + x.id + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">' +
           '<span class="mj-sw" aria-hidden="true"><i style="background:' + x.sw[0] + '"></i><i style="background:' + x.sw[1] + '"></i><i style="background:' + x.sw[2] + '"></i><i style="background:' + x.sw[3] + '"></i></span>' +
           '<span>' + esc(x.name) + '</span></button>';
       }).join('') + '</div>' +
-      (st.contrast ? '<small class="muted">Magas kontraszt mellett a színtéma nem érvényesül: az olvashatóság az elsődleges.</small>' : '') + '</div>' +
-      '<div class="mj-row"><label for="mj-font"><b>Betűméret</b> <output id="mj-fout" for="mj-font">' + font + '%</output></label>' +
-      '<div class="mj-font"><button type="button" class="btn sm" id="mj-fm" aria-label="Kisebb betű">A−</button>' +
+      (st.contrast ? '<small class="muted">' + S.t('Magas kontraszt mellett a színtéma nem érvényesül: az olvashatóság az elsődleges.') + '</small>' : '') + '</div>' +
+      '<div class="mj-row"><label for="mj-font"><b>' + S.t('Betűméret') + '</b> <output id="mj-fout" for="mj-font">' + font + '%</output></label>' +
+      '<div class="mj-font"><button type="button" class="btn sm" id="mj-fm" aria-label="' + S.esc(S.t('Kisebb betű')) + '">A−</button>' +
       '<input type="range" id="mj-font" min="80" max="160" step="5" value="' + font + '" aria-describedby="mj-prev">' +
-      '<button type="button" class="btn sm" id="mj-fp" aria-label="Nagyobb betű">A+</button>' +
-      '<button type="button" class="btn sm" id="mj-f0">Alaphelyzet</button></div>' +
-      '<div class="mj-prev card" id="mj-prev"><b>Élő előnézet</b><p>Az egész oldal azonnal követi a csúszkát. Így néz ki egy bekezdés: a <a href="#/beallitasok">link</a>, a <code>v = s / t</code> képlet és a <span class="badge l1">kezdő</span> címke.</p>' +
-      '<span class="btn primary" aria-hidden="true">Gomb</span> <span class="btn" aria-hidden="true">Másik gomb</span></div></div>';
+      '<button type="button" class="btn sm" id="mj-fp" aria-label="' + S.esc(S.t('Nagyobb betű')) + '">A+</button>' +
+      '<button type="button" class="btn sm" id="mj-f0">' + S.t('Alaphelyzet') + '</button></div>' +
+      '<div class="mj-prev card" id="mj-prev"><b>' + S.t('Élő előnézet') + '</b><p>' + S.t('Az egész oldal azonnal követi a csúszkát. Így néz ki egy bekezdés: a') + ' <a href="#/beallitasok">' + S.t('link') + '</a>, a <code>v = s / t</code> ' + S.t('képlet és a') + ' <span class="badge l1">' + S.t('kezdő') + '</span> ' + S.t('címke.') + '</p>' +
+      '<span class="btn primary" aria-hidden="true">' + S.t('Gomb') + '</span> <span class="btn" aria-hidden="true">' + S.t('Másik gomb') + '</span></div></div>';
     box.insertBefore(wrap, box.firstChild);
 
     /* az app.js régi betűméret-gombjai helyett a csúszka áll */

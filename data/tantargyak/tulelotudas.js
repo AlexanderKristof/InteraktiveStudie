@@ -44,11 +44,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent az „A” a FAST betűszóban?', options: ['Aszpirin', 'Arm, azaz kar: lesüllyed-e az egyik karja', 'Allergia', 'Ájulás'], answer: 1, explain: 'Face (arc), Arm (kar), Speech (beszéd), Time (idő): ha bármelyik tünet megvan, azonnal 112.' },
+        { q: 'Mit jelent az „A” a FAST betűszóban?', options: ['Aszpirin: adj neki egy tablettát', 'Arm, azaz kar: lesüllyed-e az egyik karja', 'Allergia: van-e ismert allergiája', 'Ájulás: elájult-e előtte'], answer: 1, explain: 'Face (arc), Arm (kar), Speech (beszéd), Time (idő): ha bármelyik tünet megvan, azonnal 112.' },
         { q: 'Mit NE tegyél epilepsziás nagyrohamnál?', options: ['Védd a fejét', 'Nézd, meddig tart', 'Tegyél valamit a szájába, nehogy elharapja a nyelvét', 'Roham után fektesd stabil oldalfekvésbe'], answer: 2, explain: 'A szájba tett tárgy fogtörést, sérülést okoz; a nyelvét a beteg nem tudja lenyelni.' },
         { q: 'Mikor kell biztosan mentőt hívni epilepsziás rohamnál?', options: ['Ha 5 percnél tovább tart', 'Soha', 'Csak ha a beteg kéri', 'Ha 20 másodpercig tart'], answer: 0, explain: 'Az 5 percnél hosszabb roham életveszélyes állapotba mehet át; az első roham, a sérülés vagy az ismétlődő rohamok is mentőhívást igényelnek.' },
-        { q: 'Egy ébren lévő cukorbeteg remeg, verejtékezik, zavart. Mi segíthet?', options: ['Inzulin beadása', 'Gyorsan felszívódó cukor, pl. szőlőcukor vagy cukros üdítő', 'Egy pohár víz', 'Hagyni aludni'], answer: 1, explain: 'Valószínűleg leesett a vércukra; az ERC 15–20 g szőlőcukrot javasol, ha tud nyelni.' },
-        { q: 'Miért ne adj aszpirint stroke-gyanús betegnek?', options: ['Mert túl drága', 'Mert vérzéses stroke-nál ronthat, és a nyelés is zavart lehet', 'Mert elaltatja', 'Nyugodtan adhatsz'], answer: 1, explain: 'A stroke lehet vérzéses is, ezt csak képalkotó vizsgálat dönti el; addig szájon át semmit.' }
+        { q: 'Egy ébren lévő cukorbeteg remeg, verejtékezik, zavart. Mi segíthet?', options: ['Inzulin beadása a saját inzulintollából', 'Gyorsan felszívódó cukor, pl. szőlőcukor, cukros üdítő', 'Egy pohár hideg víz, és fektetés pihenésre', 'Hagyni, hogy nyugodtan aludjon egy órát'], answer: 1, explain: 'Valószínűleg leesett a vércukra; az ERC 15–20 g szőlőcukrot javasol, ha tud nyelni.' },
+        { q: 'Miért ne adj aszpirint stroke-gyanús betegnek?', options: ['Mert túl drága, és a mentőben úgyis kap', 'Vérzéses stroke-nál ronthat, és a nyelés is zavart lehet', 'Mert elaltatja a beteget, és nem lesz eszméleténél', 'Nyugodtan adhatsz, mert csak segít a keringésen'], answer: 1, explain: 'A stroke lehet vérzéses is, ezt csak képalkotó vizsgálat dönti el; addig szájon át semmit.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -82,10 +82,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan helyezkedjen el az, akinek vérzik az orra?', options: ['Feküdjön hanyatt', 'Hajtsa hátra a fejét', 'Üljön le, dőljön előre, és szorítsa össze az orra puha részét', 'Álljon fejjel lefelé'], answer: 2, explain: 'Előredőlve a vér nem folyik a torokba; 10–15 perc folyamatos szorítás általában elállítja.' },
-        { q: 'Mit tegyél, ha valaki maró tisztítószert nyelt le?', options: ['Hánytasd meg azonnal', 'Ne hánytasd; tedd el a flakont, hívd a 112-t vagy a Mérgezés SOS vonalat', 'Itass vele ecetet', 'Várd meg, hogy elmúljon'], answer: 1, explain: 'A hánytatás miatt a maró anyag még egyszer felmarja a nyelőcsövet.' },
+        { q: 'Hogyan helyezkedjen el az, akinek vérzik az orra?', options: ['Feküdjön hanyatt, párna nélkül, nyugodtan', 'Hajtsa hátra a fejét, és nyelje le a vért', 'Üljön le, dőljön előre, szorítsa össze az orra puha részét', 'Álljon fel, és tartsa a karját magasra a feje fölött'], answer: 2, explain: 'Előredőlve a vér nem folyik a torokba; 10–15 perc folyamatos szorítás általában elállítja.' },
+        { q: 'Mit tegyél, ha valaki maró tisztítószert nyelt le?', options: ['Hánytasd meg azonnal, minél előbb, ujjal', 'Ne hánytasd; tedd el a flakont, hívd a 112-t vagy a Mérgezés SOS-t', 'Itass vele ecetet vagy citromlevet, hogy semlegesítse', 'Várd meg, hogy magától elmúljon, és figyeld otthon'], answer: 1, explain: 'A hánytatás miatt a maró anyag még egyszer felmarja a nyelőcsövet.' },
         { q: 'Hogyan távolítsd el a kullancsot?', options: ['Csipesszel, a bőrhöz közel megfogva, egyenletes húzással', 'Kenj rá olajat, és várd meg, hogy kimásszon', 'Égesd le öngyújtóval', 'Hagyd benne, magától kiesik'], answer: 0, explain: 'Az olaj, krém, égetés miatt a kullancs több kórokozót ürít a sebbe; a gyors, egyenletes kihúzás a jó módszer.' },
-        { q: 'Melyik jel után kell fejsérültet azonnal orvoshoz vinni?', options: ['Kis púp a homlokán', 'Ismételt hányás és egyre nagyobb álmosság', 'Kicsit fáj a fejbőre', 'Vicces kedvű lett'], answer: 1, explain: 'Az ismételt hányás, aluszékonyság koponyán belüli vérzés jele lehet.' },
+        { q: 'Melyik jel után kell fejsérültet azonnal orvoshoz vinni?', options: ['Kis púp a homlokán, ami nő', 'Ismételt hányás, egyre nagyobb álmosság', 'Kicsit fáj a fejbőre érintésre', 'Vicces, jókedvű lett utána'], answer: 1, explain: 'Az ismételt hányás, aluszékonyság koponyán belüli vérzés jele lehet.' },
         { q: 'Mit tegyél ELŐSZÖR, ha valakit áramütés ért egy konnektornál?', options: ['Rántsd el a kezénél fogva', 'Önts rá vizet', 'Áramtalaníts (dugó kihúzása, kismegszakító), és csak utána érj hozzá', 'Kezdd azonnal az újraélesztést, akár hozzáérve a vezetékhez'], answer: 2, explain: 'Amíg folyik az áram, a sérültön át téged is megrázhat.' }
       ]
     },
@@ -118,10 +118,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit tegyél, ha meggyullad az olaj a serpenyőben?', options: ['Önts rá egy pohár vizet', 'Kapcsold le a főzőlapot, és fojtsd el fedővel vagy tűzoltó takaróval', 'Vidd ki a serpenyőt az erkélyre', 'Fújd el'], answer: 1, explain: 'A víz az égő olajjal érintkezve robbanásszerűen szétfröccsen; az oxigén elzárása eloltja a tüzet.' },
-        { q: 'Mi a szén-monoxid-mérgezés egyik jellegzetessége?', options: ['Erős, szúrós szaga van', 'Kék színű füstöt látni', 'Többen egyszerre lesznek rosszul fejfájással, szédüléssel, hányingerrel', 'Csak nyáron fordul elő'], answer: 2, explain: 'A CO színtelen, szagtalan; a tünetek influenzára emlékeztetnek, és mindenkit érintenek, aki a helyiségben van.' },
+        { q: 'Mit tegyél, ha meggyullad az olaj a serpenyőben?', options: ['Önts rá gyorsan egy pohár hideg vizet', 'Kapcsold le, és fojtsd el fedővel vagy tűzoltó takaróval', 'Vidd ki gyorsan az égő serpenyőt az erkélyre', 'Fújd el erősen, mint egy gyertyát a tortán'], answer: 1, explain: 'A víz az égő olajjal érintkezve robbanásszerűen szétfröccsen; az oxigén elzárása eloltja a tüzet.' },
+        { q: 'Mi a szén-monoxid-mérgezés egyik jellegzetessége?', options: ['Erős, szúrós, kellemetlen szaga van', 'Sűrű, kék színű füstöt látni a szobában', 'Többen egyszerre lesznek rosszul fejfájással, szédüléssel', 'Csak nyáron, nagy melegben fordul elő'], answer: 2, explain: 'A CO színtelen, szagtalan; a tünetek influenzára emlékeztetnek, és mindenkit érintenek, aki a helyiségben van. Hányinger is gyakori.' },
         { q: 'Ég a lakásod, és sikerült kijutnod. Mit csinálj az ajtóval?', options: ['Hagyd tárva-nyitva, hogy kimenjen a füst', 'Csukd be magad mögött', 'Vedd le a zsanérjáról', 'Mindegy'], answer: 1, explain: 'A becsukott ajtó lassítja a tűz és a füst terjedését a lépcsőházba és a többi lakásba.' },
-        { q: 'Ömlik a víz a mosogató alól. Mi az első lépés?', options: ['Elzárni a vizet a sarokszelepnél vagy a főcsapnál', 'Felhívni a biztosítót', 'Lefotózni a kárt', 'Feltörölni a vizet'], answer: 0, explain: 'Először a további kárt kell megállítani: elzárás, utána jöhet a dokumentálás és a bejelentés.' },
+        { q: 'Ömlik a víz a mosogató alól. Mi az első lépés?', options: ['Elzárni a vizet a sarokszelepnél vagy a főcsapnál', 'Felhívni a biztosítót, és bejelenteni', 'Lefotózni a kárt minden oldalról', 'Feltörölni a vizet a padlóról'], answer: 0, explain: 'Először a további kárt kell megállítani: elzárás, utána jöhet a dokumentálás és a bejelentés.' },
         { q: 'Hogyan áll a sárga karos gázcsap karja, ha ZÁRVA van?', options: ['Párhuzamosan a csővel', 'Keresztben, merőlegesen a csőre', 'Lefelé lóg', 'Nincs különbség'], answer: 1, explain: 'A golyóscsapoknál a kar a nyitott állásban a cső irányába mutat, zárva keresztben áll.' }
       ]
     },
@@ -157,11 +157,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi az első lépés minden csapjavítás előtt?', options: ['A csap leszerelése', 'A víz elzárása a sarokszelepnél vagy főcsapnál', 'Új csap vásárlása', 'A lefolyó kipumpálása'], answer: 1, explain: 'Elzárt víz nélkül a csap szétszedésekor a nyomás alatti víz kiömlik.' },
+        { q: 'Mi az első lépés minden csapjavítás előtt?', options: ['A csap leszerelése a falról, csavarhúzóval', 'A víz elzárása a sarokszelepnél vagy főcsapnál', 'Új csap vásárlása a barkácsboltban', 'A lefolyó kipumpálása és tisztítása'], answer: 1, explain: 'Elzárt víz nélkül a csap szétszedésekor a nyomás alatti víz kiömlik.' },
         { q: 'Gyenge, fröcskölő a csap sugara. Mi a legvalószínűbb ok?', options: ['Vízkövesedett a perlátor', 'Tönkrement a WC-tartály', 'Túl nagy a víznyomás', 'Elromlott a vízóra'], answer: 0, explain: 'A perlátor szitája kemény víznél gyorsan eltömődik; ecetes áztatás segít.' },
-        { q: 'Hogyan teszteled, hogy ereszt-e a WC-tartály öblítőszelepe?', options: ['Megszagolod', 'Ételfestéket cseppentesz a tartályba, és megnézed, színes lesz-e a csésze víz lehúzás nélkül', 'Felhívod a vízművet', 'Lehúzod tízszer'], answer: 1, explain: 'Ha a festék lehúzás nélkül megjelenik a csészében, a víz a szelep mellett szivárog.' },
-        { q: 'Miért érdemes megvinni a régi csapbetétet a boltba?', options: ['Mert csere nélkül nem adnak újat', 'Mert méret és forma szerint pontosan ugyanolyat kell venni', 'Mert visszaváltják', 'Felesleges'], answer: 1, explain: 'A kerámiabetétek mérete (pl. 35 vagy 40 mm) és kialakítása eltér; csak a pontosan illeszkedő jó.' },
-        { q: 'Mit tegyél a penészes szilikonfugával?', options: ['Fesd le fehérre', 'Kend át új szilikonnal a régire', 'Vágd ki, tisztítsd, szárítsd, és húzz új, penészgátló szilikont', 'Hagyd, nem okoz gondot'], answer: 2, explain: 'A régi, penészes szilikonra nem tapad jól az új; a penész alatta tovább terjed.' }
+        { q: 'Hogyan teszteled, hogy ereszt-e a WC-tartály öblítőszelepe?', options: ['Megszagolod a tartályt és a csészét', 'Ételfestéket cseppentesz bele, és figyeled, színes lesz-e a csésze', 'Felhívod a vízművet, hogy mérjék meg a fogyást', 'Tízszer egymás után lehúzod, és figyeled a hangját'], answer: 1, explain: 'Ha a festék lehúzás nélkül megjelenik a csészében, a víz a szelep mellett szivárog. A csésze vizének lehúzás nélkül kell elszíneződnie, ha ereszt.' },
+        { q: 'Miért érdemes megvinni a régi csapbetétet a boltba?', options: ['Mert csere nélkül nem adnak újat', 'Méret és forma szerint pontosan ugyanolyat kell venni', 'Mert a bolt visszaváltja és jóváírja', 'Felesleges, minden betét egyforma'], answer: 1, explain: 'A kerámiabetétek mérete (pl. 35 vagy 40 mm) és kialakítása eltér; csak a pontosan illeszkedő jó.' },
+        { q: 'Mit tegyél a penészes szilikonfugával?', options: ['Fesd le fehér festékkel, és kész', 'Kend át új szilikonnal a régi tetejére', 'Vágd ki, tisztítsd, szárítsd, húzz új, penészgátlót', 'Hagyd, a penész nem okoz semmi gondot'], answer: 2, explain: 'A régi, penészes szilikonra nem tapad jól az új; a penész alatta tovább terjed.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -193,9 +193,9 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kopogtatásra kongó hangú a fal, és egy gombostű könnyen belemegy. Valószínűleg milyen?', options: ['Vasbeton', 'Tömör tégla', 'Gipszkarton', 'Kő'], answer: 2, explain: 'A gipszkarton mögött üreg van, ezért kong, és puha a felülete.' },
         { q: 'Hogyan válassz fúrót egy 6 mm-es univerzális tiplihez?', options: ['4 mm-es fúró', '6 mm-es fúró', '10 mm-es fúró', 'Mindegy'], answer: 1, explain: 'A tipli átmérője és a fúró átmérője megegyezik; a lyuk legyen kicsit mélyebb a tiplinél.' },
-        { q: 'Nehéz konyhaszekrényt akarsz gipszkarton falra tenni. Mi a helyes megoldás?', options: ['Egy kis gipszkartontipli elég', 'Ragasztó', 'A tartóvázba (profilba, lécbe) vagy beépített merevítésbe kell rögzíteni', 'Szögekkel'], answer: 2, explain: 'A gipszkarton lap önmagában nem bír el nehéz terhet; a vázszerkezet viszont igen.' },
-        { q: 'Miért kell a magas könyvespolcot a falhoz rögzíteni?', options: ['Hogy ne kopjon a padló', 'Hogy ne dőljön fel, például ha egy gyerek felmászik rá', 'Mert így szebb', 'Mert kötelező a lakásbiztosításhoz'], answer: 1, explain: 'A billenésgátló megakadályozza, hogy a bútor előredőljön, ha a kihúzott fiókokat vagy a polcokat terhelik.' },
-        { q: 'Miért viselj védőszemüveget fúráskor?', options: ['Mert így pontosabb', 'Mert a por és a lepattanó darabok szemsérülést okozhatnak', 'Mert a fúró világít', 'Felesleges'], answer: 1, explain: 'A fúróból kirepülő törmelék és por a szembe juthat.' }
+        { q: 'Nehéz konyhaszekrényt akarsz gipszkarton falra tenni. Mi a helyes megoldás?', options: ['Egy kis műanyag gipszkartontipli elég hozzá', 'Erős szerelőragasztó a szekrény hátoldalán', 'A tartóvázba (profil, léc) vagy merevítésbe rögzíteni', 'Hosszú szögekkel a gipszkartonba beverve'], answer: 2, explain: 'A gipszkarton lap önmagában nem bír el nehéz terhet; a vázszerkezet viszont igen.' },
+        { q: 'Miért kell a magas könyvespolcot a falhoz rögzíteni?', options: ['Hogy ne kopjon és karcolódjon alatta a padló', 'Hogy ne dőljön fel, pl. ha egy gyerek felmászik', 'Mert így szebb és egyenesebb a polc', 'Mert a lakásbiztosítás kifejezetten előírja'], answer: 1, explain: 'A billenésgátló megakadályozza, hogy a bútor előredőljön, ha a kihúzott fiókokat vagy a polcokat terhelik.' },
+        { q: 'Miért viselj védőszemüveget fúráskor?', options: ['Mert így pontosabb és egyenesebb lesz a furat', 'A por és a lepattanó darabok szemsérülést okozhatnak', 'Mert a fúrógép erős, vakító fényt bocsát ki', 'Felesleges, csak kényelmetlen és bepárásodik'], answer: 1, explain: 'A fúróból kirepülő törmelék és por a szembe juthat.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -228,9 +228,9 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Egy szoba falfelülete 40 m², két réteget festesz, a festék kiadóssága 10 m²/l. Mennyi festék kell?', options: ['4 liter', '8 liter', '20 liter', '40 liter'], answer: 1, explain: '40 m² × 2 réteg = 80 m²; 80 / 10 = 8 liter.' },
         { q: 'Mit fess először?', options: ['A falakat', 'A plafont', 'Az ajtókat', 'Mindegy'], answer: 1, explain: 'A plafonról lecsöppenő festéket a később festett fal eltakarja.' },
-        { q: 'Mikor kell mélyalapozó?', options: ['Mindig, kétszer', 'Ha a fal porlik vagy erősen szív (friss glett, új vakolat)', 'Soha', 'Csak a plafonra'], answer: 1, explain: 'Az alapozó megköti a port és egyenletessé teszi a szívóképességet, így a festék tapad és nem lesz foltos.' },
+        { q: 'Mikor kell mélyalapozó?', options: ['Mindig, kétszer, minden fal festése előtt', 'Ha a fal porlik vagy erősen szív (friss glett, vakolat)', 'Soha, a festék magában is jól tapad', 'Csak a plafonra kell, a falakra soha'], answer: 1, explain: 'Az alapozó megköti a port és egyenletessé teszi a szívóképességet, így a festék tapad és nem lesz foltos.' },
         { q: 'Miért ne fesd egyszerűen át a penészes falat?', options: ['Mert a festék nem tapad a fekete színre', 'Mert az ok (pára, beázás) megmarad, és a penész visszajön', 'Mert drága', 'Nyugodtan átfestheted'], answer: 1, explain: 'A penészt kezelni kell, és meg kell szüntetni a páralecsapódás okát.' },
-        { q: 'Miért vegyél egy gyártási tételből minden festéket?', options: ['Mert olcsóbb', 'Mert a különböző tételek árnyalata eltérhet', 'Mert kötelező', 'Mert különben nem keverhető'], answer: 1, explain: 'A színkeverés tételenként kicsit eltérhet; egy falon ez látszó határt okozhat.' }
+        { q: 'Miért vegyél egy gyártási tételből minden festéket?', options: ['Mert így olcsóbb, kedvezményt adnak', 'Mert a különböző tételek árnyalata eltérhet', 'Mert a bolt kötelezővé teszi', 'Mert különben nem keverhetők össze'], answer: 1, explain: 'A színkeverés tételenként kicsit eltérhet; egy falon ez látszó határt okozhat.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -260,11 +260,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért teszünk gyufaszálat a gomb alá felvarráskor?', options: ['Díszítésnek', 'Hogy legyen egy kis „nyak”, és a gomb kényelmesen begombolható legyen', 'Hogy ne szúrjuk meg az ujjunkat', 'Hogy erősebb legyen a cérna'], answer: 1, explain: 'A gomb és a szövet közti kis távolság helyet ad a gomblyuk anyagának.' },
-        { q: 'Mit jelent a vasaló jelben a 3 pötty?', options: ['Nem vasalható', 'Alacsony hőfok, kb. 110 °C', 'Magas hőfok, kb. 200 °C (pl. pamut, len)', 'Csak gőzzel'], answer: 2, explain: '1 pötty kb. 110 °C, 2 pötty kb. 150 °C, 3 pötty kb. 200 °C.' },
+        { q: 'Miért teszünk gyufaszálat a gomb alá felvarráskor?', options: ['Díszítésnek, hogy szebb legyen a gomb', 'Hogy legyen egy kis „nyak”, és könnyen begombolható legyen', 'Hogy ne szúrjuk meg az ujjunkat a tűvel', 'Hogy erősebb és tartósabb legyen a cérna'], answer: 1, explain: 'A gomb és a szövet közti kis távolság helyet ad a gomblyuk anyagának.' },
+        { q: 'Mit jelent a vasaló jelben a 3 pötty?', options: ['Nem vasalható, kerüld a vasalót', 'Alacsony hőfok, kb. 110 °C (pl. műszál)', 'Magas hőfok, kb. 200 °C (pl. pamut, len)', 'Csak gőzölővel kezelhető, vasalóval nem'], answer: 2, explain: '1 pötty kb. 110 °C, 2 pötty kb. 150 °C, 3 pötty kb. 200 °C.' },
         { q: 'Hogyan szárítsd a kötött pulóvert?', options: ['Vállfán', 'Csipesszel a szárítókötélen', 'Fektetve, törölközőn', 'Radiátoron'], answer: 2, explain: 'Fektetve nem nyúlik meg a saját súlya alatt.' },
-        { q: 'Milyen sorrendben vasalj, ha több ruhád van?', options: ['A legmagasabb hőfokúakkal kezdd', 'A legalacsonyabb hőfokot igénylő ruhákkal kezdd', 'Mindegy', 'Szín szerint'], answer: 1, explain: 'A vasaló gyorsabban melegszik, mint hűl; így nem kell várnod, és nem égeted meg a kényes anyagot.' },
-        { q: 'Mi segít a moly ellen?', options: ['Ha piszkosan teszed el a ruhát', 'Tiszta ruha zárt tárolása, cédrusfa vagy levendula, rendszeres átnézés', 'Ha a szekrény ajtaja mindig nyitva van', 'A ruhák vasalása tárolás előtt minden nap'], answer: 1, explain: 'A moly lárvái a szennyezett, izzadságos gyapjúszálakat kedvelik; a tiszta, zártan tárolt ruha védett.' }
+        { q: 'Milyen sorrendben vasalj, ha több ruhád van?', options: ['A legmagasabb hőfokúakkal kezdd', 'A legalacsonyabb hőfokot igénylőkkel kezdd', 'Mindegy, a vasaló gyorsan hűl', 'Szín szerint, a világosakkal'], answer: 1, explain: 'A vasaló gyorsabban melegszik, mint hűl; így nem kell várnod, és nem égeted meg a kényes anyagot.' },
+        { q: 'Mi segít a moly ellen?', options: ['Ha piszkosan, használtan teszed el', 'Tiszta ruha zárt tárolása, cédrus vagy levendula, átnézés', 'Ha a szekrény ajtaja mindig nyitva van', 'A ruhák mindennapos vasalása a szekrényben'], answer: 1, explain: 'A moly lárvái a szennyezett, izzadságos gyapjúszálakat kedvelik; a tiszta, zártan tárolt ruha védett.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -299,10 +299,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik az albérletcsalás tipikus jele?', options: ['A tulajdonos megmutatja a lakást', 'A „tulajdonos” külföldön van, és a kulcsot postán küldi, ha előre utalsz', 'A szerződést írásban kötik', 'A kaució 2 havi bérleti díj'], answer: 1, explain: 'Megtekintés és ellenőrzés nélkül soha ne utalj; ez az egyik leggyakoribb trükk.' },
+        { q: 'Melyik az albérletcsalás tipikus jele?', options: ['A tulajdonos személyesen megmutatja a lakást', 'A „tulajdonos” külföldön van, előre utalásért postán küldi a kulcsot', 'A szerződést írásban, két tanúval kötik meg', 'A kaució a 2 havi bérleti díjnak felel meg pontosan'], answer: 1, explain: 'Megtekintés és ellenőrzés nélkül soha ne utalj; ez az egyik leggyakoribb trükk.' },
         { q: 'Mi a Lakástörvény szerint a lakásbérleti szerződés érvényességének feltétele?', options: ['Közjegyzői okirat', 'Az írásba foglalás', 'Ügyvédi ellenjegyzés', 'Szóbeli megállapodás tanúk előtt'], answer: 1, explain: 'Lakás bérbeadásához a szerződést írásba kell foglalni.' },
-        { q: 'Mit rögzíts az átadás-átvételi jegyzőkönyvben?', options: ['Csak a bérleti díjat', 'A mérőóra-állásokat, a leltárt és a meglévő hibákat fotókkal', 'A szomszédok nevét', 'A kedvenc bútorodat'], answer: 1, explain: 'Ez a bizonyíték kiköltözéskor arra, mi volt már beköltözéskor is hibás.' },
-        { q: 'Levonható-e a kaucióból a szokásos használattal járó kopás?', options: ['Igen, mindig', 'Általában nem; a károkozás viszont igen', 'Csak ha a bérlő diák', 'Csak készpénzben'], answer: 1, explain: 'A rendeltetésszerű használat nyoma nem kár; a tönkretett eszköz, beégett pult viszont az.' },
+        { q: 'Mit rögzíts az átadás-átvételi jegyzőkönyvben?', options: ['Csak a havi bérleti díj összegét és határidejét', 'A mérőállásokat, a leltárt és a meglévő hibákat fotókkal', 'A szomszédok nevét, telefonszámát és lakásszámát', 'A kedvenc bútorod helyét és a szobák színét'], answer: 1, explain: 'Ez a bizonyíték kiköltözéskor arra, mi volt már beköltözéskor is hibás.' },
+        { q: 'Levonható-e a kaucióból a szokásos használattal járó kopás?', options: ['Igen, mindig, bármilyen kopás', 'Általában nem; a károkozás viszont igen', 'Csak ha a bérlő diák', 'Csak ha készpénzben fizetett'], answer: 1, explain: 'A rendeltetésszerű használat nyoma nem kár; a tönkretett eszköz, beégett pult viszont az.' },
         { q: 'Hány munkanapon belül kell bejelenteni az új lakcímet költözés után?', options: ['1', '3', '30', '90'], answer: 1, explain: 'A beköltözéstől számított 3 munkanapon belül.' }
       ]
     },
@@ -341,10 +341,10 @@ STUDIE.addSubject({
         ['Internetszolgáltató', 'Áthelyezés vagy felmondás (hűségidő!)']
       ] } }],
       quiz: [
-        { q: 'Mit tegyél a költözés napján a mérőórákkal?', options: ['Semmit, a szolgáltató tudja', 'Fotózd le őket a gyári számmal és az állással együtt', 'Kapcsold ki őket', 'Szereld le őket'], answer: 1, explain: 'A fotó bizonyítja az átadáskori állást, ez alapján számolnak el a régi és az új fogyasztóval.' },
+        { q: 'Mit tegyél a költözés napján a mérőórákkal?', options: ['Semmit, a szolgáltató úgyis tudja', 'Fotózd le őket a gyári számmal és az állással', 'Kapcsold ki őket a biztosítékkal', 'Szereld le őket, és vidd magaddal'], answer: 1, explain: 'A fotó bizonyítja az átadáskori állást, ez alapján számolnak el a régi és az új fogyasztóval.' },
         { q: 'Hova tedd a költözéskor a személyes okmányaidat?', options: ['A fuvarozó autójába, egy dobozba', 'Magadnál tartsd', 'A régi lakásban hagyd', 'Postán küldd el'], answer: 1, explain: 'Az iratokat és értékeket mindig magadnál vidd, így nem vesznek el.' },
-        { q: 'Mi történhet, ha nem jelented be a fogyasztóváltozást a régi lakásban?', options: ['Semmi', 'A régi lakás fogyasztása továbbra is a te nevedre számlázódhat', 'Megbüntet a rendőrség', 'Lekapcsolják az új lakásban az áramot'], answer: 1, explain: 'A szolgáltatóval kötött szerződés addig él, amíg nem jelented a változást.' },
-        { q: 'Mit érdemes megnézni az internetszerződésedben költözés előtt?', options: ['A router színét', 'Van-e hűségidő, és át lehet-e vinni az új címre', 'Hány GB a letöltés', 'Semmit'], answer: 1, explain: 'Hűségidő alatt a felmondás kötbérrel járhat; sok szolgáltató viszont áthelyezi a szolgáltatást.' },
+        { q: 'Mi történhet, ha nem jelented be a fogyasztóváltozást a régi lakásban?', options: ['Semmi, a szerződés magától megszűnik', 'A régi lakás fogyasztása a te nevedre számlázódhat', 'Megbüntet a rendőrség a bejelentés hiánya miatt', 'Lekapcsolják az új lakásban az áramot'], answer: 1, explain: 'A szolgáltatóval kötött szerződés addig él, amíg nem jelented a változást.' },
+        { q: 'Mit érdemes megnézni az internetszerződésedben költözés előtt?', options: ['A router színét és méretét', 'Van-e hűségidő, és átvihető-e az új címre', 'Hány gigabájt a havi letöltés', 'Semmit, az átköltözés automatikus'], answer: 1, explain: 'Hűségidő alatt a felmondás kötbérrel járhat; sok szolgáltató viszont áthelyezi a szolgáltatást.' },
         { q: 'Mit tegyél a nehéz könyvekkel?', options: ['Nagy dobozba, minél többet egybe', 'Kis dobozokba, hogy emelhető legyen', 'Zsákba', 'Szemétbe'], answer: 1, explain: 'A nagy doboz könyvvel túl nehéz, és könnyen kiszakad.' }
       ]
     },
@@ -375,11 +375,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Boltban vettél egy hibátlan pulóvert, de meggondoltad magad. Köteles visszavenni a bolt?', options: ['Igen, 14 napig mindig', 'Nem, ez csak az üzlet saját döntése', 'Igen, 30 napig', 'Igen, ha megvan a címke'], answer: 1, explain: 'A 14 napos indoklás nélküli elállás a távollévők közötti (online, telefonos) és házaló vásárlásra vonatkozik.' },
+        { q: 'Boltban vettél egy hibátlan pulóvert, de meggondoltad magad. Köteles visszavenni a bolt?', options: ['Igen, 14 napig minden esetben', 'Nem, ez csak az üzlet saját döntése', 'Igen, 30 napig, blokkal', 'Igen, ha megvan rajta a címke'], answer: 1, explain: 'A 14 napos indoklás nélküli elállás a távollévők közötti (online, telefonos) és házaló vásárlásra vonatkozik.' },
         { q: 'Mennyi időn belül kell egy vállalkozásnak érdemben válaszolnia az írásbeli fogyasztói panaszra (általános szabály)?', options: ['3 nap', '8 nap', '30 nap', '1 év'], answer: 2, explain: 'Az Fgytv. szerint 30 napon belül, írásban, igazolható módon.' },
-        { q: 'Mit kell tennie a boltnak, ha a szóbeli panaszt nem tudja azonnal orvosolni?', options: ['Semmit', 'Jegyzőkönyvet felvenni, és másolatot adni a vásárlónak', 'Kihívni a rendőrséget', 'Kitiltani a vásárlót'], answer: 1, explain: 'A jegyzőkönyv a panasz bizonyítéka; a másolat a vásárlót illeti.' },
+        { q: 'Mit kell tennie a boltnak, ha a szóbeli panaszt nem tudja azonnal orvosolni?', options: ['Semmit, elég szóban megnyugtatni a vásárlót', 'Jegyzőkönyvet felvenni, és másolatot adni a vásárlónak', 'Kihívni a rendőrséget a helyszínre azonnal', 'Kitiltani a vásárlót az üzletből egy évre'], answer: 1, explain: 'A jegyzőkönyv a panasz bizonyítéka; a másolat a vásárlót illeti.' },
         { q: 'Mennyi kártalanítás jár a 261/2004/EK rendelet szerint egy 1200 km-es járat 4 órás késéséért (ha nem rendkívüli körülmény okozta)?', options: ['Semmi', '250 euró', '400 euró', '600 euró'], answer: 1, explain: '1500 km-ig 250 euró jár, ha a késés eléri a 3 órát a célállomásra érkezéskor.' },
-        { q: 'Kihez fordulj, ha a mobilszolgáltatód nem orvosolja a panaszodat?', options: ['NMHH vagy békéltető testület', 'Tűzoltóság', 'NAV', 'Önkormányzat'], answer: 0, explain: 'Hírközlési ügyekben az NMHH, emellett a békéltető testület is eljárhat.' }
+        { q: 'Kihez fordulj, ha a mobilszolgáltatód nem orvosolja a panaszodat?', options: ['NMHH vagy békéltető testület', 'Katasztrófavédelem (tűzoltóság)', 'NAV (adóhatóság)', 'Helyi önkormányzat'], answer: 0, explain: 'Hírközlési ügyekben az NMHH, emellett a békéltető testület is eljárhat.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -421,7 +421,7 @@ STUDIE.addSubject({
         { q: 'Melyik link tartozik valóban a bankhoz (bank.hu)?', options: ['bank.hu.biztonsag-login.com', 'netbank.bank.hu', 'bank-hu.net', 'bank.hu-belepes.info'], answer: 1, explain: 'A domain a címsor első perjele előtti utolsó két tag; csak a netbank.bank.hu végződik bank.hu-ra.' },
         { q: 'A „bank” telefonon azt kéri, telepíts egy távsegítő alkalmazást. Mit teszel?', options: ['Telepítem, hiszen a bank kéri', 'Leteszem, és a kártyám hátoldalán lévő számon visszahívom a bankot', 'Megadom a PIN-kódot is', 'Megkérdezem a hívót, hogy tényleg a banktól van-e'], answer: 1, explain: 'A távsegítő app átadja a telefonod irányítását; a bank ilyet nem kér.' },
         { q: 'Eladsz egy kabátot online, a vevő linket küld, ahol a pénz átvételéhez a kártyaadataidat kéri. Mi ez?', options: ['Normális banki eljárás', 'Piactéri csalás', 'A futárcég szabálya', 'Adóbevallás'], answer: 1, explain: 'Pénz fogadásához sosem kell megadni a kártyaszámot, lejáratot és a CVC-kódot.' },
-        { q: 'Mi véd az „unokázós” csalás ellen a családban?', options: ['Ha a nagyszülő sok készpénzt tart otthon', 'Egy előre megbeszélt családi jelszó és a visszahívás az ismert számon', 'Ha mindig felveszik az ismeretlen számot', 'Semmi'], answer: 1, explain: 'A jelszó és a visszahívás gyorsan kiszűri a csalót; a rendőrség pedig soha nem kér pénzt egy ügy elintézéséért.' }
+        { q: 'Mi véd az „unokázós” csalás ellen a családban?', options: ['Ha a nagyszülő sok készpénzt tart otthon, kéznél', 'Egy előre megbeszélt családi jelszó és visszahívás az ismert számon', 'Ha mindig felveszik az ismeretlen számokat is', 'Semmi, ez ellen egyáltalán nem lehet védekezni'], answer: 1, explain: 'A jelszó és a visszahívás gyorsan kiszűri a csalót; a rendőrség pedig soha nem kér pénzt egy ügy elintézéséért.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -451,11 +451,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a leggyorsabb első lépés, ha kiderül, hogy a kártyaadataid egy csalóhoz kerültek?', options: ['Megvárni a havi kivonatot', 'Letiltani a kártyát a bank appjában vagy telefonon', 'Írni egy e-mailt a csalónak', 'Új telefont venni'], answer: 1, explain: 'A letiltás azonnal megakadályozza a további terheléseket.' },
+        { q: 'Mi a leggyorsabb első lépés, ha kiderül, hogy a kártyaadataid egy csalóhoz kerültek?', options: ['Megvárni a havi kivonatot, és utána dönteni', 'Letiltani a kártyát a bank appjában vagy telefonon', 'Írni egy e-mailt a csalónak, hogy adja vissza', 'Új telefont venni, és a régit kidobni'], answer: 1, explain: 'A letiltás azonnal megakadályozza a további terheléseket.' },
         { q: 'Kinek kell bizonyítania jóvá nem hagyott fizetési műveletnél, hogy az ügyfél jóváhagyta a tranzakciót?', options: ['Az ügyfélnek', 'A banknak', 'A rendőrségnek', 'A kereskedőnek'], answer: 1, explain: 'A Pft. szerint a pénzforgalmi szolgáltatót terheli a bizonyítás.' },
-        { q: 'Mikor mentesülhet a bank a megtérítés alól?', options: ['Soha', 'Ha az ügyfél súlyos gondatlansággal, pl. az SMS-kód kiadásával okozta a kárt', 'Ha az összeg kicsi', 'Ha hétvégén történt'], answer: 1, explain: 'Szándékos vagy súlyosan gondatlan ügyfélmagatartásnál a bank felelőssége kizárható.' },
-        { q: 'Valaki díj fejében felajánlja, hogy visszaszerzi az elcsalt pénzed. Mi ez valószínűleg?', options: ['Rendőrségi szolgáltatás', 'Újabb csalás (visszaszerzési csalás)', 'Banki ügyintézés', 'Biztosítás'], answer: 1, explain: 'A csalók gyakran másodszor is lecsapnak ugyanarra az áldozatra.' },
-        { q: 'Miért a legfontosabb fiókod az e-mail-fiók?', options: ['Mert ott vannak a képeid', 'Mert azon keresztül a többi fiók jelszava is visszaállítható', 'Mert ingyenes', 'Nem fontos'], answer: 1, explain: 'Az e-mail a jelszó-visszaállítás csatornája, ezért „mesterkulcs”.' }
+        { q: 'Mikor mentesülhet a bank a megtérítés alól?', options: ['Soha, a bank minden esetben köteles megtéríteni', 'Ha az ügyfél súlyosan gondatlan volt, pl. kiadta az SMS-kódot', 'Ha az összeg kicsi, például 10 000 Ft alatti', 'Ha a csalás hétvégén vagy ünnepnapon történt'], answer: 1, explain: 'Szándékos vagy súlyosan gondatlan ügyfélmagatartásnál a bank felelőssége kizárható.' },
+        { q: 'Valaki díj fejében felajánlja, hogy visszaszerzi az elcsalt pénzed. Mi ez valószínűleg?', options: ['Hivatalos rendőrségi szolgáltatás', 'Újabb csalás (visszaszerzési csalás)', 'Szokásos banki ügyintézés', 'Egy kiegészítő biztosítás'], answer: 1, explain: 'A csalók gyakran másodszor is lecsapnak ugyanarra az áldozatra.' },
+        { q: 'Miért a legfontosabb fiókod az e-mail-fiók?', options: ['Mert ott vannak a képeid és videóid', 'Mert azon át a többi fiók jelszava is visszaállítható', 'Mert ingyenes, és bárki használhatja', 'Nem fontos, csak egy a sok közül'], answer: 1, explain: 'Az e-mail a jelszó-visszaállítás csatornája, ezért „mesterkulcs”.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -490,7 +490,7 @@ STUDIE.addSubject({
         { q: 'Mit ne tegyél az Európai baleseti bejelentővel?', options: ['Ne rajzolj helyszínrajzot', 'Ne írj alá olyat, amivel nem értesz egyet', 'Ne add meg a biztosítód nevét', 'Ne tarts belőle a kocsiban'], answer: 1, explain: 'Az aláírt bejelentő a kárrendezés alapja; vitatott helyzetben inkább rendőrt hívj.' },
         { q: 'Kinek a biztosítója fizeti a károsult autójának kárát egy KGFB-ügyben?', options: ['A károsult saját KGFB-je', 'A károkozó KGFB-biztosítója', 'Az állam', 'A rendőrség'], answer: 1, explain: 'A KGFB a károkozó felelősségét biztosítja, vagyis a másik félnek okozott kárt téríti.' },
         { q: 'Hány munkanapon belül kell a károkozónak bejelentenie a kárt a saját KGFB-biztosítójának?', options: ['1', '5', '30', '90'], answer: 1, explain: 'A Gfbt. szerint 5 munkanapon belül, írásban.' },
-        { q: 'Mikor kötelező a láthatósági mellény kiszálláskor?', options: ['Csak a lakott területen belül nappal', 'Lakott területen kívül, éjszaka vagy korlátozott látási viszonyok között', 'Soha', 'Csak motorosoknak'], answer: 1, explain: 'Éjjel, ködben lakott területen kívül kötelező, de máskor is ajánlott.' }
+        { q: 'Mikor kötelező a láthatósági mellény kiszálláskor?', options: ['Csak lakott területen belül, nappal, minden esetben', 'Lakott területen kívül, éjjel vagy rossz látási viszonyok közt', 'Soha, csak ajánlott, de nem kötelező viselni', 'Csak motorosoknak és kerékpárosoknak kötelező'], answer: 1, explain: 'Éjjel, ködben lakott területen kívül kötelező, de máskor is ajánlott.' }
       ]
     },
     /* ---------------------------------------------------------------- */
@@ -530,7 +530,7 @@ STUDIE.addSubject({
         { q: 'Meddig érdemes megőrizni a bérpapírokat és a munkáltatói igazolásokat?', options: ['1 hónapig', 'A következő adóbevallásig', 'A nyugdíjig', 'Egyáltalán nem kell'], answer: 2, explain: 'A szolgálati idő és a jövedelem igazolásához a nyugdíj megállapításakor is szükség lehet rájuk.' },
         { q: 'Mit mond a két perc szabály?', options: ['Két percig gondolkozz minden döntésen', 'Ami két percnél rövidebb, azt azonnal csináld meg', 'Minden feladatra két percet szánj', 'Két percenként tarts szünetet'], answer: 1, explain: 'A rövid feladatok listára írása és nyilvántartása több időt vesz igénybe, mint elvégezni őket.' },
         { q: 'Az Eisenhower-mátrix melyik csoportja marad el a legtöbbször, pedig hosszú távon ez a legfontosabb?', options: ['Fontos és sürgős', 'Fontos, de nem sürgős', 'Sürgős, de nem fontos', 'Se nem fontos, se nem sürgős'], answer: 1, explain: 'Ezeknek nincs határideje, ezért mindig a sürgős dolgok szorítják ki őket.' },
-        { q: 'Miért jó, ha a fájlnév dátummal kezdődik (pl. 2026-03-15_szamla.pdf)?', options: ['Mert így rövidebb', 'Mert betűrendben magától időrendbe rendeződik', 'Mert kötelező', 'Mert így nem lehet törölni'], answer: 1, explain: 'Az év-hónap-nap formátum betűrendben egyben időrend is.' }
+        { q: 'Miért jó, ha a fájlnév dátummal kezdődik (pl. 2026-03-15_szamla.pdf)?', options: ['Mert így rövidebb a fájlnév', 'Mert betűrendben magától időrendbe rendeződik', 'Mert a számítógép előírja', 'Mert így nem lehet véletlenül törölni'], answer: 1, explain: 'Az év-hónap-nap formátum betűrendben egyben időrend is.' }
       ]
     }
   ]

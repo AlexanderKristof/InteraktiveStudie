@@ -19,14 +19,14 @@
     var un = S.newsUnseen(), n = un[0] || S.news[0];
     if (!n) return '';
     return '<a class="card nw-home' + (un.length ? ' fresh' : '') + '" href="#/ujdonsagok"><span class="ico">🆕</span><span><small>' + (un.length ? un.length + ' új frissítés, amit még nem néztél meg' : 'Legutóbbi frissítés') + ' · ' + esc(n.date) + '</small>' +
-      '<b>' + esc(n.title) + '</b><span class="nw-pl">' + plusHtml(n) + '</span></span><span class="btn primary">Megnézem →</span></a>';
+      '<b>' + esc(n.title) + '</b><span class="nw-pl">' + plusHtml(n) + '</span></span><span class="btn primary">' + S.t('Megnézem →') + '</span></a>';
   };
   S.pageUjdonsagok = function (main) {
     var s = seen();
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Újdonságok</span></nav>' +
-      '<h1>🆕 Újdonságok</h1><p class="lead">Minden frissítés itt jelenik meg: mi lett új, mennyivel bővült, és egy kattintással oda is mehetsz. <a class="nw-rss" href="feed.xml" title="Feliratkozás RSS-olvasóval">📡 RSS</a></p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Újdonságok') + '</span></nav>' +
+      '<h1>' + S.t('🆕 Újdonságok') + '</h1><p class="lead">' + S.t('Minden frissítés itt jelenik meg: mi lett új, mennyivel bővült, és egy kattintással oda is mehetsz.') + ' <a class="nw-rss" href="feed.xml" title="' + S.esc(S.t('Feliratkozás RSS-olvasóval')) + '">' + S.t('📡 RSS') + '</a></p>' +
       S.news.map(function (n) {
-        return '<section class="card pad nw-item' + (!s[n.id] ? ' fresh' : '') + '"><div class="nw-head"><h2>' + esc(n.title) + '</h2><small class="muted">' + esc(n.date) + (!s[n.id] ? ' · <b class="nw-new">ÚJ</b>' : '') + '</small></div>' +
+        return '<section class="card pad nw-item' + (!s[n.id] ? ' fresh' : '') + '"><div class="nw-head"><h2>' + esc(n.title) + '</h2><small class="muted">' + esc(n.date) + (!s[n.id] ? ' · <b class="nw-new">' + S.t('ÚJ') + '</b>' : '') + '</small></div>' +
           (n.plus && n.plus.length ? '<div class="nw-pl">' + plusHtml(n) + '</div>' : '') +
           '<ul class="nw-list">' + (n.items || []).map(function (it) { return '<li>' + (it[1] ? '<a href="' + it[1] + '">' + esc(it[0]) + ' →</a>' : esc(it[0])) + '</li>'; }).join('') + '</ul></section>';
       }).join('');

@@ -181,7 +181,7 @@
         var lu = S.lessonUni[s.id + '/' + l.id];
         ((lu && lu.glossary) || []).forEach(function (g, i) {
           if (!g.hu || !g.def) return;
-          out.push({ id: 'l:' + s.id + '/' + l.id + '/' + i, group: (s.icon || '📘') + ' ' + s.title + ' – szakszavak', term: g.hu, en: g.en, def: g.def, hand: false, href: '#/lecke/' + s.id + '/' + l.id, lesson: l.title });
+          out.push({ id: 'l:' + s.id + '/' + l.id + '/' + i, group: (s.icon || '📘') + ' ' + s.title + S.t(' – szakszavak'), term: g.hu, en: g.en, def: g.def, hand: false, href: '#/lecke/' + s.id + '/' + l.id, lesson: l.title });
         });
       });
     });
@@ -212,27 +212,27 @@
     var hits = res.filter(function (r) { return r.hit; }).length, n = res.length || 1;
     var score = Math.round(hits / n * 100);
     var notes = [];
-    if (w.length < 8) { score = Math.min(score, 40); notes.push(uni ? 'Nagyon rövid: fejtsd ki legalább 2–3 mondatban.' : 'Ez még nagyon rövid. Írj legalább 2–3 mondatot!'); }
+    if (w.length < 8) { score = Math.min(score, 40); notes.push(uni ? S.t('Nagyon rövid: fejtsd ki legalább 2–3 mondatban.') : S.t('Ez még nagyon rövid. Írj legalább 2–3 mondatot!')); }
     var example = /\b(peldaul|pl|mint amikor|kepzeld|kepzeljuk|peldanak|peldaja|mondjuk)\b/.test(S.norm(text));
     var termEcho = w.length && words(c.term).length && w.filter(function (x) { return words(c.term).indexOf(x) >= 0; }).length > w.length / 2;
-    if (termEcho) { score = Math.min(score, 30); notes.push('A fogalom nevének ismételgetése még nem magyarázat. Mondd el, mit jelent!'); }
+    if (termEcho) { score = Math.min(score, 30); notes.push(S.t('A fogalom nevének ismételgetése még nem magyarázat. Mondd el, mit jelent!')); }
     return { res: res, hits: hits, n: res.length, score: score, hand: kg.hand, example: example, notes: notes, words: w.length };
   }
 
   /* ---------- oldal ---------- */
   function feynman(uni) {
-    return '<details class="card mz-feyn"' + (S.store.get('magyarazd.feyn', true) ? ' open' : '') + '><summary><b>🧠 Mi az a Feynman-technika?</b></summary>' +
+    return '<details class="card mz-feyn"' + (S.store.get('magyarazd.feyn', true) ? ' open' : '') + S.t('><summary><b>🧠 Mi az a Feynman-technika?</b></summary>') +
       (uni
-        ? '<p>Richard Feynman Nobel-díjas fizikusról elnevezett tanulási módszer: ha valamit érthetően, egyszerű szavakkal el tudsz magyarázni, akkor tényleg érted. Ahol elakadsz, ott van a tudásod hézaga.</p>'
-        : '<p>Egy híres fizikusról, <b>Richard Feynmanról</b> elnevezett trükk: akkor érted igazán, ha egy kisebb testvérednek is el tudod magyarázni. Ahol elakadsz, ott még van mit tanulni.</p>') +
-      '<ol class="mz-steps"><li><b>Válassz egy fogalmat.</b></li><li><b>Magyarázd el saját szavaiddal</b>, ' + (uni ? 'szakzsargon nélkül, mintha egy laikusnak mondanád.' : 'mintha egy 10 évesnek mesélnéd. Hozz egy példát is!') + '</li>' +
-      '<li><b>Keresd meg a hézagokat:</b> nézd meg, mi maradt ki, és olvasd el újra a forrást.</li><li><b>Egyszerűsíts és próbáld újra</b>, amíg gördülékeny nem lesz.</li></ol></details>';
+        ? S.t('<p>Richard Feynman Nobel-díjas fizikusról elnevezett tanulási módszer: ha valamit érthetően, egyszerű szavakkal el tudsz magyarázni, akkor tényleg érted. Ahol elakadsz, ott van a tudásod hézaga.</p>')
+        : S.t('<p>Egy híres fizikusról, <b>Richard Feynmanról</b> elnevezett trükk: akkor érted igazán, ha egy kisebb testvérednek is el tudod magyarázni. Ahol elakadsz, ott még van mit tanulni.</p>')) +
+      S.t('<ol class="mz-steps"><li><b>Válassz egy fogalmat.</b></li><li><b>Magyarázd el saját szavaiddal</b>, ') + (uni ? S.t('szakzsargon nélkül, mintha egy laikusnak mondanád.') : S.t('mintha egy 10 évesnek mesélnéd. Hozz egy példát is!')) + '</li>' +
+      S.t('<li><b>Keresd meg a hézagokat:</b> nézd meg, mi maradt ki, és olvasd el újra a forrást.</li><li><b>Egyszerűsíts és próbáld újra</b>, amíg gördülékeny nem lesz.</li></ol></details>');
   }
 
   function page(main, rest, params) {
     var uni = S.level === 'egyetem', all = concepts(), best = S.store.get('magyarazd', {});
     if (!all.length) {
-      main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Magyarázd el!</span></nav><h1>🗣️ Magyarázd el!</h1><p class="lead">A fogalmak még töltődnek – próbáld újra egy pillanat múlva.</p>';
+      main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Magyarázd el!</span></nav><h1>🗣️ Magyarázd el!</h1><p class="lead">A fogalmak még töltődnek – próbáld újra egy pillanat múlva.</p>');
       return true;
     }
     var groups = [], gmap = {};
@@ -241,24 +241,24 @@
     var hand = all.filter(function (c) { return c.hand; });
     var cur = params && params.f && byId(params.f) ? params.f : S.store.get('magyarazd.last', '') && byId(S.store.get('magyarazd.last', '')) ? S.store.get('magyarazd.last', '') : '';
 
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Magyarázd el!</span></nav>' +
-      '<h1>🗣️ Magyarázd el!</h1>' +
+    main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Magyarázd el!</span></nav>') +
+      S.t('<h1>🗣️ Magyarázd el!</h1>') +
       '<p class="lead">' + (uni
-        ? 'Válassz egy fogalmat, és magyarázd el a saját szavaiddal. A program kulcsszó-egyezés alapján megmutatja, mely lényeges elemeket említetted és mi hiányzik, majd összevetheted a mintamagyarázattal.'
-        : 'Válassz egy fogalmat, és írd le a saját szavaiddal, mit jelent. A program megnézi, benne vannak-e a fontos dolgok, megmondja, mi maradt ki, aztán megmutatja a mintamagyarázatot.') + '</p>' +
+        ? S.t('Válassz egy fogalmat, és magyarázd el a saját szavaiddal. A program kulcsszó-egyezés alapján megmutatja, mely lényeges elemeket említetted és mi hiányzik, majd összevetheted a mintamagyarázattal.')
+        : S.t('Válassz egy fogalmat, és írd le a saját szavaiddal, mit jelent. A program megnézi, benne vannak-e a fontos dolgok, megmondja, mi maradt ki, aztán megmutatja a mintamagyarázatot.')) + '</p>' +
       feynman(uni) +
-      '<div class="card pad mz-pick"><label class="mz-lab" for="mz-sel">1. Válassz fogalmat <small class="muted">(' + all.length + ' fogalom; ⭐ = kézzel kidolgozott, pontosabb értékelés)</small></label>' +
-      '<select id="mz-sel" class="mz-sel"><option value="">– válassz a listából –</option>' + groups.map(function (g) {
+      S.t('<div class="card pad mz-pick"><label class="mz-lab" for="mz-sel">1. Válassz fogalmat <small class="muted">(') + all.length + S.t(' fogalom; ⭐ = kézzel kidolgozott, pontosabb értékelés)</small></label>') +
+      S.t('<select id="mz-sel" class="mz-sel"><option value="">– válassz a listából –</option>') + groups.map(function (g) {
         return '<optgroup label="' + esc(g) + '">' + gmap[g].map(function (c) {
           return '<option value="' + esc(c.id) + '"' + (c.id === cur ? ' selected' : '') + '>' + (c.hand ? '⭐ ' : '') + esc(c.term) + (best[c.id] != null ? ' · ' + best[c.id] + '%' : '') + '</option>';
         }).join('') + '</optgroup>';
       }).join('') + '</select>' +
-      '<div class="mz-quick"><button type="button" class="btn" id="mz-rand">🎲 Véletlen fogalom</button><button type="button" class="btn" id="mz-rand-hand">⭐ Véletlen kidolgozott fogalom</button></div>' +
+      S.t('<div class="mz-quick"><button type="button" class="btn" id="mz-rand">🎲 Véletlen fogalom</button><button type="button" class="btn" id="mz-rand-hand">⭐ Véletlen kidolgozott fogalom</button></div>') +
       '<div class="chips mz-chips">' + S.shuffle(hand).slice(0, 8).map(function (c) { return '<button type="button" class="chip" data-mz="' + esc(c.id) + '">⭐ ' + esc(c.term.replace(/\s*\(.*\)$/, '')) + '</button>'; }).join('') + '</div></div>' +
       '<div id="mz-work"></div>';
 
     var sel = main.querySelector('#mz-sel'), work = main.querySelector('#mz-work');
-    S.searchableSelect(sel, '🔎 Keresés a fogalmak között (pl. kereslet, rekurzió, pH)…');
+    S.searchableSelect(sel, S.t('🔎 Keresés a fogalmak között (pl. kereslet, rekurzió, pH)…'));
     function choose(id) {
       if (!id) { work.innerHTML = ''; return; }
       sel.value = id; S.store.set('magyarazd.last', id); showTask(byId(id));
@@ -275,15 +275,15 @@
       var kg = keyGroups(c, uni), draft = S.store.get('magyarazd.draft', {});
       work.innerHTML = '<div class="card pad mz-task"><div class="mz-task-head"><div><small class="muted">' + esc(c.group) + (c.lesson ? ' · ' + esc(c.lesson) : '') + '</small>' +
         '<h2>' + esc(c.term) + (uni && c.en ? ' <small class="muted">(' + esc(c.en) + ')</small>' : '') + '</h2></div>' +
-        (best[c.id] != null ? '<span class="mz-best">Legjobb: <b>' + best[c.id] + '%</b></span>' : '') + '</div>' +
-        '<label class="mz-lab" for="mz-txt">2. Magyarázd el a saját szavaiddal</label>' +
-        '<p class="muted mz-hint">' + (uni ? 'Kb. 3–6 mondat. Mit jelent, mitől függ, mire jó, mi a tipikus példa? ' : 'Írj 3–5 mondatot: mi ez, hogyan működik, és mondj rá egy példát! ') +
-        'A program <b>' + kg.groups.length + ' fontos elemet</b> keres' + (kg.hand ? ' (⭐ kézzel összeállított lista)' : ' (a definícióból automatikusan kinyerve)') + '.</p>' +
-        '<textarea id="mz-txt" class="mz-txt" rows="7" placeholder="' + (uni ? 'Például: „A … azt írja le, hogy …”' : 'Például: „Ez azt jelenti, hogy … Olyan, mint amikor …”') + '">' + esc(draft[c.id] || '') + '</textarea>' +
-        '<div class="mz-row"><small class="muted" id="mz-cnt"></small><div class="mz-btns"><button type="button" class="btn" id="mz-show">👀 Csak a mintát mutasd</button><button type="button" class="btn primary" id="mz-go">✔ Értékelés</button></div></div></div>' +
+        (best[c.id] != null ? S.t('<span class="mz-best">Legjobb: <b>') + best[c.id] + '%</b></span>' : '') + '</div>' +
+        S.t('<label class="mz-lab" for="mz-txt">2. Magyarázd el a saját szavaiddal</label>') +
+        '<p class="muted mz-hint">' + (uni ? S.t('Kb. 3–6 mondat. Mit jelent, mitől függ, mire jó, mi a tipikus példa? ') : S.t('Írj 3–5 mondatot: mi ez, hogyan működik, és mondj rá egy példát! ')) +
+        'A program <b>' + kg.groups.length + S.t(' fontos elemet</b> keres') + (kg.hand ? S.t(' (⭐ kézzel összeállított lista)') : S.t(' (a definícióból automatikusan kinyerve)')) + '.</p>' +
+        '<textarea id="mz-txt" class="mz-txt" rows="7" placeholder="' + (uni ? S.t('Például: „A … azt írja le, hogy …”') : S.t('Például: „Ez azt jelenti, hogy … Olyan, mint amikor …”')) + '">' + esc(draft[c.id] || '') + '</textarea>' +
+        S.t('<div class="mz-row"><small class="muted" id="mz-cnt"></small><div class="mz-btns"><button type="button" class="btn" id="mz-show">👀 Csak a mintát mutasd</button><button type="button" class="btn primary" id="mz-go">✔ Értékelés</button></div></div></div>') +
         '<div id="mz-res"></div>';
       var ta = work.querySelector('#mz-txt'), cnt = work.querySelector('#mz-cnt');
-      function count() { var n = words(ta.value).length; cnt.textContent = n + ' szó'; }
+      function count() { var n = words(ta.value).length; cnt.textContent = n + S.t(' szó'); }
       ta.addEventListener('input', function () { count(); try { draft[c.id] = ta.value; S.store.set('magyarazd.draft', draft); } catch (e) { /* nem kritikus */ } });
       count();
       work.querySelector('#mz-go').addEventListener('click', function () {
@@ -298,20 +298,20 @@
       if (r) {
         if (r.score > (best[c.id] || 0) || best[c.id] == null) { best[c.id] = Math.max(r.score, best[c.id] || 0); S.store.set('magyarazd', best); }
         var tone = r.score >= 80 ? 'ok' : r.score >= 50 ? 'mid' : 'low';
-        var msg = r.score >= 80 ? (uni ? 'Kiváló – a lényeges elemek megvannak.' : 'Szuper! Ezt tényleg érted. 🎉')
-          : r.score >= 50 ? (uni ? 'Jó alap, de néhány lényeges elem hiányzik.' : 'Jó úton jársz! Pár fontos dolog még kimaradt.')
-          : (uni ? 'Hiányos: nézd át a mintát, majd fogalmazd meg újra.' : 'Még hiányos. Olvasd el a mintát, aztán próbáld újra a saját szavaiddal!');
-        html += '<div class="card pad mz-result mz-' + tone + '"><div class="mz-score"><b>' + r.score + '%</b><span>' + r.hits + ' / ' + r.n + ' fontos elem</span></div>' +
+        var msg = r.score >= 80 ? (uni ? S.t('Kiváló – a lényeges elemek megvannak.') : S.t('Szuper! Ezt tényleg érted. 🎉'))
+          : r.score >= 50 ? (uni ? S.t('Jó alap, de néhány lényeges elem hiányzik.') : S.t('Jó úton jársz! Pár fontos dolog még kimaradt.'))
+          : (uni ? S.t('Hiányos: nézd át a mintát, majd fogalmazd meg újra.') : S.t('Még hiányos. Olvasd el a mintát, aztán próbáld újra a saját szavaiddal!'));
+        html += '<div class="card pad mz-result mz-' + tone + '"><div class="mz-score"><b>' + r.score + '%</b><span>' + r.hits + ' / ' + r.n + S.t(' fontos elem</span></div>') +
           '<div class="mz-res-body"><p class="mz-msg"><b>' + msg + '</b></p>' +
-          '<div class="mz-cols"><div><h3>✔ Említetted</h3>' + (r.hits ? '<ul class="mz-list mz-yes">' + r.res.filter(function (x) { return x.hit; }).map(function (x) { return '<li>' + esc(x.label) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Egyik kulcselemet sem találtuk.</p>') + '</div>' +
-          '<div><h3>✘ Hiányzik</h3>' + (r.hits < r.n ? '<ul class="mz-list mz-no">' + r.res.filter(function (x) { return !x.hit; }).map(function (x) { return '<li>' + esc(x.label) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Semmi! 👏</p>') + '</div></div>' +
+          S.t('<div class="mz-cols"><div><h3>✔ Említetted</h3>') + (r.hits ? '<ul class="mz-list mz-yes">' + r.res.filter(function (x) { return x.hit; }).map(function (x) { return '<li>' + esc(x.label) + '</li>'; }).join('') + '</ul>' : S.t('<p class="muted">Egyik kulcselemet sem találtuk.</p>')) + '</div>' +
+          S.t('<div><h3>✘ Hiányzik</h3>') + (r.hits < r.n ? '<ul class="mz-list mz-no">' + r.res.filter(function (x) { return !x.hit; }).map(function (x) { return '<li>' + esc(x.label) + '</li>'; }).join('') + '</ul>' : S.t('<p class="muted">Semmi! 👏</p>')) + '</div></div>' +
           (r.notes.length ? '<div class="note warn">' + r.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('') + '</div>' : '') +
-          '<p class="muted mz-tip">' + (r.example ? '💡 Példát is hoztál – ez a Feynman-technika lényege!' : '💡 Tipp: egy hétköznapi példa („Olyan, mint amikor…”) sokat segít a megértésben.') +
-          ' <small>(Az értékelés kulcsszavas, tájékoztató jellegű: más szavakkal is lehet jó a magyarázatod.)</small></p></div></div>';
+          '<p class="muted mz-tip">' + (r.example ? S.t('💡 Példát is hoztál – ez a Feynman-technika lényege!') : S.t('💡 Tipp: egy hétköznapi példa („Olyan, mint amikor…”) sokat segít a megértésben.')) +
+          S.t(' <small>(Az értékelés kulcsszavas, tájékoztató jellegű: más szavakkal is lehet jó a magyarázatod.)</small></p></div></div>');
       }
-      html += '<div class="card pad mz-model"><h3>📖 Mintamagyarázat</h3>' + S.md(modelText(c, uni)) +
-        '<div class="mz-btns"><button type="button" class="btn" id="mz-again">↻ Újrafogalmazom</button><button type="button" class="btn primary" id="mz-next">Következő fogalom →</button>' +
-        (c.href ? '<a class="btn" href="' + esc(c.href) + '">' + (c.def ? '📘 A lecke megnyitása' : '🎓 A fogalom részletesen') + '</a>' : '') + '</div></div>';
+      html += S.t('<div class="card pad mz-model"><h3>📖 Mintamagyarázat</h3>') + S.md(modelText(c, uni)) +
+        S.t('<div class="mz-btns"><button type="button" class="btn" id="mz-again">↻ Újrafogalmazom</button><button type="button" class="btn primary" id="mz-next">Következő fogalom →</button>') +
+        (c.href ? '<a class="btn" href="' + esc(c.href) + '">' + (c.def ? S.t('📘 A lecke megnyitása') : S.t('🎓 A fogalom részletesen')) + '</a>' : '') + '</div></div>';
       box.innerHTML = html;
       box.querySelector('#mz-again').addEventListener('click', function () { var ta = work.querySelector('#mz-txt'); ta.focus(); ta.scrollIntoView({ block: 'center' }); });
       box.querySelector('#mz-next').addEventListener('click', function () {
@@ -327,5 +327,5 @@
     return true;
   }
 
-  S.addRoute('magyarazd', { title: 'Magyarázd el!', nav: '', page: page });
+  S.addRoute('magyarazd', { title: S.t('Magyarázd el!'), nav: '', page: page });
 })();

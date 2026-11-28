@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-/* Egyetlen, önálló HTML fájlt készít az egész alkalmazásból: dist/mitudi-offline.html
+/* Egyetlen, önálló HTML fájlt készít az egész alkalmazásból: dist/mitudi-offline.html (magyar)
+ * és dist/mitudi-offline-en.html (🌍 angol: beágyazott lang/en.js szótárral és data-lazy="en" tartalommal, alapértelmezett nyelv angol).
  * Ezt elég átadni a diákoknak (pendrive, e-mail): dupla kattintással megnyílik, internet nélkül.
  * Használat:  node tools/build-single.js */
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
+function build(lang) {
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (_, href) =>
@@ -15,6 +17,17 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
   const code = fs.readFileSync(path.join(root, src), 'utf8').replace(/<\/script/gi, '<\\/script');
   return '<script>/* ' + src + ' */\n' + code + '\n</script>';
 });
+// 🌍 Nyelvenként külön offline fájl: a magyar változatból a nyelvi tartalomcsomagok (data-lazy="en" …) és a lang/*.js szótár
+// kimarad (a nyelvválasztó ilyenkor az angol változatot az online oldalra linkeli – lásd js/i18n.js); az angol változatba
+// a szótár közvetlenül a js/i18n.js után, beágyazva kerül, az angol tartalomcsomagok pedig lusta (x-lazy) blokkként.
+const LANG_GROUPS = ['en'].filter(g => g !== lang);
+if (lang !== 'hu') {
+  const dict = fs.readFileSync(path.join(root, 'lang', lang + '.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+  html = html.replace(/(<script>\/\* js\/i18n\.js \*\/\n[\s\S]*?\n<\/script>)/, m => '<script>window.MITUDI_DEFAULT_LANG = ' + JSON.stringify(lang) + '; window.MITUDI_INLINE_LANGS = [' + JSON.stringify(lang) + '];</script>\n' + m.replace(/^<script>/, '<script>') + '\n<script>/* lang/' + lang + '.js */\n' + dict + '\n</script>');
+  html = html.replace(/<html lang="hu"/, '<html lang="' + lang + '"');
+}
+html = html.replace(/\s*<!-- 🌍[^>]*-->/g, '');
+html = html.replace(/\s*<script data-lazy="([^"]*)" data-src="[^"]+"><\/script>/g, (m, g) => LANG_GROUPS.includes(g) ? '' : m);
 // A később betöltendő adatcsomagok kódja beágyazva, de nem fut le azonnal (js/lazy.js indítja el).
 html = html.replace(/<script data-lazy="([^"]*)" data-src="([^"]+)"><\/script>/g, (_, g, src) => {
   if (!fs.existsSync(path.join(root, src))) { console.warn('Hiányzó fájl, kihagyva: ' + src); return ''; }
@@ -29,9 +42,12 @@ html = html.replace(/<link rel="icon" href="icons\/(?:fav)?icon.svg"[^>]*>/,
 html = html.replace(/\s*<link rel="apple-touch-icon"[^>]*>/, '');
 
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
-const out = path.join(root, 'dist', 'mitudi-offline.html');
+const out = path.join(root, 'dist', lang === 'hu' ? 'mitudi-offline.html' : 'mitudi-offline-' + lang + '.html');
 fs.writeFileSync(out, html);
 console.log('Kész: ' + path.relative(root, out) + ' (' + Math.round(fs.statSync(out).size / 1024) + ' KB)');
+}
+build('hu');
+build('en');
 
 /* A régi név (dist/tudasmuhely-offline.html) helyén egy kis átirányító lap marad: a régi linkek nem törnek el,
  * de a repóban nincs két 16 MB-os másolat. (Aki a régi fájlt már letöltötte, annál az továbbra is teljes értékűen működik.) */

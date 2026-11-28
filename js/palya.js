@@ -13,52 +13,52 @@
 
   /* A hat érdeklődési típus. */
   var DIMS = [
-    { k: 'R', name: 'Realista', ico: '🔧', color: '#ea580c', short: 'gyakorlatias, kézzelfogható munka',
-      txt: 'Szeretsz kézzel, szerszámokkal, gépekkel dolgozni, és látni a munkád kézzelfogható eredményét. Gyakran a szabadban vagy műhelyben érzed jól magad.' },
-    { k: 'I', name: 'Vizsgálódó', ico: '🔬', color: '#2563eb', short: 'kíváncsi, elemző, kutató',
-      txt: 'Érdekel, mi miért történik. Szívesen gondolkodsz, kísérletezel, elemzel adatokat, és elmélyülsz egy nehéz problémában.' },
-    { k: 'A', name: 'Művészi', ico: '🎨', color: '#c026d3', short: 'alkotó, kifejező, egyedi',
-      txt: 'Az önkifejezés vonz: rajz, zene, írás, tervezés. Szereted, ha szabadon, a saját egyedi módodon alkothatsz.' },
-    { k: 'S', name: 'Szociális', ico: '🤝', color: '#16a34a', short: 'segítő, tanító, gondoskodó',
-      txt: 'Emberekkel szeretsz foglalkozni: segíteni, tanítani, gondoskodni, meghallgatni. Jól megérted mások érzéseit.' },
-    { k: 'E', name: 'Vállalkozó', ico: '🚀', color: '#dc2626', short: 'szervező, meggyőző, vezető',
-      txt: 'Szívesen szervezel, irányítasz, meggyőzöl másokat. Vonzanak a célok, a verseny, az üzlet és a felelősség.' },
-    { k: 'C', name: 'Konvencionális', ico: '📋', color: '#0891b2', short: 'rendszerező, pontos, megbízható',
-      txt: 'Szereted a rendet, a pontos szabályokat és a jól átlátható feladatokat. Megbízhatóan bánsz számokkal, adatokkal, iratokkal.' }
+    { k: 'R', name: 'Realista', ico: '🔧', color: '#ea580c', short: S.t('gyakorlatias, kézzelfogható munka'),
+      txt: S.t('Szeretsz kézzel, szerszámokkal, gépekkel dolgozni, és látni a munkád kézzelfogható eredményét. Gyakran a szabadban vagy műhelyben érzed jól magad.') },
+    { k: 'I', name: S.t('Vizsgálódó'), ico: '🔬', color: '#2563eb', short: S.t('kíváncsi, elemző, kutató'),
+      txt: S.t('Érdekel, mi miért történik. Szívesen gondolkodsz, kísérletezel, elemzel adatokat, és elmélyülsz egy nehéz problémában.') },
+    { k: 'A', name: S.t('Művészi'), ico: '🎨', color: '#c026d3', short: S.t('alkotó, kifejező, egyedi'),
+      txt: S.t('Az önkifejezés vonz: rajz, zene, írás, tervezés. Szereted, ha szabadon, a saját egyedi módodon alkothatsz.') },
+    { k: 'S', name: S.t('Szociális'), ico: '🤝', color: '#16a34a', short: S.t('segítő, tanító, gondoskodó'),
+      txt: S.t('Emberekkel szeretsz foglalkozni: segíteni, tanítani, gondoskodni, meghallgatni. Jól megérted mások érzéseit.') },
+    { k: 'E', name: S.t('Vállalkozó'), ico: '🚀', color: '#dc2626', short: S.t('szervező, meggyőző, vezető'),
+      txt: S.t('Szívesen szervezel, irányítasz, meggyőzöl másokat. Vonzanak a célok, a verseny, az üzlet és a felelősség.') },
+    { k: 'C', name: S.t('Konvencionális'), ico: '📋', color: '#0891b2', short: S.t('rendszerező, pontos, megbízható'),
+      txt: S.t('Szereted a rendet, a pontos szabályokat és a jól átlátható feladatokat. Megbízhatóan bánsz számokkal, adatokkal, iratokkal.') }
   ];
   var DIM = {}; DIMS.forEach(function (d) { DIM[d.k] = d; });
   S.PALYA_DIMS = DIMS;
 
   /* 24 állítás, típusonként 4, keverve. */
   var Q = [
-    ['R', 'Szívesen szerelek, javítok meg dolgokat (biciklit, gépet, elektromos eszközt).'],
-    ['I', 'Szeretek rejtvényeket, logikai feladatokat megoldani.'],
-    ['A', 'Szívesen rajzolok, fotózok, tervezek vagy alkotok valami újat.'],
-    ['S', 'Szívesen segítek másoknak, ha elakadnak, például a tanulásban.'],
-    ['E', 'Szívesen szervezek programokat, és szeretem, ha én irányíthatom a csapatot.'],
-    ['C', 'Szeretem, ha rend van, és mindennek megvan a helye.'],
-    ['R', 'Szeretek a kezemmel, szerszámokkal dolgozni.'],
-    ['I', 'Érdekel, mi miért történik a természetben.'],
-    ['A', 'Szeretek zenélni, énekelni vagy színpadon szerepelni.'],
-    ['S', 'Jól megértem mások érzéseit, sokan hozzám fordulnak a gondjaikkal.'],
-    ['E', 'Szeretek meggyőzni másokat, érvelni, vitatkozni.'],
-    ['C', 'Szívesen dolgozom táblázatokkal, számokkal, listákkal.'],
-    ['R', 'Jól érzem magam a szabadban, akár fizikai munka közben is.'],
-    ['I', 'Szívesen utánajárok egy kérdésnek: kísérletezek, adatokat vizsgálok.'],
-    ['A', 'Szívesen írok történeteket, verseket vagy blogot.'],
-    ['S', 'Szeretek csapatban, emberekkel együtt dolgozni.'],
-    ['E', 'Érdekel, hogyan lehet pénzt keresni, vállalkozást indítani.'],
-    ['C', 'Pontosan, alaposan követem az utasításokat és a szabályokat.'],
-    ['R', 'Érdekel, hogyan működnek belülről a gépek, motorok, járművek.'],
-    ['I', 'Szeretek elmélyülni egy nehéz problémában, akár órákig is.'],
-    ['A', 'Fontos nekem, hogy a magam egyedi módján csinálhassam a dolgokat.'],
-    ['S', 'Szívesen foglalkozom gyerekekkel, idősekkel vagy betegekkel.'],
-    ['E', 'Bátran vállalok kockázatot, ha nagy a lehetséges nyereség.'],
-    ['C', 'Szeretem előre megtervezni a napomat és a feladataimat.']
+    ['R', S.t('Szívesen szerelek, javítok meg dolgokat (biciklit, gépet, elektromos eszközt).')],
+    ['I', S.t('Szeretek rejtvényeket, logikai feladatokat megoldani.')],
+    ['A', S.t('Szívesen rajzolok, fotózok, tervezek vagy alkotok valami újat.')],
+    ['S', S.t('Szívesen segítek másoknak, ha elakadnak, például a tanulásban.')],
+    ['E', S.t('Szívesen szervezek programokat, és szeretem, ha én irányíthatom a csapatot.')],
+    ['C', S.t('Szeretem, ha rend van, és mindennek megvan a helye.')],
+    ['R', S.t('Szeretek a kezemmel, szerszámokkal dolgozni.')],
+    ['I', S.t('Érdekel, mi miért történik a természetben.')],
+    ['A', S.t('Szeretek zenélni, énekelni vagy színpadon szerepelni.')],
+    ['S', S.t('Jól megértem mások érzéseit, sokan hozzám fordulnak a gondjaikkal.')],
+    ['E', S.t('Szeretek meggyőzni másokat, érvelni, vitatkozni.')],
+    ['C', S.t('Szívesen dolgozom táblázatokkal, számokkal, listákkal.')],
+    ['R', S.t('Jól érzem magam a szabadban, akár fizikai munka közben is.')],
+    ['I', S.t('Szívesen utánajárok egy kérdésnek: kísérletezek, adatokat vizsgálok.')],
+    ['A', S.t('Szívesen írok történeteket, verseket vagy blogot.')],
+    ['S', S.t('Szeretek csapatban, emberekkel együtt dolgozni.')],
+    ['E', S.t('Érdekel, hogyan lehet pénzt keresni, vállalkozást indítani.')],
+    ['C', S.t('Pontosan, alaposan követem az utasításokat és a szabályokat.')],
+    ['R', S.t('Érdekel, hogyan működnek belülről a gépek, motorok, járművek.')],
+    ['I', S.t('Szeretek elmélyülni egy nehéz problémában, akár órákig is.')],
+    ['A', S.t('Fontos nekem, hogy a magam egyedi módján csinálhassam a dolgokat.')],
+    ['S', S.t('Szívesen foglalkozom gyerekekkel, idősekkel vagy betegekkel.')],
+    ['E', S.t('Bátran vállalok kockázatot, ha nagy a lehetséges nyereség.')],
+    ['C', S.t('Szeretem előre megtervezni a napomat és a feladataimat.')]
   ];
   S.PALYA_KERDESEK = Q;
-  var SCALE = [[1, 'Egyáltalán nem jellemző rám'], [2, 'Inkább nem jellemző'], [3, 'Is-is'], [4, 'Inkább jellemző'], [5, 'Nagyon jellemző rám']];
-  var SZINT = { szakma: '🛠️ Szakképzés, technikum', diploma: '🎓 Felsőfokú végzettség', vegyes: '🛠️🎓 Szakma vagy diploma' };
+  var SCALE = [[1, S.t('Egyáltalán nem jellemző rám')], [2, S.t('Inkább nem jellemző')], [3, 'Is-is'], [4, S.t('Inkább jellemző')], [5, S.t('Nagyon jellemző rám')]];
+  var SZINT = { szakma: S.t('🛠️ Szakképzés, technikum'), diploma: S.t('🎓 Felsőfokú végzettség'), vegyes: S.t('🛠️🎓 Szakma vagy diploma') };
 
   /* ---------- állapot ---------- */
   function answers() {
@@ -93,16 +93,16 @@
   /* ---------- kapcsolódó tartalom ---------- */
   function subj(id) { return S.subjects.filter(function (s) { return s.id === id; })[0]; }
   S.palyaLink = function (l) {
-    if (l.tantargy) { var s = subj(l.tantargy); return s ? { icon: s.icon, kind: 'Tantárgy', title: s.title, href: '#/tantargy/' + s.id } : null; }
+    if (l.tantargy) { var s = subj(l.tantargy); return s ? { icon: s.icon, kind: S.t('Tantárgy'), title: s.title, href: '#/tantargy/' + s.id } : null; }
     if (l.lecke) {
       var p = l.lecke.split('/'), s2 = subj(p[0]), le = s2 && s2.lessons.filter(function (x) { return x.id === p[1]; })[0];
-      return le ? { icon: s2.icon, kind: 'Lecke · ' + s2.title, title: le.title, href: '#/lecke/' + l.lecke } : null;
+      return le ? { icon: s2.icon, kind: S.t('Lecke · ') + s2.title, title: le.title, href: '#/lecke/' + l.lecke } : null;
     }
-    if (l.modell) { var m = S.models[l.modell]; return m ? { icon: m.icon, kind: 'Felfedező modell', title: m.title, href: '#/felfedezo/' + m.id } : null; }
-    if (l.kurzus) { var c = S.courseById && S.courseById(l.kurzus); return c ? { icon: c.icon, kind: 'Egyetemi kurzus', title: c.title, href: '#/egyetem/' + c.id } : null; }
-    if (l.szakszo) { var r = S.resolveTerm && S.resolveTerm(l.szakszo); return r ? { icon: r.c.icon, kind: 'Szakszó · ' + r.c.title, title: r.t.term, href: r.href } : null; }
-    if (l.utvonal) { var u = (S.paths || []).filter(function (x) { return x.id === l.utvonal; })[0]; return u ? { icon: u.icon, kind: 'Tanulási útvonal', title: u.title, href: '#/utvonal/' + u.id } : null; }
-    if (l.oldal) return { icon: l.icon || '🔗', kind: 'Oldal', title: l.title || l.oldal, href: l.oldal };
+    if (l.modell) { var m = S.models[l.modell]; return m ? { icon: m.icon, kind: S.t('Felfedező modell'), title: m.title, href: '#/felfedezo/' + m.id } : null; }
+    if (l.kurzus) { var c = S.courseById && S.courseById(l.kurzus); return c ? { icon: c.icon, kind: S.t('Egyetemi kurzus'), title: c.title, href: '#/egyetem/' + c.id } : null; }
+    if (l.szakszo) { var r = S.resolveTerm && S.resolveTerm(l.szakszo); return r ? { icon: r.c.icon, kind: S.t('Szakszó · ') + r.c.title, title: r.t.term, href: r.href } : null; }
+    if (l.utvonal) { var u = (S.paths || []).filter(function (x) { return x.id === l.utvonal; })[0]; return u ? { icon: u.icon, kind: S.t('Tanulási útvonal'), title: u.title, href: '#/utvonal/' + u.id } : null; }
+    if (l.oldal) return { icon: l.icon || '🔗', kind: S.t('Oldal'), title: l.title || l.oldal, href: l.oldal };
     return null;
   };
 
@@ -122,7 +122,7 @@
       out += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + (i === 0 ? -2 : i === 3 ? 10 : 4)).toFixed(1) + '" text-anchor="' + anchor + '" class="pa-lbl"><tspan fill="' + d.color + '" font-weight="700">' + d.k + '</tspan> ' + esc(d.name) + '</text>' +
         '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + (i === 0 ? 12 : i === 3 ? 24 : 18)).toFixed(1) + '" text-anchor="' + anchor + '" class="pa-pct">' + pr[d.k] + '%</text>';
     });
-    return '<svg class="pa-hex" viewBox="0 0 ' + (W + 2 * PADX) + ' ' + W + '" role="img" aria-label="Érdeklődési profil hatszögábrán">' + out + '</svg>';
+    return '<svg class="pa-hex" viewBox="0 0 ' + (W + 2 * PADX) + ' ' + W + S.t('" role="img" aria-label="Érdeklődési profil hatszögábrán">') + out + '</svg>';
   }
   function bars(pr, withText) {
     var order = DIMS.slice().sort(function (x, y) { return pr[y.k] - pr[x.k]; });
@@ -139,12 +139,12 @@
     var m = pr ? match(pr, p) : null;
     return '<a class="card pa-card" href="#/palya/' + p.id + '"><span class="pa-ci">' + p.icon + '</span><span class="pa-ct"><b>' + esc(p.title) + '</b>' +
       '<small>' + esc(p.short) + '</small><span class="pa-cm">' + codeChips(p.code) + '<span>' + esc(p.terulet) + '</span>' +
-      (m != null ? '<span class="pa-mt" title="Illeszkedés az érdeklődési profilodhoz">' + m + '%</span>' : '') + '</span></span></a>';
+      (m != null ? S.t('<span class="pa-mt" title="Illeszkedés az érdeklődési profilodhoz">') + m + '%</span>' : '') + '</span></span></a>';
   }
   function crumbs(extra) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (extra ? '<a href="#/palya">Pályaorientáció</a><span>›</span><span>' + esc(extra) + '</span>' : '<span>Pályaorientáció</span>') + '</nav>';
+    return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (extra ? S.t('<a href="#/palya">Pályaorientáció</a><span>›</span><span>') + esc(extra) + '</span>' : S.t('<span>Pályaorientáció</span>')) + '</nav>';
   }
-  var DISCLAIMER = 'Ez **nem képességteszt** és nem mondja meg, mi „leszel”. Csak azt mutatja, mi érdekel most – ez idővel változhat. Beszélgess róla szüleiddel, tanáraiddal, pályaválasztási tanácsadóval, és próbálj ki dolgokat (szakkör, nyári munka, nyílt nap)!';
+  var DISCLAIMER = S.t('Ez **nem képességteszt** és nem mondja meg, mi „leszel”. Csak azt mutatja, mi érdekel most – ez idővel változhat. Beszélgess róla szüleiddel, tanáraiddal, pályaválasztási tanácsadóval, és próbálj ki dolgokat (szakkör, nyári munka, nyílt nap)!');
 
   /* ---------- oldalak ---------- */
   var filt = { dim: '', szint: '', q: '' };
@@ -153,20 +153,20 @@
     var quizBox;
     if (pr) {
       var c = code(pr);
-      quizBox = '<section class="card pad pa-mine"><div class="pa-mine-h"><div><h2>Az érdeklődési profilod</h2><p class="muted" style="margin:0">Holland-kódod: ' + codeChips(c) + ' – ' +
+      quizBox = S.t('<section class="card pad pa-mine"><div class="pa-mine-h"><div><h2>Az érdeklődési profilod</h2><p class="muted" style="margin:0">Holland-kódod: ') + codeChips(c) + ' – ' +
         c.split('').map(function (k) { return esc(DIM[k].name); }).join(', ') + '</p></div>' +
-        '<div class="pa-acts"><a class="btn primary" href="#/palya/eredmeny">Részletes eredmény →</a><a class="btn" href="#/palya/kerdoiv?uj=1">Újrakitöltés</a></div></div>' + bars(pr, false) + '</section>';
+        S.t('<div class="pa-acts"><a class="btn primary" href="#/palya/eredmeny">Részletes eredmény →</a><a class="btn" href="#/palya/kerdoiv?uj=1">Újrakitöltés</a></div></div>') + bars(pr, false) + '</section>';
     } else {
-      quizBox = '<section class="card pad pa-start"><span class="pa-big">📝</span><div><h2>Érdeklődés-kérdőív</h2><p>24 rövid állítás, mindegyiknél azt jelöld, mennyire jellemző rád. Kb. 4–5 perc. A végén megkapod az érdeklődési profilodat és a hozzá illő pályákat.</p>' +
-        '<div class="pa-acts"><a class="btn primary" href="#/palya/kerdoiv">' + (n ? 'Folytatás (' + n + ' / ' + Q.length + ') →' : 'Kitöltöm →') + '</a></div></div></section>';
+      quizBox = S.t('<section class="card pad pa-start"><span class="pa-big">📝</span><div><h2>Érdeklődés-kérdőív</h2><p>24 rövid állítás, mindegyiknél azt jelöld, mennyire jellemző rád. Kb. 4–5 perc. A végén megkapod az érdeklődési profilodat és a hozzá illő pályákat.</p>') +
+        '<div class="pa-acts"><a class="btn primary" href="#/palya/kerdoiv">' + (n ? S.t('Folytatás (') + n + ' / ' + Q.length + ') →' : S.t('Kitöltöm →')) + '</a></div></div></section>';
     }
     main.innerHTML = crumbs() +
-      '<section class="learn-hero pa-hero"><h1>🧭 Pályaorientáció</h1><p class="lead">Mi érdekel igazán, és milyen munkák illenek hozzá? Töltsd ki a kérdőívet, vagy böngéssz ' + S.palyak.length + ' pálya leírása között: mit csinál, hogy telik egy napja, és hogyan lehet azzá válni.</p></section>' +
+      S.t('<section class="learn-hero pa-hero"><h1>🧭 Pályaorientáció</h1><p class="lead">Mi érdekel igazán, és milyen munkák illenek hozzá? Töltsd ki a kérdőívet, vagy böngéssz ') + S.palyak.length + S.t(' pálya leírása között: mit csinál, hogy telik egy napja, és hogyan lehet azzá válni.</p></section>') +
       quizBox +
-      '<div class="section-title"><h2>💼 Pályák</h2><span class="muted" id="pa-cnt"></span></div>' +
-      '<div class="pa-filters"><input type="search" id="pa-q" class="pa-q" placeholder="🔎 Keresés: pl. autó, kórház, számítógép…" value="' + esc(filt.q) + '">' +
+      S.t('<div class="section-title"><h2>💼 Pályák</h2><span class="muted" id="pa-cnt"></span></div>') +
+      S.t('<div class="pa-filters"><input type="search" id="pa-q" class="pa-q" placeholder="🔎 Keresés: pl. autó, kórház, számítógép…" value="') + esc(filt.q) + '">' +
       '<div class="seg" data-f="dim">' + [['', 'Mind']].concat(DIMS.map(function (d) { return [d.k, d.ico + ' ' + d.name]; })).map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (filt.dim === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
-      '<div class="seg" data-f="szint">' + [['', 'Minden képzés'], ['szakma', '🛠️ Szakma'], ['diploma', '🎓 Diploma']].map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (filt.szint === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>' +
+      S.t('<div class="seg" data-f="szint">') + [['', S.t('Minden képzés')], ['szakma', S.t('🛠️ Szakma')], ['diploma', S.t('🎓 Diploma')]].map(function (o) { return '<button type="button" data-v="' + o[0] + '" class="' + (filt.szint === o[0] ? 'on' : '') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>' +
       '<div class="pa-grid" id="pa-list"></div>' +
       '<section class="note"><p>' + S.inline(DISCLAIMER) + '</p></section>';
     function paint() {
@@ -180,8 +180,8 @@
       if (filt.dim) list.sort(function (x, y) { return x.code.indexOf(filt.dim) - y.code.indexOf(filt.dim); });
       if (pr) list.sort(function (x, y) { return match(pr, y) - match(pr, x); });
       else if (!filt.dim) list.sort(function (x, y) { return x.title.localeCompare(y.title, 'hu'); });
-      main.querySelector('#pa-list').innerHTML = list.length ? list.map(function (p) { return card(p, pr); }).join('') : '<p class="muted">Nincs ilyen pálya a listában. Próbálj másik szűrőt!</p>';
-      main.querySelector('#pa-cnt').textContent = list.length + ' pálya' + (pr ? ' · illeszkedés szerint rendezve' : '');
+      main.querySelector('#pa-list').innerHTML = list.length ? list.map(function (p) { return card(p, pr); }).join('') : S.t('<p class="muted">Nincs ilyen pálya a listában. Próbálj másik szűrőt!</p>');
+      main.querySelector('#pa-cnt').textContent = list.length + S.t(' pálya') + (pr ? S.t(' · illeszkedés szerint rendezve') : '');
     }
     main.querySelector('#pa-q').addEventListener('input', function () { filt.q = this.value; paint(); });
     Array.prototype.forEach.call(main.querySelectorAll('.pa-filters .seg'), function (box) {
@@ -200,18 +200,18 @@
     var a = answers();
     if (params && params.uj) { a = answers().map(function () { return null; }); saveAnswers(a); history.replaceState(null, '', '#/palya/kerdoiv'); }
     var i = a.indexOf(null); if (i < 0) i = 0;
-    main.innerHTML = crumbs('Kérdőív') + '<section class="card pad pa-quiz" id="pa-quiz"></section>' +
-      '<p class="muted pa-hint">Nincs jó vagy rossz válasz. Ne azt nézd, miben vagy ügyes, hanem azt, mit csinálsz <b>szívesen</b>. Billentyűzettel az 1–5 gombokkal is válaszolhatsz.</p>';
+    main.innerHTML = crumbs(S.t('Kérdőív')) + '<section class="card pad pa-quiz" id="pa-quiz"></section>' +
+      S.t('<p class="muted pa-hint">Nincs jó vagy rossz válasz. Ne azt nézd, miben vagy ügyes, hanem azt, mit csinálsz <b>szívesen</b>. Billentyűzettel az 1–5 gombokkal is válaszolhatsz.</p>');
     var box = main.querySelector('#pa-quiz');
     function draw() {
       var q = Q[i], done = answeredCount(a);
-      box.innerHTML = '<div class="pa-prog"><span>' + (i + 1) + ' / ' + Q.length + '. állítás</span><span class="pa-pbar"><i style="width:' + Math.round(done / Q.length * 100) + '%"></i></span></div>' +
+      box.innerHTML = '<div class="pa-prog"><span>' + (i + 1) + ' / ' + Q.length + S.t('. állítás</span><span class="pa-pbar"><i style="width:') + Math.round(done / Q.length * 100) + '%"></i></span></div>' +
         '<p class="pa-stmt">' + esc(q[1]) + '</p>' +
         '<div class="pa-scale">' + SCALE.map(function (s) {
           return '<button type="button" class="pa-opt' + (a[i] === s[0] ? ' on' : '') + '" data-v="' + s[0] + '"><b>' + s[0] + '</b><span>' + esc(s[1]) + '</span></button>';
         }).join('') + '</div>' +
-        '<div class="pa-nav"><button type="button" class="btn" data-go="-1"' + (i === 0 ? ' disabled' : '') + '>← Vissza</button>' +
-        (done === Q.length ? '<a class="btn primary" href="#/palya/eredmeny">Eredményem →</a>' : '<button type="button" class="btn" data-go="1"' + (i === Q.length - 1 ? ' disabled' : '') + '>Tovább →</button>') + '</div>';
+        '<div class="pa-nav"><button type="button" class="btn" data-go="-1"' + (i === 0 ? ' disabled' : '') + S.t('>← Vissza</button>') +
+        (done === Q.length ? S.t('<a class="btn primary" href="#/palya/eredmeny">Eredményem →</a>') : '<button type="button" class="btn" data-go="1"' + (i === Q.length - 1 ? ' disabled' : '') + S.t('>Tovább →</button>')) + '</div>';
     }
     function pick(v) {
       a[i] = v; saveAnswers(a);
@@ -242,24 +242,24 @@
   function pageResult(main) {
     var pr = profile();
     if (!pr) {
-      main.innerHTML = crumbs('Eredmény') + '<div class="empty card pad"><h1>Még nincs eredményed</h1><p>Előbb töltsd ki a 24 állításos kérdőívet (' + answeredCount(answers()) + ' / ' + Q.length + ' kész).</p><a class="btn primary" href="#/palya/kerdoiv">Kérdőív →</a></div>';
+      main.innerHTML = crumbs(S.t('Eredmény')) + S.t('<div class="empty card pad"><h1>Még nincs eredményed</h1><p>Előbb töltsd ki a 24 állításos kérdőívet (') + answeredCount(answers()) + ' / ' + Q.length + S.t(' kész).</p><a class="btn primary" href="#/palya/kerdoiv">Kérdőív →</a></div>');
       return true;
     }
     var c = code(pr), ranked = S.palyak.slice().sort(function (x, y) { return match(pr, y) - match(pr, x); });
     var spread = Math.max.apply(null, DIMS.map(function (d) { return pr[d.k]; })) - Math.min.apply(null, DIMS.map(function (d) { return pr[d.k]; }));
-    main.innerHTML = crumbs('Eredmény') +
-      '<h1>Az érdeklődési profilod</h1><p class="lead">A hat terület a pszichológus John L. Holland elméletéből származik (RIASEC). A legerősebb három betű adja a „Holland-kódodat”: ' + codeChips(c) + '</p>' +
+    main.innerHTML = crumbs(S.t('Eredmény')) +
+      S.t('<h1>Az érdeklődési profilod</h1><p class="lead">A hat terület a pszichológus John L. Holland elméletéből származik (RIASEC). A legerősebb három betű adja a „Holland-kódodat”: ') + codeChips(c) + '</p>' +
       '<div class="pa-res"><section class="card pad pa-chart">' + hexChart(pr, 340) + '</section><section class="card pad">' + bars(pr, true) + '</section></div>' +
-      (spread < 20 ? '<div class="note tip"><p>A profilod elég kiegyensúlyozott: sok minden érdekel nagyjából egyformán. Ez nem baj! Érdemes kipróbálni több területet, és figyelni, mi tölt fel igazán.</p></div>' : '') +
-      '<div class="section-title"><h2>🎯 Hozzád illő pályák</h2><a href="#/palya">Összes pálya →</a></div>' +
+      (spread < 20 ? S.t('<div class="note tip"><p>A profilod elég kiegyensúlyozott: sok minden érdekel nagyjából egyformán. Ez nem baj! Érdemes kipróbálni több területet, és figyelni, mi tölt fel igazán.</p></div>') : '') +
+      S.t('<div class="section-title"><h2>🎯 Hozzád illő pályák</h2><a href="#/palya">Összes pálya →</a></div>') +
       '<div class="pa-grid">' + ranked.slice(0, 12).map(function (p) { return card(p, pr); }).join('') + '</div>' +
-      '<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">🧭 Hogyan tovább?</h2><ol class="pa-steps">' +
-      '<li>Nyisd meg 2–3 illő pálya leírását, és nézd meg, <b>hogy telik egy napja</b> – el tudod képzelni magad benne?</li>' +
-      '<li>Próbáld ki a kapcsolódó leckéket és modelleket a programban: ha élvezed, jó jel.</li>' +
-      '<li>Kérdezz meg valakit, aki ezt a munkát végzi (rokon, ismerős, nyílt nap, pályaorientációs nap).</li>' +
-      '<li>Nézd meg, milyen iskola, technikum vagy egyetemi szak vezet oda – és milyen tantárgyak fontosak hozzá.</li>' +
-      '<li>Fél–egy év múlva töltsd ki újra: az érdeklődés változik, és ez teljesen rendben van.</li></ol>' +
-      '<div class="pa-acts"><a class="btn" href="#/palya/kerdoiv?uj=1">Újrakitöltés</a><a class="btn" href="#/palya">Minden pálya</a></div></section>' +
+      S.t('<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">🧭 Hogyan tovább?</h2><ol class="pa-steps">') +
+      S.t('<li>Nyisd meg 2–3 illő pálya leírását, és nézd meg, <b>hogy telik egy napja</b> – el tudod képzelni magad benne?</li>') +
+      S.t('<li>Próbáld ki a kapcsolódó leckéket és modelleket a programban: ha élvezed, jó jel.</li>') +
+      S.t('<li>Kérdezz meg valakit, aki ezt a munkát végzi (rokon, ismerős, nyílt nap, pályaorientációs nap).</li>') +
+      S.t('<li>Nézd meg, milyen iskola, technikum vagy egyetemi szak vezet oda – és milyen tantárgyak fontosak hozzá.</li>') +
+      S.t('<li>Fél–egy év múlva töltsd ki újra: az érdeklődés változik, és ez teljesen rendben van.</li></ol>') +
+      S.t('<div class="pa-acts"><a class="btn" href="#/palya/kerdoiv?uj=1">Újrakitöltés</a><a class="btn" href="#/palya">Minden pálya</a></div></section>') +
       '<section class="note"><p>' + S.inline(DISCLAIMER) + '</p></section>';
     return true;
   }
@@ -278,26 +278,26 @@
       '<header class="pa-head"><span class="pa-hi">' + p.icon + '</span><div><h1>' + esc(p.title) + '</h1><p class="lead" style="margin:0">' + esc(p.short) + '</p>' +
       '<div class="pa-tags">' + codeChips(p.code) + '<span class="badge">' + esc(p.terulet) + '</span><span class="badge">' + esc(SZINT[p.szint] || '') + '</span></div></div></header>' +
       '<div class="pa-types">' + p.code.split('').map(function (k) { return '<span style="--pc:' + DIM[k].color + '">' + DIM[k].ico + ' <b>' + esc(DIM[k].name) + '</b> – ' + esc(DIM[k].short) + '</span>'; }).join('') + '</div>' +
-      (m != null ? '<div class="pa-fit card"><b>' + m + '%</b><span>illeszkedés az érdeklődési profilodhoz' + (m >= 70 ? ' – ez nagyon közel áll ahhoz, ami érdekel!' : m >= 50 ? ' – részben illik hozzád.' : ' – most kevésbé illik az érdeklődésedhez, de ez változhat.') + '</span></div>' :
-        '<div class="pa-fit card"><b>?</b><span>Mennyire illik hozzád? <a href="#/palya/kerdoiv">Töltsd ki a kérdőívet</a>, és itt megjelenik.</span></div>') +
+      (m != null ? '<div class="pa-fit card"><b>' + m + S.t('%</b><span>illeszkedés az érdeklődési profilodhoz') + (m >= 70 ? S.t(' – ez nagyon közel áll ahhoz, ami érdekel!') : m >= 50 ? S.t(' – részben illik hozzád.') : S.t(' – most kevésbé illik az érdeklődésedhez, de ez változhat.')) + '</span></div>' :
+        S.t('<div class="pa-fit card"><b>?</b><span>Mennyire illik hozzád? <a href="#/palya/kerdoiv">Töltsd ki a kérdőívet</a>, és itt megjelenik.</span></div>')) +
       '<div class="pa-body">' +
-      '<section class="card pad"><h2>🛠️ Mit csinál?</h2>' + S.md(p.mit) + '</section>' +
-      '<section class="card pad"><h2>🕘 Egy napja</h2>' + S.md(p.nap) + '</section>' +
-      '<section class="card pad"><h2>💪 Milyen tulajdonságok kellenek?</h2>' + list(p.tulajdonsagok) + '</section>' +
-      '<section class="card pad"><h2>🎓 Hogyan lehet azzá válni?</h2><ol class="pa-steps">' + p.ut.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ol></section>' +
-      '<section class="card pad"><h2>📚 Fontos tantárgyak</h2><div class="pa-subj">' + p.tantargyak.map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') + '</div></section>' +
-      '<section class="card pad"><h2>💰 Kereset és kilátások</h2>' + S.md(p.kereset) + (p.kilatas ? S.md(p.kilatas) : '') +
-      '<p class="muted pa-small">Konkrét összegeket szándékosan nem írunk: a bérek gyorsan változnak, és függnek a helytől, a tapasztalattól és a munkáltatótól.</p></section>' +
+      S.t('<section class="card pad"><h2>🛠️ Mit csinál?</h2>') + S.md(p.mit) + '</section>' +
+      S.t('<section class="card pad"><h2>🕘 Egy napja</h2>') + S.md(p.nap) + '</section>' +
+      S.t('<section class="card pad"><h2>💪 Milyen tulajdonságok kellenek?</h2>') + list(p.tulajdonsagok) + '</section>' +
+      S.t('<section class="card pad"><h2>🎓 Hogyan lehet azzá válni?</h2><ol class="pa-steps">') + p.ut.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ol></section>' +
+      S.t('<section class="card pad"><h2>📚 Fontos tantárgyak</h2><div class="pa-subj">') + p.tantargyak.map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') + '</div></section>' +
+      S.t('<section class="card pad"><h2>💰 Kereset és kilátások</h2>') + S.md(p.kereset) + (p.kilatas ? S.md(p.kilatas) : '') +
+      S.t('<p class="muted pa-small">Konkrét összegeket szándékosan nem írunk: a bérek gyorsan változnak, és függnek a helytől, a tapasztalattól és a munkáltatótól.</p></section>') +
       '</div>' +
-      (links.length ? '<div class="section-title"><h2>🔗 Próbáld ki a programban</h2></div><div class="pa-links">' + links.map(function (l) {
+      (links.length ? S.t('<div class="section-title"><h2>🔗 Próbáld ki a programban</h2></div><div class="pa-links">') + links.map(function (l) {
         return '<a class="card pa-link" href="' + l.href + '"><span class="pa-li">' + l.icon + '</span><span><small>' + esc(l.kind) + '</small><b>' + esc(l.title) + '</b></span></a>';
       }).join('') + '</div>' : '') +
-      '<div class="section-title"><h2>🧩 Hasonló pályák</h2><a href="#/palya">Összes pálya →</a></div><div class="pa-grid">' + similar.map(function (x) { return card(x, pr); }).join('') + '</div>';
+      S.t('<div class="section-title"><h2>🧩 Hasonló pályák</h2><a href="#/palya">Összes pálya →</a></div><div class="pa-grid">') + similar.map(function (x) { return card(x, pr); }).join('') + '</div>';
     return true;
   }
 
   S.addRoute('palya', {
-    title: 'Pályaorientáció', nav: '',
+    title: S.t('Pályaorientáció'), nav: '',
     page: function (main, rest, params) {
       if (!rest[0]) return pageHub(main);
       if (rest[0] === 'kerdoiv') return pageQuiz(main, params);

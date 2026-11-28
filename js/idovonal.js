@@ -34,7 +34,7 @@
 
   /* ---------- évszámok ---------- */
   function fmtYear(y) {
-    if (y <= -10000) { var ago = 2000 - y; return ago >= 1e6 ? S.fmt(ago / 1e6, 1) + ' millió éve' : S.fmt(Math.round(ago / 1000), 0) + ' ezer éve'; }
+    if (y <= -10000) { var ago = 2000 - y; return ago >= 1e6 ? S.fmt(ago / 1e6, 1) + S.t(' millió éve') : S.fmt(Math.round(ago / 1000), 0) + S.t(' ezer éve'); }
     if (y < 0) return 'Kr. e. ' + Math.round(-y);
     return String(Math.floor(y));
   }
@@ -61,8 +61,8 @@
   }
   function uniBlock(text, title) {
     if (!text) return '';
-    if (uniLevel()) return '<div class="note iv-uni"><b class="t">🎓 ' + esc(title || 'Történészi háttér, vitatott kérdések') + '</b><p>' + S.inline(text) + '</p></div>';
-    return '<p class="iv-unihint muted">🎓 Ehhez történészi háttér és vitatott kérdések is tartoznak. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p>';
+    if (uniLevel()) return '<div class="note iv-uni"><b class="t">🎓 ' + esc(title || S.t('Történészi háttér, vitatott kérdések')) + '</b><p>' + S.inline(text) + '</p></div>';
+    return S.t('<p class="iv-unihint muted">🎓 Ehhez történészi háttér és vitatott kérdések is tartoznak. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p>');
   }
 
   /* ================================================================
@@ -85,17 +85,17 @@
     host.innerHTML = '<div class="iv-tl' + (compact ? ' iv-compact' : '') + '">' +
       '<div class="iv-tools"><div class="iv-erabtns" role="group" aria-label="Korszakok"><button type="button" class="chip" data-era="">🔭 Mind</button>' +
       eras.map(function (k) { return '<button type="button" class="chip" data-era="' + k.id + '" style="--ec:' + k.c + '"><span class="iv-dot"></span>' + esc(k.t) + '</button>'; }).join('') + '</div>' +
-      '<div class="iv-zoom"><button type="button" class="btn sm" data-z="0.6" aria-label="Kicsinyítés">−</button><button type="button" class="btn sm" data-z="1.6" aria-label="Nagyítás">+</button><button type="button" class="btn sm" data-z="fit" title="Az egész idővonal">⤢</button></div></div>' +
-      '<div class="iv-lanesel" role="group" aria-label="Sávok">' + lanes.map(function (l) {
+      S.t('<div class="iv-zoom"><button type="button" class="btn sm" data-z="0.6" aria-label="Kicsinyítés">−</button><button type="button" class="btn sm" data-z="1.6" aria-label="Nagyítás">+</button><button type="button" class="btn sm" data-z="fit" title="Az egész idővonal">⤢</button></div></div>') +
+      S.t('<div class="iv-lanesel" role="group" aria-label="Sávok">') + lanes.map(function (l) {
         return '<label class="iv-lchk" style="--lc:' + l.c + '"><input type="checkbox" data-lane="' + l.id + '"' + (st.lanes[l.id] ? ' checked' : '') + '> ' + l.ico + ' ' + esc(l.t) + '</label>'; }).join('') +
-      (compact ? '' : '<input type="search" class="iv-find" placeholder="🔎 Esemény keresése…" aria-label="Esemény keresése">') + '</div>' +
+      (compact ? '' : S.t('<input type="search" class="iv-find" placeholder="🔎 Esemény keresése…" aria-label="Esemény keresése">')) + '</div>' +
       (compact ? '' : '<div class="iv-found" hidden></div>') +
       '<div class="iv-erainfo"></div>' +
-      '<div class="iv-view" tabindex="0" role="application" aria-label="Idővonal: húzd oldalra, nagyíts a + és − gombbal">' +
+      S.t('<div class="iv-view" tabindex="0" role="application" aria-label="Idővonal: húzd oldalra, nagyíts a + és − gombbal">') +
       '<div class="iv-bands"></div><div class="iv-rows">' + lanes.map(function (l) {
         return '<div class="iv-row" data-s="' + l.id + '" style="height:' + laneH + 'px;--lc:' + l.c + '"><span class="iv-rowlab">' + l.ico + ' ' + esc(l.t) + '</span></div>'; }).join('') +
       '</div><div class="iv-axis"></div></div>' +
-      '<p class="iv-hint muted">↔ Húzd oldalra · ' + (compact ? 'nagyítás: + / − gomb vagy két ujj' : 'görgő, két ujj vagy + / −: nagyítás') + ' · kattints egy eseményre! <span class="iv-nonlin">A skála nem egyenletes: a régmúlt össze van nyomva.</span></p>' +
+      S.t('<p class="iv-hint muted">↔ Húzd oldalra · ') + (compact ? S.t('nagyítás: + / − gomb vagy két ujj') : S.t('görgő, két ujj vagy + / −: nagyítás')) + S.t(' · kattints egy eseményre! <span class="iv-nonlin">A skála nem egyenletes: a régmúlt össze van nyomva.</span></p>') +
       '<div class="iv-cardhost" aria-live="polite"></div></div>';
 
     var root = host.querySelector('.iv-tl'), view = root.querySelector('.iv-view'), bands = root.querySelector('.iv-bands'), axis = root.querySelector('.iv-axis');
@@ -201,8 +201,8 @@
       var k = eraById(id), info = root.querySelector('.iv-erainfo');
       if (k) {
         var n = evs.filter(function (e) { return e.y >= k.from && e.y < k.to; }).length;
-        info.innerHTML = '<div class="iv-erabox" style="--ec:' + k.c + '"><b>' + esc(k.t) + '</b> <span class="muted">(' + esc(fmtYear(Math.max(k.from, -3300000))) + ' – ' + (k.to >= 2030 ? 'napjainkig' : esc(fmtYear(k.to))) + ' · ' + n + ' esemény)</span><p>' + S.inline(k.le) + '</p>' +
-          (uniLevel() && k.uni ? '<p class="iv-erauni"><b>🎓 Korszakhatárok és fogalmak:</b> ' + S.inline(k.uni) + '</p>' : '') +
+        info.innerHTML = '<div class="iv-erabox" style="--ec:' + k.c + '"><b>' + esc(k.t) + '</b> <span class="muted">(' + esc(fmtYear(Math.max(k.from, -3300000))) + ' – ' + (k.to >= 2030 ? 'napjainkig' : esc(fmtYear(k.to))) + ' · ' + n + S.t(' esemény)</span><p>') + S.inline(k.le) + '</p>' +
+          (uniLevel() && k.uni ? S.t('<p class="iv-erauni"><b>🎓 Korszakhatárok és fogalmak:</b> ') + S.inline(k.uni) + '</p>' : '') +
           (compact ? '' : '<p class="iv-eralinks"><a class="chip" href="#/idovonal/jatek?korszak=' + k.id + '">🧩 Rakd sorba – ' + esc(k.t) + '</a>' +
             D().terkepek.filter(function (m) { return m.korszak === k.id; }).map(function (m) { return '<a class="chip" href="#/idovonal/terkep/' + m.id + '">' + m.ico + ' ' + esc(m.t) + '</a>'; }).join('') + '</p>') + '</div>';
       } else info.innerHTML = '';
@@ -233,12 +233,12 @@
       var links = (e.lk || []).map(lessonLink).join(''), m = e.map && mapById(e.map);
       return '<article class="iv-card card" style="--lc:' + lane.c + '">' +
         '<div class="iv-card-top"><span class="iv-badge">' + lane.ico + ' ' + esc(lane.t) + '</span><span class="iv-erab" style="--ec:' + era.c + '">' + esc(era.t) + '</span>' +
-        '<button type="button" class="iv-x" data-close aria-label="Kártya bezárása">✕</button></div>' +
+        S.t('<button type="button" class="iv-x" data-close aria-label="Kártya bezárása">✕</button></div>') +
         '<div class="iv-date">' + esc(evLabel(e)) + '</div><h3>' + esc(e.t) + '</h3>' +
-        '<div class="iv-cgrid"><div><h4>📜 Mi történt?</h4><p>' + S.inline(e.mi) + '</p></div><div><h4>💡 Miért fontos?</h4><p>' + S.inline(e.mf) + '</p></div></div>' +
+        S.t('<div class="iv-cgrid"><div><h4>📜 Mi történt?</h4><p>') + S.inline(e.mi) + S.t('</p></div><div><h4>💡 Miért fontos?</h4><p>') + S.inline(e.mf) + '</p></div></div>' +
         uniBlock(e.uni) +
-        (links || m ? '<div class="iv-links"><span class="muted">Kapcsolódik:</span> ' + links + (m ? '<a class="chip" href="#/idovonal/terkep/' + m.id + '?ev=' + Math.floor(e.y) + '">' + m.ico + ' Térkép: ' + esc(m.t) + '</a>' : '') + '</div>' : '') +
-        '<div class="iv-cardnav"><button type="button" class="btn sm" data-go="-1">← Előző esemény</button><button type="button" class="btn sm" data-go="1">Következő esemény →</button></div></article>';
+        (links || m ? S.t('<div class="iv-links"><span class="muted">Kapcsolódik:</span> ') + links + (m ? '<a class="chip" href="#/idovonal/terkep/' + m.id + '?ev=' + Math.floor(e.y) + '">' + m.ico + S.t(' Térkép: ') + esc(m.t) + '</a>' : '') + '</div>' : '') +
+        S.t('<div class="iv-cardnav"><button type="button" class="btn sm" data-go="-1">← Előző esemény</button><button type="button" class="btn sm" data-go="1">Következő esemény →</button></div></article>');
     }
 
     /* ---- egér, érintés, csippentés ---- */
@@ -330,7 +330,7 @@
         if (!words.length) { found.hidden = true; return; }
         var hits = evs.filter(function (e) { var t = S.norm(e.t + ' ' + evLabel(e) + ' ' + e.mi); return words.every(function (w) { return t.indexOf(w) >= 0; }); }).slice(0, 8);
         found.hidden = false;
-        found.innerHTML = hits.length ? hits.map(function (e) { return '<button type="button" class="chip" data-hit="' + e.id + '">' + savById(e.s).ico + ' ' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</button>'; }).join('') : '<span class="muted">Nincs találat.</span>';
+        found.innerHTML = hits.length ? hits.map(function (e) { return '<button type="button" class="chip" data-hit="' + e.id + '">' + savById(e.s).ico + ' ' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</button>'; }).join('') : S.t('<span class="muted">Nincs találat.</span>');
       });
       found.addEventListener('click', function (e) {
         var b = e.target.closest('[data-hit]');
@@ -363,7 +363,7 @@
   /* ================================================================
    *  2. TÉRKÉPEK (vázlatos SVG)
    * ================================================================ */
-  var OWN = { kir: 'Királyi Magyarország', tor: 'török kézen', erd: 'Erdélyi Fejedelemség', hab: 'Habsburg kézen' };
+  var OWN = { kir: S.t('Királyi Magyarország'), tor: S.t('török kézen'), erd: S.t('Erdélyi Fejedelemség'), hab: S.t('Habsburg kézen') };
   function mapView(host, m, o) {
     o = o || {};
     var my = ++uid, G = D().geo, C = D().szinek;
@@ -383,7 +383,7 @@
     var clips = {};
     (m.areas || []).forEach(function (a) { if (a.clip) clips[a.clip] = 1; });
 
-    var svg = '<svg class="iv-svg" viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="' + esc(m.t) + ' – vázlatos térkép"><defs>' +
+    var svg = '<svg class="iv-svg" viewBox="0 0 ' + VW + ' ' + VH + '" role="img" aria-label="' + esc(m.t) + S.t(' – vázlatos térkép"><defs>') +
       Object.keys(clips).map(function (c) { return '<clipPath id="ivc' + my + c + '"><path d="' + d(pts(c), true) + '"/></clipPath>'; }).join('') + '</defs>' +
       '<rect class="iv-sea" x="0" y="0" width="' + VW + '" height="' + VH + '"/>' +
       '<g class="iv-land">' + G.land.map(function (l) { return '<path d="' + d(l, true) + '"/>'; }).join('') + '</g>' +
@@ -412,17 +412,17 @@
     var related = D().esemenyek.filter(function (e) { return e.map === m.id; });
     host.innerHTML = '<div class="iv-map">' +
       (o.compact ? '' : '<p class="iv-mle">' + S.inline(m.le) + '</p>') +
-      (steps.length ? '<div class="iv-steps"><button type="button" class="btn sm iv-play" aria-label="Lejátszás">▶</button>' +
-        '<input type="range" min="0" max="' + (steps.length - 1) + '" step="1" value="' + si + '" aria-label="Idő-csúszka">' +
+      (steps.length ? S.t('<div class="iv-steps"><button type="button" class="btn sm iv-play" aria-label="Lejátszás">▶</button>') +
+        '<input type="range" min="0" max="' + (steps.length - 1) + '" step="1" value="' + si + S.t('" aria-label="Idő-csúszka">') +
         '<div class="iv-stepyrs">' + steps.map(function (s, i) { return '<button type="button" class="iv-sy" data-si="' + i + '">' + esc(s.l) + '</button>'; }).join('') + '</div></div>' : '') +
       '<div class="iv-steptx" aria-live="polite"></div>' +
       '<div class="iv-svgwrap"><div class="iv-svgin">' + svg + '</div></div>' +
-      '<div class="iv-mtools"><button type="button" class="btn sm" data-mz="-1" aria-label="Térkép kicsinyítése">−</button><button type="button" class="btn sm" data-mz="1" aria-label="Térkép nagyítása">+</button>' +
+      S.t('<div class="iv-mtools"><button type="button" class="btn sm" data-mz="-1" aria-label="Térkép kicsinyítése">−</button><button type="button" class="btn sm" data-mz="1" aria-label="Térkép nagyítása">+</button>') +
       (m.legend ? '<div class="iv-legend">' + m.legend.map(function (l) { return '<span><i style="background:' + l[0] + '"></i>' + esc(l[1]) + '</span>'; }).join('') + '</div>' : '') + '</div>' +
-      '<div class="iv-pinfo muted" aria-live="polite">👆 Kattints a térképen egy helyre a magyarázatért!</div>' +
-      '<p class="iv-sketch">✏️ <b>Vázlatos térkép:</b> a partvonalakat, folyókat és határokat kézzel, erősen egyszerűsítve rajzoltuk – csak a nagy összefüggések megértésére szolgál, pontos határvonalakhoz használj történelmi atlaszt.</p>' +
-      (o.compact ? '' : uniBlock(m.uni, 'Történészi háttér') +
-        (related.length ? '<div class="iv-links"><span class="muted">Események az idővonalon:</span> ' + related.map(function (e) { return '<a class="chip" href="#/idovonal?e=' + e.id + '">' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</a>'; }).join('') + '</div>' : '')) +
+      S.t('<div class="iv-pinfo muted" aria-live="polite">👆 Kattints a térképen egy helyre a magyarázatért!</div>') +
+      S.t('<p class="iv-sketch">✏️ <b>Vázlatos térkép:</b> a partvonalakat, folyókat és határokat kézzel, erősen egyszerűsítve rajzoltuk – csak a nagy összefüggések megértésére szolgál, pontos határvonalakhoz használj történelmi atlaszt.</p>') +
+      (o.compact ? '' : uniBlock(m.uni, S.t('Történészi háttér')) +
+        (related.length ? S.t('<div class="iv-links"><span class="muted">Események az idővonalon:</span> ') + related.map(function (e) { return '<a class="chip" href="#/idovonal?e=' + e.id + '">' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</a>'; }).join('') + '</div>' : '')) +
       '</div>';
 
     var root = host.querySelector('.iv-map'), svgEl = root.querySelector('svg'), inner = root.querySelector('.iv-svgin');
@@ -462,11 +462,11 @@
       var rng = root.querySelector('input[type=range]'), play = root.querySelector('.iv-play'), timer = null;
       rng.addEventListener('input', function () { si = +rng.value; paint(true); });
       root.querySelectorAll('.iv-sy').forEach(function (b) { b.addEventListener('click', function () { stop(); si = +b.dataset.si; paint(true); }); });
-      var stop = function () { clearInterval(timer); timer = null; play.textContent = '▶'; play.setAttribute('aria-label', 'Lejátszás'); };
+      var stop = function () { clearInterval(timer); timer = null; play.textContent = '▶'; play.setAttribute('aria-label', S.t('Lejátszás')); };
       play.addEventListener('click', function () {
         if (timer) { stop(); return; }
         if (si >= steps.length - 1) si = -1;
-        play.textContent = '⏸'; play.setAttribute('aria-label', 'Szünet');
+        play.textContent = '⏸'; play.setAttribute('aria-label', S.t('Szünet'));
         var tick = function () { if (!document.body.contains(root)) return stop(); si++; paint(true); if (si >= steps.length - 1) stop(); };
         tick(); timer = setInterval(tick, 2600);
       });
@@ -497,18 +497,18 @@
     var st = { n: o.db || (uniLevel() ? 7 : 5), era: o.korszak || '', sav: o.sav || '' };
     var round = null, locked = false;
     host.innerHTML = '<div class="iv-game">' +
-      '<div class="iv-gset"><label><span>Korszak</span><select data-g="era"><option value="">Az összes korszak</option>' + D().korszakok.map(function (k) { return '<option value="' + k.id + '"' + (k.id === st.era ? ' selected' : '') + '>' + esc(k.t) + '</option>'; }).join('') + '</select></label>' +
-      '<label><span>Sáv</span><select data-g="sav"><option value="">Minden sáv</option>' + D().savok.map(function (s) { return '<option value="' + s.id + '"' + (s.id === st.sav ? ' selected' : '') + '>' + s.ico + ' ' + esc(s.t) + '</option>'; }).join('') + '</select></label>' +
-      '<label><span>Események száma</span><select data-g="n">' + [5, 6, 7, 8].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-      '<button type="button" class="btn" data-new>🔀 Új kör</button></div>' +
-      '<p class="muted iv-ghelp">Rendezd az eseményeket <b>a legkorábbitól a legkésőbbiig</b>! Fogd meg a ☰ fogantyút és húzd, vagy használd a ▲ ▼ gombokat.</p>' +
-      '<ol class="iv-sort"></ol><div class="iv-gbtns"><button type="button" class="btn primary" data-check>✔ Ellenőrzés</button></div>' +
+      S.t('<div class="iv-gset"><label><span>Korszak</span><select data-g="era"><option value="">Az összes korszak</option>') + D().korszakok.map(function (k) { return '<option value="' + k.id + '"' + (k.id === st.era ? ' selected' : '') + '>' + esc(k.t) + '</option>'; }).join('') + '</select></label>' +
+      S.t('<label><span>Sáv</span><select data-g="sav"><option value="">Minden sáv</option>') + D().savok.map(function (s) { return '<option value="' + s.id + '"' + (s.id === st.sav ? ' selected' : '') + '>' + s.ico + ' ' + esc(s.t) + '</option>'; }).join('') + '</select></label>' +
+      S.t('<label><span>Események száma</span><select data-g="n">') + [5, 6, 7, 8].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+      S.t('<button type="button" class="btn" data-new>🔀 Új kör</button></div>') +
+      S.t('<p class="muted iv-ghelp">Rendezd az eseményeket <b>a legkorábbitól a legkésőbbiig</b>! Fogd meg a ☰ fogantyút és húzd, vagy használd a ▲ ▼ gombokat.</p>') +
+      S.t('<ol class="iv-sort"></ol><div class="iv-gbtns"><button type="button" class="btn primary" data-check>✔ Ellenőrzés</button></div>') +
       '<div class="iv-gres" aria-live="polite"></div><p class="iv-gstat muted"></p></div>';
     var root = host.querySelector('.iv-game'), list = root.querySelector('.iv-sort');
 
     function stats() {
       var s = S.store.get('idovonal.jatek', { pont: 0, kor: 0, hibatlan: 0, legjobb: 0 });
-      root.querySelector('.iv-gstat').textContent = 'Eddig: ' + s.kor + ' kör · ' + s.pont + ' pont · ' + s.hibatlan + ' hibátlan kör · legjobb kör: ' + s.legjobb + ' pont';
+      root.querySelector('.iv-gstat').textContent = S.t('Eddig: ') + s.kor + S.t(' kör · ') + s.pont + S.t(' pont · ') + s.hibatlan + S.t(' hibátlan kör · legjobb kör: ') + s.legjobb + S.t(' pont');
       return s;
     }
     function pickSet() {
@@ -529,8 +529,8 @@
       var set = pickSet();
       root.querySelector('.iv-gres').innerHTML = '';
       root.querySelector('[data-check]').disabled = false;
-      if (set.length < 3) { list.innerHTML = ''; root.querySelector('.iv-gres').innerHTML = '<div class="w-msg warn">Ehhez a beállításhoz kevés az esemény – válassz tágabb korszakot vagy minden sávot.</div>'; root.querySelector('[data-check]').disabled = true; return; }
-      if (set.length < st.n) root.querySelector('.iv-gres').innerHTML = '<div class="w-msg warn">Csak ' + set.length + ' eseményt találtunk ehhez a beállításhoz.</div>';
+      if (set.length < 3) { list.innerHTML = ''; root.querySelector('.iv-gres').innerHTML = S.t('<div class="w-msg warn">Ehhez a beállításhoz kevés az esemény – válassz tágabb korszakot vagy minden sávot.</div>'); root.querySelector('[data-check]').disabled = true; return; }
+      if (set.length < st.n) root.querySelector('.iv-gres').innerHTML = S.t('<div class="w-msg warn">Csak ') + set.length + S.t(' eseményt találtunk ehhez a beállításhoz.</div>');
       round = set;
       var order = S.shuffle(set);
       if (order.every(function (e, i) { return i === 0 || order[i - 1].y < e.y; })) order.reverse();
@@ -555,9 +555,9 @@
       s.kor++; s.pont += pts; if (all) s.hibatlan++; s.legjobb = Math.max(s.legjobb, pts);
       S.store.set('idovonal.jatek', s);
       root.querySelector('[data-check]').disabled = true;
-      root.querySelector('.iv-gres').innerHTML = '<div class="w-msg ' + (all ? 'ok' : ok >= n / 2 ? 'warn' : 'bad') + '"><b>' + ok + ' / ' + n + '</b> esemény került a helyére · <b>+' + pts + ' pont</b>' + (all ? ' – hibátlan, ' + (10 * (n - 3)) + ' pont jutalom! 🎉' : '') + '</div>' +
-        (all ? '' : '<div class="iv-right"><b>A helyes sorrend:</b><ol>' + sorted.map(function (e) { return '<li><a href="#/idovonal?e=' + e.id + '">' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</a></li>'; }).join('') + '</ol></div>') +
-        '<p><button type="button" class="btn primary" data-new>🔀 Következő kör</button></p>';
+      root.querySelector('.iv-gres').innerHTML = '<div class="w-msg ' + (all ? 'ok' : ok >= n / 2 ? 'warn' : 'bad') + '"><b>' + ok + ' / ' + n + S.t('</b> esemény került a helyére · <b>+') + pts + S.t(' pont</b>') + (all ? S.t(' – hibátlan, ') + (10 * (n - 3)) + S.t(' pont jutalom! 🎉') : '') + '</div>' +
+        (all ? '' : S.t('<div class="iv-right"><b>A helyes sorrend:</b><ol>') + sorted.map(function (e) { return '<li><a href="#/idovonal?e=' + e.id + '">' + esc(evLabel(e)) + ' – ' + esc(e.t) + '</a></li>'; }).join('') + '</ol></div>') +
+        S.t('<p><button type="button" class="btn primary" data-new>🔀 Következő kör</button></p>');
       stats();
     }
     function move(li, dir) {
@@ -611,15 +611,15 @@
     var head = function (t, help) { return '<div class="w-title">' + esc(t) + '</div>' + (help ? '<p class="w-help">' + S.inline(help) + '</p>' : ''); };
     if (o.terkep) {
       var m = mapById(o.terkep);
-      if (!m) { el.innerHTML = '<p class="muted">Ismeretlen térkép: ' + esc(o.terkep) + '</p>'; return; }
-      el.innerHTML = head(o.title || m.ico + ' ' + m.t, o.help || m.le) + '<div class="iv-wbody"></div><p class="iv-wmore"><a href="#/idovonal/terkep/' + m.id + '">Az összes térkép ↗</a></p>';
+      if (!m) { el.innerHTML = S.t('<p class="muted">Ismeretlen térkép: ') + esc(o.terkep) + '</p>'; return; }
+      el.innerHTML = head(o.title || m.ico + ' ' + m.t, o.help || m.le) + '<div class="iv-wbody"></div><p class="iv-wmore"><a href="#/idovonal/terkep/' + m.id + S.t('">Az összes térkép ↗</a></p>');
       mapView(el.querySelector('.iv-wbody'), m, { compact: true, year: o.ev });
     } else if (o.jatek) {
-      el.innerHTML = head(o.title || '🧩 Rakd sorba!', o.help) + '<div class="iv-wbody"></div>';
+      el.innerHTML = head(o.title || S.t('🧩 Rakd sorba!'), o.help) + '<div class="iv-wbody"></div>';
       game(el.querySelector('.iv-wbody'), o);
     } else {
       var k = o.korszak && eraById(o.korszak);
-      el.innerHTML = head(o.title || '🕰️ Történelmi idővonal' + (k ? ': ' + k.t : ''), o.help) + '<div class="iv-wbody"></div><p class="iv-wmore"><a href="#/idovonal' + (k ? '/' + k.id : '') + '">Teljes idővonal, térképek és játék ↗</a></p>';
+      el.innerHTML = head(o.title || S.t('🕰️ Történelmi idővonal') + (k ? ': ' + k.t : ''), o.help) + '<div class="iv-wbody"></div><p class="iv-wmore"><a href="#/idovonal' + (k ? '/' + k.id : '') + S.t('">Teljes idővonal, térképek és játék ↗</a></p>');
       timeline(el.querySelector('.iv-wbody'), { compact: true, korszak: o.korszak, sav: o.sav, sel: o.esemeny });
     }
   }
@@ -632,7 +632,7 @@
   /* ================================================================
    *  OLDAL: #/idovonal
    * ================================================================ */
-  S.addRoute('idovonal', { title: 'Idővonal és térképek', nav: '', page: function (main, rest, params) {
+  S.addRoute('idovonal', { title: S.t('Idővonal és térképek'), nav: '', page: function (main, rest, params) {
     prep();
     var sub = rest[0] || '', era = eraById(sub);
     if (sub && sub !== 'terkep' && sub !== 'jatek' && !era) return false;
@@ -640,12 +640,12 @@
     var m = null;
     if (tab === 'terkep') { m = rest[1] ? mapById(rest[1]) : D().terkepek[0]; if (!m) return false; }
     var nEv = D().esemenyek.length, nMap = D().terkepek.length;
-    var crumbs = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (tab === 'tl' && !era ? '<span>Idővonal és térképek</span>' : '<a href="#/idovonal">Idővonal és térképek</a><span>›</span><span>' + esc(tab === 'terkep' ? 'Térképek' : tab === 'jatek' ? 'Rakd sorba!' : era.t) + '</span>') + '</nav>';
-    main.innerHTML = crumbs + '<h1>🕰️ Történelmi idővonal és térképek</h1>' +
+    var crumbs = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (tab === 'tl' && !era ? S.t('<span>Idővonal és térképek</span>') : S.t('<a href="#/idovonal">Idővonal és térképek</a><span>›</span><span>') + esc(tab === 'terkep' ? S.t('Térképek') : tab === 'jatek' ? S.t('Rakd sorba!') : era.t) + '</span>') + '</nav>';
+    main.innerHTML = crumbs + S.t('<h1>🕰️ Történelmi idővonal és térképek</h1>') +
       '<p class="lead">' + (uniLevel()
-        ? 'A magyar és az egyetemes történelem ' + nEv + ' fordulópontja az őskortól napjainkig, négy párhuzamos sávban. A kártyákon a történetírói hátteret és a vitatott kérdéseket is összefoglaljuk.'
-        : 'Utazz az időben az őskortól napjainkig! ' + nEv + ' esemény négy sávban: mi történt Magyarországon, a világban, a tudományban és a kultúrában – ugyanabban az időben.') + '</p>' +
-      '<div class="iv-tabs" role="tablist"><a class="chip' + (tab === 'tl' ? ' on' : '') + '" href="#/idovonal">🕰️ Idővonal</a><a class="chip' + (tab === 'terkep' ? ' on' : '') + '" href="#/idovonal/terkep">🗺️ Térképek (' + nMap + ')</a><a class="chip' + (tab === 'jatek' ? ' on' : '') + '" href="#/idovonal/jatek">🧩 Rakd sorba!</a></div>' +
+        ? S.t('A magyar és az egyetemes történelem ') + nEv + S.t(' fordulópontja az őskortól napjainkig, négy párhuzamos sávban. A kártyákon a történetírói hátteret és a vitatott kérdéseket is összefoglaljuk.')
+        : S.t('Utazz az időben az őskortól napjainkig! ') + nEv + S.t(' esemény négy sávban: mi történt Magyarországon, a világban, a tudományban és a kultúrában – ugyanabban az időben.')) + '</p>' +
+      '<div class="iv-tabs" role="tablist"><a class="chip' + (tab === 'tl' ? ' on' : '') + S.t('" href="#/idovonal">🕰️ Idővonal</a><a class="chip') + (tab === 'terkep' ? ' on' : '') + S.t('" href="#/idovonal/terkep">🗺️ Térképek (') + nMap + ')</a><a class="chip' + (tab === 'jatek' ? ' on' : '') + S.t('" href="#/idovonal/jatek">🧩 Rakd sorba!</a></div>') +
       '<div class="iv-page"></div>';
     var box = main.querySelector('.iv-page');
     if (tab === 'tl') {
@@ -655,18 +655,18 @@
         onSelect: function (e) { try { history.replaceState(null, '', '#/idovonal' + (pageState && pageState.era ? '/' + pageState.era : '') + (e ? '?e=' + e.id : '')); } catch (x) { /* file:// alatt is működik, de ha nem: nem gond */ } },
         onEra: function (id) { if (pageState) pageState.era = id; try { history.replaceState(null, '', '#/idovonal' + (id ? '/' + id : '')); } catch (x) { /* */ } }
       });
-      box.insertAdjacentHTML('beforeend', '<div class="iv-legendbox card pad"><h2>Hogyan használd?</h2><ul>' +
-        '<li><b>Korszak-gombok:</b> egy kattintással ráközelítesz egy korszakra; a háttérszínek a korszakokat jelölik.</li>' +
-        '<li><b>Sávok:</b> kapcsold ki-be a magyar, a világ-, a tudomány- és a kultúrtörténeti sávot.</li>' +
-        '<li><b>Nagyítás:</b> egérgörgő, két ujjas csippentés, a + / − gombok vagy a billentyűzet (← → + −).</li>' +
-        '<li>Ha közelebb nagyítasz, több esemény felirata látszik; a kis pöttyökre is rákattinthatsz.</li></ul>' +
-        '<p class="muted">Az évszámokat több forrásból ellenőriztük; ahol a pontos dátum bizonytalan, „körül” vagy „kb.” szerepel.</p></div>');
+      box.insertAdjacentHTML('beforeend', S.t('<div class="iv-legendbox card pad"><h2>Hogyan használd?</h2><ul>') +
+        S.t('<li><b>Korszak-gombok:</b> egy kattintással ráközelítesz egy korszakra; a háttérszínek a korszakokat jelölik.</li>') +
+        S.t('<li><b>Sávok:</b> kapcsold ki-be a magyar, a világ-, a tudomány- és a kultúrtörténeti sávot.</li>') +
+        S.t('<li><b>Nagyítás:</b> egérgörgő, két ujjas csippentés, a + / − gombok vagy a billentyűzet (← → + −).</li>') +
+        S.t('<li>Ha közelebb nagyítasz, több esemény felirata látszik; a kis pöttyökre is rákattinthatsz.</li></ul>') +
+        S.t('<p class="muted">Az évszámokat több forrásból ellenőriztük; ahol a pontos dátum bizonytalan, „körül” vagy „kb.” szerepel.</p></div>'));
     } else if (tab === 'terkep') {
       box.innerHTML = '<div class="iv-maplist">' + D().terkepek.map(function (x) { return '<a class="chip' + (x === m ? ' on' : '') + '" href="#/idovonal/terkep/' + x.id + '">' + x.ico + ' ' + esc(x.t) + '</a>'; }).join('') + '</div>' +
         '<section class="card pad iv-mapcard"><h2>' + m.ico + ' ' + esc(m.t) + '</h2><div class="iv-mhost"></div></section>';
       mapView(box.querySelector('.iv-mhost'), m, { year: params.ev != null ? +params.ev : null });
     } else {
-      box.innerHTML = '<section class="card pad"><h2>🧩 Rakd sorba!</h2><div class="iv-ghost"></div></section>';
+      box.innerHTML = S.t('<section class="card pad"><h2>🧩 Rakd sorba!</h2><div class="iv-ghost"></div></section>');
       game(box.querySelector('.iv-ghost'), { korszak: eraById(params.korszak) ? params.korszak : '', sav: params.sav || '' });
     }
     return true;

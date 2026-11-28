@@ -41,7 +41,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mennyi 1 csillagászati egység (CSE)?', options: ['Kb. 150 millió km, a Föld–Nap átlagos távolság', 'Egy fényév', 'Kb. 384 000 km, a Föld–Hold távolság', '1 millió km'], answer: 0, explain: 'A CSE a Föld és a Nap átlagos távolsága: kb. 149,6 millió km.' },
         { q: 'Melyik NEM kőzetbolygó?', options: ['Mars', 'Merkúr', 'Uránusz', 'Vénusz'], answer: 2, explain: 'Az Uránusz a négy óriásbolygó egyike; a kőzetbolygók a Merkúr, Vénusz, Föld és Mars.' },
-        { q: 'Miért sorolták át a Plútót törpebolygóvá 2006-ban?', options: ['Mert nem „takarította ki” a pályája környezetét', 'Mert nem gömb alakú', 'Mert nem a Nap körül kering', 'Mert kiderült, hogy üstökös'], answer: 0, explain: 'A Plútó gömb alakú és a Nap körül kering, de a Kuiper-öv sok hasonló égitestje között jár.' },
+        { q: 'Miért sorolták át a Plútót törpebolygóvá 2006-ban?', options: ['Mert nem „takarította ki” a pályája környezetét', 'Mert egyáltalán nem gömb alakú', 'Mert nem a Nap körül kering', 'Mert kiderült, hogy valójában üstökös'], answer: 0, explain: 'A Plútó gömb alakú és a Nap körül kering, de a Kuiper-öv sok hasonló égitestje között jár.' },
         { q: 'Hol található a kisbolygóöv?', options: ['A Mars és a Jupiter között', 'A Föld és a Mars között', 'A Neptunuszon túl', 'A Nap és a Merkúr között'], answer: 0, explain: 'A Neptunuszon túli jeges övezet a Kuiper-öv; a sziklás kisbolygóöv a Mars és a Jupiter között van.' }
       ]
     },
@@ -71,7 +71,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen folyamat termeli a Nap energiáját?', options: ['Hidrogénatommagok egyesülése héliummá (magfúzió)', 'Szén égése oxigénben', 'Urán hasadása', 'Elektromos kisülések'], answer: 0, explain: 'A Nap magjában kb. 15 millió °C-on hidrogén fuzionál héliummá.' },
+        { q: 'Milyen folyamat termeli a Nap energiáját?', options: ['Hidrogénmagok egyesülése héliummá (magfúzió)', 'Szén égése oxigénben, mint a kályhában', 'Uránatommagok hasadása, mint az erőműben', 'Óriási elektromos kisülések a felszínen'], answer: 0, explain: 'A Nap magjában kb. 15 millió °C-on hidrogén fuzionál héliummá.' },
         { q: 'Melyik csillag a legforróbb a felsoroltak közül a színe alapján?', options: ['Egy kékesfehér csillag', 'Egy narancsvörös csillag', 'Egy sárga csillag', 'Egy vörös csillag'], answer: 0, explain: 'Minél forróbb egy csillag, annál inkább a kék felé tolódik a színe.' },
         { q: 'Mi lesz a Napból élete végén?', options: ['Vörös óriás, majd fehér törpe', 'Fekete lyuk', 'Neutroncsillag', 'Szupernóva, majd semmi'], answer: 0, explain: 'A Nap tömege kicsi a szupernóvához: felfúvódik vörös óriássá, majd fehér törpe marad belőle.' },
         { q: 'Mi a fényév?', options: ['Távolság: amennyit a fény egy év alatt megtesz', 'Időtartam: egy év a csillagokon', 'A csillagok fényességének egysége', 'A Föld egy keringése'], answer: 0, explain: 'A fényév hosszúság, kb. 9,46 billió km.' }
@@ -104,8 +104,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mond ki a Hubble–Lemaître-törvény?', options: ['A galaxisok annál gyorsabban távolodnak, minél messzebb vannak', 'A bolygók ellipszispályán keringenek', 'A csillagok színe a hőmérsékletüktől függ', 'A fény sebessége állandó'], answer: 0, explain: 'v = H₀ · d: a távolodási sebesség arányos a távolsággal.' },
-        { q: 'Mi a vöröseltolódás?', options: ['A távolodó fényforrás fénye a hosszabb hullámhosszak felé tolódik', 'A csillagok vörös színe', 'A Mars felszínének színe', 'A naplemente vörös fénye'], answer: 0, explain: 'A távolodás miatt a hullámok „széthúzódnak”, a fény a vörös felé tolódik.' },
+        { q: 'Mit mond ki a Hubble–Lemaître-törvény?', options: ['A galaxisok annál gyorsabban távolodnak, minél messzebb vannak', 'A bolygók ellipszispályán keringenek a csillag körül', 'A csillagok színe a hőmérsékletüktől függ', 'A fény sebessége minden irányban állandó'], answer: 0, explain: 'v = H₀ · d: a távolodási sebesség arányos a távolsággal.' },
+        { q: 'Mi a vöröseltolódás?', options: ['A távolodó forrás fénye a hosszabb hullámhossz felé tolódik', 'A hideg, öreg csillagok vöröses színe az égen', 'A Mars felszínének vöröses színe a rozsdától', 'A naplemente vörös fénye a vastag légrétegben'], answer: 0, explain: 'A távolodás miatt a hullámok „széthúzódnak”, a fény a vörös felé tolódik.' },
         { q: 'Kb. milyen idős a világegyetem?', options: ['13,8 milliárd év', '4,6 milliárd év', '6000 év', '100 milliárd év'], answer: 0, explain: 'A 4,6 milliárd év a Nap és a Föld kora; a világegyetem kb. 13,8 milliárd éves.' },
         { q: 'A felsoroltak közül melyik a legtávolabbi égitest, amely szabad szemmel is látható?', options: ['Az Androméda-galaxis', 'A Plútó', 'A Proxima Centauri', 'A Neptunusz'], answer: 0, explain: 'A kb. 2,5 millió fényévre lévő Androméda-galaxis sötét égen halvány foltként látszik.' }
       ]
@@ -139,9 +139,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen fázisban lehet napfogyatkozás?', options: ['Újholdkor', 'Teleholdkor', 'Első negyedkor', 'Utolsó negyedkor'], answer: 0, explain: 'A Hold ilyenkor a Nap és a Föld között van.' },
-        { q: 'Miért látjuk mindig a Hold ugyanazon oldalát?', options: ['Mert ugyanannyi idő alatt fordul meg a tengelye körül, mint amennyi alatt megkerüli a Földet', 'Mert egyáltalán nem forog', 'Mert a túloldala mindig sötét', 'Mert a Föld eltakarja a túloldalt'], answer: 0, explain: 'Ez a kötött tengelyforgás, amelyet a Föld árapály-ereje alakított ki.' },
+        { q: 'Miért látjuk mindig a Hold ugyanazon oldalát?', options: ['Ugyanannyi idő alatt fordul meg, mint ahogy megkerüli a Földet', 'Mert a Hold egyáltalán nem forog a tengelye körül', 'Mert a túloldala mindig sötét, soha nem éri fény', 'Mert a Föld folyamatosan eltakarja előlünk a túloldalt'], answer: 0, explain: 'Ez a kötött tengelyforgás, amelyet a Föld árapály-ereje alakított ki.' },
         { q: 'Mennyi idő alatt ismétlődnek a holdfázisok?', options: ['Kb. 29,5 nap', 'Kb. 27,3 nap', 'Pontosan 30 nap', 'Kb. 7 nap'], answer: 0, explain: 'A szinodikus hónap kb. 29,5 nap. A 27,3 nap a csillagokhoz viszonyított keringés.' },
-        { q: 'Miért vöröses a Hold teljes holdfogyatkozáskor?', options: ['Mert a Föld légköre a vörös fényt az árnyékba hajlítja', 'Mert a Hold felszíne vörös', 'Mert a Hold felforrósodik', 'Mert a Mars fénye világítja meg'], answer: 0, explain: 'A Földről nézve ilyenkor a Föld körül „napkelte és napnyugta gyűrű” világít: ennek vörös fénye jut a Holdra.' }
+        { q: 'Miért vöröses a Hold teljes holdfogyatkozáskor?', options: ['A Föld légköre a vörös fényt az árnyékba hajlítja', 'Mert a Hold felszíne valójában vörös kőzet', 'Mert a Hold ilyenkor felforrósodik', 'Mert a Mars fénye világítja meg'], answer: 0, explain: 'A Földről nézve ilyenkor a Föld körül „napkelte és napnyugta gyűrű” világít: ennek vörös fénye jut a Holdra.' }
       ]
     },
     {
@@ -175,8 +175,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan találod meg a Sarkcsillagot?', options: ['A Göncölszekér hátsó két csillagát összekötő vonalat kb. ötször meghosszabbítva', 'Mindig a zenitben, pontosan a fejünk felett van', 'Az Orion övének meghosszabbításában', 'A legfényesebb csillag az égen'], answer: 0, explain: 'A Sarkcsillag Magyarországról kb. 47° magasan, északon látszik, és nem a legfényesebb csillag.' },
-        { q: 'Miről ismerhető fel egy bolygó szabad szemmel?', options: ['Nem pislákol, és az állatövi csillagképekben jár', 'Mindig vörös', 'Gyorsan átsuhan az égen', 'Csak nappal látszik'], answer: 0, explain: 'A bolygó kis korong, ezért nyugodtabb a fénye, és mindig az ekliptika közelében található.' },
+        { q: 'Hogyan találod meg a Sarkcsillagot?', options: ['A Göncöl hátsó két csillagának vonalát kb. ötször meghosszabbítva', 'Mindig a zenitben, pontosan a fejünk felett látható', 'Az Orion övének három csillagát meghosszabbítva', 'Ez a legfényesebb csillag az égen, nem téveszthető el'], answer: 0, explain: 'A Sarkcsillag Magyarországról kb. 47° magasan, északon látszik, és nem a legfényesebb csillag.' },
+        { q: 'Miről ismerhető fel egy bolygó szabad szemmel?', options: ['Nem pislákol, és az állatövi csillagképekben jár', 'Mindig vörös színű, mint a Mars', 'Gyorsan átsuhan az égen, mint a meteor', 'Csak nappal látszik, éjjel nem'], answer: 0, explain: 'A bolygó kis korong, ezért nyugodtabb a fénye, és mindig az ekliptika közelében található.' },
         { q: 'Melyik a távcső legfontosabb jellemzője?', options: ['Az átmérője (fénygyűjtő felülete)', 'A legnagyobb nagyítása', 'A színe', 'A hossza'], answer: 0, explain: 'A nagyobb átmérő több fényt gyűjt és finomabb részleteket mutat; a túl nagy nagyítás csak elmosódott képet ad.' },
         { q: 'Melyik volt az első magyar csillagoségbolt-park (2009)?', options: ['Zselic', 'Hortobágy', 'Bükk', 'Balaton-felvidék'], answer: 0, explain: 'A Zselic 2009-ben, a Hortobágy 2011-ben, a Bükk 2017-ben kapta meg a nemzetközi elismerést.' }
       ]
@@ -242,9 +242,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért tud a rakéta a légüres térben is gyorsítani?', options: ['Mert hátrafelé kilöki a gázt, és a gáz előre löki a rakétát', 'Mert a levegőbe kapaszkodik', 'Mert a Nap vonzza', 'Nem tud, a világűrben csak sodródik'], answer: 0, explain: 'A hatás-ellenhatás törvényéhez nem kell közeg.' },
-        { q: 'Miért visz magával a rakéta oxidálószert (pl. folyékony oxigént)?', options: ['Mert a világűrben nincs levegő, amelyben a tüzelőanyag elégne', 'Hogy hűtse a hajtóművet', 'Hogy az űrhajósok lélegezzenek', 'Hogy könnyebb legyen'], answer: 0, explain: 'Égéshez oxidálószer kell; a sugárhajtómű a levegőből veszi, a rakéta magával viszi.' },
-        { q: 'Miért több lépcsős a hordozórakéta?', options: ['Hogy a kiürült tartályokat ledobva ne kelljen fölöslegesen cipelni', 'Hogy könnyebb legyen szállítani', 'Mert így szebb', 'Hogy több űrhajós férjen el'], answer: 0, explain: 'A leválasztott üres lépcsővel tömeget takarít meg, a maradék gyorsabban gyorsul.' },
+        { q: 'Miért tud a rakéta a légüres térben is gyorsítani?', options: ['Hátrafelé kilöki a gázt, és a gáz előre löki a rakétát', 'Mert a ritka levegőbe kapaszkodik', 'Mert a Nap gravitációja vonzza előre', 'Nem tud, a világűrben csak sodródik'], answer: 0, explain: 'A hatás-ellenhatás törvényéhez nem kell közeg.' },
+        { q: 'Miért visz magával a rakéta oxidálószert (pl. folyékony oxigént)?', options: ['A világűrben nincs levegő, amiben a tüzelőanyag elégne', 'Hogy hűtse a forró hajtóművet', 'Hogy az űrhajósok lélegezni tudjanak', 'Hogy könnyebb legyen a rakéta'], answer: 0, explain: 'Égéshez oxidálószer kell; a sugárhajtómű a levegőből veszi, a rakéta magával viszi.' },
+        { q: 'Miért több lépcsős a hordozórakéta?', options: ['A kiürült tartályokat ledobva nem kell fölöslegesen cipelni', 'Hogy könnyebb legyen szállítani darabokban', 'Mert így szebb és magasabb a rakéta', 'Hogy több űrhajós férjen el benne'], answer: 0, explain: 'A leválasztott üres lépcsővel tömeget takarít meg, a maradék gyorsabban gyorsul.' },
         { q: 'Ki volt az első ember a világűrben?', options: ['Jurij Gagarin', 'Neil Armstrong', 'Farkas Bertalan', 'Valentyina Tyereskova'], answer: 0, explain: 'Gagarin 1961. április 12-én repült a Vosztok–1-gyel.' }
       ]
     },
@@ -275,10 +275,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért nem napelem adja a Voyager-szondák áramát?', options: ['Mert olyan messze vannak a Naptól, hogy a napfény túl gyenge', 'Mert 1977-ben még nem volt napelem', 'Mert a napelem túl nehéz', 'Mert nincs rajtuk elektronika'], answer: 0, explain: 'A Napfény a távolság négyzetével gyengül; a Voyagerek radioizotópos generátort használnak.' },
-        { q: 'Hol kering a James Webb-űrtávcső?', options: ['Az L2 Lagrange-pont körül, kb. 1,5 millió km-re a Földtől', 'Kb. 530 km magasan a Föld körül', 'A Hold körül', 'A Mars körül'], answer: 0, explain: 'Az 530 km a Hubble pályamagassága; a Webb az L2 pont körül kering.' },
-        { q: 'Miért kell a Webb-űrtávcsőnek nagyon hidegnek lennie?', options: ['Mert infravörösben (hősugárzásban) figyel, és a saját melege elvakítaná', 'Hogy ne olvadjon meg az arany', 'Mert az űrhajósok így tudják megjavítani', 'Hogy kevesebb áramot fogyasszon'], answer: 0, explain: 'Minden meleg test infravörös sugárzást bocsát ki; a meleg távcső „saját magát látná”.' },
-        { q: 'Mi a hintamanőver?', options: ['Egy bolygó gravitációjának kihasználása a szonda gyorsítására vagy irányítására', 'A szonda forgatása a napelemek miatt', 'Leszállás ejtőernyővel', 'Két szonda összekapcsolása'], answer: 0, explain: 'A bolygó mellett elhaladva a szonda üzemanyag nélkül kap sebességet.' }
+        { q: 'Miért nem napelem adja a Voyager-szondák áramát?', options: ['Olyan messze vannak, hogy a napfény túl gyenge', 'Mert 1977-ben még nem létezett napelem', 'Mert a napelem túl nehéz lett volna', 'Mert nincs rajtuk semmilyen elektronika'], answer: 0, explain: 'A Napfény a távolság négyzetével gyengül; a Voyagerek radioizotópos generátort használnak.' },
+        { q: 'Hol kering a James Webb-űrtávcső?', options: ['Az L2 Lagrange-pont körül, kb. 1,5 millió km-re a Földtől', 'Kb. 530 km magasan, alacsony Föld körüli pályán', 'A Hold körül, 100 km magasan', 'A Mars körül, a vörös bolygót figyelve'], answer: 0, explain: 'Az 530 km a Hubble pályamagassága; a Webb az L2 pont körül kering.' },
+        { q: 'Miért kell a Webb-űrtávcsőnek nagyon hidegnek lennie?', options: ['Infravörösben figyel, és a saját melege elvakítaná', 'Hogy ne olvadjon meg a tükrök aranya', 'Hogy az űrhajósok meg tudják javítani', 'Hogy kevesebb áramot fogyasszon'], answer: 0, explain: 'Minden meleg test infravörös sugárzást bocsát ki; a meleg távcső „saját magát látná”.' },
+        { q: 'Mi a hintamanőver?', options: ['Egy bolygó gravitációjának kihasználása a szonda gyorsítására', 'A szonda forgatása a napelemek Nap felé fordításához', 'Leszállás ejtőernyővel egy hold vagy bolygó felszínére', 'Két szonda összekapcsolása az űrben, egy egységgé'], answer: 0, explain: 'A bolygó mellett elhaladva a szonda üzemanyag nélkül kap sebességet. A pálya irányítására is használható.' }
       ]
     },
     {
@@ -302,8 +302,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a fedési (tranzit-) módszer lényege?', options: ['A bolygó elhalad a csillag előtt, és a csillag fénye kissé elhalványul', 'A bolygót közvetlenül lefényképezik', 'A bolygó rádiójeleket küld', 'A bolygó fénye a vörös felé tolódik'], answer: 0, explain: 'A rendszeresen ismétlődő kis halványodásból következtetnek a bolygóra és a méretére.' },
-        { q: 'Mi a lakhatósági zóna?', options: ['Az a sáv a csillag körül, ahol egy bolygó felszínén folyékony víz lehet', 'Egy űrállomás lakómodulja', 'A Föld legsűrűbben lakott területei', 'A Tejútrendszer közepe'], answer: 0, explain: 'Túl közel a víz elforr, túl messze megfagy.' },
+        { q: 'Mi a fedési (tranzit-) módszer lényege?', options: ['A bolygó elhalad a csillag előtt, és a fénye kissé halványul', 'A bolygót közvetlenül, nagy távcsővel lefényképezik', 'A bolygó rádiójeleket küld, amiket a Földön fognak', 'A bolygó fénye a vörös felé tolódik, ahogy távolodik'], answer: 0, explain: 'A rendszeresen ismétlődő kis halványodásból következtetnek a bolygóra és a méretére.' },
+        { q: 'Mi a lakhatósági zóna?', options: ['A sáv a csillag körül, ahol a felszínen folyékony víz lehet', 'Egy űrállomás lakómodulja, ahol az űrhajósok alszanak', 'A Föld legsűrűbben lakott, városias területei', 'A Tejútrendszer középpontja, a fekete lyuk körül'], answer: 0, explain: 'Túl közel a víz elforr, túl messze megfagy.' },
         { q: 'Melyik évben fedezték fel az első Nap-szerű csillag körül keringő exobolygót?', options: ['1995', '1969', '2009', '2021'], answer: 0, explain: 'Az 51 Pegasi b-t 1995-ben fedezte fel Mayor és Queloz.' },
         { q: 'Melyik holdon van a jégpáncél alatt folyékony óceán?', options: ['Európa (Jupiter)', 'A mi Holdunk', 'Phobos (Mars)', 'Egyiken sem'], answer: 0, explain: 'Az Európa és az Enceladus jégkérge alatt is óceán van, ezért az élet keresésének fontos célpontjai.' }
       ]
@@ -331,8 +331,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mikor repült Farkas Bertalan a világűrbe?', options: ['1980-ban', '1961-ben', '1969-ben', '2025-ben'], answer: 0, explain: '1980. május 26-án indult a Szojuz–36-tal.' },
-        { q: 'Melyik küldetéssel repült Kapu Tibor?', options: ['Axiom Mission 4 (Ax-4)', 'Szojuz–36', 'Artemis II', 'Apollo–11'], answer: 0, explain: 'Kapu Tibor 2025. június 25-én indult az Ax-4 küldetéssel a Nemzetközi Űrállomásra.' },
-        { q: 'Mit nevezünk Kármán-vonalnak?', options: ['A 100 km-es magasságot, amelyet a világűr határának tekintenek', 'A Föld egyenlítőjét', 'A Hold pályáját', 'A Tejút fénysávját'], answer: 0, explain: 'A magyar születésű Kármán Tódorról nevezték el.' },
+        { q: 'Melyik küldetéssel repült Kapu Tibor?', options: ['Axiom Mission 4 (Ax-4)', 'Szojuz–36 (Interkozmosz)', 'Artemis II (Hold körül)', 'Apollo–11 (holdraszállás)'], answer: 0, explain: 'Kapu Tibor 2025. június 25-én indult az Ax-4 küldetéssel a Nemzetközi Űrállomásra.' },
+        { q: 'Mit nevezünk Kármán-vonalnak?', options: ['A 100 km-es magasság, a világűr határa', 'A Föld egyenlítőjének vonala', 'A Hold pályájának síkja', 'A Tejút fénysávja az égen'], answer: 0, explain: 'A magyar születésű Kármán Tódorról nevezték el.' },
         { q: 'Mi volt a Masat-1?', options: ['Az első magyar műhold (2012)', 'Az első magyar rakéta', 'Egy magyar marsjáró', 'Farkas Bertalan űrhajója'], answer: 0, explain: 'A BME-n épített kis műhold 2012. február 13-án indult.' }
       ]
     }

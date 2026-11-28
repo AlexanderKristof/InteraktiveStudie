@@ -137,17 +137,17 @@
     }
     var total = 0, good = 0; rows.forEach(function (r) { total += r.n; good += r.ok; });
 
-    var head = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/haladas">Haladásom</a><span>›</span><span>Gyengepont-térkép</span></nav>' +
-      '<h1>🩺 Hibanapló és gyengepont-térkép</h1>' +
+    var head = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/haladas">' + S.t('Haladásom') + '</a><span>›</span><span>' + S.t('Gyengepont-térkép') + '</span></nav>' +
+      '<h1>' + S.t('🩺 Hibanapló és gyengepont-térkép') + '</h1>' +
       '<p class="lead">' + (uni
         ? 'A lecke-, modell- és kurzuskvízek, a Tesztközpont és a lépésenkénti feladatok összes válasza témánként összesítve. A hőtérkép a hibaarányt mutatja; a leggyengébb témákhoz célzott gyakorlást ajánlunk.'
         : 'Itt látod, melyik témában hibázol a legtöbbet. Zöld = megy, sárga = még billeg, piros = ezt érdemes átnézni. Alul a legutóbbi rossz válaszaid vannak – ezekből lehet a legtöbbet tanulni!') + '</p>';
 
     if (!rows.length && !d.log.length) {
-      main.innerHTML = head + '<div class="card pad gp-empty"><div class="gp-empty-ico">🌱</div><h2>Még nincs mit kiértékelni</h2>' +
+      main.innerHTML = head + '<div class="card pad gp-empty"><div class="gp-empty-ico">🌱</div><h2>' + S.t('Még nincs mit kiértékelni') + '</h2>' +
         '<p>' + (uni ? 'A térkép az első megválaszolt kérdés után kezd kirajzolódni.' : 'Ha megoldasz néhány kvízt vagy tesztet, itt megjelenik, mi megy már jól, és mit érdemes még gyakorolni. A hibázás nem baj – abból tanulsz a legtöbbet!') + '</p>' +
-        '<div class="row gp-empty-row"><a class="btn primary" href="#/teszt">📝 Tesztközpont</a><a class="btn" href="#/tartalom">📚 Válassz egy leckét</a>' +
-        (S.routes && S.routes.feladatok ? '<a class="btn" href="#/feladatok">🧮 Lépésenkénti feladatok</a>' : '') + '</div></div>';
+        '<div class="row gp-empty-row"><a class="btn primary" href="#/teszt">' + S.t('📝 Tesztközpont') + '</a><a class="btn" href="#/tartalom">' + S.t('📚 Válassz egy leckét') + '</a>' +
+        (S.routes && S.routes.feladatok ? '<a class="btn" href="#/feladatok">' + S.t('🧮 Lépésenkénti feladatok') + '</a>' : '') + '</div></div>';
       return true;
     }
 
@@ -159,14 +159,14 @@
     function recHtml(r, i) {
       var recs = [];
       if (r.lp) {
-        recs.push('<a class="btn primary" href="#/feladatok/' + r.tid + '">🧮 Új feladat ebből</a>');
-        recs.push('<a class="btn" href="#/feladatok/' + r.tid + '?szint=0">🪜 Könnyebb szinten</a>');
+        recs.push('<a class="btn primary" href="#/feladatok/' + r.tid + '">' + S.t('🧮 Új feladat ebből') + '</a>');
+        recs.push('<a class="btn" href="#/feladatok/' + r.tid + '?szint=0">' + S.t('🪜 Könnyebb szinten') + '</a>');
       } else {
         if (r.href) recs.push('<a class="btn" href="' + esc(r.href) + '">📖 ' + (/^#\/lecke\//.test(r.href) ? 'Lecke újraolvasása' : 'Tananyag megnyitása') + '</a>');
-        if (r.hasQ) recs.push('<button type="button" class="btn primary" data-gp-test="' + esc(r.key) + '">📝 Gyakorló teszt ebből a témából</button>');
-        if (G[r.gid] && G[r.gid].topics.length > 1) recs.push('<a class="btn" href="#/teszt?targy=' + encodeURIComponent(r.gid) + '">🗂 Teszt az egész tantárgyból</a>');
+        if (r.hasQ) recs.push('<button type="button" class="btn primary" data-gp-test="' + esc(r.key) + '">' + S.t('📝 Gyakorló teszt ebből a témából') + '</button>');
+        if (G[r.gid] && G[r.gid].topics.length > 1) recs.push('<a class="btn" href="#/teszt?targy=' + encodeURIComponent(r.gid) + '">' + S.t('🗂 Teszt az egész tantárgyból') + '</a>');
         var L = lpFor(r.gid, r.title);
-        if (L && L.hub) recs.push('<a class="btn" href="#/feladatok">🧮 Lépésenkénti feladatok</a>');
+        if (L && L.hub) recs.push('<a class="btn" href="#/feladatok">' + S.t('🧮 Lépésenkénti feladatok') + '</a>');
         else if (L) recs.push('<a class="btn" href="#/feladatok/' + L.id + '">' + L.icon + ' Lépésenként: ' + esc(L.title) + '</a>');
         var due = srsFor(r.href, r.gid, r.tid);
         recs.push('<a class="btn" href="#/ismetles">🔁 Okos ismétlés' + (due ? ' (' + due + ' kérdés innen)' : '') + '</a>');
@@ -194,26 +194,26 @@
       }).join('');
     }
     function logHtml() {
-      if (!d.log.length) return '<p class="muted">Még nincs rossz válasz a naplóban. 🎉</p>';
+      if (!d.log.length) return '<p class="muted">' + S.t('Még nincs rossz válasz a naplóban. 🎉') + '</p>';
       return '<ol class="gp-log">' + d.log.map(function (e) {
-        var when = e.ts ? new Date(e.ts).toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+        var when = e.ts ? new Date(e.ts).toLocaleString(S.locale || 'hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
         return '<li class="card gp-log-item"><div class="gp-log-q">' + S.inline(e.q) + '</div>' +
-          '<div class="gp-log-a"><span class="gp-your">✘ ' + (uni ? 'Válaszod' : 'A te válaszod') + ': ' + (e.your == null ? '<i>nem válaszoltál</i>' : S.inline(e.your)) + '</span>' +
+          '<div class="gp-log-a"><span class="gp-your">✘ ' + (uni ? 'Válaszod' : 'A te válaszod') + ': ' + (e.your == null ? '<i>' + S.t('nem válaszoltál') + '</i>' : S.inline(e.your)) + '</span>' +
           '<span class="gp-right">✔ Helyes: ' + S.inline(e.right) + '</span></div>' +
-          '<div class="gp-log-m"><small class="muted">' + esc(when) + (e.label ? ' · ' + esc(e.label) : '') + '</small>' + (e.href ? ' <a href="' + esc(e.href) + '">Ugrás a témához →</a>' : '') + '</div></li>';
+          '<div class="gp-log-m"><small class="muted">' + esc(when) + (e.label ? ' · ' + esc(e.label) : '') + '</small>' + (e.href ? ' <a href="' + esc(e.href) + '">' + S.t('Ugrás a témához →') + '</a>' : '') + '</div></li>';
       }).join('') + '</ol>';
     }
 
     main.innerHTML = head +
-      '<div class="gp-stats card pad"><div><b>' + total + '</b><small>megválaszolt kérdés</small></div><div><b>' + (total ? pctTxt(good / total) : '–') + '</b><small>helyes arány</small></div>' +
-      '<div><b>' + rows.length + '</b><small>kipróbált téma</small></div><div><b>' + d.log.length + '</b><small>rossz válasz a naplóban</small></div></div>' +
-      (worst.length ? '<h2>🎯 A 5 leggyengébb pontod</h2><p class="muted">' + (uni ? 'Hibaarány szerint rendezve (legalább ' + minN + ' válasz témánként).' : 'Ezekkel a témákkal érdemes most foglalkozni. Kezdd az elsővel!') + '</p><ol class="gp-worst">' + worst.map(recHtml).join('') + '</ol>'
-        : '<div class="note tip"><b class="t">Nincs gyenge pontod 🎉</b><p>Minden kipróbált témában hibátlan vagy. Próbálj ki újakat!</p></div>') +
-      '<div class="gp-map-head"><h2>🗺 Gyengepont-térkép</h2><div class="gp-legend" aria-label="Jelmagyarázat"><span class="gp-h0">≤10%</span><span class="gp-h1">≤25%</span><span class="gp-h2">≤40%</span><span class="gp-h3">≤60%</span><span class="gp-h4">&gt;60%</span><small class="muted">hibaarány</small></div></div>' +
+      '<div class="gp-stats card pad"><div><b>' + total + '</b><small>' + S.t('megválaszolt kérdés') + '</small></div><div><b>' + (total ? pctTxt(good / total) : '–') + '</b><small>' + S.t('helyes arány') + '</small></div>' +
+      '<div><b>' + rows.length + '</b><small>' + S.t('kipróbált téma') + '</small></div><div><b>' + d.log.length + '</b><small>' + S.t('rossz válasz a naplóban') + '</small></div></div>' +
+      (worst.length ? '<h2>' + S.t('🎯 A 5 leggyengébb pontod') + '</h2><p class="muted">' + (uni ? 'Hibaarány szerint rendezve (legalább ' + minN + ' válasz témánként).' : 'Ezekkel a témákkal érdemes most foglalkozni. Kezdd az elsővel!') + '</p><ol class="gp-worst">' + worst.map(recHtml).join('') + '</ol>'
+        : '<div class="note tip"><b class="t">' + S.t('Nincs gyenge pontod 🎉') + '</b><p>' + S.t('Minden kipróbált témában hibátlan vagy. Próbálj ki újakat!') + '</p></div>') +
+      '<div class="gp-map-head"><h2>' + S.t('🗺 Gyengepont-térkép') + '</h2><div class="gp-legend" aria-label="' + S.esc(S.t('Jelmagyarázat')) + '"><span class="gp-h0">≤10%</span><span class="gp-h1">≤25%</span><span class="gp-h2">≤40%</span><span class="gp-h3">≤60%</span><span class="gp-h4">&gt;60%</span><small class="muted">' + S.t('hibaarány') + '</small></div></div>' +
       '<div class="gp-map">' + mapHtml() + '</div>' +
-      '<h2>📓 Hibanapló <small class="muted">(utolsó ' + LOG_MAX + ' rossz válasz)</small></h2>' + logHtml() +
-      '<div class="gp-clear card pad"><div><b>Újrakezdés</b><p class="muted">' + (uni ? 'Törli a hibanaplót és a térkép adatait. A Tesztközpont statisztikáját, a lépésenkénti feladatok pontjait és az Okos ismétlést nem érinti.' : 'Kitörli a hibanaplót és a térképet. Az Okos ismétlés kérdései megmaradnak.') + '</p></div>' +
-      '<button type="button" class="btn gp-clear-btn" id="gp-clear">🗑 Napló törlése</button></div>';
+      '<h2>' + S.t('📓 Hibanapló') + ' <small class="muted">(utolsó ' + LOG_MAX + ' rossz válasz)</small></h2>' + logHtml() +
+      '<div class="gp-clear card pad"><div><b>' + S.t('Újrakezdés') + '</b><p class="muted">' + (uni ? 'Törli a hibanaplót és a térkép adatait. A Tesztközpont statisztikáját, a lépésenkénti feladatok pontjait és az Okos ismétlést nem érinti.' : 'Kitörli a hibanaplót és a térképet. Az Okos ismétlés kérdései megmaradnak.') + '</p></div>' +
+      '<button type="button" class="btn gp-clear-btn" id="gp-clear">' + S.t('🗑 Napló törlése') + '</button></div>';
 
     main.querySelectorAll('[data-gp-test]').forEach(function (b) {
       b.addEventListener('click', function () {

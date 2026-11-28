@@ -21,15 +21,15 @@
   var COLS = 7, ROWS = 5, D = 60, PAD = 28;
 
   var TYPES = {
-    wire: { name: 'Vezeték', def: null },
-    bat: { name: 'Telep', def: 4.5 },
-    res: { name: 'Ellenállás', def: 330 },
-    lamp: { name: 'Izzó', def: 12 },
+    wire: { name: S.t('Vezeték'), def: null },
+    bat: { name: S.t('Telep'), def: 4.5 },
+    res: { name: S.t('Ellenállás'), def: 330 },
+    lamp: { name: S.t('Izzó'), def: 12 },
     led: { name: 'LED', def: null },
-    sw: { name: 'Kapcsoló', def: null },
-    amm: { name: 'Ampermérő', def: null },
-    volt: { name: 'Feszültségmérő', def: null },
-    fuse: { name: 'Biztosíték', def: 1 }
+    sw: { name: S.t('Kapcsoló'), def: null },
+    amm: { name: S.t('Ampermérő'), def: null },
+    volt: { name: S.t('Feszültségmérő'), def: null },
+    fuse: { name: S.t('Biztosíték'), def: 1 }
   };
   var ORDER = ['wire', 'bat', 'res', 'lamp', 'led', 'sw', 'amm', 'volt', 'fuse'];
   var POLAR = { bat: 1, led: 1, amm: 1, volt: 1 };
@@ -206,68 +206,68 @@
   function ofType(st, t) { return infos(st).filter(function (x) { return x.c.t === t; }); }
 
   var CH = [
-    { id: 'lampa', title: 'Kösd be a lámpát', ico: '💡',
-      goal: 'A telep és az izzó már a táblán van. Kösd össze őket **vezetékekkel** úgy, hogy **zárt áramkör** jöjjön létre, és az izzó világítson!',
-      hint: 'Válaszd a **Vezeték** eszközt, és koppints a rácspontok közötti szakaszokra. Az áramnak körbe kell érnie: a telep + pólusától az izzón át vissza a − pólusig.',
+    { id: 'lampa', title: S.t('Kösd be a lámpát'), ico: '💡',
+      goal: S.t('A telep és az izzó már a táblán van. Kösd össze őket **vezetékekkel** úgy, hogy **zárt áramkör** jöjjön létre, és az izzó világítson!'),
+      hint: S.t('Válaszd a **Vezeték** eszközt, és koppints a rácspontok közötti szakaszokra. Az áramnak körbe kell érnie: a telep + pólusától az izzón át vissza a − pólusig.'),
       setup: function () { return [C('bat', 1, 2, 1, 1, 4.5), C('lamp', 3, 2, 3, 1, 12)]; },
       check: function (st) {
         var l = ofType(st, 'lamp').filter(function (x) { return x.b >= 0.2; })[0];
-        if (st.res.short) return { ok: false, msg: 'Rövidzár van a körben – az áram nem az izzón át folyik.' };
-        return l ? { ok: true, msg: 'Világít! Zárt áramkör jött létre. Az izzón ' + fU(Math.abs(l.U)) + ' feszültség van, és I = U / R = ' + fI(Math.abs(l.I)) + ' áram folyik át rajta.' } : { ok: false };
+        if (st.res.short) return { ok: false, msg: S.t('Rövidzár van a körben – az áram nem az izzón át folyik.') };
+        return l ? { ok: true, msg: S.t('Világít! Zárt áramkör jött létre. Az izzón ') + fU(Math.abs(l.U)) + S.t(' feszültség van, és I = U / R = ') + fI(Math.abs(l.I)) + S.t(' áram folyik át rajta.') } : { ok: false };
       } },
-    { id: 'soros', title: 'Soros vs párhuzamos', ico: '🔀',
-      goal: '**1. lépés:** kösd a két izzót **sorosan** (egymás után, egyetlen körben) a telepre. **2. lépés:** építsd át **párhuzamosra**: mindkét izzó külön ágban, közvetlenül a telep két pólusára kötve. Figyeld a fényerőt!',
-      hint: 'Sorosan ugyanaz az áram folyik át mindkét izzón, de a telep feszültsége megoszlik köztük – ezért halványabbak. Párhuzamosan mindkettő a teljes telepfeszültséget kapja. Az átépítéshez a **Törlés** eszközzel vehetsz le vezetéket.',
+    { id: 'soros', title: S.t('Soros vs párhuzamos'), ico: '🔀',
+      goal: S.t('**1. lépés:** kösd a két izzót **sorosan** (egymás után, egyetlen körben) a telepre. **2. lépés:** építsd át **párhuzamosra**: mindkét izzó külön ágban, közvetlenül a telep két pólusára kötve. Figyeld a fényerőt!'),
+      hint: S.t('Sorosan ugyanaz az áram folyik át mindkét izzón, de a telep feszültsége megoszlik köztük – ezért halványabbak. Párhuzamosan mindkettő a teljes telepfeszültséget kapja. Az átépítéshez a **Törlés** eszközzel vehetsz le vezetéket.'),
       setup: function () { return [C('bat', 1, 3, 1, 2, 6), C('lamp', 3, 1, 4, 1, 12), C('lamp', 3, 3, 4, 3, 12)]; },
       check: function (st, mem) {
         var L = ofType(st, 'lamp').filter(function (x) { return x.b >= 0.03; }), E = 0;
         ofType(st, 'bat').forEach(function (x) { E = Math.max(E, x.c.v); });
-        if (st.res.short || L.length < 2 || !E) return { ok: false, msg: mem.ser ? '✓ 1. lépés kész (soros: ' + mem.ser + '). Most jöhet a párhuzamos kapcsolás!' : '' };
+        if (st.res.short || L.length < 2 || !E) return { ok: false, msg: mem.ser ? S.t('✓ 1. lépés kész (soros: ') + mem.ser + S.t('). Most jöhet a párhuzamos kapcsolás!') : '' };
         var a = L[0], b = L[1], Ia = Math.abs(a.I), Ib = Math.abs(b.I), Ua = Math.abs(a.U), Ub = Math.abs(b.U);
-        if (Math.abs(Ia - Ib) < 0.01 * Ia && Ua + Ub > 0.85 * E && Ua < 0.75 * E && Ub < 0.75 * E) mem.ser = 'izzónként ' + fU(Ua) + ', ' + fI(Ia) + ', fényerő ' + fmt(a.b * 100, 0) + '%';
+        if (Math.abs(Ia - Ib) < 0.01 * Ia && Ua + Ub > 0.85 * E && Ua < 0.75 * E && Ub < 0.75 * E) mem.ser = S.t('izzónként ') + fU(Ua) + ', ' + fI(Ia) + S.t(', fényerő ') + fmt(a.b * 100, 0) + '%';
         if (Ua > 0.9 * E && Ub > 0.9 * E) {
-          if (!mem.ser) return { ok: false, msg: 'Ez már párhuzamos kapcsolás – de előbb a soros kötést próbáld ki (1. lépés)!' };
-          return { ok: true, msg: 'Soros: ' + mem.ser + '. Párhuzamos: izzónként ' + fU(Ua) + ', ' + fI(Ia) + ', fényerő ' + fmt(a.b * 100, 0) + '%. Párhuzamosan mindkét izzó a teljes feszültséget kapja, a telepből pedig kétszer akkora áram folyik.' };
+          if (!mem.ser) return { ok: false, msg: S.t('Ez már párhuzamos kapcsolás – de előbb a soros kötést próbáld ki (1. lépés)!') };
+          return { ok: true, msg: S.t('Soros: ') + mem.ser + S.t('. Párhuzamos: izzónként ') + fU(Ua) + ', ' + fI(Ia) + S.t(', fényerő ') + fmt(a.b * 100, 0) + S.t('%. Párhuzamosan mindkét izzó a teljes feszültséget kapja, a telepből pedig kétszer akkora áram folyik.') };
         }
-        return { ok: false, msg: mem.ser ? '✓ 1. lépés kész (soros: ' + mem.ser + '). Most építsd át párhuzamosra!' : '' };
+        return { ok: false, msg: mem.ser ? S.t('✓ 1. lépés kész (soros: ') + mem.ser + S.t('). Most építsd át párhuzamosra!') : '' };
       } },
-    { id: 'oszto', title: 'Feszültségosztó 5 V-ra', ico: '➗',
-      goal: 'A **9 V**-os telepből állíts elő **5 V**-ot ellenállásokkal! Kösd az ellenállásokat **sorosan** a telepre, és a **feszültségmérővel** mérd meg az egyiken a feszültséget. Cél: 4,85 V és 5,15 V közötti mért érték. A telep feszültségét ne változtasd!',
-      hint: 'Soros kötésben a feszültség az ellenállások arányában oszlik meg: `U2 = U · R2 / (R1 + R2)`. 5 V a 9 V-ból: `R2 : R1 ≈ 5 : 4`. Jelöld ki az ellenállást, és a csúszkával állítsd az értékét (szabványos E12-es sor).',
+    { id: 'oszto', title: S.t('Feszültségosztó 5 V-ra'), ico: '➗',
+      goal: S.t('A **9 V**-os telepből állíts elő **5 V**-ot ellenállásokkal! Kösd az ellenállásokat **sorosan** a telepre, és a **feszültségmérővel** mérd meg az egyiken a feszültséget. Cél: 4,85 V és 5,15 V közötti mért érték. A telep feszültségét ne változtasd!'),
+      hint: S.t('Soros kötésben a feszültség az ellenállások arányában oszlik meg: `U2 = U · R2 / (R1 + R2)`. 5 V a 9 V-ból: `R2 : R1 ≈ 5 : 4`. Jelöld ki az ellenállást, és a csúszkával állítsd az értékét (szabványos E12-es sor).'),
       setup: function () { return [C('bat', 1, 3, 1, 1 + 1, 9), C('res', 2, 1, 3, 1, 1000), C('res', 4, 1, 5, 1, 1000)].concat(wires([[1, 2, 1, 1], [1, 1, 2, 1]])); },
       check: function (st) {
         var bats = ofType(st, 'bat');
-        if (!bats.length || bats.some(function (x) { return x.c.v !== 9; })) return { ok: false, msg: 'A telep legyen 9 V-os!' };
-        if (ofType(st, 'res').length < 2) return { ok: false, msg: 'Legalább két ellenállás kell.' };
+        if (!bats.length || bats.some(function (x) { return x.c.v !== 9; })) return { ok: false, msg: S.t('A telep legyen 9 V-os!') };
+        if (ofType(st, 'res').length < 2) return { ok: false, msg: S.t('Legalább két ellenállás kell.') };
         var vm = ofType(st, 'volt').filter(function (x) { var u = Math.abs(x.U); return u >= 4.85 && u <= 5.15; })[0];
-        return vm ? { ok: true, msg: 'A feszültségmérő ' + fU(Math.abs(vm.U)) + '-ot mutat. Ez a feszültségosztó: két soros ellenállás az ellenállásuk arányában osztja meg a telep feszültségét.' } : { ok: false };
+        return vm ? { ok: true, msg: S.t('A feszültségmérő ') + fU(Math.abs(vm.U)) + S.t('-ot mutat. Ez a feszültségosztó: két soros ellenállás az ellenállásuk arányában osztja meg a telep feszültségét.') } : { ok: false };
       } },
-    { id: 'led', title: 'Védd meg a LED-et ellenállással', ico: '🔴',
-      goal: 'A LED-nek kb. **2 V** kell, és legfeljebb **30 mA**-t bír (ideálisan 10–20 mA). Kösd a LED-et a **9 V**-os telepre úgy, hogy **ne égjen ki**, és 5–30 mA folyjon rajta! Figyelj a polaritásra: a háromszög csúcsa a − pólus felé mutasson.',
-      hint: 'Előtét-ellenállás kell sorosan: `R = (U_telep − U_LED) / I = (9 V − 2 V) / 0,02 A = 350 Ω` → a 330 Ω vagy a 390 Ω jó választás. Ha a LED kiégett 💥, jelöld ki és nyomd meg a **Csere** gombot. Rossz irányban a LED nem vezet – a **Megfordítás** gomb segít.',
+    { id: 'led', title: S.t('Védd meg a LED-et ellenállással'), ico: '🔴',
+      goal: S.t('A LED-nek kb. **2 V** kell, és legfeljebb **30 mA**-t bír (ideálisan 10–20 mA). Kösd a LED-et a **9 V**-os telepre úgy, hogy **ne égjen ki**, és 5–30 mA folyjon rajta! Figyelj a polaritásra: a háromszög csúcsa a − pólus felé mutasson.'),
+      hint: S.t('Előtét-ellenállás kell sorosan: `R = (U_telep − U_LED) / I = (9 V − 2 V) / 0,02 A = 350 Ω` → a 330 Ω vagy a 390 Ω jó választás. Ha a LED kiégett 💥, jelöld ki és nyomd meg a **Csere** gombot. Rossz irányban a LED nem vezet – a **Megfordítás** gomb segít.'),
       setup: function () { return [C('bat', 1, 3, 1, 2, 9), C('led', 3, 1, 4, 1)]; },
       check: function (st) {
         if (!ofType(st, 'res').length) return { ok: false };
         var l = ofType(st, 'led').filter(function (x) { return !x.c.dead && x.I >= 0.005 && x.I <= K.LED_MAX; })[0];
-        return l ? { ok: true, msg: 'A LED világít, ' + fI(l.I) + ' folyik rajta, a feszültsége ' + fU(l.U) + '. Az ellenállás „elnyeli” a maradék feszültséget, és korlátozza az áramot.' } : { ok: false };
+        return l ? { ok: true, msg: S.t('A LED világít, ') + fI(l.I) + S.t(' folyik rajta, a feszültsége ') + fU(l.U) + S.t('. Az ellenállás „elnyeli” a maradék feszültséget, és korlátozza az áramot.') } : { ok: false };
       } },
-    { id: 'amper', title: 'Mérj áramot ampermérővel', ico: '🅰️',
-      goal: 'Iktass be az izzós körbe egy **ampermérőt**, hogy megmutassa az izzón átfolyó áramot! Az ampermérőt mindig **sorosan** kell bekötni – ehhez cseréld le az egyik vezetéket ampermérőre.',
-      hint: 'Válaszd az **Ampermérő** eszközt, és koppints az egyik meglévő vezetékre: kicseréli. Ha párhuzamosan kötnéd (pl. a telep két sarkára), rövidzárat okozna, mert az ampermérő ellenállása szinte nulla!',
+    { id: 'amper', title: S.t('Mérj áramot ampermérővel'), ico: '🅰️',
+      goal: S.t('Iktass be az izzós körbe egy **ampermérőt**, hogy megmutassa az izzón átfolyó áramot! Az ampermérőt mindig **sorosan** kell bekötni – ehhez cseréld le az egyik vezetéket ampermérőre.'),
+      hint: S.t('Válaszd az **Ampermérő** eszközt, és koppints az egyik meglévő vezetékre: kicseréli. Ha párhuzamosan kötnéd (pl. a telep két sarkára), rövidzárat okozna, mert az ampermérő ellenállása szinte nulla!'),
       setup: function () { return [C('bat', 1, 2, 1, 1, 4.5), C('lamp', 3, 2, 3, 1, 12)].concat(wires([[1, 1, 2, 1], [2, 1, 3, 1], [1, 2, 2, 2], [2, 2, 3, 2]])); },
       check: function (st) {
-        if (st.res.short) return { ok: false, msg: 'Rövidzár! Az ampermérőt sorosan kell bekötni, nem párhuzamosan.' };
+        if (st.res.short) return { ok: false, msg: S.t('Rövidzár! Az ampermérőt sorosan kell bekötni, nem párhuzamosan.') };
         var a = ofType(st, 'amm').filter(function (x) { return Math.abs(x.I) > 0.01; })[0], l = ofType(st, 'lamp').filter(function (x) { return x.b >= 0.1; })[0];
-        if (a && l && Math.abs(Math.abs(a.I) - Math.abs(l.I)) < 0.02 * Math.abs(l.I)) return { ok: true, msg: 'Az ampermérő ' + fI(Math.abs(a.I)) + '-t mutat – pontosan ennyi folyik az izzón is, mert soros körben mindenhol ugyanakkora az áram. Ellenőrzés: I = U / R = ' + fmt(Math.abs(l.U), 2) + ' V / ' + fmt(l.c.v, 0) + ' Ω.' };
+        if (a && l && Math.abs(Math.abs(a.I) - Math.abs(l.I)) < 0.02 * Math.abs(l.I)) return { ok: true, msg: S.t('Az ampermérő ') + fI(Math.abs(a.I)) + S.t('-t mutat – pontosan ennyi folyik az izzón is, mert soros körben mindenhol ugyanakkora az áram. Ellenőrzés: I = U / R = ') + fmt(Math.abs(l.U), 2) + ' V / ' + fmt(l.c.v, 0) + ' Ω.' };
         return { ok: false };
       } },
-    { id: 'biztositek', title: 'Biztosíték kiolvad', ico: '🧯',
-      goal: 'Ebben a körben egy **1 A**-es biztosíték védi a vezetékeket, az izzón kb. 0,37 A folyik. Zárd rövidre az izzót egy vezetékkel (például a bal oldali két pont között függőlegesen), és figyeld meg, mi történik!',
-      hint: 'Rövidzárnál az áram szinte csak a vezetékek és a telep kicsi ellenállásán folyik, ezért óriási lesz. A biztosíték ilyenkor kiolvad, és megszakítja a kört, mielőtt a vezetékek túlmelegednének. Utána a biztosítékot kijelölve a **Csere** gombbal tehetsz be újat (de előbb szüntesd meg a zárlatot!).',
+    { id: 'biztositek', title: S.t('Biztosíték kiolvad'), ico: '🧯',
+      goal: S.t('Ebben a körben egy **1 A**-es biztosíték védi a vezetékeket, az izzón kb. 0,37 A folyik. Zárd rövidre az izzót egy vezetékkel (például a bal oldali két pont között függőlegesen), és figyeld meg, mi történik!'),
+      hint: S.t('Rövidzárnál az áram szinte csak a vezetékek és a telep kicsi ellenállásán folyik, ezért óriási lesz. A biztosíték ilyenkor kiolvad, és megszakítja a kört, mielőtt a vezetékek túlmelegednének. Utána a biztosítékot kijelölve a **Csere** gombbal tehetsz be újat (de előbb szüntesd meg a zárlatot!).'),
       setup: function () { return [C('bat', 1, 2, 1, 1, 4.5), C('fuse', 1, 1, 2, 1, 1), C('lamp', 3, 2, 3, 1, 12)].concat(wires([[2, 1, 3, 1], [1, 2, 2, 2], [2, 2, 3, 2]])); },
       check: function (st) {
         var f = ofType(st, 'fuse').filter(function (x) { return x.c.dead; })[0];
-        return f ? { ok: true, msg: 'A biztosíték kiolvadt 💥 – megszakította a kört. Ezért van a lakásokban is biztosíték (kismegszakító): a zárlati áram különben felforrósítaná a vezetékeket, és tüzet okozhatna.' } : { ok: false };
+        return f ? { ok: true, msg: S.t('A biztosíték kiolvadt 💥 – megszakította a kört. Ezért van a lakásokban is biztosíték (kismegszakító): a zárlati áram különben felforrósítaná a vezetékeket, és tüzet okozhatna.') } : { ok: false };
       } }
   ];
   function chById(id) { return CH.filter(function (c) { return c.id === id; })[0]; }
@@ -297,26 +297,26 @@
     function find(k) { for (var i = 0; i < st.comps.length; i++) { var c = st.comps[i]; if (edgeKey(c.x1, c.y1, c.x2, c.y2) === k) return i; } return -1; }
 
     el.innerHTML = '<div class="ak">' +
-      '<div class="w-title">⚡ Áramkör-labor</div>' +
-      '<p class="w-help">Koppints a palettán egy alkatrészre, majd a rács két szomszédos pontja közötti szakaszra. Ha egy alkatrészre koppintasz, kijelölöd: ott állíthatod az értékét. Pontra koppintva látod a feszültségét.</p>' +
-      '<div class="ak-modes seg" role="group" aria-label="Mód"><button type="button" data-mode="ch">🎯 Feladatok</button><button type="button" data-mode="free">🛠️ Szabad építés</button></div>' +
+      S.t('<div class="w-title">⚡ Áramkör-labor</div>') +
+      S.t('<p class="w-help">Koppints a palettán egy alkatrészre, majd a rács két szomszédos pontja közötti szakaszra. Ha egy alkatrészre koppintasz, kijelölöd: ott állíthatod az értékét. Pontra koppintva látod a feszültségét.</p>') +
+      S.t('<div class="ak-modes seg" role="group" aria-label="Mód"><button type="button" data-mode="ch">🎯 Feladatok</button><button type="button" data-mode="free">🛠️ Szabad építés</button></div>') +
       '<div class="ak-ch"></div>' +
-      '<div class="ak-pal" role="toolbar" aria-label="Alkatrészek"></div>' +
-      '<div class="ak-board"><svg class="ak-svg" viewBox="0 0 ' + (2 * PAD + (COLS - 1) * D) + ' ' + (2 * PAD + (ROWS - 1) * D) + '" role="img" aria-label="Áramköri tábla"></svg></div>' +
-      '<div class="ak-actions"><button type="button" class="btn" data-act="undo">↶ Visszavonás</button><button type="button" class="btn" data-act="fix">🔧 Minden csere</button><button type="button" class="btn" data-act="clear">🧹 Tábla törlése</button><button type="button" class="btn ak-reset" data-act="reset">↺ Feladat újrakezdése</button></div>' +
+      S.t('<div class="ak-pal" role="toolbar" aria-label="Alkatrészek"></div>') +
+      '<div class="ak-board"><svg class="ak-svg" viewBox="0 0 ' + (2 * PAD + (COLS - 1) * D) + ' ' + (2 * PAD + (ROWS - 1) * D) + S.t('" role="img" aria-label="Áramköri tábla"></svg></div>') +
+      S.t('<div class="ak-actions"><button type="button" class="btn" data-act="undo">↶ Visszavonás</button><button type="button" class="btn" data-act="fix">🔧 Minden csere</button><button type="button" class="btn" data-act="clear">🧹 Tábla törlése</button><button type="button" class="btn ak-reset" data-act="reset">↺ Feladat újrakezdése</button></div>') +
       '<div class="ak-status" aria-live="polite"></div>' +
       '<div class="ak-sel"></div>' +
       '<div class="ak-meters"></div>' +
       '<div class="ak-saves"></div>' +
-      '<p class="ak-safe">⚠️ <b>Biztonság:</b> ez csak törpefeszültségű (elemes, néhány voltos) áramkörök szimulációja. A hálózati 230 V <b>életveszélyes</b> – konnektorral, hálózati vezetékkel soha ne kísérletezz!</p>' +
+      S.t('<p class="ak-safe">⚠️ <b>Biztonság:</b> ez csak törpefeszültségű (elemes, néhány voltos) áramkörök szimulációja. A hálózati 230 V <b>életveszélyes</b> – konnektorral, hálózati vezetékkel soha ne kísérletezz!</p>') +
       '</div>';
     var svg = el.querySelector('.ak-svg'), pal = el.querySelector('.ak-pal'), chBox = el.querySelector('.ak-ch'),
       statusBox = el.querySelector('.ak-status'), selBox = el.querySelector('.ak-sel'), metBox = el.querySelector('.ak-meters'), saveBox = el.querySelector('.ak-saves');
 
     function paintPalette() {
-      pal.innerHTML = '<button type="button" data-tool="sel" class="ak-tool' + (tool === 'sel' ? ' on' : '') + '"><span class="ak-emo">👆</span><span>Kijelölés</span></button>' +
+      pal.innerHTML = '<button type="button" data-tool="sel" class="ak-tool' + (tool === 'sel' ? ' on' : '') + S.t('"><span class="ak-emo">👆</span><span>Kijelölés</span></button>') +
         ORDER.map(function (t) { return '<button type="button" data-tool="' + t + '" class="ak-tool' + (tool === t ? ' on' : '') + '">' + iconSvg(t) + '<span>' + TYPES[t].name + '</span></button>'; }).join('') +
-        '<button type="button" data-tool="del" class="ak-tool' + (tool === 'del' ? ' on' : '') + '"><span class="ak-emo">🗑️</span><span>Törlés</span></button>';
+        '<button type="button" data-tool="del" class="ak-tool' + (tool === 'del' ? ' on' : '') + S.t('"><span class="ak-emo">🗑️</span><span>Törlés</span></button>');
     }
     pal.addEventListener('click', function (e) {
       var b = e.target.closest('[data-tool]'); if (!b) return;
@@ -418,29 +418,29 @@
     /* ---- állapotüzenetek ---- */
     function paintStatus() {
       var r = st.res, msgs = [];
-      if (!st.comps.some(function (c) { return c.t === 'bat'; })) msgs.push(['info', '🔋 Tegyél le egy telepet – áramforrás nélkül nem folyik áram.']);
+      if (!st.comps.some(function (c) { return c.t === 'bat'; })) msgs.push(['info', S.t('🔋 Tegyél le egy telepet – áramforrás nélkül nem folyik áram.')]);
       lastEvents.forEach(function (ev) {
-        if (ev.t === 'fuse') msgs.push(['bad', '💥 A biztosíték kiolvadt: ' + fI(ev.I) + ' folyt volna rajta. Kijelölve a „Csere” gombbal tehetsz be újat.']);
-        if (ev.t === 'led') msgs.push(['bad', '💥 A LED kiégett: ' + fI(ev.I) + ' folyt rajta (legfeljebb 30 mA-t bír). Tegyél vele sorba ellenállást, majd cseréld ki!']);
+        if (ev.t === 'fuse') msgs.push(['bad', S.t('💥 A biztosíték kiolvadt: ') + fI(ev.I) + S.t(' folyt volna rajta. Kijelölve a „Csere” gombbal tehetsz be újat.')]);
+        if (ev.t === 'led') msgs.push(['bad', S.t('💥 A LED kiégett: ') + fI(ev.I) + S.t(' folyt rajta (legfeljebb 30 mA-t bír). Tegyél vele sorba ellenállást, majd cseréld ki!')]);
       });
       if (r.short) {
         var mx = 0; st.comps.forEach(function (c, i) { if (c.t === 'bat') mx = Math.max(mx, Math.abs(r.I[i])); });
-        msgs.push(['bad', '🔥 <b>Rövidzár!</b> A telep pólusait szinte ellenállás nélkül kötötted össze: ' + fI(mx) + ' folyik, a vezetékek és a telep forrósodnak. A valóságban ez égési sérülést, tüzet, akkumulátornál robbanást is okozhat!']);
+        msgs.push(['bad', S.t('🔥 <b>Rövidzár!</b> A telep pólusait szinte ellenállás nélkül kötötted össze: ') + fI(mx) + S.t(' folyik, a vezetékek és a telep forrósodnak. A valóságban ez égési sérülést, tüzet, akkumulátornál robbanást is okozhat!')]);
       }
       st.comps.forEach(function (c, i) {
-        if (c.t === 'lamp' && r.U[i] * r.U[i] / 36 > 1.44) msgs.push(['warn', '💡 Az izzó a névleges 6 V-nál jóval nagyobb feszültséget kap (' + fU(Math.abs(r.U[i])) + ') – a valóságban hamar kiégne.']);
-        if (c.t === 'led' && !c.dead && r.U[i] < -0.5) msgs.push(['info', '🔴 Az egyik LED fordítva van bekötve, ezért nem vezet (zárási irány). Jelöld ki, és nyomd meg a „Megfordítás” gombot.']);
-        if (c.t === 'amm' && Math.abs(r.I[i]) > K.SHORT_I) msgs.push(['warn', 'Ⓐ Az ampermérőn óriási áram folyik – valószínűleg párhuzamosan kötötted. Az ampermérőt mindig sorosan kell bekötni!']);
+        if (c.t === 'lamp' && r.U[i] * r.U[i] / 36 > 1.44) msgs.push(['warn', S.t('💡 Az izzó a névleges 6 V-nál jóval nagyobb feszültséget kap (') + fU(Math.abs(r.U[i])) + S.t(') – a valóságban hamar kiégne.')]);
+        if (c.t === 'led' && !c.dead && r.U[i] < -0.5) msgs.push(['info', S.t('🔴 Az egyik LED fordítva van bekötve, ezért nem vezet (zárási irány). Jelöld ki, és nyomd meg a „Megfordítás” gombot.')]);
+        if (c.t === 'amm' && Math.abs(r.I[i]) > K.SHORT_I) msgs.push(['warn', S.t('Ⓐ Az ampermérőn óriási áram folyik – valószínűleg párhuzamosan kötötted. Az ampermérőt mindig sorosan kell bekötni!')]);
       });
       statusBox.innerHTML = msgs.map(function (m) { return '<p class="ak-msg ak-' + m[0] + '">' + m[1] + '</p>'; }).join('');
     }
 
     /* ---- kijelölt elem ---- */
     function ctrlFor(c) {
-      if (c.t === 'bat') return slider('Feszültség', 3, 24, 1, c.v * 2, fmt(c.v, 1) + ' V');
-      if (c.t === 'res') return slider('Ellenállás', 0, E12.length - 1, 1, Math.max(0, E12.indexOf(c.v)), fR(c.v));
-      if (c.t === 'lamp') return slider('Az izzó ellenállása (6 V-os izzó)', 5, 100, 1, c.v, fR(c.v));
-      if (c.t === 'fuse') return slider('Névleges áram', 0, FUSES.length - 1, 1, Math.max(0, FUSES.indexOf(c.v)), fmt(c.v, 2) + ' A');
+      if (c.t === 'bat') return slider(S.t('Feszültség'), 3, 24, 1, c.v * 2, fmt(c.v, 1) + ' V');
+      if (c.t === 'res') return slider(S.t('Ellenállás'), 0, E12.length - 1, 1, Math.max(0, E12.indexOf(c.v)), fR(c.v));
+      if (c.t === 'lamp') return slider(S.t('Az izzó ellenállása (6 V-os izzó)'), 5, 100, 1, c.v, fR(c.v));
+      if (c.t === 'fuse') return slider(S.t('Névleges áram'), 0, FUSES.length - 1, 1, Math.max(0, FUSES.indexOf(c.v)), fmt(c.v, 2) + ' A');
       return '';
     }
     function slider(label, min, max, step, val, shown) {
@@ -449,17 +449,17 @@
     function paintSel() {
       if (selIdx < 0 || !st.comps[selIdx]) {
         selIdx = -1;
-        if (selNode) { selBox.innerHTML = '<div class="ak-card"><b>Csomópont (' + esc(selNode.replace(',', '; ')) + ')</b><div class="ak-read" data-akread></div></div>'; paintSelReadings(); }
+        if (selNode) { selBox.innerHTML = S.t('<div class="ak-card"><b>Csomópont (') + esc(selNode.replace(',', '; ')) + ')</b><div class="ak-read" data-akread></div></div>'; paintSelReadings(); }
         else selBox.innerHTML = '';
         return;
       }
       var c = st.comps[selIdx];
       selBox.innerHTML = '<div class="ak-card"><div class="ak-selh">' + iconSvg(c.t) + '<b>' + esc(TYPES[c.t].name) + '</b></div>' + ctrlFor(c) +
         '<div class="ak-read" data-akread></div><div class="ak-btns">' +
-        (c.t === 'sw' ? '<button type="button" class="btn" data-sa="toggle">' + (c.on ? '⏻ Kikapcsolás' : '⏻ Bekapcsolás') + '</button>' : '') +
-        (POLAR[c.t] ? '<button type="button" class="btn" data-sa="flip">⇄ Megfordítás</button>' : '') +
-        (c.dead ? '<button type="button" class="btn primary" data-sa="fix">🔧 Csere</button>' : '') +
-        '<button type="button" class="btn" data-sa="del">🗑️ Törlés</button></div></div>';
+        (c.t === 'sw' ? '<button type="button" class="btn" data-sa="toggle">' + (c.on ? S.t('⏻ Kikapcsolás') : S.t('⏻ Bekapcsolás')) + '</button>' : '') +
+        (POLAR[c.t] ? S.t('<button type="button" class="btn" data-sa="flip">⇄ Megfordítás</button>') : '') +
+        (c.dead ? S.t('<button type="button" class="btn primary" data-sa="fix">🔧 Csere</button>') : '') +
+        S.t('<button type="button" class="btn" data-sa="del">🗑️ Törlés</button></div></div>');
       var rg = selBox.querySelector('[data-akr]');
       if (rg) {
         var before = null;
@@ -490,21 +490,21 @@
       var box = selBox.querySelector('[data-akread]'); if (!box) return;
       var r = st.res;
       if (selIdx < 0) {
-        if (selNode) box.innerHTML = r.V[selNode] == null ? '<p class="muted">Ehhez a ponthoz nem csatlakozik semmi.</p>' :
-          '<div class="w-res">' + row('Potenciál', esc(fU(r.V[selNode]))) + '</div><p class="muted ak-note">A telep − pólusához (0 V) viszonyítva. Két pont feszültsége a potenciáljaik különbsége.</p>';
+        if (selNode) box.innerHTML = r.V[selNode] == null ? S.t('<p class="muted">Ehhez a ponthoz nem csatlakozik semmi.</p>') :
+          '<div class="w-res">' + row(S.t('Potenciál'), esc(fU(r.V[selNode]))) + S.t('</div><p class="muted ak-note">A telep − pólusához (0 V) viszonyítva. Két pont feszültsége a potenciáljaik különbsége.</p>');
         return;
       }
       var c = st.comps[selIdx], i = selIdx, I = r.I[i], U = r.U[i], P = r.P[i], h = '';
-      if (c.t === 'bat') h = row('Forrásfeszültség', fU(c.v)) + row('Kapocsfeszültség', fU(-U)) + row('Áram', fI(Math.abs(I))) + row('Leadott teljesítmény', fP(P));
-      else if (c.t === 'amm') h = row('Mért áram', fI(-I)) + row('Saját ellenállás', '≈ 0 Ω');
-      else if (c.t === 'volt') h = row('Mért feszültség', fU(-U)) + row('Saját ellenállás', '10 MΩ');
-      else if (c.t === 'wire') h = row('Áram', fI(Math.abs(I)));
-      else if (c.t === 'sw') h = row('Állapot', c.on ? 'zárva (BE)' : 'nyitva (KI)') + row('Áram', fI(Math.abs(I))) + row('Feszültség rajta', fU(Math.abs(U)));
-      else if (c.t === 'fuse') h = row('Állapot', c.dead ? 'kiolvadt 💥' : 'ép') + row('Áram', fI(Math.abs(I))) + row('Névleges', fmt(c.v, 2) + ' A');
-      else if (c.t === 'led') h = row('Állapot', c.dead ? 'kiégett 💥' : I > 1e-4 ? 'világít' : U < -0.5 ? 'fordítva, nem vezet' : 'nem vezet') + row('Feszültség', fU(U)) + row('Áram', fI(Math.max(0, I))) + row('Teljesítmény', fP(Math.max(0, P)));
+      if (c.t === 'bat') h = row(S.t('Forrásfeszültség'), fU(c.v)) + row(S.t('Kapocsfeszültség'), fU(-U)) + row(S.t('Áram'), fI(Math.abs(I))) + row(S.t('Leadott teljesítmény'), fP(P));
+      else if (c.t === 'amm') h = row(S.t('Mért áram'), fI(-I)) + row(S.t('Saját ellenállás'), '≈ 0 Ω');
+      else if (c.t === 'volt') h = row(S.t('Mért feszültség'), fU(-U)) + row(S.t('Saját ellenállás'), '10 MΩ');
+      else if (c.t === 'wire') h = row(S.t('Áram'), fI(Math.abs(I)));
+      else if (c.t === 'sw') h = row(S.t('Állapot'), c.on ? S.t('zárva (BE)') : S.t('nyitva (KI)')) + row(S.t('Áram'), fI(Math.abs(I))) + row(S.t('Feszültség rajta'), fU(Math.abs(U)));
+      else if (c.t === 'fuse') h = row(S.t('Állapot'), c.dead ? S.t('kiolvadt 💥') : S.t('ép')) + row(S.t('Áram'), fI(Math.abs(I))) + row(S.t('Névleges'), fmt(c.v, 2) + ' A');
+      else if (c.t === 'led') h = row(S.t('Állapot'), c.dead ? S.t('kiégett 💥') : I > 1e-4 ? S.t('világít') : U < -0.5 ? S.t('fordítva, nem vezet') : S.t('nem vezet')) + row(S.t('Feszültség'), fU(U)) + row(S.t('Áram'), fI(Math.max(0, I))) + row(S.t('Teljesítmény'), fP(Math.max(0, P)));
       else {
-        h = row('Feszültség', fU(Math.abs(U))) + row('Áram', fI(Math.abs(I))) + row('Teljesítmény', fP(Math.abs(P)));
-        if (c.t === 'lamp') h += row('Fényerő', fmt(Math.min(999, U * U / 36 * 100), 0) + '%');
+        h = row(S.t('Feszültség'), fU(Math.abs(U))) + row(S.t('Áram'), fI(Math.abs(I))) + row(S.t('Teljesítmény'), fP(Math.abs(P)));
+        if (c.t === 'lamp') h += row(S.t('Fényerő'), fmt(Math.min(999, U * U / 36 * 100), 0) + '%');
       }
       box.innerHTML = '<div class="w-res">' + h + '</div>';
     }
@@ -513,11 +513,11 @@
     function paintMeters() {
       var r = st.res, n = { amm: 0, volt: 0 }, items = [];
       st.comps.forEach(function (c, i) {
-        if (c.t === 'amm') items.push(['Ⓐ Ampermérő ' + (++n.amm), fI(-r.I[i])]);
-        if (c.t === 'volt') items.push(['Ⓥ Feszültségmérő ' + (++n.volt), fU(-r.U[i])]);
+        if (c.t === 'amm') items.push([S.t('Ⓐ Ampermérő ') + (++n.amm), fI(-r.I[i])]);
+        if (c.t === 'volt') items.push([S.t('Ⓥ Feszültségmérő ') + (++n.volt), fU(-r.U[i])]);
       });
       var tot = 0, nb = 0; st.comps.forEach(function (c, i) { if (c.t === 'bat') { tot += r.P[i]; nb++; } });
-      if (nb) items.push(['🔋 Telep(ek) leadott teljesítménye', fP(tot)]);
+      if (nb) items.push([S.t('🔋 Telep(ek) leadott teljesítménye'), fP(tot)]);
       metBox.innerHTML = items.length ? '<div class="w-res">' + items.map(function (x) { return row(x[0], esc(x[1])); }).join('') + '</div>' : '';
     }
 
@@ -536,8 +536,8 @@
       }).join('') + '</div>' +
         '<div class="ak-goal' + (res.ok ? ' ok' : '') + '"><b>' + (CH.indexOf(ch) + 1) + '. ' + esc(ch.title) + '</b><p>' + S.inline(ch.goal) + '</p>' +
         (res.msg && !res.ok ? '<p class="ak-prog">' + esc(res.msg) + '</p>' : '') +
-        (res.ok ? '<p class="ak-win">🎉 <b>Siker!</b> ' + esc(res.msg || '') + '</p>' + (nextI < CH.length ? '<button type="button" class="btn primary" data-ch="' + CH[nextI].id + '">Következő feladat →</button>' : '<p>Minden feladatot megoldottál! Próbáld ki a <b>Szabad építés</b> módot.</p>') : '') +
-        '<button type="button" class="btn ak-hintb" data-hint>' + (hintOn ? '🙈 Tipp elrejtése' : '💡 Tipp') + '</button>' +
+        (res.ok ? S.t('<p class="ak-win">🎉 <b>Siker!</b> ') + esc(res.msg || '') + '</p>' + (nextI < CH.length ? '<button type="button" class="btn primary" data-ch="' + CH[nextI].id + S.t('">Következő feladat →</button>') : S.t('<p>Minden feladatot megoldottál! Próbáld ki a <b>Szabad építés</b> módot.</p>')) : '') +
+        '<button type="button" class="btn ak-hintb" data-hint>' + (hintOn ? S.t('🙈 Tipp elrejtése') : '💡 Tipp') + '</button>' +
         (hintOn ? '<p class="ak-hint">' + S.inline(ch.hint) + '</p>' : '') + '</div>';
     }
     chBox.addEventListener('click', function (e) {
@@ -555,16 +555,16 @@
     /* ---- mentések (szabad mód) ---- */
     function paintSaves() {
       var sv = S.store.get('aramkor.saves', []);
-      saveBox.innerHTML = '<div class="ak-card"><b>💾 Mentett áramköreim</b><div class="ak-saveform"><input type="text" maxlength="40" placeholder="Az áramkör neve" aria-label="Az áramkör neve"><button type="button" class="btn" data-sv="save">Mentés</button></div>' +
+      saveBox.innerHTML = S.t('<div class="ak-card"><b>💾 Mentett áramköreim</b><div class="ak-saveform"><input type="text" maxlength="40" placeholder="Az áramkör neve" aria-label="Az áramkör neve"><button type="button" class="btn" data-sv="save">Mentés</button></div>') +
         (sv.length ? '<ul class="ak-list">' + sv.map(function (s, i) {
-          return '<li><span>' + esc(s.n) + ' <small class="muted">(' + s.c.length + ' alkatrész)</small></span><span><button type="button" class="btn" data-sv="load" data-i="' + i + '">Betöltés</button> <button type="button" class="btn" data-sv="rm" data-i="' + i + '" aria-label="Törlés">✕</button></span></li>';
-        }).join('') + '</ul>' : '<p class="muted ak-note">Még nincs mentett áramköröd. A tábla aktuális állapotát a böngésző magától is megjegyzi.</p>') + '</div>';
+          return '<li><span>' + esc(s.n) + ' <small class="muted">(' + s.c.length + S.t(' alkatrész)</small></span><span><button type="button" class="btn" data-sv="load" data-i="') + i + S.t('">Betöltés</button> <button type="button" class="btn" data-sv="rm" data-i="') + i + S.t('" aria-label="Törlés">✕</button></span></li>');
+        }).join('') + '</ul>' : S.t('<p class="muted ak-note">Még nincs mentett áramköröd. A tábla aktuális állapotát a böngésző magától is megjegyzi.</p>')) + '</div>';
     }
     saveBox.addEventListener('click', function (e) {
       var b = e.target.closest('[data-sv]'); if (!b) return;
       var sv = S.store.get('aramkor.saves', []), i = +b.dataset.i;
       if (b.dataset.sv === 'save') {
-        var inp = saveBox.querySelector('input'), name = inp.value.trim() || ('Áramkör ' + (sv.length + 1));
+        var inp = saveBox.querySelector('input'), name = inp.value.trim() || (S.t('Áramkör ') + (sv.length + 1));
         sv.unshift({ n: name, c: clone(st.comps), d: Date.now() }); if (sv.length > 30) sv.length = 30;
       } else if (b.dataset.sv === 'load' && sv[i]) { pushUndo(); st.comps = clone(sv[i].c); selIdx = -1; selNode = null; paintSel(); lastEvents = []; persist(); run(); }
       else if (b.dataset.sv === 'rm') sv.splice(i, 1);
@@ -586,20 +586,20 @@
 
   /* ---------- önálló oldal ---------- */
   S.addRoute('aramkor', {
-    title: 'Áramkör-labor', nav: '',
+    title: S.t('Áramkör-labor'), nav: '',
     page: function (main, rest) {
       var o = {}; if (rest && rest[0] === 'szabad') o.mode = 'free'; else if (rest && chById(rest[0])) o.challenge = rest[0];
-      main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Áramkör-labor</span></nav>' +
-        '<h1>⚡ Virtuális áramkör-labor</h1><p class="lead">Építs áramköröket telepből, izzóból, LED-ből, ellenállásból, kapcsolóból és biztosítékból, és mérj ampermérővel, feszültségmérővel! A program minden változtatás után kiszámolja az áramokat és a feszültségeket – úgy, ahogy a mérnöki áramkör-szimulátorok.</p>' +
+      main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Áramkör-labor</span></nav>') +
+        S.t('<h1>⚡ Virtuális áramkör-labor</h1><p class="lead">Építs áramköröket telepből, izzóból, LED-ből, ellenállásból, kapcsolóból és biztosítékból, és mérj ampermérővel, feszültségmérővel! A program minden változtatás után kiszámolja az áramokat és a feszültségeket – úgy, ahogy a mérnöki áramkör-szimulátorok.</p>') +
         '<div class="widget card" id="ak-host"></div>' +
-        '<details class="card ak-how"><summary>🧮 Hogyan számol a labor?</summary>' + S.md(
-          'A szimulátor a **csomóponti potenciálok módszerét** (módosított csomóponti analízis, MNA) használja. Minden csomópontra felírja **Kirchhoff csomóponti törvényét** (a befolyó és kifolyó áramok összege nulla), az alkatrészekre pedig **Ohm törvényét** (`I = U / R`). Így egy lineáris egyenletrendszer jön létre, amit **Gauss-eliminációval** old meg.\n\n' +
-          '- A telep: forrásfeszültség és 0,2 Ω belső ellenállás – ezért rövidzárnál nem végtelen, hanem „csak” több tíz amper az áram.\n' +
-          '- Vezeték, zárt kapcsoló és ampermérő: 0,001 Ω; a feszültségmérő: 10 MΩ (szinte nem vesz fel áramot).\n' +
-          '- A LED egyszerűsített modell: kb. 2 V felett kezd vezetni, 30 mA felett kiég. Mivel a LED nem lineáris, a program addig számol újra, amíg minden LED állapota (vezet / nem vezet) ellentmondásmentes.\n' +
-          '- Az izzó 6 V-os, ellenállása állandó (a valóságban a hideg izzószál ellenállása kisebb). A fényereje a teljesítményével arányos: `P = U · I = U² / R`.\n' +
-          '- A biztosíték itt azonnal kiolvad, ha a névleges áramánál több folyik rajta; a valódi biztosíték a túláram nagyságától függően némi idő alatt old ki.\n\n' +
-          'Ez a labor csak **törpefeszültségű**, elemes áramköröket szimulál. A hálózati 230 V életveszélyes!') + '</details>';
+        S.t('<details class="card ak-how"><summary>🧮 Hogyan számol a labor?</summary>') + S.md(
+          S.t('A szimulátor a **csomóponti potenciálok módszerét** (módosított csomóponti analízis, MNA) használja. Minden csomópontra felírja **Kirchhoff csomóponti törvényét** (a befolyó és kifolyó áramok összege nulla), az alkatrészekre pedig **Ohm törvényét** (`I = U / R`). Így egy lineáris egyenletrendszer jön létre, amit **Gauss-eliminációval** old meg.\n\n') +
+          S.t('- A telep: forrásfeszültség és 0,2 Ω belső ellenállás – ezért rövidzárnál nem végtelen, hanem „csak” több tíz amper az áram.\n') +
+          S.t('- Vezeték, zárt kapcsoló és ampermérő: 0,001 Ω; a feszültségmérő: 10 MΩ (szinte nem vesz fel áramot).\n') +
+          S.t('- A LED egyszerűsített modell: kb. 2 V felett kezd vezetni, 30 mA felett kiég. Mivel a LED nem lineáris, a program addig számol újra, amíg minden LED állapota (vezet / nem vezet) ellentmondásmentes.\n') +
+          S.t('- Az izzó 6 V-os, ellenállása állandó (a valóságban a hideg izzószál ellenállása kisebb). A fényereje a teljesítményével arányos: `P = U · I = U² / R`.\n') +
+          S.t('- A biztosíték itt azonnal kiolvad, ha a névleges áramánál több folyik rajta; a valódi biztosíték a túláram nagyságától függően némi idő alatt old ki.\n\n') +
+          S.t('Ez a labor csak **törpefeszültségű**, elemes áramköröket szimulál. A hálózati 230 V életveszélyes!')) + '</details>';
       S.widgets['aramkor-labor'](main.querySelector('#ak-host'), o);
       return true;
     }

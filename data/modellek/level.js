@@ -366,7 +366,7 @@
       },
       {
         id: 'sejtfal', z: 5, name: 'Sejtfal és vakuólum (egy levélsejt)', svg: sejt, explode: [0, 0], badge: [140, 494], en: 'plant cell wall (cellulose) and central vacuole (tonoplast)', latin: 'paries cellularis, vacuola centralis (tonoplastus)',
-        link: 'sejt', lesson: 'biologia/sejt', terms: ['szerves-kemia/szenhidrat', 'szerves-kemia/polimer'],
+        link: 'novenyisejt', lesson: 'biologia/sejt', terms: ['szerves-kemia/szenhidrat', 'szerves-kemia/polimer'],
         what: 'A növényi sejteket – az állati sejtekkel ellentétben – szilárd **sejtfal** veszi körül, a belsejük nagy részét pedig egy hatalmas, folyadékkal teli **vakuólum** (sejtnedvűr) tölti ki. A kettő együtt adja a sejtek **feszességét**: a vakuólum vizet szív magába, és belülről a falnak nyomódik, mint a felfújt belső gumi a köpenynek. Ettől áll ki a levél; ha a növény vizet veszít, a nyomás csökken, és a levél **lekonyul** (hervad).',
         madeOf: 'A sejtfal fő anyaga a **cellulóz**: hosszú szőlőcukor-láncok, amelyek erős rostokba (mikrofibrillumokba) állnak össze, és amelyeket **hemicellulóz** és **pektin** ragaszt össze. A szomszédos sejtek falán apró csatornák (**plazmodezmák**) vezetnek át. A vakuólumot saját hártya határolja; benne víz, sók, cukrok, savak, festékek (pl. a vörös antociánok) és tartalékanyagok vannak.',
         how: 'Osztódáskor az utódsejtek között egy **sejtlemez** épül fel, erre rakódnak rétegesen a cellulózrostok; a fiatal fal még nyújtható, így a sejt nőhet. A cellulózt a sejthártyában ülő **enzimkomplexek** „fonják” közvetlenül a falba, glükózból. A fiatal sejtben sok kis vakuólum van, amelyek a sejt növekedésekor **egyetlen nagy vakuólummá** olvadnak össze: a sejt így olcsón, főleg vízzel „növeli” a térfogatát.',

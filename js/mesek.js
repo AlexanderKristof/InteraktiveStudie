@@ -129,7 +129,7 @@
     cake: function () { return '<path d="M-30 10 L0 -24 L30 10z" fill="#ffe0b2"/><rect x="-30" y="10" width="60" height="22" fill="#ff9fc0"/><rect x="-30" y="16" width="60" height="5" fill="#fff"/><circle cx="0" cy="-28" r="6" fill="#e2453c"/>'; },
     arrow: function () { return '<path d="M-30 0 H20" stroke="#e0a800" stroke-width="8" stroke-linecap="round"/><path d="M14 -14 L34 0 L14 14z" fill="#e0a800"/>'; },
     bowl: function () { return '<path d="M-40 -6 H40 Q38 24 0 26 Q-38 24 -40 -6z" fill="#7cc4ff" stroke="#3d8bfd" stroke-width="2"/><ellipse cy="-6" rx="40" ry="8" fill="#a8dbff" stroke="#3d8bfd" stroke-width="2"/><g fill="#9e9e9e"><ellipse cx="-14" cy="-6" rx="7" ry="4"/><ellipse cx="10" cy="-7" rx="8" ry="4"/></g>'; },
-    honey: function () { return '<rect x="-20" y="-16" width="40" height="40" rx="8" fill="#f2b33d" stroke="#c98a1a" stroke-width="2"/><rect x="-22" y="-24" width="44" height="10" rx="3" fill="#c98a1a"/><path d="M-12 -2 h24 v12 h-24z" fill="#fff3c9" opacity=".8"/><text y="8" text-anchor="middle" font-size="8" font-weight="800" fill="#8a5a00">MÉZ</text>'; },
+    honey: function () { return S.t('<rect x="-20" y="-16" width="40" height="40" rx="8" fill="#f2b33d" stroke="#c98a1a" stroke-width="2"/><rect x="-22" y="-24" width="44" height="10" rx="3" fill="#c98a1a"/><path d="M-12 -2 h24 v12 h-24z" fill="#fff3c9" opacity=".8"/><text y="8" text-anchor="middle" font-size="8" font-weight="800" fill="#8a5a00">MÉZ</text>'); },
     zebra: function () { var r = ''; for (var i = 0; i < 6; i++) r += '<rect x="' + (-60 + i * 22) + '" y="-12" width="12" height="44" fill="#fff"/>'; return r; },
     vest: function () { return '<g transform="translate(0 0)"><path d="M-14 -4 H14 V22 H-14z" fill="#d4ff3f" opacity=".95"/><path d="M-14 6 H14 M-14 14 H14" stroke="#c9ced8" stroke-width="3"/></g>'; },
     light: function (v) { var red = v === 'red' ? '#ff3b3b' : '#5a1f1f', grn = v === 'red' ? '#1f3a24' : '#3ddc6b';
@@ -138,7 +138,7 @@
     car: function () { return '<path d="M-50 10 V-6 Q-48 -12 -40 -14 L-26 -30 H22 L38 -14 Q50 -12 50 -4 V10z" fill="#e2453c"/><path d="M-22 -26 H-2 V-14 H-34z M2 -26 H20 L32 -14 H2z" fill="#cfe9ff"/><circle cx="-28" cy="12" r="10" fill="#222"/><circle cx="28" cy="12" r="10" fill="#222"/><circle cx="-28" cy="12" r="4" fill="#aaa"/><circle cx="28" cy="12" r="4" fill="#aaa"/><circle cx="46" cy="0" r="3" fill="#ffd84d"/>'; },
     ambulance: function () { return '<rect x="-60" y="-34" width="90" height="44" rx="4" fill="#fff" stroke="#c9ced8" stroke-width="2"/><path d="M30 -24 H48 L60 -6 V10 H30z" fill="#fff" stroke="#c9ced8" stroke-width="2"/><path d="M34 -20 H46 L54 -8 H34z" fill="#cfe9ff"/>' +
       '<rect x="-60" y="-6" width="120" height="6" fill="#e2453c"/><path d="M-22 -26 h8 v8 h8 v8 h-8 v8 h-8 v-8 h-8 v-8 h8z" fill="#e2453c"/><rect x="-14" y="-42" width="16" height="8" rx="3" fill="#3d8bfd"/><circle cx="-36" cy="12" r="10" fill="#222"/><circle cx="36" cy="12" r="10" fill="#222"/>'; },
-    stop: function () { return '<path d="M-12 -30 H12 L30 -12 V12 L12 30 H-12 L-30 12 V-12z" fill="#e2453c" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">NEM!</text>'; },
+    stop: function () { return S.t('<path d="M-12 -30 H12 L30 -12 V12 L12 30 H-12 L-30 12 V-12z" fill="#e2453c" stroke="#fff" stroke-width="3"/><text y="7" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">NEM!</text>'); },
     door: function () { return '<rect x="-30" y="-60" width="60" height="100" rx="3" fill="#a8774b" stroke="#8b5e38" stroke-width="3"/><rect x="-22" y="-50" width="44" height="34" rx="3" fill="#b98b5e"/><circle cx="18" cy="0" r="4" fill="#e2b93b"/><circle cx="0" cy="-36" r="5" fill="#3a3a48"/>'; },
     phone: function () { return '<rect x="-24" y="-44" width="48" height="88" rx="8" fill="#1f2937"/><rect x="-19" y="-36" width="38" height="66" rx="3" fill="#e8f6ff"/><text y="4" text-anchor="middle" font-size="17" font-weight="900" fill="#e2453c">112</text><circle cy="36" r="4" fill="#4b5563"/>'; },
     dog: function () { return '<ellipse rx="24" ry="13" fill="#c98a4a"/><circle cx="24" cy="-12" r="13" fill="#c98a4a"/><ellipse cx="18" cy="-20" rx="5" ry="9" fill="#8b5e38" transform="rotate(-20 18 -20)"/>' + g(26, -12, 1, face('happy', 10)) +
@@ -167,33 +167,33 @@
       body += g(+a[1] || 0, +a[2] || 0, a[3] ? +a[3] : 1, fn(a[4]));
     });
     var cid = 'mkc' + (++picN);
-    return '<svg class="mk-pic" viewBox="0 0 320 200" role="img" aria-label="' + esc(label || 'Illusztráció') + '"><defs><clipPath id="' + cid + '"><rect width="320" height="200" rx="14"/></clipPath></defs><g clip-path="url(#' + cid + ')">' + bg + body + '</g></svg>';
+    return '<svg class="mk-pic" viewBox="0 0 320 200" role="img" aria-label="' + esc(label || S.t('Illusztráció')) + '"><defs><clipPath id="' + cid + '"><rect width="320" height="200" rx="14"/></clipPath></defs><g clip-path="url(#' + cid + ')">' + bg + body + '</g></svg>';
   }
   S.mesePicture = picture;
 
   /* ================= mesepolc ================= */
-  function crumbs(last, mid) { return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (mid ? '<a href="#/mesek">Felfedező mesék</a><span>›</span>' : '') + '<span>' + esc(last) + '</span></nav>'; }
+  function crumbs(last, mid) { return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (mid ? S.t('<a href="#/mesek">Felfedező mesék</a><span>›</span>') : '') + '<span>' + esc(last) + '</span></nav>'; }
   function pageHub(main) {
     var M = S.MESEK || [], st = store(), uni = S.level === 'egyetem';
     var got = M.filter(function (m) { return st[m.id] && st[m.id].n; }).length;
-    main.innerHTML = crumbs('Felfedező mesék') +
-      '<div class="mk-page"><section class="mk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('magyaraz', 104) + '</span>' : '') + '<h1>📖 Felfedező mesék</h1><p class="lead">Interaktív történetek, amelyekben <b>te döntesz</b>! Közben sok érdekeset megtudsz a természetről, a testedről, a múltról és arról, hogyan vigyázz magadra.</p>' +
-      (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="mk-auto"' + (autoRead() ? ' checked' : '') + '> 🔊 Olvassa fel a meséket magától</label>' : '') + '</section>' +
+    main.innerHTML = crumbs(S.t('Felfedező mesék')) +
+      '<div class="mk-page"><section class="mk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('magyaraz', 104) + '</span>' : '') + S.t('<h1>📖 Felfedező mesék</h1><p class="lead">Interaktív történetek, amelyekben <b>te döntesz</b>! Közben sok érdekeset megtudsz a természetről, a testedről, a múltról és arról, hogyan vigyázz magadra.</p>') +
+      (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="mk-auto"' + (autoRead() ? ' checked' : '') + S.t('> 🔊 Olvassa fel a meséket magától</label>') : '') + '</section>' +
       '<div class="mk-shelf">' + M.map(function (m) {
         var x = st[m.id] || {}, start = m.scenes[m.start];
         return '<a class="mk-book" href="#/mesek/' + m.id + '" style="--mk:' + m.color + '"><span class="mk-cover">' + picture(start.pic, m.title) + '</span>' +
           '<span class="mk-meta"><b>' + m.icon + ' ' + esc(m.title) + '</b><small>' + esc(m.summary) + '</small><em>' + esc(m.topic) + '</em>' +
-          '<span class="mk-state">' + (x.n ? new Array((x.st || 0) + 1).join('⭐') + ' · ' + m.sticker + ' megvan · ' + fmt(x.s || 0) + ' pont' : '✨ Új mese') + '</span></span></a>'; }).join('') + '</div>' +
+          '<span class="mk-state">' + (x.n ? new Array((x.st || 0) + 1).join('⭐') + ' · ' + m.sticker + S.t(' megvan · ') + fmt(x.s || 0) + S.t(' pont') : S.t('✨ Új mese')) + '</span></span></a>'; }).join('') + '</div>' +
       '<section class="card pad mk-album"><h2>🏷️ Matricaalbumom <small class="muted">' + got + ' / ' + M.length + '</small></h2><div class="mk-stickers">' + M.map(function (m) {
         var has = st[m.id] && st[m.id].n;
-        return '<span class="mk-sticker' + (has ? ' on' : '') + '" title="' + esc(has ? m.stickerName : 'Olvasd végig: ' + m.title) + '"><i>' + (has ? m.sticker : '❔') + '</i><small>' + esc(has ? m.stickerName : 'Még nincs meg') + '</small></span>'; }).join('') + '</div></section>' +
-      (S.routes && S.routes.szamolas ? '<p><a class="btn" href="#/szamolas">🧮 Számolás játszva – matekjátékok →</a></p>' : '') +
-      '<details class="card pad kk-parent"' + (uni ? ' open' : '') + '><summary><b>👪 Szülőknek, tanítóknak</b></summary><ul>' +
-      '<li>Minden mese 10–16 jelenetből áll; a gyerek 2–3 lehetőség közül választ. A „rossz” döntés sosem büntet: egy kedves jelenet elmagyarázza, miért jobb a másik út, és visszavezet.</li>' +
-      '<li>Mesénként 3–5 kis kérdés van, egyetlen helyes válasszal; a válasz után rövid magyarázat jön.</li>' +
-      '<li>Pontozás: jó válaszonként 100 pont, a mese végéért 300 pont. Csillag: minden kérdés jó = 3 ⭐, kétharmada jó = 2 ⭐, egyébként 1 ⭐ (a végigolvasás is ér egy csillagot).</li>' +
-      '<li>A 🔊 gomb felolvassa a jelenetet (a böngésző beépített felolvasójával – magyar hang kell hozzá az eszközön).</li>' +
-      '<li>Az egyetemi 🎓 szinten a mesék végén részletesebb, felnőtteknek szóló háttér is megjelenik.</li></ul></details></div>';
+        return '<span class="mk-sticker' + (has ? ' on' : '') + '" title="' + esc(has ? m.stickerName : S.t('Olvasd végig: ') + m.title) + '"><i>' + (has ? m.sticker : '❔') + '</i><small>' + esc(has ? m.stickerName : S.t('Még nincs meg')) + '</small></span>'; }).join('') + '</div></section>' +
+      (S.routes && S.routes.szamolas ? S.t('<p><a class="btn" href="#/szamolas">🧮 Számolás játszva – matekjátékok →</a></p>') : '') +
+      '<details class="card pad kk-parent"' + (uni ? ' open' : '') + S.t('><summary><b>👪 Szülőknek, tanítóknak</b></summary><ul>') +
+      S.t('<li>Minden mese 10–16 jelenetből áll; a gyerek 2–3 lehetőség közül választ. A „rossz” döntés sosem büntet: egy kedves jelenet elmagyarázza, miért jobb a másik út, és visszavezet.</li>') +
+      S.t('<li>Mesénként 3–5 kis kérdés van, egyetlen helyes válasszal; a válasz után rövid magyarázat jön.</li>') +
+      S.t('<li>Pontozás: jó válaszonként 100 pont, a mese végéért 300 pont. Csillag: minden kérdés jó = 3 ⭐, kétharmada jó = 2 ⭐, egyébként 1 ⭐ (a végigolvasás is ér egy csillagot).</li>') +
+      S.t('<li>A 🔊 gomb felolvassa a jelenetet (a böngésző beépített felolvasójával – magyar hang kell hozzá az eszközön).</li>') +
+      S.t('<li>Az egyetemi 🎓 szinten a mesék végén részletesebb, felnőtteknek szóló háttér is megjelenik.</li></ul></details></div>');
     var ab = main.querySelector('#mk-auto'); if (ab) ab.addEventListener('change', function () { S.store.set('kicsi.felolvas', ab.checked); });
   }
 
@@ -212,10 +212,10 @@
       var detour = /\db$/.test(id);
       root.innerHTML = '<article class="mk-scene card' + (detour ? ' detour' : '') + '">' +
         '<div class="mk-picbox">' + picture(sc.pic, plain(sc.text).slice(0, 80)) + '</div>' +
-        '<div class="mk-body"><div class="mk-top"><span class="mk-step">📍 ' + count() + '. jelenet' + (detour ? ' · 💡 Kitérő' : '') + '</span>' +
+        '<div class="mk-body"><div class="mk-top"><span class="mk-step">📍 ' + count() + S.t('. jelenet') + (detour ? S.t(' · 💡 Kitérő') : '') + '</span>' +
         (ttsOk ? '<button type="button" class="kk-say" id="mk-say" aria-label="Felolvasom">🔊</button>' : '') + '</div>' +
         '<p class="mk-text">' + sc.text + '</p><div id="mk-q"></div><div id="mk-ch" class="mk-ch"></div>' +
-        (run.hist.length ? '<p class="mk-backp"><button type="button" class="btn sm" id="mk-back">↩ Vissza az előző jelenethez</button></p>' : '') + '</div></article>';
+        (run.hist.length ? S.t('<p class="mk-backp"><button type="button" class="btn sm" id="mk-back">↩ Vissza az előző jelenethez</button></p>') : '') + '</div></article>';
       var sb = root.querySelector('#mk-say'); if (sb) sb.addEventListener('click', function () { speak(plain(sc.text)); });
       var bb = root.querySelector('#mk-back'); if (bb) bb.addEventListener('click', function () { var p = run.hist.pop(); if (p) show(p); });
       if (sc.q && !run.answered[id]) quiz(sc, id); else choices(sc);
@@ -224,7 +224,7 @@
     }
     function quiz(sc, id) {
       var box = root.querySelector('#mk-q'), q = sc.q, order = shuffle(q.a.map(function (_, i) { return i; }));
-      box.innerHTML = '<div class="mk-quiz"><b class="mk-qh">❓ Kis kérdés</b><p>' + esc(q.q) + ' ' + (ttsOk ? '<button type="button" class="kk-say sm" id="mk-qsay" aria-label="Kérdés felolvasása">🔊</button>' : '') + '</p>' +
+      box.innerHTML = S.t('<div class="mk-quiz"><b class="mk-qh">❓ Kis kérdés</b><p>') + esc(q.q) + ' ' + (ttsOk ? S.t('<button type="button" class="kk-say sm" id="mk-qsay" aria-label="Kérdés felolvasása">🔊</button>') : '') + '</p>' +
         '<div class="mk-ans">' + order.map(function (i, k) { return '<button type="button" class="kk-opt c' + k + '" data-i="' + i + '">' + esc(q.a[i]) + '</button>'; }).join('') + '</div><div class="mk-why" id="mk-why" aria-live="polite"></div></div>';
       var qs = box.querySelector('#mk-qsay'); if (qs) qs.addEventListener('click', function () { speak(q.q + ' ' + order.map(function (i) { return q.a[i]; }).join('? Vagy: ') + '?'); });
       box.querySelector('.mk-ans').addEventListener('click', function (e) {
@@ -234,15 +234,15 @@
         if (!ok) b.classList.add('bad');
         var w = box.querySelector('#mk-why');
         w.className = 'mk-why ' + (ok ? 'ok' : 'no');
-        w.innerHTML = (ok ? '<b>' + (K.praise ? K.praise() : 'Ügyes!') + '</b> +100 pont ⭐ ' : '<b>Nem egészen – de most már tudod!</b> ') + esc(q.why);
+        w.innerHTML = (ok ? '<b>' + (K.praise ? K.praise() : S.t('Ügyes!')) + S.t('</b> +100 pont ⭐ ') : S.t('<b>Nem egészen – de most már tudod!</b> ')) + esc(q.why);
         if (ok) burst(b);
-        if (autoRead()) speak((ok ? 'Így van! ' : 'Nem egészen. ') + q.why);
+        if (autoRead()) speak((ok ? S.t('Így van! ') : S.t('Nem egészen. ')) + q.why);
         choices(sc);
       });
     }
     function choices(sc) {
-      var box = root.querySelector('#mk-ch'), list = sc.ch || (sc.next ? [['Tovább ➜', sc.next]] : []);
-      if (sc.end) list = [['🏁 A mese vége – nézzük, mit tanultál!', '__end']];
+      var box = root.querySelector('#mk-ch'), list = sc.ch || (sc.next ? [[S.t('Tovább ➜'), sc.next]] : []);
+      if (sc.end) list = [[S.t('🏁 A mese vége – nézzük, mit tanultál!'), '__end']];
       box.innerHTML = list.map(function (c, i) { return '<button type="button" class="mk-choice c' + i + '" data-to="' + esc(c[1]) + '">' + esc(c[0]) + '</button>'; }).join('');
       box.addEventListener('click', function (e) {
         var b = e.target.closest('[data-to]'); if (!b) return;
@@ -255,28 +255,28 @@
       var stars = run.asked && run.good === run.asked ? 3 : run.asked && run.good / run.asked >= 2 / 3 ? 2 : 1;
       var score = run.good * 100 + 300, all = store(), x = all[m.id] || { n: 0, st: 0, s: 0 }, first = !x.n, rec = score > (x.s || 0);
       x.n = (x.n || 0) + 1; x.st = Math.max(x.st || 0, stars); x.s = Math.max(x.s || 0, score); x.at = Date.now(); all[m.id] = x; S.store.set('mesek', all);
-      if (S.classEvent) S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'mese-' + m.id, subject: 'kicsiknek', topic: 'mese-' + m.id, sn: '🧸 Kicsiknek', tn: '📖 ' + m.title,
-        score: score, correct: run.good, total: run.asked, stars: stars, ms: Date.now() - run.t0, label: '📖 Felfedező mese – ' + m.title, href: '#/mesek/' + m.id });
+      if (S.classEvent) S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'mese-' + m.id, subject: 'kicsiknek', topic: 'mese-' + m.id, sn: S.t('🧸 Kicsiknek'), tn: '📖 ' + m.title,
+        score: score, correct: run.good, total: run.asked, stars: stars, ms: Date.now() - run.t0, label: S.t('📖 Felfedező mese – ') + m.title, href: '#/mesek/' + m.id });
       var uni = S.level === 'egyetem', next = (S.MESEK || []).filter(function (z) { return z.id !== m.id && !(all[z.id] && all[z.id].n); })[0];
-      root.innerHTML = '<article class="mk-end card"><div class="mk-sticker-big" id="mk-stk"><i>' + m.sticker + '</i><small>' + esc(m.stickerName) + (first ? ' – új matrica!' : '') + '</small></div>' +
+      root.innerHTML = '<article class="mk-end card"><div class="mk-sticker-big" id="mk-stk"><i>' + m.sticker + '</i><small>' + esc(m.stickerName) + (first ? S.t(' – új matrica!') : '') + '</small></div>' +
         '<div class="kk-bigstars">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= stars ? 'on' : '') + '" style="animation-delay:' + (k * 220) + 'ms">★</span>'; }).join('') + '</div>' +
-        '<h2>Végigolvastad: ' + esc(m.title) + '!</h2><p class="kk-endpts"><b>' + fmt(score) + '</b> pont</p>' +
-        '<p class="muted">' + run.good + ' jó válasz ' + run.asked + ' kérdésből · ' + count() + ' jelenet' + (rec && !first ? ' · 🏆 Új rekord!' : '') + '</p>' +
-        '<section class="mk-learn"><h3>🎓 Mit tanultál?</h3><ul>' + m.learn.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
-        (ttsOk ? '<button type="button" class="btn" id="mk-lsay">🔊 Olvasd fel</button>' : '') + '</section>' +
-        (m.more ? '<details class="mk-more"' + (uni ? ' open' : '') + '><summary>👪 Szülőknek, nagyobbaknak – egy kicsit részletesebben</summary><p>' + esc(m.more) + '</p></details>' : '') +
-        '<p class="kk-endbtns"><button type="button" class="btn kk-big" id="mk-again">🔁 Újra, másik úton</button> ' + (next ? '<a class="btn primary kk-big" href="#/mesek/' + next.id + '">' + next.icon + ' Következő mese</a> ' : '') +
+        S.t('<h2>Végigolvastad: ') + esc(m.title) + '!</h2><p class="kk-endpts"><b>' + fmt(score) + S.t('</b> pont</p>') +
+        '<p class="muted">' + run.good + S.t(' jó válasz ') + run.asked + S.t(' kérdésből · ') + count() + S.t(' jelenet') + (rec && !first ? S.t(' · 🏆 Új rekord!') : '') + '</p>' +
+        S.t('<section class="mk-learn"><h3>🎓 Mit tanultál?</h3><ul>') + m.learn.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul>' +
+        (ttsOk ? S.t('<button type="button" class="btn" id="mk-lsay">🔊 Olvasd fel</button>') : '') + '</section>' +
+        (m.more ? '<details class="mk-more"' + (uni ? ' open' : '') + S.t('><summary>👪 Szülőknek, nagyobbaknak – egy kicsit részletesebben</summary><p>') + esc(m.more) + '</p></details>' : '') +
+        S.t('<p class="kk-endbtns"><button type="button" class="btn kk-big" id="mk-again">🔁 Újra, másik úton</button> ') + (next ? '<a class="btn primary kk-big" href="#/mesek/' + next.id + '">' + next.icon + S.t(' Következő mese</a> ') : '') +
         '<a class="btn kk-big" href="#/mesek">📚 Mesepolc</a></p></article>';
       setTimeout(function () { if (alive()) burst(root.querySelector('#mk-stk')); }, 300);
-      var ls = root.querySelector('#mk-lsay'); if (ls) ls.addEventListener('click', function () { speak('Mit tanultál? ' + m.learn.map(plain).join(' ')); });
+      var ls = root.querySelector('#mk-lsay'); if (ls) ls.addEventListener('click', function () { speak(S.t('Mit tanultál? ') + m.learn.map(plain).join(' ')); });
       root.querySelector('#mk-again').addEventListener('click', function () { run = { cur: m.start, hist: [], asked: 0, good: 0, seen: {}, answered: {}, t0: Date.now() }; show(m.start); });
-      if (autoRead()) speak('Ügyes vagy! Végigolvastad a mesét, és ' + score + ' pontot szereztél.');
+      if (autoRead()) speak(S.t('Ügyes vagy! Végigolvastad a mesét, és ') + score + S.t(' pontot szereztél.'));
       window.scrollTo(0, 0);
     }
     show(m.start);
   }
 
-  S.addRoute('mesek', { title: 'Felfedező mesék', nav: '', page: function (main, rest) {
+  S.addRoute('mesek', { title: S.t('Felfedező mesék'), nav: '', page: function (main, rest) {
     hush();
     var id = rest && rest[0];
     if (!id) { pageHub(main); return; }

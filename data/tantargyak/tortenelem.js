@@ -2,6 +2,7 @@
 STUDIE.addSubject({
   id: 'tortenelem',
   stage: 'kozep',
+  region: 'HU', /* 🌍 magyar-specifikus tartalom: más nyelven „Hungary-specific” jelzést kap, nem fordítjuk */
   title: 'Történelem',
   icon: '🏛️',
   color: '#b7791f',

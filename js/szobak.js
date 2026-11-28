@@ -27,7 +27,7 @@
   var LIB = 'js/vendor/supabase.js', HOME = 'https://mitudi.hu/';
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* nincs 0/O és 1/I */
   var REVEAL = 3000, LEAD = 3000, MAXP = 50, POLL = 3000, EXPIRE = 24 * 3600 * 1000;
-  var OFFLINE = 'Az online szobákhoz internet kell – nyisd meg a https://mitudi.hu oldalon.';
+  var OFFLINE = S.t('Az online szobákhoz internet kell – nyisd meg a https://mitudi.hu oldalon.');
   var sb = null, libState = 0, libWait = [], uid = null, cleanup = null;
   var skew = +S.store.get('szoba.skew', 0) || 0;
 
@@ -77,11 +77,11 @@
   };
   function errText(e) {
     var m = String((e && (e.message || e.error_description || e.code)) || e || '');
-    if (navigator.onLine === false || /failed to fetch|network|load failed|fetch/i.test(m)) return 'Nem érem el a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra.';
-    if (/anonymous/i.test(m)) return 'A névtelen belépés most nem elérhető a szerveren. Próbáld újra később.';
-    if (/rate limit|too many|429/i.test(m)) return 'Túl sok próbálkozás rövid idő alatt – várj egy kicsit, és próbáld újra.';
-    if (/row-level security|permission|42501/i.test(m)) return 'Ehhez nincs jogosultságod ebben a szobában.';
-    return 'Hiba történt: ' + m;
+    if (navigator.onLine === false || /failed to fetch|network|load failed|fetch/i.test(m)) return S.t('Nem érem el a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra.');
+    if (/anonymous/i.test(m)) return S.t('A névtelen belépés most nem elérhető a szerveren. Próbáld újra később.');
+    if (/rate limit|too many|429/i.test(m)) return S.t('Túl sok próbálkozás rövid idő alatt – várj egy kicsit, és próbáld újra.');
+    if (/row-level security|permission|42501/i.test(m)) return S.t('Ehhez nincs jogosultságod ebben a szobában.');
+    return S.t('Hiba történt: ') + m;
   }
   function now() { return Date.now() + skew; }
   function setSkew(iso, t0, t1) {
@@ -118,7 +118,7 @@
   }
   function inviteUrl(code) { return baseUrl() + '#/szoba/' + code; }
   function copyText(text, inp, btn) {
-    function ok() { if (btn) { btn.textContent = '✓ Másolva'; setTimeout(function () { btn.textContent = '🔗 Meghívó link másolása'; }, 1800); } }
+    function ok() { if (btn) { btn.textContent = S.t('✓ Másolva'); setTimeout(function () { btn.textContent = S.t('🔗 Meghívó link másolása'); }, 1800); } }
     function legacy() { if (inp) { inp.select(); try { document.execCommand('copy'); } catch (e) { /* nincs vágólap */ } } ok(); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
   }
@@ -130,11 +130,11 @@
   function topicKey(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(0, i) : ''; }
   function topicLabel(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(i + 1) : (t || '🎲 Vegyes'); }
   function crumbs(last) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (last ? '<a href="#/szoba">Online párbajszoba</a><span>›</span><span>' + esc(last) + '</span>' : '<span>Online párbajszoba</span>') + '</nav>';
+    return '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span>' + (last ? '<a href="#/szoba">' + S.t('Online párbajszoba') + '</a><span>›</span><span>' + esc(last) + '</span>' : '<span>' + S.t('Online párbajszoba') + '</span>') + '</nav>';
   }
   function offlineCard() {
-    return '<div class="card pad szb-warn"><p><b>📡 ' + esc(OFFLINE) + '</b></p><p class="muted">Internet nélkül is játszhatsz: a <a href="#/parbaj">⚔️ Párbaj</a> egy eszközön, két játékossal működik.</p>' +
-      '<p><a class="btn primary" href="' + HOME + '#/szoba">🌐 mitudi.hu megnyitása</a></p></div>';
+    return '<div class="card pad szb-warn"><p><b>📡 ' + esc(OFFLINE) + '</b></p><p class="muted">' + S.t('Internet nélkül is játszhatsz: a') + ' <a href="#/parbaj">' + S.t('⚔️ Párbaj') + '</a> ' + S.t('egy eszközön, két játékossal működik.') + '</p>' +
+      '<p><a class="btn primary" href="' + HOME + '#/szoba">' + S.t('🌐 mitudi.hu megnyitása') + '</a></p></div>';
   }
 
   /* ---------- kérdések a tesztközpont bankjából ---------- */
@@ -162,33 +162,33 @@
   }
   function makeQuestions(key, n) { return S.shuffle(poolFor(key)).slice(0, n).map(mcQuestion); }
   /* 🔥 Dühöngő: vegyes körök (js/duhongo.js) – a kérdés „y” mezője a játékfajta; „sec” a kör gondolkodási ideje */
-  var DH = 'Dühöngő';
+  var DH = S.t('Dühöngő');
   function makeMix(key, n, types, sec) { return S.duhongo.make({ pool: poolFor(key), n: n, types: types, mcq: mcQuestion, seconds: sec }); }
   function isMixQ(Q) { return Array.isArray(Q) && Q.some(function (x) { return x && x.y; }); }
   function typesIn(Q) { var o = []; (Q || []).forEach(function (x) { var y = (x && x.y) || 'mc'; if (o.indexOf(y) < 0) o.push(y); }); return o; }
   function labelFor(key) {
-    var k = parseKey(key || ''); if (!k.g) return '🎲 Vegyes – az egész tananyagból';
+    var k = parseKey(key || ''); if (!k.g) return S.t('🎲 Vegyes – az egész tananyagból');
     var g = S.testGroups().filter(function (x) { return x.id === k.g; })[0]; if (!g) return '🎲 Vegyes';
     var t = k.t && g.topics.filter(function (x) { return x.id === k.t; })[0];
     return (g.icon ? g.icon + ' ' : '') + g.title + (t ? ' – ' + t.title : '');
   }
   function topicSelect(cur) {
-    return '<select id="szb-topic"><option value="">🎲 Vegyes – az egész tananyagból</option>' + S.testGroups().map(function (g) {
+    return '<select id="szb-topic"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.testGroups().map(function (g) {
       var gl = (g.icon ? g.icon + ' ' : '') + g.title;
-      return '<optgroup label="' + esc(gl + (g.kind ? ' · ' + g.kind : '')) + '"><option value="g:' + esc(g.id) + '"' + ('g:' + g.id === cur ? ' selected' : '') + '>' + esc(gl) + ' – minden téma</option>' +
+      return '<optgroup label="' + esc(gl + (g.kind ? ' · ' + g.kind : '')) + '"><option value="g:' + esc(g.id) + '"' + ('g:' + g.id === cur ? ' selected' : '') + '>' + esc(gl) + S.t(' – minden téma</option>') +
         g.topics.map(function (t) { var v = 't:' + g.id + '/' + t.id; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(g.title + ' – ' + t.title) + '</option>'; }).join('') + '</optgroup>';
     }).join('') + '</select>';
   }
 
   /* ---------- szoba létrehozása, belépés ---------- */
-  var SQLMSG = 'Az online szobák adatbázisa frissítésre vár (supabase/szobak-2.sql) – kérjük, próbáld újra később.';
+  var SQLMSG = S.t('Az online szobák adatbázisa frissítésre vár (supabase/szobak-2.sql) – kérjük, próbáld újra később.');
   function needsSql(e) { return e && (e.code === 'PGRST204' || e.code === '42703' || /after_first|answers|schema cache/i.test(e.message || '')); }
   function createRoom(cfg) {
     if (cfg.d == null) { var dm = document.getElementById('szb-mode'); cfg.d = !!(dm && dm.value === 'd'); cfg.ty = cfg.ty || (dm ? modeTypes(dm.closest('div,form,section') || document) : null); } /* az Osztályterem párbajgombja: S.szoba.modeField() */
     if (cfg.d && !S.duhongo) cfg.d = false;
     var qs = cfg.d ? makeMix(cfg.k, cfg.n, cfg.ty, cfg.s) : makeQuestions(cfg.k, cfg.n);
-    if (qs.length < 3) return Promise.reject({ message: 'Ehhez a témához túl kevés a kérdés – válassz bővebb témát.' });
-    var topic = (cfg.k + '|' + (cfg.d ? '🔥 ' + DH + ' · ' : '') + labelFor(cfg.k)).slice(0, 200), title = (cfg.nick + ' szobája').slice(0, 80);
+    if (qs.length < 3) return Promise.reject({ message: S.t('Ehhez a témához túl kevés a kérdés – válassz bővebb témát.') });
+    var topic = (cfg.k + '|' + (cfg.d ? '🔥 ' + DH + ' · ' : '') + labelFor(cfg.k)).slice(0, 200), title = (cfg.nick + S.t(' szobája')).slice(0, 80);
     function attempt(n) {
       var code = genCode(), t0 = Date.now();
       return sb.from('rooms').insert({ code: code, title: title, topic: topic, questions: qs, seconds: cfg.s, after_first: cfg.x }).select('code,created_at').single().then(function (r) {
@@ -215,10 +215,10 @@
   function modeField(cur, ty) {
     if (!S.duhongo) return '';
     var D = S.duhongo, on = Array.isArray(ty) && ty.length ? ty : D.ORDER;
-    return '<div class="szbd-mode"><label class="szb-f"><span>Játékmód</span><select id="szb-mode"><option value="">📝 Klasszikus kvíz (feleletválasztós)</option><option value="d"' + (cur === 'd' ? ' selected' : '') + '>🔥 Dühöngő (vegyes játékfajták)</option></select></label>' +
-      '<fieldset class="szbd-types"' + (cur === 'd' ? '' : ' hidden') + '><legend>Játékfajták a Dühöngőben</legend><div class="szbd-tcs">' + D.ORDER.map(function (t) {
+    return '<div class="szbd-mode"><label class="szb-f"><span>' + S.t('Játékmód') + '</span><select id="szb-mode"><option value="">' + S.t('📝 Klasszikus kvíz (feleletválasztós)') + '</option><option value="d"' + (cur === 'd' ? ' selected' : '') + '>' + S.t('🔥 Dühöngő (vegyes játékfajták)') + '</option></select></label>' +
+      '<fieldset class="szbd-types"' + (cur === 'd' ? '' : ' hidden') + '><legend>' + S.t('Játékfajták a Dühöngőben') + '</legend><div class="szbd-tcs">' + D.ORDER.map(function (t) {
         return '<label class="szbd-tc"><input type="checkbox" value="' + t + '"' + (on.indexOf(t) >= 0 ? ' checked' : '') + '> ' + D.TYPES[t].ico + ' ' + esc(D.TYPES[t].t) + '</label>';
-      }).join('') + '</div><small class="muted">A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.</small></fieldset></div>';
+      }).join('') + '</div><small class="muted">' + S.t('A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.') + '</small></fieldset></div>';
   }
   function modeTypes(root) { return [].slice.call(root.querySelectorAll('.szbd-types input:checked')).map(function (i) { return i.value; }); }
   function bindMode(root) {
@@ -234,32 +234,32 @@
   function hub(main) {
     var st = S.store.get('szoba.beall2', { k: '', n: 10, s: 60, x: 20 }), nick = S.store.get('szoba.nick', '');
     var list = S.store.get('szoba.lista', []);
-    main.innerHTML = crumbs() + '<h1>🌐 Online párbajszoba</h1><p class="lead">Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben – mindenki a saját telefonján vagy gépén.</p>' +
+    main.innerHTML = crumbs() + '<h1>' + S.t('🌐 Online párbajszoba') + '</h1><p class="lead">' + S.t('Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben – mindenki a saját telefonján vagy gépén.') + '</p>' +
       (online() ? '<div class="szb-hub">' +
-        '<div class="card pad szb-new"><h2>➕ Szoba létrehozása</h2>' +
-          '<label class="szb-f"><span>Beceneved</span><input id="szb-nick" maxlength="20" autocomplete="nickname" placeholder="pl. Villám" value="' + esc(nick) + '"></label>' +
+        '<div class="card pad szb-new"><h2>' + S.t('➕ Szoba létrehozása') + '</h2>' +
+          '<label class="szb-f"><span>Beceneved</span><input id="szb-nick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nick) + '"></label>' +
           modeField(st.d ? 'd' : '', st.ty) +
-          '<label class="szb-f"><span>Téma <small class="muted szbd-only">(a feleletválasztós és az igaz/hamis körökhöz)</small></span>' + topicSelect(st.k) + '</label>' +
-          '<div class="szb-two"><label class="szb-f"><span>Kérdések / körök száma</span><select id="szb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-          '<label class="szb-f"><span>Gondolkodási idő</span><select id="szb-s">' + [15, 30, 45, 60, 90, 120].map(function (n) { return '<option value="' + n + '"' + (n === st.s ? ' selected' : '') + '>' + n + ' mp / kérdés</option>'; }).join('') + '</select></label></div>' +
-          '<label class="szb-f"><span>Ha valaki már válaszolt, a többieknek marad</span><select id="szb-x">' + [5, 10, 20, 30, 0].map(function (n) { return '<option value="' + n + '"' + (n === st.x ? ' selected' : '') + '>' + (n ? 'legfeljebb ' + n + ' mp' : 'ki – mindenki a teljes időt kapja') + '</option>'; }).join('') + '</select></label>' +
-          '<p><button type="button" class="btn primary" id="szb-create">🌐 Szoba létrehozása</button></p><p class="szb-msg" id="szb-cmsg" role="alert"></p></div>' +
-        '<div class="card pad szb-join"><h2>🔑 Belépés kóddal</h2><p class="muted">Kaptál egy 5 jegyű kódot? Írd be ide.</p>' +
-          '<label class="szb-f"><span>Szobakód</span><input id="szb-code" class="szb-codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MPX"></label>' +
-          '<p><button type="button" class="btn primary" id="szb-go">▶ Belépés</button></p><p class="szb-msg" id="szb-jmsg" role="alert"></p></div>' +
+          '<label class="szb-f"><span>' + S.t('Téma') + ' <small class="muted szbd-only">' + S.t('(a feleletválasztós és az igaz/hamis körökhöz)') + '</small></span>' + topicSelect(st.k) + '</label>' +
+          '<div class="szb-two"><label class="szb-f"><span>' + S.t('Kérdések / körök száma') + '</span><select id="szb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+          '<label class="szb-f"><span>' + S.t('Gondolkodási idő') + '</span><select id="szb-s">' + [15, 30, 45, 60, 90, 120].map(function (n) { return '<option value="' + n + '"' + (n === st.s ? ' selected' : '') + '>' + n + S.t(' mp / kérdés</option>'); }).join('') + '</select></label></div>' +
+          '<label class="szb-f"><span>' + S.t('Ha valaki már válaszolt, a többieknek marad') + '</span><select id="szb-x">' + [5, 10, 20, 30, 0].map(function (n) { return '<option value="' + n + '"' + (n === st.x ? ' selected' : '') + '>' + (n ? 'legfeljebb ' + n + ' mp' : S.t('ki – mindenki a teljes időt kapja')) + '</option>'; }).join('') + '</select></label>' +
+          '<p><button type="button" class="btn primary" id="szb-create">' + S.t('🌐 Szoba létrehozása') + '</button></p><p class="szb-msg" id="szb-cmsg" role="alert"></p></div>' +
+        '<div class="card pad szb-join"><h2>' + S.t('🔑 Belépés kóddal') + '</h2><p class="muted">' + S.t('Kaptál egy 5 jegyű kódot? Írd be ide.') + '</p>' +
+          '<label class="szb-f"><span>' + S.t('Szobakód') + '</span><input id="szb-code" class="szb-codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MPX"></label>' +
+          '<p><button type="button" class="btn primary" id="szb-go">' + S.t('▶ Belépés') + '</button></p><p class="szb-msg" id="szb-jmsg" role="alert"></p></div>' +
         '</div>' : offlineCard()) +
-      '<p class="muted szb-privacy">🔒 Csak a becenevedet és a pontszámodat tároljuk, a szobakóddal bárki megnézheti a szobát. Ne add meg a valódi teljes nevedet.</p>' +
-      '<div class="card pad szb-mine"><h2>🗂 Szobáim</h2>' + (list.length ? '<ul class="szb-list">' + list.map(function (x) {
-        return '<li><a href="#/szoba/' + esc(x.c) + '"><b class="szb-mono">' + esc(x.c) + '</b> <span>' + esc(x.t || '') + '</span></a> <small class="muted">' + (x.h ? '👑 gazda · ' : '') + new Date(x.d).toLocaleDateString('hu-HU') + '</small> <i class="szb-st" data-c="' + esc(x.c) + '"></i></li>';
-      }).join('') + '</ul>' : '<p class="muted">Még nincs szobád. Hozz létre egyet, vagy lépj be egy kóddal!</p>') + '</div>' +
-      '<p class="muted">Egy eszközön, internet nélkül: <a href="#/parbaj">⚔️ Párbaj</a>.</p>';
+      '<p class="muted szb-privacy">' + S.t('🔒 Csak a becenevedet és a pontszámodat tároljuk, a szobakóddal bárki megnézheti a szobát. Ne add meg a valódi teljes nevedet.') + '</p>' +
+      '<div class="card pad szb-mine"><h2>' + S.t('🗂 Szobáim') + '</h2>' + (list.length ? '<ul class="szb-list">' + list.map(function (x) {
+        return '<li><a href="#/szoba/' + esc(x.c) + '"><b class="szb-mono">' + esc(x.c) + '</b> <span>' + esc(x.t || '') + '</span></a> <small class="muted">' + (x.h ? '👑 gazda · ' : '') + new Date(x.d).toLocaleDateString(S.locale || 'hu-HU') + '</small> <i class="szb-st" data-c="' + esc(x.c) + '"></i></li>';
+      }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nincs szobád. Hozz létre egyet, vagy lépj be egy kóddal!') + '</p>') + '</div>' +
+      '<p class="muted">' + S.t('Egy eszközön, internet nélkül:') + ' <a href="#/parbaj">' + S.t('⚔️ Párbaj') + '</a>.</p>';
     if (!online()) return;
-    S.searchableSelect(main.querySelector('#szb-topic'), '🔎 Keresd a tantárgyat vagy a témát (pl. tört, Ohm, IFRS)…');
+    S.searchableSelect(main.querySelector('#szb-topic'), S.t('🔎 Keresd a tantárgyat vagy a témát (pl. tört, Ohm, IFRS)…'));
     var code = main.querySelector('#szb-code');
     code.addEventListener('input', function () { var p = code.selectionStart; code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); try { code.setSelectionRange(p, p); } catch (e) { /* nem baj */ } });
     function goCode() {
       var c = code.value.trim().toUpperCase(), m = main.querySelector('#szb-jmsg');
-      if (!/^[A-Z0-9]{4,8}$/.test(c)) { m.textContent = 'A szobakód 4–8 betű vagy szám (pl. K7MPX).'; code.focus(); return; }
+      if (!/^[A-Z0-9]{4,8}$/.test(c)) { m.textContent = S.t('A szobakód 4–8 betű vagy szám (pl. K7MPX).'); code.focus(); return; }
       location.hash = '#/szoba/' + c;
     }
     main.querySelector('#szb-go').addEventListener('click', goCode);
@@ -270,9 +270,9 @@
       ni.value = nk; S.store.set('szoba.nick', nk);
       var cfg = { k: main.querySelector('#szb-topic').value, n: +main.querySelector('#szb-n').value, s: +main.querySelector('#szb-s').value, x: +main.querySelector('#szb-x').value, nick: nk,
         d: !!main.querySelector('#szb-mode') && main.querySelector('#szb-mode').value === 'd', ty: modeTypes(main) };
-      if (cfg.d && !cfg.ty.length) { m.textContent = 'Válassz legalább egy játékfajtát a Dühöngőhöz.'; return; }
+      if (cfg.d && !cfg.ty.length) { m.textContent = S.t('Válassz legalább egy játékfajtát a Dühöngőhöz.'); return; }
       S.store.set('szoba.beall2', { k: cfg.k, n: cfg.n, s: cfg.s, x: cfg.x, d: cfg.d ? 1 : 0, ty: cfg.ty });
-      btn.disabled = true; m.textContent = '⏳ Szoba létrehozása…';
+      btn.disabled = true; m.textContent = S.t('⏳ Szoba létrehozása…');
       loadLib(function (err) {
         if (err) { btn.disabled = false; m.textContent = OFFLINE; return; }
         S.need(function () {
@@ -288,7 +288,7 @@
         if (r.error || !r.data) return;
         var by = {}; r.data.forEach(function (x) { by[x.code] = x.status; });
         main.querySelectorAll('.szb-st').forEach(function (el) {
-          var s = by[el.dataset.c]; el.textContent = s === 'lobby' ? '⏳ várakozik' : s === 'running' ? '▶ folyik' : s === 'finished' ? '🏁 vége' : '✕ nem található';
+          var s = by[el.dataset.c]; el.textContent = s === 'lobby' ? S.t('⏳ várakozik') : s === 'running' ? '▶ folyik' : s === 'finished' ? S.t('🏁 vége') : S.t('✕ nem található');
           el.className = 'szb-st szb-st-' + (s || 'none');
         });
       });
@@ -297,7 +297,7 @@
 
   /* ---------- egy szoba ---------- */
   function roomPage(main, code) {
-    main.innerHTML = crumbs(code) + '<div id="szb-room"><div class="lazy-wait" role="status"><span class="spin"></span> Szoba betöltése…</div></div>';
+    main.innerHTML = crumbs(code) + '<div id="szb-room"><div class="lazy-wait" role="status"><span class="spin"></span> ' + S.t('Szoba betöltése…') + '</div></div>';
     var box = main.querySelector('#szb-room');
     loadLib(function (err) {
       if (err) { box.innerHTML = offlineCard(); return; }
@@ -315,7 +315,10 @@
   /* Egy kör pontjai (mindenki ugyanígy számolja):
    *   feleletválasztós, igaz/hamis: helyes = 500 + legfeljebb 250 gyorsasági bónusz
    *   sorba rendezés, párosítás: hibátlan = 500 + legfeljebb 250 bónusz; részben jó: legfeljebb 400 (sorrend: a jó sorrendű párok aránya, párosítás: a jó párok aránya)
-   *   térkép, számtipp: közelség × 700 (tízesre kerekítve) + 50 a kör legjobbjának (holtversenyben a korábbi beküldés) */
+   *   térkép, számtipp: közelség × 700 (tízesre kerekítve) + 50 a kör legjobbjának (holtversenyben a korábbi beküldés)
+   *   keresd meg a rajzon: eltalált alkatrész = 500 + legfeljebb 250 bónusz; mellé, de a rajz átlójának 8%-án belül:
+   *     legfeljebb 200 (lineárisan csökken a távolsággal) – kis alkatrésznél (pl. AV-csomó) telefonon a hajszálnyi
+   *     tévedés se nullázzon, de a találat mindig sokkal többet érjen; messzebbre bökni 0 pont */
   function roundScores(x, valid, s, T) {
     var y = (x && x.y) || 'mc', out = {}, D = S.duhongo, best = null;
     Object.keys(valid).forEach(function (id) {
@@ -325,6 +328,7 @@
         var e = y === 'map' ? g.km : Math.abs(g.diff);
         if (g.c > 0 && (!best || e < best.e || (e === best.e && +a.t < best.t))) best = { id: id, e: e, t: +a.t };
       } else if (g.ok) p = pts(true, +a.t, s, T);
+      else if (y === 'part') p = Math.round(20 * g.c) * 10;
       else if (y === 'ord') p = Math.round(Math.max(0, 2 * g.c - 1) * 40) * 10;
       else if (y === 'pair') p = Math.round(g.c * 40) * 10;
       else p = 0;
@@ -341,8 +345,8 @@
     var myAns = S.store.get('szoba.a.' + code, []), dirty = 0, pushing = false, retryAt = 0, finishing = false, logged = false, dead = false;
     var sel = null, selQ = -1, TL = null;
     function fail(msg, retry) {
-      box.innerHTML = '<div class="card pad szb-warn"><p><b>' + esc(msg) + '</b></p><p class="row" style="gap:8px;flex-wrap:wrap">' + (retry ? '<button type="button" class="btn primary" id="szb-retry">🔄 Újra</button>' : '') + '<a class="btn" href="#/szoba">🌐 Szobák</a></p></div>';
-      var b = box.querySelector('#szb-retry'); if (b) b.addEventListener('click', function () { box.innerHTML = '<div class="lazy-wait"><span class="spin"></span> Újrapróbálás…</div>'; start(); });
+      box.innerHTML = '<div class="card pad szb-warn"><p><b>' + esc(msg) + '</b></p><p class="row" style="gap:8px;flex-wrap:wrap">' + (retry ? '<button type="button" class="btn primary" id="szb-retry">' + S.t('🔄 Újra') + '</button>' : '') + '<a class="btn" href="#/szoba">' + S.t('🌐 Szobák') + '</a></p></div>';
+      var b = box.querySelector('#szb-retry'); if (b) b.addEventListener('click', function () { box.innerHTML = '<div class="lazy-wait"><span class="spin"></span> ' + S.t('Újrapróbálás…') + '</div>'; start(); });
     }
     function fetchRoom() { return sb.from('rooms').select('*').eq('code', code).maybeSingle(); }
     function fetchPlayers() { return sb.from('players').select('*').eq('room_code', code).order('joined_at', { ascending: true }); }
@@ -362,7 +366,7 @@
       Promise.all([getUid(), fetchRoom(), fetchPlayers()]).then(function (r) {
         if (dead) return;
         if (r[1].error) throw r[1].error;
-        if (!r[1].data) { fail('Nincs ilyen szoba: ' + code + '. Ellenőrizd a kódot (a 0 és az O, az 1 és az I nem fordul elő benne).', false); return; }
+        if (!r[1].data) { fail('Nincs ilyen szoba: ' + code + S.t('. Ellenőrizd a kódot (a 0 és az O, az 1 és az I nem fordul elő benne).'), false); return; }
         room = r[1].data; setPlayers(r[2].data || []);
         if (mine) remember(code, topicLabel(room), room.host_id === uid);
         syncClock();
@@ -484,12 +488,12 @@
     }
     function paintLive() {
       var el = box.querySelector('.szb-live'); if (!el) return;
-      el.textContent = rtOk ? '🟢 Élő kapcsolat' : '🟠 Lekérdezéses mód (3 mp-enként)';
+      el.textContent = rtOk ? S.t('🟢 Élő kapcsolat') : S.t('🟠 Lekérdezéses mód (3 mp-enként)');
       el.className = 'szb-live' + (rtOk ? '' : ' off');
     }
-    function settings() { return room.seconds + ' mp gondolkodás' + (isMixQ(qs()) && qs().some(function (x) { return x.sec > room.seconds; }) ? ' (térkép, sorrend, párosítás: min. 30 mp)' : '') + (room.after_first ? ' · ' + room.after_first + ' mp, ha valaki már válaszolt' : ''); }
+    function settings() { return room.seconds + S.t(' mp gondolkodás') + (isMixQ(qs()) && qs().some(function (x) { return x.sec > room.seconds; }) ? S.t(' (térkép, rajz, sorrend, párosítás: min. 30 mp)') : '') + (room.after_first ? ' · ' + room.after_first + ' mp, ha valaki már válaszolt' : ''); }
     function head(sub) {
-      return '<div class="szb-head"><div><h1>' + esc(room.title || 'Párbajszoba') + '</h1><p class="muted">' + esc(topicLabel(room)) + ' · ' + qs().length + (isMixQ(qs()) ? ' kör · ' : ' kérdés · ') + esc(settings()) + (sub ? ' · ' + sub : '') + '</p></div>' +
+      return '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted">' + esc(topicLabel(room)) + ' · ' + qs().length + (isMixQ(qs()) ? S.t(' kör · ') : S.t(' kérdés · ')) + esc(settings()) + (sub ? ' · ' + sub : '') + '</p></div>' +
         '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span></div></div>';
     }
     function sorted() {
@@ -503,12 +507,12 @@
         var st = '';
         if (v && v.v === 'play' && TL && TL.ph) {
           var done = !!TL.valid[p.id], el2 = TL.elig.indexOf(p) >= 0;
-          st = TL.ph === 'q' ? (done ? '<span class="szb-ps ok" title="Beküldte a válaszát">✅ választott</span>' : el2 || p === mine ? '<span class="szb-ps" title="Még gondolkodik">⏳ gondolkodik</span>' : '') : '';
+          st = TL.ph === 'q' ? (done ? '<span class="szb-ps ok" title="' + S.esc(S.t('Beküldte a válaszát')) + '">' + S.t('✅ választott') + '</span>' : el2 || p === mine ? '<span class="szb-ps" title="' + S.esc(S.t('Még gondolkodik')) + '">' + S.t('⏳ gondolkodik') + '</span>' : '') : '';
         }
         var sc = scoreOf(p);
         return '<li class="' + (p === mine ? 'me' : '') + '"><span class="szb-rk">' + (i + 1) + '.</span><span class="szb-nm">' + esc(p.nick) + st + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span><small class="muted">' + sc.correct + '/' + n + '</small></li>';
       }).join('');
-      if (!players.length) html = '<li class="muted">Még senki sincs itt.</li>';
+      if (!players.length) html = '<li class="muted">' + S.t('Még senki sincs itt.') + '</li>';
       if (html !== lastBoard) { lastBoard = html; el.innerHTML = html; }
       var cnt = box.querySelector('#szb-cnt'); if (cnt) cnt.textContent = players.length;
       var sb2 = box.querySelector('#szb-start'); if (sb2 && !sb2.dataset.busy) sb2.disabled = players.length < 1;
@@ -524,41 +528,41 @@
         if (hint) hint.hidden = !short || !!subOf(mine, TL.q);
       } else {
         var last = TL.q >= TL.n - 1, nx = Math.max(0, TL.end + REVEAL - now());
-        if (l) { l.textContent = last ? '🏁 Mindjárt vége' : '⏭ ' + Math.ceil(nx / 1000) + ' mp'; l.classList.remove('hurry'); }
+        if (l) { l.textContent = last ? S.t('🏁 Mindjárt vége') : '⏭ ' + Math.ceil(nx / 1000) + ' mp'; l.classList.remove('hurry'); }
         if (f) f.style.width = '0%';
       }
     }
 
     /* --- nézetek --- */
     function paint(v) {
-      if (v.v === 'legacy') { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>Ez a szoba a játék egy korábbi változatával készült, ezért nem folytatható.</b> Hozz létre egy újat!</p><p><a class="btn primary" href="#/szoba">🌐 Új szoba</a></p></div>'; return paintLive(); }
+      if (v.v === 'legacy') { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>' + S.t('Ez a szoba a játék egy korábbi változatával készült, ezért nem folytatható.') + '</b> ' + S.t('Hozz létre egy újat!') + '</p><p><a class="btn primary" href="#/szoba">' + S.t('🌐 Új szoba') + '</a></p></div>'; return paintLive(); }
       if (v.v === 'join' || v.v === 'full' || v.v === 'expired') return paintJoin(v.v);
       if (v.v === 'lobby') return paintLobby();
       if (v.v === 'count') {
-        box.innerHTML = head('indul') + '<div class="szb-play"><div class="card pad szb-count"><p>Kezdünk!</p><div id="szb-cd" class="szb-big">3</div><p class="muted">Kattints a válaszra, majd nyomd meg a „✔ Véglegesítem” gombot. Billentyűvel: 1–4 vagy A–D, majd Enter.</p></div>' + side() + '</div>';
+        box.innerHTML = head('indul') + '<div class="szb-play"><div class="card pad szb-count"><p>' + S.t('Kezdünk!') + '</p><div id="szb-cd" class="szb-big">3</div><p class="muted">' + S.t('Kattints a válaszra, majd nyomd meg a „✔ Véglegesítem” gombot. Billentyűvel: 1–4 vagy A–D, majd Enter.') + '</p></div>' + side() + '</div>';
         return paintLive();
       }
       if (v.v === 'play') return paintPlay(v);
       return paintResults();
     }
-    function side() { return '<aside class="card pad szb-side"><h2>🏆 Élő ranglista</h2><ol id="szb-board" class="szb-board"></ol></aside>'; }
+    function side() { return '<aside class="card pad szb-side"><h2>' + S.t('🏆 Élő ranglista') + '</h2><ol id="szb-board" class="szb-board"></ol></aside>'; }
     function paintJoin(kind) {
       var nk = S.store.get('szoba.nick', '');
       var msg = kind === 'full' ? '<p class="szb-msg">🚫 Ez a szoba betelt (legfeljebb ' + MAXP + ' játékos). Kérj új kódot a gazdától, vagy nézd a ranglistát.</p>'
-        : kind === 'expired' ? '<p class="szb-msg">⌛ Ez a szoba lejárt: több mint egy napja nyitották, és nem indult el. Hozz létre egy újat!</p>' : '';
-      box.innerHTML = head(room.status === 'running' ? '▶ a játék már tart' : '⏳ várakozás') + '<div class="szb-play"><div class="card pad szb-joincard">' +
-        (msg || '<h2>👋 Belépés a szobába</h2>' + (room.status === 'running' ? '<p>A játék már elkezdődött – a hátralévő kérdésekre még válaszolhatsz.</p>' : '<p>A gazda még nem indította el a játékot.</p>') +
-          '<label class="szb-f"><span>Beceneved</span><input id="szb-jnick" maxlength="20" autocomplete="nickname" placeholder="pl. Villám" value="' + esc(nk) + '"></label>' +
-          '<p><button type="button" class="btn primary" id="szb-join">▶ Belépek</button></p><p class="szb-msg" id="szb-jm" role="alert"></p>' +
-          '<p class="muted szb-privacy">🔒 Csak a becenevedet és a pontszámodat tároljuk. Ne add meg a valódi teljes nevedet.</p>') +
-        '<p><a href="#/szoba">← Vissza a szobákhoz</a></p></div>' + side() + '</div>';
+        : kind === 'expired' ? '<p class="szb-msg">' + S.t('⌛ Ez a szoba lejárt: több mint egy napja nyitották, és nem indult el. Hozz létre egy újat!') + '</p>' : '';
+      box.innerHTML = head(room.status === 'running' ? S.t('▶ a játék már tart') : S.t('⏳ várakozás')) + '<div class="szb-play"><div class="card pad szb-joincard">' +
+        (msg || '<h2>' + S.t('👋 Belépés a szobába') + '</h2>' + (room.status === 'running' ? '<p>' + S.t('A játék már elkezdődött – a hátralévő kérdésekre még válaszolhatsz.') + '</p>' : '<p>' + S.t('A gazda még nem indította el a játékot.') + '</p>') +
+          '<label class="szb-f"><span>Beceneved</span><input id="szb-jnick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nk) + '"></label>' +
+          '<p><button type="button" class="btn primary" id="szb-join">' + S.t('▶ Belépek') + '</button></p><p class="szb-msg" id="szb-jm" role="alert"></p>' +
+          '<p class="muted szb-privacy">' + S.t('🔒 Csak a becenevedet és a pontszámodat tároljuk. Ne add meg a valódi teljes nevedet.') + '</p>') +
+        '<p><a href="#/szoba">' + S.t('← Vissza a szobákhoz') + '</a></p></div>' + side() + '</div>';
       paintLive();
       var b = box.querySelector('#szb-join'); if (!b) return;
       var inp = box.querySelector('#szb-jnick');
       function go() {
         var n2 = cleanNick(inp.value), m = box.querySelector('#szb-jm');
         if (!n2) { m.textContent = 'Adj meg egy becenevet (legfeljebb 20 karakter).'; inp.focus(); return; }
-        inp.value = n2; S.store.set('szoba.nick', n2); b.disabled = true; m.textContent = '⏳ Belépés…';
+        inp.value = n2; S.store.set('szoba.nick', n2); b.disabled = true; m.textContent = S.t('⏳ Belépés…');
         joinRoom(code, n2).then(function (row) {
           if (dead) return;
           remember(code, topicLabel(room), false); merge(row); lastKey = ''; tick();
@@ -569,32 +573,33 @@
     }
     function shareBlock() {
       var url = inviteUrl(code), svg = S.qrSvg ? S.qrSvg(url) : null;
-      return '<div class="szb-share"><div><p class="muted">Szobakód</p><div class="szb-code szb-mono">' + esc(code) + '</div>' +
-        '<input readonly id="szb-url" class="szb-url" value="' + esc(url) + '" aria-label="Meghívó link">' +
-        '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="szb-copy">🔗 Meghívó link másolása</button>' + (navigator.share ? '<button type="button" class="btn" id="szb-wshare">📤 Megosztás</button>' : '') + '</p></div>' +
-        (svg ? '<div class="szb-qr" title="Olvasd be a telefonod kamerájával">' + svg + '<small class="muted">📷 Olvasd be a kamerával</small></div>' : '') + '</div>';
+      return '<div class="szb-share"><div><p class="muted">' + S.t('Szobakód') + '</p><div class="szb-code szb-mono">' + esc(code) + '</div>' +
+        '<input readonly id="szb-url" class="szb-url" value="' + esc(url) + '" aria-label="' + S.esc(S.t('Meghívó link')) + '">' +
+        '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="szb-copy">' + S.t('🔗 Meghívó link másolása') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="szb-wshare">' + S.t('📤 Megosztás') + '</button>' : '') + '</p></div>' +
+        (svg ? '<div class="szb-qr" title="' + S.esc(S.t('Olvasd be a telefonod kamerájával')) + '">' + svg + '<small class="muted">' + S.t('📷 Olvasd be a kamerával') + '</small></div>' : '') + '</div>';
     }
     function bindShare() {
       var url = inviteUrl(code), cp = box.querySelector('#szb-copy'), sh = box.querySelector('#szb-wshare');
       if (cp) cp.addEventListener('click', function () { copyText(url, box.querySelector('#szb-url'), cp); });
-      if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Párbajszoba – ' + code, text: 'Gyere, versenyezzünk! Szobakód: ' + code, url: url }).catch(function () {}); });
+      if (sh) sh.addEventListener('click', function () { navigator.share({ title: S.t('Párbajszoba – ') + code, text: S.t('Gyere, versenyezzünk! Szobakód: ') + code, url: url }).catch(function () {}); });
     }
     function mixRules() {
       var D = S.duhongo, ty = typesIn(qs()), R = {
-        mc: 'helyes válasz <b>500</b> + legfeljebb <b>250</b> gyorsasági bónusz', tf: 'ugyanígy: <b>500 + 250</b>',
-        map: 'bökj a térképre – a közelség legfeljebb <b>700</b> pont, a kör legjobbja <b>+50</b> (egyenlő távolságnál a gyorsabb)',
-        num: 'aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>700</b>, a legjobb <b>+50</b>',
-        ord: 'hibátlan sorrend <b>500 + 250</b>, részben jó legfeljebb <b>400</b>', pair: 'minden pár jó: <b>500 + 250</b>, részben jó legfeljebb <b>400</b>' };
-      return '<div class="szb-rules szbd-rules"><p><b>🔥 Dühöngő</b> – ' + qs().length + ' kör, vegyes játékfajtákkal. Minden körben: kijelölés, majd „✔ Véglegesítem”.</p><ul>' +
+        mc: S.t('helyes válasz <b>500</b> + legfeljebb <b>250</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>500 + 250</b>'),
+        map: S.t('bökj a térképre – a közelség legfeljebb <b>700</b> ') + S.t('pont, a kör legjobbja') + S.t(' <b>+50</b> (egyenlő távolságnál a gyorsabb)'),
+        num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>700</b>') + S.t(', a legjobb') + ' <b>+50</b>',
+        ord: S.t('hibátlan sorrend <b>500 + 250</b>') + S.t(', részben jó legfeljebb') + ' <b>400</b>', pair: S.t('minden pár jó: <b>500 + 250</b>') + S.t(', részben jó legfeljebb') + ' <b>400</b>',
+        part: S.t('bökj a rajzon a megnevezett alkatrészre: talált <b>500 + 250</b>, mellé, de közel legfeljebb <b>200</b>') };
+      return '<div class="szb-rules szbd-rules"><p><b>' + S.t('🔥 Dühöngő') + '</b> – ' + qs().length + S.t(' kör, vegyes játékfajtákkal. Minden körben: kijelölés, majd „✔ Véglegesítem”.</p><ul>') +
         ty.map(function (t) { return '<li>' + (D ? D.TYPES[t].ico + ' <b>' + esc(D.TYPES[t].t) + '</b>' : t) + ': ' + R[t] + '</li>'; }).join('') + '</ul><p class="muted">';
     }
     function paintLobby() {
-      box.innerHTML = head('⏳ várakozás') + '<div class="card pad szb-lobby">' + shareBlock() +
-        '<h2>👥 Játékosok (<span id="szb-cnt">' + players.length + '</span>)</h2><ul id="szb-board" class="szb-pls"></ul>' +
-        (isMixQ(qs()) ? mixRules() : '<p class="muted szb-rules">📏 Szabályok: kattints a válaszra, majd „✔ Véglegesítem”. Helyes válasz: <b>500 pont</b> + legfeljebb <b>250</b> gyorsasági bónusz. ') +
-          (room.after_first ? 'Amint valaki véglegesít, a többieknek legfeljebb <b>' + room.after_first + ' mp</b> marad.' : '') + '</p>' + (isMixQ(qs()) ? '</div>' : '') +
-        (isHost() ? '<p><button type="button" class="btn primary szb-startbtn" id="szb-start">▶ Indítás</button></p><p class="muted">Indíthatsz egyedül is – aki később érkezik, a hátralévő kérdésekre még beszállhat.</p><p class="szb-msg" id="szb-sm" role="alert"></p>'
-          : '<p class="szb-wait">⏳ Várakozás a gazdára…</p>') + '</div>';
+      box.innerHTML = head(S.t('⏳ várakozás')) + '<div class="card pad szb-lobby">' + shareBlock() +
+        '<h2>' + S.t('👥 Játékosok (') + '<span id="szb-cnt">' + players.length + '</span>)</h2><ul id="szb-board" class="szb-pls"></ul>' +
+        (isMixQ(qs()) ? mixRules() : '<p class="muted szb-rules">' + S.t('📏 Szabályok: kattints a válaszra, majd „✔ Véglegesítem”. Helyes válasz:') + S.t(' <b>500 pont</b> + legfeljebb <b>250</b> gyorsasági bónusz. ')) +
+          (room.after_first ? S.t('Amint valaki véglegesít, a többieknek legfeljebb <b>') + room.after_first + ' mp</b> marad.' : '') + '</p>' + (isMixQ(qs()) ? '</div>' : '') +
+        (isHost() ? '<p><button type="button" class="btn primary szb-startbtn" id="szb-start">' + S.t('▶ Indítás') + '</button></p><p class="muted">' + S.t('Indíthatsz egyedül is – aki később érkezik, a hátralévő kérdésekre még beszállhat.') + '</p><p class="szb-msg" id="szb-sm" role="alert"></p>'
+          : '<p class="szb-wait">' + S.t('⏳ Várakozás a gazdára…') + '</p>') + '</div>';
       paintLive(); bindShare();
       var b = box.querySelector('#szb-start');
       if (b) b.addEventListener('click', function () {
@@ -618,6 +623,7 @@
       if (y === 'ord') return sel.length === x.o.length;
       if (y === 'pair') return sel.length === x.l.length && sel.every(function (j) { return j >= 0; });
       if (y === 'num') return isFinite(sel);
+      if (y === 'part') return typeof sel === 'object' && sel.u != null;
       return true;
     }
     function setFinal() { var f = box.querySelector('#szb-final'), x = TL && qs()[TL.q]; if (f && x) f.disabled = !selReady(x); }
@@ -647,7 +653,7 @@
     function nf(v) { return S.duhongo ? S.duhongo.fmtN(v) : String(v); }
     function kmTxt(km) { return !isFinite(km) ? '—' : km < 10 ? S.fmt(km, 1) + ' km' : nf(km) + ' km'; }
     function numTxt(x, v) { return x.ev ? (v < 0 ? 'Kr. e. ' + nf(-v) : String(Math.round(v))) : nf(v) + (x.u ? ' ' + x.u : ''); }
-    function diffTxt(x, d) { if (!d) return 'pontos!'; return x.ev ? (Math.abs(d) + ' év ' + (d > 0 ? 'később' : 'korábban')) : (d > 0 ? '+' : '−') + S.fmt(Math.abs(d) / Math.max(1, Math.abs(x.a)) * 100, Math.abs(d) / Math.abs(x.a) < 0.1 ? 1 : 0) + '%'; }
+    function diffTxt(x, d) { if (!d) return 'pontos!'; return x.ev ? (Math.abs(d) + S.t(' év ') + (d > 0 ? S.t('később') : S.t('korábban'))) : (d > 0 ? '+' : '−') + S.fmt(Math.abs(d) / Math.max(1, Math.abs(x.a)) * 100, Math.abs(d) / Math.abs(x.a) < 0.1 ? 1 : 0) + '%'; }
     function parseNum(s) {
       s = String(s || '').replace(/[\s ]/g, '').replace(',', '.').replace(/^[−–]/, '-');
       if (!/^-?\d+(\.\d+)?$/.test(s)) return NaN;
@@ -657,25 +663,31 @@
     function bodyHtml(x, chosen, locked, rev) {
       var y = qy(x);
       if (y === 'mc' || y === 'tf') {
-        return (y === 'tf' ? '<p class="szbd-st"><span class="muted">Az állítás:</span> ' + S.inline(x.st) + '</p>' : '') +
-          '<div class="szb-opts' + (y === 'tf' ? ' szbd-tf' : '') + '" role="group" aria-label="Válaszlehetőségek">' + x.o.map(function (o, k) {
+        return (y === 'tf' ? '<p class="szbd-st"><span class="muted">' + S.t('Az állítás:') + '</span> ' + S.inline(x.st) + '</p>' : '') +
+          '<div class="szb-opts' + (y === 'tf' ? ' szbd-tf' : '') + '" role="group" aria-label="' + S.esc(S.t('Válaszlehetőségek')) + '">' + x.o.map(function (o, k) {
             var cls = rev ? (k === x.a ? ' ok' : chosen === k ? ' bad' : ' dim') : chosen === k ? ' sel' : '';
             return '<button type="button" class="szb-opt' + cls + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '><span class="szb-l">' + L(x, k) + '</span><span>' + (y === 'tf' ? (k ? '❌ ' : '✅ ') : '') + S.inline(o) + '</span></button>';
           }).join('') + '</div>';
       }
       if (y === 'num') {
-        return '<div class="szbd-num"><button type="button" class="btn szbd-sign" id="szbd-sign" title="Előjel váltása"' + (locked ? ' disabled' : '') + '>±</button>' +
+        return '<div class="szbd-num"><button type="button" class="btn szbd-sign" id="szbd-sign" title="' + S.esc(S.t('Előjel váltása')) + '"' + (locked ? ' disabled' : '') + '>±</button>' +
           '<input id="szbd-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="' + (x.ev ? 'pl. 1848' : 'a tipped') + '" aria-label="A tipped" value="' + (chosen != null && isFinite(chosen) ? esc(String(chosen)) : '') + '"' + (locked ? ' disabled' : '') + '>' +
-          (x.u ? '<span class="szbd-unit">' + esc(x.u) + '</span>' : x.ev ? '<span class="szbd-unit">-ban/-ben</span>' : '') + '</div><p class="muted szbd-prev" id="szbd-prev">' + (chosen != null && isFinite(chosen) ? 'A tipped: <b>' + esc(numTxt(x, chosen)) + '</b>' : 'Írj be egy egész számot.') + '</p>';
+          (x.u ? '<span class="szbd-unit">' + esc(x.u) + '</span>' : x.ev ? '<span class="szbd-unit">' + S.t('-ban/-ben') + '</span>' : '') + '</div><p class="muted szbd-prev" id="szbd-prev">' + (chosen != null && isFinite(chosen) ? 'A tipped: <b>' + esc(numTxt(x, chosen)) + '</b>' : S.t('Írj be egy egész számot.')) + '</p>';
       }
       if (y === 'map') return '<div class="szbd-map" id="szbd-map"></div>';
+      if (y === 'part') {
+        var Pm = S.duhongo && S.duhongo.part, m0 = S.models && S.models[x.m];
+        if (!Pm || !m0) return '<p class="szb-fb bad">' + S.t('Ez a rajz ezen a gépen nem érhető el – frissítsd az oldalt.') + '</p>';
+        return '<div class="szbp" id="szbp"><div class="szbp-tools"><button type="button" class="btn" data-z="in" aria-label="' + S.esc(S.t('Nagyítás')) + '">＋</button><button type="button" class="btn" data-z="out" aria-label="' + S.esc(S.t('Kicsinyítés')) + '">−</button><button type="button" class="btn" data-z="0" aria-label="' + S.esc(S.t('Teljes nézet')) + '">⟲</button>' +
+          '<small class="muted">' + (locked ? S.t('Nagyítva húzással mozgathatod a rajzot.') : S.t('Nagyíts rá, ha apró a rész – nagyítva húzással mozgathatod a rajzot.')) + '</small></div><div class="szbp-stage">' + Pm.svg(m0) + '</div></div>';
+      }
       if (y === 'ord') {
         var seq = Array.isArray(chosen) ? chosen : [];
-        return '<div class="szbd-ord" role="group" aria-label="Sorba rendezendő elemek">' + x.o.map(function (o, i) {
+        return '<div class="szbd-ord" role="group" aria-label="' + S.esc(S.t('Sorba rendezendő elemek')) + '">' + x.o.map(function (o, i) {
           var p = seq.indexOf(i), cls = p >= 0 ? ' on' : '';
           if (rev && p >= 0) cls += x.a[p] === i ? ' ok' : ' bad';
           return '<button type="button" class="szbd-oi' + cls + '" data-i="' + i + '"' + (locked ? ' disabled' : '') + '><span class="szbd-ob">' + (p >= 0 ? (p + 1) + '.' : '') + '</span><span class="szb-l">' + 'ABCDE'.charAt(i) + '</span><span>' + S.inline(o) + '</span></button>';
-        }).join('') + '</div>' + (locked ? '' : '<p class="szbd-tools"><button type="button" class="btn" id="szbd-reset"' + (seq.length ? '' : ' disabled') + '>↺ Újrakezdem</button><small class="muted">Koppints az elemekre a helyes sorrendben (1., 2., …). Egy újabb koppintás visszavonja.</small></p>');
+        }).join('') + '</div>' + (locked ? '' : '<p class="szbd-tools"><button type="button" class="btn" id="szbd-reset"' + (seq.length ? '' : ' disabled') + '>' + S.t('↺ Újrakezdem') + '</button><small class="muted">' + S.t('Koppints az elemekre a helyes sorrendben (1., 2., …). Egy újabb koppintás visszavonja.') + '</small></p>');
       }
       if (y === 'pair') {
         var arr = Array.isArray(chosen) ? chosen : [];
@@ -685,7 +697,7 @@
         }).join('') + '</div><div class="szbd-pcol" role="group" aria-label="Jobb oldal">' + x.r.map(function (o, j) {
           var i = arr.indexOf(j);
           return '<button type="button" class="szbd-pj' + (i >= 0 ? ' on' : '') + '" data-j="' + j + '"' + (locked ? ' disabled' : '') + '><span class="szbd-ob">' + (i >= 0 ? (i + 1) : '') + '</span><span>' + S.inline(o) + '</span></button>';
-        }).join('') + '</div></div>' + (locked ? '' : '<p class="szbd-tools"><small class="muted">Válassz a bal oszlopból (ki van emelve), majd koppints a párjára a jobb oszlopban. Újabb koppintással átírhatod.</small></p>');
+        }).join('') + '</div></div>' + (locked ? '' : '<p class="szbd-tools"><small class="muted">' + S.t('Válassz a bal oszlopból (ki van emelve), majd koppints a párjára a jobb oszlopban. Újabb koppintással átírhatod.') + '</small></p>');
       }
       return '';
     }
@@ -698,7 +710,7 @@
       if (y === 'mc' || y === 'tf') { box.querySelectorAll('.szb-opt').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.k); }); }); return; }
       if (y === 'num') {
         var inp = box.querySelector('#szbd-in'), pv = box.querySelector('#szbd-prev');
-        var upd = function () { var g = parseNum(inp.value); sel = isFinite(g) ? g : null; selQ = TL.q; pv.innerHTML = sel != null ? 'A tipped: <b>' + esc(numTxt(x, sel)) + '</b>' : inp.value ? '⚠️ Csak egész számot írj (számjegyekkel).' : 'Írj be egy egész számot.'; setFinal(); };
+        var upd = function () { var g = parseNum(inp.value); sel = isFinite(g) ? g : null; selQ = TL.q; pv.innerHTML = sel != null ? 'A tipped: <b>' + esc(numTxt(x, sel)) + '</b>' : inp.value ? S.t('⚠️ Csak egész számot írj (számjegyekkel).') : S.t('Írj be egy egész számot.'); setFinal(); };
         inp.addEventListener('input', upd);
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); upd(); submit(); } });
         box.querySelector('#szbd-sign').addEventListener('click', function () { var t = inp.value.trim(); inp.value = /^[-−–]/.test(t) ? t.replace(/^[-−–]/, '') : '-' + t; upd(); inp.focus(); });
@@ -742,6 +754,62 @@
       mapCtl.mark(x.p, 'tj-target');
       if (pts2.length > 1) mapCtl.focusPoints(pts2);
     }
+    /* 🎯 Keresd meg a rajzon: nagyítás (viewBox), húzás, bökés → kijelölés; a kör végén mindenki bökése + a helyes alkatrész */
+    function mountPart(x, chosen, rev) {
+      var host = box.querySelector('#szbp'), P = S.duhongo && S.duhongo.part, m = S.models && S.models[x.m]; if (!host || !P || !m) return;
+      var svg = host.querySelector('svg'), mk = svg.querySelector('.szbp-mk'), base = P.vb(m), cur = base, drag = null;
+      var live = !rev && !subOf(mine, TL.q), SVGNS = 'http://www.w3.org/2000/svg';
+      host._q = TL.q; /* (tesztekhez) */
+      function setVB(v) {
+        var w = Math.max(base.w / 6, Math.min(base.w, v.w)), h = w * base.h / base.w;
+        var x0 = Math.max(base.x, Math.min(base.x + base.w - w, v.x)), y0 = Math.max(base.y, Math.min(base.y + base.h - h, v.y));
+        cur = { x: x0, y: y0, w: w, h: h };
+        svg.setAttribute('viewBox', x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + w.toFixed(1) + ' ' + h.toFixed(1));
+        var z = w < base.w * 0.99; svg.classList.toggle('zoomed', z); svg.style.touchAction = z ? 'none' : 'manipulation';
+        marks();
+      }
+      function zoomBy(f) {
+        var c = live && sel && sel.u != null ? P.uvToVB(m, sel) : { x: cur.x + cur.w / 2, y: cur.y + cur.h / 2 }, w = cur.w * f, h = w * base.h / base.w;
+        setVB({ x: c.x - w / 2, y: c.y - h / 2, w: w, h: h });
+      }
+      function el(tag, at) { var e = document.createElementNS(SVGNS, tag); for (var k in at) e.setAttribute(k, at[k]); mk.appendChild(e); return e; }
+      function pin(s, cls, nick) {
+        var R = Math.max(base.w, base.h) * 0.013 * cur.w / base.w, c = P.uvToVB(m, s);
+        if (cls) { el('circle', { cx: c.x, cy: c.y, r: R, 'class': cls, stroke: '#fff', 'stroke-width': R * 0.32 }); }
+        else { el('circle', { cx: c.x, cy: c.y, r: R * 1.7, 'class': 'szbp-pin-o', 'stroke-width': R * 0.4 }); el('circle', { cx: c.x, cy: c.y, r: R * 0.5, 'class': 'szbp-pin-i', 'stroke-width': R * 0.2 }); }
+        if (nick) { var t = el('text', { x: c.x + R * 1.4, y: c.y - R * 1.1, 'class': 'szbp-nk', 'font-size': R * 1.9, 'stroke-width': R * 0.45 }); t.textContent = nick; }
+      }
+      function marks() {
+        while (mk.firstChild) mk.removeChild(mk.firstChild);
+        if (!rev) { var me = live ? sel : chosen; if (me && me.u != null) pin(me, '', ''); return; }
+        var g = svg.querySelector('.szbp-part[data-i="' + x.p + '"]'), bb = null, R = Math.max(base.w, base.h) * 0.013 * cur.w / base.w;
+        try { bb = g && g.getBBox(); } catch (e) { /* nincs rajzolva */ }
+        if (bb) el('rect', { x: bb.x - R, y: bb.y - R, width: bb.width + 2 * R, height: bb.height + 2 * R, rx: R, 'class': 'szbp-tbox', 'stroke-width': R * 0.35, 'stroke-dasharray': (R * 1.2) + ' ' + (R * 0.8) });
+        var sc = TL.sc || {};
+        TL.elig.forEach(function (p) { var g2 = TL.valid[p.id] && sc[p.id] && sc[p.id].g; if (g2 && g2.uv) pin(g2.uv, colorOf(p), p.nick); });
+      }
+      if (rev) { svg.classList.add('szbp-rev'); var tg = svg.querySelector('.szbp-part[data-i="' + x.p + '"]'); if (tg) { tg.classList.add('szbp-target'); svg.appendChild(tg); svg.appendChild(mk); } }
+      host.querySelectorAll('[data-z]').forEach(function (b) { b.addEventListener('click', function () { var z = b.getAttribute('data-z'); if (z === '0') setVB(base); else zoomBy(z === 'in' ? 0.6 : 1 / 0.6); }); });
+      svg.addEventListener('wheel', function (e) { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.15 : 0.87); }, { passive: false });
+      svg.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { x: e.clientX, y: e.clientY, vb: cur, id: e.pointerId, moved: false }; });
+      svg.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 8) return;
+        drag.moved = true; if (cur.w >= base.w * 0.99) return;
+        try { svg.setPointerCapture(e.pointerId); } catch (er) { /* nem támogatott */ }
+        var s2 = drag.vb.w / (svg.getBoundingClientRect().width || 1);
+        setVB({ x: drag.vb.x - dx * s2, y: drag.vb.y - dy * s2, w: drag.vb.w, h: drag.vb.h });
+      });
+      svg.addEventListener('pointerup', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var d = drag; drag = null; if (d.moved) return;
+        if (!live || !TL || TL.ph !== 'q' || subOf(mine, TL.q)) return;
+        sel = P.pick(svg, m, x.p, e.clientX, e.clientY); selQ = TL.q; marks(); setFinal();
+      });
+      svg.addEventListener('pointercancel', function () { drag = null; });
+      setVB(base);
+    }
     function ansTxt(x, r) {
       var y = qy(x), g = r.s && r.s.g, a = r.a;
       if (!a) return '—';
@@ -750,64 +818,72 @@
       if (y === 'num') return '<b>' + esc(numTxt(x, g.g)) + '</b> <small class="muted">' + esc(diffTxt(x, g.diff)) + '</small>';
       if (y === 'map') return '<i class="szbd-dot ' + colorOf(r.p) + '"></i><b>' + esc(kmTxt(g.km)) + '</b>';
       if (y === 'ord') return '<b>' + (g.seq || []).map(function (i) { return 'ABCDE'.charAt(i); }).join('·') + '</b> ' + (g.ok ? '✅' : '<small class="muted">' + g.pos + '/' + x.o.length + ' helyen</small>');
-      if (y === 'pair') return '<b>' + g.m + '/' + x.l.length + '</b> pár ' + (g.ok ? '✅' : '');
+      if (y === 'pair') return '<b>' + g.m + '/' + x.l.length + S.t('</b> pár ') + (g.ok ? '✅' : '');
+      if (y === 'part') { var m3 = S.models && S.models[x.m], hp = g.h >= 0 && m3 && m3.parts[g.h]; return '<i class="szbd-dot ' + colorOf(r.p) + '"></i>' + (g.ok ? '<b>' + S.t('🎯 talált') + '</b> ✅' : '<b>' + (hp ? esc(hp.name) : S.t('üres hely')) + '</b> ' + (g.c > 0 ? '<small class="muted">' + S.t('(közel)') + '</small>' : '❌')); }
       return '';
     }
     function revealHtml(x, v, mySub) {
       var y = qy(x), sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id], fb = '';
-      var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? ' ⭐ a kör legjobbja' : '') : '';
-      var late = !myV ? (mySub ? '⏰ Későn érkezett a válaszod.' : '⏰ Nem véglegesítettél időben.') : '';
-      if (y === 'mc') fb = my && my.g.ok ? '<p class="szb-fb ok">✅ Helyes!' + plus + '</p>' : '<p class="szb-fb bad">' + (late || '❌ Nem talált.') + ' A helyes válasz: <b>' + S.inline(x.o[x.a]) + '</b></p>';
-      else if (y === 'tf') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">✅ Helyes!' + plus : 'bad">' + (late || '❌ Nem talált.')) + ' Az állítás <b>' + (x.a ? 'HAMIS' : 'IGAZ') + '</b>.' + (x.a ? ' A helyes válasz: <b>' + S.inline(x.real) + '</b>' : '') + '</p>';
-      else if (y === 'num') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">🎯 A helyes válasz: <b>' + esc(numTxt(x, x.a)) + '</b>' + (my ? ' · a tipped: ' + esc(numTxt(x, my.g.g)) + ' (' + esc(diffTxt(x, my.g.diff)) + ')' + plus : ' · ' + late) + '</p>';
-      else if (y === 'map') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">' + (my ? '📏 ' + esc(kmTxt(my.g.km)) + ' a helyes ponttól.' + plus : late) + '</p><p class="muted szbd-legend"><i class="szbd-dot szbd-ok"></i>zöld pont: a helyes hely · a színes pontok a játékosok tippjei</p>';
-      else if (y === 'ord') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">✅ Hibátlan sorrend!' + plus : my ? 'wait">↕️ ' + my.g.pos + '/' + x.o.length + ' elem került a helyére.' + plus : 'bad">' + late) + '</p>' +
+      var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? S.t(' ⭐ a kör legjobbja') : '') : '';
+      var late = !myV ? (mySub ? S.t('⏰ Későn érkezett a válaszod.') : S.t('⏰ Nem véglegesítettél időben.')) : '';
+      if (y === 'mc') fb = my && my.g.ok ? '<p class="szb-fb ok">✅ Helyes!' + plus + '</p>' : '<p class="szb-fb bad">' + (late || S.t('❌ Nem talált.')) + S.t(' A helyes válasz: <b>') + S.inline(x.o[x.a]) + '</b></p>';
+      else if (y === 'tf') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">✅ Helyes!' + plus : 'bad">' + (late || S.t('❌ Nem talált.'))) + S.t(' Az állítás <b>') + (x.a ? 'HAMIS' : 'IGAZ') + '</b>.' + (x.a ? S.t(' A helyes válasz: <b>') + S.inline(x.real) + '</b>' : '') + '</p>';
+      else if (y === 'num') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">' + S.t('🎯 A helyes válasz:') + ' <b>' + esc(numTxt(x, x.a)) + '</b>' + (my ? ' · a tipped: ' + esc(numTxt(x, my.g.g)) + ' (' + esc(diffTxt(x, my.g.diff)) + ')' + plus : ' · ' + late) + '</p>';
+      else if (y === 'map') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">' + (my ? '📏 ' + esc(kmTxt(my.g.km)) + S.t(' a helyes ponttól.') + plus : late) + '</p><p class="muted szbd-legend"><i class="szbd-dot szbd-ok"></i>' + S.t('zöld pont: a helyes hely · a színes pontok a játékosok tippjei') + '</p>';
+      else if (y === 'ord') fb = '<p class="szb-fb ' + (my && my.g.ok ? S.t('ok">✅ Hibátlan sorrend!') + plus : my ? 'wait">↕️ ' + my.g.pos + '/' + x.o.length + S.t(' elem került a helyére.') + plus : 'bad">' + late) + '</p>' +
         '<ol class="szbd-sol">' + x.a.map(function (i) { return '<li><span class="szb-l">' + 'ABCDE'.charAt(i) + '</span> ' + S.inline(x.o[i]) + (x.d && x.d[i] ? ' <small class="muted">(' + esc(x.d[i]) + ')</small>' : '') + '</li>'; }).join('') + '</ol>';
-      else if (y === 'pair') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">✅ Minden pár jó!' + plus : my ? 'wait">🔗 ' + my.g.m + '/' + x.l.length + ' jó pár.' + plus : 'bad">' + late) + '</p>' +
+      else if (y === 'pair') fb = '<p class="szb-fb ' + (my && my.g.ok ? S.t('ok">✅ Minden pár jó!') + plus : my ? 'wait">🔗 ' + my.g.m + '/' + x.l.length + S.t(' jó pár.') + plus : 'bad">' + late) + '</p>' +
         '<ul class="szbd-sol szbd-solp">' + x.l.map(function (o, i) { var mine2 = my && my.g.arr ? my.g.arr[i] : -1; return '<li>' + (my ? (mine2 === x.a[i] ? '✅ ' : '❌ ') : '') + S.inline(o) + ' → <b>' + S.inline(x.r[x.a[i]]) + '</b></li>'; }).join('') + '</ul>';
+      else if (y === 'part') {
+        var m4 = S.models && S.models[x.m], hp2 = my && !my.g.ok && my.g.h >= 0 && m4 && m4.parts[my.g.h];
+        fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">' + S.t('🎯 Eltaláltad!') + plus : my ? (my.g.c > 0 ? 'wait">' + S.t('📍 Majdnem! Közel böktél.') : 'bad">' + S.t('❌ Mellé.')) + (hp2 ? ' ' + S.t('Ahova böktél: <b>{x}</b>.', { x: esc(hp2.name) }) : '') + (my.p ? plus : '') : 'bad">' + late) + '</p>' +
+          '<p class="muted szbd-legend"><i class="szbd-dot szbd-ok"></i>' + S.t('zölddel kiemelve: {x} · a színes pontok a játékosok bökései', { x: '<b>' + esc(x.n || '') + '</b>' }) + '</p>';
+      }
       /* ki mit tippelt, mennyi idő alatt */
       var rows = TL.elig.map(function (p) { var a = TL.valid[p.id]; return { p: p, a: a, s: a && sc[p.id], dt: a ? Math.max(0, +a.t - TL.s) : Infinity }; });
       rows.sort(y === 'map' || y === 'num' ? function (a, b) { return ((b.s ? b.s.p : -1) - (a.s ? a.s.p : -1)) || a.dt - b.dt; } : function (a, b) { return a.dt - b.dt; });
-      var fastest = (y === 'mc' || y === 'tf') ? rows.filter(function (r) { return r.s && r.s.g.ok; })[0] : null;
+      var fastest = (y === 'mc' || y === 'tf' || y === 'part') ? rows.filter(function (r) { return r.s && r.s.g.ok; })[0] : null;
       fb += '<ul class="szb-who">' + rows.map(function (r) {
         var p = r.s ? r.s.p : 0;
         return '<li class="' + (r.p === mine ? 'me' : '') + '"><span class="szb-nm">' + (r === fastest ? '⚡ ' : r.s && r.s.best ? '⭐ ' : '') + esc(r.p.nick) + '</span><span>' + ansTxt(x, r) + '</span><small class="muted">' +
-          (r.a ? S.fmt(r.dt / 1000, 1) + ' mp' : 'nem válaszolt') + '</small><span class="szb-pt">' + (p ? '+' + fmtPts(p) : '0') + '</span></li>';
+          (r.a ? S.fmt(r.dt / 1000, 1) + ' mp' : S.t('nem válaszolt')) + '</small><span class="szb-pt">' + (p ? '+' + fmtPts(p) : '0') + '</span></li>';
       }).join('') + '</ul>';
-      if (fastest) fb += '<p class="muted">⚡ Leggyorsabb helyes válasz: <b>' + esc(fastest.p.nick) + '</b> (' + S.fmt(fastest.dt / 1000, 1) + ' mp)</p>';
+      if (fastest) fb += '<p class="muted">' + S.t('⚡ Leggyorsabb helyes válasz:') + ' <b>' + esc(fastest.p.nick) + '</b> (' + S.fmt(fastest.dt / 1000, 1) + ' mp)</p>';
       var why = x.x || x.i; if (why) fb += '<div class="szb-why">' + (x.x ? S.md(x.x) : '<p>' + esc(x.i) + '</p>') + '</div>';
-      if (v.qi === TL.n - 1) fb += '<p class="muted">🏁 Ez volt az utolsó kérdés – mindjárt jön a végeredmény.</p>';
+      if (v.qi === TL.n - 1) fb += '<p class="muted">' + S.t('🏁 Ez volt az utolsó kérdés – mindjárt jön a végeredmény.') + '</p>';
       return fb;
     }
     var HINT = {
-      mc: 'Kattints egy válaszra (vagy 1–4 / A–D), majd véglegesítsd (Enter). Véglegesítés előtt még átválthatsz.',
-      tf: 'Döntsd el: igaz vagy hamis az állítás (billentyű: I / H), majd véglegesítsd.',
-      num: 'Írd be a tipped (egész szám), majd véglegesítsd (Enter). Aki közelebb van, több pontot kap.',
-      map: 'Bökj a térképre (nagyíthatsz is), egy pin jelenik meg – áthelyezheted –, majd véglegesítsd. A távolság számít.',
-      ord: 'Koppints az elemekre a helyes sorrendben, majd véglegesítsd.',
-      pair: 'Párosíts minden elemet, majd véglegesítsd.'
+      mc: S.t('Kattints egy válaszra (vagy 1–4 / A–D), majd véglegesítsd (Enter). Véglegesítés előtt még átválthatsz.'),
+      tf: S.t('Döntsd el: igaz vagy hamis az állítás (billentyű: I / H), majd véglegesítsd.'),
+      num: S.t('Írd be a tipped (egész szám), majd véglegesítsd (Enter). Aki közelebb van, több pontot kap.'),
+      map: S.t('Bökj a térképre (nagyíthatsz is), egy pin jelenik meg – áthelyezheted –, majd véglegesítsd. A távolság számít.'),
+      ord: S.t('Koppints az elemekre a helyes sorrendben, majd véglegesítsd.'),
+      pair: S.t('Párosíts minden elemet, majd véglegesítsd.'),
+      part: S.t('Bökj a rajzon a megnevezett alkatrészre – a jelölőt áthelyezheted –, majd véglegesítsd. Apró résznél nagyíts a ＋ gombbal.')
     };
     function paintPlay(v) {
       var Q = qs(), x = Q[v.qi], n = Q.length, mySub = subOf(mine, v.qi), rev = v.ph === 'r', y = qy(x), D = S.duhongo;
       if (selQ !== v.qi) { sel = null; selQ = v.qi; pairAct = 0; }
       if (mapCtl) { try { mapCtl.destroy(); } catch (e) { /* már nincs */ } mapCtl = null; }
-      if (y !== 'mc' && !D) { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>Ehhez a körhöz frissítsd az oldalt.</b></p></div>'; return paintLive(); }
+      if (y !== 'mc' && !D) { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>' + S.t('Ehhez a körhöz frissítsd az oldalt.') + '</b></p></div>'; return paintLive(); }
       if (y === 'map' && !S.terkepGeo) {
-        box.innerHTML = head('▶ játék') + '<div class="szb-play"><div class="card pad szb-main"><div class="lazy-wait" role="status"><span class="spin"></span> Térkép betöltése…</div></div>' + side() + '</div>';
+        box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main"><div class="lazy-wait" role="status"><span class="spin"></span> ' + S.t('Térkép betöltése…') + '</div></div>' + side() + '</div>';
         S.need(function () { if (!dead) { lastKey = ''; tick(); } });
         return paintLive();
       }
       var chosen = mySub ? (D && y !== 'mc' && y !== 'tf' ? D.decode(x, mySub.k) : +mySub.k) : sel, locked = rev || !!mySub;
-      var fb = rev ? revealHtml(x, v, mySub) : mySub ? '<p class="szb-fb wait">📨 Véglegesítve' + (y === 'mc' || y === 'tf' ? ': <b>' + (y === 'tf' ? (+mySub.k ? 'Hamis' : 'Igaz') : L(x, +mySub.k)) + '</b>' : y === 'num' ? ': <b>' + esc(numTxt(x, chosen)) + '</b>' : '') + '. Várjuk a többieket…</p>' : '';
+      var fb = rev ? revealHtml(x, v, mySub) : mySub ? S.t('<p class="szb-fb wait">📨 Véglegesítve') + (y === 'mc' || y === 'tf' ? ': <b>' + (y === 'tf' ? (+mySub.k ? 'Hamis' : 'Igaz') : L(x, +mySub.k)) + '</b>' : y === 'num' ? ': <b>' + esc(numTxt(x, chosen)) + '</b>' : '') + '. Várjuk a többieket…</p>' : '';
       var tag = D && D.TYPES[y] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[y].ico + ' ' + esc(D.TYPES[y].t) + '</span>' : '';
-      box.innerHTML = head('▶ játék') + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
+      box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
         '<div class="szb-qhead"><b>' + (v.qi + 1) + ' / ' + n + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
-        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>⚡ Valaki már válaszolt – siess!</p><p class="szb-q">' + S.inline(x.q) + '</p>' +
+        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p><p class="szb-q">' + S.inline(x.q) + '</p>' +
         '<div id="szbd-body">' + bodyHtml(x, chosen, locked, rev) + '</div>' +
-        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>✔ Véglegesítem</button><small class="muted">' + esc(HINT[y] || HINT.mc) + '</small></p>') +
+        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[y] || HINT.mc) + '</small></p>') +
         '<div aria-live="polite">' + fb + '</div></div>' + side() + '</div>';
       paintLive();
       if (y === 'map') mountMap(x, chosen, rev);
+      if (y === 'part') mountPart(x, chosen, rev);
       if (locked) return;
       bindBody(x); setFinal();
       box.querySelector('#szb-final').addEventListener('click', submit);
@@ -817,21 +893,21 @@
       if (!logged && mine) { logged = true; if (S.logActivity) S.logActivity('game', 'szoba'); }
       var pod = list.slice(0, 3).map(function (p, i) { var sc = scoreOf(p); return '<div class="szb-pod szb-pod' + (i + 1) + (p === mine ? ' me' : '') + '"><div class="szb-medal">' + medal[i] + '</div><b>' + esc(p.nick) + '</b><span>' + fmtPts(sc.score) + ' pont</span><small>' + sc.correct + '/' + n + ' helyes</small></div>'; }).join('');
       var myRank = mine ? list.indexOf(mine) + 1 : 0, ms = mine ? scoreOf(mine) : null;
-      if (mine && S.classEvent && !S.store.get('szoba.oszt.' + code, 0)) { S.store.set('szoba.oszt.' + code, 1); S.classEvent({ type: 'szoba', room: code, key: topicKey(room), label: '⚔️ Párbajszoba: ' + topicLabel(room), href: '#/szoba/' + code, correct: ms.correct, total: n, rank: myRank, players: list.length, raw: ms.score }); }
-      box.innerHTML = head('🏁 vége') + '<div class="card pad szb-res"><h2>🏁 Végeredmény</h2>' +
-        (myRank ? '<p class="szb-mine-res">' + (myRank === 1 ? '🏆 Nyertél! ' : 'A helyezésed: <b>' + myRank + '.</b> ') + '<b>' + fmtPts(ms.score) + ' pont</b> · ' + ms.correct + '/' + n + ' helyes</p>' : '') +
-        (list.length ? '<div class="szb-podium">' + pod + '</div>' : '<p class="muted">Ebben a szobában senki sem játszott.</p>') +
+      if (mine && S.classEvent && !S.store.get('szoba.oszt.' + code, 0)) { S.store.set('szoba.oszt.' + code, 1); S.classEvent({ type: 'szoba', room: code, key: topicKey(room), label: S.t('⚔️ Párbajszoba: ') + topicLabel(room), href: '#/szoba/' + code, correct: ms.correct, total: n, rank: myRank, players: list.length, raw: ms.score }); }
+      box.innerHTML = head(S.t('🏁 vége')) + '<div class="card pad szb-res"><h2>' + S.t('🏁 Végeredmény') + '</h2>' +
+        (myRank ? '<p class="szb-mine-res">' + (myRank === 1 ? S.t('🏆 Nyertél! ') : S.t('A helyezésed: <b>') + myRank + '.</b> ') + '<b>' + fmtPts(ms.score) + ' pont</b> · ' + ms.correct + '/' + n + ' helyes</p>' : '') +
+        (list.length ? '<div class="szb-podium">' + pod + '</div>' : '<p class="muted">' + S.t('Ebben a szobában senki sem játszott.') + '</p>') +
         '<ol class="szb-board szb-full">' + list.map(function (p, i) {
           var sc = scoreOf(p);
           return '<li class="' + (p === mine ? 'me' : '') + '"><span class="szb-rk">' + (i + 1) + '.</span><span class="szb-nm">' + esc(p.nick) + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span><small class="muted">' + sc.correct + '/' + n + '</small></li>';
         }).join('') + '</ol>' +
-        (room.next_code ? '<p class="szb-next">🔁 Visszavágó indult: <a class="btn primary" href="#/szoba/' + esc(room.next_code) + '">Belépés a(z) ' + esc(room.next_code) + ' szobába →</a></p>' : '') +
-        '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="szb-again">🔁 Visszavágó</button><button type="button" class="btn" id="szb-copy">🔗 Meghívó link másolása</button><a class="btn" href="#/szoba">🌐 Új szoba</a></p>' +
-        '<p class="szb-msg" id="szb-am" role="alert"></p><input readonly id="szb-url" class="szb-url" value="' + esc(inviteUrl(code)) + '" aria-label="A szoba linkje"><p class="muted">A szoba linkje később is megnyitható, és ezt a végeredményt mutatja.</p></div>';
+        (room.next_code ? '<p class="szb-next">' + S.t('🔁 Visszavágó indult:') + ' <a class="btn primary" href="#/szoba/' + esc(room.next_code) + S.t('">Belépés a(z) ') + esc(room.next_code) + ' szobába →</a></p>' : '') +
+        '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="szb-again">' + S.t('🔁 Visszavágó') + '</button><button type="button" class="btn" id="szb-copy">' + S.t('🔗 Meghívó link másolása') + '</button><a class="btn" href="#/szoba">' + S.t('🌐 Új szoba') + '</a></p>' +
+        '<p class="szb-msg" id="szb-am" role="alert"></p><input readonly id="szb-url" class="szb-url" value="' + esc(inviteUrl(code)) + '" aria-label="' + S.esc(S.t('A szoba linkje')) + '"><p class="muted">' + S.t('A szoba linkje később is megnyitható, és ezt a végeredményt mutatja.') + '</p></div>';
       paintLive(); bindShare();
       box.querySelector('#szb-again').addEventListener('click', function () {
-        var b = this, m = box.querySelector('#szb-am'), nk = cleanNick((mine && mine.nick) || S.store.get('szoba.nick', '') || 'Játékos');
-        b.disabled = true; m.textContent = '⏳ Új szoba ugyanazzal a beállítással…';
+        var b = this, m = box.querySelector('#szb-am'), nk = cleanNick((mine && mine.nick) || S.store.get('szoba.nick', '') || S.t('Játékos'));
+        b.disabled = true; m.textContent = S.t('⏳ Új szoba ugyanazzal a beállítással…');
         S.need(function () {
           createRoom({ k: topicKey(room), n: n, s: room.seconds, x: room.after_first == null ? 20 : room.after_first, nick: nk, d: isMixQ(qs()), ty: typesIn(qs()) }).then(function (c) {
             function go() { location.hash = '#/szoba/' + c; }
@@ -852,12 +928,12 @@
       return new Promise(function (ok, no) { loadLib(function (err) { if (err) no({ message: OFFLINE }); else S.need(function () { createRoom(cfg).then(ok, no); }); }); });
     }
   };
-  S.addRoute('szoba', { title: 'Online párbajszoba', nav: 'teszt', page: function (main, rest) {
+  S.addRoute('szoba', { title: S.t('Online párbajszoba'), nav: 'teszt', page: function (main, rest) {
     if (cleanup) { try { cleanup(); } catch (e) { /* már lezárva */ } cleanup = null; }
     var code = String((rest && rest[0]) || '').toUpperCase();
     if (!code) { hub(main); return true; }
     if (!/^[A-Z0-9]{4,8}$/.test(code)) {
-      main.innerHTML = crumbs('Hibás kód') + '<div class="card pad szb-warn"><p><b>Ez nem szobakód: „' + esc(code) + '”.</b> A kód 4–8 betűből vagy számból áll.</p><p><a class="btn primary" href="#/szoba">🌐 Szobák</a></p></div>';
+      main.innerHTML = crumbs(S.t('Hibás kód')) + S.t('<div class="card pad szb-warn"><p><b>Ez nem szobakód: „') + esc(code) + '”.</b> ' + S.t('A kód 4–8 betűből vagy számból áll.') + '</p><p><a class="btn primary" href="#/szoba">' + S.t('🌐 Szobák') + '</a></p></div>';
       return true;
     }
     if (!online()) { main.innerHTML = crumbs(code) + offlineCard(); return true; }

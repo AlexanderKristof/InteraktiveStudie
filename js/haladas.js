@@ -54,28 +54,29 @@
 
   function badges(x) {
     var list = [
-      ['🌱', 'Első lépés', 'Elvégezted az első leckét.', x.done >= 1],
-      ['📗', 'Szorgalmas', '10 lecke kész.', x.done >= 10],
-      ['📚', 'Könyvmoly', '30 lecke kész.', x.done >= 30],
-      ['💯', 'Hibátlan', 'Egy leckekvízt 100%-ra teljesítettél.', x.perfect >= 1],
-      ['🎯', 'Mesterlövész', '5 leckekvíz 100%-on.', x.perfect >= 5],
-      ['📝', 'Vizsgázó', 'Kitöltöttél egy tesztet a Tesztközpontban.', x.hist.length >= 1],
-      ['🏆', 'Jeles', 'Legalább 20 kérdéses teszt 88% felett.', x.hist.some(function (h) { return h.n >= 20 && h.pct >= 88; })],
-      ['🧠', 'Kérdésfaló', '200 megválaszolt tesztkérdés.', x.answered >= 200],
-      ['🔥', 'Kitartó', '3 napos tanulási sorozat.', x.best >= 3],
-      ['⚡', 'Megállíthatatlan', '7 napos tanulási sorozat.', x.best >= 7],
-      ['🔍', 'Felfedező', '5 különböző modellt néztél meg.', x.seen >= 5],
-      ['⚛️', 'Mélyfúró', 'Lejutottál az alaplaptól az atomig.', x.deepest >= 4],
-      ['🃏', 'Szótárbúvár', '20 egyetemi szakszó az 5. dobozban.', x.cards5 >= 20],
-      ['🎯', 'Sasszem', 'Egy modell „Keresd meg!” játékát hibátlanul megoldottad.', Object.keys(S.store.get('exGame', {})).some(function (k) { var m = S.models[k]; return m && S.store.get('exGame', {})[k] >= m.parts.length; })],
-      ['📅', 'Felkészültem', 'Egy vizsgánál elérted a 80%-os felkészültséget.', !!(S.examsReady && S.examsReady())],
-      ['🗣️', 'Nyelvtanuló', 'Teljesítettél egy nyelvi kört.', !!(S.langStarted && S.langStarted() >= 1)],
-      ['🌍', 'Poliglott', 'Három különböző nyelvet is gyakoroltál.', !!(S.langStarted && S.langStarted() >= 3)],
-      ['🔥', 'Hétnapos nyelvi sorozat', '7 egymást követő napon gyakoroltál nyelvet.', !!(S.langStreak && S.langStreak() >= 7)],
-      ['💡', 'Kíváncsi elme', 'Elolvastál 25 „Tudtad?” érdekességet.', Object.keys(S.store.get('tudtad.seen', {})).length >= 25],
-      ['🧭', 'Célba értem', 'Teljesítettél egy tanulási útvonalat.', (S.paths || []).some(function (p) { return p.steps.every(function (st) { var r = S.pathStep(st); return !r || r.done; }); })]
+      ['🌱', S.t('Első lépés'), S.t('Elvégezted az első leckét.'), x.done >= 1],
+      ['📗', 'Szorgalmas', S.t('10 lecke kész.'), x.done >= 10],
+      ['📚', S.t('Könyvmoly'), S.t('30 lecke kész.'), x.done >= 30],
+      ['💯', S.t('Hibátlan'), S.t('Egy leckekvízt 100%-ra teljesítettél.'), x.perfect >= 1],
+      ['🎯', S.t('Mesterlövész'), S.t('5 leckekvíz 100%-on.'), x.perfect >= 5],
+      ['📝', S.t('Vizsgázó'), S.t('Kitöltöttél egy tesztet a Tesztközpontban.'), x.hist.length >= 1],
+      ['🏆', 'Jeles', S.t('Legalább 20 kérdéses teszt 88% felett.'), x.hist.some(function (h) { return h.n >= 20 && h.pct >= 88; })],
+      ['🧠', S.t('Kérdésfaló'), S.t('200 megválaszolt tesztkérdés.'), x.answered >= 200],
+      ['🔥', S.t('Kitartó'), S.t('3 napos tanulási sorozat.'), x.best >= 3],
+      ['⚡', S.t('Megállíthatatlan'), S.t('7 napos tanulási sorozat.'), x.best >= 7],
+      ['🔍', S.t('Felfedező'), S.t('5 különböző modellt néztél meg.'), x.seen >= 5],
+      ['⚛️', S.t('Mélyfúró'), S.t('Lejutottál az alaplaptól az atomig.'), x.deepest >= 4],
+      ['🃏', S.t('Szótárbúvár'), S.t('20 egyetemi szakszó az 5. dobozban.'), x.cards5 >= 20],
+      ['🎯', 'Sasszem', S.t('Egy modell „Keresd meg!” játékát hibátlanul megoldottad.'), Object.keys(S.store.get('exGame', {})).some(function (k) { var m = S.models[k]; return m && S.store.get('exGame', {})[k] >= m.parts.length; })],
+      ['📅', S.t('Felkészültem'), S.t('Egy vizsgánál elérted a 80%-os felkészültséget.'), !!(S.examsReady && S.examsReady())],
+      ['🗣️', S.t('Nyelvtanuló'), S.t('Teljesítettél egy nyelvi kört.'), !!(S.langStarted && S.langStarted() >= 1)],
+      ['🌍', 'Poliglott', S.t('Három különböző nyelvet is gyakoroltál.'), !!(S.langStarted && S.langStarted() >= 3)],
+      ['🔥', S.t('Hétnapos nyelvi sorozat'), S.t('7 egymást követő napon gyakoroltál nyelvet.'), !!(S.langStreak && S.langStreak() >= 7)],
+      ['💡', S.t('Kíváncsi elme'), S.t('Elolvastál 25 „Tudtad?” érdekességet.'), Object.keys(S.store.get('tudtad.seen', {})).length >= 25],
+      ['🧭', S.t('Célba értem'), S.t('Teljesítettél egy tanulási útvonalat.'), (S.paths || []).some(function (p) { return p.steps.every(function (st) { var r = S.pathStep(st); return !r || r.done; }); })]
     ];
-    x.subjects.forEach(function (r) { list.push([r.s.icon, r.s.title + ' mestere', 'Minden lecke kész ebből: ' + r.s.title + '.', r.total > 0 && r.done === r.total]); });
+    list.forEach(function (b) { b[1] = S.t(b[1]); b[2] = S.t(b[2]); });
+    x.subjects.forEach(function (r) { list.push([r.s.icon, S.t('{x} mestere', { x: r.s.title }), S.t('Minden lecke kész ebből: {x}.', { x: r.s.title }), r.total > 0 && r.done === r.total]); });
     return list;
   }
 
@@ -87,7 +88,7 @@
         var k = localStorage.key(i);
         if (k.indexOf(PREFIX) === 0) data[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k));
       }
-    } catch (e) { alert('A böngésző nem engedi az adatok olvasását.'); return; }
+    } catch (e) { alert(S.t('A böngésző nem engedi az adatok olvasását.')); return; }
     var blob = new Blob([JSON.stringify({ app: 'tudasmuhely', version: 1, date: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -101,10 +102,10 @@
       try {
         var j = JSON.parse(r.result);
         if (j.app !== 'tudasmuhely' || !j.data) throw new Error('format');
-        if (!confirm('Betöltöd a mentést (' + (j.date || '').slice(0, 10) + ')? A jelenlegi haladásod felülíródik.')) return;
+        if (!confirm(S.t('Betöltöd a mentést ({d})? A jelenlegi haladásod felülíródik.', { d: (j.date || '').slice(0, 10) }))) return;
         Object.keys(j.data).forEach(function (k) { S.store.set(k, j.data[k]); });
         done(true);
-      } catch (e) { alert('Ez nem egy MiTudi mentésfájl.'); }
+      } catch (e) { alert(S.t('Ez nem egy MiTudi mentésfájl.')); }
     };
     r.readAsText(file);
   }
@@ -121,27 +122,27 @@
       d.setDate(d.getDate() + 1);
     }
     var pct = x.total ? Math.round(x.done / x.total * 100) : 0, acc = x.answered ? Math.round(x.correct / x.answered * 100) : null;
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Haladásom</span></nav><h1>Haladásom</h1>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Haladásom') + '</span></nav><h1>' + S.t('Haladásom') + '</h1>' +
       '<div class="stat-row">' + [
-        ['🔥', x.streak + ' nap', 'tanulási sorozat (legjobb: ' + x.best + ')'],
-        ['📘', x.done + ' / ' + x.total, 'lecke kész (' + pct + '%)'],
-        ['📝', x.answered, 'megválaszolt tesztkérdés' + (acc != null ? ' · ' + acc + '% helyes' : '')],
-        ['🏅', got + ' / ' + bs.length, 'kitűző']
+        ['🔥', S.t('{n} nap', { n: x.streak }), S.t('tanulási sorozat (legjobb: {n})', { n: x.best })],
+        ['📘', x.done + ' / ' + x.total, S.t('lecke kész ({p}%)', { p: pct })],
+        ['📝', x.answered, S.t('megválaszolt tesztkérdés') + (acc != null ? ' · ' + S.t('{p}% helyes', { p: acc }) : '')],
+        ['🏅', got + ' / ' + bs.length, S.t('kitűző')]
       ].map(function (s) { return '<div class="card stat"><span class="ico">' + s[0] + '</span><b>' + s[1] + '</b><small>' + s[2] + '</small></div>'; }).join('') + '</div>' +
-      '<h2>Aktivitás az elmúlt 12 hétben</h2><div class="card pad"><div class="cal-grid">' + cells + '</div><p class="muted" style="margin:8px 0 0;font-size:.85rem">Minden négyzet egy nap; minél sötétebb, annál többet tanultál aznap.</p></div>' +
-      '<h2>Kitűzők</h2><div class="badge-grid">' + bs.map(function (b) {
+      '<h2>' + S.t('Aktivitás az elmúlt 12 hétben') + '</h2><div class="card pad"><div class="cal-grid">' + cells + '</div><p class="muted" style="margin:8px 0 0;font-size:.85rem">' + S.t('Minden négyzet egy nap; minél sötétebb, annál többet tanultál aznap.') + '</p></div>' +
+      '<h2>' + S.t('Kitűzők') + '</h2><div class="badge-grid">' + bs.map(function (b) {
         return '<div class="card bdg' + (b[3] ? ' got' : '') + '" title="' + esc(b[2]) + '"><span>' + b[0] + '</span><b>' + esc(b[1]) + '</b><small>' + esc(b[2]) + '</small></div>';
       }).join('') + '</div>' +
-      '<h2>Tantárgyak</h2><div class="ts-topicres">' + x.subjects.map(function (r) {
+      '<h2>' + S.t('Tantárgyak') + '</h2><div class="ts-topicres">' + x.subjects.map(function (r) {
         var p = r.total ? Math.round(r.done / r.total * 100) : 0;
         return '<a class="card" href="#/tantargy/' + r.s.id + '"><span>' + r.s.icon + ' ' + esc(r.s.title) + '</span><span class="bar" style="--tile:' + r.s.color + '"><i style="width:' + p + '%"></i></span><b>' + r.done + '/' + r.total + '</b></a>';
       }).join('') + '</div>' +
-      '<p style="margin-top:20px"><a class="btn" href="#/jegyzetek">📝 Jegyzeteim és ⭐ kedvenceim</a> <a class="btn" href="#/utvonalak">🧭 Tanulási útvonalak</a> <a class="btn" href="#/felkeszito">📅 Vizsgafelkészítő</a></p>' +
-      '<h2>Mentés és betöltés</h2><div class="card pad"><p style="margin-top:0">A haladásod ebben a böngészőben tárolódik. Ha másik gépen vagy telefonon is folytatnád, mentsd el fájlba, és ott töltsd be.</p>' +
-      '<div class="row"><a class="btn primary" href="#/szinkron">🔄 Átvitel másik eszközre (link / QR-kód)</a><button type="button" class="btn" id="hx-exp">⬇ Haladás mentése fájlba</button><label class="btn" style="cursor:pointer">⬆ Mentés betöltése<input type="file" accept=".json,application/json" id="hx-imp" hidden></label></div></div>';
+      '<p style="margin-top:20px"><a class="btn" href="#/jegyzetek">' + S.t('📝 Jegyzeteim és ⭐ kedvenceim') + '</a> <a class="btn" href="#/utvonalak">' + S.t('🧭 Tanulási útvonalak') + '</a> <a class="btn" href="#/felkeszito">' + S.t('📅 Vizsgafelkészítő') + '</a></p>' +
+      '<h2>' + S.t('Mentés és betöltés') + '</h2><div class="card pad"><p style="margin-top:0">' + S.t('A haladásod ebben a böngészőben tárolódik. Ha másik gépen vagy telefonon is folytatnád, mentsd el fájlba, és ott töltsd be.') + '</p>' +
+      '<div class="row"><a class="btn primary" href="#/szinkron">' + S.t('🔄 Átvitel másik eszközre (link / QR-kód)') + '</a><button type="button" class="btn" id="hx-exp">' + S.t('⬇ Haladás mentése fájlba') + '</button><label class="btn" style="cursor:pointer">' + S.t('⬆ Mentés betöltése') + '<input type="file" accept=".json,application/json" id="hx-imp" hidden></label></div></div>';
     main.querySelector('#hx-exp').addEventListener('click', exportData);
     main.querySelector('#hx-imp').addEventListener('change', function (e) {
-      if (e.target.files[0]) importData(e.target.files[0], function () { S.pageHaladas(main); alert('Betöltve!'); });
+      if (e.target.files[0]) importData(e.target.files[0], function () { S.pageHaladas(main); alert(S.t('Betöltve!')); });
     });
   };
 })();

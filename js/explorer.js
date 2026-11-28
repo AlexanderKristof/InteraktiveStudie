@@ -25,7 +25,7 @@
     var exploded = false, selId = null, tab = 'what', step = 0;
     var vb = m.viewBox || '0 0 600 420';
 
-    var crumbs = '<a href="#/">Kezdőlap</a><span>›</span><a href="#/felfedezo">Mi miből áll?</a>';
+    var crumbs = '<a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/felfedezo">' + S.t('Mi miből áll?') + '</a>';
     trail.forEach(function (id, i) {
       var tm = S.models[id]; if (!tm) return;
       crumbs += '<span>›</span>' + (i === trail.length - 1 ? '<span>' + esc(tm.title) + '</span>'
@@ -43,30 +43,30 @@
 
     root.innerHTML =
       '<nav class="crumbs">' + crumbs + '</nav>' +
-      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">🎓 Egyetemi nézet</span>' : '') + '</h1><p class="lead">' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
+      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">' + S.t('🎓 Egyetemi nézet') + '</span>' : '') + S.trBadge(m) + '</h1><p class="lead"' + S.huAttr(m) + '>' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
       '<div class="ex-layout">' +
       '<div class="ex-stage card"><div class="ex-toolbar">' +
-      '<button type="button" class="btn primary" id="ex-explode">⇱ Szétszedés</button>' +
-      '<button type="button" class="btn on" id="ex-badges">① Számok</button>' +
-      '<button type="button" class="btn" id="ex-game">🎯 Keresd meg!</button>' +
-      '<span class="zoom-btns"><button type="button" class="btn" id="ex-zin" aria-label="Nagyítás">＋</button><button type="button" class="btn" id="ex-zout" aria-label="Kicsinyítés">−</button><button type="button" class="btn" id="ex-zreset" aria-label="Teljes nézet">⟲</button></span>' +
-      (m.scale ? '<span class="scale">Valódi méret: ' + esc(m.scale) + '</span>' : '') + '</div>' +
-      '<svg class="ex-svg" id="ex-svg" viewBox="' + vb + '" role="group" aria-label="' + esc(m.title) + ' alkatrészei">' +
+      '<button type="button" class="btn primary" id="ex-explode">' + S.t('⇱ Szétszedés') + '</button>' +
+      '<button type="button" class="btn on" id="ex-badges">' + S.t('① Számok') + '</button>' +
+      '<button type="button" class="btn" id="ex-game">' + S.t('🎯 Keresd meg!') + '</button>' +
+      '<span class="zoom-btns"><button type="button" class="btn" id="ex-zin" aria-label="' + S.esc(S.t('Nagyítás')) + '">＋</button><button type="button" class="btn" id="ex-zout" aria-label="' + S.esc(S.t('Kicsinyítés')) + '">−</button><button type="button" class="btn" id="ex-zreset" aria-label="' + S.esc(S.t('Teljes nézet')) + '">⟲</button></span>' +
+      (m.scale ? '<span class="scale">' + S.t('Valódi méret:') + ' ' + esc(m.scale) + '</span>' : '') + '</div>' +
+      '<svg class="ex-svg" id="ex-svg" viewBox="' + vb + '" role="group" aria-label="' + esc(S.t('{x} alkatrészei', { x: m.title })) + '">' +
       (m.backdrop || '') + partsSvg + '<g id="ex-parts-end"></g>' + (m.overlay || '') + '<g id="ex-badges-layer"></g></svg>' +
-      '<div class="part-chips" id="ex-chips">' + m.parts.map(function (p, i) {
+      '<div class="part-chips" id="ex-chips"' + S.huAttr(m) + '>' + m.parts.map(function (p, i) {
         return '<button type="button" data-id="' + p.id + '"><i>' + (i + 1) + '</i>' + (uniMode && sci(p) ? '<span class="chip-sci">' + esc(sci(p)) + '</span><small>' + esc(p.name) + '</small>' : esc(p.name)) + '</button>';
       }).join('') + '</div></div>' +
       '<aside class="ex-info card" id="ex-info" aria-live="polite"></aside></div>' +
-      (m.steps && m.steps.length ? '<h2>Hogyan készül? – lépésről lépésre</h2><div class="steps card" id="ex-steps"></div>' : '') +
-      (m.history && m.history.length ? '<h2>Történet: mikor és hogyan alakult ki?</h2><ul class="history">' + m.history.map(function (h) {
+      (m.steps && m.steps.length ? '<h2>' + S.t('Hogyan készül? – lépésről lépésre') + '</h2><div class="steps card" id="ex-steps"' + S.huAttr(m) + '></div>' : '') +
+      (m.history && m.history.length ? '<h2>' + S.t('Történet: mikor és hogyan alakult ki?') + '</h2><ul class="history"' + S.huAttr(m) + '>' + m.history.map(function (h) {
         return '<li><b>' + esc(h.year) + '</b>' + S.inline(h.text) + '</li>';
       }).join('') + '</ul>' : '') +
       (m.uni ? (S.level === 'egyetem'
-        ? '<h2>🎓 Egyetemi mélység</h2><div class="lesson-body">' + md(m.uni.text || '') + '</div>' + (m.uni.widgets || []).map(function (w) {
+        ? '<h2>' + S.t('🎓 Egyetemi mélység') + '</h2><div class="lesson-body"' + S.huAttr(m.uni) + '>' + md(m.uni.text || '') + '</div>' + (m.uni.widgets || []).map(function (w) {
           return '<div class="widget card" data-widget="' + esc(JSON.stringify(w)) + '"></div>';
-        }).join('') + (S.termCards ? S.termCards(m.uni.terms, 'Kapcsolódó szakszavak') : '')
-        : '<div class="note uni-hint" style="margin-top:24px"><b class="t">🎓 Egyetemistáknak</b><p>Ehhez a modellhez paraméterezhető szimuláció, képletek és angol szakszavak is tartoznak. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p></div>') : '') +
-      (m.quiz && m.quiz.length ? '<h2>Ellenőrizd magad!</h2><div class="quiz card" id="ex-quiz"></div>' : '');
+        }).join('') + (S.termCards ? S.termCards(m.uni.terms, S.t('Kapcsolódó szakszavak')) : '')
+        : '<div class="note uni-hint" style="margin-top:24px"><b class="t">' + S.t('🎓 Egyetemistáknak') + '</b><p>' + S.t('Ehhez a modellhez paraméterezhető szimuláció, képletek és angol szakszavak is tartoznak.') + ' <button type="button" class="linkish" data-level="egyetem">' + S.t('Váltás egyetemi szintre') + '</button></p></div>') : '') +
+      (m.quiz && m.quiz.length ? '<h2>' + S.t('Ellenőrizd magad!') + '</h2><div class="quiz card" id="ex-quiz"' + S.huAttr(m) + '></div>' : '');
 
     var svg = root.querySelector('#ex-svg');
     var info = root.querySelector('#ex-info');
@@ -97,23 +97,23 @@
     function paintInfo() {
       if (!selId) {
         if (uniMode && m.uni && m.uni.text) {
-          info.innerHTML = '<h3>🎓 Egyetemi áttekintés</h3>' + md(m.uni.text) +
-            '<p class="muted">Kattints egy alkatrészre: a szakmai (latin/angol) nevét és egyetemi szintű leírását látod. Az iskolai magyarázat a „Mi ez? (alapok)” fülön marad elérhető.</p>';
+          info.innerHTML = '<h3>' + S.t('🎓 Egyetemi áttekintés') + '</h3><div' + S.huAttr(m.uni) + '>' + md(m.uni.text) + '</div>' +
+            '<p class="muted">' + S.t('Kattints egy alkatrészre: a szakmai (latin/angol) nevét és egyetemi szintű leírását látod. Az iskolai magyarázat a „Mi ez? (alapok)” fülön marad elérhető.') + '</p>';
         } else {
-          info.innerHTML = '<h3>Fedezd fel!</h3>' + md(m.intro || '') +
-            (uniMode ? '<p class="note" style="font-size:.9rem">🎓 Ehhez a modellhez még nincs külön egyetemi áttekintés; az alkatrészeknél a szakmai leírást látod, ahol van.</p>' : '') +
-            '<p class="muted">Kattints egy alkatrészre a rajzon vagy a listában. A <b>Szétszedés</b> gombbal szétnyithatod a darabokat.</p>';
+          info.innerHTML = '<h3>' + S.t('Fedezd fel!') + '</h3><div' + S.huAttr(m) + '>' + md(m.intro || '') + '</div>' +
+            (uniMode ? '<p class="note" style="font-size:.9rem">' + S.t('🎓 Ehhez a modellhez még nincs külön egyetemi áttekintés; az alkatrészeknél a szakmai leírást látod, ahol van.') + '</p>' : '') +
+            '<p class="muted">' + S.t('Kattints egy alkatrészre a rajzon vagy a listában. A') + ' <b>' + S.t('Szétszedés') + '</b> ' + S.t('gombbal szétnyithatod a darabokat.') + '</p>';
         }
         var mFacts = S.factsFor ? S.factsFor('modell:' + m.id) : [];
-        if (mFacts.length) { info.insertAdjacentHTML('beforeend', '<div class="fact-tab"><b>💡 Tudtad?</b>' + mFacts.map(function (f) { return S.factCard(f, { skipHref: '#/felfedezo/' + m.id }); }).join('') + '</div>'); S.bindFacts(info); }
+        if (mFacts.length) { info.insertAdjacentHTML('beforeend', '<div class="fact-tab"><b>' + S.t('💡 Tudtad?') + '</b>' + mFacts.map(function (f) { return S.factCard(f, { skipHref: '#/felfedezo/' + m.id }); }).join('') + '</div>'); S.bindFacts(info); }
         return;
       }
       var e = byId[selId], p = e.p;
       var uni = uniMode;
-      var tabs = (uni && p.uni ? [['uni', '🎓 Szakmai leírás', p.uni]] : []).concat([['what', uni ? 'Mi ez? (alapok)' : 'Mi ez?', p.what], ['made', 'Miből van?', p.madeOf], ['how', 'Hogyan készül?', p.how]])
+      var tabs = (uni && p.uni ? [['uni', S.t('🎓 Szakmai leírás'), p.uni]] : []).concat([['what', uni ? S.t('Mi ez? (alapok)') : S.t('Mi ez?'), p.what], ['made', S.t('Miből van?'), p.madeOf], ['how', S.t('Hogyan készül?'), p.how]])
         .filter(function (t) { return t[2]; });
       var pFacts = S.factsFor ? S.factsFor('modell:' + m.id + '#' + p.id) : [];
-      if (p.fact || pFacts.length) tabs.push(['fact', '💡 Tudtad?' + (pFacts.length + (p.fact ? 1 : 0) > 1 ? ' (' + (pFacts.length + (p.fact ? 1 : 0)) + ')' : ''), 'x']);
+      if (p.fact || pFacts.length) tabs.push(['fact', S.t('💡 Tudtad?') + (pFacts.length + (p.fact ? 1 : 0) > 1 ? ' (' + (pFacts.length + (p.fact ? 1 : 0)) + ')' : ''), 'x']);
       if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0] ? tabs[0][0] : 'what';
       var cur = tabs.filter(function (t) { return t[0] === tab; })[0];
       var link = p.link && S.models[p.link];
@@ -121,15 +121,15 @@
         '<div class="tabs" role="tablist">' + tabs.map(function (t) {
           return '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>' +
-        (tab === 'fact' ? '<div class="fact-tab">' + (p.fact ? '<div class="fact">💡 ' + S.inline(p.fact) + '</div>' : '') + pFacts.map(function (f) { return S.factCard(f, { open: pFacts.length === 1 && !p.fact, skipHref: '#/felfedezo/' + m.id }); }).join('') + '</div>'
-          : '<div>' + md(cur ? cur[2] : '') + '</div>') +
+        (tab === 'fact' ? '<div class="fact-tab">' + (p.fact ? '<div class="fact"' + S.huAttr(p) + '>💡 ' + S.inline(p.fact) + '</div>' : '') + pFacts.map(function (f) { return S.factCard(f, { open: pFacts.length === 1 && !p.fact, skipHref: '#/felfedezo/' + m.id }); }).join('') + '</div>'
+          : '<div' + (tab === 'uni' ? S.huAttr({ _tr: p._truni }) : S.huAttr(p)) + '>' + md(cur ? cur[2] : '') + '</div>') +
         (uni && !p.latin && !p.en ? '' : '') +
-        (uni && S.termCards ? S.termCards(p.terms, 'Szakszavak ehhez az alkatrészhez') : '') +
-        (!uni && (p.uni || (p.terms && p.terms.length)) ? '<p class="muted" style="font-size:.88rem;margin-top:10px">🎓 Ehhez az alkatrészhez egyetemi magyarázat is tartozik. <button type="button" class="linkish" data-level="egyetem">Egyetemi szint</button></p>' : '') +
-        (link ? '<p style="margin-top:14px"><a class="btn primary" href="#/felfedezo/' + trail.concat(p.link).join('/') + '">🔍 Nézz bele: ' + esc(link.title) + ' →</a></p>' : '') +
-        (p.lesson ? '<p><a class="btn" href="#/lecke/' + p.lesson + '">📘 Kapcsolódó lecke</a></p>' : '') +
+        (uni && S.termCards ? S.termCards(p.terms, S.t('Szakszavak ehhez az alkatrészhez')) : '') +
+        (!uni && (p.uni || (p.terms && p.terms.length)) ? '<p class="muted" style="font-size:.88rem;margin-top:10px">' + S.t('🎓 Ehhez az alkatrészhez egyetemi magyarázat is tartozik.') + ' <button type="button" class="linkish" data-level="egyetem">' + S.t('Egyetemi szint') + '</button></p>' : '') +
+        (link ? '<p style="margin-top:14px"><a class="btn primary" href="#/felfedezo/' + trail.concat(p.link).join('/') + '">' + S.t('🔍 Nézz bele:') + ' ' + esc(link.title) + ' →</a></p>' : '') +
+        (p.lesson ? '<p><a class="btn" href="#/lecke/' + p.lesson + '">' + S.t('📘 Kapcsolódó lecke') + '</a></p>' : '') +
         '<div class="row" style="margin-top:12px"><button type="button" class="btn" id="ex-prev">←</button><button type="button" class="btn" id="ex-next">→</button>' +
-        '<button type="button" class="btn" id="ex-clear">Áttekintés</button></div>';
+        '<button type="button" class="btn" id="ex-clear">' + S.t('Áttekintés') + '</button></div>';
       if (S.bindFacts) S.bindFacts(info);
       info.querySelectorAll('[data-tab]').forEach(function (b) {
         b.addEventListener('click', function () { tab = b.dataset.tab; paintInfo(); });
@@ -255,7 +255,7 @@
     var exBtn = root.querySelector('#ex-explode');
     exBtn.addEventListener('click', function () {
       exploded = !exploded;
-      exBtn.textContent = exploded ? '⇲ Összerakás' : '⇱ Szétszedés';
+      exBtn.textContent = exploded ? S.t('⇲ Összerakás') : S.t('⇱ Szétszedés');
       applyTransforms();
       if (hlIds) zoomToParts(hlIds);
     });
@@ -271,14 +271,14 @@
       if (game.i >= game.order.length) {
         var best = S.store.get('exGame', {}), prev = best[m.id];
         if (prev == null || game.first > prev) { best[m.id] = game.first; S.store.set('exGame', best); }
-        b.innerHTML = '<b>🏁 Kész!</b> ' + game.first + ' / ' + game.order.length + ' alkatrészt találtál el elsőre.' + (game.first === game.order.length ? ' Hibátlan! 🎉' : '') +
-          ' <button type="button" class="btn sm" id="gm-again">Újra</button>';
+        b.innerHTML = '<b>' + S.t('🏁 Kész!') + '</b> ' + S.t('{a} / {n} alkatrészt találtál el elsőre.', { a: game.first, n: game.order.length }) + (game.first === game.order.length ? ' ' + S.t('Hibátlan! 🎉') : '') +
+          ' <button type="button" class="btn sm" id="gm-again">' + S.t('Újra') + '</button>';
         b.querySelector('#gm-again').addEventListener('click', startGame);
         return;
       }
       var p = byId[game.order[game.i]].p;
       game.tries = 0;
-      b.innerHTML = '<span class="muted">' + (game.i + 1) + ' / ' + game.order.length + '</span> <span>Hol van: <b>' + esc(uniMode && sci(p) ? sci(p) : p.name) + '</b>?</span> <span class="muted">Kattints rá a rajzon!</span> <span class="gm-score">✔ ' + game.first + '</span>';
+      b.innerHTML = '<span class="muted">' + (game.i + 1) + ' / ' + game.order.length + '</span> <span>Hol van: <b>' + esc(uniMode && sci(p) ? sci(p) : p.name) + '</b>?</span> <span class="muted">' + S.t('Kattints rá a rajzon!') + '</span> <span class="gm-score">✔ ' + game.first + '</span>';
     }
     function flash(g, cls) { g.classList.add(cls); setTimeout(function () { g.classList.remove(cls); }, 650); }
     function gameClick(g) {
@@ -291,14 +291,14 @@
         game.tries++; flash(g, 'gm-bad');
         var b = gameBanner(), hint = b.querySelector('.gm-hint');
         if (!hint) { hint = document.createElement('div'); hint.className = 'gm-hint'; b.appendChild(hint); }
-        hint.textContent = 'Ez a(z) ' + byId[g.dataset.id].p.name + '. Próbáld újra!' + (game.tries >= 2 ? ' Tipp: nézd meg a „Szétszedés” nézetben!' : '');
+        hint.textContent = S.t('Ez a(z) {x}. Próbáld újra!', { x: byId[g.dataset.id].p.name }) + (game.tries >= 2 ? ' ' + S.t('Tipp: nézd meg a „Szétszedés” nézetben!') : '');
       }
     }
     function startGame() {
       select(null);
       game = { order: S.shuffle(m.parts.map(function (p) { return p.id; })), i: 0, first: 0, tries: 0 };
       root.classList.add('ex-gaming');
-      gameBtn.textContent = '✕ Játék vége'; gameBtn.classList.add('on');
+      gameBtn.textContent = S.t('✕ Játék vége'); gameBtn.classList.add('on');
       gameNext();
     }
     function stopGame() {
@@ -319,12 +319,12 @@
     function paintStep() {
       var st = m.steps[step];
       stepsBox.innerHTML = '<div class="step-head"><div class="dots">' + m.steps.map(function (_, i) {
-        return '<button type="button" aria-label="' + (i + 1) + '. lépés" class="' + (i === step ? 'on' : i < step ? 'past' : '') + '" data-i="' + i + '"></button>';
+        return '<button type="button" aria-label="' + S.esc(S.t('{n}. lépés', { n: i + 1 })) + '" class="' + (i === step ? 'on' : i < step ? 'past' : '') + '" data-i="' + i + '"></button>';
       }).join('') + '</div><span class="muted">' + (step + 1) + ' / ' + m.steps.length + '</span></div>' +
         '<div class="step-body"><h3>' + (st.icon ? st.icon + ' ' : '') + esc(st.title) + (st.when ? ' <small>' + esc(st.when) + '</small>' : '') + '</h3>' + md(st.text) + '</div>' +
-        '<div class="row"><button type="button" class="btn" id="st-prev"' + (step ? '' : ' disabled') + '>← Előző</button>' +
-        '<button type="button" class="btn primary" id="st-next"' + (step < m.steps.length - 1 ? '' : ' disabled') + '>Következő lépés →</button>' +
-        (st.parts ? '<button type="button" class="btn" id="st-show">Mutasd a rajzon</button>' : '') + '</div>';
+        '<div class="row"><button type="button" class="btn" id="st-prev"' + (step ? '' : ' disabled') + '>' + S.t('← Előző') + '</button>' +
+        '<button type="button" class="btn primary" id="st-next"' + (step < m.steps.length - 1 ? '' : ' disabled') + '>' + S.t('Következő lépés →') + '</button>' +
+        (st.parts ? '<button type="button" class="btn" id="st-show">' + S.t('Mutasd a rajzon') + '</button>' : '') + '</div>';
       stepsBox.querySelectorAll('.dots button').forEach(function (b) {
         b.addEventListener('click', function () { step = +b.dataset.i; paintStep(); });
       });
@@ -340,7 +340,7 @@
     if (stepsBox) paintStep();
     if (m.quiz && m.quiz.length) S.renderQuiz(root.querySelector('#ex-quiz'), m.quiz, 'model/' + m.id);
 
-    if (S.bindTools) S.bindTools(root, 'modell:' + m.id, { title: m.title, href: '#/felfedezo/' + m.id, kind: 'Mi miből áll? · modell', icon: m.icon }, root.querySelector('#ex-info'));
+    if (S.bindTools) S.bindTools(root, 'modell:' + m.id, { title: m.title, href: '#/felfedezo/' + m.id, kind: S.t('Mi miből áll? · modell'), icon: m.icon }, root.querySelector('#ex-info'));
     if (S.mountWidgets) S.mountWidgets(root);
     applyTransforms();
     var pre = S.params && S.params.resz;

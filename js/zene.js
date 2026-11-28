@@ -120,15 +120,15 @@
 
   /* ================= közös UI ================= */
   function crumbs(cur) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (cur ? '<a href="#/zene">Zene</a><span>›</span><span>' + esc(cur) + '</span>' : '<span>Zene</span>') + '</nav>';
+    return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (cur ? S.t('<a href="#/zene">Zene</a><span>›</span><span>') + esc(cur) + '</span>' : S.t('<span>Zene</span>')) + '</nav>';
   }
-  function muteBtn() { return '<button type="button" class="btn sm zn-mute" data-zn="mute" aria-pressed="' + (nema() ? 'true' : 'false') + '">' + (nema() ? '🔇 Hang: némítva' : '🔊 Hang: be') + '</button>'; }
+  function muteBtn() { return '<button type="button" class="btn sm zn-mute" data-zn="mute" aria-pressed="' + (nema() ? 'true' : 'false') + '">' + (nema() ? S.t('🔇 Hang: némítva') : '🔊 Hang: be') + '</button>'; }
   function bindMute(main) {
     main.querySelectorAll('[data-zn="mute"]').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = !nema(); S.store.set('zene.nema', v);
         if (v && AC && AC.suspend) { try { AC.suspend(); } catch (e) { /* */ } }
-        main.querySelectorAll('[data-zn="mute"]').forEach(function (x) { x.textContent = v ? '🔇 Hang: némítva' : '🔊 Hang: be'; x.setAttribute('aria-pressed', v ? 'true' : 'false'); });
+        main.querySelectorAll('[data-zn="mute"]').forEach(function (x) { x.textContent = v ? S.t('🔇 Hang: némítva') : '🔊 Hang: be'; x.setAttribute('aria-pressed', v ? 'true' : 'false'); });
       });
     });
   }
@@ -136,7 +136,7 @@
     main.innerHTML = crumbs(cur) +
       '<div class="zn-head"><h1>' + icon + ' ' + esc(title) + '</h1>' + muteBtn() + '</div>' +
       (lead ? '<p class="lead">' + lead + '</p>' : '') + '<div data-zn="body"></div>' +
-      '<p class="zn-foot"><a class="btn" href="#/zene">← Vissza a Zene eszköztárhoz</a> <a class="btn" href="#/tantargy/enek-zene">🎵 Ének-zene leckék</a></p>';
+      S.t('<p class="zn-foot"><a class="btn" href="#/zene">← Vissza a Zene eszköztárhoz</a> <a class="btn" href="#/tantargy/enek-zene">🎵 Ének-zene leckék</a></p>');
     bindMute(main);
     return main.querySelector('[data-zn="body"]');
   }
@@ -155,30 +155,30 @@
   }
   function scoreBox(id) { return '<div class="zn-score" id="' + id + '"></div>'; }
   function paintScore(el, pts, key, extra) {
-    el.innerHTML = '<span>⭐ <b>' + nf(pts) + '</b> pont</span>' + (extra || '') + '<span class="muted">Legjobb: ' + nf(best(key)) + '</span>';
+    el.innerHTML = '<span>⭐ <b>' + nf(pts) + S.t('</b> pont</span>') + (extra || '') + S.t('<span class="muted">Legjobb: ') + nf(best(key)) + '</span>';
   }
 
   /* ================= 1. ZONGORA ================= */
   /* Közkincs dallamok (népdalok, ill. 1827-ben elhunyt szerző műve). Hang: [midi, ütés]. */
   var SONGS = [
-    { id: 'boci', title: 'Boci, boci tarka', origin: 'magyar gyermekdal (népi, közkincs)', bpm: 100, phrases: [
+    { id: 'boci', title: 'Boci, boci tarka', origin: S.t('magyar gyermekdal (népi, közkincs)'), bpm: 100, phrases: [
       [[60, .5], [64, .5], [60, .5], [64, .5], [67, 1], [67, 1]],
       [[60, .5], [64, .5], [60, .5], [64, .5], [67, 1], [67, 1]],
       [[72, .5], [71, .5], [69, .5], [67, .5], [65, 1], [69, 1]],
       [[67, .5], [65, .5], [64, .5], [62, .5], [60, 1], [60, 1]]] },
-    { id: 'csillag', title: 'Ah, vous dirai-je, maman („Ragyogj, kis csillag” dallama)', origin: 'francia népdal a 18. századból (közkincs)', bpm: 96, phrases: [
+    { id: 'csillag', title: 'Ah, vous dirai-je, maman („Ragyogj, kis csillag” dallama)', origin: S.t('francia népdal a 18. századból (közkincs)'), bpm: 96, phrases: [
       [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2]],
       [[65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]],
       [[67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2]],
       [[67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2]],
       [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2]],
       [[65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]]] },
-    { id: 'janos', title: 'Frère Jacques („János bácsi”) – kánon', origin: 'francia népdal (közkincs)', bpm: 104, phrases: [
+    { id: 'janos', title: S.t('Frère Jacques („János bácsi”) – kánon'), origin: S.t('francia népdal (közkincs)'), bpm: 104, phrases: [
       [[67, 1], [69, 1], [71, 1], [67, 1]], [[67, 1], [69, 1], [71, 1], [67, 1]],
       [[71, 1], [72, 1], [74, 2]], [[71, 1], [72, 1], [74, 2]],
       [[74, .5], [76, .5], [74, .5], [72, .5], [71, 1], [67, 1]], [[74, .5], [76, .5], [74, .5], [72, .5], [71, 1], [67, 1]],
       [[67, 1], [62, 1], [67, 2]], [[67, 1], [62, 1], [67, 2]]] },
-    { id: 'orom', title: 'Örömóda (Beethoven: IX. szimfónia, 1824)', origin: 'Ludwig van Beethoven (1770–1827) – közkincs; ma az Európai Unió himnuszának dallama', bpm: 108, phrases: [
+    { id: 'orom', title: S.t('Örömóda (Beethoven: IX. szimfónia, 1824)'), origin: S.t('Ludwig van Beethoven (1770–1827) – közkincs; ma az Európai Unió himnuszának dallama'), bpm: 108, phrases: [
       [[71, 1], [71, 1], [72, 1], [74, 1], [74, 1], [72, 1], [71, 1], [69, 1], [67, 1], [67, 1], [69, 1], [71, 1], [71, 1.5], [69, .5], [69, 2]],
       [[71, 1], [71, 1], [72, 1], [74, 1], [74, 1], [72, 1], [71, 1], [69, 1], [67, 1], [67, 1], [69, 1], [71, 1], [69, 1.5], [67, .5], [67, 2]],
       [[69, 1], [69, 1], [71, 1], [67, 1], [69, 1], [71, .5], [72, .5], [71, 1], [67, 1], [69, 1], [71, .5], [72, .5], [71, 1], [69, 1], [67, 1], [69, 1], [62, 2]],
@@ -220,26 +220,26 @@
   }
 
   function toolZongora(main) {
-    var body = head(main, 'Zongora', '🎹', 'Virtuális zongora',
-      uni() ? 'Két oktáv (c¹–c³) egyenlő temperálású hangolással (a¹ = 440 Hz). Játssz egérrel, érintéssel vagy a gép billentyűzetével; a dallamokat frázisonként utánjátszhatod.'
-        : 'Kattints vagy bökj a billentyűkre! A gépeden az <b>A S D F G H J K</b> sor is zongora. Hallgass meg egy dalt, aztán játszd utána sorról sorra!');
+    var body = head(main, S.t('Zongora'), '🎹', S.t('Virtuális zongora'),
+      uni() ? S.t('Két oktáv (c¹–c³) egyenlő temperálású hangolással (a¹ = 440 Hz). Játssz egérrel, érintéssel vagy a gép billentyűzetével; a dallamokat frázisonként utánjátszhatod.')
+        : S.t('Kattints vagy bökj a billentyűkre! A gépeden az <b>A S D F G H J K</b> sor is zongora. Hallgass meg egy dalt, aztán játszd utána sorról sorra!'));
     var inst = 'zongora', solmi = !uni(), letters = true, hint = !uni();
     body.innerHTML =
       '<div class="card pad zn-card">' +
-      '<div class="row zn-row">' + seg('inst', [['zongora', '🎹 Zongora'], ['orgona', '⛪ Orgona'], ['vonos', '🎻 Vonós'], ['fuvola', '🪈 Fuvola'], ['pengeto', '🎸 Pengetős']], inst) +
-      '<label class="zn-chk"><input type="checkbox" data-zn="solmi"' + (solmi ? ' checked' : '') + '> szolmizáció (dó = C)</label></div>' +
+      '<div class="row zn-row">' + seg('inst', [['zongora', S.t('🎹 Zongora')], ['orgona', '⛪ Orgona'], ['vonos', S.t('🎻 Vonós')], ['fuvola', S.t('🪈 Fuvola')], ['pengeto', S.t('🎸 Pengetős')]], inst) +
+      '<label class="zn-chk"><input type="checkbox" data-zn="solmi"' + (solmi ? ' checked' : '') + S.t('> szolmizáció (dó = C)</label></div>') +
       '<div data-zn="kb"></div>' +
-      '<div class="zn-display" aria-live="polite"><b data-zn="nm">Nyomj meg egy billentyűt!</b><span data-zn="hz" class="muted"></span></div>' +
-      '<p class="muted zn-small">Magyar hangnevek: <b>C D E F G A H</b>. Amit angolul „B”-nek hívnak, az nálunk <b>H</b>; a magyar <b>B</b> a H-nál egy félhanggal mélyebb fekete billentyű (angolul B♭). A keresztes hangok neve <b>-isz</b> végű (Cisz, Fisz), a béseké <b>-esz</b> (Desz, Esz).</p>' +
+      S.t('<div class="zn-display" aria-live="polite"><b data-zn="nm">Nyomj meg egy billentyűt!</b><span data-zn="hz" class="muted"></span></div>') +
+      S.t('<p class="muted zn-small">Magyar hangnevek: <b>C D E F G A H</b>. Amit angolul „B”-nek hívnak, az nálunk <b>H</b>; a magyar <b>B</b> a H-nál egy félhanggal mélyebb fekete billentyű (angolul B♭). A keresztes hangok neve <b>-isz</b> végű (Cisz, Fisz), a béseké <b>-esz</b> (Desz, Esz).</p>') +
       '</div>' +
-      '<div class="card pad zn-card"><h2>🎶 Dallamok utánjátszása</h2>' +
+      S.t('<div class="card pad zn-card"><h2>🎶 Dallamok utánjátszása</h2>') +
       '<div class="chips" data-zn="songs">' + SONGS.map(function (s, i) { return '<button type="button" class="chip' + (i ? '' : ' on') + '" data-song="' + i + '">' + esc(s.title.split(' (')[0].split(' –')[0]) + '</button>'; }).join('') + '</div>' +
       '<p class="muted zn-small" data-zn="origin"></p>' +
-      '<div class="row zn-row"><button type="button" class="btn" data-zn="listen">▶ Meghallgatom az egészet</button>' +
-      '<button type="button" class="btn primary" data-zn="start">🎯 Utánjátszom</button>' +
-      '<button type="button" class="btn" data-zn="again" disabled>↻ Sor újra</button>' +
-      '<label class="zn-chk"><input type="checkbox" data-zn="hint"' + (hint ? ' checked' : '') + '> súgó (mutatja a következő billentyűt)</label>' +
-      '<label class="zn-chk"><input type="checkbox" data-zn="let" checked> hangnevek kiírása</label></div>' +
+      S.t('<div class="row zn-row"><button type="button" class="btn" data-zn="listen">▶ Meghallgatom az egészet</button>') +
+      S.t('<button type="button" class="btn primary" data-zn="start">🎯 Utánjátszom</button>') +
+      S.t('<button type="button" class="btn" data-zn="again" disabled>↻ Sor újra</button>') +
+      '<label class="zn-chk"><input type="checkbox" data-zn="hint"' + (hint ? ' checked' : '') + S.t('> súgó (mutatja a következő billentyűt)</label>') +
+      S.t('<label class="zn-chk"><input type="checkbox" data-zn="let" checked> hangnevek kiírása</label></div>') +
       '<div class="zn-phr" data-zn="phr"></div><div data-zn="msg" aria-live="polite"></div>' + scoreBox('zn-sc') + '</div>';
     var kbBox = body.querySelector('[data-zn="kb"]');
     function drawKb() { kbBox.innerHTML = pianoHTML(60, 84, solmi); }
@@ -253,7 +253,7 @@
       play(inst, m, 0, inst === 'pengeto' ? 0.6 : 0.7);
       flash(kbBox, m);
       body.querySelector('[data-zn="nm"]').textContent = noteLabel(m) + (SOLMI[m % 12] ? ' · ' + SOLMI[m % 12] : '') + (uni() ? ' · ' + octName(m) : '');
-      body.querySelector('[data-zn="hz"]').textContent = uni() ? hz(m).toFixed(2).replace('.', ',') + ' Hz' : '';
+      body.querySelector('[data-zn="hz"]').textContent = uni() ? S.fmtNum(hz(m), 2, 'fix') + ' Hz' : '';
       if (st && st.wait) check(m);
     }
     function paintPhrase() {
@@ -267,9 +267,9 @@
     function playPhrase() {
       if (!st) return;
       st.wait = false; paintPhrase();
-      say('👂 Figyeld meg a ' + (st.p + 1) + '. sort…', 'warn');
+      say(S.t('👂 Figyeld meg a ') + (st.p + 1) + '. sort…', 'warn');
       var ms = playSeq(kbBox, SONGS[song].phrases[st.p], SONGS[song].bpm, inst);
-      later(function () { if (!st) return; st.wait = true; st.i = 0; st.miss = 0; paintPhrase(); say('🎹 Most te jössz! Játszd el ugyanezt.', 'ok'); }, ms + 250);
+      later(function () { if (!st) return; st.wait = true; st.i = 0; st.miss = 0; paintPhrase(); say(S.t('🎹 Most te jössz! Játszd el ugyanezt.'), 'ok'); }, ms + 250);
     }
     function check(m) {
       var ph = SONGS[song].phrases[st.p], want = ph[st.i][0];
@@ -279,15 +279,15 @@
           var bonus = st.miss ? 0 : 200; pts += bonus; st.wait = false;
           if (st.p + 1 >= SONGS[song].phrases.length) {
             best('zongora', pts); paintScore(sc, pts, 'zongora');
-            say('🎉 Kész az egész dal! ' + (bonus ? 'Hibátlan utolsó sor: +200 pont. ' : '') + 'Összesen <b>' + nf(pts) + '</b> pont.', 'ok');
+            say(S.t('🎉 Kész az egész dal! ') + (bonus ? S.t('Hibátlan utolsó sor: +200 pont. ') : '') + S.t('Összesen <b>') + nf(pts) + S.t('</b> pont.'), 'ok');
             st = null; paintPhrase(); body.querySelector('[data-zn="again"]').disabled = true; return;
           }
-          say('✔ Ügyes! ' + (bonus ? 'Hibátlan sor: +200 pont.' : '') + ' Jön a következő sor…', 'ok');
+          say(S.t('✔ Ügyes! ') + (bonus ? S.t('Hibátlan sor: +200 pont.') : '') + S.t(' Jön a következő sor…'), 'ok');
           st.p++; paintScore(sc, pts, 'zongora'); paintPhrase(); later(playPhrase, 1100); return;
         }
       } else {
         flash(kbBox, m, 'bad', 350); st.miss++;
-        say('Nem ez volt' + (st.miss >= 2 ? ' – a következő hang: <b>' + NOTE[want % 12] + '</b>' : '') + '. Próbáld újra!', 'bad');
+        say(S.t('Nem ez volt') + (st.miss >= 2 ? S.t(' – a következő hang: <b>') + NOTE[want % 12] + '</b>' : '') + S.t('. Próbáld újra!'), 'bad');
         if (st.miss >= 2) flash(kbBox, want, 'hint', 900);
       }
       paintScore(sc, pts, 'zongora'); paintPhrase();
@@ -320,7 +320,7 @@
     body.querySelector('[data-zn="listen"]').addEventListener('click', function () {
       stopAll(); st = null; paintPhrase();
       var all = []; SONGS[song].phrases.forEach(function (p) { all = all.concat(p); });
-      say('▶ ' + esc(SONGS[song].title) + (nema() ? ' – a hang némítva van, de a billentyűkön követheted.' : ''), 'warn');
+      say('▶ ' + esc(SONGS[song].title) + (nema() ? S.t(' – a hang némítva van, de a billentyűkön követheted.') : ''), 'warn');
       var ms = playSeq(kbBox, all, SONGS[song].bpm, inst);
       later(function () { say(''); }, ms + 400);
     });
@@ -336,11 +336,11 @@
   var RH = {
     ta: { b: 1, on: [0], syl: 'ta' },
     titi: { b: 1, on: [0, .5], syl: 'ti-ti' },
-    taa: { b: 2, on: [0], syl: 'tá-á' },
-    sz: { b: 1, on: [], syl: 'szün' },
+    taa: { b: 2, on: [0], syl: S.t('tá-á') },
+    sz: { b: 1, on: [], syl: S.t('szün') },
     tiri: { b: 1, on: [0, .25, .5, .75], syl: 'ti-ri-ti-ri' },
-    szink: { b: 2, on: [0, .5, 1.5], syl: 'ti-tá-ti' },
-    pont: { b: 2, on: [0, 1.5], syl: 'tá-i-ti' }
+    szink: { b: 2, on: [0, .5, 1.5], syl: S.t('ti-tá-ti') },
+    pont: { b: 2, on: [0, 1.5], syl: S.t('tá-i-ti') }
   };
   function rhythmPool() { return uni() ? ['ta', 'ta', 'titi', 'titi', 'taa', 'sz', 'tiri', 'szink', 'pont'] : ['ta', 'ta', 'ta', 'titi', 'titi', 'taa', 'sz']; }
   function genRhythm() {
@@ -395,25 +395,25 @@
   }
 
   function toolRitmus(main) {
-    var body = head(main, 'Ritmus', '🥁', 'Ritmusgyakorló',
-      uni() ? 'Metronóm, Kodály-féle ritmusszótagok (ta, ti-ti, tá-á, szün, ti-ri-ti-ri, szinkópa, pontozott ritmus) és visszakopogós pontozás 4/4-es ütemben.'
-        : 'Hallgasd meg a ritmust, mondd ki a szótagokat (<b>ta</b>, <b>ti-ti</b>, <b>tá-á</b>, <b>szün</b>), aztán kopogd vissza! Minden pontos koppintás pontot ér.');
+    var body = head(main, S.t('Ritmus'), '🥁', S.t('Ritmusgyakorló'),
+      uni() ? S.t('Metronóm, Kodály-féle ritmusszótagok (ta, ti-ti, tá-á, szün, ti-ri-ti-ri, szinkópa, pontozott ritmus) és visszakopogós pontozás 4/4-es ütemben.')
+        : S.t('Hallgasd meg a ritmust, mondd ki a szótagokat (<b>ta</b>, <b>ti-ti</b>, <b>tá-á</b>, <b>szün</b>), aztán kopogd vissza! Minden pontos koppintás pontot ér.'));
     var tempo = S.store.get('zene.tempo', 80) || 80, meter = 4;
     body.innerHTML =
-      '<div class="card pad zn-card"><h2>⏱ Metronóm</h2>' +
-      '<div class="row zn-row"><label class="zn-range">Tempó: <b data-zn="bpm">' + tempo + '</b> BPM <input type="range" min="50" max="140" step="2" value="' + tempo + '" data-zn="tempo"></label>' +
+      S.t('<div class="card pad zn-card"><h2>⏱ Metronóm</h2>') +
+      S.t('<div class="row zn-row"><label class="zn-range">Tempó: <b data-zn="bpm">') + tempo + '</b> BPM <input type="range" min="50" max="140" step="2" value="' + tempo + '" data-zn="tempo"></label>' +
       seg('meter', [['2', '2/4'], ['3', '3/4'], ['4', '4/4']], '4') +
-      '<button type="button" class="btn" data-zn="metro">▶ Indít</button></div>' +
+      S.t('<button type="button" class="btn" data-zn="metro">▶ Indít</button></div>') +
       '<div class="zn-beats" data-zn="beats"></div>' +
-      '<p class="muted zn-small">A BPM azt jelenti: hány ütés (negyed) szól egy perc alatt. 60 BPM = másodpercenként egy ütés. Az ütem első ütése hangsúlyos (magasabb kattanás).</p></div>' +
-      '<div class="card pad zn-card"><h2>👏 Kopogd vissza!</h2>' +
+      S.t('<p class="muted zn-small">A BPM azt jelenti: hány ütés (negyed) szól egy perc alatt. 60 BPM = másodpercenként egy ütés. Az ütem első ütése hangsúlyos (magasabb kattanás).</p></div>') +
+      S.t('<div class="card pad zn-card"><h2>👏 Kopogd vissza!</h2>') +
       '<div class="zn-legend">' + Object.keys(RH).filter(function (k) { return uni() || ['ta', 'titi', 'taa', 'sz'].indexOf(k) >= 0; }).map(function (k) {
-        return '<span><b>' + RH[k].syl + '</b> <small class="muted">' + ({ ta: '1 ütés', titi: '2 fél ütés', taa: '2 ütés', sz: '1 ütés csend', tiri: '4 negyed ütés', szink: 'fél + egy + fél', pont: 'másfél + fél' })[k] + '</small></span>';
+        return '<span><b>' + RH[k].syl + '</b> <small class="muted">' + ({ ta: S.t('1 ütés'), titi: S.t('2 fél ütés'), taa: S.t('2 ütés'), sz: S.t('1 ütés csend'), tiri: S.t('4 negyed ütés'), szink: S.t('fél + egy + fél'), pont: S.t('másfél + fél') })[k] + '</small></span>';
       }).join('') + '</div>' +
       '<div class="zn-rbox" data-zn="rbox"></div>' +
-      '<div class="row zn-row"><button type="button" class="btn" data-zn="new">🎲 Új ritmus</button><button type="button" class="btn" data-zn="hear">▶ Meghallgatom</button>' +
-      '<button type="button" class="btn primary" data-zn="go">🥁 Kopogom (4 előütés után)</button></div>' +
-      '<button type="button" class="zn-pad" data-zn="pad" aria-label="Koppintó: kattints, bökj vagy nyomd a szóközt">KOPP<small>kattints · bökj · szóköz</small></button>' +
+      S.t('<div class="row zn-row"><button type="button" class="btn" data-zn="new">🎲 Új ritmus</button><button type="button" class="btn" data-zn="hear">▶ Meghallgatom</button>') +
+      S.t('<button type="button" class="btn primary" data-zn="go">🥁 Kopogom (4 előütés után)</button></div>') +
+      S.t('<button type="button" class="zn-pad" data-zn="pad" aria-label="Koppintó: kattints, bökj vagy nyomd a szóközt">KOPP<small>kattints · bökj · szóköz</small></button>') +
       '<div data-zn="res" aria-live="polite"></div>' + scoreBox('zn-sc') + '</div>';
     var rbox = body.querySelector('[data-zn="rbox"]'), res = body.querySelector('[data-zn="res"]'), sc = body.querySelector('#zn-sc');
     var seq = genRhythm(), total = 0, rounds = 0, rec = null;
@@ -430,11 +430,11 @@
       mBeat = (mBeat + 1) % meter; mNext += beatSec() * 1000;
       later(tick, Math.max(10, mNext - performance.now()));
     }
-    function mStop() { mOn = false; var b = body.querySelector('[data-zn="metro"]'); if (b) b.textContent = '▶ Indít'; paintBeats(-1); }
+    function mStop() { mOn = false; var b = body.querySelector('[data-zn="metro"]'); if (b) b.textContent = S.t('▶ Indít'); paintBeats(-1); }
     STOPPERS.push(mStop);
     body.querySelector('[data-zn="metro"]').addEventListener('click', function () {
       if (mOn) { stopAll(); return; }
-      stopAll(); mOn = true; mBeat = 0; mNext = performance.now(); this.textContent = '⏹ Leállít'; STOPPERS.push(mStop); tick();
+      stopAll(); mOn = true; mBeat = 0; mNext = performance.now(); this.textContent = S.t('⏹ Leállít'); STOPPERS.push(mStop); tick();
     });
     body.querySelector('[data-zn="tempo"]').addEventListener('input', function () { tempo = +this.value; body.querySelector('[data-zn="bpm"]').textContent = tempo; S.store.set('zene.tempo', tempo); });
     onSeg(body, 'meter', function (v) { meter = +v; mBeat = 0; paintBeats(-1); });
@@ -456,7 +456,7 @@
       return (t0 + tt * bs) * 1000;
     }
     body.querySelector('[data-zn="new"]').addEventListener('click', function () { stopAll(); rec = null; seq = genRhythm(); draw(); res.innerHTML = ''; });
-    body.querySelector('[data-zn="hear"]').addEventListener('click', function () { stopAll(); rec = null; res.innerHTML = '<div class="w-msg warn">▶ Figyeld a szótagokat: ' + seq.filter(function (k) { return k !== '|'; }).map(function (k) { return RH[k].syl; }).join(' · ') + '</div>'; schedule(false); });
+    body.querySelector('[data-zn="hear"]').addEventListener('click', function () { stopAll(); rec = null; res.innerHTML = S.t('<div class="w-msg warn">▶ Figyeld a szótagokat: ') + seq.filter(function (k) { return k !== '|'; }).map(function (k) { return RH[k].syl; }).join(' · ') + '</div>'; schedule(false); });
     body.querySelector('[data-zn="go"]').addEventListener('click', function () {
       stopAll(); rec = null;
       var len = schedule(true, function () { rec = { t0: performance.now(), taps: [] }; res.innerHTML = '<div class="zn-count go">Most!</div>'; });
@@ -488,34 +488,34 @@
       var extra = taps.length - used.length; pts = Math.max(0, pts - extra * 50);
       var perfect = good === want.length && !extra; if (perfect) pts += 300;
       total += pts; rounds++;
-      best('ritmus', total); paintScore(sc, total, 'ritmus', '<span>' + rounds + '. kör</span>');
+      best('ritmus', total); paintScore(sc, total, 'ritmus', '<span>' + rounds + S.t('. kör</span>'));
       var W = beatsOf(seq) * bs, line = '<div class="zn-tl" aria-hidden="true">' + want.map(function (w, i) { return '<i class="w ' + marks[i] + '" style="left:' + (w / W * 100) + '%"></i>'; }).join('') +
         rec_taps(taps, W) + '</div>';
       res.innerHTML = line + '<div class="w-msg ' + (perfect ? 'ok' : good + ok >= want.length / 2 ? 'warn' : 'bad') + '">' +
-        (perfect ? '🎉 Tökéletes! +300 bónusz. ' : '') + '🎯 Pontos: ' + good + ' · közel: ' + ok + ' · kimaradt: ' + (want.length - good - ok) + (extra ? ' · fölösleges koppintás: ' + extra : '') +
-        ' → <b>+' + nf(pts) + '</b> pont</div><p class="muted zn-small">Felül a vonalon: ahol kopognod kellett (zöld = pontos, sárga = közel, piros = kimaradt); alul: ahol te koppintottál.</p>';
+        (perfect ? S.t('🎉 Tökéletes! +300 bónusz. ') : '') + S.t('🎯 Pontos: ') + good + S.t(' · közel: ') + ok + S.t(' · kimaradt: ') + (want.length - good - ok) + (extra ? S.t(' · fölösleges koppintás: ') + extra : '') +
+        ' → <b>+' + nf(pts) + S.t('</b> pont</div><p class="muted zn-small">Felül a vonalon: ahol kopognod kellett (zöld = pontos, sárga = közel, piros = kimaradt); alul: ahol te koppintottál.</p>');
     }
     function rec_taps(taps, W) { return taps.filter(function (t) { return t > -0.3 && t < W + 0.5; }).map(function (t) { return '<b style="left:' + Math.max(0, Math.min(100, t / W * 100)) + '%"></b>'; }).join(''); }
   }
 
   /* ================= 3. HALLÁS ================= */
-  var IVN = { 1: 'kis szekund', 2: 'nagy szekund', 3: 'kis terc', 4: 'nagy terc', 5: 'tiszta kvart', 6: 'tritónusz (bővített kvart)', 7: 'tiszta kvint', 8: 'kis szext', 9: 'nagy szext', 10: 'kis szeptim', 11: 'nagy szeptim', 12: 'tiszta oktáv' };
-  var CHORDS = { dur: [[0, 4, 7], 'dúr', 'nagy terc + kis terc (4 + 3 félhang): fényes, „vidám” hangzás'], moll: [[0, 3, 7], 'moll', 'kis terc + nagy terc (3 + 4 félhang): borongósabb, „szomorkás” hangzás'],
-    szuk: [[0, 3, 6], 'szűkített', 'két kis terc (3 + 3): feszült, oldásra váró'], bov: [[0, 4, 8], 'bővített', 'két nagy terc (4 + 4): lebegő, bizonytalan'] };
+  var IVN = { 1: S.t('kis szekund'), 2: S.t('nagy szekund'), 3: S.t('kis terc'), 4: S.t('nagy terc'), 5: S.t('tiszta kvart'), 6: S.t('tritónusz (bővített kvart)'), 7: S.t('tiszta kvint'), 8: S.t('kis szext'), 9: S.t('nagy szext'), 10: S.t('kis szeptim'), 11: S.t('nagy szeptim'), 12: S.t('tiszta oktáv') };
+  var CHORDS = { dur: [[0, 4, 7], S.t('dúr'), S.t('nagy terc + kis terc (4 + 3 félhang): fényes, „vidám” hangzás')], moll: [[0, 3, 7], 'moll', S.t('kis terc + nagy terc (3 + 4 félhang): borongósabb, „szomorkás” hangzás')],
+    szuk: [[0, 3, 6], S.t('szűkített'), S.t('két kis terc (3 + 3): feszült, oldásra váró')], bov: [[0, 4, 8], S.t('bővített'), S.t('két nagy terc (4 + 4): lebegő, bizonytalan')] };
   function toolHallas(main) {
-    var body = head(main, 'Hallás', '👂', 'Hallásfejlesztés',
-      uni() ? 'Hangmagasság-megkülönböztetés félhangnyi különbségekkel, mind a 12 hangköz és négyféle hármashangzat (dúr, moll, szűkített, bővített).'
-        : 'Edzd a füledet! Melyik hang a magasabb? Milyen messze van egymástól két hang? Vidám dúr vagy szomorkás moll?');
+    var body = head(main, S.t('Hallás'), '👂', S.t('Hallásfejlesztés'),
+      uni() ? S.t('Hangmagasság-megkülönböztetés félhangnyi különbségekkel, mind a 12 hangköz és négyféle hármashangzat (dúr, moll, szűkített, bővített).')
+        : S.t('Edzd a füledet! Melyik hang a magasabb? Milyen messze van egymástól két hang? Vidám dúr vagy szomorkás moll?'));
     var mode = 'magas', cur = null, pts = 0, streak = 0, n = 0;
-    body.innerHTML = '<div class="card pad zn-card"><div class="row zn-row">' + seg('mode', [['magas', '⬆️ Melyik magasabb?'], ['hangkoz', '📏 Hangköz'], ['akkord', '🎼 Dúr vagy moll?']], mode) + '</div>' +
+    body.innerHTML = '<div class="card pad zn-card"><div class="row zn-row">' + seg('mode', [['magas', S.t('⬆️ Melyik magasabb?')], ['hangkoz', S.t('📏 Hangköz')], ['akkord', S.t('🎼 Dúr vagy moll?')]], mode) + '</div>' +
       '<p class="muted zn-small" data-zn="help"></p>' +
-      '<div class="row zn-row"><button type="button" class="btn primary" data-zn="new">▶ Új feladat</button><button type="button" class="btn" data-zn="again" disabled>↻ Még egyszer</button></div>' +
+      S.t('<div class="row zn-row"><button type="button" class="btn primary" data-zn="new">▶ Új feladat</button><button type="button" class="btn" data-zn="again" disabled>↻ Még egyszer</button></div>') +
       '<div class="zn-opts" data-zn="opts"></div><div data-zn="res" aria-live="polite"></div>' + scoreBox('zn-sc') + '</div>';
     var opts = body.querySelector('[data-zn="opts"]'), res = body.querySelector('[data-zn="res"]'), sc = body.querySelector('#zn-sc');
     var HELP = {
-      magas: uni() ? 'Két hang szól egymás után; a különbség 1–2 félhang is lehet.' : 'Két hang szól egymás után. A magasabb hang „vékonyabb”, a mélyebb „vastagabb”.',
-      hangkoz: uni() ? 'Két hang szól egymás után (felfelé), majd együtt. A hangköz neve a két hang távolsága félhangokban.' : 'Két hang szól egymás után. Négy hangköz közül választhatsz: nagy szekund (lépés), nagy terc, tiszta kvint és oktáv (ugyanaz a hang magasabban).',
-      akkord: uni() ? 'Egy hármashangzat szól együtt, majd felbontva.' : 'Három hang szól egyszerre, aztán egymás után. A dúr általában vidámabb, a moll szomorkásabb.'
+      magas: uni() ? S.t('Két hang szól egymás után; a különbség 1–2 félhang is lehet.') : S.t('Két hang szól egymás után. A magasabb hang „vékonyabb”, a mélyebb „vastagabb”.'),
+      hangkoz: uni() ? S.t('Két hang szól egymás után (felfelé), majd együtt. A hangköz neve a két hang távolsága félhangokban.') : S.t('Két hang szól egymás után. Négy hangköz közül választhatsz: nagy szekund (lépés), nagy terc, tiszta kvint és oktáv (ugyanaz a hang magasabban).'),
+      akkord: uni() ? S.t('Egy hármashangzat szól együtt, majd felbontva.') : S.t('Három hang szól egyszerre, aztán egymás után. A dúr általában vidámabb, a moll szomorkásabb.')
     };
     function paintHelp() { body.querySelector('[data-zn="help"]').textContent = HELP[mode]; }
     paintHelp(); paintScore(sc, 0, 'hallas');
@@ -528,7 +528,7 @@
         cur.notes.forEach(function (m) { play('zongora', m, 0, 1.2, 0.22); });
         cur.notes.forEach(function (m, i) { play('zongora', m, 1.5 + i * 0.45, 0.7); });
       }
-      if (nema()) res.innerHTML = '<div class="w-msg warn">🔇 A hang némítva van – kapcsold be fent a hangot.</div>';
+      if (nema()) res.innerHTML = S.t('<div class="w-msg warn">🔇 A hang némítva van – kapcsold be fent a hangot.</div>');
     }
     function newTask() {
       stopAll(); res.innerHTML = '';
@@ -536,7 +536,7 @@
       if (mode === 'magas') {
         var d = uni() ? ri(1, 2) : ri(2, 7); root = ri(55, 72);
         var up = Math.random() < 0.5; cur = { a: root, b: up ? root + d : root - d, ans: up ? 'b' : 'a', d: d };
-        list = [['a', '1️⃣ Az első'], ['b', '2️⃣ A második']];
+        list = [['a', S.t('1️⃣ Az első')], ['b', S.t('2️⃣ A második')]];
       } else if (mode === 'hangkoz') {
         var set = uni() ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [2, 4, 7, 12];
         var iv = pick(set); root = ri(55, 67); cur = { a: root, b: root + iv, ans: String(iv) };
@@ -557,11 +557,11 @@
       if (good) { streak++; gain = 100 + Math.min(streak - 1, 5) * 20; pts += gain; } else streak = 0;
       opts.querySelectorAll('[data-a]').forEach(function (x) { x.disabled = true; if (x.getAttribute('data-a') === cur.ans) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       var why = '';
-      if (mode === 'magas') why = (cur.ans === 'a' ? 'Az első' : 'A második') + ' hang volt a magasabb (' + noteLabel(cur.a).split(' ')[0] + ' → ' + noteLabel(cur.b).split(' ')[0] + ', ' + cur.d + ' félhang különbség).';
-      else if (mode === 'hangkoz') why = IVN[cur.b - cur.a] + ': ' + noteLabel(cur.a).split(' ')[0] + ' → ' + noteLabel(cur.b).split(' ')[0] + ' (' + (cur.b - cur.a) + ' félhang).';
-      else why = noteLabel(cur.root).split(' ')[0] + '-' + CHORDS[cur.ans][1] + ' hármashangzat – ' + CHORDS[cur.ans][2] + '.';
-      res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? '✔ Helyes! +' + gain + ' pont' + (streak > 1 ? ' (sorozat: ' + streak + ')' : '') + '. ' : '✘ Nem talált. ') + esc(why) + '</div>';
-      best('hallas', pts); paintScore(sc, pts, 'hallas', '<span>' + n + ' feladat</span>');
+      if (mode === 'magas') why = (cur.ans === 'a' ? S.t('Az első') : S.t('A második')) + S.t(' hang volt a magasabb (') + noteLabel(cur.a).split(' ')[0] + ' → ' + noteLabel(cur.b).split(' ')[0] + ', ' + cur.d + S.t(' félhang különbség).');
+      else if (mode === 'hangkoz') why = IVN[cur.b - cur.a] + ': ' + noteLabel(cur.a).split(' ')[0] + ' → ' + noteLabel(cur.b).split(' ')[0] + ' (' + (cur.b - cur.a) + S.t(' félhang).');
+      else why = noteLabel(cur.root).split(' ')[0] + '-' + CHORDS[cur.ans][1] + S.t(' hármashangzat – ') + CHORDS[cur.ans][2] + '.';
+      res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! +') + gain + S.t(' pont') + (streak > 1 ? S.t(' (sorozat: ') + streak + ')' : '') + '. ' : S.t('✘ Nem talált. ')) + esc(why) + '</div>';
+      best('hallas', pts); paintScore(sc, pts, 'hallas', '<span>' + n + S.t(' feladat</span>'));
     });
     onSeg(body, 'mode', function (v) { mode = v; cur = null; opts.innerHTML = ''; res.innerHTML = ''; paintHelp(); body.querySelector('[data-zn="again"]').disabled = true; });
     body.querySelector('[data-zn="new"]').addEventListener('click', newTask);
@@ -584,21 +584,21 @@
     var up = s < 4;
     out += '<g class="zn-note ' + (state || '') + '"><ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="5.2" transform="rotate(-20 ' + x + ' ' + y + ')"/>' +
       '<line x1="' + (up ? x + 6.3 : x - 6.3) + '" y1="' + y + '" x2="' + (up ? x + 6.3 : x - 6.3) + '" y2="' + (up ? y - 34 : y + 34) + '"/></g>';
-    return '<svg class="zn-staff" viewBox="0 0 200 120" role="img" aria-label="Kotta violinkulccsal, egy hanggal">' + out + '</svg>';
+    return S.t('<svg class="zn-staff" viewBox="0 0 200 120" role="img" aria-label="Kotta violinkulccsal, egy hanggal">') + out + '</svg>';
   }
   function toolKotta(main) {
-    var body = head(main, 'Kotta', '🎼', 'Kottaolvasás – violinkulcs',
-      uni() ? 'Melyik hang ez? Tartomány: kis a – c³, pótvonalakkal; a visszajelzés a magyar oktávnevet is megadja.'
-        : 'Nézd meg, hol ül a hang a vonalrendszeren, és nyomd meg a nevét! 10 kérdés egy kör.');
+    var body = head(main, S.t('Kotta'), '🎼', S.t('Kottaolvasás – violinkulcs'),
+      uni() ? S.t('Melyik hang ez? Tartomány: kis a – c³, pótvonalakkal; a visszajelzés a magyar oktávnevet is megadja.')
+        : S.t('Nézd meg, hol ül a hang a vonalrendszeren, és nyomd meg a nevét! 10 kérdés egy kör.'));
     body.innerHTML = '<div class="zn-kgrid"><div class="card pad zn-card">' +
-      '<div class="row zn-row" style="justify-content:space-between"><b data-zn="qn">1. / 10</b><button type="button" class="btn sm" data-zn="play">🔊 Meghallgatom</button></div>' +
+      S.t('<div class="row zn-row" style="justify-content:space-between"><b data-zn="qn">1. / 10</b><button type="button" class="btn sm" data-zn="play">🔊 Meghallgatom</button></div>') +
       '<div data-zn="staff"></div><div class="zn-letters" data-zn="ans">' + LET.split('').map(function (c) { return '<button type="button" class="zn-opt" data-l="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
       '<div data-zn="res" aria-live="polite"></div>' + scoreBox('zn-sc') + '</div>' +
-      '<div class="card pad zn-card zn-tips"><h2>💡 Segítség</h2>' +
-      '<p><b>Violinkulcs (G-kulcs):</b> a csigája a 2. vonalat öleli körbe – ott van a <b>g¹</b> hang.</p>' +
-      '<p><b>Vonalakon</b> (alulról): e¹ – g¹ – h¹ – d² – f²<br><b>Vonalközökben</b>: f¹ – a¹ – c² – e²</p>' +
-      '<p><b>Pótvonal:</b> a vonalrendszer alatti kis vonalon ül a <b>c¹</b> („középső C” a zongorán).</p>' +
-      '<p class="muted zn-small">Lépésenként haladunk: vonal → köz → vonal. Egy lépés felfelé a hangsorban is egy hanggal feljebb visz: C D E F G A H C.</p>' + staffSVG(2, 'demo') + '</div></div>';
+      S.t('<div class="card pad zn-card zn-tips"><h2>💡 Segítség</h2>') +
+      S.t('<p><b>Violinkulcs (G-kulcs):</b> a csigája a 2. vonalat öleli körbe – ott van a <b>g¹</b> hang.</p>') +
+      S.t('<p><b>Vonalakon</b> (alulról): e¹ – g¹ – h¹ – d² – f²<br><b>Vonalközökben</b>: f¹ – a¹ – c² – e²</p>') +
+      S.t('<p><b>Pótvonal:</b> a vonalrendszer alatti kis vonalon ül a <b>c¹</b> („középső C” a zongorán).</p>') +
+      S.t('<p class="muted zn-small">Lépésenként haladunk: vonal → köz → vonal. Egy lépés felfelé a hangsorban is egy hanggal feljebb visz: C D E F G A H C.</p>') + staffSVG(2, 'demo') + '</div></div>';
     var staff = body.querySelector('[data-zn="staff"]'), res = body.querySelector('[data-zn="res"]'), sc = body.querySelector('#zn-sc');
     var q = 0, pts = 0, cur = null, last = null, t0 = 0, okN = 0;
     var lo = uni() ? -4 : -2, hi = uni() ? 12 : 9;
@@ -618,13 +618,13 @@
       body.querySelectorAll('[data-l]').forEach(function (x) { x.disabled = true; if (x.getAttribute('data-l') === cur.info.letter) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
       staff.innerHTML = staffSVG(cur.s, good ? 'ok' : 'bad');
       play('zongora', cur.info.midi, 0, 0.8);
-      res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? '✔ Helyes! +' + gain + (gain > 100 ? ' (gyors válasz bónusz)' : '') : '✘ Ez a hang: <b>' + cur.info.letter + '</b>') +
+      res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! +') + gain + (gain > 100 ? S.t(' (gyors válasz bónusz)') : '') : '✘ Ez a hang: <b>' + cur.info.letter + '</b>') +
         (uni() ? ' – ' + octName(cur.info.midi) : '') + '</div>';
       paintScore(sc, pts, 'kotta');
       q++;
       if (q >= 10) {
         best('kotta', pts); paintScore(sc, pts, 'kotta');
-        res.innerHTML += '<div class="w-msg ok zn-end">🏁 Kör vége: ' + okN + ' / 10 helyes, <b>' + nf(pts) + '</b> pont. <button type="button" class="btn sm primary" data-zn="re">Új kör</button></div>';
+        res.innerHTML += S.t('<div class="w-msg ok zn-end">🏁 Kör vége: ') + okN + S.t(' / 10 helyes, <b>') + nf(pts) + S.t('</b> pont. <button type="button" class="btn sm primary" data-zn="re">Új kör</button></div>');
         res.querySelector('[data-zn="re"]').addEventListener('click', startRound);
       } else later(ask, good ? 900 : 1700);
     });
@@ -634,37 +634,37 @@
 
   /* ================= 5. HANGSZEREK ================= */
   var FAM = [
-    ['vonos', '🎻', 'Vonós hangszerek', 'Húrjukat vonóval húzzák (vagy ujjal pengetik). Minél nagyobb a hangszer, annál mélyebb a hangja.'],
-    ['fafuvo', '🪈', 'Fafúvós hangszerek', 'A levegőoszlopot egy él vagy nádnyelv hozza rezgésbe. A cső hosszát a lyukak nyitásával-zárásával változtatják.'],
-    ['rez', '🎺', 'Rézfúvós hangszerek', 'A játékos ajka rezeg a tölcséres fúvókában. A hangmagasságot az ajak feszítése és a szelepek vagy a tolócső változtatja.'],
-    ['utos', '🥁', 'Ütős hangszerek', 'Megütik, megrázzák vagy összeütik őket. Van, amelyiknek határozott hangmagassága van (üstdob, xilofon), és van, amelyiknek nincs (kisdob, cintányér).'],
-    ['bill', '🎹', 'Billentyűs hangszerek', 'A billentyű egy szerkezetet indít el: zongoránál kalapácsot, orgonánál a sípokhoz vezető szelepet.'],
-    ['huros', '🎸', 'Pengetős és ütött húros hangszerek', 'Húrjukat ujjal, pengetővel vagy kis ütőkkel szólaltatják meg. Ide tartozik két magyar népi hangszer is: a citera és a cimbalom.']
+    ['vonos', '🎻', S.t('Vonós hangszerek'), S.t('Húrjukat vonóval húzzák (vagy ujjal pengetik). Minél nagyobb a hangszer, annál mélyebb a hangja.')],
+    ['fafuvo', '🪈', S.t('Fafúvós hangszerek'), S.t('A levegőoszlopot egy él vagy nádnyelv hozza rezgésbe. A cső hosszát a lyukak nyitásával-zárásával változtatják.')],
+    ['rez', '🎺', S.t('Rézfúvós hangszerek'), S.t('A játékos ajka rezeg a tölcséres fúvókában. A hangmagasságot az ajak feszítése és a szelepek vagy a tolócső változtatja.')],
+    ['utos', '🥁', S.t('Ütős hangszerek'), S.t('Megütik, megrázzák vagy összeütik őket. Van, amelyiknek határozott hangmagassága van (üstdob, xilofon), és van, amelyiknek nincs (kisdob, cintányér).')],
+    ['bill', '🎹', S.t('Billentyűs hangszerek'), S.t('A billentyű egy szerkezetet indít el: zongoránál kalapácsot, orgonánál a sípokhoz vezető szelepet.')],
+    ['huros', '🎸', S.t('Pengetős és ütött húros hangszerek'), S.t('Húrjukat ujjal, pengetővel vagy kis ütőkkel szólaltatják meg. Ide tartozik két magyar népi hangszer is: a citera és a cimbalom.')]
   ];
   /* [név, emoji, család, szintetizátor, demó hangok, szöveg, egyetemi kiegészítés, kvízben?] */
   var INS = [
-    ['Hegedű', '🎻', 'vonos', 'vonos', [67, 74, 81, 88], 'A vonósok közül a legkisebb és legmagasabb hangú. Négy húrja: g, d¹, a¹, e². Az állához szorítva tartják.', 'Kordofon. Kvintekben hangolt; a zenekarban első és második hegedű szólam is van.', true],
-    ['Brácsa (mélyhegedű)', '🎻', 'vonos', 'vonos', [60, 67, 74, 79], 'Kicsit nagyobb a hegedűnél, mélyebb, melegebb hangú. Húrjai: c, g, d¹, a¹.', 'Kordofon. Altkulcsban kottázzák (a C-kulcs a 3. vonalon).', true],
-    ['Cselló (gordonka)', '🎻', 'vonos', 'vonos', [36, 43, 50, 57], 'Ülve játszanak rajta, a térd között tartva, egy tüske támasztja a földön. Húrjai: C, G, d, a.', 'Kordofon. Basszus-, tenor- és violinkulcsban is kottázzák.', true],
-    ['Nagybőgő', '🎻', 'vonos', 'vonos', [28, 33, 38, 43], 'A legnagyobb és legmélyebb vonós; állva vagy magas széken játszanak rajta. A jazzben gyakran pengetik.', 'Kordofon. Kvartokban hangolt (kontra E, kontra A, nagy D, nagy G), és egy oktávval mélyebben szól, mint ahogy kottázzák.', true],
-    ['Fuvola', '🪈', 'fafuvo', 'fuvola', [72, 76, 79, 84], 'Oldalt tartva fújják: a levegő a fúvónyílás élén törik meg. Bár ma fémből készül, a fafúvósok közé tartozik, mert úgy szólal meg, mint a régi fa fuvola.', 'Aerofon (élsípos). Nem transzponáló hangszer: úgy szól, ahogy le van írva.', true],
-    ['Oboa', '🪈', 'fafuvo', 'oboa', [69, 72, 76, 81], 'Két vékony nádlemez (kettős nádnyelv) rezeg a fúvókán. Átható hangja miatt hozzá hangol a zenekar: az oboa adja meg az a¹ hangot.', 'Aerofon (kettős nádnyelves), kúpos furatú.', true],
-    ['Klarinét', '🪈', 'fafuvo', 'klarinet', [58, 65, 70, 74], 'Egy nádlap (egyes nádnyelv) rezeg a fúvókán. Mélyen sötét, fent ragyogó hangú; a jazzben is kedvelt.', 'Aerofon (egyes nádnyelves), hengeres furatú. A B-klarinét egy nagy szekunddal mélyebben szól, mint ahogy kottázzák.', true],
-    ['Fagott', '🪈', 'fafuvo', 'oboa', [34, 41, 46, 50], 'Kettős nádnyelves, a fafúvósok basszusa. Csöve kb. 2,5 méter hosszú, ezért visszahajtva építik.', 'Aerofon (kettős nádnyelves). Basszus- és tenorkulcsban kottázzák.', true],
-    ['Trombita', '🎺', 'rez', 'rez', [60, 64, 67, 72], 'A rézfúvósok közül a legmagasabb hangú. Három szelepe (ventilje) a cső hosszát változtatja.', 'Aerofon (ajakkal megszólaltatott). A B-trombita egy nagy szekunddal mélyebben szól a leírtnál.', true],
-    ['Kürt', '📯', 'rez', 'rez', [53, 57, 60, 65], 'Csigaszerűen feltekert cső – kitekerve több mint 3,5 méter. Lágy, kerek hangú; a játékos jobb kezét a tölcsérbe teszi.', 'Aerofon. Az F-kürt egy tiszta kvinttel mélyebben szól, mint ahogy kottázzák.', true],
-    ['Harsona', '🎺', 'rez', 'rez', [46, 50, 53, 58], 'Szelepek helyett a tolócső (huzal) ki-be tolásával változtatja a hangmagasságot, ezért csúszó hangokat is tud.', 'Aerofon. A tolócsőnek hét alapállása (pozíciója) van.', true],
-    ['Tuba', '🎺', 'rez', 'rez', [29, 36, 41, 46], 'A legmélyebb rézfúvós, a fúvószenekar és a szimfonikus zenekar basszusa.', 'Aerofon, bő, kúpos furattal.', true],
-    ['Üstdob', '🥁', 'utos', 'ustdob', [43, 38], 'Rézüstre feszített bőr. Pedállal hangolható, ezért határozott hangmagassága van.', 'Membranofon, határozott hangmagasságú. A zenekarban általában 2–5 üstdob áll.', true],
-    ['Kisdob', '🥁', 'utos', 'kisdob', [60, 60, 60], 'Az alsó bőrén fémspirálok (pergőhúr) feszülnek: ettől lesz pergő, zörgő a hangja.', 'Membranofon, határozatlan hangmagasságú.', true],
-    ['Cintányér', '🥁', 'utos', 'cintanyer', [60], 'Két réztányér: összeütve vagy ütővel megütve csillogó, hosszan zengő hangot ad.', 'Idiofon (saját anyaga rezeg), határozatlan hangmagasságú.', true],
-    ['Xilofon', '🥁', 'utos', 'xilofon', [72, 76, 79, 84, 88], 'Fa lapok sora, alattuk rezonátorcsövek erősítik a hangot. Dallamot is lehet rajta játszani.', 'Idiofon, határozott hangmagasságú.', true],
-    ['Zongora', '🎹', 'bill', 'zongora', [48, 60, 64, 67, 72], 'A billentyű egy filccel borított kalapácsot mozgat, ez üti meg a húrt. 88 billentyűje van. Az első zongorát Bartolomeo Cristofori építette Firenzében, 1700 körül.', 'Kordofon (ütött húros), billentyűs mechanikával.', false],
-    ['Orgona', '🎹', 'bill', 'orgona', [48, 55, 60, 64, 67], 'Sípokba fúj levegőt; a billentyűk a sípokhoz vezető szelepeket nyitják. Több kézi billentyűsora (manuál) és lábbal játszott pedálja is lehet.', 'Aerofon, billentyűs vezérléssel. A regiszterekkel különböző síp­sorokat lehet bekapcsolni.', true],
-    ['Gitár', '🎸', 'huros', 'pengeto', [40, 45, 50, 55, 59, 64], 'Hat húrja van (E, A, d, g, h, e¹); a fogólapon fémbundok jelzik a hangok helyét.', 'Kordofon (pengetett). Egy oktávval mélyebben szól, mint ahogy kottázzák.', true],
-    ['Hárfa', '🎸', 'huros', 'pengeto', [48, 52, 55, 60, 64, 67, 72], 'A koncerthárfának 47 húrja és 7 pedálja van; a pedálokkal a hangokat félhanggal emelik.', 'Kordofon (pengetett), diatonikusan hangolt, kettős mozgású pedálokkal.', true],
-    ['Citera', '🎸', 'huros', 'pengeto', [64, 67, 69, 71, 72], 'Magyar népi pengetős hangszer, asztalon fekszik. A dallamhúrokat a bal kéz fogja le, a kísérőhúrok szabadon zengenek.', 'Kordofon (pengetett, fogólapos citerafélék).', true],
-    ['Cimbalom', '🎸', 'huros', 'cimbalom', [62, 66, 69, 74, 78, 81], 'Sok húr feszül egy trapéz alakú szekrényen; két kis ütővel szólaltatják meg. A pedálos koncertcimbalmot Schunda V. József budapesti hangszerkészítő alkotta meg 1874-ben.', 'Kordofon (ütött húros). Bartók és Kodály is írt rá zenekari szólamot.', false]
+    [S.t('Hegedű'), '🎻', 'vonos', 'vonos', [67, 74, 81, 88], S.t('A vonósok közül a legkisebb és legmagasabb hangú. Négy húrja: g, d¹, a¹, e². Az állához szorítva tartják.'), S.t('Kordofon. Kvintekben hangolt; a zenekarban első és második hegedű szólam is van.'), true],
+    [S.t('Brácsa (mélyhegedű)'), '🎻', 'vonos', 'vonos', [60, 67, 74, 79], S.t('Kicsit nagyobb a hegedűnél, mélyebb, melegebb hangú. Húrjai: c, g, d¹, a¹.'), S.t('Kordofon. Altkulcsban kottázzák (a C-kulcs a 3. vonalon).'), true],
+    [S.t('Cselló (gordonka)'), '🎻', 'vonos', 'vonos', [36, 43, 50, 57], S.t('Ülve játszanak rajta, a térd között tartva, egy tüske támasztja a földön. Húrjai: C, G, d, a.'), S.t('Kordofon. Basszus-, tenor- és violinkulcsban is kottázzák.'), true],
+    [S.t('Nagybőgő'), '🎻', 'vonos', 'vonos', [28, 33, 38, 43], S.t('A legnagyobb és legmélyebb vonós; állva vagy magas széken játszanak rajta. A jazzben gyakran pengetik.'), S.t('Kordofon. Kvartokban hangolt (kontra E, kontra A, nagy D, nagy G), és egy oktávval mélyebben szól, mint ahogy kottázzák.'), true],
+    [S.t('Fuvola'), '🪈', 'fafuvo', 'fuvola', [72, 76, 79, 84], S.t('Oldalt tartva fújják: a levegő a fúvónyílás élén törik meg. Bár ma fémből készül, a fafúvósok közé tartozik, mert úgy szólal meg, mint a régi fa fuvola.'), S.t('Aerofon (élsípos). Nem transzponáló hangszer: úgy szól, ahogy le van írva.'), true],
+    [S.t('Oboa'), '🪈', 'fafuvo', 'oboa', [69, 72, 76, 81], S.t('Két vékony nádlemez (kettős nádnyelv) rezeg a fúvókán. Átható hangja miatt hozzá hangol a zenekar: az oboa adja meg az a¹ hangot.'), S.t('Aerofon (kettős nádnyelves), kúpos furatú.'), true],
+    [S.t('Klarinét'), '🪈', 'fafuvo', 'klarinet', [58, 65, 70, 74], S.t('Egy nádlap (egyes nádnyelv) rezeg a fúvókán. Mélyen sötét, fent ragyogó hangú; a jazzben is kedvelt.'), S.t('Aerofon (egyes nádnyelves), hengeres furatú. A B-klarinét egy nagy szekunddal mélyebben szól, mint ahogy kottázzák.'), true],
+    ['Fagott', '🪈', 'fafuvo', 'oboa', [34, 41, 46, 50], S.t('Kettős nádnyelves, a fafúvósok basszusa. Csöve kb. 2,5 méter hosszú, ezért visszahajtva építik.'), S.t('Aerofon (kettős nádnyelves). Basszus- és tenorkulcsban kottázzák.'), true],
+    [S.t('Trombita'), '🎺', 'rez', 'rez', [60, 64, 67, 72], S.t('A rézfúvósok közül a legmagasabb hangú. Három szelepe (ventilje) a cső hosszát változtatja.'), S.t('Aerofon (ajakkal megszólaltatott). A B-trombita egy nagy szekunddal mélyebben szól a leírtnál.'), true],
+    [S.t('Kürt'), '📯', 'rez', 'rez', [53, 57, 60, 65], S.t('Csigaszerűen feltekert cső – kitekerve több mint 3,5 méter. Lágy, kerek hangú; a játékos jobb kezét a tölcsérbe teszi.'), S.t('Aerofon. Az F-kürt egy tiszta kvinttel mélyebben szól, mint ahogy kottázzák.'), true],
+    ['Harsona', '🎺', 'rez', 'rez', [46, 50, 53, 58], S.t('Szelepek helyett a tolócső (huzal) ki-be tolásával változtatja a hangmagasságot, ezért csúszó hangokat is tud.'), S.t('Aerofon. A tolócsőnek hét alapállása (pozíciója) van.'), true],
+    ['Tuba', '🎺', 'rez', 'rez', [29, 36, 41, 46], S.t('A legmélyebb rézfúvós, a fúvószenekar és a szimfonikus zenekar basszusa.'), S.t('Aerofon, bő, kúpos furattal.'), true],
+    [S.t('Üstdob'), '🥁', 'utos', 'ustdob', [43, 38], S.t('Rézüstre feszített bőr. Pedállal hangolható, ezért határozott hangmagassága van.'), S.t('Membranofon, határozott hangmagasságú. A zenekarban általában 2–5 üstdob áll.'), true],
+    [S.t('Kisdob'), '🥁', 'utos', 'kisdob', [60, 60, 60], S.t('Az alsó bőrén fémspirálok (pergőhúr) feszülnek: ettől lesz pergő, zörgő a hangja.'), S.t('Membranofon, határozatlan hangmagasságú.'), true],
+    [S.t('Cintányér'), '🥁', 'utos', 'cintanyer', [60], S.t('Két réztányér: összeütve vagy ütővel megütve csillogó, hosszan zengő hangot ad.'), S.t('Idiofon (saját anyaga rezeg), határozatlan hangmagasságú.'), true],
+    [S.t('Xilofon'), '🥁', 'utos', 'xilofon', [72, 76, 79, 84, 88], S.t('Fa lapok sora, alattuk rezonátorcsövek erősítik a hangot. Dallamot is lehet rajta játszani.'), S.t('Idiofon, határozott hangmagasságú.'), true],
+    [S.t('Zongora'), '🎹', 'bill', 'zongora', [48, 60, 64, 67, 72], S.t('A billentyű egy filccel borított kalapácsot mozgat, ez üti meg a húrt. 88 billentyűje van. Az első zongorát Bartolomeo Cristofori építette Firenzében, 1700 körül.'), S.t('Kordofon (ütött húros), billentyűs mechanikával.'), false],
+    ['Orgona', '🎹', 'bill', 'orgona', [48, 55, 60, 64, 67], S.t('Sípokba fúj levegőt; a billentyűk a sípokhoz vezető szelepeket nyitják. Több kézi billentyűsora (manuál) és lábbal játszott pedálja is lehet.'), S.t('Aerofon, billentyűs vezérléssel. A regiszterekkel különböző síp­sorokat lehet bekapcsolni.'), true],
+    [S.t('Gitár'), '🎸', 'huros', 'pengeto', [40, 45, 50, 55, 59, 64], S.t('Hat húrja van (E, A, d, g, h, e¹); a fogólapon fémbundok jelzik a hangok helyét.'), S.t('Kordofon (pengetett). Egy oktávval mélyebben szól, mint ahogy kottázzák.'), true],
+    [S.t('Hárfa'), '🎸', 'huros', 'pengeto', [48, 52, 55, 60, 64, 67, 72], S.t('A koncerthárfának 47 húrja és 7 pedálja van; a pedálokkal a hangokat félhanggal emelik.'), S.t('Kordofon (pengetett), diatonikusan hangolt, kettős mozgású pedálokkal.'), true],
+    ['Citera', '🎸', 'huros', 'pengeto', [64, 67, 69, 71, 72], S.t('Magyar népi pengetős hangszer, asztalon fekszik. A dallamhúrokat a bal kéz fogja le, a kísérőhúrok szabadon zengenek.'), S.t('Kordofon (pengetett, fogólapos citerafélék).'), true],
+    ['Cimbalom', '🎸', 'huros', 'cimbalom', [62, 66, 69, 74, 78, 81], S.t('Sok húr feszül egy trapéz alakú szekrényen; két kis ütővel szólaltatják meg. A pedálos koncertcimbalmot Schunda V. József budapesti hangszerkészítő alkotta meg 1874-ben.'), S.t('Kordofon (ütött húros). Bartók és Kodály is írt rá zenekari szólamot.'), false]
   ];
   function demo(i) {
     var x = INS[i], k = x[3], d = x[4];
@@ -674,26 +674,26 @@
     if (k === 'kisdob') { for (var r = 0; r < 8; r++) play('kisdob', 60, 0.6 + r * 0.06, 0.05, 0.18); }
   }
   function toolHangszerek(main) {
-    var body = head(main, 'Hangszerek', '🎺', 'Hangszerismeret',
-      uni() ? 'Hangszercsaládok a zenekari gyakorlat szerint, mellette a Hornbostel–Sachs-féle osztályozás (kordofon, aerofon, membranofon, idiofon). A hangminták egyszerű szintetizált utánzatok, nem felvételek.'
-        : 'Ismerd meg a hangszercsaládokat! Az „▶ Így szól” gomb egy egyszerű, géppel előállított utánzatot játszik – a valódi hangszer ennél sokkal szebb.');
+    var body = head(main, S.t('Hangszerek'), '🎺', 'Hangszerismeret',
+      uni() ? S.t('Hangszercsaládok a zenekari gyakorlat szerint, mellette a Hornbostel–Sachs-féle osztályozás (kordofon, aerofon, membranofon, idiofon). A hangminták egyszerű szintetizált utánzatok, nem felvételek.')
+        : S.t('Ismerd meg a hangszercsaládokat! Az „▶ Így szól” gomb egy egyszerű, géppel előállított utánzatot játszik – a valódi hangszer ennél sokkal szebb.'));
     body.innerHTML = FAM.map(function (f) {
       return '<section class="zn-fam"><h2>' + f[1] + ' ' + esc(f[2]) + '</h2><p class="muted">' + esc(f[3]) + '</p><div class="zn-icards">' +
         INS.map(function (x, i) {
           if (x[2] !== f[0]) return '';
           return '<div class="card zn-ins"><div class="zn-ins-h"><span aria-hidden="true">' + x[1] + '</span><b>' + esc(x[0]) + '</b></div><p>' + esc(x[5]) + '</p>' +
             (uni() ? '<p class="muted zn-small">' + esc(x[6]) + '</p>' : '') +
-            '<button type="button" class="btn sm" data-ins="' + i + '">▶ Így szól</button></div>';
+            '<button type="button" class="btn sm" data-ins="' + i + S.t('">▶ Így szól</button></div>');
         }).join('') + '</div></section>';
     }).join('') +
-      '<div class="card pad zn-card"><h2>❓ Melyik családba tartozik?</h2><div data-zn="quiz"></div><div data-zn="res" aria-live="polite"></div>' + scoreBox('zn-sc') + '</div>';
+      S.t('<div class="card pad zn-card"><h2>❓ Melyik családba tartozik?</h2><div data-zn="quiz"></div><div data-zn="res" aria-live="polite"></div>') + scoreBox('zn-sc') + '</div>';
     body.addEventListener('click', function (e) { var b = e.target.closest('[data-ins]'); if (b) demo(+b.getAttribute('data-ins')); });
     var qbox = body.querySelector('[data-zn="quiz"]'), res = body.querySelector('[data-zn="res"]'), sc = body.querySelector('#zn-sc');
     var pool = INS.map(function (x, i) { return i; }).filter(function (i) { return INS[i][7]; }), pts = 0, n = 0, last = -1;
     paintScore(sc, 0, 'hangszer');
     function ask() {
       var i; do { i = pick(pool); } while (i === last); last = i;
-      qbox.innerHTML = '<p class="zn-q">' + INS[i][1] + ' A(z) <b>' + esc(INS[i][0]) + '</b> melyik hangszercsaládba tartozik a zenekari felosztás szerint?</p>' +
+      qbox.innerHTML = '<p class="zn-q">' + INS[i][1] + ' A(z) <b>' + esc(INS[i][0]) + S.t('</b> melyik hangszercsaládba tartozik a zenekari felosztás szerint?</p>') +
         '<div class="zn-opts">' + FAM.map(function (f) { return '<button type="button" class="zn-opt" data-f="' + f[0] + '">' + f[1] + ' ' + esc(f[2]) + '</button>'; }).join('') + '</div>';
       qbox.querySelectorAll('[data-f]').forEach(function (b) {
         b.addEventListener('click', function () {
@@ -701,9 +701,9 @@
           var good = b.getAttribute('data-f') === INS[i][2];
           if (good) pts += 100;
           qbox.querySelectorAll('[data-f]').forEach(function (x) { x.disabled = true; if (x.getAttribute('data-f') === INS[i][2]) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
-          res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? '✔ Helyes! +100 pont. ' : '✘ Nem. ') + esc(INS[i][5]) + '</div><button type="button" class="btn primary" data-zn="next">Következő →</button>';
+          res.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! +100 pont. ') : S.t('✘ Nem. ')) + esc(INS[i][5]) + S.t('</div><button type="button" class="btn primary" data-zn="next">Következő →</button>');
           res.querySelector('[data-zn="next"]').addEventListener('click', function () { res.innerHTML = ''; ask(); });
-          best('hangszer', pts); paintScore(sc, pts, 'hangszer', '<span>' + n + ' kérdés</span>');
+          best('hangszer', pts); paintScore(sc, pts, 'hangszer', '<span>' + n + S.t(' kérdés</span>'));
         });
       });
       qbox.dataset.done = '0';
@@ -713,34 +713,34 @@
 
   /* ================= HUB ================= */
   var TOOLS = [
-    ['zongora', '🎹', 'Virtuális zongora', 'Két oktáv, magyar hangnevek, dallamok meghallgatása és utánjátszása.', toolZongora],
-    ['ritmus', '🥁', 'Ritmusgyakorló', 'Metronóm, ta – ti-ti – tá-á – szün, kopogd vissza és kapj pontot!', toolRitmus],
-    ['hallas', '👂', 'Hallásfejlesztés', 'Melyik hang a magasabb? Hangközök, dúr vagy moll akkord.', toolHallas],
-    ['kotta', '🎼', 'Kottaolvasás', 'Violinkulcs, vonalrendszer: „Melyik hang ez?” – 10 kérdéses körök.', toolKotta],
-    ['hangszerek', '🎺', 'Hangszerismeret', 'Hangszercsaládok, rövid szintetizált hangminta és kvíz.', toolHangszerek]
+    ['zongora', '🎹', S.t('Virtuális zongora'), S.t('Két oktáv, magyar hangnevek, dallamok meghallgatása és utánjátszása.'), toolZongora],
+    ['ritmus', '🥁', S.t('Ritmusgyakorló'), S.t('Metronóm, ta – ti-ti – tá-á – szün, kopogd vissza és kapj pontot!'), toolRitmus],
+    ['hallas', '👂', S.t('Hallásfejlesztés'), S.t('Melyik hang a magasabb? Hangközök, dúr vagy moll akkord.'), toolHallas],
+    ['kotta', '🎼', S.t('Kottaolvasás'), S.t('Violinkulcs, vonalrendszer: „Melyik hang ez?” – 10 kérdéses körök.'), toolKotta],
+    ['hangszerek', '🎺', 'Hangszerismeret', S.t('Hangszercsaládok, rövid szintetizált hangminta és kvíz.'), toolHangszerek]
   ];
   var BKEY = { zongora: 'zongora', ritmus: 'ritmus', hallas: 'hallas', kotta: 'kotta', hangszerek: 'hangszer' };
   function hub(main) {
     main.innerHTML = crumbs('') +
-      '<section class="zn-hero"><div class="zn-head"><h1>🎵 Zene</h1>' + muteBtn() + '</div><p class="lead">' +
-      (uni() ? 'Gyakorló eszköztár az Ének-zene tárgyhoz: hangmagasság, ritmus, hallás és kottaolvasás, Web Audio szintézissel, teljesen offline. A hang csak akkor szól, ha te elindítod.'
-        : 'Zongorázz, kopogj ritmust, edzd a füledet és tanulj kottát olvasni! Hang csak akkor szól, ha te kattintasz – a 🔊 gombbal bármikor lenémíthatod.') + '</p></section>' +
+      S.t('<section class="zn-hero"><div class="zn-head"><h1>🎵 Zene</h1>') + muteBtn() + '</div><p class="lead">' +
+      (uni() ? S.t('Gyakorló eszköztár az Ének-zene tárgyhoz: hangmagasság, ritmus, hallás és kottaolvasás, Web Audio szintézissel, teljesen offline. A hang csak akkor szól, ha te elindítod.')
+        : S.t('Zongorázz, kopogj ritmust, edzd a füledet és tanulj kottát olvasni! Hang csak akkor szól, ha te kattintasz – a 🔊 gombbal bármikor lenémíthatod.')) + '</p></section>' +
       '<div class="zn-tools">' + TOOLS.map(function (t) {
         var b = best(BKEY[t[0]]);
         return '<a class="card zn-tool" href="#/zene/' + t[0] + '"><span class="zn-tico" aria-hidden="true">' + t[1] + '</span><b>' + esc(t[2]) + '</b><small>' + esc(t[3]) + '</small>' + (b ? '<span class="zn-best">⭐ ' + nf(b) + '</span>' : '') + '</a>';
       }).join('') + '</div>' +
-      '<div class="card pad zn-card"><h2>📚 Kapcsolódó leckék</h2><div class="chips">' +
-      [['hang-alapjai', 'A hang és a zene alapjai'], ['kottaolvasas', 'Kottaolvasás'], ['szolmizacio', 'Szolmizáció'], ['hangkozok-skalak', 'Hangközök és skálák'], ['hangszerek', 'Hangszerek'], ['zenetortenet', 'Zenetörténet']].filter(function (l) {
+      S.t('<div class="card pad zn-card"><h2>📚 Kapcsolódó leckék</h2><div class="chips">') +
+      [['hang-alapjai', S.t('A hang és a zene alapjai')], ['kottaolvasas', S.t('Kottaolvasás')], ['szolmizacio', S.t('Szolmizáció')], ['hangkozok-skalak', S.t('Hangközök és skálák')], ['hangszerek', S.t('Hangszerek')], ['zenetortenet', S.t('Zenetörténet')]].filter(function (l) {
         var s = (S.subjects || []).filter(function (x) { return x.id === 'enek-zene'; })[0];
         return s && s.lessons.some(function (x) { return x.id === l[0]; });
       }).map(function (l) { return '<a class="chip" href="#/lecke/enek-zene/' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('') +
-      '<a class="chip" href="#/rajz">🎨 Rajz műhely</a></div></div>';
+      S.t('<a class="chip" href="#/rajz">🎨 Rajz műhely</a></div></div>');
     bindMute(main);
     return true;
   }
 
   S.addRoute('zene', {
-    title: 'Zene', nav: '',
+    title: S.t('Zene'), nav: '',
     page: function (main, rest) {
       stopAll();
       if (!rest || !rest.length || !rest[0]) return hub(main);

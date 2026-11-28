@@ -214,8 +214,58 @@ const factIds = new Set(), CATS = new Set((S.FACT_CATS || []).map(c => c[0]));
   }
 });
 
+/* 🌍 Fordítások: lang/<nyelv>.js (felület) és data/<nyelv>/… (tartalom, S.addTr) */
+let trCount = { dict: 0, subjects: 0, lessons: 0, quiz: 0, models: 0, parts: 0, facts: 0 };
+fs.readdirSync(path.join(root, 'lang')).filter(f => f.endsWith('.js')).forEach(f => {
+  const before = Object.keys(S.dicts || {}).length;
+  try { vm.runInContext(fs.readFileSync(path.join(root, 'lang', f), 'utf8'), ctx, { filename: 'lang/' + f }); }
+  catch (e) { err('lang/' + f, 'betöltési hiba: ' + e.message); return; }
+  const code = f.replace(/\.js$/, ''), d = (S.dicts || {})[code] || {};
+  trCount.dict += Object.keys(d).length;
+  Object.keys(d).forEach(k => {
+    const vals = typeof d[k] === 'object' && d[k] ? [d[k].one, d[k].other] : [d[k]];
+    const need = (k.match(/\{\w+\}/g) || []);
+    vals.forEach(v => {
+      if (typeof v !== 'string' && typeof v !== 'function') return err('lang/' + f, 'nem szöveg: ' + k.slice(0, 60));
+      if (typeof v === 'string') need.forEach(ph => { if (v.indexOf(ph) < 0 && !(ph === '{n}' && d[k] && typeof d[k] === 'object')) warn('lang/' + f, 'hiányzó helyőrző ' + ph + ': ' + k.slice(0, 60)); });
+    });
+  });
+  if (before === Object.keys(S.dicts || {}).length && !Object.keys(d).length) warn('lang/' + f, 'üres szótár');
+});
+Object.keys(S.tr || {}).forEach(kind => {
+  const [lang, type] = kind.split(':');
+  Object.keys(S.tr[kind]).forEach(id => {
+    const t = S.tr[kind][id], w = 'fordítás ' + lang + ' ' + type + ' ' + id;
+    if (type === 'subject') {
+      const s = subj[id]; if (!s) return err(w, 'ismeretlen tantárgy');
+      trCount.subjects++;
+      Object.keys(t.lessons || {}).forEach(lid => {
+        const l = s.lessons.find(x => x.id === lid), tl = t.lessons[lid];
+        if (!l) return err(w + '/' + lid, 'ismeretlen lecke');
+        trCount.lessons++;
+        if ((tl.sections || []).length !== (l.sections || []).length) err(w + '/' + lid, 'a szakaszok száma eltér (' + (tl.sections || []).length + ' ≠ ' + (l.sections || []).length + ')');
+        (tl.sections || []).forEach((x, i) => { ['text', 'tip', 'warn'].forEach(k => { markup(w + '/' + lid, x[k]); if (!!x[k] !== !!(l.sections[i] || {})[k]) warn(w + '/' + lid + ' szakasz ' + i, 'a(z) ' + k + ' mező csak az egyik nyelven van meg'); }); });
+        if ((tl.quiz || []).length !== (l.quiz || []).length) err(w + '/' + lid, 'a kvízkérdések száma eltér');
+        (tl.quiz || []).forEach((q, i) => { trCount.quiz++; const o = (l.quiz || [])[i]; if (o && (q.options || []).length !== o.options.length) err(w + '/' + lid + ' kvíz ' + (i + 1), 'a válaszlehetőségek száma eltér'); if (!q.q || !q.explain) warn(w + '/' + lid + ' kvíz ' + (i + 1), 'hiányzó q/explain'); });
+      });
+    } else if (type === 'model') {
+      const m = S.models[id]; if (!m) return err(w, 'ismeretlen modell');
+      trCount.models++;
+      Object.keys(t.parts || {}).forEach(pid => { if (!m.parts.some(p => p.id === pid)) err(w, 'ismeretlen alkatrész: ' + pid); else trCount.parts++; });
+      if (t.steps && t.steps.length !== (m.steps || []).length) err(w, 'a gyártási lépések száma eltér');
+      if (t.history && t.history.length !== (m.history || []).length) err(w, 'az idővonal hossza eltér');
+      if (t.quiz && t.quiz.length !== (m.quiz || []).length) err(w, 'a kvízkérdések száma eltér');
+      (t.quiz || []).forEach((q, i) => { if (m.quiz[i] && q.options.length !== m.quiz[i].options.length) err(w + ' kvíz ' + (i + 1), 'a válaszlehetőségek száma eltér'); });
+    } else if (type === 'facts') {
+      const ids = new Set((S.facts || []).map(f => f.id));
+      Object.keys(t).forEach(fid => { if (!ids.has(fid)) err(w, 'ismeretlen tény: ' + fid); else { trCount.facts++; markup(w, t[fid].q); markup(w, t[fid].why); } });
+    }
+  });
+});
+
 console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount);
 console.log('Modellek: ' + Object.keys(S.models).length + ', egyetemi kurzusok: ' + (S.courses || []).length + ', szakszavak: ' + termCount + ', hibakeresők: ' + Object.keys(S.troubles || {}).length + ', tények: ' + (S.facts || []).length + ', nyelvek: ' + (S.langCourses || []).length);
+console.log('Fordítások: felületi kulcsok ' + trCount.dict + ', tantárgyak ' + trCount.subjects + ', leckék ' + trCount.lessons + ', leckekvíz ' + trCount.quiz + ', modellek ' + trCount.models + ' (' + trCount.parts + ' alkatrész), tények ' + trCount.facts);
 if (warns.length) console.log('\nFigyelmeztetések (' + warns.length + '):\n  ' + warns.slice(0, 40).join('\n  ') + (warns.length > 40 ? '\n  …' : ''));
 if (errors.length) { console.log('\nHIBÁK (' + errors.length + '):\n  ' + errors.join('\n  ')); process.exit(1); }
 console.log('\n✔ Nincs hiba.');

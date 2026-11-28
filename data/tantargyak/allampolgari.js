@@ -2,6 +2,7 @@
 STUDIE.addSubject({
   id: 'allampolgari',
   stage: 'kozep',
+  region: 'HU', /* 🌍 magyar-specifikus tartalom: más nyelven „Hungary-specific” jelzést kap, nem fordítjuk */
   title: 'Állampolgári ismeretek',
   icon: '🏛️',
   color: '#7c5cd6',

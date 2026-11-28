@@ -45,8 +45,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik az aktív hallgatás egyik eszköze?', options: ['A másik szavainak visszatükrözése a saját szavainkkal', 'Közbevágás, hogy gyorsabban haladjunk', 'Azonnali tanácsadás', 'Telefonozás, közben bólogatás'], answer: 0, explain: 'A visszatükrözés megmutatja, hogy figyelsz, és lehetőséget ad a félreértés kijavítására.' },
-        { q: 'Melyik egy jó én-üzenet?', options: ['Te mindig elkésel!', 'Az utóbbi három megbeszélésen negyedórát vártunk, és nem fértünk bele az időbe. Kérlek, szólj, ha késel.', 'Mindenki szerint megbízhatatlan vagy.', 'Hagyjuk, nem érdekes.'], answer: 1, explain: 'Tény + hatás + konkrét kérés, minősítés nélkül.' },
-        { q: 'Mire vonatkoztak valójában Mehrabian 1967-es eredményei (a „7-38-55”)?', options: ['Minden emberi kommunikációra', 'Csak az e-mailekre', 'Arra, hogyan ítéljük meg valaki érzéseit, ha a szava és a hangja ellentmond egymásnak', 'Az álláshirdetések szövegére'], answer: 2, explain: 'A kísérletek szűk helyzetet vizsgáltak; az általánosítás félreértés.' }
+        { q: 'Melyik egy jó én-üzenet?', options: ['„Te mindig elkésel, ez így nem mehet tovább, elegem van!”', '„Három megbeszélésen negyedórát vártunk. Kérlek, szólj, ha késel.”', '„Mindenki szerint megbízhatatlan vagy, ezt jó, ha tudod.”', '„Hagyjuk, nem érdekes, úgysem fogsz megváltozni soha.”'], answer: 1, explain: 'Tény + hatás + konkrét kérés, minősítés nélkül.' },
+        { q: 'Mire vonatkoztak valójában Mehrabian 1967-es eredményei (a „7-38-55”)?', options: ['Minden emberi kommunikációra, minden helyzetben', 'Csak az e-mailekre és az írásos üzenetekre', 'Az érzések megítélésére, ha a szó és a hang ellentmond', 'Az álláshirdetések szövegének hatására'], answer: 2, explain: 'A kísérletek szűk helyzetet vizsgáltak; az általánosítás félreértés.' }
       ]
     },
     /* ------------------------------------------------------------------ 2 */
@@ -83,7 +83,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány fő gondolatot érdemes egy rövid előadásba tenni?', options: ['Legfeljebb kb. 3-at', 'Legalább 10-et', 'Pontosan 1-et, példák nélkül', 'Ahányat csak lehet'], answer: 0, explain: 'A hallgatók néhány fő gondolatot tudnak megjegyezni; a többi elvész.' },
-        { q: 'Miért ne olvasd fel a diákat?', options: ['Mert tilos', 'Mert a közönség gyorsabban olvas, mint ahogy beszélsz, és nem rád figyel', 'Mert a diákon nem lehet szöveg', 'Mert úgy túl rövid lesz'], answer: 1, explain: 'A dia a közönségnek szóló segítség, nem a te súgód.' },
+        { q: 'Miért ne olvasd fel a diákat?', options: ['Mert a szabályzat tiltja', 'Mert a közönség gyorsabban olvas, és nem rád figyel', 'Mert a diákon egyáltalán nem lehet szöveg', 'Mert így túl rövid lesz az előadás'], answer: 1, explain: 'A dia a közönségnek szóló segítség, nem a te súgód.' },
         { q: 'Mit tegyél, ha a próbán túl hosszú lett az előadásod?', options: ['Beszélj gyorsabban', 'Hagyd ki a zárást', 'Húzz a tartalomból, és gyakorold újra stopperrel', 'Ne foglalkozz vele, majd siettetnek'], answer: 2, explain: 'A gyorsabb beszéd érthetetlen lesz; a tartalom rövidítése a jó megoldás.' }
       ]
     },
@@ -119,8 +119,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a különbség a pozíció és az érdek között?', options: ['Nincs különbség', 'A pozíció az, amit valaki mond, hogy akar; az érdek az, amiért akarja', 'Az érdek mindig pénz', 'A pozíció a tárgyalóasztalnál elfoglalt ülőhely'], answer: 1, explain: 'Az érdekek feltárása több megoldást nyit meg, mint a pozíciók ütköztetése.' },
-        { q: 'Mit jelent a BATNA?', options: ['A tárgyalás végső ajánlatát', 'Egy tárgyalási trükköt', 'A legjobb alternatívát arra az esetre, ha nem jön létre megállapodás', 'A tárgyaló felek számát'], answer: 2, explain: 'Best Alternative To a Negotiated Agreement – minél jobb, annál erősebb a helyzeted.' },
+        { q: 'Mi a különbség a pozíció és az érdek között?', options: ['Nincs különbség, a kettő ugyanaz', 'A pozíció az, amit akar; az érdek az, amiért akarja', 'Az érdek mindig pénzben mérhető', 'A pozíció az asztalnál elfoglalt ülőhely'], answer: 1, explain: 'Az érdekek feltárása több megoldást nyit meg, mint a pozíciók ütköztetése.' },
+        { q: 'Mit jelent a BATNA?', options: ['A tárgyalás végső, utolsó ajánlata', 'Egy agresszív tárgyalási trükk', 'A legjobb alternatíva, ha nincs megállapodás', 'A tárgyalásban részt vevő felek száma'], answer: 2, explain: 'Best Alternative To a Negotiated Agreement – minél jobb, annál erősebb a helyzeted.' },
         { q: 'Melyik a Harvard-módszer egyik elve?', options: ['Ragaszkodj objektív mércéhez', 'Mindig te kiabálj a leghangosabban', 'Soha ne kérdezz', 'Az első ajánlatot mindig fogadd el'], answer: 0, explain: 'A piaci ár, szabály vagy szakértői vélemény igazságosabb döntést ad, mint az erőfitogtatás.' }
       ]
     },
@@ -156,9 +156,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik konfliktuskezelési stílus a legjobb egy fontos, tartós ügyben, ha van rá idő?', options: ['Elkerülés', 'Együttműködés (mindkét fél érdekeinek feltárása)', 'Versengés', 'Alkalmazkodás'], answer: 1, explain: 'Az együttműködés több időt kér, de tartós, mindkét félnek jó megoldást adhat.' },
+        { q: 'Melyik konfliktuskezelési stílus a legjobb egy fontos, tartós ügyben, ha van rá idő?', options: ['Elkerülés (a téma halogatása)', 'Együttműködés (mindkét fél érdekeinek feltárása)', 'Versengés (a saját érdek erőből)', 'Alkalmazkodás (engedés a másiknak)'], answer: 1, explain: 'Az együttműködés több időt kér, de tartós, mindkét félnek jó megoldást adhat.' },
         { q: 'Mi a nehéz beszélgetés jó első lépése, ha nagyon dühös vagy?', options: ['Azonnal mindent elmondani', 'E-mailt írni az egész osztálynak', 'Lehűlni, és később, négyszemközt beszélni', 'Soha többé nem szólni a kollégához'], answer: 2, explain: 'Erős érzelem közben nehéz tisztán gondolkodni és hallgatni.' },
-        { q: 'Mikor NEM kell előbb az érintettel megbeszélni a problémát, mielőtt vezetőhöz vagy HR-hez fordulsz?', options: ['Ha zaklatásról, megalázásról vagy fenyegetésről van szó', 'Ha a kolléga hangosan telefonál', 'Ha más a véleménye a projektről', 'Ha nem köszönt reggel'], answer: 0, explain: 'Zaklatás, fenyegetés esetén jogod van közvetlenül segítséget kérni.' }
+        { q: 'Mikor NEM kell előbb az érintettel megbeszélni a problémát, mielőtt vezetőhöz vagy HR-hez fordulsz?', options: ['Ha zaklatásról, megalázásról vagy fenyegetésről van szó', 'Ha a kolléga hangosan telefonál az irodában', 'Ha más a véleménye a közös projektről', 'Ha reggel nem köszönt vissza neked'], answer: 0, explain: 'Zaklatás, fenyegetés esetén jogod van közvetlenül segítséget kérni.' }
       ]
     },
     /* ------------------------------------------------------------------ 5 */
@@ -194,7 +194,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Tuckman modelljében melyik szakaszban jellemzőek a viták a szerepekről?', options: ['Alakulás', 'Teljesítés', 'Lezárás', 'Viharzás'], answer: 3, explain: 'A viharzás normális szakasz; utána alakulnak ki a közös normák.' },
-        { q: 'Mit jelent a pszichológiai biztonság egy csapatban?', options: ['Hogy mindenkinek határozatlan idejű szerződése van', 'Hogy lehet kérdezni, hibát bevallani, ötletet mondani megszégyenítés vagy büntetés nélkül', 'Hogy a csapatban sosincs vita', 'Hogy pszichológus dolgozik a csapatban'], answer: 1, explain: 'A Project Aristotle szerint ez volt a jól működő csapatok legfontosabb jellemzője.' },
+        { q: 'Mit jelent a pszichológiai biztonság egy csapatban?', options: ['Hogy mindenkinek határozatlan idejű szerződése van a cégnél', 'Lehet kérdezni, hibát bevallani, ötletet mondani megszégyenítés nélkül', 'Hogy a csapatban soha, semmilyen vita nem fordul elő', 'Hogy egy pszichológus is dolgozik a csapat tagjai között'], answer: 1, explain: 'A Project Aristotle szerint ez volt a jól működő csapatok legfontosabb jellemzője.' },
         { q: 'Mit jelent a jó delegálás?', options: ['A feladat mellé döntési jogot is adni, és nem visszavenni', 'Minden feladatot egyedül megcsinálni', 'Csak a kellemetlen feladatokat továbbadni', 'Feladatot adni, de minden lépést előírni és ellenőrizni'], answer: 0, explain: 'A delegálás bizalom: felelősség és hozzá tartozó döntési jog.' }
       ]
     },
@@ -232,8 +232,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Az Eisenhower-mátrix melyik negyedébe tartozik a rendszeres nyelvtanulás?', options: ['Sürgős és fontos', 'Fontos, de nem sürgős', 'Sürgős, de nem fontos', 'Se nem sürgős, se nem fontos'], answer: 1, explain: 'Hosszú távon fontos, de soha nem „ég” – ezért tudatosan be kell tervezni.' },
-        { q: 'Mi a Pomodoro-technika alapja?', options: ['Rövid, teljes figyelmű munkaszakaszok (pl. 25 perc) és rendszeres szünetek', 'Egész napos munka szünet nélkül', 'Egyszerre több feladat végzése', 'Csak reggel szabad tanulni'], answer: 0, explain: 'A rövid fókuszszakaszok és a szünetek segítik a figyelmet.' },
-        { q: 'Miért lassít a multitasking figyelmet igénylő feladatoknál?', options: ['Mert az agy egyszerre két helyen dolgozik, és túlmelegszik', 'Nem lassít, gyorsít', 'Mert a feladatok közti váltásnak ára van: lassabbak leszünk és többet hibázunk', 'Mert túl sok energiát fogyaszt a telefon'], answer: 2, explain: 'Az agy váltogat a feladatok között; minden váltás időbe és pontosságba kerül.' }
+        { q: 'Mi a Pomodoro-technika alapja?', options: ['Rövid, teljes figyelmű munkaszakaszok (pl. 25 perc) és szünetek', 'Egész napos, megszakítás nélküli munka, szünetek nélkül', 'Egyszerre több feladat párhuzamos végzése a gyorsaságért', 'Csak reggel szabad tanulni, este és délután soha'], answer: 0, explain: 'A rövid fókuszszakaszok és a szünetek segítik a figyelmet.' },
+        { q: 'Miért lassít a multitasking figyelmet igénylő feladatoknál?', options: ['Mert az agy két helyen dolgozik, és túlmelegszik', 'Nem lassít, sőt kifejezetten gyorsít', 'A feladatváltásnak ára van: lassabbak leszünk, többet hibázunk', 'Mert túl sok energiát fogyaszt a telefon'], answer: 2, explain: 'Az agy váltogat a feladatok között; minden váltás időbe és pontosságba kerül.' }
       ]
     },
     /* ------------------------------------------------------------------ 7 */
@@ -269,7 +269,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit jelent az SBI-modellben a „B” (Behavior)?', options: ['A konkrét, megfigyelt viselkedést', 'A másik ember jellemét', 'A bónuszt', 'A vezető véleményét a személyről'], answer: 0, explain: 'Tényt mondunk („kétszer közbevágtál”), nem minősítést („bunkó voltál”).' },
-        { q: 'Mi a szendvics-módszer egyik hátránya?', options: ['Túl rövid', 'Csak írásban használható', 'Tilos a munkahelyen', 'A hallgató a dicséret után „várja a de-t”, és a kritika elveszhet'], answer: 3, explain: 'Jobb külön, őszintén dicsérni, és a kritikát tényszerűen elmondani.' },
+        { q: 'Mi a szendvics-módszer egyik hátránya?', options: ['Túl rövid, ezért nem hat', 'Csak írásban használható, szóban nem', 'A munkahelyi szabályok tiltják', 'A hallgató „várja a de-t”, és a kritika elveszhet'], answer: 3, explain: 'Jobb külön, őszintén dicsérni, és a kritikát tényszerűen elmondani.' },
         { q: 'Mi az első teendő, ha kritikát kapsz?', options: ['Azonnal visszavágni', 'Végighallgatni, és rákérdezni a részletekre', 'Megsértődni', 'Elmondani, hogy a másik is hibázott'], answer: 1, explain: 'A végighallgatás és a rákérdezés segít megérteni, mit vár a másik.' }
       ]
     },
@@ -301,9 +301,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit állít a „gyenge kötések ereje” (Granovetter, 1973)?', options: ['Hogy csak a legjobb barátaink segítenek', 'Hogy új információ (pl. állás) gyakran a laza ismeretségeken keresztül érkezik', 'Hogy a kapcsolatok nem számítanak', 'Hogy a LinkedIn a legjobb közösségi oldal'], answer: 1, explain: 'A laza ismerősök más körökben mozognak, ezért új információt hozhatnak.' },
-        { q: 'Mi az információs beszélgetés célja?', options: ['Tanácsot és tapasztalatot kérni valakitől a munkájáról', 'Azonnal állást kérni', 'Eladni egy terméket', 'Panaszkodni a munkahelyről'], answer: 0, explain: 'Nem állást kérsz, hanem tanulsz – ebből később lehet lehetőség is.' },
-        { q: 'Melyik jó LinkedIn-címsor egy tanulónak?', options: ['„Diák”', '„Munkát keresek, bármit”', '„Logisztikai technikus tanuló | targoncavizsga | angol B1”', 'Üresen hagyni'], answer: 2, explain: 'Konkrétan megmutatja, mit tudsz és milyen terület érdekel.' }
+        { q: 'Mit állít a „gyenge kötések ereje” (Granovetter, 1973)?', options: ['Hogy csak a legjobb barátaink segítenek', 'Új információ (pl. állás) gyakran laza ismeretségeken jön', 'Hogy a kapcsolatok egyáltalán nem számítanak', 'Hogy a LinkedIn a legjobb közösségi oldal'], answer: 1, explain: 'A laza ismerősök más körökben mozognak, ezért új információt hozhatnak.' },
+        { q: 'Mi az információs beszélgetés célja?', options: ['Tanácsot és tapasztalatot kérni valakitől a munkájáról', 'Azonnal állást kérni a beszélgetőtárstól', 'Eladni neki egy terméket vagy szolgáltatást', 'Panaszkodni a jelenlegi munkahelyről'], answer: 0, explain: 'Nem állást kérsz, hanem tanulsz – ebből később lehet lehetőség is.' },
+        { q: 'Melyik jó LinkedIn-címsor egy tanulónak?', options: ['„Diák vagyok, tanulok, szabad vagyok”', '„Munkát keresek, bármi jöhet, mindegy”', '„Logisztikai technikus tanuló | targoncavizsga | angol B1”', 'Üresen hagyni a címsort, hogy titokzatos legyen'], answer: 2, explain: 'Konkrétan megmutatja, mit tudsz és milyen terület érdekel.' }
       ]
     },
     /* ------------------------------------------------------------------ 9 */
@@ -338,9 +338,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit tegyél, ha az interjún a bérigényedet kérdezik?', options: ['Mondd, hogy „mindegy”', 'Mondj egy piaci adatra épülő sávot, és tisztázd, hogy bruttó összegről beszéltek', 'Mondj egy nagyon magas számot indoklás nélkül', 'Ne válaszolj'], answer: 1, explain: 'A megalapozott sáv felkészültséget mutat, és jó horgony a tárgyalásban.' },
-        { q: 'Melyik a legerősebb érv egy fizetésemelés-kérésnél?', options: ['Hogy drága lett az albérlet', 'Hogy a kollégád többet keres', 'A konkrét, számokkal alátámasztott eredményeid és új feladataid', 'Hogy régóta nem kaptál emelést'], answer: 2, explain: 'A munkáltatónak a hozzájárulásod értéke a meggyőző érv.' },
-        { q: 'A főnök azt mondja, most nincs keret emelésre. Mi a legjobb lépés?', options: ['Megkérdezni, mikor lesz és mi kellene hozzá, és időpontot kérni a visszatérésre', 'Azonnal felmondani', 'Soha többé nem hozni szóba', 'Panaszkodni a kollégáknak'], answer: 0, explain: 'A „most nem” nem „soha” – egy konkrét időpont és feltétel előre visz.' }
+        { q: 'Mit tegyél, ha az interjún a bérigényedet kérdezik?', options: ['Mondd, hogy „mindegy, bármennyi jó nekem”', 'Mondj piaci adatra épülő sávot, és tisztázd, hogy bruttóról van szó', 'Mondj egy nagyon magas számot, mindenféle indoklás nélkül', 'Ne válaszolj, és terelj gyorsan más témára'], answer: 1, explain: 'A megalapozott sáv felkészültséget mutat, és jó horgony a tárgyalásban.' },
+        { q: 'Melyik a legerősebb érv egy fizetésemelés-kérésnél?', options: ['Hogy drága lett az albérlet, a rezsi és a bérlet', 'Hogy a kollégád ugyanazért többet keres nálad', 'A konkrét, számokkal alátámasztott eredményeid és új feladataid', 'Hogy régóta, évek óta nem kaptál semmilyen emelést'], answer: 2, explain: 'A munkáltatónak a hozzájárulásod értéke a meggyőző érv.' },
+        { q: 'A főnök azt mondja, most nincs keret emelésre. Mi a legjobb lépés?', options: ['Megkérdezni, mikor lesz és mi kell hozzá, és később visszatérni rá', 'Azonnal, sértődötten felmondani, és elmenni a cégtől', 'Soha többé nem hozni szóba a témát a főnöknek', 'Panaszkodni a kollégáknak a főnökről és a cégről'], answer: 0, explain: 'A „most nem” nem „soha” – egy konkrét időpont és feltétel előre visz.' }
       ]
     },
     /* ------------------------------------------------------------------ 10 */
@@ -375,9 +375,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a „T-alakú” szakember?', options: ['Aki csak egy dologhoz ért', 'Aki mindenhez ért egy kicsit, de semmihez mélyen', 'Aki egy területen mély tudású, és mellette széles alapokkal, együttműködési készségekkel rendelkezik', 'Aki T betűvel kezdődő szakmában dolgozik'], answer: 2, explain: 'A T szára a mély szaktudás, a teteje a széles, átvihető készségek.' },
-        { q: 'Mit jelent a STAR-módszer az interjún?', options: ['Helyzet – feladat – cselekvés – eredmény szerkezetű válasz', 'Mindig mosolyogni', 'Csak a sikereidről beszélni', 'Egy csillagokról szóló kérdést'], answer: 0, explain: 'Situation, Task, Action, Result – így lesz a helyzetes válaszod konkrét és követhető.' },
-        { q: 'Mi a jó első lépés egy pályaváltás előtt?', options: ['Azonnal felmondani', 'Kipróbálni kicsiben: információs beszélgetés, rövid tanfolyam, önkéntesség', 'Semmit sem tenni, majd jön magától', 'Csak az ismerősök véleményére hallgatni'], answer: 1, explain: 'A kis próbák kockázat nélkül mutatják meg, tényleg neked való-e.' }
+        { q: 'Mit jelent a „T-alakú” szakember?', options: ['Aki csak egyetlen dologhoz ért, máshoz nem', 'Aki mindenhez ért egy kicsit, de semmihez mélyen', 'Egy területen mély tudás, mellette széles alapok és együttműködés', 'Aki T betűvel kezdődő szakmában dolgozik'], answer: 2, explain: 'A T szára a mély szaktudás, a teteje a széles, átvihető készségek.' },
+        { q: 'Mit jelent a STAR-módszer az interjún?', options: ['Helyzet – feladat – cselekvés – eredmény szerkezetű válasz', 'Mindig mosolyogni, és szemkontaktust tartani', 'Csak a sikereidről beszélni, a hibákról nem', 'Egy csillagászati témájú beugró kérdés'], answer: 0, explain: 'Situation, Task, Action, Result – így lesz a helyzetes válaszod konkrét és követhető.' },
+        { q: 'Mi a jó első lépés egy pályaváltás előtt?', options: ['Azonnal felmondani a mostani munkahelyen', 'Kipróbálni kicsiben: beszélgetés, rövid tanfolyam, önkéntesség', 'Semmit sem tenni, a lehetőség majd jön magától', 'Csak az ismerősök és a család véleményére hallgatni'], answer: 1, explain: 'A kis próbák kockázat nélkül mutatják meg, tényleg neked való-e.' }
       ]
     }
   ]

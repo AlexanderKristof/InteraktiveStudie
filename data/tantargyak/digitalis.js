@@ -50,11 +50,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a legfontosabb első beállítás egy új telefonon a biztonság miatt?', options: ['A háttérkép', 'A csengőhang', 'A képernyőzár (PIN-kód)', 'A sötét mód'], answer: 2, explain: 'A képernyőzár védi a fényképeidet, üzeneteidet és banki adataidat, ha a telefon elveszik.' },
-        { q: 'Melyik a legjobb PIN-kód?', options: ['1234', 'A születési éved', '0000', 'Egy 6 számjegyű, véletlenszerű szám'], answer: 3, explain: 'A sorozatokat és a születési évet könnyű kitalálni.' },
+        { q: 'Mi a legfontosabb első beállítás egy új telefonon a biztonság miatt?', options: ['A háttérkép kiválasztása', 'A csengőhang beállítása', 'A képernyőzár (PIN-kód)', 'A sötét mód bekapcsolása'], answer: 2, explain: 'A képernyőzár védi a fényképeidet, üzeneteidet és banki adataidat, ha a telefon elveszik.' },
+        { q: 'Melyik a legjobb PIN-kód?', options: ['1234, mert könnyű megjegyezni', 'A születési éved négy számjegye', '0000, mert gyors beírni', 'Egy 6 számjegyű, véletlen szám'], answer: 3, explain: 'A sorozatokat és a születési évet könnyű kitalálni.' },
         { q: 'Miért fontos frissíteni a telefont?', options: ['Mert a frissítés biztonsági hibákat is javít', 'Mert különben lemerül', 'Mert a frissítés a telefon színét is megváltoztatja', 'Nem fontos, csak lassítja a telefont'], answer: 0, explain: 'A frissítések bezárják azokat a réseket, amelyeken keresztül a támadók be tudnának jutni.' },
-        { q: 'Honnan telepíts alkalmazást?', options: ['Bármely weboldalról, ahol ingyen adják', 'Csak a hivatalos alkalmazásboltból (Google Play, App Store)', 'Egy SMS-ben kapott linkről', 'Egy ismeretlen e-mail mellékletéből'], answer: 1, explain: 'A hivatalos boltok ellenőrzik az alkalmazásokat; a máshonnan letöltött app gyakran kártevő.' },
-        { q: 'Melyik menüben találod a nagyítót és a felolvasást?', options: ['Kisegítő lehetőségek', 'Hangerő', 'Naptár', 'Galéria'], answer: 0, explain: 'A Kisegítő lehetőségek menü Androidon és iPhone-on is a látást, hallást, mozgást segítő beállításokat gyűjti össze.' }
+        { q: 'Honnan telepíts alkalmazást?', options: ['Bármely weboldalról, ahol ingyen adják a programot', 'Csak a hivatalos alkalmazásboltból (Google Play, App Store)', 'Egy SMS-ben kapott letöltési linkről, ha ismerős', 'Egy ismeretlen feladótól jött e-mail mellékletéből'], answer: 1, explain: 'A hivatalos boltok ellenőrzik az alkalmazásokat; a máshonnan letöltött app gyakran kártevő.' },
+        { q: 'Melyik menüben találod a nagyítót és a felolvasást?', options: ['Kisegítő lehetőségek', 'Hangerő és rezgés', 'Naptár és emlékeztetők', 'Galéria és fotók'], answer: 0, explain: 'A Kisegítő lehetőségek menü Androidon és iPhone-on is a látást, hallást, mozgást segítő beállításokat gyűjti össze.' }
       ]
     },
 
@@ -102,7 +102,7 @@ STUDIE.addSubject({
         { q: 'Mit jelent egy fájlnév végén a „.pdf”?', options: ['Hogy a fájl vírusos', 'Hogy a fájl nyomtatható dokumentum', 'Hogy a fájl fénykép', 'Hogy a fájl törölve van'], answer: 1, explain: 'A .pdf kiterjesztés nyomtatható dokumentumot jelöl, például számlát vagy nyomtatványt.' },
         { q: 'Hová kerül általában a böngészőből letöltött fájl a számítógépen?', options: ['A Lomtárba', 'Az Asztalra mindig', 'A Letöltések mappába', 'A nyomtatóba'], answer: 2, explain: 'A böngészők alapértelmezés szerint a Letöltések mappába mentenek.' },
         { q: 'Mit jelent a 3-2-1 mentési szabály?', options: ['3 jelszó, 2 fiók, 1 e-mail', '3 példány, 2 eszközön, 1 másik helyen', '3 naponta, 2 órán át, 1 gépen', '3 fotó, 2 videó, 1 album'], answer: 1, explain: 'Így egy eszköz elvesztése vagy egy betörés sem viszi el az összes adatot.' },
-        { q: 'E-mailben érkezik egy „szamla.pdf.exe” nevű melléklet. Mit teszel?', options: ['Megnyitom, hiszen számla', 'Továbbküldöm a családnak', 'Nem nyitom meg: ez programnak álcázott kártevő lehet', 'Kinyomtatom'], answer: 2, explain: 'A kettős kiterjesztésű, .exe végű fájl program, nem dokumentum – tipikus kártevő-trükk.' },
+        { q: 'E-mailben érkezik egy „szamla.pdf.exe” nevű melléklet. Mit teszel?', options: ['Megnyitom, hiszen ez egy fontos számla', 'Továbbküldöm a családnak is, hátha ők értik', 'Nem nyitom meg: programnak álcázott kártevő lehet', 'Kinyomtatom, és később nyugodtan megnézem'], answer: 2, explain: 'A kettős kiterjesztésű, .exe végű fájl program, nem dokumentum – tipikus kártevő-trükk.' },
         { q: 'Mennyi ingyenes tárhelyet ad a Google (Drive, Gmail, Fotók együtt)?', options: ['15 GB', '1 GB', '100 GB', 'Korlátlant'], answer: 0, explain: 'A 15 GB-on a Google Drive, a Gmail és a Google Fotók osztozik.' }
       ]
     },
@@ -147,10 +147,10 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik a legerősebb jelszó?', options: ['Kati1965', 'qwertz123', 'J3lsz0!', 'Kerti-törpe-pizzát-süt-este'], answer: 3, explain: 'A hosszú, véletlen szavakból álló jelmondat a legerősebb; a többiben név, évszám, billentyűsor vagy átírt gyakori szó van.' },
-        { q: 'Mi a kétlépcsős azonosítás lényege?', options: ['Kétszer kell beírni ugyanazt a jelszót', 'A jelszó mellé egy második bizonyíték is kell (például egy kód a telefonodon)', 'Két különböző e-mail-cím kell', 'Két ember lép be egyszerre'], answer: 1, explain: 'Ha a jelszót el is lopják, a második lépés nélkül nem lehet belépni.' },
-        { q: 'Telefonon „a bank biztonsági osztálya” elkéri az SMS-ben most kapott kódot. Mit teszel?', options: ['Megmondom, hiszen a bank kéri', 'Csak az első három számjegyet mondom meg', 'Nem mondom meg, leteszem, és a kártyám hátoldalán lévő számon hívom a bankot', 'Megkérem, hogy küldje el újra'], answer: 2, explain: 'A kódot soha senkinek nem szabad megadni; a bank ilyet nem kér.' },
-        { q: 'Melyik fiókod jelszava a legfontosabb?', options: ['Az e-mail-fiókodé, mert azon keresztül a többi jelszó is visszaállítható', 'Egy játéké', 'Egy receptoldalé', 'Mindegyik egyformán lényegtelen'], answer: 0, explain: 'Aki az e-mailedet megszerzi, új jelszót kérhet szinte minden más fiókodhoz.' },
-        { q: 'Mi a jelszókezelő?', options: ['Egy személy, aki a jelszavaidat őrzi', 'Egy program, amely titkosítva tárolja a jelszavaidat; csak egy mesterjelszót kell tudnod', 'A bank ügyfélszolgálata', 'Egy vírus'], answer: 1, explain: 'A jelszókezelővel minden oldalon más, erős jelszót használhatsz.' }
+        { q: 'Mi a kétlépcsős azonosítás lényege?', options: ['Kétszer kell beírni ugyanazt a jelszót egymás után', 'A jelszó mellé egy második bizonyíték is kell (pl. kód a telefonon)', 'Két különböző e-mail-cím kell a fiók megnyitásához', 'Két ember lép be egyszerre, egymást ellenőrizve'], answer: 1, explain: 'Ha a jelszót el is lopják, a második lépés nélkül nem lehet belépni.' },
+        { q: 'Telefonon „a bank biztonsági osztálya” elkéri az SMS-ben most kapott kódot. Mit teszel?', options: ['Megmondom, hiszen a bank kéri', 'Csak az első három számjegyet mondom meg', 'Nem mondom meg, leteszem, és a kártyán lévő számon hívom a bankot', 'Megkérem, hogy küldje el újra, és azt diktálom'], answer: 2, explain: 'A kódot soha senkinek nem szabad megadni; a bank ilyet nem kér.' },
+        { q: 'Melyik fiókod jelszava a legfontosabb?', options: ['Az e-mail-fiókodé: azon át a többi jelszó is visszaállítható', 'Egy online játéké, mert ott van a legtöbb időd', 'Egy receptoldalé, mert sokszor használod', 'Mindegyik egyformán lényegtelen, nem számít'], answer: 0, explain: 'Aki az e-mailedet megszerzi, új jelszót kérhet szinte minden más fiókodhoz.' },
+        { q: 'Mi a jelszókezelő?', options: ['Egy megbízható személy, aki a jelszavaidat őrzi', 'Program, ami titkosítva tárolja a jelszavaidat; egy mesterjelszó kell', 'A bank telefonos ügyfélszolgálata, ahol jelszót kérsz', 'Egy jelszavakat lopó vírus a számítógépen'], answer: 1, explain: 'A jelszókezelővel minden oldalon más, erős jelszót használhatsz.' }
       ]
     },
 
@@ -193,11 +193,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a „Titkos másolat” (Bcc) mező lényege?', options: ['A levél titkosítva megy el', 'A többi címzett nem látja, hogy ő is megkapta a levelet', 'A címzett nem tudja kinyitni', 'A levél egy év múlva érkezik meg'], answer: 1, explain: 'Körlevélnél így nem kerül ki mindenki e-mail-címe mindenkihez.' },
-        { q: 'Melyik a legjobb tárgy egy háziorvosnak írt levélhez?', options: ['Kérdés', '(nincs tárgy)', 'SÜRGŐS!!!', 'Időpontkérés vérnyomásmérésre'], answer: 3, explain: 'A beszédes tárgyból a címzett már megnyitás előtt tudja, miről van szó.' },
-        { q: 'Miért ne írj csupa nagybetűvel?', options: ['Mert az interneten ez kiabálásnak számít, és nehezebb olvasni', 'Mert akkor nem megy el a levél', 'Mert drágább', 'Mert a nagybetű tilos'], answer: 0, explain: 'A csupa nagybetűs szöveg udvariatlannak hat és nehezen olvasható.' },
-        { q: 'Mit jelent a „Válasz mindenkinek”?', options: ['Csak a feladó kapja meg a választ', 'A válasz a feladónak és az összes többi címzettnek is elmegy', 'A levél a Spam mappába kerül', 'A válasz az összes ismerősödhöz elmegy'], answer: 1, explain: 'Csak akkor használd, ha a válaszod tényleg mindenkinek szól.' },
-        { q: 'Sok fényképet szeretnél elküldeni, de túl nagyok az e-mailhez. Mit teszel?', options: ['Feladom', 'Megosztási linket küldök a felhőből (például Google Drive)', 'Kinyomtatom és lefotózom', 'Átnevezem őket'], answer: 1, explain: 'A felhőből megosztott link nem terheli a levelet, és a címzett minden képet megnézhet.' }
+        { q: 'Mi a „Titkos másolat” (Bcc) mező lényege?', options: ['A levél titkosítva megy el a címzetthez', 'A többi címzett nem látja, hogy ő is megkapta', 'A címzett nem tudja kinyitni a levelet', 'A levél egy év múlva érkezik meg'], answer: 1, explain: 'Körlevélnél így nem kerül ki mindenki e-mail-címe mindenkihez.' },
+        { q: 'Melyik a legjobb tárgy egy háziorvosnak írt levélhez?', options: ['Kérdés a doktor úrnak', '(nincs tárgy)', 'SÜRGŐS!!! VÁLASZOLJON!!!', 'Időpontkérés vérnyomásmérésre'], answer: 3, explain: 'A beszédes tárgyból a címzett már megnyitás előtt tudja, miről van szó.' },
+        { q: 'Miért ne írj csupa nagybetűvel?', options: ['Mert neten ez kiabálásnak számít, és nehezebb olvasni', 'Mert akkor a levél egyáltalán nem megy el a címzetthez', 'Mert a nagybetűs levél küldése drágább', 'Mert a nagybetű az e-mailekben tilos és büntetendő'], answer: 0, explain: 'A csupa nagybetűs szöveg udvariatlannak hat és nehezen olvasható.' },
+        { q: 'Mit jelent a „Válasz mindenkinek”?', options: ['Csak a feladó kapja meg a választ', 'A válasz a feladónak és az összes címzettnek is elmegy', 'A levél a Spam mappába kerül', 'A válasz az összes ismerősödhöz elmegy'], answer: 1, explain: 'Csak akkor használd, ha a válaszod tényleg mindenkinek szól.' },
+        { q: 'Sok fényképet szeretnél elküldeni, de túl nagyok az e-mailhez. Mit teszel?', options: ['Feladom, mert nem lehet elküldeni', 'Megosztási linket küldök a felhőből (pl. Google Drive)', 'Kinyomtatom, és a papírt lefotózom újra', 'Átnevezem őket rövidebb, egyszerűbb névre'], answer: 1, explain: 'A felhőből megosztott link nem terheli a levelet, és a címzett minden képet megnézhet.' }
       ]
     },
 
@@ -234,10 +234,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent, ha a mikrofon ikon át van húzva hívás közben?', options: ['A másik nem hall téged (némítva vagy)', 'Lemerült a telefon', 'A másik nem lát téged', 'A hívás véget ért'], answer: 0, explain: 'Az áthúzott mikrofon a némítást jelzi; koppints rá, hogy újra halljanak.' },
+        { q: 'Mit jelent, ha a mikrofon ikon át van húzva hívás közben?', options: ['A másik nem hall téged (némítva vagy)', 'Lemerült a telefon akkumulátora', 'A másik nem lát téged (kamera ki)', 'A hívás véget ért, bontottak'], answer: 0, explain: 'Az áthúzott mikrofon a némítást jelzi; koppints rá, hogy újra halljanak.' },
         { q: 'Hogyan ülj le, hogy jól lássanak a videóhívásban?', options: ['Háttal az ablaknak', 'Szemben az ablakkal, a fény elölről érjen', 'Teljes sötétben', 'A telefont az asztalra fektetve, felfelé nézve'], answer: 1, explain: 'Ha a fény hátulról jön, csak egy sötét alakot látnak.' },
         { q: 'Melyik programot használhatod csak Apple-eszközök között?', options: ['WhatsApp', 'Zoom', 'FaceTime', 'Google Meet'], answer: 2, explain: 'A FaceTime az Apple saját videóhívó szolgáltatása.' },
-        { q: 'Egy ismeretlen hívó azt kéri, telepíts távsegítő programot és oszd meg a képernyőd. Mit teszel?', options: ['Megteszem, ha udvarias', 'Leteszem: ez csalás lehet, így látná a banki adataimat', 'Megosztom, de csak 5 percre', 'Megadom neki a jelszavam is'], answer: 1, explain: 'Távsegítséget csak olyannak engedj, akit személyesen ismersz, és akit te hívtál.' },
+        { q: 'Egy ismeretlen hívó azt kéri, telepíts távsegítő programot és oszd meg a képernyőd. Mit teszel?', options: ['Megteszem, ha udvarias és segítőkész', 'Leteszem: ez csalás lehet, így látná a banki adataimat', 'Megosztom, de csak 5 percre, figyelve', 'Megadom neki a jelszavam is a gyorsaság kedvéért'], answer: 1, explain: 'Távsegítséget csak olyannak engedj, akit személyesen ismersz, és akit te hívtál.' },
         { q: 'Mit tegyél egy több emberes online megbeszélésen, amikor nem te beszélsz?', options: ['Kapcsold ki a telefont', 'Némítsd a mikrofonodat', 'Kapcsold be a tévét', 'Lépj ki és be többször'], answer: 1, explain: 'Így nem hallatszik be a háttérzaj a többieknek.' }
       ]
     },
@@ -276,10 +276,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a lakat (https) a böngésző címsorában?', options: ['Hogy a bolt biztosan becsületes', 'Hogy a kapcsolat titkosított – de a bolt ettől még lehet csaló', 'Hogy az ár a legolcsóbb', 'Hogy ingyenes a szállítás'], answer: 1, explain: 'A lakat csak a titkosított kapcsolatot jelzi; csaló oldalaknak is van ilyen.' },
+        { q: 'Mit jelent a lakat (https) a böngésző címsorában?', options: ['Hogy a bolt biztosan becsületes és megbízható', 'Hogy a kapcsolat titkosított, de a bolt ettől még lehet csaló', 'Hogy itt a legolcsóbb az ár az interneten', 'Hogy ingyenes a szállítás minden rendelésnél'], answer: 1, explain: 'A lakat csak a titkosított kapcsolatot jelzi; csaló oldalaknak is van ilyen.' },
         { q: 'A banki alkalmazásod jóváhagyást kér egy 89 990 Ft-os fizetésre, de te nem vásároltál semmit. Mit teszel?', options: ['Jóváhagyom, hátha fontos', 'Elutasítom (nem hagyom jóvá), és felhívom a bankot', 'Megvárom, hátha magától eltűnik', 'Jóváhagyom, utána felhívom a bankot'], answer: 1, explain: 'Csak olyan fizetést hagyj jóvá, amit te kezdeményeztél, és aminek az összege és a bolt neve stimmel.' },
-        { q: 'Online eladtál egy kabátot. A vevő linket küld, ahol a pénz „fogadásához” megadnád a kártyaszámodat és a CVC-kódot. Mi ez?', options: ['Szokásos banki eljárás', 'Csalás: pénz fogadásához nem kell kártyaadat', 'A futárcég szabálya', 'Adóügyi kötelezettség'], answer: 1, explain: 'Pénz fogadásához soha nem kell megadni a kártya adatait.' },
-        { q: 'Mi az első teendő, ha megadtad a kártyaadataidat egy csaló oldalon?', options: ['Várok egy hetet', 'Azonnal felhívom a bankot, és letiltatom a kártyát', 'Írok egy e-mailt a csalónak', 'Törlöm a telefont'], answer: 1, explain: 'A gyors letiltással megakadályozhatod a további terheléseket.' },
+        { q: 'Online eladtál egy kabátot. A vevő linket küld, ahol a pénz „fogadásához” megadnád a kártyaszámodat és a CVC-kódot. Mi ez?', options: ['Szokásos banki eljárás az utaláshoz', 'Csalás: pénz fogadásához nem kell kártyaadat', 'A futárcég kötelező szabálya', 'Adóügyi kötelezettség az eladónak'], answer: 1, explain: 'Pénz fogadásához soha nem kell megadni a kártya adatait.' },
+        { q: 'Mi az első teendő, ha megadtad a kártyaadataidat egy csaló oldalon?', options: ['Várok egy hetet, hátha nem lesz baj', 'Azonnal felhívom a bankot, és letiltatom a kártyát', 'Írok egy e-mailt a csalónak, hogy ne használja', 'Törlöm a telefonomat gyári állapotra'], answer: 1, explain: 'A gyors letiltással megakadályozhatod a további terheléseket.' },
         { q: 'Interneten vásárolt terméktől általában hány napon belül állhatsz el indoklás nélkül az EU-ban?', options: ['3 nap', '14 nap', '60 nap', 'Sehogy'], answer: 1, explain: 'Az elállási jog általában 14 nap a termék átvételétől.' }
       ]
     },
@@ -317,11 +317,11 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi kell az Ügyfélkapu+ belépéshez a felhasználónév és a jelszó mellé?', options: ['A TAJ-szám', 'Egy hitelesítő alkalmazás által adott, rövid ideig érvényes kód', 'A bankkártya száma', 'Semmi más'], answer: 1, explain: 'Az Ügyfélkapu+ kétlépcsős: a jelszó mellé a hitelesítő app kódja kell.' },
+        { q: 'Mi kell az Ügyfélkapu+ belépéshez a felhasználónév és a jelszó mellé?', options: ['A TAJ-szám a kártyáról', 'Egy hitelesítő app rövid ideig érvényes kódja', 'A bankkártya száma és lejárata', 'Semmi más, elég a jelszó'], answer: 1, explain: 'Az Ügyfélkapu+ kétlépcsős: a jelszó mellé a hitelesítő app kódja kell.' },
         { q: 'Mikor szűnt meg a régi, csak jelszavas Ügyfélkapu?', options: ['2025. január 16-án', '2020. március 15-én', '2026. december 31-én', 'Még működik'], answer: 0, explain: '2025. január 16. óta Ügyfélkapu+ vagy DÁP kell.' },
-        { q: 'Hogyan lépsz be a DÁP-pal egy állami oldalra a számítógépen?', options: ['A telefonnal beolvasod a képernyőn megjelenő QR-kódot a DÁP appban, és megerősíted', 'Beírod a TAJ-számod', 'Felhívod a kormányablakot', 'E-mailben elküldöd a jelszavad'], answer: 0, explain: 'A DÁP-os belépés QR-kód beolvasásával és PIN-kódos vagy biometrikus megerősítéssel történik.' },
+        { q: 'Hogyan lépsz be a DÁP-pal egy állami oldalra a számítógépen?', options: ['A DÁP appal beolvasod a képernyőn lévő QR-kódot, és megerősíted', 'Beírod a TAJ-számodat és a születési dátumod', 'Felhívod a kormányablakot, és ők beléptetnek', 'E-mailben elküldöd a jelszavadat az oldalnak'], answer: 0, explain: 'A DÁP-os belépés QR-kód beolvasásával és PIN-kódos vagy biometrikus megerősítéssel történik.' },
         { q: 'Mit tegyél az Ügyfélkapu+ beállításakor kapott helyreállító kóddal?', options: ['Kidobom', 'Nyomtasd ki vagy írd le, és tedd el biztos helyre', 'Elküldöm e-mailben az ismerőseimnek', 'Kiposztolom'], answer: 1, explain: 'Ha elveszik a telefonod, ezzel tudod visszaállítani a belépést.' },
-        { q: 'SMS: „Lejárt az Ügyfélkapud, frissítsd a linken!” Mit teszel?', options: ['Rákattintok', 'Nem kattintok: magam írom be az ugyfelkapu.gov.hu címet, vagy hívom az 1818-at', 'Megadom az adataimat, de csak a jelszót', 'Továbbküldöm a családnak'], answer: 1, explain: 'A hatóság nem küld ilyen linket; a hivatalos oldalt mindig magad nyisd meg.' }
+        { q: 'SMS: „Lejárt az Ügyfélkapud, frissítsd a linken!” Mit teszel?', options: ['Rákattintok, és gyorsan frissítem az adataimat', 'Nem kattintok: magam írom be az ugyfelkapu.gov.hu címet, vagy hívom az 1818-at', 'Megadom az adataimat, de csak a jelszót, a kódot nem', 'Továbbküldöm a családnak is, hogy ők is frissítsenek gyorsan'], answer: 1, explain: 'A hatóság nem küld ilyen linket; a hivatalos oldalt mindig magad nyisd meg.' }
       ]
     },
 
@@ -363,10 +363,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mire jó a „Címsor 1” stílus?', options: ['Csak a betű színét változtatja', 'A program felismeri, hogy az egy cím – ebből lesz az automatikus tartalomjegyzék', 'Kinyomtatja a dokumentumot', 'Törli a szöveget'], answer: 1, explain: 'A címsorstílusokból készül a tartalomjegyzék és a navigáció.' },
+        { q: 'Mire jó a „Címsor 1” stílus?', options: ['Csak a betű színét és méretét változtatja', 'A program címként ismeri fel, ebből lesz a tartalomjegyzék', 'Kinyomtatja a dokumentumot', 'Törli a kijelölt szöveget'], answer: 1, explain: 'A címsorstílusokból készül a tartalomjegyzék és a navigáció.' },
         { q: 'Melyik billentyűparancs vonja vissza az utolsó műveletet?', options: ['Ctrl+S', 'Ctrl+P', 'Ctrl+Z', 'Ctrl+A'], answer: 2, explain: 'Ctrl+Z = visszavonás, többször is megnyomható.' },
         { q: 'Melyik lapon találod Wordben az automatikus tartalomjegyzéket?', options: ['Hivatkozás', 'Kezdőlap', 'Nézet', 'Levelezés'], answer: 0, explain: 'Hivatkozás lap → Tartalomjegyzék.' },
-        { q: 'Miért érdemes az önéletrajzot PDF-ben elküldeni?', options: ['Mert kisebb a betű', 'Mert mindenkinél ugyanúgy néz ki, és nem írják át véletlenül', 'Mert a PDF színes', 'Mert a PDF-et nem lehet kinyomtatni'], answer: 1, explain: 'A PDF megőrzi a formázást minden gépen.' },
+        { q: 'Miért érdemes az önéletrajzot PDF-ben elküldeni?', options: ['Mert benne kisebb és szebb a betű', 'Mindenkinél ugyanúgy néz ki, és nem írják át véletlenül', 'Mert a PDF mindig színesben nyomtat', 'Mert a PDF-et egyáltalán nem lehet kinyomtatni'], answer: 1, explain: 'A PDF megőrzi a formázást minden gépen.' },
         { q: 'Hogyan kezdj új oldalt úgy, hogy később se csússzon el?', options: ['Sok Enterrel', 'Szóközökkel', 'Ctrl+Enter oldaltöréssel', 'Új dokumentum nyitásával'], answer: 2, explain: 'Az oldaltörés mindig új oldalt kezd, akkor is, ha előtte változik a szöveg.' }
       ]
     },
@@ -408,7 +408,7 @@ STUDIE.addSubject({
         { q: 'Mi a neve annak a cellának, amely a C oszlop 5. sorában van?', options: ['5C', 'C5', 'C:5', 'CE'], answer: 1, explain: 'A cella neve: oszlop betűje + sor száma, tehát C5.' },
         { q: 'Mivel kezdődik minden képlet?', options: ['Egyenlőségjellel (=)', 'Csillaggal (`*`)', 'Zárójellel', 'A cella nevével'], answer: 0, explain: 'Az = jel jelzi a programnak, hogy számolnia kell.' },
         { q: 'A B2:B6 cellákban sorban 10, 20, 30, 40, 50 áll. Mennyi az =ÁTLAG(B2:B6) eredménye?', options: ['150', '50', '30', '5'], answer: 2, explain: '(10+20+30+40+50)/5 = 150/5 = 30.' },
-        { q: 'Mi választja el a függvény argumentumait a magyar Excelben?', options: ['Vessző', 'Pontosvessző', 'Pont', 'Szóköz'], answer: 1, explain: 'A vessző a tizedesvessző, ezért az elválasztó a pontosvessző: =SZUM(A1;B1).' },
+        { q: 'Mi választja el a függvény argumentumait a magyar Excelben?', options: ['Vessző (,) a számok közt', 'Pontosvessző (;)', 'Pont (.), mint a tizedes', 'Szóköz ( ) a szavak közt'], answer: 1, explain: 'A vessző a tizedesvessző, ezért az elválasztó a pontosvessző: =SZUM(A1;B1).' },
         { q: 'A D2 cellában a `=B2*C2` képlet áll. Mi lesz a D3 cellában, ha lefelé másolod?', options: ['`=B2*C2`', '`=B3*C3`', '`=C2*D2`', '`=B3*C2`'], answer: 1, explain: 'Relatív hivatkozásnál a sorszám a másolással együtt eggyel nő.' },
         { q: 'Mit számol meg a DARAB függvény?', options: ['Az összes cellát, az üreseket is', 'A szöveges cellákat', 'A számot tartalmazó cellákat', 'A sorok számát a táblázatban'], answer: 2, explain: 'A DARAB csak a számokat számolja; a nem üres cellákat a DARAB2.' }
       ]
@@ -456,7 +456,7 @@ STUDIE.addSubject({
         { q: 'Melyik billentyű teszi ki a dollárjeleket egy hivatkozásban az Excelben (Windows)?', options: ['F1', 'F4', 'F12', 'Esc'], answer: 1, explain: 'Az F4 körbe váltogatja: $E$1 → E$1 → $E1 → E1.' },
         { q: 'Mit jelent a #ZÉRÓOSZTÓ! hibaüzenet?', options: ['Elírtad a függvény nevét', 'Nullával osztanál', 'Keskeny az oszlop', 'Nem létező cellára hivatkozol'], answer: 1, explain: 'Nullával nem lehet osztani; az üres tartomány átlaga is ezt adja.' },
         { q: 'Melyik diagram való leginkább a vérnyomás hétről hétre történő változásának ábrázolására?', options: ['Kördiagram', 'Vonaldiagram', 'Egyetlen szám', 'Táblázat nélkül semmilyen'], answer: 1, explain: 'Az időbeli változást a vonaldiagram mutatja a legjobban.' },
-        { q: 'Mi történik a kiszűrt sorokkal az Excel szűrőjének használatakor?', options: ['Végleg törlődnek', 'Csak elrejtődnek, a szűrő kikapcsolásával visszajönnek', 'Átkerülnek egy másik fájlba', 'Kinyomtatódnak'], answer: 1, explain: 'A szűrés csak elrejt, nem töröl.' }
+        { q: 'Mi történik a kiszűrt sorokkal az Excel szűrőjének használatakor?', options: ['Véglegesen törlődnek a fájlból, mentés nélkül', 'Csak elrejtődnek, a szűrő kikapcsolásával visszajönnek', 'Átkerülnek egy másik, új munkalapra', 'Automatikusan kinyomtatódnak a nyomtatón'], answer: 1, explain: 'A szűrés csak elrejt, nem töröl.' }
       ]
     }
   ]

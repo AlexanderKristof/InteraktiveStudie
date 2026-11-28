@@ -118,9 +118,9 @@
       '<div class="f-eq" role="group" aria-label="' + esc(f.title) + '">' + f.parts.map(function (p, i) {
         return p.d ? '<button type="button" class="f-tok" data-i="' + i + '" style="--c:' + PALETTE[i % PALETTE.length] + '">' + mathHtml(p.t) + '</button>'
           : '<span class="f-op">' + mathHtml(p.t) + '</span>';
-      }).join('') + '</div><div class="f-info"><span class="muted">Kattints a képlet egy jelére: megmutatom, mit jelent.</span></div>' +
+      }).join('') + '</div><div class="f-info"><span class="muted">' + S.t('Kattints a képlet egy jelére: megmutatom, mit jelent.') + '</span></div>' +
       (f.text ? '<div class="f-text">' + md(f.text) + '</div>' : '') +
-      (f.example ? '<div class="note tip"><b class="t">Példa</b>' + md(f.example) + '</div>' : '') + '</div>';
+      (f.example ? '<div class="note tip"><b class="t">' + S.t('Példa') + '</b>' + md(f.example) + '</div>' : '') + '</div>';
   }
   function bindFormulas(root, formulas) {
     root.querySelectorAll('.formula[data-f]').forEach(function (box) {
@@ -142,20 +142,20 @@
     var rel = links(c)[t.id] || [];
     var fs = (t.formulas || []).map(function (fid) { return c.formulas.findIndex(function (f) { return f.id === fid; }); }).filter(function (i) { return i >= 0; });
     return '<article class="term" style="--tc:' + col + '">' +
-      '<div class="row" style="gap:6px"><span class="topic-chip">' + esc(topicTitle(c, t.topic)) + '</span>' + (t.en ? '<span class="badge" title="angolul">🇬🇧 ' + esc(t.en) + '</span>' : '') + '</div>' +
+      '<div class="row" style="gap:6px"><span class="topic-chip">' + esc(topicTitle(c, t.topic)) + '</span>' + (t.en ? '<span class="badge" title="' + S.esc(S.t('angolul')) + '">🇬🇧 ' + esc(t.en) + '</span>' : '') + '</div>' +
       '<h' + (compact ? '3' : '1') + ' class="term-title">' + esc(t.term) + (t.latin ? ' <span class="sci-name" style="display:inline;font-size:.6em;font-weight:500">(' + esc(t.latin) + ')</span>' : '') + '</h' + (compact ? '3' : '1') + '>' +
       '<p class="term-short">' + S.inline(t.short) + '</p>' +
       (t.visual ? '<figure class="term-visual">' + t.visual + (t.caption ? '<figcaption>' + S.inline(t.caption) + '</figcaption>' : '') + '</figure>' : '') +
       (t.text ? md(t.text) : '') +
       fs.map(function (i) { return formulaHtml(c.formulas[i], i); }).join('') +
       (t.widget ? '<div class="widget card" data-widget="' + esc(JSON.stringify(t.widget)) + '"></div>' : '') +
-      (t.example ? '<div class="note tip"><b class="t">Példa</b>' + md(t.example) + '</div>' : '') +
+      (t.example ? '<div class="note tip"><b class="t">' + S.t('Példa') + '</b>' + md(t.example) + '</div>' : '') +
       (t.pitfall ? '<div class="note warn"><b class="t">Gyakori hiba</b>' + md(t.pitfall) + '</div>' : '') +
-      (rel.length ? '<p class="muted" style="margin-bottom:4px">Kapcsolódó fogalmak:</p><div class="chips" style="margin-top:0">' + rel.map(function (r) {
+      (rel.length ? '<p class="muted" style="margin-bottom:4px">' + S.t('Kapcsolódó fogalmak:') + '</p><div class="chips" style="margin-top:0">' + rel.map(function (r) {
         var rt = termById(c, r); return '<a class="chip" href="#/egyetem/' + c.id + '/fogalom/' + r + '">' + esc(rt.term) + '</a>';
       }).join('') + '</div>' : '') +
-      (!compact && prereqLinks(t).length ? '<div class="note"><b class="t">🎒 Előismeret: ha valami nem világos, ezekkel kezdd</b>' + linkList(prereqLinks(t)) + '</div>' : '') +
-      (!compact && usages(c, t).length ? '<div class="note tip"><b class="t">🔧 Hol találkozol vele a valóságban?</b>' + linkList(usages(c, t)) + '</div>' : '') +
+      (!compact && prereqLinks(t).length ? '<div class="note"><b class="t">' + S.t('🎒 Előismeret: ha valami nem világos, ezekkel kezdd') + '</b>' + linkList(prereqLinks(t)) + '</div>' : '') +
+      (!compact && usages(c, t).length ? '<div class="note tip"><b class="t">' + S.t('🔧 Hol találkozol vele a valóságban?') + '</b>' + linkList(usages(c, t)) + '</div>' : '') +
       ((t.models || []).filter(function (m) { return S.models[m]; }).length ? '<div class="related" style="margin-top:12px">' + t.models.filter(function (m) { return S.models[m]; }).map(function (m) {
         return '<a class="btn" href="#/felfedezo/' + m + '">' + S.models[m].icon + ' Nézz bele: ' + esc(S.models[m].title) + '</a>';
       }).join('') + '</div>' : '') +
@@ -254,9 +254,9 @@
     }
     function show() {
       if (!queue.length) {
-        root.innerHTML = '<div class="card pad"><h3>Kör vége</h3><p>' + good + ' / ' + seen + ' fogalmat tudtál.</p>' + stats() +
-          '<p class="muted">Az 5. dobozban lévő fogalmakat már jól tudod. A rosszul tudottak visszakerülnek az 1. dobozba, és hamarabb előkerülnek.</p>' +
-          '<div class="row"><button type="button" class="btn primary" id="lc-again">Új kör</button><button type="button" class="btn" id="lc-reset">Dobozok ürítése</button></div></div>';
+        root.innerHTML = '<div class="card pad"><h3>' + S.t('Kör vége') + '</h3><p>' + good + ' / ' + seen + ' fogalmat tudtál.</p>' + stats() +
+          '<p class="muted">' + S.t('Az 5. dobozban lévő fogalmakat már jól tudod. A rosszul tudottak visszakerülnek az 1. dobozba, és hamarabb előkerülnek.') + '</p>' +
+          '<div class="row"><button type="button" class="btn primary" id="lc-again">' + S.t('Új kör') + '</button><button type="button" class="btn" id="lc-reset">' + S.t('Dobozok ürítése') + '</button></div></div>';
         root.querySelector('#lc-again').addEventListener('click', function () { seen = good = 0; build(); show(); });
         root.querySelector('#lc-reset').addEventListener('click', function () { boxes = {}; S.store.set(key, boxes); seen = good = 0; build(); show(); });
         return;
@@ -266,7 +266,7 @@
       root.innerHTML = stats() +
         '<button type="button" class="flash" id="lc-card" aria-live="polite"><span class="muted">' + esc(topicTitle(c, cur.topic)) + ' · ' + (boxes[cur.id] || 1) + '. doboz</span>' +
         '<span class="flash-front">' + (reverse ? '🇬🇧 ' + esc(cur.en) : esc(cur.term)) + '</span>' +
-        '<span class="flash-hint muted">Gondold végig, mit jelent, aztán kattints a megfordításhoz!</span></button>' +
+        '<span class="flash-hint muted">' + S.t('Gondold végig, mit jelent, aztán kattints a megfordításhoz!') + '</span></button>' +
         '<div class="row" id="lc-act" style="justify-content:center;margin-top:12px"></div>';
       var card = root.querySelector('#lc-card');
       card.addEventListener('click', function () {
@@ -274,8 +274,8 @@
         card.classList.add('flipped');
         card.innerHTML = '<span class="muted">' + esc(cur.term) + (cur.en ? ' · 🇬🇧 ' + esc(cur.en) : '') + '</span><span class="flash-back">' + S.inline(cur.short) + '</span>';
         var act = root.querySelector('#lc-act');
-        act.innerHTML = '<button type="button" class="btn" id="lc-no">✘ Nem tudtam</button><button type="button" class="btn primary" id="lc-yes">✔ Tudtam</button>' +
-          '<a class="btn" href="#/egyetem/' + c.id + '/fogalom/' + cur.id + '">Részletek</a>';
+        act.innerHTML = '<button type="button" class="btn" id="lc-no">' + S.t('✘ Nem tudtam') + '</button><button type="button" class="btn primary" id="lc-yes">' + S.t('✔ Tudtam') + '</button>' +
+          '<a class="btn" href="#/egyetem/' + c.id + '/fogalom/' + cur.id + '">' + S.t('Részletek') + '</a>';
         act.querySelector('#lc-yes').addEventListener('click', function () { answer(true); });
         act.querySelector('#lc-no').addEventListener('click', function () { answer(false); });
         act.querySelector('#lc-yes').focus();
@@ -313,12 +313,12 @@
     analizis: 'termtud', 'linearis-algebra': 'termtud', valszam: 'termtud', 'fizika-bsc': 'termtud', 'kemia-bsc': 'termtud', 'szerves-kemia': 'termtud',
     anatomia: 'elet', kozgazdasagtan: 'gazd' };
   S.pageUniList = function (main) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Egyetem</span></nav>' +
-      '<h1>Egyetemi szakszótár és vizuális jegyzet</h1><p class="lead">Szakszavak érthetően, ábrákkal és angol megfelelővel. Kattintható képletek, fogalomtérkép, ami megmutatja, mi mivel függ össze, és tanulókártyák a vizsgára készüléshez.</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>Egyetem</span></nav>' +
+      '<h1>' + S.t('Egyetemi szakszótár és vizuális jegyzet') + '</h1><p class="lead">' + S.t('Szakszavak érthetően, ábrákkal és angol megfelelővel. Kattintható képletek, fogalomtérkép, ami megmutatja, mi mivel függ össze, és tanulókártyák a vizsgára készüléshez.') + '</p>' +
       ['bsc', 'msc'].map(function (deg) {
         var all = S.courses.filter(function (c) { return (c.degree || 'bsc') === deg; });
         if (!all.length) return '';
-        return '<h2 class="deg-title">' + (deg === 'msc' ? '🎓 MSc – mesterképzés <small class="muted">a BSc-re épülő, haladó kurzusok</small>' : '📘 BSc – alapképzés') + '</h2>' +
+        return '<h2 class="deg-title">' + (deg === 'msc' ? '🎓 MSc – mesterképzés <small class="muted">' + S.t('a BSc-re épülő, haladó kurzusok') + '</small>' : '📘 BSc – alapképzés') + '</h2>' +
           FIELDS.map(function (f) {
             var list = all.filter(function (c) { return (c.field || FIELD_OF[c.id] || 'egyeb') === f[0]; });
             return list.length ? '<div class="section-title"><h3>' + f[1] + '</h3><span class="muted">' + list.length + ' kurzus</span></div><div class="grid">' + list.map(function (c) {
@@ -335,13 +335,13 @@
     c.formulas = c.formulas || [];
     tab = tab || 'szotar';
     var TABS = [['szotar', '📖 Szakszótár'], ['terkep', '🕸️ Fogalomtérkép'], ['kepletek', '∑ Képletek'], ['kartyak', '🃏 Tanulókártyák'], ['kviz', '✔ Kvíz']];
-    setTimeout(function () { var k = main.querySelector('.tabs.big'); if (k) k.insertAdjacentHTML('beforeend', '<a href="#/teszt?targy=' + c.id + '">📝 Teszt</a>'); }, 0);
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/egyetem">Egyetem</a><span>›</span><span>' + esc(c.title) + '</span></nav>' +
+    setTimeout(function () { var k = main.querySelector('.tabs.big'); if (k) k.insertAdjacentHTML('beforeend', '<a href="#/teszt?targy=' + c.id + '">' + S.t('📝 Teszt') + '</a>'); }, 0);
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/egyetem">Egyetem</a><span>›</span><span>' + esc(c.title) + '</span></nav>' +
       '<div class="subject-head" style="--tile:' + c.color + '"><span class="ico">' + c.icon + '</span><div><h1>' + esc(c.title) + '</h1><p class="lead" style="margin:0">' + esc(c.description) + '</p></div></div>' +
-      '<p style="margin:6px 0 10px"><a class="btn sm" href="#/osszeallito?g=' + c.id + '">🧩 Vizsgakérdések összeállítása ebből a kurzusból</a> <a class="btn sm" href="#/tanulas/fogalom?k=' + c.id + '">🔤 Fogalomkitaláló</a></p>' +
-      (c.builds && c.builds.length ? '<p class="builds">🧱 <b>Erre épül (érdemes előbb ezeket nézni):</b> ' + c.builds.map(function (id) { var x = S.courseById(id); return x ? '<a class="chip" href="#/egyetem/' + x.id + '">' + x.icon + ' ' + esc(x.title) + '</a>' : ''; }).join(' ') + '</p>' : '') +
-      (S.level !== 'egyetem' && S.simpleOf(c.id, '_course') ? '<section class="simple-box card pad"><div class="sb-head"><span class="sb-ico">🎒</span><b>Miről szól ez a kurzus? – egyszerűen</b></div>' + md(S.simpleOf(c.id, '_course')) +
-        '<p class="muted" style="font-size:.9rem">Iskolai nézetben vagy: a szakszavaknál elöl egyszerű magyarázatot látsz. A fejlécben válthatsz egyetemi szintre.</p></section>'
+      '<p style="margin:6px 0 10px"><a class="btn sm" href="#/osszeallito?g=' + c.id + '">' + S.t('🧩 Vizsgakérdések összeállítása ebből a kurzusból') + '</a> <a class="btn sm" href="#/tanulas/fogalom?k=' + c.id + '">' + S.t('🔤 Fogalomkitaláló') + '</a></p>' +
+      (c.builds && c.builds.length ? '<p class="builds">🧱 <b>' + S.t('Erre épül (érdemes előbb ezeket nézni):') + '</b> ' + c.builds.map(function (id) { var x = S.courseById(id); return x ? '<a class="chip" href="#/egyetem/' + x.id + '">' + x.icon + ' ' + esc(x.title) + '</a>' : ''; }).join(' ') + '</p>' : '') +
+      (S.level !== 'egyetem' && S.simpleOf(c.id, '_course') ? '<section class="simple-box card pad"><div class="sb-head"><span class="sb-ico">🎒</span><b>' + S.t('Miről szól ez a kurzus? – egyszerűen') + '</b></div>' + md(S.simpleOf(c.id, '_course')) +
+        '<p class="muted" style="font-size:.9rem">' + S.t('Iskolai nézetben vagy: a szakszavaknál elöl egyszerű magyarázatot látsz. A fejlécben válthatsz egyetemi szintre.') + '</p></section>'
         : (c.intro ? '<div class="lesson-body">' + md(c.intro) + '</div>' : '')) +
       '<div class="tabs big" role="tablist">' + TABS.map(function (t) {
         return '<a role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? 'on' : '') + '" href="#/egyetem/' + c.id + '/' + t[0] + '">' + t[1] + '</a>';
@@ -350,7 +350,7 @@
 
     if (tab === 'szotar') {
       var topic = '', q = '';
-      body.innerHTML = '<div class="row" style="margin-bottom:12px"><input type="search" class="filter" id="gl-q" placeholder="Szűrés a szakszavak között (magyarul vagy angolul)…" aria-label="Szűrés">' +
+      body.innerHTML = '<div class="row" style="margin-bottom:12px"><input type="search" class="filter" id="gl-q" placeholder="' + S.esc(S.t('Szűrés a szakszavak között (magyarul vagy angolul)…')) + '" aria-label="' + S.esc(S.t('Szűrés')) + '">' +
         '</div><div class="chips" id="gl-topics" style="margin:0 0 14px"><button type="button" class="chip on" data-t="">Mind</button>' + (c.topics || []).map(function (t) {
           return '<button type="button" class="chip" data-t="' + t.id + '" style="--tc:' + topicColor(c, t.id) + '"><i class="dot"></i>' + esc(t.title) + '</button>';
         }).join('') + '</div><div id="gl-list"></div>';
@@ -366,7 +366,7 @@
             return '<a class="card gl-item" style="--tc:' + topicColor(c, t.topic) + '" href="#/egyetem/' + c.id + '/fogalom/' + t.id + '"><b>' + esc(t.term) + '</b>' +
               (t.en ? '<small>🇬🇧 ' + esc(t.en) + '</small>' : '') + '<span>' + S.inline(S.termShort(c, t)) + '</span></a>';
           }).join('') + '</div>';
-        }).join('') : '<div class="empty card">Nincs ilyen szakszó.</div>';
+        }).join('') : '<div class="empty card">' + S.t('Nincs ilyen szakszó.') + '</div>';
       };
       body.querySelector('#gl-q').addEventListener('input', function (e) { q = e.target.value; paint(); });
       body.querySelectorAll('#gl-topics .chip').forEach(function (b) {
@@ -378,16 +378,16 @@
       });
       paint();
     } else if (tab === 'terkep') {
-      body.innerHTML = '<p class="muted">Minden pont egy fogalom, a vonalak a kapcsolatokat jelölik. Minél nagyobb a pont, annál több mindennel függ össze. Kattints egy pontra!</p>' +
+      body.innerHTML = '<p class="muted">' + S.t('Minden pont egy fogalom, a vonalak a kapcsolatokat jelölik. Minél nagyobb a pont, annál több mindennel függ össze. Kattints egy pontra!') + '</p>' +
         '<div class="chips" style="margin:0 0 10px">' + (c.topics || []).map(function (t) { return '<span class="chip" style="--tc:' + topicColor(c, t.id) + '"><i class="dot"></i>' + esc(t.title) + '</span>'; }).join('') + '</div>' +
-        '<div class="map-layout"><div class="card" style="padding:8px">' + mapHtml(c) + '</div><aside class="card pad" id="map-side"><p class="muted">Válassz egy fogalmat a térképen.</p></aside></div>';
+        '<div class="map-layout"><div class="card" style="padding:8px">' + mapHtml(c) + '</div><aside class="card pad" id="map-side"><p class="muted">' + S.t('Válassz egy fogalmat a térképen.') + '</p></aside></div>';
       var svg = body.querySelector('.cmap'), L = links(c);
       var pick = function (id) {
         svg.classList.add('has-sel');
         svg.querySelectorAll('.node').forEach(function (g) { g.classList.toggle('sel', g.dataset.id === id); g.classList.toggle('nb', L[id].indexOf(g.dataset.id) >= 0); });
         svg.querySelectorAll('line').forEach(function (l) { l.classList.toggle('sel', l.dataset.a === id || l.dataset.b === id); });
         var t = termById(c, id);
-        body.querySelector('#map-side').innerHTML = termHtml(c, t, true) + '<p><a class="btn primary" href="#/egyetem/' + c.id + '/fogalom/' + id + '">Teljes leírás →</a></p>';
+        body.querySelector('#map-side').innerHTML = termHtml(c, t, true) + '<p><a class="btn primary" href="#/egyetem/' + c.id + '/fogalom/' + id + '">' + S.t('Teljes leírás →') + '</a></p>';
         bindFormulas(body.querySelector('#map-side'), c.formulas);
         S.mountWidgets(body.querySelector('#map-side'));
       };
@@ -396,12 +396,12 @@
         g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.id); } });
       });
     } else if (tab === 'kepletek') {
-      body.innerHTML = c.formulas.length ? '<p class="muted">Minden színes jel kattintható: megmutatja, mit jelent és mi a mértékegysége.</p>' + c.formulas.map(formulaHtml).join('') : '<div class="empty card">Ehhez a kurzushoz még nincs képlet.</div>';
+      body.innerHTML = c.formulas.length ? '<p class="muted">' + S.t('Minden színes jel kattintható: megmutatja, mit jelent és mi a mértékegysége.') + '</p>' + c.formulas.map(formulaHtml).join('') : '<div class="empty card">' + S.t('Ehhez a kurzushoz még nincs képlet.') + '</div>';
       bindFormulas(body, c.formulas);
     } else if (tab === 'kartyak') {
       cardsBox(body, c);
     } else if (tab === 'kviz') {
-      body.innerHTML = '<p class="muted">A kérdések minden alkalommal a szakszótárból generálódnak újra.</p><div class="quiz card" id="uq"></div>';
+      body.innerHTML = '<p class="muted">' + S.t('A kérdések minden alkalommal a szakszótárból generálódnak újra.') + '</p><div class="quiz card" id="uq"></div>';
       S.renderQuiz(body.querySelector('#uq'), autoQuiz(c), 'course/' + c.id);
     }
     return true;
@@ -413,18 +413,18 @@
     c.formulas = c.formulas || [];
     var sorted = sortTerms(c.terms), i = sorted.indexOf(t), prev = sorted[i - 1], next = sorted[i + 1];
     var school = S.level !== 'egyetem', simple = school && S.simpleOf(c.id, t.id), pre = prereqLinks(t);
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/egyetem">Egyetem</a><span>›</span><a href="#/egyetem/' + c.id + '">' + esc(c.title) + '</a><span>›</span><span>' + esc(t.term) + '</span></nav>' +
-      (school && !simple ? '<div class="note" style="margin-bottom:14px"><b class="t">🎒 Iskolai szinten vagy</b><p>Ez egy egyetemi szakszó. ' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/egyetem">Egyetem</a><span>›</span><a href="#/egyetem/' + c.id + '">' + esc(c.title) + '</a><span>›</span><span>' + esc(t.term) + '</span></nav>' +
+      (school && !simple ? '<div class="note" style="margin-bottom:14px"><b class="t">' + S.t('🎒 Iskolai szinten vagy') + '</b><p>Ez egy egyetemi szakszó. ' +
         (pre.length ? 'Ha még új, ezekkel kezdd: ' + pre.map(function (u) { return '<a href="' + u.href + '">' + u.icon + ' ' + esc(u.label) + '</a>'; }).join(', ') + '. ' : '') +
-        '<button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p></div>' : '') +
+        '<button type="button" class="linkish" data-level="egyetem">' + S.t('Váltás egyetemi szintre') + '</button></p></div>' : '') +
       (S.toolsHtml ? S.toolsHtml('szakszo:' + c.id + '/' + t.id) : '') +
       (school && simple ? '<div class="lesson-body term-page"><section class="simple-box card pad"><div class="sb-head"><span class="sb-ico">🎒</span><div><small class="muted">' + esc(c.title) + ' · egyszerűen elmagyarázva</small><h1>' + esc(t.term) + '</h1></div></div>' +
         S.md(simple) +
         (pre.length ? '<p class="muted" style="font-size:.92rem">📘 Ha még új, előbb ezeket nézd meg: ' + pre.map(function (u) { return '<a href="' + u.href + '">' + u.icon + ' ' + esc(u.label) + '</a>'; }).join(', ') + '</p>' : '') +
-        '</section><details class="school-fold"><summary>🎓 Szakmai magyarázat (egyetemi szint, szakszavakkal) – kattints a lenyitáshoz</summary>' + termHtml(c, t, false) + '</details></div>'
+        '</section><details class="school-fold"><summary>' + S.t('🎓 Szakmai magyarázat (egyetemi szint, szakszavakkal) – kattints a lenyitáshoz') + '</summary>' + termHtml(c, t, false) + '</details></div>'
         : '<div class="lesson-body term-page">' + termHtml(c, t, false) + '</div>') +
       '<nav class="pager">' + (prev ? '<a class="btn" href="#/egyetem/' + c.id + '/fogalom/' + prev.id + '">← ' + esc(prev.term) + '</a>' : '<span></span>') +
-      (next ? '<a class="btn" href="#/egyetem/' + c.id + '/fogalom/' + next.id + '">' + esc(next.term) + ' →</a>' : '<a class="btn" href="#/egyetem/' + c.id + '">Vissza a szótárhoz</a>') + '</nav>';
+      (next ? '<a class="btn" href="#/egyetem/' + c.id + '/fogalom/' + next.id + '">' + esc(next.term) + ' →</a>' : '<a class="btn" href="#/egyetem/' + c.id + '">' + S.t('Vissza a szótárhoz') + '</a>') + '</nav>';
     bindFormulas(main, c.formulas);
     S.mountWidgets(main);
     if (S.bindTools) S.bindTools(main, 'szakszo:' + c.id + '/' + t.id, { title: t.term, href: '#/egyetem/' + c.id + '/fogalom/' + t.id, kind: c.title + ' · szakszó', icon: c.icon }, main.querySelector('.term-page'));

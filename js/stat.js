@@ -35,10 +35,10 @@
 
   /* kapcsoló + tájékoztatás (a Letöltés és használat oldalon jelenik meg) */
   S.statPanel = function () {
-    return '<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">📊 Névtelen látogatásszámlálás</h2>' +
-      '<p>Az interneten közzétett változat megszámolja, hányan és mely oldalakat nézik meg (GoatCounter). Ehhez <b>nem használ sütit</b>, nem gyűjt nevet, e-mail-címet vagy IP-címet tárolva, és <b>a haladásod, jegyzeteid, eredményeid soha nem kerülnek bele</b>. Csak az oldal neve, a böngésző típusa, a képernyőméret és az ország. A letöltött, offline változat semmit nem küld.</p>' +
-      (on ? '<label class="ts-topic"><input type="checkbox" id="st-nostat"' + (S.store.get('nostat', false) ? ' checked' : '') + '><span><b>Ne számolja a látogatásaimat</b><br><small class="muted">Ezen az eszközön kikapcsolja a számlálást.</small></span></label>'
-        : '<p class="muted">Ezen a változaton a számlálás nem fut.</p>') + '</section>';
+    return '<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">' + S.t('📊 Névtelen látogatásszámlálás') + '</h2>' +
+      '<p>' + S.t('Az interneten közzétett változat megszámolja, hányan és mely oldalakat nézik meg (GoatCounter). Ehhez') + ' <b>' + S.t('nem használ sütit') + '</b>' + S.t(', nem gyűjt nevet, e-mail-címet vagy IP-címet tárolva, és') + ' <b>' + S.t('a haladásod, jegyzeteid, eredményeid soha nem kerülnek bele') + '</b>' + S.t('. Csak az oldal neve, a böngésző típusa, a képernyőméret és az ország. A letöltött, offline változat semmit nem küld.') + '</p>' +
+      (on ? '<label class="ts-topic"><input type="checkbox" id="st-nostat"' + (S.store.get('nostat', false) ? ' checked' : '') + '><span><b>' + S.t('Ne számolja a látogatásaimat') + '</b><br><small class="muted">' + S.t('Ezen az eszközön kikapcsolja a számlálást.') + '</small></span></label>'
+        : '<p class="muted">' + S.t('Ezen a változaton a számlálás nem fut.') + '</p>') + '</section>';
   };
   S.bindStatPanel = function (root) {
     var c = root.querySelector('#st-nostat');

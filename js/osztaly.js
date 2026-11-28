@@ -27,7 +27,7 @@
   var MK = 'osztaly.tagsag', QK = 'osztaly.sor', NK = 'osztaly.nick', PK = 'osztaly.parbaj';
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   var MAXQ = 600, PAGE = 1000, MAXEV = 20000, POLL = 20000, IDLE = 120000;
-  var OFFLINE = 'Az osztályteremhez internet kell – nyisd meg a https://mitudi.hu oldalon.';
+  var OFFLINE = S.t('Az osztályteremhez internet kell – nyisd meg a https://mitudi.hu oldalon.');
   var cleanup = null;
 
   /* ================= segédek ================= */
@@ -51,37 +51,37 @@
   }
   function inviteUrl(code) { return baseUrl() + '#/osztaly/' + code; }
   function when(ts) {
-    var d = new Date(ts), now = new Date(), t = d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
+    var d = new Date(ts), now = new Date(), t = d.toLocaleTimeString(S.locale || 'hu-HU', { hour: '2-digit', minute: '2-digit' });
     if (d.toDateString() === now.toDateString()) return 'ma ' + t;
     var y = new Date(now); y.setDate(y.getDate() - 1);
     if (d.toDateString() === y.toDateString()) return 'tegnap ' + t;
-    return d.toLocaleDateString('hu-HU', { month: 'short', day: 'numeric' }) + ' ' + t;
+    return d.toLocaleDateString(S.locale || 'hu-HU', { month: 'short', day: 'numeric' }) + ' ' + t;
   }
   function crumbs(last) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (last ? '<a href="#/osztaly">Osztályterem</a><span>›</span><span>' + esc(last) + '</span>' : '<span>Osztályterem</span>') + '</nav>';
+    return '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span>' + (last ? '<a href="#/osztaly">' + S.t('Osztályterem') + '</a><span>›</span><span>' + esc(last) + '</span>' : '<span>' + S.t('Osztályterem') + '</span>') + '</nav>';
   }
   function offlineCard() {
-    return '<div class="card pad ot-warn"><p><b>📡 ' + esc(OFFLINE) + '</b></p><p class="muted">Az eredményeid közben is gyűlnek: ha egy osztályterem tagja vagy, internetkapcsolatkor automatikusan feltöltődnek.</p>' +
-      '<p><a class="btn primary" href="' + HOME + '#/osztaly">🌐 mitudi.hu megnyitása</a></p></div>';
+    return '<div class="card pad ot-warn"><p><b>📡 ' + esc(OFFLINE) + '</b></p><p class="muted">' + S.t('Az eredményeid közben is gyűlnek: ha egy osztályterem tagja vagy, internetkapcsolatkor automatikusan feltöltődnek.') + '</p>' +
+      '<p><a class="btn primary" href="' + HOME + '#/osztaly">' + S.t('🌐 mitudi.hu megnyitása') + '</a></p></div>';
   }
   var ERR = {
-    nincs_ilyen: 'Nincs ilyen osztályterem. Ellenőrizd a kódot (a 0 és az O, az 1 és az I nem fordul elő benne).',
-    lezart: 'Ebbe az osztályterembe most nem lehet belépni – a létrehozó lezárta a belépést.',
-    archivalt: 'Ez az osztályterem archivált – új tag már nem léphet be.',
-    tele: 'Ez az osztályterem megtelt (legfeljebb 500 tag).',
-    foglalt_becenev: 'Ezt a becenevet már valaki használja ebben az osztályteremben – válassz másikat.',
-    tul_sok_osztaly: 'Ma már sok osztálytermet hoztál létre – holnap újra próbálhatod.',
-    ures_nev: 'Adj nevet az osztályteremnek.',
+    nincs_ilyen: S.t('Nincs ilyen osztályterem. Ellenőrizd a kódot (a 0 és az O, az 1 és az I nem fordul elő benne).'),
+    lezart: S.t('Ebbe az osztályterembe most nem lehet belépni – a létrehozó lezárta a belépést.'),
+    archivalt: S.t('Ez az osztályterem archivált – új tag már nem léphet be.'),
+    tele: S.t('Ez az osztályterem megtelt (legfeljebb 500 tag).'),
+    foglalt_becenev: S.t('Ezt a becenevet már valaki használja ebben az osztályteremben – válassz másikat.'),
+    tul_sok_osztaly: S.t('Ma már sok osztálytermet hoztál létre – holnap újra próbálhatod.'),
+    ures_nev: S.t('Adj nevet az osztályteremnek.'),
     ures_becenev: 'Adj meg egy becenevet.',
-    nem_gazda: 'Ezt csak az osztályterem létrehozója teheti meg.',
-    napi_limit: 'Ma már nagyon sok eredményed érkezett – a többi holnap töltődik fel.'
+    nem_gazda: S.t('Ezt csak az osztályterem létrehozója teheti meg.'),
+    napi_limit: S.t('Ma már nagyon sok eredményed érkezett – a többi holnap töltődik fel.')
   };
   function errText(e) {
     var m = String((e && (e.message || e.code)) || e || '');
     for (var k in ERR) if (m.indexOf(k) >= 0) return ERR[k];
-    if (e && (e.code === 'PGRST202' || e.code === 'PGRST205' || e.code === '42883' || e.code === '42P01')) return 'Az osztálytermek adatbázisa még nincs telepítve a szerveren – kérjük, próbáld újra később.';
+    if (e && (e.code === 'PGRST202' || e.code === 'PGRST205' || e.code === '42883' || e.code === '42P01')) return S.t('Az osztálytermek adatbázisa még nincs telepítve a szerveren – kérjük, próbáld újra később.');
     if (e && e.code === '23505') return ERR.foglalt_becenev;
-    return S.sb ? S.sb.errText(e) : 'Hiba történt: ' + m;
+    return S.sb ? S.sb.errText(e) : S.t('Hiba történt: ') + m;
   }
   function withDb(cb, fail) {
     if (!S.sb || !online()) { fail({ message: OFFLINE }); return; }
@@ -114,7 +114,7 @@
     } else if (gid && S.courseById && S.courseById(gid)) {
       var c = S.courseById(gid); sn = (c.icon ? c.icon + ' ' : '🎓 ') + c.title;
     } else if (gid === 'felfedezo') {
-      sn = '🔍 Felfedező'; if (S.models && S.models[tid]) tn = S.models[tid].title;
+      sn = S.t('🔍 Felfedező'); if (S.models && S.models[tid]) tn = S.models[tid].title;
     }
     var p = String(label || '').split(' – ');
     if (!sn) sn = p.length > 1 ? p[0] : (label || '');
@@ -232,8 +232,8 @@
       (L.GROUPS || []).forEach(function (g) { GR[g[0]] = g[1]; });
       tk.forEach(function (tip) {
         var x = lp[tip], T = (L.TYPES || {})[tip] || {};
-        if (x.n > 0 || x.c > 0) S.classEvent({ type: 'lepesek', gid: 'lepesek-' + (T.group || ''), tid: tip, sn: '🧮 ' + (GR[T.group] || 'Feladatmegoldó').replace(/^\S+\s/, '') + ' – feladatok', tn: T.title || tip,
-          correct: x.c, total: Math.max(x.n, x.c), score: x.c * 100 + x.p * 100, label: '🧮 Feladatmegoldó: ' + (T.title || tip), href: '#/feladatok' });
+        if (x.n > 0 || x.c > 0) S.classEvent({ type: 'lepesek', gid: 'lepesek-' + (T.group || ''), tid: tip, sn: '🧮 ' + (GR[T.group] || S.t('Feladatmegoldó')).replace(/^\S+\s/, '') + ' – feladatok', tn: T.title || tip,
+          correct: x.c, total: Math.max(x.n, x.c), score: x.c * 100 + x.p * 100, label: S.t('🧮 Feladatmegoldó: ') + (T.title || tip), href: '#/feladatok' });
       });
       lp = {};
     }
@@ -248,7 +248,7 @@
     var parts = groupParts(mine), srs = /^#\/ismetles/.test(location.hash), run = testRun; testRun = null;
     var c = parts.length ? parts.reduce(function (s, p) { return s + p.c; }, 0) : Math.round((+h.pct || 0) * (+h.n || 0) / 100);
     var t = parts.length ? parts.reduce(function (s, p) { return s + p.n; }, 0) : +h.n || 0;
-    var lab = (run && run.label) || (srs ? '🔁 Okos ismétlés' : parts.length ? '📝 Teszt: ' + parts.slice(0, 2).map(function (p) { return p.tn || p.sn; }).join(', ') + (parts.length > 2 ? ' és még ' + (parts.length - 2) + ' téma' : '') : '📝 Teszt');
+    var lab = (run && run.label) || (srs ? S.t('🔁 Okos ismétlés') : parts.length ? '📝 Teszt: ' + parts.slice(0, 2).map(function (p) { return p.tn || p.sn; }).join(', ') + (parts.length > 2 ? S.t(' és még ') + (parts.length - 2) + ' téma' : '') : '📝 Teszt');
     var one = parts.length === 1 ? parts[0] : null;
     S.classEvent({ type: srs ? 'ismetles' : 'teszt', gid: one ? one.g : (parts[0] ? parts[0].g : ''), tid: one ? one.t : '', sn: parts[0] ? parts[0].sn : '', tn: one ? one.tn : '',
       correct: c, total: t, ms: run ? Date.now() - run.t0 : null, mode: h.mode, label: lab, href: srs ? '#/ismetles' : (one && one.href) || '#/teszt',
@@ -260,7 +260,7 @@
     if (!fresh.length || fresh.length > 3) return; /* több egyszerre: visszatöltés, nem tanulás */
     fresh.forEach(function (k) {
       var p = k.split('/'), nm = names(p[0], p[1], '');
-      S.classEvent({ type: 'lecke', gid: p[0], tid: p[1], sn: nm.sn, tn: nm.tn, label: '📗 Lecke kész: ' + (nm.tn || p[1]), href: '#/lecke/' + p[0] + '/' + p[1] });
+      S.classEvent({ type: 'lecke', gid: p[0], tid: p[1], sn: nm.sn, tn: nm.tn, label: S.t('📗 Lecke kész: ') + (nm.tn || p[1]), href: '#/lecke/' + p[0] + '/' + p[1] });
     });
   }
   function onLepesek(prev, cur) {
@@ -280,7 +280,7 @@
     var k = Object.keys(cur).filter(function (x) { return cur[x] && (cur[x].plays || 0) === ((prev[x] && prev[x].plays) || 0) + 1; });
     if (k.length !== 1) return;
     var v = cur[k[0]], id = k[0].split('.')[0];
-    S.classEvent({ type: 'szabadulo', tid: k[0].slice(0, 120), sn: '🔐 Szabadulószoba', tn: id, stars: v.stars || 0, ms: (v.t || 0) * 1000, label: '🔐 Szabadulószoba teljesítve: ' + id, href: '#/szabadulo' });
+    S.classEvent({ type: 'szabadulo', tid: k[0].slice(0, 120), sn: S.t('🔐 Szabadulószoba'), tn: id, stars: v.stars || 0, ms: (v.t || 0) * 1000, label: S.t('🔐 Szabadulószoba teljesítve: ') + id, href: '#/szabadulo' });
   }
   var WATCH = { 'teszt.history': onTestHistory, 'progress': onProgress, 'lepesek': onLepesek, 'szabadulo': onSzabadulo };
   (function wrapStore() {
@@ -330,33 +330,33 @@
   /* ================= hub ================= */
   function hub(main) {
     var list = mlist(), nick = S.store.get(NK, '') || S.store.get('szoba.nick', ''), qn = queue().length;
-    main.innerHTML = crumbs() + '<h1>🏫 Osztályterem</h1><p class="lead">Hozz létre egy osztálytermet – például a 9.B-nek, az edzéscsoportnak vagy a barátaidnak. A tagok becenévvel lépnek be, és <b>mindenki látja mindenki eredményét</b>: ranglista, tantárgyak, témák, heti és havi bontásban.</p>' +
+    main.innerHTML = crumbs() + '<h1>' + S.t('🏫 Osztályterem') + '</h1><p class="lead">' + S.t('Hozz létre egy osztálytermet – például a 9.B-nek, az edzéscsoportnak vagy a barátaidnak. A tagok becenévvel lépnek be, és') + ' <b>' + S.t('mindenki látja mindenki eredményét') + '</b>' + S.t(': ranglista, tantárgyak, témák, heti és havi bontásban.') + '</p>' +
       (online() ? '<div class="ot-hub">' +
-        '<div class="card pad"><h2>➕ Új osztályterem</h2>' +
-          '<label class="ot-f"><span>Az osztályterem neve</span><input id="ot-name" maxlength="60" placeholder="pl. 9.B fizika"></label>' +
-          '<label class="ot-f"><span>Beceneved</span><input id="ot-nick" maxlength="20" autocomplete="nickname" placeholder="pl. Kovács tanár úr / Edző" value="' + esc(nick) + '"></label>' +
-          '<p><button type="button" class="btn primary" id="ot-create">🏫 Létrehozás</button></p><p class="ot-msg" id="ot-cmsg" role="alert"></p></div>' +
-        '<div class="card pad"><h2>🔑 Belépés kóddal</h2><p class="muted">Kaptál egy 6 jegyű kódot? Írd be ide – vagy nyisd meg a kapott linket, illetve olvasd be a QR-kódot.</p>' +
-          '<label class="ot-f"><span>Belépési kód</span><input id="ot-code" class="ot-codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MPXA"></label>' +
-          '<p><button type="button" class="btn primary" id="ot-go">▶ Tovább</button></p><p class="ot-msg" id="ot-jmsg" role="alert"></p></div>' +
+        '<div class="card pad"><h2>' + S.t('➕ Új osztályterem') + '</h2>' +
+          '<label class="ot-f"><span>' + S.t('Az osztályterem neve') + '</span><input id="ot-name" maxlength="60" placeholder="' + S.esc(S.t('pl. 9.B fizika')) + '"></label>' +
+          '<label class="ot-f"><span>Beceneved</span><input id="ot-nick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Kovács tanár úr / Edző')) + '" value="' + esc(nick) + '"></label>' +
+          '<p><button type="button" class="btn primary" id="ot-create">' + S.t('🏫 Létrehozás') + '</button></p><p class="ot-msg" id="ot-cmsg" role="alert"></p></div>' +
+        '<div class="card pad"><h2>' + S.t('🔑 Belépés kóddal') + '</h2><p class="muted">' + S.t('Kaptál egy 6 jegyű kódot? Írd be ide – vagy nyisd meg a kapott linket, illetve olvasd be a QR-kódot.') + '</p>' +
+          '<label class="ot-f"><span>' + S.t('Belépési kód') + '</span><input id="ot-code" class="ot-codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MPXA"></label>' +
+          '<p><button type="button" class="btn primary" id="ot-go">' + S.t('▶ Tovább') + '</button></p><p class="ot-msg" id="ot-jmsg" role="alert"></p></div>' +
         '</div>' : offlineCard()) +
-      '<div class="card pad ot-mine"><h2>🗂 Osztálytermeim</h2>' + (list.length ? '<ul class="ot-list">' + list.map(function (m) {
-        return '<li><a href="#/osztaly/' + esc(m.c) + '"><b>' + esc(m.n || m.c) + '</b> <span class="ot-mono">' + esc(m.c) + '</span></a> <small class="muted">' + (m.h ? '👑 létrehozó · ' : '') + 'becenév: ' + esc(m.nick || '') +
-          (m.on === false ? ' · ⏸ küldés szünetel' : '') + '</small> <i class="ot-st" data-id="' + esc(m.id) + '">' + (m.gone ? '✕ már nem vagy tag' : m.arch ? '🗄 archivált' : '') + '</i></li>';
-      }).join('') + '</ul>' : '<p class="muted">Még nem vagy egy osztályteremben sem. Hozz létre egyet, vagy lépj be egy kóddal!</p>') +
+      '<div class="card pad ot-mine"><h2>' + S.t('🗂 Osztálytermeim') + '</h2>' + (list.length ? '<ul class="ot-list">' + list.map(function (m) {
+        return '<li><a href="#/osztaly/' + esc(m.c) + '"><b>' + esc(m.n || m.c) + '</b> <span class="ot-mono">' + esc(m.c) + '</span></a> <small class="muted">' + (m.h ? S.t('👑 létrehozó · ') : '') + S.t('becenév: ') + esc(m.nick || '') +
+          (m.on === false ? S.t(' · ⏸ küldés szünetel') : '') + '</small> <i class="ot-st" data-id="' + esc(m.id) + '">' + (m.gone ? S.t('✕ már nem vagy tag') : m.arch ? S.t('🗄 archivált') : '') + '</i></li>';
+      }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nem vagy egy osztályteremben sem. Hozz létre egyet, vagy lépj be egy kóddal!') + '</p>') +
       (qn ? '<p class="muted">⏳ ' + qn + ' eredmény vár feltöltésre (internetkapcsolatkor automatikusan megy).</p>' : '') + '</div>' +
-      '<details class="card pad ot-how"><summary>ℹ️ Mi kerül be az osztályterembe?</summary><ul>' +
-        '<li>📝 Tesztek és kvízek: tantárgy, téma, helyes válaszok aránya, pont.</li><li>📗 Elvégzett leckék.</li>' +
-        '<li>⚡ Igaz vagy hamis, 🧮 Feladatmegoldó, 🔐 Szabadulószoba, ⚔️ online párbajszobák, 🔁 okos ismétlés.</li>' +
-        '<li>Pontok: helyes válaszonként 100, hibátlan tesztért +200, leckéért 300, párbajgyőzelemért +300.</li>' +
-        '<li>🔒 Csak a becenevedet és az eredményeidet tároljuk – a valódi teljes nevedet ne add meg. Az osztályterem tagjai látják az eredményeidet. Bármikor kiléphetsz, és törölheted az adataidat.</li>' +
-        '<li>Ha több osztályteremnek is tagja vagy, az eredményeid mindegyikbe bekerülnek; osztálytermenként szüneteltetheted a küldést.</li></ul></details>';
+      '<details class="card pad ot-how"><summary>' + S.t('ℹ️ Mi kerül be az osztályterembe?') + '</summary><ul>' +
+        '<li>' + S.t('📝 Tesztek és kvízek: tantárgy, téma, helyes válaszok aránya, pont.') + '</li><li>' + S.t('📗 Elvégzett leckék.') + '</li>' +
+        '<li>' + S.t('⚡ Igaz vagy hamis, 🧮 Feladatmegoldó, 🔐 Szabadulószoba, ⚔️ online párbajszobák, 🔁 okos ismétlés.') + '</li>' +
+        S.t('<li>Pontok: helyes válaszonként 100, hibátlan tesztért +200, leckéért 300, párbajgyőzelemért +300.</li>') +
+        '<li>' + S.t('🔒 Csak a becenevedet és az eredményeidet tároljuk – a valódi teljes nevedet ne add meg. Az osztályterem tagjai látják az eredményeidet. Bármikor kiléphetsz, és törölheted az adataidat.') + '</li>' +
+        '<li>' + S.t('Ha több osztályteremnek is tagja vagy, az eredményeid mindegyikbe bekerülnek; osztálytermenként szüneteltetheted a küldést.') + '</li></ul></details>';
     if (!online()) return;
     var code = main.querySelector('#ot-code');
     code.addEventListener('input', function () { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
     function goCode() {
       var c = code.value.trim().toUpperCase(), m = main.querySelector('#ot-jmsg');
-      if (!/^[A-Z0-9]{5,8}$/.test(c)) { m.textContent = 'A kód 5–8 betű vagy szám (pl. K7MPXA).'; code.focus(); return; }
+      if (!/^[A-Z0-9]{5,8}$/.test(c)) { m.textContent = S.t('A kód 5–8 betű vagy szám (pl. K7MPXA).'); code.focus(); return; }
       location.hash = '#/osztaly/' + c;
     }
     main.querySelector('#ot-go').addEventListener('click', goCode);
@@ -366,7 +366,7 @@
       var nm = cleanName(na.value), nk = cleanNick(ni.value);
       if (!nm) { m.textContent = ERR.ures_nev; na.focus(); return; }
       if (!nk) { m.textContent = 'Adj meg egy becenevet (legfeljebb 20 karakter).'; ni.focus(); return; }
-      S.store.set(NK, nk); btn.disabled = true; m.textContent = '⏳ Létrehozás…';
+      S.store.set(NK, nk); btn.disabled = true; m.textContent = S.t('⏳ Létrehozás…');
       withDb(function (sb) {
         sb.rpc('mitudi_class_create', { p_name: nm, p_nick: nk }).then(function (r) {
           if (r.error) throw r.error;
@@ -391,7 +391,7 @@
         main.querySelectorAll('.ot-st').forEach(function (el) {
           var m = l.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!m) return;
           var c = by[m.id];
-          el.textContent = m.gone ? '✕ már nem vagy tag' : m.arch ? '🗄 archivált' : c && c.locked ? '🔒 belépés lezárva' : '✅ aktív';
+          el.textContent = m.gone ? S.t('✕ már nem vagy tag') : m.arch ? S.t('🗄 archivált') : c && c.locked ? S.t('🔒 belépés lezárva') : S.t('✅ aktív');
           var a = el.parentNode.querySelector('a'); if (a) { a.href = '#/osztaly/' + m.c; a.innerHTML = '<b>' + esc(m.n) + '</b> <span class="ot-mono">' + esc(m.c) + '</span>'; }
         });
       });
@@ -451,7 +451,7 @@
   function pctTxt(c, t) { var p = pct(c, t); return p == null ? '–' : p + '%'; }
 
   function classPage(main, code) {
-    main.innerHTML = crumbs(code) + '<div id="ot-room"><div class="lazy-wait" role="status"><span class="spin"></span> Osztályterem betöltése…</div></div>';
+    main.innerHTML = crumbs(code) + '<div id="ot-room"><div class="lazy-wait" role="status"><span class="spin"></span> ' + S.t('Osztályterem betöltése…') + '</div></div>';
     var box = main.querySelector('#ot-room');
     if (!S.sb || !online()) { box.innerHTML = offlineCard(); return; }
     S.sb.ready(function (err) { if (err) { box.innerHTML = offlineCard(); return; } Room(main, box, code); });
@@ -461,8 +461,8 @@
     var sb = S.sb.client(), uid = null, info = null, cls = null, members = [], events = [], me = null, ch = null, rtOk = false;
     var dead = false, timer = null, lastPoll = 0, maxId = 0, view = S.store.get('osztaly.nezet', 'rang'), period = S.store.get('osztaly.idoszak', 'het'), prof = null, paintT = null;
     function fail(msg, retry) {
-      box.innerHTML = '<div class="card pad ot-warn"><p><b>' + esc(msg) + '</b></p><p class="row" style="gap:8px;flex-wrap:wrap">' + (retry ? '<button type="button" class="btn primary" id="ot-retry">🔄 Újra</button>' : '') + '<a class="btn" href="#/osztaly">🏫 Osztálytermeim</a></p></div>';
-      var b = box.querySelector('#ot-retry'); if (b) b.addEventListener('click', function () { box.innerHTML = '<div class="lazy-wait"><span class="spin"></span> Újrapróbálás…</div>'; start(); });
+      box.innerHTML = '<div class="card pad ot-warn"><p><b>' + esc(msg) + '</b></p><p class="row" style="gap:8px;flex-wrap:wrap">' + (retry ? '<button type="button" class="btn primary" id="ot-retry">' + S.t('🔄 Újra') + '</button>' : '') + '<a class="btn" href="#/osztaly">' + S.t('🏫 Osztálytermeim') + '</a></p></div>';
+      var b = box.querySelector('#ot-retry'); if (b) b.addEventListener('click', function () { box.innerHTML = '<div class="lazy-wait"><span class="spin"></span> ' + S.t('Újrapróbálás…') + '</div>'; start(); });
     }
     function start() {
       S.sb.ensureAuth().then(function (id) {
@@ -478,7 +478,7 @@
           if (loc) return sb.from('classes').select('code').eq('id', loc.id).maybeSingle().then(function (x) {
             if (x.data && x.data.code && x.data.code !== code) { loc.c = x.data.code; mput(loc); location.replace('#/osztaly/' + x.data.code); return; }
             if (!x.data) { var l = mlist(); l.forEach(function (m) { if (m.id === loc.id) m.gone = 1; }); msave(l); }
-            fail(x.data ? ERR.nincs_ilyen : 'Ebből az osztályteremből eltávolítottak, vagy már nem létezik.', false);
+            fail(x.data ? ERR.nincs_ilyen : S.t('Ebből az osztályteremből eltávolítottak, vagy már nem létezik.'), false);
           });
           fail(ERR.nincs_ilyen, false); return;
         }
@@ -491,20 +491,20 @@
     function joinView(wasMember) {
       var nick = S.store.get(NK, '') || S.store.get('szoba.nick', '');
       var can = !info.archived && !info.locked;
-      box.innerHTML = '<div class="card pad ot-join"><h1>🏫 ' + esc(info.name) + '</h1><p class="muted">Kód: <b class="ot-mono">' + esc(info.code) + '</b> · ' + info.members + ' tag</p>' +
-        (wasMember ? '<p class="ot-note">ℹ️ Korábban tagja voltál ennek az osztályteremnek, de már nem vagy az (kiléptél, vagy a létrehozó eltávolított). Újra beléphetsz.</p>' : '') +
-        (info.archived ? '<p class="ot-note">🗄 Ez az osztályterem archivált – új tag nem léphet be.</p>' : info.locked ? '<p class="ot-note">🔒 A létrehozó lezárta a belépést. Kérd meg, hogy nyissa újra.</p>' : '') +
-        (can ? '<label class="ot-f"><span>Beceneved</span><input id="ot-jnick" maxlength="20" autocomplete="nickname" placeholder="pl. Villám" value="' + esc(nick) + '"></label>' +
-          '<div class="ot-privacy"><b>🔒 Mielőtt belépsz</b><ul><li>Az osztályterem <b>tagjai látják a becenevedet és az eredményeidet</b> (tesztek, leckék, játékok).</li>' +
-          '<li>Ne a valódi teljes nevedet add meg – elég egy becenév, amiről a többiek felismernek.</li><li>Bármikor kiléphetsz, és törölheted az eredményeidet.</li></ul>' +
-          '<label class="ot-check"><input type="checkbox" id="ot-ok"> Megértettem, belépek.</label></div>' +
-          '<p><button type="button" class="btn primary ot-big" id="ot-join">🏫 Belépés az osztályterembe</button></p><p class="ot-msg" id="ot-jm" role="alert"></p>' : '<p><a class="btn" href="#/osztaly">🏫 Osztálytermeim</a></p>') + '</div>';
+      box.innerHTML = '<div class="card pad ot-join"><h1>🏫 ' + esc(info.name) + '</h1><p class="muted">' + S.t('Kód:') + ' <b class="ot-mono">' + esc(info.code) + '</b> · ' + info.members + ' tag</p>' +
+        (wasMember ? '<p class="ot-note">' + S.t('ℹ️ Korábban tagja voltál ennek az osztályteremnek, de már nem vagy az (kiléptél, vagy a létrehozó eltávolított). Újra beléphetsz.') + '</p>' : '') +
+        (info.archived ? '<p class="ot-note">' + S.t('🗄 Ez az osztályterem archivált – új tag nem léphet be.') + '</p>' : info.locked ? '<p class="ot-note">' + S.t('🔒 A létrehozó lezárta a belépést. Kérd meg, hogy nyissa újra.') + '</p>' : '') +
+        (can ? '<label class="ot-f"><span>Beceneved</span><input id="ot-jnick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nick) + '"></label>' +
+          '<div class="ot-privacy"><b>' + S.t('🔒 Mielőtt belépsz') + '</b><ul><li>' + S.t('Az osztályterem') + ' <b>' + S.t('tagjai látják a becenevedet és az eredményeidet') + '</b> ' + S.t('(tesztek, leckék, játékok).') + '</li>' +
+          '<li>' + S.t('Ne a valódi teljes nevedet add meg – elég egy becenév, amiről a többiek felismernek.') + '</li><li>' + S.t('Bármikor kiléphetsz, és törölheted az eredményeidet.') + '</li></ul>' +
+          '<label class="ot-check"><input type="checkbox" id="ot-ok"> ' + S.t('Megértettem, belépek.') + '</label></div>' +
+          '<p><button type="button" class="btn primary ot-big" id="ot-join">' + S.t('🏫 Belépés az osztályterembe') + '</button></p><p class="ot-msg" id="ot-jm" role="alert"></p>' : '<p><a class="btn" href="#/osztaly">' + S.t('🏫 Osztálytermeim') + '</a></p>') + '</div>';
       if (!can) return;
       box.querySelector('#ot-join').addEventListener('click', function () {
         var b = this, m = box.querySelector('#ot-jm'), ni = box.querySelector('#ot-jnick'), nk = cleanNick(ni.value);
         if (!nk) { m.textContent = 'Adj meg egy becenevet (legfeljebb 20 karakter).'; ni.focus(); return; }
-        if (!box.querySelector('#ot-ok').checked) { m.textContent = 'Pipáld ki, hogy megértetted: a tagok látják az eredményeidet.'; return; }
-        S.store.set(NK, nk); b.disabled = true; m.textContent = '⏳ Belépés…';
+        if (!box.querySelector('#ot-ok').checked) { m.textContent = S.t('Pipáld ki, hogy megértetted: a tagok látják az eredményeidet.'); return; }
+        S.store.set(NK, nk); b.disabled = true; m.textContent = S.t('⏳ Belépés…');
         sb.rpc('mitudi_class_join', { p_code: code, p_nick: nk }).then(function (r) {
           if (r.error) throw r.error;
           var d = r.data[0];
@@ -533,14 +533,14 @@
       var was = me; me = members.filter(function (m) { return m.user_id === uid; })[0] || null;
       if (was && !me && !(cls && cls.host_id === uid)) {
         mdrop(info.id); destroy();
-        box.innerHTML = '<div class="card pad ot-warn"><p><b>Már nem vagy tagja ennek az osztályteremnek</b> (kiléptél, vagy a létrehozó eltávolított). Az ide szánt eredményeid már nem kerülnek be.</p><p class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/osztaly">🏫 Osztálytermeim</a></p></div>';
+        box.innerHTML = '<div class="card pad ot-warn"><p><b>' + S.t('Már nem vagy tagja ennek az osztályteremnek') + '</b> ' + S.t('(kiléptél, vagy a létrehozó eltávolított). Az ide szánt eredményeid már nem kerülnek be.') + '</p><p class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/osztaly">' + S.t('🏫 Osztálytermeim') + '</a></p></div>';
         return false;
       }
       if (me) mput({ id: info.id, c: cls ? cls.code : code, n: cls ? cls.name : info.name, m: me.id, nick: me.nick, h: cls && cls.host_id === uid ? 1 : 0, gone: 0, arch: cls && cls.archived ? 1 : 0 });
       return true;
     }
     function load() {
-      box.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> Eredmények betöltése…</div>';
+      box.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + S.t('Eredmények betöltése…') + '</div>';
       Promise.all([fetchClass(), fetchMembers(), fetchEvents(0)]).then(function (r) {
         if (dead) return;
         if (r[0].error) throw r[0].error; if (r[1].error) throw r[1].error;
@@ -611,23 +611,23 @@
       if (focus) { later(); return; } /* ne vegyük ki a mezőt a gépelő kezéből */
       var url = inviteUrl(cls.code), svg = S.qrSvg ? S.qrSvg(url) : null, lm = local(), qn = queue().filter(function (r) { return r.class_id === info.id; }).length;
       var duel = events.filter(function (e) { return e.type === 'parbaj' && Date.now() - evTime(e) < 3 * 3600000; }).slice(-1)[0];
-      var tabs = [['rang', '🏆 Ranglista'], ['targy', '📚 Tantárgyak'], ['tagok', '👥 Tagok'], ['ido', '🕒 Idővonal'], ['parbaj', '⚔️ Párbaj'], ['beall', isHost() ? '👑 Kezelés' : '⚙️ Beállítások']];
+      var tabs = [['rang', '🏆 Ranglista'], ['targy', S.t('📚 Tantárgyak')], ['tagok', '👥 Tagok'], ['ido', S.t('🕒 Idővonal')], ['parbaj', S.t('⚔️ Párbaj')], ['beall', isHost() ? S.t('👑 Kezelés') : S.t('⚙️ Beállítások')]];
       var sy = window.scrollY;
       main.querySelector('.crumbs').outerHTML = crumbs(cls.name);
-      box.innerHTML = '<div class="ot-head"><div><h1>🏫 ' + esc(cls.name) + '</h1><p class="muted">' + members.length + ' tag' + (me ? ' · te: <b>' + esc(me.nick) + '</b>' : '') + (isHost() ? ' · 👑 te hoztad létre' : '') +
-          (cls.locked ? ' · <span class="chip">🔒 belépés lezárva</span>' : '') + (cls.archived ? ' · <span class="chip">🗄 archivált</span>' : '') + (lm.on === false ? ' · <span class="chip">⏸ küldés szünetel</span>' : '') + '</p></div>' +
-          '<div class="ot-codebox"><small>Belépési kód</small><b class="ot-mono">' + esc(cls.code) + '</b></div></div>' +
-        (cls.archived ? '<p class="ot-note">🗄 Ez az osztályterem archivált: az eredmények megmaradtak és megnézhetők, de új eredmény már nem kerül be.</p>' : '') +
-        (duel && !cls.archived ? '<div class="card pad ot-duel"><b>⚔️ ' + esc(nickOf(duel.member_id)) + ' párbajt indított</b> <span class="muted">' + esc(((duel.payload || {}).tn) || '') + ' · ' + when(evTime(duel)) + '</span> <a class="btn primary" href="' + esc(duel.href) + '" data-duel="' + esc((duel.payload || {}).room || '') + '">Belépés →</a></div>' : '') +
-        (!cls.archived && !cls.locked ? '<details class="card pad ot-invite"' + (members.length < 2 ? ' open' : '') + '><summary>📨 Meghívás: kód, link, QR-kód</summary><div class="ot-inv">' +
-          '<div><p>Küldd el a linket, vagy mondd be a kódot: <b class="ot-mono">' + esc(cls.code) + '</b></p><input readonly id="ot-url" class="ot-url" value="' + esc(url) + '" aria-label="Meghívó link">' +
-          '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="ot-copy">🔗 Link másolása</button>' + (navigator.share ? '<button type="button" class="btn" id="ot-share">📤 Megosztás</button>' : '') + '</p></div>' +
-          (svg ? '<div class="ot-qr">' + svg + '<small class="muted">📷 Olvasd be a kamerával</small></div>' : '') + '</div></details>' : '') +
+      box.innerHTML = '<div class="ot-head"><div><h1>🏫 ' + esc(cls.name) + '</h1><p class="muted">' + members.length + ' tag' + (me ? ' · te: <b>' + esc(me.nick) + '</b>' : '') + (isHost() ? S.t(' · 👑 te hoztad létre') : '') +
+          (cls.locked ? ' · <span class="chip">' + S.t('🔒 belépés lezárva') + '</span>' : '') + (cls.archived ? ' · <span class="chip">' + S.t('🗄 archivált') + '</span>' : '') + (lm.on === false ? ' · <span class="chip">' + S.t('⏸ küldés szünetel') + '</span>' : '') + '</p></div>' +
+          '<div class="ot-codebox"><small>' + S.t('Belépési kód') + '</small><b class="ot-mono">' + esc(cls.code) + '</b></div></div>' +
+        (cls.archived ? '<p class="ot-note">' + S.t('🗄 Ez az osztályterem archivált: az eredmények megmaradtak és megnézhetők, de új eredmény már nem kerül be.') + '</p>' : '') +
+        (duel && !cls.archived ? '<div class="card pad ot-duel"><b>⚔️ ' + esc(nickOf(duel.member_id)) + S.t(' párbajt indított</b> <span class="muted">') + esc(((duel.payload || {}).tn) || '') + ' · ' + when(evTime(duel)) + '</span> <a class="btn primary" href="' + esc(duel.href) + '" data-duel="' + esc((duel.payload || {}).room || '') + '">' + S.t('Belépés →') + '</a></div>' : '') +
+        (!cls.archived && !cls.locked ? '<details class="card pad ot-invite"' + (members.length < 2 ? ' open' : '') + '><summary>' + S.t('📨 Meghívás: kód, link, QR-kód') + '</summary><div class="ot-inv">' +
+          '<div><p>' + S.t('Küldd el a linket, vagy mondd be a kódot:') + ' <b class="ot-mono">' + esc(cls.code) + '</b></p><input readonly id="ot-url" class="ot-url" value="' + esc(url) + '" aria-label="' + S.esc(S.t('Meghívó link')) + '">' +
+          '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="ot-copy">' + S.t('🔗 Link másolása') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="ot-share">' + S.t('📤 Megosztás') + '</button>' : '') + '</p></div>' +
+          (svg ? '<div class="ot-qr">' + svg + '<small class="muted">' + S.t('📷 Olvasd be a kamerával') + '</small></div>' : '') + '</div></details>' : '') +
         '<div class="ot-bar2"><div class="seg ot-tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-v="' + t[0] + '" aria-selected="' + (view === t[0]) + '"' + (view === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="seg ot-per">' + [['het', 'Ez a hét'], ['ho', 'Ez a hónap'], ['mind', 'Összes']].map(function (p) { return '<button type="button" data-p="' + p[0] + '"' + (period === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="seg ot-per">' + [['het', S.t('Ez a hét')], ['ho', S.t('Ez a hónap')], ['mind', S.t('Összes')]].map(function (p) { return '<button type="button" data-p="' + p[0] + '"' + (period === p[0] ? ' class="on"' : '') + '>' + p[1] + '</button>'; }).join('') + '</div></div>' +
         '<div id="ot-view">' + body() + '</div>' +
         (qn ? '<p class="muted">⏳ ' + qn + ' saját eredményed vár feltöltésre.</p>' : '') +
-        '<p class="muted ot-foot">🔒 Csak beceneveket és eredményeket tárolunk. Az osztályterem tagjai látják egymás eredményeit. ' + (isHost() ? '' : 'Kilépés és adattörlés: ⚙️ Beállítások.') + '</p>';
+        S.t('<p class="muted ot-foot">🔒 Csak beceneveket és eredményeket tárolunk. Az osztályterem tagjai látják egymás eredményeit. ') + (isHost() ? '' : S.t('Kilépés és adattörlés: ⚙️ Beállítások.')) + '</p>';
       if (soft) window.scrollTo(0, sy);
       wire();
     }
@@ -641,56 +641,56 @@
       if (view === 'beall') return settings();
       return ranking(st, evs);
     }
-    function empty(t) { return '<div class="card pad ot-empty"><p>' + t + '</p><p class="muted">Tipp: <a href="#/teszt">📝 tölts ki egy tesztet</a>, végezz el egy <a href="#/">leckét</a>, vagy játssz egy <a href="#/tanulas/igazhamis">⚡ Igaz vagy hamist</a> – az eredmény magától bekerül.</p></div>'; }
+    function empty(t) { return '<div class="card pad ot-empty"><p>' + t + '</p><p class="muted">Tipp: <a href="#/teszt">' + S.t('📝 tölts ki egy tesztet') + '</a>' + S.t(', végezz el egy') + ' <a href="#/">' + S.t('leckét') + '</a>' + S.t(', vagy játssz egy') + ' <a href="#/tanulas/igazhamis">' + S.t('⚡ Igaz vagy hamist') + '</a> ' + S.t('– az eredmény magától bekerül.') + '</p></div>'; }
     function ranking(st, evs) {
       var medal = ['🥇', '🥈', '🥉'], act = st.rank.filter(function (x) { return x.n; });
-      var head = '<div class="ot-kpis"><div><b>' + fmt(evs.filter(function (e) { return e.type !== 'parbaj'; }).length) + '</b><small>eredmény</small></div><div><b>' + act.length + '/' + members.length + '</b><small>aktív tag</small></div>' +
-        '<div><b>' + pctTxt(st.rank.reduce(function (a, x) { return a + x.c; }, 0), st.rank.reduce(function (a, x) { return a + x.t; }, 0)) + '</b><small>közös pontosság</small></div>' +
-        '<div><b>' + fmt(st.rank.reduce(function (a, x) { return a + x.lessons; }, 0)) + '</b><small>elvégzett lecke</small></div></div>';
-      if (!act.length) return head + empty(period === 'mind' ? 'Még nincs eredmény ebben az osztályteremben.' : 'Ebben az időszakban még nincs eredmény.');
+      var head = '<div class="ot-kpis"><div><b>' + fmt(evs.filter(function (e) { return e.type !== 'parbaj'; }).length) + '</b><small>' + S.t('eredmény') + '</small></div><div><b>' + act.length + '/' + members.length + '</b><small>' + S.t('aktív tag') + '</small></div>' +
+        '<div><b>' + pctTxt(st.rank.reduce(function (a, x) { return a + x.c; }, 0), st.rank.reduce(function (a, x) { return a + x.t; }, 0)) + '</b><small>' + S.t('közös pontosság') + '</small></div>' +
+        '<div><b>' + fmt(st.rank.reduce(function (a, x) { return a + x.lessons; }, 0)) + '</b><small>' + S.t('elvégzett lecke') + '</small></div></div>';
+      if (!act.length) return head + empty(period === 'mind' ? S.t('Még nincs eredmény ebben az osztályteremben.') : S.t('Ebben az időszakban még nincs eredmény.'));
       return head + '<ol class="ot-rank">' + st.rank.map(function (x, i) {
         var p = pct(x.c, x.t);
         return '<li class="' + (me && x.m.id === me.id ? 'me' : '') + (x.n ? '' : ' idle') + '"><span class="ot-pos">' + (x.n && i < 3 ? medal[i] : (i + 1) + '.') + '</span>' +
           '<button type="button" class="linkish ot-nick" data-prof="' + esc(x.m.id) + '">' + esc(x.m.nick) + (cls.host_id === x.m.user_id ? ' 👑' : '') + '</button>' +
           '<span class="ot-acc">' + bar(p) + '<small>' + (p == null ? '–' : p + '% · ' + x.c + '/' + x.t) + '</small></span>' +
-          '<small class="muted ot-meta">' + x.n + ' eredmény' + (x.last ? ' · ' + when(x.last) : '') + '</small><b class="ot-pts">' + fmt(x.pts) + ' pont</b></li>';
+          '<small class="muted ot-meta">' + x.n + S.t(' eredmény') + (x.last ? ' · ' + when(x.last) : '') + '</small><b class="ot-pts">' + fmt(x.pts) + ' pont</b></li>';
       }).join('') + '</ol>';
     }
     function topicList(list, good) {
-      if (!list.length) return '<p class="muted">' + (good ? 'Még kevés az adat (témánként legalább 4 válasz kell).' : 'Nincs közös gyenge pont – vagy még kevés az adat. 👏') + '</p>';
+      if (!list.length) return '<p class="muted">' + (good ? S.t('Még kevés az adat (témánként legalább 4 válasz kell).') : S.t('Nincs közös gyenge pont – vagy még kevés az adat. 👏')) + '</p>';
       return '<ul class="ot-tops">' + list.map(function (t) {
         var p = pct(t.c, t.t), who = Object.keys(t.mem).length;
         return '<li>' + bar(p) + '<span><b>' + esc(t.tn) + '</b><small class="muted"> ' + esc(t.sn) + ' · ' + who + ' tag · ' + t.c + '/' + t.t + '</small></span><b>' + p + '%</b></li>';
       }).join('') + '</ul>';
     }
     function subjects(st) {
-      if (!st.subs.length) return empty('Ebben az időszakban még nincs tantárgyi eredmény.');
+      if (!st.subs.length) return empty(S.t('Ebben az időszakban még nincs tantárgyi eredmény.'));
       var best = st.tops.slice().sort(function (a, b) { return pct(b.c, b.t) - pct(a.c, a.t) || b.t - a.t; }).slice(0, 5);
       var weak = st.tops.filter(function (t) { return pct(t.c, t.t) < 70 && (Object.keys(t.mem).length >= 2 || members.length <= 2); }).sort(function (a, b) { return pct(a.c, a.t) - pct(b.c, b.t); }).slice(0, 5);
-      return '<div class="ot-two"><div class="card pad"><h3>💪 Az osztály legjobb témái</h3>' + topicList(best, true) + '</div>' +
-        '<div class="card pad"><h3>🧩 Közös gyenge pontok</h3>' + topicList(weak, false) + (weak.length ? '<p class="muted">Ezeket érdemes közösen átvenni – vagy indítsatok róluk egy ⚔️ párbajt!</p>' : '') + '</div></div>' +
+      return '<div class="ot-two"><div class="card pad"><h3>' + S.t('💪 Az osztály legjobb témái') + '</h3>' + topicList(best, true) + '</div>' +
+        '<div class="card pad"><h3>' + S.t('🧩 Közös gyenge pontok') + '</h3>' + topicList(weak, false) + (weak.length ? '<p class="muted">' + S.t('Ezeket érdemes közösen átvenni – vagy indítsatok róluk egy ⚔️ párbajt!') + '</p>' : '') + '</div></div>' +
         st.subs.map(function (s) {
           var p = pct(s.c, s.t), tl = Object.keys(s.topics).map(function (k) { return s.topics[k]; }).sort(function (a, b) { return b.t - a.t; });
           var mem = Object.keys(s.mem).map(function (id) { return { id: id, x: s.mem[id] }; }).sort(function (a, b) { return (pct(b.x.c, b.x.t) || 0) - (pct(a.x.c, a.x.t) || 0); });
-          return '<details class="card pad ot-subj"><summary><span class="ot-sn">' + esc(s.sn === '_' ? 'Egyéb' : s.sn) + '</span><span class="ot-acc">' + bar(p) + '<small>' + (p == null ? '' : p + '% · ' + s.c + '/' + s.t + ' válasz') + (s.lessons ? ' · ' + s.lessons + ' lecke' : '') + '</small></span>' +
+          return '<details class="card pad ot-subj"><summary><span class="ot-sn">' + esc(s.sn === '_' ? S.t('Egyéb') : s.sn) + '</span><span class="ot-acc">' + bar(p) + '<small>' + (p == null ? '' : p + '% · ' + s.c + '/' + s.t + S.t(' válasz')) + (s.lessons ? ' · ' + s.lessons + ' lecke' : '') + '</small></span>' +
             '<small class="muted">' + mem.length + ' tag' + (s.lv.iskolai ? ' · 🎒 ' + s.lv.iskolai : '') + (s.lv.egyetem ? ' · 🎓 ' + s.lv.egyetem : '') + '</small></summary>' +
-            '<h4>Ki mennyire jó belőle?</h4><ul class="ot-who">' + mem.map(function (m) {
+            '<h4>' + S.t('Ki mennyire jó belőle?') + '</h4><ul class="ot-who">' + mem.map(function (m) {
               var q = pct(m.x.c, m.x.t);
               return '<li' + (me && m.id === me.id ? ' class="me"' : '') + '><span>' + esc(nickOf(m.id)) + '</span>' + bar(q) + '<small>' + (q == null ? m.x.n + ' lecke' : q + '% · ' + m.x.c + '/' + m.x.t) + '</small></li>';
             }).join('') + '</ul>' +
-            (tl.length ? '<h4>Témánként</h4><div class="ot-tw"><table class="ot-tt"><thead><tr><th>Téma</th><th>Osztály</th><th>Tagok</th></tr></thead><tbody>' + tl.map(function (t) {
+            (tl.length ? '<h4>' + S.t('Témánként') + '</h4><div class="ot-tw"><table class="ot-tt"><thead><tr><th>' + S.t('Téma') + '</th><th>' + S.t('Osztály') + '</th><th>Tagok</th></tr></thead><tbody>' + tl.map(function (t) {
               return '<tr><td>' + esc(t.tn) + '</td><td><b>' + pctTxt(t.c, t.t) + '</b> <small class="muted">' + t.c + '/' + t.t + '</small></td><td>' + Object.keys(t.mem).map(function (id) {
                 var q = pct(t.mem[id].c, t.mem[id].t);
                 return '<span class="ot-pill ' + (q >= 75 ? 'ok' : q >= 50 ? 'mid' : 'low') + '">' + esc(nickOf(id)) + ' ' + q + '%</span>';
               }).join(' ') + '</td></tr>';
             }).join('') + '</tbody></table></div>' : '') + '</details>';
-        }).join('') + '<p class="muted">🎒 / 🎓: hány válasz született iskolai, illetve egyetemi szinten.</p>';
+        }).join('') + '<p class="muted">' + S.t('🎒 / 🎓: hány válasz született iskolai, illetve egyetemi szinten.') + '</p>';
     }
     function memberGrid(st) {
       return '<div class="ot-mgrid">' + st.rank.map(function (x) {
         var p = pct(x.c, x.t);
         return '<button type="button" class="card ot-mcard' + (me && x.m.id === me.id ? ' me' : '') + '" data-prof="' + esc(x.m.id) + '"><b>' + esc(x.m.nick) + (cls.host_id === x.m.user_id ? ' 👑' : '') + (me && x.m.id === me.id ? ' (te)' : '') + '</b>' +
-          '<span>' + fmt(x.pts) + ' pont · ' + x.n + ' eredmény</span>' + bar(p) + '<small class="muted">' + (p == null ? 'még nincs válasz' : p + '% pontosság') + ' · ' + (x.last ? when(x.last) : 'nem volt aktív') + '</small></button>';
+          '<span>' + fmt(x.pts) + ' pont · ' + x.n + S.t(' eredmény</span>') + bar(p) + '<small class="muted">' + (p == null ? S.t('még nincs válasz') : p + S.t('% pontosság')) + ' · ' + (x.last ? when(x.last) : S.t('nem volt aktív')) + '</small></button>';
       }).join('') + '</div>';
     }
     function evLine(e, withNick) {
@@ -704,8 +704,8 @@
     }
     function timeline(evs) {
       var l = evs.slice().sort(function (a, b) { return evTime(b) - evTime(a); }).slice(0, 200);
-      if (!l.length) return empty('Ebben az időszakban még nincs eredmény.');
-      return '<ul class="ot-tline">' + l.map(function (e) { return evLine(e, true); }).join('') + '</ul>' + (evs.length > 200 ? '<p class="muted">Az utolsó 200 eredmény látszik.</p>' : '');
+      if (!l.length) return empty(S.t('Ebben az időszakban még nincs eredmény.'));
+      return '<ul class="ot-tline">' + l.map(function (e) { return evLine(e, true); }).join('') + '</ul>' + (evs.length > 200 ? '<p class="muted">' + S.t('Az utolsó 200 eredmény látszik.') + '</p>' : '');
     }
     function profile(id) {
       var m = members.filter(function (x) { return x.id === id; })[0];
@@ -715,56 +715,56 @@
       var dk = [], t0 = new Date(); t0.setHours(0, 0, 0, 0);
       for (var i = 13; i >= 0; i--) dk.push(t0.getTime() - i * 864e5);
       var mx = Math.max.apply(null, dk.map(function (d) { return days[d] || 0; }).concat([1]));
-      return '<p><button type="button" class="btn" id="ot-back">← Vissza</button></p><div class="card pad ot-prof"><h2>' + esc(m.nick) + (cls.host_id === m.user_id ? ' 👑' : '') + (me && me.id === id ? ' (te)' : '') + '</h2>' +
-        '<p class="muted">Tag ' + new Date(m.joined_at).toLocaleDateString('hu-HU') + ' óta</p>' +
-        '<div class="ot-kpis"><div><b>' + fmt(x.pts) + '</b><small>pont</small></div><div><b>' + x.n + '</b><small>eredmény</small></div><div><b>' + (p == null ? '–' : p + '%') + '</b><small>pontosság</small></div><div><b>' + x.lessons + '</b><small>lecke</small></div></div>' +
-        '<h3>📅 Az utolsó 14 nap</h3><div class="ot-days" role="img" aria-label="Napi pontok az utolsó 14 napban">' + dk.map(function (d) {
-          var v = days[d] || 0; return '<span title="' + new Date(d).toLocaleDateString('hu-HU') + ': ' + fmt(v) + ' pont"><i style="height:' + Math.round(v / mx * 100) + '%"></i><small>' + new Date(d).getDate() + '</small></span>';
+      return '<p><button type="button" class="btn" id="ot-back">' + S.t('← Vissza') + '</button></p><div class="card pad ot-prof"><h2>' + esc(m.nick) + (cls.host_id === m.user_id ? ' 👑' : '') + (me && me.id === id ? ' (te)' : '') + '</h2>' +
+        '<p class="muted">Tag ' + new Date(m.joined_at).toLocaleDateString(S.locale || 'hu-HU') + S.t(' óta</p>') +
+        '<div class="ot-kpis"><div><b>' + fmt(x.pts) + '</b><small>' + S.t('pont') + '</small></div><div><b>' + x.n + '</b><small>' + S.t('eredmény') + '</small></div><div><b>' + (p == null ? '–' : p + '%') + '</b><small>' + S.t('pontosság') + '</small></div><div><b>' + x.lessons + '</b><small>' + S.t('lecke') + '</small></div></div>' +
+        '<h3>' + S.t('📅 Az utolsó 14 nap') + '</h3><div class="ot-days" role="img" aria-label="' + S.esc(S.t('Napi pontok az utolsó 14 napban')) + '">' + dk.map(function (d) {
+          var v = days[d] || 0; return '<span title="' + new Date(d).toLocaleDateString(S.locale || 'hu-HU') + ': ' + fmt(v) + ' pont"><i style="height:' + Math.round(v / mx * 100) + '%"></i><small>' + new Date(d).getDate() + '</small></span>';
         }).join('') + '</div>' +
-        (Object.keys(x.subj).length ? '<h3>📚 Tantárgyak</h3><ul class="ot-who">' + Object.keys(x.subj).map(function (k) { return x.subj[k]; }).sort(function (a, b) { return b.t - a.t; }).map(function (s) {
-          var q = pct(s.c, s.t); return '<li><span>' + esc(s.sn === '_' ? 'Egyéb' : s.sn) + '</span>' + bar(q) + '<small>' + q + '% · ' + s.c + '/' + s.t + '</small></li>';
+        (Object.keys(x.subj).length ? '<h3>' + S.t('📚 Tantárgyak') + '</h3><ul class="ot-who">' + Object.keys(x.subj).map(function (k) { return x.subj[k]; }).sort(function (a, b) { return b.t - a.t; }).map(function (s) {
+          var q = pct(s.c, s.t); return '<li><span>' + esc(s.sn === '_' ? S.t('Egyéb') : s.sn) + '</span>' + bar(q) + '<small>' + q + '% · ' + s.c + '/' + s.t + '</small></li>';
         }).join('') + '</ul>' : '') +
-        '<h3>🕒 Mit csinált, mikor?</h3>' + (evs.length ? '<ul class="ot-tline">' + evs.slice().sort(function (a, b) { return evTime(b) - evTime(a); }).slice(0, 150).map(function (e) { return evLine(e, false); }).join('') + '</ul>' : '<p class="muted">Ebben az időszakban nincs eredménye.</p>') +
+        '<h3>' + S.t('🕒 Mit csinált, mikor?') + '</h3>' + (evs.length ? '<ul class="ot-tline">' + evs.slice().sort(function (a, b) { return evTime(b) - evTime(a); }).slice(0, 150).map(function (e) { return evLine(e, false); }).join('') + '</ul>' : '<p class="muted">' + S.t('Ebben az időszakban nincs eredménye.') + '</p>') +
         (isHost() && m.user_id !== uid ? '<p><button type="button" class="btn ot-danger" data-kick="' + esc(m.id) + '">✕ ' + esc(m.nick) + ' eltávolítása</button></p>' : '') + '</div>';
     }
     function duelView() {
       var list = events.filter(function (e) { return e.type === 'parbaj'; }).slice(-10).reverse();
       var res = events.filter(function (e) { return e.type === 'szoba'; });
       var can = !cls.archived && S.szoba && S.testGroups;
-      return '<div class="card pad ot-dnew"><h2>⚔️ Osztálytermi párbaj</h2><p>Egy gombbal online párbajszobát nyitsz – az osztályterem tagjai itt, a ranglista fölött látják, és egy kattintással beléphetnek. Az eredmény bekerül az osztályterembe.</p>' +
-        (can ? '<label class="ot-f"><span>Téma</span>' + S.szoba.topicSelect(S.store.get('osztaly.ptema', '')) + '</label>' + (S.szoba.modeField ? S.szoba.modeField() : '') +
-          '<label class="ot-f"><span>Kérdések száma</span><select id="ot-dn">' + [5, 10, 15].map(function (n) { return '<option' + (n === 10 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-          '<p><button type="button" class="btn primary ot-big" id="ot-dgo">⚔️ Párbaj indítása</button></p><p class="ot-msg" id="ot-dm" role="alert"></p>'
-          : '<p class="muted">' + (cls.archived ? 'Archivált osztályteremben nem indítható párbaj.' : 'A párbajszobák most nem érhetők el.') + '</p>') + '</div>' +
-        (list.length ? '<div class="card pad"><h3>Korábbi párbajok</h3><ul class="ot-tline">' + list.map(function (e) {
+      return '<div class="card pad ot-dnew"><h2>' + S.t('⚔️ Osztálytermi párbaj') + '</h2><p>' + S.t('Egy gombbal online párbajszobát nyitsz – az osztályterem tagjai itt, a ranglista fölött látják, és egy kattintással beléphetnek. Az eredmény bekerül az osztályterembe.') + '</p>' +
+        (can ? '<label class="ot-f"><span>' + S.t('Téma') + '</span>' + S.szoba.topicSelect(S.store.get('osztaly.ptema', '')) + '</label>' + (S.szoba.modeField ? S.szoba.modeField() : '') +
+          '<label class="ot-f"><span>' + S.t('Kérdések száma') + '</span><select id="ot-dn">' + [5, 10, 15].map(function (n) { return '<option' + (n === 10 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+          '<p><button type="button" class="btn primary ot-big" id="ot-dgo">' + S.t('⚔️ Párbaj indítása') + '</button></p><p class="ot-msg" id="ot-dm" role="alert"></p>'
+          : '<p class="muted">' + (cls.archived ? S.t('Archivált osztályteremben nem indítható párbaj.') : S.t('A párbajszobák most nem érhetők el.')) + '</p>') + '</div>' +
+        (list.length ? '<div class="card pad"><h3>' + S.t('Korábbi párbajok') + '</h3><ul class="ot-tline">' + list.map(function (e) {
           var room = (e.payload || {}).room, rs = res.filter(function (r) { return (r.payload || {}).room === room; }).sort(function (a, b) { return (a.payload.rank || 99) - (b.payload.rank || 99); });
-          return '<li><span class="ot-ic">⚔️</span><span class="ot-tl"><a href="' + esc(e.href) + '" data-duel="' + esc(room || '') + '">' + esc(e.label || 'Párbaj') + '</a><small class="muted"> ' + esc(nickOf(e.member_id)) + ' · ' + when(evTime(e)) + '</small>' +
+          return '<li><span class="ot-ic">⚔️</span><span class="ot-tl"><a href="' + esc(e.href) + '" data-duel="' + esc(room || '') + '">' + esc(e.label || S.t('Párbaj')) + '</a><small class="muted"> ' + esc(nickOf(e.member_id)) + ' · ' + when(evTime(e)) + '</small>' +
             (rs.length ? '<br><small>' + rs.map(function (r) { return (r.payload.rank === 1 ? '🥇 ' : r.payload.rank + '. ') + esc(nickOf(r.member_id)) + ' (' + r.correct + '/' + r.total + ')'; }).join(' · ') + '</small>' : '') + '</span></li>';
         }).join('') + '</ul></div>' : '');
     }
     function settings() {
       var lm = local(), h = '';
       if (isHost()) {
-        h += '<div class="card pad ot-admin"><h2>👑 Kezelés</h2>' +
-          '<label class="ot-f"><span>Az osztályterem neve</span><input id="ot-rn" maxlength="60" value="' + esc(cls.name) + '"></label><p><button type="button" class="btn" id="ot-rnb">💾 Átnevezés</button></p>' +
-          '<div class="ot-acts"><button type="button" class="btn" id="ot-lock">' + (cls.locked ? '🔓 Belépés újranyitása' : '🔒 Belépés lezárása') + '</button>' +
-          '<button type="button" class="btn" id="ot-newcode">🔁 Új belépési kód</button>' +
-          '<button type="button" class="btn' + (cls.archived ? '' : ' ot-danger') + '" id="ot-arch">' + (cls.archived ? '♻️ Visszaállítás az archívumból' : '🗄 Archiválás') + '</button></div>' +
-          '<p class="muted">Lezárás: új tag nem léphet be, a meglévők maradnak. Új kód: a régi kód és link azonnal érvénytelen. Archiválás: az eredmények megmaradnak, de új eredmény és tag már nem kerül be.</p>' +
+        h += '<div class="card pad ot-admin"><h2>' + S.t('👑 Kezelés') + '</h2>' +
+          '<label class="ot-f"><span>' + S.t('Az osztályterem neve') + '</span><input id="ot-rn" maxlength="60" value="' + esc(cls.name) + '"></label><p><button type="button" class="btn" id="ot-rnb">' + S.t('💾 Átnevezés') + '</button></p>' +
+          '<div class="ot-acts"><button type="button" class="btn" id="ot-lock">' + (cls.locked ? S.t('🔓 Belépés újranyitása') : S.t('🔒 Belépés lezárása')) + '</button>' +
+          '<button type="button" class="btn" id="ot-newcode">' + S.t('🔁 Új belépési kód') + '</button>' +
+          '<button type="button" class="btn' + (cls.archived ? '' : ' ot-danger') + '" id="ot-arch">' + (cls.archived ? S.t('♻️ Visszaállítás az archívumból') : S.t('🗄 Archiválás')) + '</button></div>' +
+          '<p class="muted">' + S.t('Lezárás: új tag nem léphet be, a meglévők maradnak. Új kód: a régi kód és link azonnal érvénytelen. Archiválás: az eredmények megmaradnak, de új eredmény és tag már nem kerül be.') + '</p>' +
           '<h3>👥 Tagok (' + members.length + ')</h3><ul class="ot-mlist">' + members.map(function (m) {
-            return '<li><span>' + esc(m.nick) + (m.user_id === uid ? ' (te)' : '') + '</span><small class="muted">' + new Date(m.joined_at).toLocaleDateString('hu-HU') + '</small>' +
-              (m.user_id !== uid ? '<button type="button" class="btn ot-danger ot-sm" data-kick="' + esc(m.id) + '">✕ Eltávolítás</button>' : '') + '</li>';
+            return '<li><span>' + esc(m.nick) + (m.user_id === uid ? ' (te)' : '') + '</span><small class="muted">' + new Date(m.joined_at).toLocaleDateString(S.locale || 'hu-HU') + '</small>' +
+              (m.user_id !== uid ? '<button type="button" class="btn ot-danger ot-sm" data-kick="' + esc(m.id) + '">' + S.t('✕ Eltávolítás') + '</button>' : '') + '</li>';
           }).join('') + '</ul><p class="ot-msg" id="ot-am" role="alert"></p></div>';
       }
       if (me) {
-        h += '<div class="card pad ot-admin"><h2>⚙️ Saját beállítások</h2>' +
-          '<label class="ot-f"><span>Beceneved ebben az osztályteremben</span><input id="ot-nn" maxlength="20" value="' + esc(me.nick) + '"></label><p><button type="button" class="btn" id="ot-nnb">💾 Becenév mentése</button></p>' +
-          '<label class="ot-check"><input type="checkbox" id="ot-on"' + (lm.on !== false ? ' checked' : '') + '> Az eredményeim automatikusan bekerülnek ebbe az osztályterembe</label>' +
-          '<p class="muted">Ha több osztályteremnek is tagja vagy, mindegyikbe bekerülnek – itt osztálytermenként kikapcsolhatod.</p>' +
-          '<h3>🔒 Adataim</h3><p class="muted">Ebben az osztályteremben ennyi eredményed van: <b>' + events.filter(function (e) { return e.member_id === me.id; }).length + '</b>. A tagok látják a becenevedet és az eredményeidet.</p>' +
-          '<div class="ot-acts"><button type="button" class="btn ot-danger" id="ot-wipe">🗑 Eredményeim törlése</button>' +
-          (isHost() ? '' : '<button type="button" class="btn ot-danger" id="ot-leave">🚪 Kilépés (az adataim törlésével)</button>') + '</div>' +
-          (isHost() ? '<p class="muted">Létrehozóként nem léphetsz ki – ha már nincs rá szükség, archiváld az osztálytermet.</p>' : '') + '<p class="ot-msg" id="ot-sm" role="alert"></p></div>';
+        h += '<div class="card pad ot-admin"><h2>' + S.t('⚙️ Saját beállítások') + '</h2>' +
+          '<label class="ot-f"><span>' + S.t('Beceneved ebben az osztályteremben') + '</span><input id="ot-nn" maxlength="20" value="' + esc(me.nick) + '"></label><p><button type="button" class="btn" id="ot-nnb">' + S.t('💾 Becenév mentése') + '</button></p>' +
+          '<label class="ot-check"><input type="checkbox" id="ot-on"' + (lm.on !== false ? ' checked' : '') + '> ' + S.t('Az eredményeim automatikusan bekerülnek ebbe az osztályterembe') + '</label>' +
+          '<p class="muted">' + S.t('Ha több osztályteremnek is tagja vagy, mindegyikbe bekerülnek – itt osztálytermenként kikapcsolhatod.') + '</p>' +
+          '<h3>' + S.t('🔒 Adataim') + '</h3><p class="muted">' + S.t('Ebben az osztályteremben ennyi eredményed van:') + ' <b>' + events.filter(function (e) { return e.member_id === me.id; }).length + '</b>' + S.t('. A tagok látják a becenevedet és az eredményeidet.') + '</p>' +
+          '<div class="ot-acts"><button type="button" class="btn ot-danger" id="ot-wipe">' + S.t('🗑 Eredményeim törlése') + '</button>' +
+          (isHost() ? '' : '<button type="button" class="btn ot-danger" id="ot-leave">' + S.t('🚪 Kilépés (az adataim törlésével)') + '</button>') + '</div>' +
+          (isHost() ? '<p class="muted">' + S.t('Létrehozóként nem léphetsz ki – ha már nincs rá szükség, archiváld az osztálytermet.') + '</p>' : '') + '<p class="ot-msg" id="ot-sm" role="alert"></p></div>';
       }
       return h;
     }
@@ -778,16 +778,16 @@
       var cp = box.querySelector('#ot-copy');
       if (cp) cp.addEventListener('click', function () {
         var inp = box.querySelector('#ot-url'), url = inp.value;
-        function ok() { cp.textContent = '✓ Másolva'; setTimeout(function () { cp.textContent = '🔗 Link másolása'; }, 1800); }
+        function ok() { cp.textContent = S.t('✓ Másolva'); setTimeout(function () { cp.textContent = S.t('🔗 Link másolása'); }, 1800); }
         function legacy() { inp.select(); try { document.execCommand('copy'); } catch (e) { /* nincs vágólap */ } ok(); }
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, legacy); else legacy();
       });
       var sh = box.querySelector('#ot-share');
-      if (sh) sh.addEventListener('click', function () { navigator.share({ title: cls.name, text: 'Lépj be az osztálytermünkbe: ' + cls.name + ' (kód: ' + cls.code + ')', url: inviteUrl(cls.code) }).catch(function () {}); });
+      if (sh) sh.addEventListener('click', function () { navigator.share({ title: cls.name, text: S.t('Lépj be az osztálytermünkbe: ') + cls.name + S.t(' (kód: ') + cls.code + ')', url: inviteUrl(cls.code) }).catch(function () {}); });
       box.querySelectorAll('[data-kick]').forEach(function (b) {
         b.addEventListener('click', function () {
           var nk = nickOf(b.dataset.kick);
-          if (!confirm(nk + ' eltávolítása az osztályteremből? Az eredményei is törlődnek ebből az osztályteremből. (Ha a belépés nyitva van, újra beléphet – zárd le, vagy kérj új kódot.)')) return;
+          if (!confirm(nk + S.t(' eltávolítása az osztályteremből? Az eredményei is törlődnek ebből az osztályteremből. (Ha a belépés nyitva van, újra beléphet – zárd le, vagy kérj új kódot.)'))) return;
           b.disabled = true;
           sb.from('class_members').delete().eq('id', b.dataset.kick).then(function (r) {
             if (r.error) { b.disabled = false; msg('#ot-am', errText(r.error)); return; }
@@ -809,12 +809,12 @@
       var lk = box.querySelector('#ot-lock'); if (lk) lk.addEventListener('click', function () { upd({ locked: !cls.locked }, lk); });
       var ar = box.querySelector('#ot-arch');
       if (ar) ar.addEventListener('click', function () {
-        if (!cls.archived && !confirm('Archiválod az osztálytermet? Az eredmények megmaradnak, de új eredmény és új tag már nem kerül be. Később visszaállíthatod.')) return;
+        if (!cls.archived && !confirm(S.t('Archiválod az osztálytermet? Az eredmények megmaradnak, de új eredmény és új tag már nem kerül be. Később visszaállíthatod.'))) return;
         upd({ archived: !cls.archived }, ar);
       });
       var nc = box.querySelector('#ot-newcode');
       if (nc) nc.addEventListener('click', function () {
-        if (!confirm('Új belépési kódot kérsz? A régi kód és link azonnal érvénytelen lesz (a tagok maradnak).')) return;
+        if (!confirm(S.t('Új belépési kódot kérsz? A régi kód és link azonnal érvénytelen lesz (a tagok maradnak).'))) return;
         nc.disabled = true;
         sb.rpc('mitudi_class_new_code', { p_class: info.id }).then(function (r) {
           nc.disabled = false;
@@ -836,18 +836,18 @@
       if (on) on.addEventListener('change', function () { mput({ id: info.id, on: on.checked }); paint(true); });
       var wp = box.querySelector('#ot-wipe');
       if (wp) wp.addEventListener('click', function () {
-        if (!confirm('Biztosan törlöd az összes eredményedet ebből az osztályteremből? Ez nem vonható vissza.')) return;
+        if (!confirm(S.t('Biztosan törlöd az összes eredményedet ebből az osztályteremből? Ez nem vonható vissza.'))) return;
         wp.disabled = true;
         qsave(queue().filter(function (r) { return r.member_id !== me.id; }));
         sb.from('class_events').delete().eq('member_id', me.id).then(function (r) {
           wp.disabled = false;
           if (r.error) { msg('#ot-sm', errText(r.error)); return; }
-          events = events.filter(function (e) { return e.member_id !== me.id; }); paint(); msg('#ot-sm', '✓ Az eredményeid törölve.');
+          events = events.filter(function (e) { return e.member_id !== me.id; }); paint(); msg('#ot-sm', S.t('✓ Az eredményeid törölve.'));
         });
       });
       var lv = box.querySelector('#ot-leave');
       if (lv) lv.addEventListener('click', function () {
-        if (!confirm('Kilépsz az osztályteremből? A becenevedet és az összes itteni eredményedet töröljük. Később a kóddal újra beléphetsz.')) return;
+        if (!confirm(S.t('Kilépsz az osztályteremből? A becenevedet és az összes itteni eredményedet töröljük. Később a kóddal újra beléphetsz.'))) return;
         lv.disabled = true;
         sb.from('class_members').delete().eq('id', me.id).then(function (r) {
           if (r.error) { lv.disabled = false; msg('#ot-sm', errText(r.error)); return; }
@@ -857,14 +857,14 @@
       var dg = box.querySelector('#ot-dgo');
       if (dg) {
         var sel = box.querySelector('#szb-topic');
-        if (sel && S.searchableSelect) S.searchableSelect(sel, '🔎 Keresd a tantárgyat vagy a témát…');
+        if (sel && S.searchableSelect) S.searchableSelect(sel, S.t('🔎 Keresd a tantárgyat vagy a témát…'));
         dg.addEventListener('click', function () {
           var k = box.querySelector('#szb-topic').value, n = +box.querySelector('#ot-dn').value;
-          S.store.set('osztaly.ptema', k); dg.disabled = true; msg('#ot-dm', '⏳ Párbajszoba nyitása…');
+          S.store.set('osztaly.ptema', k); dg.disabled = true; msg('#ot-dm', S.t('⏳ Párbajszoba nyitása…'));
           S.szoba.create({ k: k, n: n, s: 30, x: 10, nick: cleanNick(me ? me.nick : S.store.get(NK, 'Gazda')) }).then(function (room) {
             var map = S.store.get(PK, {}); map[room] = info.id; S.store.set(PK, map);
             var lab = S.szoba.labelFor(k);
-            enqueue({ type: 'parbaj', room: room, tn: lab, label: '⚔️ Párbaj: ' + lab, href: '#/szoba/' + room, score: 0 }, [info.id]);
+            enqueue({ type: 'parbaj', room: room, tn: lab, label: S.t('⚔️ Párbaj: ') + lab, href: '#/szoba/' + room, score: 0 }, [info.id]);
             flush();
             destroy(); location.hash = '#/szoba/' + room;
           }, function (e) { dg.disabled = false; msg('#ot-dm', errText(e)); });
@@ -879,12 +879,12 @@
     start();
   }
 
-  S.addRoute('osztaly', { title: 'Osztályterem', nav: '', page: function (main, rest) {
+  S.addRoute('osztaly', { title: S.t('Osztályterem'), nav: '', page: function (main, rest) {
     if (cleanup) { try { cleanup(); } catch (e) { /* már lezárva */ } cleanup = null; }
     var code = String((rest && rest[0]) || '').toUpperCase();
     if (!code) { hub(main); return true; }
     if (!/^[A-Z0-9]{5,8}$/.test(code)) {
-      main.innerHTML = crumbs('Hibás kód') + '<div class="card pad ot-warn"><p><b>Ez nem osztályterem-kód: „' + esc(code) + '”.</b> A kód 5–8 betűből vagy számból áll.</p><p><a class="btn primary" href="#/osztaly">🏫 Osztályterem</a></p></div>';
+      main.innerHTML = crumbs(S.t('Hibás kód')) + S.t('<div class="card pad ot-warn"><p><b>Ez nem osztályterem-kód: „') + esc(code) + '”.</b> ' + S.t('A kód 5–8 betűből vagy számból áll.') + '</p><p><a class="btn primary" href="#/osztaly">' + S.t('🏫 Osztályterem') + '</a></p></div>';
       return true;
     }
     if (!online()) { main.innerHTML = crumbs(code) + offlineCard(); return true; }

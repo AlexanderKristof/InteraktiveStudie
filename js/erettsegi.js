@@ -723,7 +723,7 @@
   function load() { var d = S.store.get('erettsegi', null) || {}; d.hist = d.hist || []; return d; }
   function save(d) { S.store.set('erettsegi', d); }
   function fmtTime(sec) { sec = Math.max(0, Math.round(sec)); var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; }
-  function fmtDate(t) { var d = new Date(t); return d.toLocaleDateString('hu-HU') + ' ' + d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' }); }
+  function fmtDate(t) { var d = new Date(t); return d.toLocaleDateString(S.locale || 'hu-HU') + ' ' + d.toLocaleTimeString(S.locale || 'hu-HU', { hour: '2-digit', minute: '2-digit' }); }
   function crumbs(parts) {
     return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + parts.map(function (p, i) { return i < parts.length - 1 ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a><span>›</span>' : '<span>' + esc(p[0]) + '</span>'; }).join('') + '</nav>';
   }

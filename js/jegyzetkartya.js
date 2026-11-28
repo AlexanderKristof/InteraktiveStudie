@@ -96,7 +96,7 @@
     } else if (!dec) cand = [n * 2, Math.round(n / 2), n + 10, n * 10, n + 1].filter(function (x) { return x > 0; });
     else cand = [n * 10, n / 10, n + 1, n * 2];
     cand.forEach(function (x) {
-      var t = dec ? String(Math.round(x * 1000) / 1000).replace('.', ',') : String(x);
+      var t = dec ? S.fmtNum(Math.round(x * 1000) / 1000, null, 'raw') : String(x);
       if (t !== numStr && out.indexOf(t) < 0 && out.length < 3) out.push(t);
     });
     return out;
@@ -220,29 +220,29 @@
     var notes = S.store.get('notes', {}), nk = Object.keys(notes).filter(function (k) { return notes[k] && trim(notes[k].text); })
       .sort(function (a, b) { return (notes[b].date || '').localeCompare(notes[a].date || ''); });
     var dr = draft();
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/jegyzetek">Jegyzeteim</a><span>›</span><span>Jegyzetből kártya</span></nav>' +
-      '<h1>🪄 Jegyzetből kártya</h1><p class="lead">' + (uni()
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/jegyzetek">Jegyzeteim</a><span>›</span><span>' + S.t('Jegyzetből kártya') + '</span></nav>' +
+      '<h1>' + S.t('🪄 Jegyzetből kártya') + '</h1><p class="lead">' + (uni()
         ? 'A jegyzeteidből a program fogalomkártyákat, felsorolós és kitöltős kérdéseket javasol (definíciós minták, felsorolások, számadatok, **kiemelések**). Átnézed, javítod, és a saját paklid lesz belőle – okos ismétléssel.'
         : 'Írd vagy másold be a jegyzetedet, és a program kártyákat készít belőle. Te átnézed, kijavítod, aztán tanulhatsz velük!') + '</p>' +
       (dr && dr.cards && dr.cards.length ? '<p class="note">📝 Van egy félbehagyott, ' + dr.cards.length + ' kártyás javaslatod. <button type="button" class="btn sm primary" id="jk-resume">Folytatom</button> <button type="button" class="btn sm" id="jk-drop">Elvetem</button></p>' : '') +
       '<div class="jk-src">' +
       '<section class="card pad"><h2>📝 A jegyzeteid (' + nk.length + ')</h2>' + (nk.length
-        ? '<p class="muted">Jelöld be, melyikből készüljenek kártyák.</p><div class="jk-notes">' + nk.map(function (k) {
+        ? '<p class="muted">' + S.t('Jelöld be, melyikből készüljenek kártyák.') + '</p><div class="jk-notes">' + nk.map(function (k) {
           var n = notes[k];
           return '<label class="jk-note"><input type="checkbox" value="' + esc(k) + '" checked><span><b>' + (n.icon || '📝') + ' ' + esc(n.title || k) + '</b><small class="muted">' + esc(trim(n.text).slice(0, 110)) + (trim(n.text).length > 110 ? '…' : '') + '</small></span></label>';
         }).join('') + '</div>'
-        : '<p class="muted">Még nincs jegyzeted. A leckék tetején a „📝 Jegyzet” gombbal írhatsz – vagy illessz be szöveget ide mellé.</p>') + '</section>' +
-      '<section class="card pad"><h2>📋 Beillesztett szöveg</h2><textarea id="jk-text" rows="9" placeholder="Pl.:\nKlorofill: a levelek zöld színanyaga.\nA honfoglalás 895 körül történt.\nA Naprendszer kőzetbolygói: Merkúr, Vénusz, Föld és Mars."></textarea>' +
-      '<p class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn sm" id="jk-ex">💡 Példaszöveg</button></p></section></div>' +
-      '<details class="card pad jk-help"><summary>❓ Milyen jegyzetből lesz jó kártya?</summary><ul>' +
-      '<li><b>Fogalom: magyarázat</b> – „Klorofill: a levelek zöld színanyaga”, „Erő = tömeg · gyorsulás”, „Hasonlat – két dolog összevetése”.</li>' +
-      '<li><b>„X az, ami…”</b> – „A fotoszintézis az a folyamat, amelyben…”, „…-nak nevezzük”.</li>' +
-      '<li><b>Felsorolás</b> – egy sor kettősponttal a végén, alatta pontokba szedve (- vagy 1.), vagy „X: a, b és c”.</li>' +
-      '<li><b>Évszám, szám</b> – a mondatból kitöltős kártya lesz: „A honfoglalás _____ körül történt.”</li>' +
-      '<li><b>**Kiemelés**</b> – a két csillag közé tett szót kell majd kitalálni.</li></ul></details>' +
-      '<p class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="jk-rev"><input type="checkbox" id="jk-rev"' + (uni() ? ' checked' : '') + '> 🔁 Fordított kártyák is (meghatározásból a fogalom)</label>' +
-      '<button type="button" class="btn primary jk-go" id="jk-go">✨ Kártyák készítése</button></p><p id="jk-msg" class="muted" role="status"></p>' +
-      (decks().length ? '<p class="muted">A kész paklijaid a <a href="#/sajat">✏️ Saját kérdések</a> oldalon vannak.</p>' : '');
+        : '<p class="muted">' + S.t('Még nincs jegyzeted. A leckék tetején a „📝 Jegyzet” gombbal írhatsz – vagy illessz be szöveget ide mellé.') + '</p>') + '</section>' +
+      '<section class="card pad"><h2>' + S.t('📋 Beillesztett szöveg') + '</h2><textarea id="jk-text" rows="9" placeholder="Pl.:\nKlorofill: a levelek zöld színanyaga.\nA honfoglalás 895 körül történt.\nA Naprendszer kőzetbolygói: Merkúr, Vénusz, Föld és Mars."></textarea>' +
+      '<p class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn sm" id="jk-ex">' + S.t('💡 Példaszöveg') + '</button></p></section></div>' +
+      '<details class="card pad jk-help"><summary>' + S.t('❓ Milyen jegyzetből lesz jó kártya?') + '</summary><ul>' +
+      '<li><b>' + S.t('Fogalom: magyarázat') + '</b> ' + S.t('– „Klorofill: a levelek zöld színanyaga”, „Erő = tömeg · gyorsulás”, „Hasonlat – két dolog összevetése”.') + '</li>' +
+      '<li><b>' + S.t('„X az, ami…”') + '</b> ' + S.t('– „A fotoszintézis az a folyamat, amelyben…”, „…-nak nevezzük”.') + '</li>' +
+      '<li><b>' + S.t('Felsorolás') + '</b> ' + S.t('– egy sor kettősponttal a végén, alatta pontokba szedve (- vagy 1.), vagy „X: a, b és c”.') + '</li>' +
+      '<li><b>' + S.t('Évszám, szám') + '</b> ' + S.t('– a mondatból kitöltős kártya lesz: „A honfoglalás _____ körül történt.”') + '</li>' +
+      '<li><b>' + S.t('**Kiemelés**') + '</b> ' + S.t('– a két csillag közé tett szót kell majd kitalálni.') + '</li></ul></details>' +
+      '<p class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><label class="jk-rev"><input type="checkbox" id="jk-rev"' + (uni() ? ' checked' : '') + '> ' + S.t('🔁 Fordított kártyák is (meghatározásból a fogalom)') + '</label>' +
+      '<button type="button" class="btn primary jk-go" id="jk-go">' + S.t('✨ Kártyák készítése') + '</button></p><p id="jk-msg" class="muted" role="status"></p>' +
+      (decks().length ? '<p class="muted">' + S.t('A kész paklijaid a') + ' <a href="#/sajat">' + S.t('✏️ Saját kérdések') + '</a> ' + S.t('oldalon vannak.') + '</p>' : '');
     var ta = main.querySelector('#jk-text');
     main.querySelector('#jk-ex').addEventListener('click', function () { ta.value = EXAMPLE; ta.focus(); });
     var rs = main.querySelector('#jk-resume'); if (rs) rs.addEventListener('click', function () { review(main, draft()); });
@@ -253,7 +253,7 @@
       var txt = parts.join('\n\n');
       if (!trim(txt)) { main.querySelector('#jk-msg').textContent = 'Írj be vagy válassz ki legalább egy jegyzetet!'; return; }
       var cards = S.jkParse(txt, { reverse: main.querySelector('#jk-rev').checked });
-      if (!cards.length) { main.querySelector('#jk-msg').innerHTML = '🤔 Ebből a szövegből nem találtam kártyát. Próbáld „Fogalom: magyarázat” formában, vagy tegyél **csillagok** közé fontos szavakat. Kézzel is hozzáadhatsz kártyát: <button type="button" class="btn sm" id="jk-empty">➕ Üres pakli</button>'; main.querySelector('#jk-empty').addEventListener('click', function () { var d = { title: 'Jegyzetkártyák', cards: [] }; saveDraft(d); review(main, d); }); return; }
+      if (!cards.length) { main.querySelector('#jk-msg').innerHTML = '🤔 Ebből a szövegből nem találtam kártyát. Próbáld „Fogalom: magyarázat” formában, vagy tegyél **csillagok** közé fontos szavakat. Kézzel is hozzáadhatsz kártyát: <button type="button" class="btn sm" id="jk-empty">' + S.t('➕ Üres pakli') + '</button>'; main.querySelector('#jk-empty').addEventListener('click', function () { var d = { title: 'Jegyzetkártyák', cards: [] }; saveDraft(d); review(main, d); }); return; }
       var first = nk.filter(function (k) { return main.querySelector('.jk-note input[value="' + k.replace(/"/g, '\\"') + '"]:checked'); })[0];
       var d = { title: (first && notes[first].title ? notes[first].title + ' – ' : '') + 'jegyzetkártyák', cards: cards };
       saveDraft(d); review(main, d);
@@ -265,21 +265,21 @@
     var cards = d.cards;
     var ready = cards.filter(function (c) { return S.jkToItem(c); }).length;
     var counts = {}; cards.forEach(function (c) { counts[c.type] = (counts[c.type] || 0) + 1; });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/jegyzetkartya">Jegyzetből kártya</a><span>›</span><span>Átnézés</span></nav>' +
-      '<h1>👀 Nézd át a kártyákat</h1><p class="lead">' + cards.length + ' javaslat. Javítsd ki, ami nem jó, töröld, ami felesleges. A <b>rossz válaszok</b> a teszthez kellenek (a „|” jel választja el őket).</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/jegyzetkartya">' + S.t('Jegyzetből kártya') + '</a><span>›</span><span>' + S.t('Átnézés') + '</span></nav>' +
+      '<h1>' + S.t('👀 Nézd át a kártyákat') + '</h1><p class="lead">' + cards.length + ' javaslat. Javítsd ki, ami nem jó, töröld, ami felesleges. A <b>' + S.t('rossz válaszok') + '</b> ' + S.t('a teszthez kellenek (a „|” jel választja el őket).') + '</p>' +
       '<div class="chips">' + Object.keys(TYPES).filter(function (t) { return counts[t]; }).map(function (t) { return '<span class="chip">' + TYPES[t][0] + ' ' + TYPES[t][1] + ': ' + counts[t] + '</span>'; }).join('') + '</div>' +
       '<div class="jk-list">' + cards.map(function (c, i) {
         var ok = !!S.jkToItem(c), ty = TYPES[c.type] || TYPES.def;
         return '<div class="card pad jk-card' + (ok ? '' : ' warn') + '" data-i="' + i + '"><div class="jk-chead"><span class="jk-badge">' + ty[0] + ' ' + ty[1] + '</span><span class="muted">' + (i + 1) + '.</span>' +
-          '<button type="button" class="btn sm jk-del" data-del="' + i + '" aria-label="Kártya törlése">🗑 Törlés</button></div>' +
-          '<label class="jk-f"><span>Kérdés (eleje)</span><textarea rows="2" data-f="q">' + esc(c.q) + '</textarea></label>' +
-          '<label class="jk-f"><span>✓ Helyes válasz (hátoldal)</span><textarea rows="2" data-f="a">' + esc(c.a) + '</textarea></label>' +
-          '<label class="jk-f"><span>✗ Rossz válaszok</span><input data-f="wrong" value="' + esc((c.wrong || []).join(' | ')) + '" placeholder="rossz 1 | rossz 2 | rossz 3"></label>' +
-          (ok ? '' : '<p class="jk-warnmsg">⚠️ Írj legalább egy rossz választ, különben ez a kártya nem kerül a paklibba.</p>') + '</div>';
+          '<button type="button" class="btn sm jk-del" data-del="' + i + '" aria-label="' + S.esc(S.t('Kártya törlése')) + '">' + S.t('🗑 Törlés') + '</button></div>' +
+          '<label class="jk-f"><span>' + S.t('Kérdés (eleje)') + '</span><textarea rows="2" data-f="q">' + esc(c.q) + '</textarea></label>' +
+          '<label class="jk-f"><span>' + S.t('✓ Helyes válasz (hátoldal)') + '</span><textarea rows="2" data-f="a">' + esc(c.a) + '</textarea></label>' +
+          '<label class="jk-f"><span>' + S.t('✗ Rossz válaszok') + '</span><input data-f="wrong" value="' + esc((c.wrong || []).join(' | ')) + '" placeholder="' + S.esc(S.t('rossz 1 | rossz 2 | rossz 3')) + '"></label>' +
+          (ok ? '' : '<p class="jk-warnmsg">' + S.t('⚠️ Írj legalább egy rossz választ, különben ez a kártya nem kerül a paklibba.') + '</p>') + '</div>';
       }).join('') + '</div>' +
-      '<p><button type="button" class="btn" id="jk-add">➕ Saját kártya hozzáadása</button></p>' +
+      '<p><button type="button" class="btn" id="jk-add">' + S.t('➕ Saját kártya hozzáadása') + '</button></p>' +
       '<div class="card pad jk-save"><label class="jk-f"><span>A pakli neve</span><input id="jk-title" value="' + esc(d.title || 'Jegyzetkártyák') + '"></label>' +
-      '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="jk-save">💾 Mentés saját pakliba (' + ready + ' kártya)</button><button type="button" class="btn" id="jk-back">← Vissza a szöveghez</button></p></div>';
+      '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="jk-save">💾 Mentés saját pakliba (' + ready + ' kártya)</button><button type="button" class="btn" id="jk-back">' + S.t('← Vissza a szöveghez') + '</button></p></div>';
     function sync() {
       main.querySelectorAll('.jk-card').forEach(function (el) {
         var c = cards[+el.dataset.i];
@@ -305,10 +305,10 @@
   }
 
   function saved(main, deck, skipped) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/jegyzetkartya">Jegyzetből kártya</a><span>›</span><span>Kész</span></nav>' +
-      '<div class="card pad jk-done"><div class="jk-big">🎉</div><h1>Elkészült a paklid!</h1><p class="lead"><b>' + esc(deck.title) + '</b> – ' + deck.items.length + ' kártya' + (skipped ? ' (' + skipped + ' kártya rossz válasz nélkül kimaradt)' : '') + '.</p>' +
-      '<p class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn primary" href="#/jegyzetkartya/tanul/' + esc(deck.id) + '">🃏 Tanulás kártyákkal</a><a class="btn" href="#/sajat/' + esc(deck.id) + '">▶ Teszt és szerkesztés</a><a class="btn" href="#/jegyzetkartya">➕ Új pakli</a></p>' +
-      '<p class="muted">Kártya módban a „Nem tudtam” gombra a kártya bekerül az <a href="#/ismetles">🔁 okos ismétlésbe</a>, és a program a megfelelő napon újra elődobja.</p></div>';
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/jegyzetkartya">' + S.t('Jegyzetből kártya') + '</a><span>›</span><span>' + S.t('Kész') + '</span></nav>' +
+      '<div class="card pad jk-done"><div class="jk-big">🎉</div><h1>' + S.t('Elkészült a paklid!') + '</h1><p class="lead"><b>' + esc(deck.title) + '</b> – ' + deck.items.length + ' kártya' + (skipped ? ' (' + skipped + ' kártya rossz válasz nélkül kimaradt)' : '') + '.</p>' +
+      '<p class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn primary" href="#/jegyzetkartya/tanul/' + esc(deck.id) + '">' + S.t('🃏 Tanulás kártyákkal') + '</a><a class="btn" href="#/sajat/' + esc(deck.id) + '">' + S.t('▶ Teszt és szerkesztés') + '</a><a class="btn" href="#/jegyzetkartya">' + S.t('➕ Új pakli') + '</a></p>' +
+      '<p class="muted">' + S.t('Kártya módban a „Nem tudtam” gombra a kártya bekerül az') + ' <a href="#/ismetles">' + S.t('🔁 okos ismétlésbe') + '</a>' + S.t(', és a program a megfelelő napon újra elődobja.') + '</p></div>';
     return true;
   }
 
@@ -318,17 +318,17 @@
     var meta = { label: '🪄 ' + deck.title, href: '#/sajat/' + deck.id };
     function paint() {
       if (pos >= order.length) {
-        main.innerHTML = '<div class="card pad jk-done"><div class="jk-big">' + (miss ? '💪' : '🏆') + '</div><h2>Végére értél!</h2><p class="lead">✅ ' + know + ' tudtam · 🔁 ' + miss + ' ismétlésre vár</p>' +
-          '<p class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn primary" id="jk-again">🔁 Újra</button><a class="btn" href="#/sajat/' + esc(deck.id) + '">▶ Teszt</a>' + (miss ? '<a class="btn" href="#/ismetles">🔁 Okos ismétlés</a>' : '') + '</p></div>';
+        main.innerHTML = '<div class="card pad jk-done"><div class="jk-big">' + (miss ? '💪' : '🏆') + '</div><h2>' + S.t('Végére értél!') + '</h2><p class="lead">✅ ' + know + ' tudtam · 🔁 ' + miss + ' ismétlésre vár</p>' +
+          '<p class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn primary" id="jk-again">' + S.t('🔁 Újra') + '</button><a class="btn" href="#/sajat/' + esc(deck.id) + '">' + S.t('▶ Teszt') + '</a>' + (miss ? '<a class="btn" href="#/ismetles">' + S.t('🔁 Okos ismétlés') + '</a>' : '') + '</p></div>';
         main.querySelector('#jk-again').addEventListener('click', function () { learn(main, deck); });
         return;
       }
       var x = order[pos], q = x.q;
-      main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/sajat/' + esc(deck.id) + '">' + esc(deck.title) + '</a><span>›</span><span>Kártyák</span></nav>' +
+      main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/sajat/' + esc(deck.id) + '">' + esc(deck.title) + '</a><span>›</span><span>' + S.t('Kártyák') + '</span></nav>' +
         '<div class="jk-prog"><i style="width:' + Math.round(pos / order.length * 100) + '%"></i></div><p class="muted">' + (pos + 1) + ' / ' + order.length + ' · koppints a kártyára a megfordításhoz</p>' +
         '<button type="button" class="card jk-flash' + (flipped ? ' back' : '') + '" id="jk-flip">' + (flipped ? '<b>' + S.inline(q.options[q.answer]) + '</b>' + (q.explain ? '<small>' + esc(q.explain) + '</small>' : '') : '<span>' + S.inline(q.q) + '</span>') + '</button>' +
-        (flipped ? '<p class="row jk-judge"><button type="button" class="btn jk-no" id="jk-no">🔁 Nem tudtam</button><button type="button" class="btn primary" id="jk-yes">✅ Tudtam</button></p>'
-          : '<p class="row jk-judge"><button type="button" class="btn primary" id="jk-show">👀 Megfordítom</button></p>');
+        (flipped ? '<p class="row jk-judge"><button type="button" class="btn jk-no" id="jk-no">' + S.t('🔁 Nem tudtam') + '</button><button type="button" class="btn primary" id="jk-yes">' + S.t('✅ Tudtam') + '</button></p>'
+          : '<p class="row jk-judge"><button type="button" class="btn primary" id="jk-show">' + S.t('👀 Megfordítom') + '</button></p>');
       main.querySelector('#jk-flip').addEventListener('click', function () { flipped = !flipped; paint(); });
       var sh = main.querySelector('#jk-show'); if (sh) sh.addEventListener('click', function () { flipped = true; paint(); });
       function judge(ok) {

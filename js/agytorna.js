@@ -27,7 +27,7 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function dayNo(k) { var p = k.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
-  var HONAP = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+  var HONAP = [S.t('január'), S.t('február'), S.t('március'), S.t('április'), S.t('május'), S.t('június'), S.t('július'), 'augusztus', 'szeptember', S.t('október'), 'november', 'december'];
   function niceDate(k) { var p = k.split('-'); return p[0] + '. ' + HONAP[+p[1] - 1] + ' ' + (+p[2]) + '.'; }
   function fmtT(ms) { var s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m + ':' + pad2(s % 60); }
   function fmtN(n) { var s = String(Math.round(n)); return s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : s; }
@@ -42,15 +42,15 @@
     if (!('speechSynthesis' in window)) return;
     try {
       speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(t); u.lang = 'hu-HU'; u.rate = (S.store.get('settings', {}).rate) || 0.95;
-      var v = speechSynthesis.getVoices().filter(function (x) { return /^hu/i.test(x.lang); })[0]; if (v) u.voice = v;
+      var u = new SpeechSynthesisUtterance(t); u.lang = S.speechLang || 'hu-HU'; u.rate = (S.store.get('settings', {}).rate) || 0.95;
+      var v = speechSynthesis.getVoices().filter(function (x) { return (S.lang === 'en' ? /^en/i : /^hu/i).test(x.lang); })[0]; if (v) u.voice = v;
       speechSynthesis.speak(u);
     } catch (e) { /* nincs hang */ }
   }
-  function ttsBtn(id) { return ('speechSynthesis' in window) ? '<button type="button" class="btn sm ag-tts" id="' + id + '" title="Felolvasás">🔊 Felolvasás</button>' : ''; }
+  function ttsBtn(id) { return ('speechSynthesis' in window) ? '<button type="button" class="btn sm ag-tts" id="' + id + S.t('" title="Felolvasás">🔊 Felolvasás</button>') : ''; }
 
-  var SZINT = [['kicsi', '🧸 Kicsiknek'], ['konnyu', '🙂 Könnyű'], ['kozepes', '🤔 Közepes'], ['nehez', '🔥 Nehéz']];
-  var SZNEV = { kicsi: 'kicsiknek', konnyu: 'könnyű', kozepes: 'közepes', nehez: 'nehéz' };
+  var SZINT = [['kicsi', S.t('🧸 Kicsiknek')], ['konnyu', S.t('🙂 Könnyű')], ['kozepes', S.t('🤔 Közepes')], ['nehez', S.t('🔥 Nehéz')]];
+  var SZNEV = { kicsi: 'kicsiknek', konnyu: S.t('könnyű'), kozepes: S.t('közepes'), nehez: S.t('nehéz') };
   function getSz(p) {
     var s = p && p.szint;
     if (SZNEV[s]) { S.store.set('agytorna.szint', s); return s; }
@@ -76,40 +76,40 @@
     d.rek[key] = r; d.pont += p; d.db++;
     if (o.daily && p > 0) d.napi[t] = Math.max(d.napi[t] || 0, p);
     S.store.set('agytorna', d);
-    if (S.classEvent && p > 0) S.classEvent({ type: 'agytorna', gid: 'agytorna', tid: key, sn: '🧩 Agytorna', tn: o.cim, score: p, correct: o.correct, total: o.total, ms: o.ms,
-      label: '🧩 ' + o.cim + ' – ' + p + ' pont', href: '#/agytorna/' + (o.daily ? 'napi' : o.game), mode: o.daily ? 'napi' : null });
+    if (S.classEvent && p > 0) S.classEvent({ type: 'agytorna', gid: 'agytorna', tid: key, sn: S.t('🧩 Agytorna'), tn: o.cim, score: p, correct: o.correct, total: o.total, ms: o.ms,
+      label: '🧩 ' + o.cim + ' – ' + p + S.t(' pont'), href: '#/agytorna/' + (o.daily ? 'napi' : o.game), mode: o.daily ? 'napi' : null });
     return { p: p, bonus: bonus, rec: rec && prev > 0, first: !prev, prev: prev, streak: o.daily ? streak(d) : 0 };
   }
   function resultCard(res, lines) {
-    return '<div class="card pad ag-result" role="status"><div class="ag-big">' + (res.p > 0 ? '+' + fmtN(res.p) + ' pont' : 'Most nem lett pont') + '</div>' +
-      (res.bonus ? '<p>📅 Napi bónusz: +' + fmtN(res.bonus) + ' pont' + (res.streak > 1 ? ' · 🔥 ' + res.streak + ' napos sorozat' : '') + '</p>' : '') +
-      (res.rec ? '<p class="ag-rec">🏆 Új rekord! (előző: ' + fmtN(res.prev) + ')</p>' : (res.prev && res.p > 0 ? '<p class="muted">Rekordod: ' + fmtN(Math.max(res.prev, res.p)) + ' pont</p>' : '')) +
+    return '<div class="card pad ag-result" role="status"><div class="ag-big">' + (res.p > 0 ? '+' + fmtN(res.p) + S.t(' pont') : S.t('Most nem lett pont')) + '</div>' +
+      (res.bonus ? S.t('<p>📅 Napi bónusz: +') + fmtN(res.bonus) + S.t(' pont') + (res.streak > 1 ? ' · 🔥 ' + res.streak + S.t(' napos sorozat') : '') + '</p>' : '') +
+      (res.rec ? S.t('<p class="ag-rec">🏆 Új rekord! (előző: ') + fmtN(res.prev) + ')</p>' : (res.prev && res.p > 0 ? S.t('<p class="muted">Rekordod: ') + fmtN(Math.max(res.prev, res.p)) + S.t(' pont</p>') : '')) +
       (lines || '') + '</div>';
   }
 
   /* ================= keret: morzsamenü, cím, szintválasztó ================= */
   var GAMES = {
-    sudoku: { ic: '🔢', cim: 'Sudoku', lead: 'Töltsd ki a rácsot úgy, hogy minden sorban, oszlopban és vastagon keretezett dobozban minden szám pontosan egyszer szerepeljen.', kids: 'Minden sorban, oszlopban és dobozban minden szám egyszer legyen!' },
-    minta: { ic: '🔮', cim: 'Mintázatfelismerés', lead: 'Számsorozatok és alakzatsorozatok: fedezd fel a szabályt, és találd ki, mi jön ezután!', kids: 'Mi jön ezután? Figyeld a sort!' },
-    memoria: { ic: '🃏', cim: 'Memória', lead: 'Párkereső kártyák témákkal (vegyjelek, fővárosok, szavak, szorzás) és számsor-memória.', kids: 'Keresd meg a párokat! Jegyezd meg, hol vannak a képek.' },
-    ter: { ic: '🧊', cim: 'Téri látás', lead: 'Kockahálók összehajtása fejben és elforgatott alakzatok felismerése (a tükörkép nem ér!).', kids: 'Hajtogasd össze fejben a kockát, és forgasd az alakzatokat!' },
-    logika: { ic: '🏘️', cim: 'Ki hol lakik?', lead: 'Egyszerűsített Einstein-rejtvény: a feltételekből derítsd ki, melyik házban ki lakik, és mi tartozik hozzá.', kids: 'Olvasd el a nyomokat, és találd ki, ki melyik házban lakik!' }
+    sudoku: { ic: '🔢', cim: 'Sudoku', lead: S.t('Töltsd ki a rácsot úgy, hogy minden sorban, oszlopban és vastagon keretezett dobozban minden szám pontosan egyszer szerepeljen.'), kids: S.t('Minden sorban, oszlopban és dobozban minden szám egyszer legyen!') },
+    minta: { ic: '🔮', cim: S.t('Mintázatfelismerés'), lead: S.t('Számsorozatok és alakzatsorozatok: fedezd fel a szabályt, és találd ki, mi jön ezután!'), kids: S.t('Mi jön ezután? Figyeld a sort!') },
+    memoria: { ic: '🃏', cim: S.t('Memória'), lead: S.t('Párkereső kártyák témákkal (vegyjelek, fővárosok, szavak, szorzás) és számsor-memória.'), kids: S.t('Keresd meg a párokat! Jegyezd meg, hol vannak a képek.') },
+    ter: { ic: '🧊', cim: S.t('Téri látás'), lead: S.t('Kockahálók összehajtása fejben és elforgatott alakzatok felismerése (a tükörkép nem ér!).'), kids: S.t('Hajtogasd össze fejben a kockát, és forgasd az alakzatokat!') },
+    logika: { ic: '🏘️', cim: S.t('Ki hol lakik?'), lead: S.t('Egyszerűsített Einstein-rejtvény: a feltételekből derítsd ki, melyik házban ki lakik, és mi tartozik hozzá.'), kids: S.t('Olvasd el a nyomokat, és találd ki, ki melyik házban lakik!') }
   };
-  function crumbs(last) { return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + (last ? '<a href="#/agytorna">Agytorna</a><span>›</span><span>' + esc(last) + '</span>' : '<span>Agytorna</span>') + '</nav>'; }
+  function crumbs(last) { return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + (last ? S.t('<a href="#/agytorna">Agytorna</a><span>›</span><span>') + esc(last) + '</span>' : S.t('<span>Agytorna</span>')) + '</nav>'; }
   function qs(p) { var k = Object.keys(p).filter(function (x) { return p[x] != null && p[x] !== ''; }); return k.length ? '?' + k.map(function (x) { return x + '=' + encodeURIComponent(p[x]); }).join('&') : ''; }
   function frame(main, g, o, ctl) {
     var G = GAMES[g];
-    main.innerHTML = crumbs(o.daily ? 'Napi feladvány' : G.cim) + '<h1>' + G.ic + ' ' + G.cim + (o.daily ? ' <small class="muted">– napi feladvány</small>' : '') + '</h1>' +
-      (o.daily ? '<p class="ag-daily">📅 ' + niceDate(o.date) + ' – ma mindenki ugyanezt a feladványt kapja (nehézség: ' + SZNEV[o.szint] + '). Az első teljesítésért +50% bónusz jár.</p>'
+    main.innerHTML = crumbs(o.daily ? S.t('Napi feladvány') : G.cim) + '<h1>' + G.ic + ' ' + G.cim + (o.daily ? S.t(' <small class="muted">– napi feladvány</small>') : '') + '</h1>' +
+      (o.daily ? '<p class="ag-daily">📅 ' + niceDate(o.date) + S.t(' – ma mindenki ugyanezt a feladványt kapja (nehézség: ') + SZNEV[o.szint] + S.t('). Az első teljesítésért +50% bónusz jár.</p>')
         : '<p class="lead">' + (o.szint === 'kicsi' ? G.kids : G.lead) + '</p>' +
-          '<div class="row ag-szint" role="group" aria-label="Nehézség">' + SZINT.map(function (s) {
+          S.t('<div class="row ag-szint" role="group" aria-label="Nehézség">') + SZINT.map(function (s) {
             var pp = {}; Object.keys(o.p || {}).forEach(function (k) { pp[k] = o.p[k]; }); pp.szint = s[0]; delete pp.seed;
             return '<a class="chip' + (s[0] === o.szint ? ' on' : '') + '" href="#/agytorna/' + g + qs(pp) + '">' + s[1] + '</a>';
           }).join('') + '</div>') +
       (ctl || '') + '<div class="ag-stage" id="ag-stage"></div>';
     return main.querySelector('#ag-stage');
   }
-  function againBtns(id) { return '<p class="row ag-again"><button type="button" class="btn primary" id="' + id + '">🔁 Új feladvány</button><a class="btn" href="#/agytorna">🧩 Másik játék</a></p>'; }
+  function againBtns(id) { return '<p class="row ag-again"><button type="button" class="btn primary" id="' + id + S.t('">🔁 Új feladvány</button><a class="btn" href="#/agytorna">🧩 Másik játék</a></p>'); }
   function bindAgain(st, id, fn) { var b = st.querySelector('#' + id); if (b) b.addEventListener('click', fn); }
 
   /* =====================================================================
@@ -168,7 +168,7 @@
   function gameSudoku(main, o) {
     var n = +(o.p.meret || (o.daily ? o.meret : 0)) || (o.szint === 'kicsi' ? 4 : o.szint === 'konnyu' ? 6 : 9);
     if (!BOX[n]) n = 9;
-    var ctl = o.daily ? '' : '<div class="row ag-ctl"><span class="muted">Méret:</span>' + [4, 6, 9].map(function (m) {
+    var ctl = o.daily ? '' : S.t('<div class="row ag-ctl"><span class="muted">Méret:</span>') + [4, 6, 9].map(function (m) {
       var pp = { szint: o.szint, meret: m }; return '<a class="chip' + (m === n ? ' on' : '') + '" href="#/agytorna/sudoku' + qs(pp) + '">' + m + '×' + m + '</a>';
     }).join('') + '</div>';
     var st = frame(main, 'sudoku', o, ctl);
@@ -177,16 +177,16 @@
     var cellsHtml = '';
     for (var i = 0; i < n * n; i++) {
       var r = (i / n) | 0, c = i % n, cls = 'ag-cell' + (P.puzzle[i] ? ' given' : '') + ((c + 1) % b[1] === 0 && c < n - 1 ? ' br' : '') + ((r + 1) % b[0] === 0 && r < n - 1 ? ' bb' : '');
-      cellsHtml += '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="' + (r + 1) + '. sor, ' + (c + 1) + '. oszlop"></button>';
+      cellsHtml += '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="' + (r + 1) + '. sor, ' + (c + 1) + S.t('. oszlop"></button>');
     }
     st.innerHTML = '<div class="ag-sudwrap"><div class="ag-sud ag-s' + n + '" style="grid-template-columns:repeat(' + n + ',1fr)" role="grid">' + cellsHtml + '</div>' +
       '<div class="ag-sudside"><div class="ag-stat"><span>⏱ <b id="ag-time">0:00</b></span><span>💡 <b id="ag-hints">0</b></span><span id="ag-mw"' + (G.check ? '' : ' hidden') + '>❌ <b id="ag-mis">0</b></span></div>' +
       '<div class="ag-pad ag-pad' + n + '">' + range(n).map(function (d) { return '<button type="button" class="btn ag-num" data-d="' + (d + 1) + '">' + (d + 1) + '</button>'; }).join('') + '</div>' +
-      '<div class="row ag-tools"><button type="button" class="btn" id="ag-notes" aria-pressed="false">✏️ Jegyzet</button><button type="button" class="btn" id="ag-del">⌫ Törlés</button><button type="button" class="btn" id="ag-hint">💡 Tipp</button></div>' +
-      '<label class="ag-chk"><input type="checkbox" id="ag-check"' + (G.check ? ' checked' : '') + '> Hibák azonnali jelölése</label>' +
-      '<p class="muted ag-help">' + (o.szint === 'kicsi' ? 'Koppints egy üres mezőre, aztán egy számra.' : 'Billentyűzet: nyilak, számok, Törlés/Backspace, „J” = jegyzet mód. Jegyzet módban kis segédszámokat írhatsz a mezőbe.') + '</p>' +
-      '<p class="muted ag-help">' + P.givens + ' megadott szám · egyetlen megoldás</p></div></div><div id="ag-res"></div>' +
-      (uni() ? '<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>A generátor előbb véletlen visszalépéses kereséssel kitölt egy teljes rácsot, majd véletlen sorrendben számokat töröl, és minden törlés után megszámolja a megoldásokat (legfeljebb kettőig): ha a megoldás már nem egyértelmű, a számot visszateszi. A sudoku kényszerkielégítési (CSP) feladat, és pontos lefedési (exact cover) problémaként is felírható. 9×9-es rácsnál bizonyítottan legalább 17 megadott szám kell az egyértelmű megoldáshoz (McGuire és társai, 2012, teljes számítógépes kereséssel).</p></details>' : '');
+      S.t('<div class="row ag-tools"><button type="button" class="btn" id="ag-notes" aria-pressed="false">✏️ Jegyzet</button><button type="button" class="btn" id="ag-del">⌫ Törlés</button><button type="button" class="btn" id="ag-hint">💡 Tipp</button></div>') +
+      '<label class="ag-chk"><input type="checkbox" id="ag-check"' + (G.check ? ' checked' : '') + S.t('> Hibák azonnali jelölése</label>') +
+      '<p class="muted ag-help">' + (o.szint === 'kicsi' ? S.t('Koppints egy üres mezőre, aztán egy számra.') : S.t('Billentyűzet: nyilak, számok, Törlés/Backspace, „J” = jegyzet mód. Jegyzet módban kis segédszámokat írhatsz a mezőbe.')) + '</p>' +
+      '<p class="muted ag-help">' + P.givens + S.t(' megadott szám · egyetlen megoldás</p></div></div><div id="ag-res"></div>') +
+      (uni() ? S.t('<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>A generátor előbb véletlen visszalépéses kereséssel kitölt egy teljes rácsot, majd véletlen sorrendben számokat töröl, és minden törlés után megszámolja a megoldásokat (legfeljebb kettőig): ha a megoldás már nem egyértelmű, a számot visszateszi. A sudoku kényszerkielégítési (CSP) feladat, és pontos lefedési (exact cover) problémaként is felírható. 9×9-es rácsnál bizonyítottan legalább 17 megadott szám kell az egyértelmű megoldáshoz (McGuire és társai, 2012, teljes számítógépes kereséssel).</p></details>') : '');
     var grid = st.querySelector('.ag-sud'), cells = grid.querySelectorAll('.ag-cell');
     var nc = n === 4 ? 2 : 3;
     function peers(i, j) { var r1 = (i / n) | 0, c1 = i % n, r2 = (j / n) | 0, c2 = j % n; return r1 === r2 || c1 === c2 || boxIdx(n, r1, c1) === boxIdx(n, r2, c2); }
@@ -229,9 +229,9 @@
       var raw = base * (1 + 0.5 * Math.max(0, 1 - ms / 1000 / SUD_PAR[n])) - G.hints * base * 0.15 - G.mistakes * base * 0.05;
       var res = finish({ game: 'sudoku', sub: n + '-' + o.szint, cim: 'Sudoku ' + n + '×' + n + ' (' + SZNEV[o.szint] + ')', pont: pts(Math.max(raw, base * 0.1)), correct: 1, total: 1, ms: ms, daily: o.daily });
       grid.classList.add('won');
-      st.querySelector('#ag-res').innerHTML = resultCard(res, '<p>🎉 Kész! Idő: <b>' + fmtT(ms) + '</b> · tippek: ' + G.hints + (G.check ? ' · hibák: ' + G.mistakes : '') + '</p>' + againBtns('ag-again'));
+      st.querySelector('#ag-res').innerHTML = resultCard(res, S.t('<p>🎉 Kész! Idő: <b>') + fmtT(ms) + S.t('</b> · tippek: ') + G.hints + (G.check ? S.t(' · hibák: ') + G.mistakes : '') + '</p>' + againBtns('ag-again'));
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameSudoku(main, o); });
-      if (o.szint === 'kicsi') speak('Ügyes vagy! Kész a rejtvény!');
+      if (o.szint === 'kicsi') speak(S.t('Ügyes vagy! Kész a rejtvény!'));
     }
     grid.addEventListener('click', function (e) { var c = e.target.closest('.ag-cell'); if (!c) return; G.sel = +c.dataset.i; draw(); });
     st.querySelector('.ag-pad').addEventListener('click', function (e) { var bt = e.target.closest('.ag-num'); if (bt) setVal(+bt.dataset.d); });
@@ -285,18 +285,18 @@
     else if (szint === 'kozepes') types = ['ar', 'geo', 'diff', 'sq', 'alt', 'muladd'];
     else types = ['diff2', 'sq1', 'fib', 'altop', 'tri', 'cube', 'prime', 'geo', 'muladd'];
     var t = R.pick(types), a, d, q, s = [], rule, f = '', i;
-    if (t === 'ar1') { d = R.pick([1, 2, 2, 5, 10]); a = d === 10 ? 10 * R.int(0, 3) : d === 5 ? 5 * R.int(0, 4) : R.int(0, 10); for (i = 0; i <= len; i++) s.push(a + i * d); rule = 'Mindig ' + d + '-' + (d === 1 ? 'et' : d === 2 ? 't' : d === 5 ? 'öt' : 'et') + ' adunk hozzá (+' + d + ').'; f = 'aₙ = ' + a + ' + ' + d + '·(n − 1)'; }
-    else if (t === 'ar') { d = R.int(2, szint === 'konnyu' ? 9 : 19) * (R.f() < (szint === 'konnyu' ? 0.25 : 0.4) ? -1 : 1); a = d < 0 ? R.int(40, 120) : R.int(1, 30); for (i = 0; i <= len; i++) s.push(a + i * d); rule = 'Minden lépésben ' + sgn(d) + ' (számtani sorozat).'; f = 'aₙ = ' + a + (d < 0 ? ' − ' : ' + ') + Math.abs(d) + '·(n − 1)'; }
-    else if (t === 'geo2' || t === 'geo') { q = t === 'geo2' ? 2 : R.pick([2, 3, -2]); a = R.int(1, q === 3 ? 3 : 5); for (i = 0; i <= len; i++) s.push(a * Math.pow(q, i)); rule = 'Minden lépésben ×' + (q < 0 ? '(−' + (-q) + ')' : q) + ' (mértani sorozat).'; f = 'aₙ = ' + a + '·' + (q < 0 ? '(−' + (-q) + ')' : q) + 'ⁿ⁻¹'; }
-    else if (t === 'alt') { len = 7; var d1 = R.int(1, 6), d2 = R.int(1, 9) * (R.f() < 0.5 ? -1 : 1), b0; if (d1 === d2) d2 = d1 + 3; a = R.int(1, 20); b0 = R.int(20, 50); for (i = 0; i <= len; i++) s.push(i % 2 === 0 ? a + (i / 2) * d1 : b0 + ((i - 1) / 2) * d2); rule = 'Két sorozat váltakozik: az 1., 3., 5., … helyen ' + sgn(d1) + ', a 2., 4., 6., … helyen ' + sgn(d2) + ' a lépés.'; f = 'páratlan n: ' + a + ' + ' + d1 + '·(n − 1)/2;  páros n: ' + b0 + (d2 < 0 ? ' − ' : ' + ') + Math.abs(d2) + '·(n − 2)/2'; }
-    else if (t === 'diff' || t === 'diff2') { var k = t === 'diff' ? 1 : 2; d = R.int(1, 5); a = R.int(1, 20); s.push(a); for (i = 0; i < len; i++) s.push(s[i] + d + i * k); rule = 'A különbségek ' + (k === 1 ? 'egyesével' : 'kettesével') + ' nőnek: +' + d + ', +' + (d + k) + ', +' + (d + 2 * k) + ', …'; f = 'aₙ₊₁ − aₙ = ' + d + ' + ' + k + '·(n − 1)  (másodfokú képlet)'; }
-    else if (t === 'sq' || t === 'sq1') { var s0 = R.int(1, 6), c = t === 'sq1' ? R.pick([-1, 1, 2, 3]) : 0; for (i = 0; i <= len; i++) s.push((s0 + i) * (s0 + i) + c); rule = 'Négyzetszámok' + (c ? ', mindegyikhez ' + sgn(c) : '') + ': ' + s0 + '², ' + (s0 + 1) + '², ' + (s0 + 2) + '², …'; f = 'aₙ = (n + ' + (s0 - 1) + ')²' + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : ''); }
-    else if (t === 'fib') { a = R.int(1, 5); var b1 = R.int(a, a + 5); s = [a, b1]; for (i = 2; i <= len; i++) s.push(s[i - 1] + s[i - 2]); rule = 'Minden tag az előző kettő összege (Fibonacci-típusú sorozat).'; f = 'aₙ = aₙ₋₁ + aₙ₋₂'; }
-    else if (t === 'muladd') { var cc = R.pick([1, -1, 2, 3]); a = R.int(1, 4); s = [a]; for (i = 1; i <= len; i++) s.push(s[i - 1] * 2 + cc); rule = 'Minden lépésben ×2, majd ' + sgn(cc) + '.'; f = 'aₙ₊₁ = 2·aₙ ' + (cc < 0 ? '− ' : '+ ') + Math.abs(cc); }
-    else if (t === 'altop') { var ad = R.int(1, 5); a = R.int(1, 6); s = [a]; for (i = 1; i <= len; i++) s.push(i % 2 ? s[i - 1] * 2 : s[i - 1] + ad); rule = 'Váltakozva ×2 és +' + ad + '.'; f = 'aₙ₊₁ = 2·aₙ (páratlan n), aₙ + ' + ad + ' (páros n)'; }
-    else if (t === 'tri') { var t0 = R.int(1, 5); for (i = 0; i <= len; i++) { var m = t0 + i; s.push(m * (m + 1) / 2); } rule = 'Háromszögszámok: a különbségek ' + (t0 + 1) + ', ' + (t0 + 2) + ', ' + (t0 + 3) + ', … (egyesével nőnek).'; f = 'aₙ = m(m + 1)/2, ahol m = n + ' + (t0 - 1); }
-    else if (t === 'cube') { var c0 = R.int(1, 3); for (i = 0; i <= len; i++) s.push(Math.pow(c0 + i, 3)); rule = 'Köbszámok: ' + c0 + '³, ' + (c0 + 1) + '³, ' + (c0 + 2) + '³, …'; f = 'aₙ = (n + ' + (c0 - 1) + ')³'; }
-    else { var pr = R.int(2, 30); while (!isPrime(pr)) pr++; for (i = 0; i <= len; i++) { s.push(pr); pr++; while (!isPrime(pr)) pr++; } rule = 'Egymást követő prímszámok (csak 1-gyel és önmagukkal oszthatók).'; f = 'a prímszámok sorozata ' + s[0] + '-tól'; }
+    if (t === 'ar1') { d = R.pick([1, 2, 2, 5, 10]); a = d === 10 ? 10 * R.int(0, 3) : d === 5 ? 5 * R.int(0, 4) : R.int(0, 10); for (i = 0; i <= len; i++) s.push(a + i * d); rule = S.t('Mindig ') + d + '-' + (d === 1 ? 'et' : d === 2 ? 't' : d === 5 ? S.t('öt') : 'et') + S.t(' adunk hozzá (+') + d + ').'; f = 'aₙ = ' + a + ' + ' + d + '·(n − 1)'; }
+    else if (t === 'ar') { d = R.int(2, szint === 'konnyu' ? 9 : 19) * (R.f() < (szint === 'konnyu' ? 0.25 : 0.4) ? -1 : 1); a = d < 0 ? R.int(40, 120) : R.int(1, 30); for (i = 0; i <= len; i++) s.push(a + i * d); rule = S.t('Minden lépésben ') + sgn(d) + S.t(' (számtani sorozat).'); f = 'aₙ = ' + a + (d < 0 ? ' − ' : ' + ') + Math.abs(d) + '·(n − 1)'; }
+    else if (t === 'geo2' || t === 'geo') { q = t === 'geo2' ? 2 : R.pick([2, 3, -2]); a = R.int(1, q === 3 ? 3 : 5); for (i = 0; i <= len; i++) s.push(a * Math.pow(q, i)); rule = S.t('Minden lépésben ×') + (q < 0 ? '(−' + (-q) + ')' : q) + S.t(' (mértani sorozat).'); f = 'aₙ = ' + a + '·' + (q < 0 ? '(−' + (-q) + ')' : q) + 'ⁿ⁻¹'; }
+    else if (t === 'alt') { len = 7; var d1 = R.int(1, 6), d2 = R.int(1, 9) * (R.f() < 0.5 ? -1 : 1), b0; if (d1 === d2) d2 = d1 + 3; a = R.int(1, 20); b0 = R.int(20, 50); for (i = 0; i <= len; i++) s.push(i % 2 === 0 ? a + (i / 2) * d1 : b0 + ((i - 1) / 2) * d2); rule = S.t('Két sorozat váltakozik: az 1., 3., 5., … helyen ') + sgn(d1) + S.t(', a 2., 4., 6., … helyen ') + sgn(d2) + S.t(' a lépés.'); f = S.t('páratlan n: ') + a + ' + ' + d1 + S.t('·(n − 1)/2;  páros n: ') + b0 + (d2 < 0 ? ' − ' : ' + ') + Math.abs(d2) + '·(n − 2)/2'; }
+    else if (t === 'diff' || t === 'diff2') { var k = t === 'diff' ? 1 : 2; d = R.int(1, 5); a = R.int(1, 20); s.push(a); for (i = 0; i < len; i++) s.push(s[i] + d + i * k); rule = S.t('A különbségek ') + (k === 1 ? S.t('egyesével') : S.t('kettesével')) + S.t(' nőnek: +') + d + ', +' + (d + k) + ', +' + (d + 2 * k) + ', …'; f = 'aₙ₊₁ − aₙ = ' + d + ' + ' + k + S.t('·(n − 1)  (másodfokú képlet)'); }
+    else if (t === 'sq' || t === 'sq1') { var s0 = R.int(1, 6), c = t === 'sq1' ? R.pick([-1, 1, 2, 3]) : 0; for (i = 0; i <= len; i++) s.push((s0 + i) * (s0 + i) + c); rule = S.t('Négyzetszámok') + (c ? ', mindegyikhez ' + sgn(c) : '') + ': ' + s0 + '², ' + (s0 + 1) + '², ' + (s0 + 2) + '², …'; f = 'aₙ = (n + ' + (s0 - 1) + ')²' + (c ? (c < 0 ? ' − ' : ' + ') + Math.abs(c) : ''); }
+    else if (t === 'fib') { a = R.int(1, 5); var b1 = R.int(a, a + 5); s = [a, b1]; for (i = 2; i <= len; i++) s.push(s[i - 1] + s[i - 2]); rule = S.t('Minden tag az előző kettő összege (Fibonacci-típusú sorozat).'); f = 'aₙ = aₙ₋₁ + aₙ₋₂'; }
+    else if (t === 'muladd') { var cc = R.pick([1, -1, 2, 3]); a = R.int(1, 4); s = [a]; for (i = 1; i <= len; i++) s.push(s[i - 1] * 2 + cc); rule = S.t('Minden lépésben ×2, majd ') + sgn(cc) + '.'; f = 'aₙ₊₁ = 2·aₙ ' + (cc < 0 ? '− ' : '+ ') + Math.abs(cc); }
+    else if (t === 'altop') { var ad = R.int(1, 5); a = R.int(1, 6); s = [a]; for (i = 1; i <= len; i++) s.push(i % 2 ? s[i - 1] * 2 : s[i - 1] + ad); rule = S.t('Váltakozva ×2 és +') + ad + '.'; f = S.t('aₙ₊₁ = 2·aₙ (páratlan n), aₙ + ') + ad + S.t(' (páros n)'); }
+    else if (t === 'tri') { var t0 = R.int(1, 5); for (i = 0; i <= len; i++) { var m = t0 + i; s.push(m * (m + 1) / 2); } rule = S.t('Háromszögszámok: a különbségek ') + (t0 + 1) + ', ' + (t0 + 2) + ', ' + (t0 + 3) + S.t(', … (egyesével nőnek).'); f = S.t('aₙ = m(m + 1)/2, ahol m = n + ') + (t0 - 1); }
+    else if (t === 'cube') { var c0 = R.int(1, 3); for (i = 0; i <= len; i++) s.push(Math.pow(c0 + i, 3)); rule = S.t('Köbszámok: ') + c0 + '³, ' + (c0 + 1) + '³, ' + (c0 + 2) + '³, …'; f = 'aₙ = (n + ' + (c0 - 1) + ')³'; }
+    else { var pr = R.int(2, 30); while (!isPrime(pr)) pr++; for (i = 0; i <= len; i++) { s.push(pr); pr++; while (!isPrime(pr)) pr++; } rule = S.t('Egymást követő prímszámok (csak 1-gyel és önmagukkal oszthatók).'); f = S.t('a prímszámok sorozata ') + s[0] + S.t('-tól'); }
     var ans = s[len];
     return { kind: 'szam', seq: s.slice(0, len), ans: ans, rule: rule, f: f, t: t };
   }
@@ -309,8 +309,8 @@
   }
 
   var SH = ['kor', 'negyzet', 'haromszog', 'csillag', 'rombusz', 'hatszog'];
-  var SHN = { kor: 'kör', negyzet: 'négyzet', haromszog: 'háromszög', csillag: 'csillag', rombusz: 'rombusz', hatszog: 'hatszög', nyil: 'nyíl' };
-  var COL = [['#e5484d', 'piros'], ['#2f7de1', 'kék'], ['#2fa84f', 'zöld'], ['#f1a10a', 'sárga'], ['#8e4ec6', 'lila']];
+  var SHN = { kor: S.t('kör'), negyzet: S.t('négyzet'), haromszog: S.t('háromszög'), csillag: 'csillag', rombusz: 'rombusz', hatszog: S.t('hatszög'), nyil: S.t('nyíl') };
+  var COL = [['#e5484d', 'piros'], ['#2f7de1', S.t('kék')], ['#2fa84f', S.t('zöld')], ['#f1a10a', S.t('sárga')], ['#8e4ec6', 'lila']];
   function shapeSvg(it, big) {
     var c = COL[it.co][0], tr = it.sh === 'nyil' ? ' transform="rotate(' + it.rot + ' 30 26)"' : '', g;
     switch (it.sh) {
@@ -327,7 +327,7 @@
     return '<svg viewBox="0 0 60 64" class="ag-shape' + (big ? ' big' : '') + '" aria-hidden="true"><g fill="' + c + '"' + tr + '>' + g + '</g>' + dots + '</svg>';
   }
   function itKey(it) { return it.sh + '|' + it.co + '|' + (it.sh === 'nyil' ? ((it.rot % 360) + 360) % 360 : 0) + '|' + it.n; }
-  function itName(it) { return COL[it.co][1] + ' ' + SHN[it.sh] + (it.sh === 'nyil' ? ' (' + it.rot % 360 + '°)' : '') + (it.n ? ', ' + it.n + ' pötty' : ''); }
+  function itName(it) { return COL[it.co][1] + ' ' + SHN[it.sh] + (it.sh === 'nyil' ? ' (' + it.rot % 360 + '°)' : '') + (it.n ? ', ' + it.n + S.t(' pötty') : ''); }
   function shapeSeq(szint, R) {
     var show = 6, P = { sh: null, co: null, rot: null, n: null }, desc = [];
     function cyc(list) { return function (i) { return list[i % list.length]; }; }
@@ -339,25 +339,25 @@
       var seqI = pat.split('').map(function (ch) { return ch.charCodeAt(0) - 65; });
       P.sh = function (i) { return base[seqI[i % seqI.length]].sh; }; P.co = function (i) { return base[seqI[i % seqI.length]].co; };
       show = pat.length === 2 ? 6 : 6;
-      desc.push('A minta ismétlődik: ' + seqI.map(function (x) { return COL[base[x].co][1] + ' ' + SHN[base[x].sh]; }).join(', ') + ' – és újra elölről.');
+      desc.push(S.t('A minta ismétlődik: ') + seqI.map(function (x) { return COL[base[x].co][1] + ' ' + SHN[base[x].sh]; }).join(', ') + S.t(' – és újra elölről.'));
     } else {
       var pool = szint === 'konnyu' ? ['sh', 'rot', 'n', 'shco'] : szint === 'kozepes' ? ['rotco', 'shn', 'rotn', 'shco3'] : ['rotcon', 'shcon', 'rot45co'];
       kind = R.pick(pool);
       var useRot = /rot/.test(kind), step = kind === 'rot45co' ? 45 : (szint === 'nehez' ? R.pick([45, 90]) : 90), r0 = R.pick([0, 90, 180, 270]);
-      if (useRot) { P.sh = function () { return 'nyil'; }; P.rot = function (i) { return r0 + step * i; }; desc.push('A nyíl minden lépésben ' + step + '°-kal fordul el az óramutató járásával megegyezően.'); }
+      if (useRot) { P.sh = function () { return 'nyil'; }; P.rot = function (i) { return r0 + step * i; }; desc.push(S.t('A nyíl minden lépésben ') + step + S.t('°-kal fordul el az óramutató járásával megegyezően.')); }
       if (kind === 'sh' || kind === 'shco' || kind === 'shn' || kind === 'shco3' || kind === 'shcon') {
         var per = kind === 'sh' ? R.pick([2, 3]) : kind === 'shco3' ? 3 : 2, sl = shs.slice(0, per);
-        P.sh = cyc(sl); desc.push('Az alakzatok ismétlődnek: ' + nm(sl, function (x) { return SHN[x]; }) + '.');
+        P.sh = cyc(sl); desc.push(S.t('Az alakzatok ismétlődnek: ') + nm(sl, function (x) { return SHN[x]; }) + '.');
         if (kind === 'shco3' || kind === 'shco') show = 6;
       }
       if (/co/.test(kind)) {
         var cp = (kind === 'shco3') ? 2 : (kind === 'shco' ? 3 : R.pick([2, 3])), cl = cos.slice(0, cp);
         if (kind === 'shcon' || kind === 'rotcon' || kind === 'rot45co') cl = cos.slice(0, 3);
-        P.co = cyc(cl); desc.push('A színek ismétlődnek: ' + nm(cl, function (x) { return COL[x][1]; }) + '.');
+        P.co = cyc(cl); desc.push(S.t('A színek ismétlődnek: ') + nm(cl, function (x) { return COL[x][1]; }) + '.');
       }
       if (/n$/.test(kind) || kind === 'n') {
-        if (kind === 'shcon' || kind === 'rotcon') { var nl = R.pick([[1, 2], [1, 2, 3], [3, 1]]); P.n = cyc(nl); desc.push('A pöttyök száma ismétlődik: ' + nl.join(', ') + '.'); }
-        else { var n0 = R.int(0, 1); P.n = function (i) { return n0 + i; }; desc.push('A pöttyök száma minden lépésben eggyel nő.'); }
+        if (kind === 'shcon' || kind === 'rotcon') { var nl = R.pick([[1, 2], [1, 2, 3], [3, 1]]); P.n = cyc(nl); desc.push(S.t('A pöttyök száma ismétlődik: ') + nl.join(', ') + '.'); }
+        else { var n0 = R.int(0, 1); P.n = function (i) { return n0 + i; }; desc.push(S.t('A pöttyök száma minden lépésben eggyel nő.')); }
       }
       if (kind === 'n') { var fs = shs[0]; P.sh = function () { return fs; }; }
     }
@@ -380,7 +380,7 @@
 
   function gameMinta(main, o) {
     var mod = o.p.mod || 'vegyes';
-    var ctl = o.daily ? '' : '<div class="row ag-ctl"><span class="muted">Feladatok:</span>' + [['vegyes', 'Vegyes'], ['szam', 'Számsorozatok'], ['alak', 'Alakzatok']].map(function (m) {
+    var ctl = o.daily ? '' : S.t('<div class="row ag-ctl"><span class="muted">Feladatok:</span>') + [['vegyes', S.t('Vegyes')], ['szam', S.t('Számsorozatok')], ['alak', S.t('Alakzatok')]].map(function (m) {
       return '<a class="chip' + (m[0] === mod ? ' on' : '') + '" href="#/agytorna/minta' + qs({ szint: o.szint, mod: m[0] }) + '">' + m[1] + '</a>';
     }).join('') + '</div>';
     var st = frame(main, 'minta', o, ctl), R = rng(o.seed), N = o.szint === 'kicsi' ? 6 : 8;
@@ -394,20 +394,20 @@
     var G = { i: 0, ok: 0, score: 0, t0: Date.now(), qt: Date.now() };
     function show() {
       var q = Q[G.i];
-      var head = '<div class="ag-prog"><span>' + (G.i + 1) + '. feladat / ' + N + '</span><span>✅ ' + G.ok + '</span></div>';
+      var head = '<div class="ag-prog"><span>' + (G.i + 1) + S.t('. feladat / ') + N + '</span><span>✅ ' + G.ok + '</span></div>';
       var body;
       if (q.kind === 'szam') {
-        body = '<p class="ag-q">Mi jön ezután? ' + ttsBtn('ag-say') + '</p><div class="ag-seq">' + q.seq.map(function (x) { return '<span class="ag-term">' + fmtSigned(x) + '</span>'; }).join('') + '<span class="ag-term ag-qm">?</span></div>' +
+        body = S.t('<p class="ag-q">Mi jön ezután? ') + ttsBtn('ag-say') + '</p><div class="ag-seq">' + q.seq.map(function (x) { return '<span class="ag-term">' + fmtSigned(x) + '</span>'; }).join('') + '<span class="ag-term ag-qm">?</span></div>' +
           (q.opts ? '<div class="ag-opts">' + q.opts.map(function (x) { return '<button type="button" class="btn ag-opt" data-v="' + x + '">' + fmtSigned(x) + '</button>'; }).join('') + '</div>'
-            : '<form class="row ag-ans" id="ag-form"><input type="text" inputmode="numeric" autocomplete="off" id="ag-in" aria-label="A következő szám" placeholder="A következő szám"><button class="btn primary">Ellenőrzés</button></form>');
+            : S.t('<form class="row ag-ans" id="ag-form"><input type="text" inputmode="numeric" autocomplete="off" id="ag-in" aria-label="A következő szám" placeholder="A következő szám"><button class="btn primary">Ellenőrzés</button></form>'));
       } else {
-        body = '<p class="ag-q">Melyik jön a kérdőjel helyére? ' + ttsBtn('ag-say') + '</p><div class="ag-seq">' + q.seq.map(function (x) { return '<span class="ag-term ag-sh">' + shapeSvg(x) + '</span>'; }).join('') + '<span class="ag-term ag-qm ag-sh">?</span></div>' +
+        body = S.t('<p class="ag-q">Melyik jön a kérdőjel helyére? ') + ttsBtn('ag-say') + '</p><div class="ag-seq">' + q.seq.map(function (x) { return '<span class="ag-term ag-sh">' + shapeSvg(x) + '</span>'; }).join('') + '<span class="ag-term ag-qm ag-sh">?</span></div>' +
           '<div class="ag-opts">' + q.opts.map(function (x, j) { return '<button type="button" class="btn ag-opt ag-sopt" data-j="' + j + '" aria-label="' + esc(itName(x)) + '">' + shapeSvg(x, true) + '</button>'; }).join('') + '</div>';
       }
       st.innerHTML = '<div class="card pad ag-card">' + head + body + '<div id="ag-fb" class="ag-fb" aria-live="polite"></div></div>';
       G.qt = Date.now();
       var say = st.querySelector('#ag-say');
-      if (say) say.addEventListener('click', function () { speak(q.kind === 'szam' ? 'Mi jön ezután? ' + q.seq.join(', ') + ', és?' : 'Melyik alakzat jön a kérdőjel helyére? ' + q.seq.map(itName).join(', ') + '.'); });
+      if (say) say.addEventListener('click', function () { speak(q.kind === 'szam' ? S.t('Mi jön ezután? ') + q.seq.join(', ') + S.t(', és?') : S.t('Melyik alakzat jön a kérdőjel helyére? ') + q.seq.map(itName).join(', ') + '.'); });
       if (q.kind === 'szam' && !q.opts) {
         var inp = st.querySelector('#ag-in'); inp.focus();
         st.querySelector('#ag-form').addEventListener('submit', function (e) { e.preventDefault(); var v = parseFloat(String(inp.value).replace(/[−–]/g, '-').replace(/\s/g, '').replace(',', '.')); if (isNaN(v)) return; answer(v === q.ans, fmtSigned(q.ans)); });
@@ -431,17 +431,17 @@
       var f = st.querySelector('#ag-fb'), form = st.querySelector('#ag-form');
       if (form) form.querySelectorAll('input,button').forEach(function (x) { x.disabled = true; });
       f.className = 'ag-fb ' + (good ? 'ok' : 'bad');
-      f.innerHTML = (good ? '✅ ' + (o.szint === 'kicsi' ? 'Ügyes vagy!' : 'Helyes!') : '❌ A helyes válasz: <b>' + esc(ansTxt) + '</b>') + '<p>' + esc(q.rule) + '</p>' +
-        (uni() && q.f ? '<p class="muted">Képlet: <code>' + esc(q.f) + '</code></p>' : '') +
-        '<button type="button" class="btn primary" id="ag-next">' + (G.i + 1 < N ? 'Következő ➜' : 'Eredmény') + '</button>';
-      if (o.szint === 'kicsi') speak(good ? 'Ügyes vagy!' : 'Majdnem! Nézd meg a helyes választ.');
+      f.innerHTML = (good ? '✅ ' + (o.szint === 'kicsi' ? S.t('Ügyes vagy!') : S.t('Helyes!')) : S.t('❌ A helyes válasz: <b>') + esc(ansTxt) + '</b>') + '<p>' + esc(q.rule) + '</p>' +
+        (uni() && q.f ? S.t('<p class="muted">Képlet: <code>') + esc(q.f) + '</code></p>' : '') +
+        '<button type="button" class="btn primary" id="ag-next">' + (G.i + 1 < N ? S.t('Következő ➜') : S.t('Eredmény')) + '</button>';
+      if (o.szint === 'kicsi') speak(good ? S.t('Ügyes vagy!') : S.t('Majdnem! Nézd meg a helyes választ.'));
       var nx = st.querySelector('#ag-next'); nx.focus();
       nx.addEventListener('click', function () { G.i++; if (G.i < N) show(); else end(); });
     }
     function end() {
       var ms = Date.now() - G.t0;
-      var res = finish({ game: 'minta', sub: o.szint, cim: 'Mintázatfelismerés (' + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: N, ms: ms, daily: o.daily });
-      st.innerHTML = resultCard(res, '<p>' + G.ok + ' / ' + N + ' helyes válasz · ' + fmtT(ms) + '</p>' + againBtns('ag-again'));
+      var res = finish({ game: 'minta', sub: o.szint, cim: S.t('Mintázatfelismerés (') + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: N, ms: ms, daily: o.daily });
+      st.innerHTML = resultCard(res, '<p>' + G.ok + ' / ' + N + S.t(' helyes válasz · ') + fmtT(ms) + '</p>' + againBtns('ag-again'));
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameMinta(main, o); });
     }
     show();
@@ -452,24 +452,24 @@
   /* =====================================================================
    *  3. MEMÓRIA – párkereső kártyák és számsor-memória
    * ===================================================================== */
-  var ELEM = [['Hidrogén', 'H'], ['Hélium', 'He'], ['Lítium', 'Li'], ['Szén', 'C'], ['Nitrogén', 'N'], ['Oxigén', 'O'], ['Fluor', 'F'], ['Neon', 'Ne'], ['Nátrium', 'Na'], ['Magnézium', 'Mg'],
-    ['Alumínium', 'Al'], ['Szilícium', 'Si'], ['Foszfor', 'P'], ['Kén', 'S'], ['Klór', 'Cl'], ['Kálium', 'K'], ['Kalcium', 'Ca'], ['Vas', 'Fe'], ['Réz', 'Cu'], ['Cink', 'Zn'],
-    ['Ezüst', 'Ag'], ['Arany', 'Au'], ['Higany', 'Hg'], ['Ólom', 'Pb'], ['Ón', 'Sn'], ['Jód', 'I'], ['Urán', 'U']];
-  var CAP = [['Ausztria', 'Bécs'], ['Németország', 'Berlin'], ['Franciaország', 'Párizs'], ['Olaszország', 'Róma'], ['Spanyolország', 'Madrid'], ['Lengyelország', 'Varsó'],
-    ['Csehország', 'Prága'], ['Szlovákia', 'Pozsony'], ['Románia', 'Bukarest'], ['Horvátország', 'Zágráb'], ['Szerbia', 'Belgrád'], ['Szlovénia', 'Ljubljana'],
-    ['Görögország', 'Athén'], ['Portugália', 'Lisszabon'], ['Svédország', 'Stockholm'], ['Norvégia', 'Oslo'], ['Finnország', 'Helsinki'], ['Dánia', 'Koppenhága'],
-    ['Írország', 'Dublin'], ['Egyesült Királyság', 'London'], ['Belgium', 'Brüsszel'], ['Japán', 'Tokió'], ['Kína', 'Peking'], ['Egyiptom', 'Kairó'], ['Kanada', 'Ottawa'],
-    ['Ausztrália', 'Canberra'], ['Argentína', 'Buenos Aires'], ['Törökország', 'Ankara'], ['Oroszország', 'Moszkva'], ['Bulgária', 'Szófia'], ['Izland', 'Reykjavík'], ['Lettország', 'Riga']];
+  var ELEM = [[S.t('Hidrogén'), 'H'], [S.t('Hélium'), 'He'], [S.t('Lítium'), 'Li'], [S.t('Szén'), 'C'], [S.t('Nitrogén'), 'N'], [S.t('Oxigén'), 'O'], [S.t('Fluor'), 'F'], ['Neon', 'Ne'], [S.t('Nátrium'), 'Na'], [S.t('Magnézium'), 'Mg'],
+    [S.t('Alumínium'), 'Al'], [S.t('Szilícium'), 'Si'], [S.t('Foszfor'), 'P'], [S.t('Kén'), 'S'], [S.t('Klór'), 'Cl'], [S.t('Kálium'), 'K'], [S.t('Kalcium'), 'Ca'], ['Vas', 'Fe'], [S.t('Réz'), 'Cu'], [S.t('Cink'), 'Zn'],
+    [S.t('Ezüst'), 'Ag'], [S.t('Arany'), 'Au'], [S.t('Higany'), 'Hg'], [S.t('Ólom'), 'Pb'], [S.t('Ón'), 'Sn'], [S.t('Jód'), 'I'], [S.t('Urán'), 'U']];
+  var CAP = [['Ausztria', S.t('Bécs')], [S.t('Németország'), 'Berlin'], [S.t('Franciaország'), S.t('Párizs')], [S.t('Olaszország'), S.t('Róma')], [S.t('Spanyolország'), 'Madrid'], [S.t('Lengyelország'), S.t('Varsó')],
+    [S.t('Csehország'), S.t('Prága')], [S.t('Szlovákia'), 'Pozsony'], [S.t('Románia'), 'Bukarest'], [S.t('Horvátország'), S.t('Zágráb')], ['Szerbia', S.t('Belgrád')], [S.t('Szlovénia'), 'Ljubljana'],
+    [S.t('Görögország'), S.t('Athén')], [S.t('Portugália'), 'Lisszabon'], [S.t('Svédország'), 'Stockholm'], [S.t('Norvégia'), 'Oslo'], [S.t('Finnország'), 'Helsinki'], [S.t('Dánia'), S.t('Koppenhága')],
+    [S.t('Írország'), 'Dublin'], [S.t('Egyesült Királyság'), 'London'], ['Belgium', S.t('Brüsszel')], [S.t('Japán'), S.t('Tokió')], [S.t('Kína'), 'Peking'], ['Egyiptom', S.t('Kairó')], [S.t('Kanada'), 'Ottawa'],
+    [S.t('Ausztrália'), 'Canberra'], [S.t('Argentína'), 'Buenos Aires'], [S.t('Törökország'), 'Ankara'], [S.t('Oroszország'), 'Moszkva'], [S.t('Bulgária'), S.t('Szófia')], [S.t('Izland'), S.t('Reykjavík')], [S.t('Lettország'), 'Riga']];
   var ANGOL = [['kutya', 'dog'], ['macska', 'cat'], ['ház', 'house'], ['alma', 'apple'], ['könyv', 'book'], ['víz', 'water'], ['nap', 'sun'], ['hold', 'moon'], ['fa', 'tree'], ['autó', 'car'],
     ['iskola', 'school'], ['barát', 'friend'], ['kenyér', 'bread'], ['virág', 'flower'], ['madár', 'bird'], ['ló', 'horse'], ['hal', 'fish'], ['tej', 'milk'], ['ablak', 'window'], ['ajtó', 'door']];
   var ALLAT = ['🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🐸', '🐵', '🦁', '🐯', '🐮', '🐷', '🐔', '🐧', '🦉'];
   var TEMAK = [
-    ['allatok', '🐾 Állatképek', function (R, k) { return shuffle(ALLAT.slice(), R).slice(0, k).map(function (e) { return [e, e]; }); }],
-    ['pottyok', '🔢 Számok és pöttyök', function (R, k) { return shuffle(range(10), R).slice(0, k).map(function (x) { var n = x + 1, d = ''; for (var i = 0; i < n; i++) d += '●'; return [String(n), d]; }); }],
-    ['elemek', '⚗️ Elemek és vegyjelek', function (R, k) { return shuffle(ELEM.slice(), R).slice(0, k); }],
-    ['fovarosok', '🌍 Országok és fővárosok', function (R, k) { return shuffle(CAP.slice(), R).slice(0, k); }],
-    ['angol', '🇬🇧 Magyar–angol szavak', function (R, k) { return shuffle(ANGOL.slice(), R).slice(0, k); }],
-    ['szorzas', '✖️ Szorzótábla', function (R, k) {
+    ['allatok', S.t('🐾 Állatképek'), function (R, k) { return shuffle(ALLAT.slice(), R).slice(0, k).map(function (e) { return [e, e]; }); }],
+    ['pottyok', S.t('🔢 Számok és pöttyök'), function (R, k) { return shuffle(range(10), R).slice(0, k).map(function (x) { var n = x + 1, d = ''; for (var i = 0; i < n; i++) d += '●'; return [String(n), d]; }); }],
+    ['elemek', S.t('⚗️ Elemek és vegyjelek'), function (R, k) { return shuffle(ELEM.slice(), R).slice(0, k); }],
+    ['fovarosok', S.t('🌍 Országok és fővárosok'), function (R, k) { return shuffle(CAP.slice(), R).slice(0, k); }],
+    ['angol', S.t('🇬🇧 Magyar–angol szavak'), function (R, k) { return shuffle(ANGOL.slice(), R).slice(0, k); }],
+    ['szorzas', S.t('✖️ Szorzótábla'), function (R, k) {
       var out = [], used = {}, tries = 0;
       while (out.length < k && tries++ < 500) { var a = R.int(2, 9), b = R.int(2, 9), p = a * b; if (used[p]) continue; used[p] = 1; out.push([a + ' × ' + b, String(p)]); }
       return out;
@@ -479,9 +479,9 @@
     var mod = o.p.mod === 'szamsor' ? 'szamsor' : 'par';
     var tema = o.p.tema || o.tema || (o.szint === 'kicsi' ? 'allatok' : uni() ? 'elemek' : 'fovarosok');
     if (!TEMAK.some(function (t) { return t[0] === tema; })) tema = 'allatok';
-    var ctl = o.daily ? '' : '<div class="row ag-ctl"><span class="muted">Játék:</span>' + [['par', '🃏 Párkereső'], ['szamsor', '🔢 Számsor-memória']].map(function (m) {
+    var ctl = o.daily ? '' : S.t('<div class="row ag-ctl"><span class="muted">Játék:</span>') + [['par', S.t('🃏 Párkereső')], ['szamsor', S.t('🔢 Számsor-memória')]].map(function (m) {
       return '<a class="chip' + (m[0] === mod ? ' on' : '') + '" href="#/agytorna/memoria' + qs({ szint: o.szint, mod: m[0], tema: m[0] === 'par' ? tema : null }) + '">' + m[1] + '</a>';
-    }).join('') + '</div>' + (mod === 'par' ? '<div class="row ag-ctl"><span class="muted">Téma:</span>' + TEMAK.map(function (t) {
+    }).join('') + '</div>' + (mod === 'par' ? S.t('<div class="row ag-ctl"><span class="muted">Téma:</span>') + TEMAK.map(function (t) {
       return '<a class="chip' + (t[0] === tema ? ' on' : '') + '" href="#/agytorna/memoria' + qs({ szint: o.szint, mod: 'par', tema: t[0] }) + '">' + t[1] + '</a>';
     }).join('') + '</div>' : '');
     var st = frame(main, 'memoria', o, ctl);
@@ -494,10 +494,10 @@
     pairs.forEach(function (p, i) { cards.push({ id: i, txt: p[0], side: 0 }); cards.push({ id: i, txt: p[1], side: 1 }); });
     shuffle(cards, R);
     var G = { open: [], found: 0, moves: 0, lock: false, t0: 0 }, same = pairs[0][0] === pairs[0][1];
-    st.innerHTML = '<div class="ag-prog"><span>🃏 ' + esc(T[1]) + '</span><span>Lépések: <b id="ag-mv">0</b> · Párok: <b id="ag-pf">0</b>/' + K + '</span></div>' +
-      '<p class="muted ag-help">' + (same ? 'Fordíts fel két kártyát: ha egyformák, ott maradnak.' : 'Fordíts fel két kártyát: ha összetartoznak (pl. ' + esc(pairs[0][0]) + ' – ' + esc(pairs[0][1]) + '), ott maradnak.') + '</p>' +
+    st.innerHTML = '<div class="ag-prog"><span>🃏 ' + esc(T[1]) + S.t('</span><span>Lépések: <b id="ag-mv">0</b> · Párok: <b id="ag-pf">0</b>/') + K + '</span></div>' +
+      '<p class="muted ag-help">' + (same ? S.t('Fordíts fel két kártyát: ha egyformák, ott maradnak.') : S.t('Fordíts fel két kártyát: ha összetartoznak (pl. ') + esc(pairs[0][0]) + ' – ' + esc(pairs[0][1]) + S.t('), ott maradnak.')) + '</p>' +
       '<div class="ag-mem ag-mem' + K + '">' + cards.map(function (c, i) {
-        return '<button type="button" class="ag-card2' + (c.txt.length > 9 ? ' long' : '') + (same ? ' emoji' : '') + '" data-i="' + i + '" aria-label="Kártya ' + (i + 1) + '"><span class="ag-back">?</span><span class="ag-face">' + esc(c.txt) + '</span></button>';
+        return '<button type="button" class="ag-card2' + (c.txt.length > 9 ? ' long' : '') + (same ? ' emoji' : '') + '" data-i="' + i + S.t('" aria-label="Kártya ') + (i + 1) + '"><span class="ag-back">?</span><span class="ag-face">' + esc(c.txt) + '</span></button>';
       }).join('') + '</div><div id="ag-res"></div>';
     var els = st.querySelectorAll('.ag-card2');
     st.querySelector('.ag-mem').addEventListener('click', function (e) {
@@ -514,26 +514,26 @@
         if (G.found === K) end();
       } else {
         G.lock = true;
-        setTimeout(function () { G.open.forEach(function (k) { els[k].classList.remove('up'); els[k].setAttribute('aria-label', 'Kártya ' + (k + 1)); }); G.open = []; G.lock = false; }, 950);
+        setTimeout(function () { G.open.forEach(function (k) { els[k].classList.remove('up'); els[k].setAttribute('aria-label', S.t('Kártya ') + (k + 1)); }); G.open = []; G.lock = false; }, 950);
       }
     });
     function end() {
       var ms = Date.now() - G.t0, raw = K * 100 * (0.4 + Math.min(1.2, 1.5 * K / G.moves));
-      var res = finish({ game: 'memoria', sub: tema + '-' + o.szint, cim: 'Memória: ' + T[1].replace(/^\S+\s/, '') + ' (' + SZNEV[o.szint] + ')', pont: pts(raw), correct: K, total: G.moves, ms: ms, daily: o.daily });
-      st.querySelector('#ag-res').innerHTML = resultCard(res, '<p>🎉 Mind a ' + K + ' pár megvan! ' + G.moves + ' lépés · ' + fmtT(ms) + '</p>' + againBtns('ag-again'));
+      var res = finish({ game: 'memoria', sub: tema + '-' + o.szint, cim: S.t('Memória: ') + T[1].replace(/^\S+\s/, '') + ' (' + SZNEV[o.szint] + ')', pont: pts(raw), correct: K, total: G.moves, ms: ms, daily: o.daily });
+      st.querySelector('#ag-res').innerHTML = resultCard(res, '<p>🎉 Mind a ' + K + S.t(' pár megvan! ') + G.moves + S.t(' lépés · ') + fmtT(ms) + '</p>' + againBtns('ag-again'));
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameMemoria(main, o); });
-      if (o.szint === 'kicsi') speak('Hurrá! Megtaláltad az összes párt!');
+      if (o.szint === 'kicsi') speak(S.t('Hurrá! Megtaláltad az összes párt!'));
     }
     return true;
   }
   function szamsor(main, st, o) {
     var R = rng(o.seed), back = o.szint === 'nehez', lives0 = o.szint === 'kicsi' ? 3 : 2, len0 = o.szint === 'kicsi' ? 2 : 3, pace = o.szint === 'kicsi' ? 1300 : o.szint === 'konnyu' ? 1100 : 900;
     var G = { len: len0, lives: lives0, best: 0, score: 0, rounds: 0, ok: 0, t0: Date.now(), voice: false };
-    st.innerHTML = '<div class="card pad ag-card"><div class="ag-prog"><span>Hossz: <b id="ag-len">' + G.len + '</b></span><span>Életek: <b id="ag-liv"></b></span></div>' +
-      '<p class="ag-q">' + (back ? 'Jegyezd meg a számokat, és <b>visszafelé</b> írd be őket!' : 'Jegyezd meg a számokat, aztán írd be őket ugyanebben a sorrendben!') + '</p>' +
+    st.innerHTML = S.t('<div class="card pad ag-card"><div class="ag-prog"><span>Hossz: <b id="ag-len">') + G.len + S.t('</b></span><span>Életek: <b id="ag-liv"></b></span></div>') +
+      '<p class="ag-q">' + (back ? S.t('Jegyezd meg a számokat, és <b>visszafelé</b> írd be őket!') : S.t('Jegyezd meg a számokat, aztán írd be őket ugyanebben a sorrendben!')) + '</p>' +
       '<div class="ag-flash" id="ag-flash" aria-live="polite">👀</div><div id="ag-inwrap"></div>' +
-      '<p class="row"><button type="button" class="btn primary" id="ag-go">▶ Indítás</button>' + (('speechSynthesis' in window) ? '<label class="ag-chk"><input type="checkbox" id="ag-voice"> 🔊 Hangosan is mondja</label>' : '') + '</p></div><div id="ag-res"></div>' +
-      (uni() ? '<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>Ez a „számterjedelem” (digit span) feladat a rövid távú, illetve munkamemória klasszikus mérőeszköze. Miller (1956) nevezetes cikke szerint a közvetlen emlékezet terjedelme nagyjából 7 ± 2 elem; újabb elemzések (Cowan, 2001) szerint a valódi kapacitás inkább kb. 4 egység, a nagyobb terjedelem csoportosításból (chunking) adódik. A visszafelé ismétlés a munkamemória manipulációs részét is terheli.</p></details>' : '');
+      S.t('<p class="row"><button type="button" class="btn primary" id="ag-go">▶ Indítás</button>') + (('speechSynthesis' in window) ? S.t('<label class="ag-chk"><input type="checkbox" id="ag-voice"> 🔊 Hangosan is mondja</label>') : '') + '</p></div><div id="ag-res"></div>' +
+      (uni() ? S.t('<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>Ez a „számterjedelem” (digit span) feladat a rövid távú, illetve munkamemória klasszikus mérőeszköze. Miller (1956) nevezetes cikke szerint a közvetlen emlékezet terjedelme nagyjából 7 ± 2 elem; újabb elemzések (Cowan, 2001) szerint a valódi kapacitás inkább kb. 4 egység, a nagyobb terjedelem csoportosításból (chunking) adódik. A visszafelé ismétlés a munkamemória manipulációs részét is terheli.</p></details>') : '');
     var flash = st.querySelector('#ag-flash'), go = st.querySelector('#ag-go'), wrap = st.querySelector('#ag-inwrap');
     var vb = st.querySelector('#ag-voice'); if (vb) vb.addEventListener('change', function () { G.voice = this.checked; });
     function hearts() { var h = ''; for (var i = 0; i < lives0; i++) h += i < G.lives ? '❤️' : '🤍'; st.querySelector('#ag-liv').textContent = h; }
@@ -553,7 +553,7 @@
       setTimeout(step, 600);
     }
     function ask(digits) {
-      wrap.innerHTML = '<form class="row ag-ans" id="ag-form"><input type="text" inputmode="numeric" autocomplete="off" id="ag-in" maxlength="20" aria-label="A számok"><button class="btn primary">Kész</button></form>' +
+      wrap.innerHTML = S.t('<form class="row ag-ans" id="ag-form"><input type="text" inputmode="numeric" autocomplete="off" id="ag-in" maxlength="20" aria-label="A számok"><button class="btn primary">Kész</button></form>') +
         (o.szint === 'kicsi' ? '<div class="ag-pad ag-pad10">' + range(10).map(function (d) { return '<button type="button" class="btn ag-num" data-d="' + ((d + 1) % 10) + '">' + ((d + 1) % 10) + '</button>'; }).join('') + '<button type="button" class="btn ag-num" data-d="x">⌫</button></div>' : '');
       var inp = wrap.querySelector('#ag-in'); inp.focus();
       var pad = wrap.querySelector('.ag-pad');
@@ -565,13 +565,13 @@
         if (got === want) { G.ok++; G.best = Math.max(G.best, G.len); G.score += G.len * G.len * 10; flash.textContent = '✅'; G.len++; }
         else { G.lives--; flash.innerHTML = '❌ <small>' + want.split('').join(' ') + '</small>'; }
         st.querySelector('#ag-len').textContent = G.len; hearts(); wrap.innerHTML = '';
-        if (G.lives <= 0 || G.len > 14) end(); else { go.hidden = false; go.textContent = '▶ Következő'; go.focus(); }
+        if (G.lives <= 0 || G.len > 14) end(); else { go.hidden = false; go.textContent = S.t('▶ Következő'); go.focus(); }
       });
     }
     function end() {
       var ms = Date.now() - G.t0;
-      var res = finish({ game: 'memoria', sub: 'szamsor-' + o.szint, cim: 'Számsor-memória (' + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: G.rounds, ms: ms, daily: o.daily });
-      st.querySelector('#ag-res').innerHTML = resultCard(res, '<p>Leghosszabb hibátlan számsor: <b>' + G.best + '</b> számjegy' + (back ? ' (visszafelé)' : '') + '</p>' + againBtns('ag-again'));
+      var res = finish({ game: 'memoria', sub: 'szamsor-' + o.szint, cim: S.t('Számsor-memória (') + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: G.rounds, ms: ms, daily: o.daily });
+      st.querySelector('#ag-res').innerHTML = resultCard(res, S.t('<p>Leghosszabb hibátlan számsor: <b>') + G.best + S.t('</b> számjegy') + (back ? S.t(' (visszafelé)') : '') + '</p>' + againBtns('ag-again'));
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; o.p.mod = 'szamsor'; gameMemoria(main, o); });
     }
     go.addEventListener('click', round);
@@ -588,7 +588,7 @@
     [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [1, 2]], [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [2, 2]], [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2]],
     [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]], [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [4, 1]]
   ];
-  var FACES = [['#e5484d', '●', 'piros kör'], ['#2f7de1', '■', 'kék négyzet'], ['#2fa84f', '▲', 'zöld háromszög'], ['#e0a100', '★', 'sárga csillag'], ['#8e4ec6', '✚', 'lila kereszt'], ['#0f9f95', '◆', 'türkiz rombusz']];
+  var FACES = [['#e5484d', '●', S.t('piros kör')], ['#2f7de1', '■', S.t('kék négyzet')], ['#2fa84f', '▲', S.t('zöld háromszög')], ['#e0a100', '★', S.t('sárga csillag')], ['#8e4ec6', '✚', S.t('lila kereszt')], ['#0f9f95', '◆', S.t('türkiz rombusz')]];
   var OPP = { E: 'W', W: 'E', N: 'S', S: 'N', U: 'D', D: 'U' };
   /* a háló felülnézetből látszik, a lapok kifelé néznek: a kiinduló lap a kocka teteje (+z), x = kelet, y = észak */
   var NORM = { E: [1, 0, 0], W: [-1, 0, 0], N: [0, 1, 0], S: [0, -1, 0], D: [0, 0, 1], U: [0, 0, -1] };
@@ -639,7 +639,7 @@
     if (type === 'szemben') {
       var f = R.int(0, 5), opp = faceOf[OPP[slotOfFace[f]]], others = range(6).filter(function (x) { return x !== f && x !== opp; });
       var opts = shuffle([opp].concat(shuffle(others, R).slice(0, 3)), R);
-      return { kind: 'szemben', cells: cells, cellFace: cellFace, f: f, opts: opts, ans: opp, text: 'Ha összehajtod a kockát, melyik lap kerül a ' + FACES[f][2] + ' lappal szembe?' };
+      return { kind: 'szemben', cells: cells, cellFace: cellFace, f: f, opts: opts, ans: opp, text: S.t('Ha összehajtod a kockát, melyik lap kerül a ') + FACES[f][2] + ' lappal szembe?' };
     }
     var cs = corners(faceOf), valid = cs.map(cyc3), good = cs[R.int(0, 7)], rot = R.int(0, 2);
     good = [good[rot % 3], good[(rot + 1) % 3], good[(rot + 2) % 3]];
@@ -652,11 +652,11 @@
       keys.push(kk); list.push(d);
     }
     var order = shuffle(range(list.length), R);
-    return { kind: 'kocka', cells: cells, cellFace: cellFace, opts: order.map(function (i) { return list[i]; }), ansIdx: order.indexOf(0), text: 'Melyik kockát lehet összehajtani ebből a hálóból?' };
+    return { kind: 'kocka', cells: cells, cellFace: cellFace, opts: order.map(function (i) { return list[i]; }), ansIdx: order.indexOf(0), text: S.t('Melyik kockát lehet összehajtani ebből a hálóból?') };
   }
   function netSvg(cells, cellFace) {
     var w = 1 + Math.max.apply(null, cells.map(function (c) { return c[0]; })), h = 1 + Math.max.apply(null, cells.map(function (c) { return c[1]; })), s = 40;
-    return '<svg viewBox="-2 -2 ' + (w * s + 4) + ' ' + (h * s + 4) + '" class="ag-net" role="img" aria-label="Kockaháló">' + cells.map(function (c, i) {
+    return '<svg viewBox="-2 -2 ' + (w * s + 4) + ' ' + (h * s + 4) + S.t('" class="ag-net" role="img" aria-label="Kockaháló">') + cells.map(function (c, i) {
       var F = FACES[cellFace[i]];
       return '<rect x="' + c[0] * s + '" y="' + c[1] * s + '" width="' + s + '" height="' + s + '" fill="' + F[0] + '" class="ag-netc"/><text x="' + (c[0] * s + s / 2) + '" y="' + (c[1] * s + s / 2 + 7) + '" text-anchor="middle" font-size="20" fill="#fff">' + F[1] + '</text>';
     }).join('') + '</svg>';
@@ -698,11 +698,11 @@
     while (list.length < 4 && tries++ < 300) { var o = pgrow(k, R); if (pfree(o) === fk) continue; var oo = prots(o)[R.int(0, 3)], kk2 = pkey(oo); if (keys.indexOf(kk2) >= 0) continue; keys.push(kk2); list.push(oo); }
     var order = shuffle(range(list.length), R);
     return { kind: 'forgat', base: base, opts: order.map(function (i) { return list[i]; }), ansIdx: order.indexOf(0),
-      text: szint === 'kicsi' ? 'Melyik ugyanez az alakzat, csak elfordítva?' : 'Melyik ábra a bal oldali alakzat elforgatottja? (A tükörkép nem ér – a lapot nem fordíthatod meg.)' };
+      text: szint === 'kicsi' ? S.t('Melyik ugyanez az alakzat, csak elfordítva?') : S.t('Melyik ábra a bal oldali alakzat elforgatottja? (A tükörkép nem ér – a lapot nem fordíthatod meg.)') };
   }
   function gameTer(main, o) {
     var mod = o.p.mod || 'vegyes';
-    var ctl = o.daily ? '' : '<div class="row ag-ctl"><span class="muted">Feladatok:</span>' + [['vegyes', 'Vegyes'], ['halo', '🧊 Kockaháló'], ['forgat', '🔄 Forgatás']].map(function (m) {
+    var ctl = o.daily ? '' : S.t('<div class="row ag-ctl"><span class="muted">Feladatok:</span>') + [['vegyes', S.t('Vegyes')], ['halo', S.t('🧊 Kockaháló')], ['forgat', S.t('🔄 Forgatás')]].map(function (m) {
       return '<a class="chip' + (m[0] === mod ? ' on' : '') + '" href="#/agytorna/ter' + qs({ szint: o.szint, mod: m[0] }) + '">' + m[1] + '</a>';
     }).join('') + '</div>';
     var st = frame(main, 'ter', o, ctl), R = rng(o.seed), N = 6;
@@ -715,11 +715,11 @@
     var BASE = { kicsi: 100, konnyu: 200, kozepes: 300, nehez: 400 }[o.szint], G = { i: 0, ok: 0, score: 0, t0: Date.now(), qt: 0 };
     function show() {
       var q = Q[G.i], left, opts;
-      if (q.kind === 'forgat') { left = polySvg(q.base, 'base'); opts = q.opts.map(function (x, j) { return '<button type="button" class="btn ag-opt ag-topt" data-j="' + j + '" aria-label="' + (j + 1) + '. ábra">' + polySvg(x) + '</button>'; }); }
+      if (q.kind === 'forgat') { left = polySvg(q.base, 'base'); opts = q.opts.map(function (x, j) { return '<button type="button" class="btn ag-opt ag-topt" data-j="' + j + '" aria-label="' + (j + 1) + S.t('. ábra">') + polySvg(x) + '</button>'; }); }
       else if (q.kind === 'szemben') { left = netSvg(q.cells, q.cellFace); opts = q.opts.map(function (f, j) { return '<button type="button" class="btn ag-opt ag-topt" data-j="' + j + '" aria-label="' + FACES[f][2] + '"><span class="ag-face1" style="background:' + FACES[f][0] + '">' + FACES[f][1] + '</span><small>' + FACES[f][2] + '</small></button>'; }); }
-      else { left = netSvg(q.cells, q.cellFace); opts = q.opts.map(function (t, j) { return '<button type="button" class="btn ag-opt ag-topt" data-j="' + j + '" aria-label="' + (j + 1) + '. kocka">' + cubeSvg(t) + '</button>'; }); }
-      st.innerHTML = '<div class="card pad ag-card"><div class="ag-prog"><span>' + (G.i + 1) + '. feladat / ' + N + '</span><span>✅ ' + G.ok + '</span></div>' +
-        '<p class="ag-q">' + esc(q.text) + ' ' + ttsBtn('ag-say') + '</p>' + (q.kind === 'kocka' ? '<p class="muted ag-help">A jelek elfordulása nem számít – csak az, hogy melyik lap melyik mellett van.</p>' : '') +
+      else { left = netSvg(q.cells, q.cellFace); opts = q.opts.map(function (t, j) { return '<button type="button" class="btn ag-opt ag-topt" data-j="' + j + '" aria-label="' + (j + 1) + S.t('. kocka">') + cubeSvg(t) + '</button>'; }); }
+      st.innerHTML = '<div class="card pad ag-card"><div class="ag-prog"><span>' + (G.i + 1) + S.t('. feladat / ') + N + '</span><span>✅ ' + G.ok + '</span></div>' +
+        '<p class="ag-q">' + esc(q.text) + ' ' + ttsBtn('ag-say') + '</p>' + (q.kind === 'kocka' ? S.t('<p class="muted ag-help">A jelek elfordulása nem számít – csak az, hogy melyik lap melyik mellett van.</p>') : '') +
         '<div class="ag-terq"><div class="ag-terl">' + left + '</div><div class="ag-opts ag-opts4">' + opts.join('') + '</div></div><div id="ag-fb" class="ag-fb" aria-live="polite"></div></div>';
       G.qt = Date.now();
       var say = st.querySelector('#ag-say'); if (say) say.addEventListener('click', function () { speak(q.text); });
@@ -729,12 +729,12 @@
           st.querySelectorAll('.ag-opt').forEach(function (x) { x.disabled = true; if (+x.dataset.j === ans) x.classList.add('ok'); else if (x === b) x.classList.add('bad'); });
           var sec = (Date.now() - G.qt) / 1000;
           if (good) { G.ok++; G.score += BASE * (sec < 10 ? 1.5 : sec < 25 ? 1.2 : 1); }
-          var why = q.kind === 'forgat' ? 'A helyes ábra a bal oldali alakzat elforgatva. A többi ' + (o.szint === 'kicsi' ? 'egy másik alakzat.' : 'tükörkép (vagy más alakzat): azt csak a lap megfordításával kapnád meg.')
-            : q.kind === 'szemben' ? 'Tipp: ha a hálóban két lap egy egyenes sorban van, és pontosan egy lap van közöttük, akkor összehajtva szemben lesznek. A ' + FACES[q.f][2] + ' lappal szemben a ' + FACES[q.ans][2] + ' lesz.'
-            : 'A hibás kockákon vagy két szemközti lap kerülne egymás mellé, vagy a lapok körüljárása fordított (az a kocka tükörképe lenne).';
+          var why = q.kind === 'forgat' ? S.t('A helyes ábra a bal oldali alakzat elforgatva. A többi ') + (o.szint === 'kicsi' ? S.t('egy másik alakzat.') : S.t('tükörkép (vagy más alakzat): azt csak a lap megfordításával kapnád meg.'))
+            : q.kind === 'szemben' ? S.t('Tipp: ha a hálóban két lap egy egyenes sorban van, és pontosan egy lap van közöttük, akkor összehajtva szemben lesznek. A ') + FACES[q.f][2] + S.t(' lappal szemben a ') + FACES[q.ans][2] + S.t(' lesz.')
+            : S.t('A hibás kockákon vagy két szemközti lap kerülne egymás mellé, vagy a lapok körüljárása fordított (az a kocka tükörképe lenne).');
           var f = st.querySelector('#ag-fb'); f.className = 'ag-fb ' + (good ? 'ok' : 'bad');
-          f.innerHTML = (good ? '✅ ' + (o.szint === 'kicsi' ? 'Ügyes vagy!' : 'Helyes!') : '❌ Nem ez a jó.') + '<p>' + esc(why) + '</p><button type="button" class="btn primary" id="ag-next">' + (G.i + 1 < N ? 'Következő ➜' : 'Eredmény') + '</button>';
-          if (o.szint === 'kicsi') speak(good ? 'Ügyes vagy!' : 'Majdnem! Nézd meg a zöld választ.');
+          f.innerHTML = (good ? '✅ ' + (o.szint === 'kicsi' ? S.t('Ügyes vagy!') : S.t('Helyes!')) : S.t('❌ Nem ez a jó.')) + '<p>' + esc(why) + '</p><button type="button" class="btn primary" id="ag-next">' + (G.i + 1 < N ? S.t('Következő ➜') : S.t('Eredmény')) + '</button>';
+          if (o.szint === 'kicsi') speak(good ? S.t('Ügyes vagy!') : S.t('Majdnem! Nézd meg a zöld választ.'));
           var nx = st.querySelector('#ag-next'); nx.focus();
           nx.addEventListener('click', function () { G.i++; if (G.i < N) show(); else end(); });
         });
@@ -742,9 +742,9 @@
     }
     function end() {
       var ms = Date.now() - G.t0;
-      var res = finish({ game: 'ter', sub: o.szint, cim: 'Téri látás (' + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: N, ms: ms, daily: o.daily });
-      st.innerHTML = resultCard(res, '<p>' + G.ok + ' / ' + N + ' helyes válasz · ' + fmtT(ms) + '</p>' + againBtns('ag-again')) +
-        (uni() ? '<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>A kockának 11 különböző (forgatással és tükrözéssel egymásba nem vihető) hálója van. A program a hálót „gurítással” hajtja össze: a kockát a cellákon végiggörgetve minden cella azt a lapot kapja, amelyik éppen alul van. Egy csúcsban találkozó három lap körüljárási iránya (a normálvektorok determinánsának előjele) dönti el, hogy egy nézet a kockát vagy a tükörképét mutatja. A síkbeli alakzatoknál a tükrözés irányítást vált, ezért forgatással nem állítható elő – ezt használják a mentális forgatási tesztek (Shepard és Metzler, 1971).</p></details>' : '');
+      var res = finish({ game: 'ter', sub: o.szint, cim: S.t('Téri látás (') + SZNEV[o.szint] + ')', pont: pts(G.score), correct: G.ok, total: N, ms: ms, daily: o.daily });
+      st.innerHTML = resultCard(res, '<p>' + G.ok + ' / ' + N + S.t(' helyes válasz · ') + fmtT(ms) + '</p>' + againBtns('ag-again')) +
+        (uni() ? S.t('<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>A kockának 11 különböző (forgatással és tükrözéssel egymásba nem vihető) hálója van. A program a hálót „gurítással” hajtja össze: a kockát a cellákon végiggörgetve minden cella azt a lapot kapja, amelyik éppen alul van. Egy csúcsban találkozó három lap körüljárási iránya (a normálvektorok determinánsának előjele) dönti el, hogy egy nézet a kockát vagy a tükörképét mutatja. A síkbeli alakzatoknál a tükrözés irányítást vált, ezért forgatással nem állítható elő – ezt használják a mentális forgatási tesztek (Shepard és Metzler, 1971).</p></details>') : '');
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameTer(main, o); });
     }
     show();
@@ -755,10 +755,10 @@
    *  5. LOGIKAI FELADVÁNY – ki melyik házban lakik?
    * ===================================================================== */
   var ATTR = {
-    nev: { cim: 'Név', ic: '👤', vals: ['Anna', 'Bence', 'Csilla', 'Dani', 'Emma'], em: ['👩', '👦', '👧', '🧑', '👱‍♀️'] },
-    szin: { cim: 'A ház színe', ic: '🎨', vals: ['piros', 'kék', 'zöld', 'sárga', 'fehér'], em: ['🟥', '🟦', '🟩', '🟨', '⬜'], hex: ['#e5484d', '#2f7de1', '#2fa84f', '#f1c40f', '#f4f4f4'] },
-    allat: { cim: 'Háziállat', ic: '🐾', vals: ['kutya', 'macska', 'hal', 'papagáj', 'nyúl'], em: ['🐶', '🐱', '🐟', '🦜', '🐰'], adj: ['kutyás', 'macskás', 'halas', 'papagájos', 'nyulas'], acc: ['kutyát', 'macskát', 'halat', 'papagájt', 'nyulat'] },
-    sport: { cim: 'Sport', ic: '🏅', vals: ['foci', 'úszás', 'tenisz', 'kosárlabda', 'futás'], em: ['⚽', '🏊', '🎾', '🏀', '🏃'], subj: ['a focizó', 'az úszó', 'a teniszező', 'a kosarazó', 'a futó'], pred: ['focizik', 'úszik', 'teniszezik', 'kosarazik', 'fut'] }
+    nev: { cim: S.t('Név'), ic: '👤', vals: ['Anna', 'Bence', 'Csilla', 'Dani', 'Emma'], em: ['👩', '👦', '👧', '🧑', '👱‍♀️'] },
+    szin: { cim: S.t('A ház színe'), ic: '🎨', vals: ['piros', S.t('kék'), S.t('zöld'), S.t('sárga'), S.t('fehér')], em: ['🟥', '🟦', '🟩', '🟨', '⬜'], hex: ['#e5484d', '#2f7de1', '#2fa84f', '#f1c40f', '#f4f4f4'] },
+    allat: { cim: S.t('Háziállat'), ic: '🐾', vals: ['kutya', 'macska', 'hal', S.t('papagáj'), S.t('nyúl')], em: ['🐶', '🐱', '🐟', '🦜', '🐰'], adj: [S.t('kutyás'), S.t('macskás'), 'halas', S.t('papagájos'), 'nyulas'], acc: [S.t('kutyát'), S.t('macskát'), 'halat', S.t('papagájt'), 'nyulat'] },
+    sport: { cim: 'Sport', ic: '🏅', vals: ['foci', S.t('úszás'), 'tenisz', S.t('kosárlabda'), S.t('futás')], em: ['⚽', '🏊', '🎾', '🏀', '🏃'], subj: [S.t('a focizó'), S.t('az úszó'), S.t('a teniszező'), S.t('a kosarazó'), S.t('a futó')], pred: ['focizik', S.t('úszik'), 'teniszezik', 'kosarazik', 'fut'] }
   };
   var LOGSET = { kicsi: { N: 3, A: ['szin', 'allat'] }, konnyu: { N: 3, A: ['nev', 'szin', 'allat'] }, kozepes: { N: 4, A: ['nev', 'szin', 'allat'] }, nehez: { N: 5, A: ['nev', 'szin', 'allat', 'sport'] } };
   var LOGW = { kicsi: { pos: 3, same: 3, npos: 1 }, konnyu: { pos: 2, same: 3, npos: 1, next: 1, left: 1 }, kozepes: { pos: 1, same: 3, npos: 1, nsame: 1, next: 2, left: 2 }, nehez: { pos: 1, same: 3, npos: 1, nsame: 1, next: 2, left: 2, lany: 1 } };
@@ -835,21 +835,21 @@
   function attrPhrase(P, a, v) { /* alanyként */
     var id = P.attrs[a], AT = ATTR[id], k = P.vals[a][v];
     if (id === 'nev') return AT.vals[k];
-    if (id === 'szin') return 'a ' + AT.vals[k] + ' ház lakója';
-    if (id === 'allat') return 'a ' + AT.adj[k] + ' lakó';
+    if (id === 'szin') return 'a ' + AT.vals[k] + S.t(' ház lakója');
+    if (id === 'allat') return 'a ' + AT.adj[k] + S.t(' lakó');
     return AT.subj[k];
   }
   function attrPred(P, a, v, neg) {
     var id = P.attrs[a], AT = ATTR[id], k = P.vals[a][v];
-    if (id === 'szin') return (neg ? 'nem ' : '') + 'a ' + AT.vals[k] + ' házban lakik';
-    if (id === 'allat') return neg ? 'nem tart ' + AT.acc[k] : AT.acc[k] + ' tart';
-    return (neg ? 'nem ' : '') + AT.pred[k];
+    if (id === 'szin') return (neg ? S.t('nem ') : '') + 'a ' + AT.vals[k] + S.t(' házban lakik');
+    if (id === 'allat') return neg ? S.t('nem tart ') + AT.acc[k] : AT.acc[k] + S.t(' tart');
+    return (neg ? S.t('nem ') : '') + AT.pred[k];
   }
   function clueText(P, c) {
     var id = P.attrs[c.a], s;
     if (c.t === 'pos' || c.t === 'npos') {
-      if (id === 'szin') return cap(art(c.h + 1)) + ' ' + (c.h + 1) + '. ház ' + (c.t === 'npos' ? 'nem ' : '') + ATTR.szin.vals[P.vals[c.a][c.v]] + '.';
-      return cap(attrPhrase(P, c.a, c.v)) + ' ' + (c.t === 'npos' ? 'nem ' : '') + art(c.h + 1) + ' ' + (c.h + 1) + '. házban lakik.';
+      if (id === 'szin') return cap(art(c.h + 1)) + ' ' + (c.h + 1) + S.t('. ház ') + (c.t === 'npos' ? S.t('nem ') : '') + ATTR.szin.vals[P.vals[c.a][c.v]] + '.';
+      return cap(attrPhrase(P, c.a, c.v)) + ' ' + (c.t === 'npos' ? S.t('nem ') : '') + art(c.h + 1) + ' ' + (c.h + 1) + S.t('. házban lakik.');
     }
     if (c.t === 'same' || c.t === 'nsame') {
       var a = c.a, v = c.v, b = c.b, w = c.w;
@@ -858,9 +858,9 @@
       return cap(attrPhrase(P, a, v)) + ' ' + attrPred(P, b, w, c.t === 'nsame') + '.';
     }
     var X = cap(attrPhrase(P, c.a, c.v)), Y = attrPhrase(P, c.b, c.w);
-    if (c.t === 'left') return X + ' eggyel balrább lakik, mint ' + Y + '.';
-    if (c.t === 'next') return X + ' és ' + Y + ' szomszédok.';
-    s = X + ' valahol balrább lakik, mint ' + Y + '.';
+    if (c.t === 'left') return X + S.t(' eggyel balrább lakik, mint ') + Y + '.';
+    if (c.t === 'next') return X + S.t(' és ') + Y + S.t(' szomszédok.');
+    s = X + S.t(' valahol balrább lakik, mint ') + Y + '.';
     return s;
   }
   var LOG_BASE = { kicsi: 300, konnyu: 600, kozepes: 1200, nehez: 2500 }, LOG_PAR = { kicsi: 120, konnyu: 240, kozepes: 480, nehez: 900 };
@@ -868,9 +868,9 @@
     var st = frame(main, 'logika', o, ''), P = logMake(o.szint, o.seed), N = P.N, A = P.attrs.length;
     var G = { pick: P.attrs.map(function () { return zeros(N).map(function () { return -1; }); }), checks: 0, wrong: 0, t0: Date.now(), done: false };
     var texts = P.clues.map(function (c) { return clueText(P, c); });
-    var rules = 'Balról jobbra ' + N + ' ház áll, 1-től ' + N + '-ig számozva. Minden házban egy ember lakik, és minden tulajdonság pontosan egyszer fordul elő.' +
-      (P.clues.some(function (c) { return c.t === 'left'; }) ? ' „Eggyel balrább” = közvetlenül a bal oldali szomszéd házban.' : '') +
-      (P.clues.some(function (c) { return c.t === 'lany'; }) ? ' „Valahol balrább” = bármelyik házban, amely balrább van (nem feltétlenül a szomszédban).' : '');
+    var rules = S.t('Balról jobbra ') + N + S.t(' ház áll, 1-től ') + N + S.t('-ig számozva. Minden házban egy ember lakik, és minden tulajdonság pontosan egyszer fordul elő.') +
+      (P.clues.some(function (c) { return c.t === 'left'; }) ? S.t(' „Eggyel balrább” = közvetlenül a bal oldali szomszéd házban.') : '') +
+      (P.clues.some(function (c) { return c.t === 'lany'; }) ? S.t(' „Valahol balrább” = bármelyik házban, amely balrább van (nem feltétlenül a szomszédban).') : '');
     function houseSvg(h) {
       var si = P.attrs.indexOf('szin'), v = si >= 0 ? G.pick[si][h] : -1, col = v >= 0 ? ATTR.szin.hex[P.vals[si][v]] : 'var(--surface-2)';
       return '<svg viewBox="0 0 60 52" class="ag-house" aria-hidden="true"><polygon points="30,4 56,24 4,24" fill="#8a5a3c"/><rect x="10" y="24" width="40" height="26" fill="' + col + '" stroke="var(--line)"/><rect x="25" y="34" width="10" height="16" fill="#6b4b33"/><text x="30" y="20" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">' + (h + 1) + '</text></svg>';
@@ -883,17 +883,17 @@
       P.attrs.forEach(function (id, a) {
         h += '<div class="ag-ah"' + pos(a + 2, 1, 1, a + 2) + '>' + ATTR[id].ic + ' <span>' + ATTR[id].cim + '</span></div>';
         for (var x2 = 0; x2 < N; x2++) {
-          h += '<select class="ag-sel" data-a="' + a + '" data-h="' + x2 + '"' + pos(a + 2, x2 + 2, x2 + 2, a + 2) + ' aria-label="' + (x2 + 1) + '. ház – ' + ATTR[id].cim + '"><option value="-1">–</option>' +
+          h += '<select class="ag-sel" data-a="' + a + '" data-h="' + x2 + '"' + pos(a + 2, x2 + 2, x2 + 2, a + 2) + ' aria-label="' + (x2 + 1) + S.t('. ház – ') + ATTR[id].cim + '"><option value="-1">–</option>' +
             P.vals[a].map(function (k, v) { return '<option value="' + v + '">' + ATTR[id].em[k] + ' ' + ATTR[id].vals[k] + '</option>'; }).join('') + '</select>';
         }
       });
       return h + '</div>';
     }
     st.innerHTML = '<div class="card pad ag-card"><p class="muted">' + esc(rules) + '</p>' +
-      '<div class="ag-clhead"><b>Nyomok (' + texts.length + ')</b> ' + ttsBtn('ag-say') + '</div><ol class="ag-clues">' + texts.map(function (t) { return '<li><label><input type="checkbox" class="ag-clk"> ' + esc(t) + '</label></li>'; }).join('') + '</ol>' +
-      '<p class="muted ag-help">Pipáld ki a nyomot, ha már felhasználtad. Válaszd ki házanként a tulajdonságokat!</p>' + table() +
-      '<p class="row"><button type="button" class="btn primary" id="ag-chk">✔ Ellenőrzés</button><button type="button" class="btn" id="ag-give">🏳 Megoldás mutatása</button><span id="ag-cmsg" class="ag-cmsg" aria-live="polite"></span></p></div><div id="ag-res"></div>' +
-      (uni() ? '<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>Az „Einstein-rejtvény” (zebra-rejtvény) kényszerkielégítési feladat: minden tulajdonság a házak egy permutációja, a nyomok pedig kényszerek. A generátor véletlen megoldásból indul, addig vesz fel igaz állításokat, amíg a megoldás egyértelmű nem lesz (a megoldásokat visszalépéses kereséssel, kettőig számolja), majd elhagyja a felesleges nyomokat – így minden megmaradt nyomra szükség van.</p></details>' : '');
+      S.t('<div class="ag-clhead"><b>Nyomok (') + texts.length + ')</b> ' + ttsBtn('ag-say') + '</div><ol class="ag-clues">' + texts.map(function (t) { return '<li><label><input type="checkbox" class="ag-clk"> ' + esc(t) + '</label></li>'; }).join('') + '</ol>' +
+      S.t('<p class="muted ag-help">Pipáld ki a nyomot, ha már felhasználtad. Válaszd ki házanként a tulajdonságokat!</p>') + table() +
+      S.t('<p class="row"><button type="button" class="btn primary" id="ag-chk">✔ Ellenőrzés</button><button type="button" class="btn" id="ag-give">🏳 Megoldás mutatása</button><span id="ag-cmsg" class="ag-cmsg" aria-live="polite"></span></p></div><div id="ag-res"></div>') +
+      (uni() ? S.t('<details class="card pad ag-uni"><summary>🎓 Háttér</summary><p>Az „Einstein-rejtvény” (zebra-rejtvény) kényszerkielégítési feladat: minden tulajdonság a házak egy permutációja, a nyomok pedig kényszerek. A generátor véletlen megoldásból indul, addig vesz fel igaz állításokat, amíg a megoldás egyértelmű nem lesz (a megoldásokat visszalépéses kereséssel, kettőig számolja), majd elhagyja a felesleges nyomokat – így minden megmaradt nyomra szükség van.</p></details>') : '');
     st.querySelector('.ag-logtab').addEventListener('change', function (e) {
       var s = e.target.closest('.ag-sel'); if (!s) return;
       var a = +s.dataset.a, h = +s.dataset.h, v = +s.value;
@@ -914,26 +914,26 @@
       var m = st.querySelector('#ag-cmsg');
       if (!bad && !empty) return win();
       G.checks++; if (bad) G.wrong++;
-      m.textContent = bad ? '❌ ' + bad + ' mező hibás (pirossal jelölve).' : '✏️ Még ' + empty + ' mező üres.';
-      if (o.szint === 'kicsi') speak(bad ? 'Van még hiba. Nézd meg a piros mezőket!' : 'Még nem töltöttél ki mindent.');
+      m.textContent = bad ? '❌ ' + bad + S.t(' mező hibás (pirossal jelölve).') : S.t('✏️ Még ') + empty + S.t(' mező üres.');
+      if (o.szint === 'kicsi') speak(bad ? S.t('Van még hiba. Nézd meg a piros mezőket!') : S.t('Még nem töltöttél ki mindent.'));
     });
     st.querySelector('#ag-give').addEventListener('click', function () {
       if (G.done) return;
       G.done = true;
       st.querySelectorAll('.ag-sel').forEach(function (s) { var a = +s.dataset.a, h = +s.dataset.h; G.pick[a][h] = P.sol[a][h]; s.value = P.sol[a][h]; s.disabled = true; s.classList.add('ok'); });
       for (var y = 0; y < N; y++) st.querySelector('#ag-h' + y).innerHTML = houseSvg(y);
-      st.querySelector('#ag-res').innerHTML = '<div class="card pad ag-result"><p>Itt a megoldás. Ezért most nem jár pont – próbálj ki egy újat!</p>' + againBtns('ag-again') + '</div>';
+      st.querySelector('#ag-res').innerHTML = S.t('<div class="card pad ag-result"><p>Itt a megoldás. Ezért most nem jár pont – próbálj ki egy újat!</p>') + againBtns('ag-again') + '</div>';
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameLogika(main, o); });
     });
     function win() {
       G.done = true;
       var ms = Date.now() - G.t0, base = LOG_BASE[o.szint], raw = base * (1 + 0.5 * Math.max(0, 1 - ms / 1000 / LOG_PAR[o.szint])) - G.wrong * base * 0.1;
       st.querySelectorAll('.ag-sel').forEach(function (s) { s.disabled = true; s.classList.add('ok'); });
-      var res = finish({ game: 'logika', sub: o.szint, cim: 'Ki hol lakik? (' + SZNEV[o.szint] + ')', pont: pts(Math.max(raw, base * 0.2)), correct: 1, total: 1, ms: ms, daily: o.daily });
+      var res = finish({ game: 'logika', sub: o.szint, cim: S.t('Ki hol lakik? (') + SZNEV[o.szint] + ')', pont: pts(Math.max(raw, base * 0.2)), correct: 1, total: 1, ms: ms, daily: o.daily });
       st.querySelector('#ag-cmsg').textContent = '';
-      st.querySelector('#ag-res').innerHTML = resultCard(res, '<p>🎉 Megfejtetted! Idő: <b>' + fmtT(ms) + '</b>' + (G.wrong ? ' · hibás ellenőrzés: ' + G.wrong : '') + '</p>' + againBtns('ag-again'));
+      st.querySelector('#ag-res').innerHTML = resultCard(res, S.t('<p>🎉 Megfejtetted! Idő: <b>') + fmtT(ms) + '</b>' + (G.wrong ? S.t(' · hibás ellenőrzés: ') + G.wrong : '') + '</p>' + againBtns('ag-again'));
       bindAgain(st, 'ag-again', function () { o.seed = newSeed(); o.daily = false; gameLogika(main, o); });
-      if (o.szint === 'kicsi') speak('Ügyes vagy! Megfejtetted!');
+      if (o.szint === 'kicsi') speak(S.t('Ügyes vagy! Megfejtetted!'));
     }
     return true;
   }
@@ -942,29 +942,29 @@
    *  NAPI FELADVÁNY és játékválasztó
    * ===================================================================== */
   var DAILY = [
-    { g: 'sudoku', meret: 9, szint: 'kozepes', cim: 'Sudoku 9×9' }, { g: 'logika', szint: 'kozepes', cim: 'Ki hol lakik? (4 ház)' }, { g: 'minta', szint: 'kozepes', cim: 'Mintázatfelismerés' },
-    { g: 'ter', szint: 'kozepes', cim: 'Téri látás' }, { g: 'sudoku', meret: 6, szint: 'nehez', cim: 'Sudoku 6×6 (nehéz)' }, { g: 'memoria', szint: 'kozepes', tema: 'fovarosok', cim: 'Memória: fővárosok' },
-    { g: 'logika', szint: 'nehez', cim: 'Ki hol lakik? (5 ház)' }
+    { g: 'sudoku', meret: 9, szint: 'kozepes', cim: 'Sudoku 9×9' }, { g: 'logika', szint: 'kozepes', cim: S.t('Ki hol lakik? (4 ház)') }, { g: 'minta', szint: 'kozepes', cim: S.t('Mintázatfelismerés') },
+    { g: 'ter', szint: 'kozepes', cim: S.t('Téri látás') }, { g: 'sudoku', meret: 6, szint: 'nehez', cim: S.t('Sudoku 6×6 (nehéz)') }, { g: 'memoria', szint: 'kozepes', tema: 'fovarosok', cim: S.t('Memória: fővárosok') },
+    { g: 'logika', szint: 'nehez', cim: S.t('Ki hol lakik? (5 ház)') }
   ];
   function dailyFor(k) { var d = DAILY[((dayNo(k) % DAILY.length) + DAILY.length) % DAILY.length]; return d; }
   var RUN = { sudoku: gameSudoku, minta: gameMinta, memoria: gameMemoria, ter: gameTer, logika: gameLogika };
   function hub(main) {
     var d = db(), t = today(), dl = dailyFor(t), done = d.napi[t], sz = getSz({}), stk = streak(d);
-    function best(prefix) { var b = 0, n = 0; Object.keys(d.rek).forEach(function (k) { if (k === prefix || k.indexOf(prefix + '-') === 0) { b = Math.max(b, d.rek[k].pont || 0); n += d.rek[k].db || 0; } }); return n ? '🏆 Legjobb: ' + fmtN(b) + ' pont · ' + n + '× játszottad' : 'Még nem játszottad'; }
-    main.innerHTML = crumbs('') + '<h1>🧩 Agytorna</h1><p class="lead">Logikai és fejtörő játékok: sudoku, mintázatok, memória, téri látás és „ki hol lakik?” rejtvények. Minden feladvány újonnan készül, és mindegyiknek pontosan egy megoldása van.</p>' +
-      '<div class="card pad ag-hubtop"><div><b>Összes pontod: ' + fmtN(d.pont) + '</b><br><small class="muted">' + d.db + ' megoldott feladvány' + (stk ? ' · 🔥 ' + stk + ' napos napi sorozat' : '') + '</small></div>' +
-      '<div class="row ag-szint" role="group" aria-label="Nehézség">' + SZINT.map(function (s) { return '<button type="button" class="chip' + (s[0] === sz ? ' on' : '') + '" data-sz="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
-      '<a class="card pad ag-dailycard" href="#/agytorna/napi"><span class="ag-dic">🌟</span><span><b>Napi feladvány – ' + niceDate(t) + '</b><br><span>' + GAMES[dl.g].ic + ' ' + esc(dl.cim) + ' · ' + SZNEV[dl.szint] + '</span><br><small class="muted">' + (done ? '✅ Ma már megoldottad (' + fmtN(done) + ' pont). Holnap új jön!' : 'Ma mindenki ugyanezt kapja. Első teljesítésért +50% bónusz.') + '</small></span></a>' +
+    function best(prefix) { var b = 0, n = 0; Object.keys(d.rek).forEach(function (k) { if (k === prefix || k.indexOf(prefix + '-') === 0) { b = Math.max(b, d.rek[k].pont || 0); n += d.rek[k].db || 0; } }); return n ? S.t('🏆 Legjobb: ') + fmtN(b) + S.t(' pont · ') + n + S.t('× játszottad') : S.t('Még nem játszottad'); }
+    main.innerHTML = crumbs('') + S.t('<h1>🧩 Agytorna</h1><p class="lead">Logikai és fejtörő játékok: sudoku, mintázatok, memória, téri látás és „ki hol lakik?” rejtvények. Minden feladvány újonnan készül, és mindegyiknek pontosan egy megoldása van.</p>') +
+      S.t('<div class="card pad ag-hubtop"><div><b>Összes pontod: ') + fmtN(d.pont) + '</b><br><small class="muted">' + d.db + S.t(' megoldott feladvány') + (stk ? ' · 🔥 ' + stk + S.t(' napos napi sorozat') : '') + '</small></div>' +
+      S.t('<div class="row ag-szint" role="group" aria-label="Nehézség">') + SZINT.map(function (s) { return '<button type="button" class="chip' + (s[0] === sz ? ' on' : '') + '" data-sz="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
+      S.t('<a class="card pad ag-dailycard" href="#/agytorna/napi"><span class="ag-dic">🌟</span><span><b>Napi feladvány – ') + niceDate(t) + '</b><br><span>' + GAMES[dl.g].ic + ' ' + esc(dl.cim) + ' · ' + SZNEV[dl.szint] + '</span><br><small class="muted">' + (done ? S.t('✅ Ma már megoldottad (') + fmtN(done) + S.t(' pont). Holnap új jön!') : S.t('Ma mindenki ugyanezt kapja. Első teljesítésért +50% bónusz.')) + '</small></span></a>' +
       '<div class="learn-grid ag-hub">' + Object.keys(GAMES).map(function (g) {
         var G = GAMES[g];
         return '<a class="card pad ag-game" href="#/agytorna/' + g + '?szint=' + sz + '"><span class="ag-gic">' + G.ic + '</span><b>' + G.cim + '</b><small class="muted">' + (sz === 'kicsi' ? G.kids : G.lead) + '</small><small class="ag-best">' + best(g) + '</small></a>';
       }).join('') + '</div>' +
-      '<div class="card pad ag-how"><h2>Pontozás</h2><ul><li>Nehezebb szint = több pont: egy feladvány 100 és 10 000 pont között ér.</li><li>Gyors megoldásért bónusz jár; a tippek és a hibák levonnak belőle.</li><li>A napi feladvány első teljesítése +50%-ot ér, és napi sorozatot építhetsz vele.</li></ul></div>';
+      S.t('<div class="card pad ag-how"><h2>Pontozás</h2><ul><li>Nehezebb szint = több pont: egy feladvány 100 és 10 000 pont között ér.</li><li>Gyors megoldásért bónusz jár; a tippek és a hibák levonnak belőle.</li><li>A napi feladvány első teljesítése +50%-ot ér, és napi sorozatot építhetsz vele.</li></ul></div>');
     main.querySelectorAll('[data-sz]').forEach(function (b) { b.addEventListener('click', function () { S.store.set('agytorna.szint', b.dataset.sz); hub(main); }); });
     return true;
   }
 
-  S.addRoute('agytorna', { title: 'Agytorna', nav: '', page: function (main, rest, params) {
+  S.addRoute('agytorna', { title: S.t('Agytorna'), nav: '', page: function (main, rest, params) {
     params = params || {};
     if (!rest || !rest.length) return hub(main);
     var g = rest[0];

@@ -13,24 +13,24 @@
   /* ================= elemek ================= */
   /* név, moláris tömeg, vegyértékelektron, elektronegativitás (Pauling), kovalens sugár (Å), szín */
   var ELS = {
-    H: ['hidrogén', 1.008, 1, 2.20, 0.31, '#ffffff'],
-    Li: ['lítium', 6.94, 1, 0.98, 1.28, '#cc80ff'],
-    B: ['bór', 10.81, 3, 2.04, 0.84, '#ffb5b5'],
-    C: ['szén', 12.011, 4, 2.55, 0.76, '#5a5a5a'],
-    N: ['nitrogén', 14.007, 5, 3.04, 0.71, '#3050f8'],
-    O: ['oxigén', 15.999, 6, 3.44, 0.66, '#ff0d0d'],
+    H: [S.t('hidrogén'), 1.008, 1, 2.20, 0.31, '#ffffff'],
+    Li: [S.t('lítium'), 6.94, 1, 0.98, 1.28, '#cc80ff'],
+    B: [S.t('bór'), 10.81, 3, 2.04, 0.84, '#ffb5b5'],
+    C: [S.t('szén'), 12.011, 4, 2.55, 0.76, '#5a5a5a'],
+    N: [S.t('nitrogén'), 14.007, 5, 3.04, 0.71, '#3050f8'],
+    O: [S.t('oxigén'), 15.999, 6, 3.44, 0.66, '#ff0d0d'],
     F: ['fluor', 18.998, 7, 3.98, 0.57, '#90e050'],
-    Na: ['nátrium', 22.990, 1, 0.93, 1.66, '#ab5cf2'],
-    Mg: ['magnézium', 24.305, 2, 1.31, 1.41, '#8aff00'],
-    Al: ['alumínium', 26.982, 3, 1.61, 1.21, '#bfa6a6'],
-    Si: ['szilícium', 28.085, 4, 1.90, 1.11, '#f0c8a0'],
+    Na: [S.t('nátrium'), 22.990, 1, 0.93, 1.66, '#ab5cf2'],
+    Mg: [S.t('magnézium'), 24.305, 2, 1.31, 1.41, '#8aff00'],
+    Al: [S.t('alumínium'), 26.982, 3, 1.61, 1.21, '#bfa6a6'],
+    Si: [S.t('szilícium'), 28.085, 4, 1.90, 1.11, '#f0c8a0'],
     P: ['foszfor', 30.974, 5, 2.19, 1.07, '#ff8000'],
-    S: ['kén', 32.06, 6, 2.58, 1.05, '#e6d21e'],
-    Cl: ['klór', 35.45, 7, 3.16, 1.02, '#1fd01f'],
-    K: ['kálium', 39.098, 1, 0.82, 2.03, '#8f40d4'],
+    S: [S.t('kén'), 32.06, 6, 2.58, 1.05, '#e6d21e'],
+    Cl: [S.t('klór'), 35.45, 7, 3.16, 1.02, '#1fd01f'],
+    K: [S.t('kálium'), 39.098, 1, 0.82, 2.03, '#8f40d4'],
     Ca: ['kalcium', 40.078, 2, 1.00, 1.76, '#3dcc00'],
-    Br: ['bróm', 79.904, 7, 2.96, 1.20, '#a62929'],
-    I: ['jód', 126.90, 7, 2.66, 1.39, '#940094']
+    Br: [S.t('bróm'), 79.904, 7, 2.96, 1.20, '#a62929'],
+    I: [S.t('jód'), 126.90, 7, 2.66, 1.39, '#940094']
   };
   var METAL = { Li: 1, Na: 1, K: 1, Mg: 1, Ca: 1, Al: 1 };
   /* további elemek csak az egyenletekhez (moláris tömeg) */
@@ -101,7 +101,7 @@
       }
       if (c === '[') {
         var end = str.indexOf(']', i), m = /^([A-Z][a-z]?)(H(\d?))?([+-]\d|[+-]+)?$/.exec(str.slice(i + 1, end));
-        if (!m) throw new Error('SMILES hiba: ' + str);
+        if (!m) throw new Error(S.t('SMILES hiba: ') + str);
         var q = 0;
         if (m[4]) q = (m[4].charAt(0) === '+' ? 1 : -1) * (/\d/.test(m[4]) ? +m[4].charAt(1) : m[4].length);
         add(m[1], q, m[2] ? (m[3] ? +m[3] : 1) : 0); i = end + 1; continue;
@@ -109,7 +109,7 @@
       var two = str.substr(i, 2);
       if (two === 'Cl' || two === 'Br') { add(two, 0, -1); i += 2; continue; }
       if ('BCNOPSFI'.indexOf(c) >= 0) { add(c, 0, -1); i++; continue; }
-      throw new Error('SMILES hiba: ' + str + ' @' + i);
+      throw new Error(S.t('SMILES hiba: ') + str + ' @' + i);
     }
     var n = g.a.length, sum = [], k;
     for (k = 0; k < n; k++) sum.push(0);
@@ -209,148 +209,148 @@
   /* ================= molekulakönyvtár ================= */
   /* id, s: SMILES (Kekulé-alak), n: IUPAC (magyar) név, k: köznapi név, f: szokásos képlet, c: csoport,
    * fp: forráspont (1 atm), op: olvadáspont, mu: kísérleti dipólusmomentum (D), p: tulajdonság, u: felhasználás, h: veszély */
-  var CATS = { elem: 'Elemmolekulák', hidrid: 'Hidrogénvegyületek', oxid: 'Oxidok', sav: 'Szervetlen savak', ionos: 'Ionvegyületek, lúgok, sók', halogenid: 'Kovalens halogenidek',
-    alkan: 'Alkánok', ciklo: 'Cikloalkánok', alken: 'Alkének, diének', alkin: 'Alkinek', aromas: 'Aromás vegyületek', alkohol: 'Alkoholok', eter: 'Éterek',
-    oxo: 'Aldehidek és ketonok', karbonsav: 'Karbonsavak', eszter: 'Észterek', halogen: 'Halogénezett szénhidrogének', nitrogen: 'Nitrogéntartalmú szerves vegyületek', szenhidrat: 'Szénhidrátok' };
+  var CATS = { elem: S.t('Elemmolekulák'), hidrid: S.t('Hidrogénvegyületek'), oxid: 'Oxidok', sav: S.t('Szervetlen savak'), ionos: S.t('Ionvegyületek, lúgok, sók'), halogenid: S.t('Kovalens halogenidek'),
+    alkan: S.t('Alkánok'), ciklo: S.t('Cikloalkánok'), alken: S.t('Alkének, diének'), alkin: 'Alkinek', aromas: S.t('Aromás vegyületek'), alkohol: S.t('Alkoholok'), eter: S.t('Éterek'),
+    oxo: S.t('Aldehidek és ketonok'), karbonsav: 'Karbonsavak', eszter: S.t('Észterek'), halogen: S.t('Halogénezett szénhidrogének'), nitrogen: S.t('Nitrogéntartalmú szerves vegyületek'), szenhidrat: S.t('Szénhidrátok') };
   var LIB = [
     /* --- elemmolekulák --- */
-    { id: 'hidrogen', s: '[H][H]', n: 'hidrogén (dihidrogén)', k: 'hidrogéngáz', f: 'H2', c: 'elem', fp: '−253 °C', mu: 0, p: 'Színtelen, szagtalan, a legkisebb sűrűségű gáz.', u: 'Ammóniagyártás, üzemanyagcellák, zsírkeményítés (margarin).', h: 'Rendkívül tűzveszélyes; levegővel robbanóelegyet (durranógázt) képez.' },
-    { id: 'oxigen', s: 'O=O', n: 'oxigén (dioxigén)', k: '', f: 'O2', c: 'elem', fp: '−183 °C', mu: 0, p: 'Színtelen, szagtalan gáz, a levegő kb. 21%-a; az égést táplálja.', u: 'Légzés, orvosi oxigénterápia, hegesztés, acélgyártás.', h: 'Oxidáló: tiszta oxigénben az anyagok hevesen égnek.' },
-    { id: 'nitrogen', s: 'N#N', n: 'nitrogén (dinitrogén)', k: '', f: 'N2', c: 'elem', fp: '−196 °C', mu: 0, p: 'A levegő kb. 78%-a; a hármas kötés miatt nagyon stabil, nehezen reagál.', u: 'Ammóniagyártás, védőgáz élelmiszer-csomagolásban, folyékony nitrogénnel hűtés.', h: 'Zárt térben kiszoríthatja az oxigént (fulladásveszély); a folyékony nitrogén fagyási sérülést okoz.' },
-    { id: 'fluor', s: 'FF', n: 'fluor (difluor)', k: '', f: 'F2', c: 'elem', fp: '−188 °C', mu: 0, p: 'Halványsárga, rendkívül reakcióképes gáz; a fluor a legnagyobb elektronegativitású elem.', u: 'Fluorvegyületek (pl. teflon alapanyagai) gyártása.', h: 'Erősen mérgező és maró; szinte mindennel hevesen reagál.' },
-    { id: 'klor', s: 'ClCl', n: 'klór (diklór)', k: 'klórgáz', f: 'Cl2', c: 'elem', fp: '−34 °C', mu: 0, p: 'Sárgászöld, szúrós szagú, a levegőnél nehezebb gáz.', u: 'Víz fertőtlenítése, PVC és fehérítőszerek gyártása.', h: 'Mérgező, a légutakat marja. Hipó és savas vízkőoldó keverésekor is felszabadul – soha ne keverd őket!' },
-    { id: 'brom', s: 'BrBr', n: 'bróm (dibróm)', k: '', f: 'Br2', c: 'elem', fp: '59 °C', mu: 0, p: 'Vörösbarna, szobahőmérsékleten folyékony, illékony nemfém.', u: 'Égésgátlók, gyógyszerek gyártása; a brómos víz a kettős kötés kimutatására szolgál.', h: 'Maró, mérgező gőzei vannak.' },
-    { id: 'jod', s: 'II', n: 'jód (dijód)', k: '', f: 'I2', c: 'elem', mu: 0, p: 'Szürkésfekete, fémesen csillogó kristály; melegítve lila gőzzé szublimál.', u: 'Fertőtlenítés (jódtinktúra), keményítő kimutatása, jódozott só.', h: 'Bőrt és szemet irritál; nagy mennyiségben ártalmas.' },
-    { id: 'ozon', s: '[O-][O+]=O', n: 'ózon (trioxigén)', k: '', f: 'O3', c: 'elem', fp: '−112 °C', p: 'Szúrós szagú, halványkék gáz; a sztratoszférában elnyeli az UV-sugárzás nagy részét. Két egyenértékű határszerkezete van (rezonancia).', u: 'Víz- és levegőfertőtlenítés.', h: 'A talaj közelében mérgező, irritálja a légutakat (nyári szmog).' },
+    { id: 'hidrogen', s: '[H][H]', n: S.t('hidrogén (dihidrogén)'), k: S.t('hidrogéngáz'), f: 'H2', c: 'elem', fp: '−253 °C', mu: 0, p: S.t('Színtelen, szagtalan, a legkisebb sűrűségű gáz.'), u: S.t('Ammóniagyártás, üzemanyagcellák, zsírkeményítés (margarin).'), h: S.t('Rendkívül tűzveszélyes; levegővel robbanóelegyet (durranógázt) képez.') },
+    { id: 'oxigen', s: 'O=O', n: S.t('oxigén (dioxigén)'), k: '', f: 'O2', c: 'elem', fp: '−183 °C', mu: 0, p: S.t('Színtelen, szagtalan gáz, a levegő kb. 21%-a; az égést táplálja.'), u: S.t('Légzés, orvosi oxigénterápia, hegesztés, acélgyártás.'), h: S.t('Oxidáló: tiszta oxigénben az anyagok hevesen égnek.') },
+    { id: 'nitrogen', s: 'N#N', n: S.t('nitrogén (dinitrogén)'), k: '', f: 'N2', c: 'elem', fp: '−196 °C', mu: 0, p: S.t('A levegő kb. 78%-a; a hármas kötés miatt nagyon stabil, nehezen reagál.'), u: S.t('Ammóniagyártás, védőgáz élelmiszer-csomagolásban, folyékony nitrogénnel hűtés.'), h: S.t('Zárt térben kiszoríthatja az oxigént (fulladásveszély); a folyékony nitrogén fagyási sérülést okoz.') },
+    { id: 'fluor', s: 'FF', n: S.t('fluor (difluor)'), k: '', f: 'F2', c: 'elem', fp: '−188 °C', mu: 0, p: S.t('Halványsárga, rendkívül reakcióképes gáz; a fluor a legnagyobb elektronegativitású elem.'), u: S.t('Fluorvegyületek (pl. teflon alapanyagai) gyártása.'), h: S.t('Erősen mérgező és maró; szinte mindennel hevesen reagál.') },
+    { id: 'klor', s: 'ClCl', n: S.t('klór (diklór)'), k: S.t('klórgáz'), f: 'Cl2', c: 'elem', fp: '−34 °C', mu: 0, p: S.t('Sárgászöld, szúrós szagú, a levegőnél nehezebb gáz.'), u: S.t('Víz fertőtlenítése, PVC és fehérítőszerek gyártása.'), h: S.t('Mérgező, a légutakat marja. Hipó és savas vízkőoldó keverésekor is felszabadul – soha ne keverd őket!') },
+    { id: 'brom', s: 'BrBr', n: S.t('bróm (dibróm)'), k: '', f: 'Br2', c: 'elem', fp: '59 °C', mu: 0, p: S.t('Vörösbarna, szobahőmérsékleten folyékony, illékony nemfém.'), u: S.t('Égésgátlók, gyógyszerek gyártása; a brómos víz a kettős kötés kimutatására szolgál.'), h: S.t('Maró, mérgező gőzei vannak.') },
+    { id: 'jod', s: 'II', n: S.t('jód (dijód)'), k: '', f: 'I2', c: 'elem', mu: 0, p: S.t('Szürkésfekete, fémesen csillogó kristály; melegítve lila gőzzé szublimál.'), u: S.t('Fertőtlenítés (jódtinktúra), keményítő kimutatása, jódozott só.'), h: S.t('Bőrt és szemet irritál; nagy mennyiségben ártalmas.') },
+    { id: 'ozon', s: '[O-][O+]=O', n: S.t('ózon (trioxigén)'), k: '', f: 'O3', c: 'elem', fp: '−112 °C', p: S.t('Szúrós szagú, halványkék gáz; a sztratoszférában elnyeli az UV-sugárzás nagy részét. Két egyenértékű határszerkezete van (rezonancia).'), u: S.t('Víz- és levegőfertőtlenítés.'), h: S.t('A talaj közelében mérgező, irritálja a légutakat (nyári szmog).') },
     /* --- hidrogénvegyületek --- */
-    { id: 'viz', s: 'O', n: 'oxidán', k: 'víz', f: 'H2O', c: 'hidrid', fp: '100 °C', mu: 1.85, p: 'Színtelen, szagtalan folyadék; a hidrogénkötések miatt szokatlanul magas a forráspontja, a jég pedig könnyebb a folyékony víznél.', u: 'Az élet oldószere; ivóvíz, oldószer, hűtőközeg.', h: 'Nem veszélyes (a forró víz és a gőz azonban égési sérülést okoz).' },
-    { id: 'hidrogen-peroxid', s: 'OO', n: 'hidrogén-peroxid', k: '', f: 'H2O2', c: 'hidrid', fp: '150 °C', p: 'Színtelen folyadék, könnyen bomlik vízre és oxigénre.', u: 'Fertőtlenítés (3%-os oldat), hajszőkítés, papírfehérítés.', h: 'Tömény oldata maró és erősen oxidáló.' },
-    { id: 'ammonia', s: 'N', n: 'azán', k: 'ammónia', f: 'NH3', c: 'hidrid', fp: '−33 °C', mu: 1.47, p: 'Színtelen, szúrós szagú gáz; vízben nagyon jól oldódik, oldata lúgos kémhatású.', u: 'Műtrágyagyártás (Haber–Bosch-eljárás), hűtőközeg, tisztítószerek.', h: 'Mérgező és maró; a szemet és a légutakat károsítja.' },
-    { id: 'hidrazin', s: 'NN', n: 'hidrazin (diazán)', k: '', f: 'N2H4', c: 'hidrid', fp: '114 °C', p: 'Színtelen, ammóniaszagú folyadék, erős redukálószer.', u: 'Rakéta-hajtóanyag (műholdak manőverező hajtóművei), kazánvíz oxigénmentesítése.', h: 'Mérgező, maró, rákkeltő gyanús, tűzveszélyes.' },
-    { id: 'hf', s: 'F', n: 'hidrogén-fluorid', k: '', f: 'HF', c: 'hidrid', fp: '20 °C', mu: 1.83, p: 'Színtelen gáz vagy folyadék; vizes oldata, a folysav megtámadja az üveget.', u: 'Üvegmaratás, fluorvegyületek gyártása.', h: 'Rendkívül mérgező és maró; a bőrön át felszívódva is súlyos mérgezést okoz.' },
-    { id: 'hcl', s: 'Cl', n: 'hidrogén-klorid', k: '', f: 'HCl', c: 'hidrid', fp: '−85 °C', mu: 1.11, p: 'Színtelen, szúrós szagú gáz; vízben kiválóan oldódik, oldata az erős sav, a sósav.', u: 'Fémek pácolása, PVC-gyártás; a gyomorsav is sósavat tartalmaz.', h: 'Maró, a légutakat izgatja.' },
-    { id: 'hbr', s: 'Br', n: 'hidrogén-bromid', k: '', f: 'HBr', c: 'hidrid', fp: '−67 °C', mu: 0.83, p: 'Színtelen, szúrós szagú gáz; vizes oldata erős sav.', u: 'Brómvegyületek előállítása, szerves szintézisek.', h: 'Maró, mérgező.' },
-    { id: 'hi', s: 'I', n: 'hidrogén-jodid', k: '', f: 'HI', c: 'hidrid', fp: '−35 °C', mu: 0.45, p: 'Színtelen gáz; vizes oldata a halogén-hidrogénsavak közül a legerősebb sav.', u: 'Szerves szintézisek, redukálószer.', h: 'Maró.' },
-    { id: 'kenhidrogen', s: 'S', n: 'dihidrogén-szulfid', k: 'kén-hidrogén', f: 'H2S', c: 'hidrid', fp: '−60 °C', mu: 0.97, p: 'Színtelen, záptojásszagú gáz.', u: 'A kéngyártás kiindulási anyaga (földgáz kéntelenítése).', h: 'Nagyon mérgező; nagy koncentrációban bénítja a szaglást, ezért nem is érezzük.' },
-    { id: 'szilan', s: '[SiH4]', n: 'szilán', k: 'monoszilán', f: 'SiH4', c: 'hidrid', mu: 0, p: 'Színtelen gáz, levegőn magától meggyullad.', u: 'Félvezetőipar: szilíciumrétegek leválasztása chipekhez, napelemekhez.', h: 'Öngyulladó, tűzveszélyes.' },
+    { id: 'viz', s: 'O', n: S.t('oxidán'), k: S.t('víz'), f: 'H2O', c: 'hidrid', fp: '100 °C', mu: 1.85, p: S.t('Színtelen, szagtalan folyadék; a hidrogénkötések miatt szokatlanul magas a forráspontja, a jég pedig könnyebb a folyékony víznél.'), u: S.t('Az élet oldószere; ivóvíz, oldószer, hűtőközeg.'), h: S.t('Nem veszélyes (a forró víz és a gőz azonban égési sérülést okoz).') },
+    { id: 'hidrogen-peroxid', s: 'OO', n: S.t('hidrogén-peroxid'), k: '', f: 'H2O2', c: 'hidrid', fp: '150 °C', p: S.t('Színtelen folyadék, könnyen bomlik vízre és oxigénre.'), u: S.t('Fertőtlenítés (3%-os oldat), hajszőkítés, papírfehérítés.'), h: S.t('Tömény oldata maró és erősen oxidáló.') },
+    { id: 'ammonia', s: 'N', n: S.t('azán'), k: S.t('ammónia'), f: 'NH3', c: 'hidrid', fp: '−33 °C', mu: 1.47, p: S.t('Színtelen, szúrós szagú gáz; vízben nagyon jól oldódik, oldata lúgos kémhatású.'), u: S.t('Műtrágyagyártás (Haber–Bosch-eljárás), hűtőközeg, tisztítószerek.'), h: S.t('Mérgező és maró; a szemet és a légutakat károsítja.') },
+    { id: 'hidrazin', s: 'NN', n: S.t('hidrazin (diazán)'), k: '', f: 'N2H4', c: 'hidrid', fp: '114 °C', p: S.t('Színtelen, ammóniaszagú folyadék, erős redukálószer.'), u: S.t('Rakéta-hajtóanyag (műholdak manőverező hajtóművei), kazánvíz oxigénmentesítése.'), h: S.t('Mérgező, maró, rákkeltő gyanús, tűzveszélyes.') },
+    { id: 'hf', s: 'F', n: S.t('hidrogén-fluorid'), k: '', f: 'HF', c: 'hidrid', fp: '20 °C', mu: 1.83, p: S.t('Színtelen gáz vagy folyadék; vizes oldata, a folysav megtámadja az üveget.'), u: S.t('Üvegmaratás, fluorvegyületek gyártása.'), h: S.t('Rendkívül mérgező és maró; a bőrön át felszívódva is súlyos mérgezést okoz.') },
+    { id: 'hcl', s: 'Cl', n: S.t('hidrogén-klorid'), k: '', f: 'HCl', c: 'hidrid', fp: '−85 °C', mu: 1.11, p: S.t('Színtelen, szúrós szagú gáz; vízben kiválóan oldódik, oldata az erős sav, a sósav.'), u: S.t('Fémek pácolása, PVC-gyártás; a gyomorsav is sósavat tartalmaz.'), h: S.t('Maró, a légutakat izgatja.') },
+    { id: 'hbr', s: 'Br', n: S.t('hidrogén-bromid'), k: '', f: 'HBr', c: 'hidrid', fp: '−67 °C', mu: 0.83, p: S.t('Színtelen, szúrós szagú gáz; vizes oldata erős sav.'), u: S.t('Brómvegyületek előállítása, szerves szintézisek.'), h: S.t('Maró, mérgező.') },
+    { id: 'hi', s: 'I', n: S.t('hidrogén-jodid'), k: '', f: 'HI', c: 'hidrid', fp: '−35 °C', mu: 0.45, p: S.t('Színtelen gáz; vizes oldata a halogén-hidrogénsavak közül a legerősebb sav.'), u: S.t('Szerves szintézisek, redukálószer.'), h: S.t('Maró.') },
+    { id: 'kenhidrogen', s: 'S', n: S.t('dihidrogén-szulfid'), k: S.t('kén-hidrogén'), f: 'H2S', c: 'hidrid', fp: '−60 °C', mu: 0.97, p: S.t('Színtelen, záptojásszagú gáz.'), u: S.t('A kéngyártás kiindulási anyaga (földgáz kéntelenítése).'), h: S.t('Nagyon mérgező; nagy koncentrációban bénítja a szaglást, ezért nem is érezzük.') },
+    { id: 'szilan', s: '[SiH4]', n: S.t('szilán'), k: S.t('monoszilán'), f: 'SiH4', c: 'hidrid', mu: 0, p: S.t('Színtelen gáz, levegőn magától meggyullad.'), u: S.t('Félvezetőipar: szilíciumrétegek leválasztása chipekhez, napelemekhez.'), h: S.t('Öngyulladó, tűzveszélyes.') },
     /* --- oxidok --- */
-    { id: 'szen-dioxid', s: 'O=C=O', n: 'szén-dioxid', k: '', f: 'CO2', c: 'oxid', fp: '−78 °C-on szublimál', mu: 0, p: 'Színtelen, szagtalan, a levegőnél nehezebb gáz; vízben oldva szénsav keletkezik. Üvegházhatású gáz. Lineáris, ezért apoláris, bár a C=O kötések polárisak.', u: 'Szénsavas italok, tűzoltó készülékek, szárazjég; a fotoszintézis alapanyaga.', h: 'Zárt térben (pince, erjesztés) fulladást okozhat.' },
-    { id: 'szen-monoxid', s: '[C-]#[O+]', n: 'szén-monoxid', k: '', f: 'CO', c: 'oxid', fp: '−192 °C', mu: 0.11, p: 'Színtelen, szagtalan gáz; tökéletlen égéskor keletkezik. A szén és az oxigén között hármas kötés van (formális töltésekkel).', u: 'Kohászat (vasércek redukálása), szintézisgáz a vegyiparban.', h: 'Nagyon mérgező: a hemoglobinhoz kötődik, gátolja az oxigénszállítást. Gázkészülékek mellé CO-érzékelő kell!' },
-    { id: 'ken-dioxid', s: 'O=S=O', n: 'kén-dioxid', k: '', f: 'SO2', c: 'oxid', fp: '−10 °C', mu: 1.63, p: 'Színtelen, szúrós szagú gáz; vízben oldva kénessav keletkezik – a savas eső egyik okozója.', u: 'Kénsavgyártás, borászat (kénezés, tartósítás: E220).', h: 'Mérgező, a légutakat irritálja.' },
-    { id: 'ken-trioxid', s: 'O=S(=O)=O', n: 'kén-trioxid', k: '', f: 'SO3', c: 'oxid', fp: '45 °C', mu: 0, p: 'Fehér, illékony szilárd anyag; vízzel hevesen kénsavvá egyesül.', u: 'A kénsavgyártás köztiterméke.', h: 'Erősen maró, vízzel hevesen reagál.' },
-    { id: 'dinitrogen-oxid', s: '[N-]=[N+]=O', n: 'dinitrogén-oxid', k: 'kéjgáz', f: 'N2O', c: 'oxid', fp: '−88 °C', p: 'Színtelen, édeskés szagú gáz, lineáris molekula.', u: 'Orvosi fájdalomcsillapítás és altatás, habszifonok hajtógáza.', h: 'Visszaélésszerű belégzése idegkárosodást és fulladást okozhat; erős üvegházhatású gáz.' },
+    { id: 'szen-dioxid', s: 'O=C=O', n: S.t('szén-dioxid'), k: '', f: 'CO2', c: 'oxid', fp: S.t('−78 °C-on szublimál'), mu: 0, p: S.t('Színtelen, szagtalan, a levegőnél nehezebb gáz; vízben oldva szénsav keletkezik. Üvegházhatású gáz. Lineáris, ezért apoláris, bár a C=O kötések polárisak.'), u: S.t('Szénsavas italok, tűzoltó készülékek, szárazjég; a fotoszintézis alapanyaga.'), h: S.t('Zárt térben (pince, erjesztés) fulladást okozhat.') },
+    { id: 'szen-monoxid', s: '[C-]#[O+]', n: S.t('szén-monoxid'), k: '', f: 'CO', c: 'oxid', fp: '−192 °C', mu: 0.11, p: S.t('Színtelen, szagtalan gáz; tökéletlen égéskor keletkezik. A szén és az oxigén között hármas kötés van (formális töltésekkel).'), u: S.t('Kohászat (vasércek redukálása), szintézisgáz a vegyiparban.'), h: S.t('Nagyon mérgező: a hemoglobinhoz kötődik, gátolja az oxigénszállítást. Gázkészülékek mellé CO-érzékelő kell!') },
+    { id: 'ken-dioxid', s: 'O=S=O', n: S.t('kén-dioxid'), k: '', f: 'SO2', c: 'oxid', fp: '−10 °C', mu: 1.63, p: S.t('Színtelen, szúrós szagú gáz; vízben oldva kénessav keletkezik – a savas eső egyik okozója.'), u: S.t('Kénsavgyártás, borászat (kénezés, tartósítás: E220).'), h: S.t('Mérgező, a légutakat irritálja.') },
+    { id: 'ken-trioxid', s: 'O=S(=O)=O', n: S.t('kén-trioxid'), k: '', f: 'SO3', c: 'oxid', fp: '45 °C', mu: 0, p: S.t('Fehér, illékony szilárd anyag; vízzel hevesen kénsavvá egyesül.'), u: S.t('A kénsavgyártás köztiterméke.'), h: S.t('Erősen maró, vízzel hevesen reagál.') },
+    { id: 'dinitrogen-oxid', s: '[N-]=[N+]=O', n: S.t('dinitrogén-oxid'), k: S.t('kéjgáz'), f: 'N2O', c: 'oxid', fp: '−88 °C', p: S.t('Színtelen, édeskés szagú gáz, lineáris molekula.'), u: S.t('Orvosi fájdalomcsillapítás és altatás, habszifonok hajtógáza.'), h: S.t('Visszaélésszerű belégzése idegkárosodást és fulladást okozhat; erős üvegházhatású gáz.') },
     /* --- szervetlen savak --- */
-    { id: 'kensav', s: 'OS(=O)(=O)O', n: 'kénsav', k: '', f: 'H2SO4', c: 'sav', fp: '337 °C', p: 'Olajszerű, színtelen, erős sav; erősen vízelvonó.', u: 'A vegyipar legnagyobb mennyiségben gyártott anyaga: műtrágyák, akkumulátorsav, festékek.', h: 'Erősen maró! Hígításkor mindig a savat öntjük a vízbe, sosem fordítva.' },
-    { id: 'kenessav', s: 'OS(=O)O', n: 'kénessav', k: '', f: 'H2SO3', c: 'sav', p: 'Csak vizes oldatban létezik: a kén-dioxid vizes oldata.', u: 'Fehérítés, tartósítás.', h: 'Maró, irritáló.' },
-    { id: 'salétromsav', s: 'O[N+](=O)[O-]', n: 'salétromsav', k: '', f: 'HNO3', c: 'sav', fp: '83 °C', p: 'Színtelen, erős, oxidáló sav; fény hatására bomlik és megsárgul. A nitrogénen +1, az egyik oxigénen −1 formális töltés van.', u: 'Műtrágyák (ammónium-nitrát), robbanóanyagok, választóvíz (az ezüstöt oldja, az aranyat nem).', h: 'Erősen maró és oxidáló; a bőrt sárgára festi.' },
-    { id: 'foszforsav', s: 'OP(=O)(O)O', n: 'foszforsav', k: 'ortofoszforsav', f: 'H3PO4', c: 'sav', p: 'Színtelen, szilárd vagy szirupos, közepesen erős sav.', u: 'Műtrágyák, rozsdaeltávolítók, kólák savanyítása (E338).', h: 'Tömény formában maró.' },
-    { id: 'szensav', s: 'OC(=O)O', n: 'szénsav', k: '', f: 'H2CO3', c: 'sav', p: 'Gyenge, bomlékony sav; csak vizes oldatban létezik, könnyen szén-dioxidra és vízre bomlik.', u: 'A szénsavas italok „szénsava” (valójában főleg oldott CO₂); a vér pH-jának szabályozása.', h: 'Nem veszélyes.' },
-    { id: 'hcn', s: 'C#N', n: 'hidrogén-cianid', k: 'ciánhidrogén, kéksav', f: 'HCN', c: 'sav', fp: '26 °C', mu: 2.98, p: 'Színtelen, keserűmandula-szagú, nagyon illékony folyadék; lineáris molekula.', u: 'Műanyag-alapanyagok (pl. akrilnitril, nejlon) gyártása.', h: 'Rendkívül mérgező: a sejtlégzést gátolja.' },
-    { id: 'hipoklorossav', s: 'OCl', n: 'hipoklórossav', k: '', f: 'HOCl', c: 'sav', p: 'Gyenge sav, csak vizes oldatban létezik; erős oxidálószer.', u: 'Fertőtlenítés: a klóros víz és a hipó hatóanyaga.', h: 'Irritáló; savval keverve klórgáz szabadulhat fel.' },
+    { id: 'kensav', s: 'OS(=O)(=O)O', n: S.t('kénsav'), k: '', f: 'H2SO4', c: 'sav', fp: '337 °C', p: S.t('Olajszerű, színtelen, erős sav; erősen vízelvonó.'), u: S.t('A vegyipar legnagyobb mennyiségben gyártott anyaga: műtrágyák, akkumulátorsav, festékek.'), h: S.t('Erősen maró! Hígításkor mindig a savat öntjük a vízbe, sosem fordítva.') },
+    { id: 'kenessav', s: 'OS(=O)O', n: S.t('kénessav'), k: '', f: 'H2SO3', c: 'sav', p: S.t('Csak vizes oldatban létezik: a kén-dioxid vizes oldata.'), u: S.t('Fehérítés, tartósítás.'), h: S.t('Maró, irritáló.') },
+    { id: 'salétromsav', s: 'O[N+](=O)[O-]', n: 'salétromsav', k: '', f: 'HNO3', c: 'sav', fp: '83 °C', p: S.t('Színtelen, erős, oxidáló sav; fény hatására bomlik és megsárgul. A nitrogénen +1, az egyik oxigénen −1 formális töltés van.'), u: S.t('Műtrágyák (ammónium-nitrát), robbanóanyagok, választóvíz (az ezüstöt oldja, az aranyat nem).'), h: S.t('Erősen maró és oxidáló; a bőrt sárgára festi.') },
+    { id: 'foszforsav', s: 'OP(=O)(O)O', n: 'foszforsav', k: 'ortofoszforsav', f: 'H3PO4', c: 'sav', p: S.t('Színtelen, szilárd vagy szirupos, közepesen erős sav.'), u: S.t('Műtrágyák, rozsdaeltávolítók, kólák savanyítása (E338).'), h: S.t('Tömény formában maró.') },
+    { id: 'szensav', s: 'OC(=O)O', n: S.t('szénsav'), k: '', f: 'H2CO3', c: 'sav', p: S.t('Gyenge, bomlékony sav; csak vizes oldatban létezik, könnyen szén-dioxidra és vízre bomlik.'), u: S.t('A szénsavas italok „szénsava” (valójában főleg oldott CO₂); a vér pH-jának szabályozása.'), h: S.t('Nem veszélyes.') },
+    { id: 'hcn', s: 'C#N', n: S.t('hidrogén-cianid'), k: S.t('ciánhidrogén, kéksav'), f: 'HCN', c: 'sav', fp: '26 °C', mu: 2.98, p: S.t('Színtelen, keserűmandula-szagú, nagyon illékony folyadék; lineáris molekula.'), u: S.t('Műanyag-alapanyagok (pl. akrilnitril, nejlon) gyártása.'), h: S.t('Rendkívül mérgező: a sejtlégzést gátolja.') },
+    { id: 'hipoklorossav', s: 'OCl', n: S.t('hipoklórossav'), k: '', f: 'HOCl', c: 'sav', p: S.t('Gyenge sav, csak vizes oldatban létezik; erős oxidálószer.'), u: S.t('Fertőtlenítés: a klóros víz és a hipó hatóanyaga.'), h: S.t('Irritáló; savval keverve klórgáz szabadulhat fel.') },
     /* --- ionvegyületek, lúgok, sók --- */
-    { id: 'natrium-klorid', s: '[Na]Cl', n: 'nátrium-klorid', k: 'konyhasó, kősó', f: 'NaCl', c: 'ionos', op: '801 °C', p: 'Fehér, kocka alakú kristályokból álló ionvegyület, vízben jól oldódik. A rajzon egy vonal jelöli, valójában Na⁺- és Cl⁻-ionok rácsáról van szó.', u: 'Ételízesítés, tartósítás, útsózás, klór és nátrium-hidroxid gyártása.', h: 'Kis mennyiségben nem veszélyes; a túlzott sófogyasztás emeli a vérnyomást.' },
-    { id: 'natrium-hidroxid', s: '[Na]O', n: 'nátrium-hidroxid', k: 'marónátron, lúgkő', f: 'NaOH', c: 'ionos', op: '318 °C', p: 'Fehér, nedvszívó szilárd anyag; vizes oldata erős lúg.', u: 'Szappangyártás, lefolyótisztítók, papíripar.', h: 'Erősen maró, különösen a szemre veszélyes!' },
-    { id: 'kalium-hidroxid', s: '[K]O', n: 'kálium-hidroxid', k: 'marókáli', f: 'KOH', c: 'ionos', p: 'Fehér, nedvszívó szilárd anyag; vizes oldata erős lúg.', u: 'Lágyszappanok, lúgos elemek elektrolitja, biodízelgyártás.', h: 'Erősen maró.' },
-    { id: 'kalium-klorid', s: '[K]Cl', n: 'kálium-klorid', k: '', f: 'KCl', c: 'ionos', p: 'Fehér, sós ízű kristályos ionvegyület.', u: 'Káliumtartalmú műtrágya, „csökkentett nátriumtartalmú” sópótló.', h: 'Nagy mennyiségben szívritmuszavart okozhat.' },
-    { id: 'szodabikarbona', s: '[Na]OC(=O)O', n: 'nátrium-hidrogén-karbonát', k: 'szódabikarbóna', f: 'NaHCO3', c: 'ionos', p: 'Fehér por; savakkal pezsegve szén-dioxidot fejleszt, hevítve is CO₂-t ad le.', u: 'Sütőpor, gyomorsav közömbösítése, poroltó.', h: 'Nem veszélyes.' },
+    { id: 'natrium-klorid', s: '[Na]Cl', n: S.t('nátrium-klorid'), k: S.t('konyhasó, kősó'), f: 'NaCl', c: 'ionos', op: '801 °C', p: S.t('Fehér, kocka alakú kristályokból álló ionvegyület, vízben jól oldódik. A rajzon egy vonal jelöli, valójában Na⁺- és Cl⁻-ionok rácsáról van szó.'), u: S.t('Ételízesítés, tartósítás, útsózás, klór és nátrium-hidroxid gyártása.'), h: S.t('Kis mennyiségben nem veszélyes; a túlzott sófogyasztás emeli a vérnyomást.') },
+    { id: 'natrium-hidroxid', s: '[Na]O', n: S.t('nátrium-hidroxid'), k: S.t('marónátron, lúgkő'), f: 'NaOH', c: 'ionos', op: '318 °C', p: S.t('Fehér, nedvszívó szilárd anyag; vizes oldata erős lúg.'), u: S.t('Szappangyártás, lefolyótisztítók, papíripar.'), h: S.t('Erősen maró, különösen a szemre veszélyes!') },
+    { id: 'kalium-hidroxid', s: '[K]O', n: S.t('kálium-hidroxid'), k: S.t('marókáli'), f: 'KOH', c: 'ionos', p: S.t('Fehér, nedvszívó szilárd anyag; vizes oldata erős lúg.'), u: S.t('Lágyszappanok, lúgos elemek elektrolitja, biodízelgyártás.'), h: S.t('Erősen maró.') },
+    { id: 'kalium-klorid', s: '[K]Cl', n: S.t('kálium-klorid'), k: '', f: 'KCl', c: 'ionos', p: S.t('Fehér, sós ízű kristályos ionvegyület.'), u: S.t('Káliumtartalmú műtrágya, „csökkentett nátriumtartalmú” sópótló.'), h: S.t('Nagy mennyiségben szívritmuszavart okozhat.') },
+    { id: 'szodabikarbona', s: '[Na]OC(=O)O', n: S.t('nátrium-hidrogén-karbonát'), k: S.t('szódabikarbóna'), f: 'NaHCO3', c: 'ionos', p: S.t('Fehér por; savakkal pezsegve szén-dioxidot fejleszt, hevítve is CO₂-t ad le.'), u: S.t('Sütőpor, gyomorsav közömbösítése, poroltó.'), h: S.t('Nem veszélyes.') },
     /* --- kovalens halogenidek (VSEPR-példák) --- */
-    { id: 'bor-trifluorid', s: 'FB(F)F', n: 'bór-trifluorid', k: '', f: 'BF3', c: 'halogenid', fp: '−100 °C', mu: 0, p: 'Színtelen, szúrós szagú gáz. A bórnak csak 6 elektron jut a vegyértékhéján (elektronhiányos, Lewis-sav); síkháromszög alakú.', u: 'Katalizátor a szerves vegyiparban.', h: 'Mérgező, maró.' },
-    { id: 'foszfor-triklorid', s: 'ClP(Cl)Cl', n: 'foszfor-triklorid', k: '', f: 'PCl3', c: 'halogenid', fp: '76 °C', p: 'Színtelen, füstölgő folyadék, trigonális piramis alakú molekula; vízzel hevesen reagál.', u: 'Növényvédő szerek, égésgátlók alapanyaga.', h: 'Mérgező, maró.' },
-    { id: 'foszfor-pentaklorid', s: 'ClP(Cl)(Cl)(Cl)Cl', n: 'foszfor-pentaklorid', k: '', f: 'PCl5', c: 'halogenid', mu: 0, p: 'Halványsárga kristályos anyag; gázállapotban trigonális bipiramis alakú molekula (a P-nek 10 elektron jut: kiterjesztett oktett).', u: 'Klórozószer a szerves kémiában.', h: 'Maró, vízzel hevesen reagál.' },
-    { id: 'ken-hexafluorid', s: 'FS(F)(F)(F)(F)F', n: 'kén-hexafluorid', k: '', f: 'SF6', c: 'halogenid', mu: 0, p: 'Színtelen, szagtalan, nagyon stabil, nehéz gáz; oktaéderes molekula.', u: 'Elektromos szigetelőgáz nagyfeszültségű kapcsolókban.', h: 'Nem mérgező, de az egyik legerősebb üvegházhatású gáz.' },
-    { id: 'klor-trifluorid', s: 'FCl(F)F', n: 'klór-trifluorid', k: '', f: 'ClF3', c: 'halogenid', fp: '12 °C', p: 'Színtelen gáz; T-alakú molekula (3 kötő és 2 nemkötő elektronpár a klóron). Az egyik legreakcióképesebb ismert vegyület.', u: 'Félvezetőipari tisztítás.', h: 'Rendkívül veszélyes: oxidáló, maró, mérgező – sok anyagot (még az üveget is) meggyújthat.' },
+    { id: 'bor-trifluorid', s: 'FB(F)F', n: S.t('bór-trifluorid'), k: '', f: 'BF3', c: 'halogenid', fp: '−100 °C', mu: 0, p: S.t('Színtelen, szúrós szagú gáz. A bórnak csak 6 elektron jut a vegyértékhéján (elektronhiányos, Lewis-sav); síkháromszög alakú.'), u: S.t('Katalizátor a szerves vegyiparban.'), h: S.t('Mérgező, maró.') },
+    { id: 'foszfor-triklorid', s: 'ClP(Cl)Cl', n: 'foszfor-triklorid', k: '', f: 'PCl3', c: 'halogenid', fp: '76 °C', p: S.t('Színtelen, füstölgő folyadék, trigonális piramis alakú molekula; vízzel hevesen reagál.'), u: S.t('Növényvédő szerek, égésgátlók alapanyaga.'), h: S.t('Mérgező, maró.') },
+    { id: 'foszfor-pentaklorid', s: 'ClP(Cl)(Cl)(Cl)Cl', n: 'foszfor-pentaklorid', k: '', f: 'PCl5', c: 'halogenid', mu: 0, p: S.t('Halványsárga kristályos anyag; gázállapotban trigonális bipiramis alakú molekula (a P-nek 10 elektron jut: kiterjesztett oktett).'), u: S.t('Klórozószer a szerves kémiában.'), h: S.t('Maró, vízzel hevesen reagál.') },
+    { id: 'ken-hexafluorid', s: 'FS(F)(F)(F)(F)F', n: S.t('kén-hexafluorid'), k: '', f: 'SF6', c: 'halogenid', mu: 0, p: S.t('Színtelen, szagtalan, nagyon stabil, nehéz gáz; oktaéderes molekula.'), u: S.t('Elektromos szigetelőgáz nagyfeszültségű kapcsolókban.'), h: S.t('Nem mérgező, de az egyik legerősebb üvegházhatású gáz.') },
+    { id: 'klor-trifluorid', s: 'FCl(F)F', n: S.t('klór-trifluorid'), k: '', f: 'ClF3', c: 'halogenid', fp: '12 °C', p: S.t('Színtelen gáz; T-alakú molekula (3 kötő és 2 nemkötő elektronpár a klóron). Az egyik legreakcióképesebb ismert vegyület.'), u: S.t('Félvezetőipari tisztítás.'), h: S.t('Rendkívül veszélyes: oxidáló, maró, mérgező – sok anyagot (még az üveget is) meggyújthat.') },
     /* --- alkánok --- */
-    { id: 'metan', s: 'C', n: 'metán', k: '', f: 'CH4', c: 'alkan', fp: '−162 °C', mu: 0, p: 'A legegyszerűbb szénhidrogén; színtelen, szagtalan gáz, a földgáz fő alkotója. Tetraéderes molekula.', u: 'Fűtés, főzés (földgáz), hidrogéngyártás.', h: 'Rendkívül tűzveszélyes; erős üvegházhatású gáz. A földgáz szagát hozzáadott szagosító anyag adja.' },
-    { id: 'etan', s: 'CC', n: 'etán', k: '', f: 'C2H6', c: 'alkan', fp: '−89 °C', mu: 0, p: 'Színtelen, szagtalan gáz, a földgázban is előfordul.', u: 'Eténgyártás (krakkolás).', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'propan', s: 'CCC', n: 'propán', k: '', f: 'C3H8', c: 'alkan', fp: '−42 °C', p: 'Színtelen gáz, nyomás alatt könnyen cseppfolyósítható.', u: 'PB-gáz (propán-bután): gázpalack, kempingfőző, autógáz.', h: 'Rendkívül tűzveszélyes; a levegőnél nehezebb, mélyedésekben összegyűlhet.' },
-    { id: 'butan', s: 'CCCC', n: 'bután', k: 'n-bután', f: 'C4H10', c: 'alkan', fp: '−0,5 °C', p: 'Színtelen, könnyen cseppfolyósítható gáz; egyenes (el nem ágazó) szénlánc.', u: 'Öngyújtók, PB-gáz, aeroszolos palackok hajtógáza.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'izobutan', s: 'CC(C)C', n: '2-metilpropán', k: 'izobután', f: 'C4H10', c: 'alkan', fp: '−12 °C', p: 'A bután elágazó láncú izomerje: ugyanaz az összegképlet (C₄H₁₀), más a szerkezet és a forráspont.', u: 'Hűtőközeg (R600a) hűtőszekrényekben, hajtógáz.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'pentan', s: 'CCCCC', n: 'pentán', k: 'n-pentán', f: 'C5H12', c: 'alkan', fp: '36 °C', p: 'Színtelen, illékony folyadék.', u: 'Oldószer, polisztirolhab (hungarocell) habosítása.', h: 'Tűzveszélyes, gőze kábító.' },
-    { id: 'izopentan', s: 'CC(C)CC', n: '2-metilbután', k: 'izopentán', f: 'C5H12', c: 'alkan', fp: '28 °C', p: 'Elágazó láncú pentánizomer, nagyon illékony folyadék.', u: 'A benzin egyik komponense, oldószer.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'neopentan', s: 'CC(C)(C)C', n: '2,2-dimetilpropán', k: 'neopentán', f: 'C5H12', c: 'alkan', fp: '9,5 °C', mu: 0, p: 'A legelágazóbb pentánizomer: gömbszerű molekula, kisebb felületen érintkezik a szomszédaival, ezért a legalacsonyabb a forráspontja.', u: 'Főleg kutatás, összehasonlítások.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'hexan', s: 'CCCCCC', n: 'hexán', k: 'n-hexán', f: 'C6H14', c: 'alkan', fp: '69 °C', p: 'Színtelen, benzinszagú folyadék.', u: 'Oldószer, étolajok kivonása magvakból, ragasztók.', h: 'Tűzveszélyes; tartós belégzése idegkárosodást okozhat.' },
-    { id: '2-metilpentan', s: 'CC(C)CCC', n: '2-metilpentán', k: 'izohexán', f: 'C6H14', c: 'alkan', fp: '60 °C', p: 'A hexán egyik elágazó láncú izomerje.', u: 'A benzin komponense, oldószer.', h: 'Tűzveszélyes.' },
-    { id: '3-metilpentan', s: 'CCC(C)CC', n: '3-metilpentán', k: '', f: 'C6H14', c: 'alkan', fp: '63 °C', p: 'A hexán egyik elágazó láncú izomerje (a metilcsoport a lánc közepén van).', u: 'A benzin komponense, oldószer.', h: 'Tűzveszélyes.' },
-    { id: '22-dimetilbutan', s: 'CC(C)(C)CC', n: '2,2-dimetilbután', k: 'neohexán', f: 'C6H14', c: 'alkan', fp: '50 °C', p: 'A legelágazóbb hexánizomer, ezért a legalacsonyabb forráspontú közülük.', u: 'Benzinadalék (magas oktánszám).', h: 'Tűzveszélyes.' },
-    { id: '23-dimetilbutan', s: 'CC(C)C(C)C', n: '2,3-dimetilbután', k: '', f: 'C6H14', c: 'alkan', fp: '58 °C', p: 'Két szomszédos szénatomon elágazó hexánizomer.', u: 'Benzinadalék, kutatás.', h: 'Tűzveszélyes.' },
+    { id: 'metan', s: 'C', n: S.t('metán'), k: '', f: 'CH4', c: 'alkan', fp: '−162 °C', mu: 0, p: S.t('A legegyszerűbb szénhidrogén; színtelen, szagtalan gáz, a földgáz fő alkotója. Tetraéderes molekula.'), u: S.t('Fűtés, főzés (földgáz), hidrogéngyártás.'), h: S.t('Rendkívül tűzveszélyes; erős üvegházhatású gáz. A földgáz szagát hozzáadott szagosító anyag adja.') },
+    { id: 'etan', s: 'CC', n: S.t('etán'), k: '', f: 'C2H6', c: 'alkan', fp: '−89 °C', mu: 0, p: S.t('Színtelen, szagtalan gáz, a földgázban is előfordul.'), u: S.t('Eténgyártás (krakkolás).'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'propan', s: 'CCC', n: S.t('propán'), k: '', f: 'C3H8', c: 'alkan', fp: '−42 °C', p: S.t('Színtelen gáz, nyomás alatt könnyen cseppfolyósítható.'), u: S.t('PB-gáz (propán-bután): gázpalack, kempingfőző, autógáz.'), h: S.t('Rendkívül tűzveszélyes; a levegőnél nehezebb, mélyedésekben összegyűlhet.') },
+    { id: 'butan', s: 'CCCC', n: S.t('bután'), k: S.t('n-bután'), f: 'C4H10', c: 'alkan', fp: '−0,5 °C', p: S.t('Színtelen, könnyen cseppfolyósítható gáz; egyenes (el nem ágazó) szénlánc.'), u: S.t('Öngyújtók, PB-gáz, aeroszolos palackok hajtógáza.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'izobutan', s: 'CC(C)C', n: S.t('2-metilpropán'), k: S.t('izobután'), f: 'C4H10', c: 'alkan', fp: '−12 °C', p: S.t('A bután elágazó láncú izomerje: ugyanaz az összegképlet (C₄H₁₀), más a szerkezet és a forráspont.'), u: S.t('Hűtőközeg (R600a) hűtőszekrényekben, hajtógáz.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'pentan', s: 'CCCCC', n: S.t('pentán'), k: S.t('n-pentán'), f: 'C5H12', c: 'alkan', fp: '36 °C', p: S.t('Színtelen, illékony folyadék.'), u: S.t('Oldószer, polisztirolhab (hungarocell) habosítása.'), h: S.t('Tűzveszélyes, gőze kábító.') },
+    { id: 'izopentan', s: 'CC(C)CC', n: S.t('2-metilbután'), k: S.t('izopentán'), f: 'C5H12', c: 'alkan', fp: '28 °C', p: S.t('Elágazó láncú pentánizomer, nagyon illékony folyadék.'), u: S.t('A benzin egyik komponense, oldószer.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'neopentan', s: 'CC(C)(C)C', n: S.t('2,2-dimetilpropán'), k: S.t('neopentán'), f: 'C5H12', c: 'alkan', fp: '9,5 °C', mu: 0, p: S.t('A legelágazóbb pentánizomer: gömbszerű molekula, kisebb felületen érintkezik a szomszédaival, ezért a legalacsonyabb a forráspontja.'), u: S.t('Főleg kutatás, összehasonlítások.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'hexan', s: 'CCCCCC', n: S.t('hexán'), k: S.t('n-hexán'), f: 'C6H14', c: 'alkan', fp: '69 °C', p: S.t('Színtelen, benzinszagú folyadék.'), u: S.t('Oldószer, étolajok kivonása magvakból, ragasztók.'), h: S.t('Tűzveszélyes; tartós belégzése idegkárosodást okozhat.') },
+    { id: '2-metilpentan', s: 'CC(C)CCC', n: S.t('2-metilpentán'), k: S.t('izohexán'), f: 'C6H14', c: 'alkan', fp: '60 °C', p: S.t('A hexán egyik elágazó láncú izomerje.'), u: S.t('A benzin komponense, oldószer.'), h: S.t('Tűzveszélyes.') },
+    { id: '3-metilpentan', s: 'CCC(C)CC', n: S.t('3-metilpentán'), k: '', f: 'C6H14', c: 'alkan', fp: '63 °C', p: S.t('A hexán egyik elágazó láncú izomerje (a metilcsoport a lánc közepén van).'), u: S.t('A benzin komponense, oldószer.'), h: S.t('Tűzveszélyes.') },
+    { id: '22-dimetilbutan', s: 'CC(C)(C)CC', n: S.t('2,2-dimetilbután'), k: S.t('neohexán'), f: 'C6H14', c: 'alkan', fp: '50 °C', p: S.t('A legelágazóbb hexánizomer, ezért a legalacsonyabb forráspontú közülük.'), u: S.t('Benzinadalék (magas oktánszám).'), h: S.t('Tűzveszélyes.') },
+    { id: '23-dimetilbutan', s: 'CC(C)C(C)C', n: S.t('2,3-dimetilbután'), k: '', f: 'C6H14', c: 'alkan', fp: '58 °C', p: S.t('Két szomszédos szénatomon elágazó hexánizomer.'), u: S.t('Benzinadalék, kutatás.'), h: S.t('Tűzveszélyes.') },
     /* --- cikloalkánok --- */
-    { id: 'ciklopropan', s: 'C1CC1', n: 'ciklopropán', k: '', f: 'C3H6', c: 'ciklo', fp: '−33 °C', p: 'Feszült, háromtagú gyűrű: a 60°-os gyűrűszög messze van a tetraéderes 109,5°-tól, ezért reakcióképes.', u: 'Régen altatószer volt.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'ciklobutan', s: 'C1CCC1', n: 'ciklobután', k: '', f: 'C4H8', c: 'ciklo', fp: '12 °C', p: 'Négytagú, szintén feszült gyűrű; a butének izomerje (C₄H₈).', u: 'Főleg kutatás.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'metilciklopropan', s: 'CC1CC1', n: 'metilciklopropán', k: '', f: 'C4H8', c: 'ciklo', p: 'Háromtagú gyűrű egy metilcsoporttal; a C₄H₈ képletű izomerek egyike.', u: 'Kutatás.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'ciklohexan', s: 'C1CCCCC1', n: 'ciklohexán', k: '', f: 'C6H12', c: 'ciklo', fp: '81 °C', mu: 0, p: 'Hattagú gyűrű; feszültségmentes „szék” konformációt vesz fel, így minden kötésszög közel 109,5°.', u: 'A nejlon alapanyagainak gyártása, oldószer.', h: 'Tűzveszélyes, irritáló.' },
+    { id: 'ciklopropan', s: 'C1CC1', n: S.t('ciklopropán'), k: '', f: 'C3H6', c: 'ciklo', fp: '−33 °C', p: S.t('Feszült, háromtagú gyűrű: a 60°-os gyűrűszög messze van a tetraéderes 109,5°-tól, ezért reakcióképes.'), u: S.t('Régen altatószer volt.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'ciklobutan', s: 'C1CCC1', n: S.t('ciklobután'), k: '', f: 'C4H8', c: 'ciklo', fp: '12 °C', p: S.t('Négytagú, szintén feszült gyűrű; a butének izomerje (C₄H₈).'), u: S.t('Főleg kutatás.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'metilciklopropan', s: 'CC1CC1', n: S.t('metilciklopropán'), k: '', f: 'C4H8', c: 'ciklo', p: S.t('Háromtagú gyűrű egy metilcsoporttal; a C₄H₈ képletű izomerek egyike.'), u: S.t('Kutatás.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'ciklohexan', s: 'C1CCCCC1', n: S.t('ciklohexán'), k: '', f: 'C6H12', c: 'ciklo', fp: '81 °C', mu: 0, p: S.t('Hattagú gyűrű; feszültségmentes „szék” konformációt vesz fel, így minden kötésszög közel 109,5°.'), u: S.t('A nejlon alapanyagainak gyártása, oldószer.'), h: S.t('Tűzveszélyes, irritáló.') },
     /* --- alkének, diének --- */
-    { id: 'eten', s: 'C=C', n: 'etén', k: 'etilén', f: 'C2H4', c: 'alken', fp: '−104 °C', mu: 0, p: 'Színtelen, édeskés szagú gáz; sík molekula, a kettős kötés miatt könnyen addícionál.', u: 'Polietilén (PE) gyártása; növényi hormon, érleli a gyümölcsöket.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'propen', s: 'C=CC', n: 'propén', k: 'propilén', f: 'C3H6', c: 'alken', fp: '−48 °C', p: 'Színtelen gáz, a ciklopropán izomerje.', u: 'Polipropilén (PP) gyártása.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'but-1-en', s: 'C=CCC', n: 'but-1-én', k: '', f: 'C4H8', c: 'alken', fp: '−6 °C', p: 'A kettős kötés a lánc végén van.', u: 'Polietilén-kopolimerek (LLDPE) gyártása.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'but-2-en', s: 'CC=CC', n: 'but-2-én', k: '', f: 'C4H8', c: 'alken', p: 'A kettős kötés a lánc közepén van; cisz- és transz-izomerje is létezik (ezt a modell nem különbözteti meg).', u: 'Benzinadalékok, butadién gyártása.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'izobutilen', s: 'C=C(C)C', n: '2-metilpropén', k: 'izobutilén', f: 'C4H8', c: 'alken', fp: '−7 °C', p: 'Elágazó láncú butén.', u: 'Butilkaucsuk (belső gumik) gyártása.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'butadien', s: 'C=CC=C', n: 'buta-1,3-dién', k: 'butadién', f: 'C4H6', c: 'alken', fp: '−4 °C', p: 'Két konjugált kettős kötést tartalmazó gáz.', u: 'Szintetikus kaucsuk (gumiabroncsok) gyártása.', h: 'Rendkívül tűzveszélyes, rákkeltő.' },
+    { id: 'eten', s: 'C=C', n: S.t('etén'), k: S.t('etilén'), f: 'C2H4', c: 'alken', fp: '−104 °C', mu: 0, p: S.t('Színtelen, édeskés szagú gáz; sík molekula, a kettős kötés miatt könnyen addícionál.'), u: S.t('Polietilén (PE) gyártása; növényi hormon, érleli a gyümölcsöket.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'propen', s: 'C=CC', n: S.t('propén'), k: S.t('propilén'), f: 'C3H6', c: 'alken', fp: '−48 °C', p: S.t('Színtelen gáz, a ciklopropán izomerje.'), u: S.t('Polipropilén (PP) gyártása.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'but-1-en', s: 'C=CCC', n: S.t('but-1-én'), k: '', f: 'C4H8', c: 'alken', fp: '−6 °C', p: S.t('A kettős kötés a lánc végén van.'), u: S.t('Polietilén-kopolimerek (LLDPE) gyártása.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'but-2-en', s: 'CC=CC', n: S.t('but-2-én'), k: '', f: 'C4H8', c: 'alken', p: S.t('A kettős kötés a lánc közepén van; cisz- és transz-izomerje is létezik (ezt a modell nem különbözteti meg).'), u: S.t('Benzinadalékok, butadién gyártása.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'izobutilen', s: 'C=C(C)C', n: S.t('2-metilpropén'), k: S.t('izobutilén'), f: 'C4H8', c: 'alken', fp: '−7 °C', p: S.t('Elágazó láncú butén.'), u: S.t('Butilkaucsuk (belső gumik) gyártása.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'butadien', s: 'C=CC=C', n: S.t('buta-1,3-dién'), k: S.t('butadién'), f: 'C4H6', c: 'alken', fp: '−4 °C', p: S.t('Két konjugált kettős kötést tartalmazó gáz.'), u: S.t('Szintetikus kaucsuk (gumiabroncsok) gyártása.'), h: S.t('Rendkívül tűzveszélyes, rákkeltő.') },
     /* --- alkinek --- */
-    { id: 'etin', s: 'C#C', n: 'etin', k: 'acetilén', f: 'C2H2', c: 'alkin', mu: 0, p: 'Színtelen gáz, lineáris molekula; a hármas kötés miatt nagyon reakcióképes, égése rendkívül forró lángot ad.', u: 'Lánghegesztés és -vágás (oxigén-acetilén láng), vegyipari alapanyag.', h: 'Rendkívül tűzveszélyes; nyomás alatt robbanékony, ezért acetonban oldva tárolják.' },
-    { id: 'propin', s: 'C#CC', n: 'propin', k: 'metil-acetilén', f: 'C3H4', c: 'alkin', fp: '−23 °C', p: 'Színtelen gáz, a propadién izomerje.', u: 'Hegesztőgáz-keverékek, szerves szintézisek.', h: 'Rendkívül tűzveszélyes.' },
+    { id: 'etin', s: 'C#C', n: 'etin', k: S.t('acetilén'), f: 'C2H2', c: 'alkin', mu: 0, p: S.t('Színtelen gáz, lineáris molekula; a hármas kötés miatt nagyon reakcióképes, égése rendkívül forró lángot ad.'), u: S.t('Lánghegesztés és -vágás (oxigén-acetilén láng), vegyipari alapanyag.'), h: S.t('Rendkívül tűzveszélyes; nyomás alatt robbanékony, ezért acetonban oldva tárolják.') },
+    { id: 'propin', s: 'C#CC', n: 'propin', k: S.t('metil-acetilén'), f: 'C3H4', c: 'alkin', fp: '−23 °C', p: S.t('Színtelen gáz, a propadién izomerje.'), u: S.t('Hegesztőgáz-keverékek, szerves szintézisek.'), h: S.t('Rendkívül tűzveszélyes.') },
     /* --- aromás vegyületek --- */
-    { id: 'benzol', s: 'C1=CC=CC=C1', n: 'benzol', k: '', f: 'C6H6', c: 'aromas', fp: '80 °C', mu: 0, p: 'Színtelen, jellegzetes szagú folyadék; sík hatszög, hat delokalizált π-elektronja különösen stabillá teszi. (A váltakozó kettős kötések csak a rajzolás eszközei.)', u: 'Műanyagok, festékek, gyógyszerek alapanyaga; oldószerként ma már kerülik.', h: 'Rákkeltő (leukémiát okozhat), tűzveszélyes.' },
-    { id: 'toluol', s: 'CC1=CC=CC=C1', n: 'metilbenzol', k: 'toluol', f: 'C7H8', c: 'aromas', fp: '111 °C', p: 'Színtelen, jellegzetes szagú folyadék.', u: 'Oldószer (festékek, hígítók), benzinadalék.', h: 'Tűzveszélyes; az idegrendszert károsíthatja.' },
-    { id: 'fenol', s: 'OC1=CC=CC=C1', n: 'fenol (hidroxibenzol)', k: 'karbolsav', f: 'C6H5OH', c: 'aromas', fp: '182 °C', p: 'Színtelen kristályos anyag, gyenge sav (erősebb, mint az alkoholok).', u: 'Műgyanták (bakelit), gyógyszerek gyártása; régen fertőtlenítőszer volt.', h: 'Mérgező és maró, a bőrön át is felszívódik.' },
-    { id: 'sztirol', s: 'C=CC1=CC=CC=C1', n: 'etenilbenzol (vinilbenzol)', k: 'sztirol', f: 'C8H8', c: 'aromas', fp: '145 °C', p: 'Színtelen, olajos folyadék.', u: 'Polisztirol (hungarocell, eldobható poharak) gyártása.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'anilin', s: 'NC1=CC=CC=C1', n: 'benzolamin (fenilamin)', k: 'anilin', f: 'C6H5NH2', c: 'aromas', fp: '184 °C', p: 'Színtelen, levegőn megbarnuló olajos folyadék, gyenge bázis.', u: 'Festékek, gyógyszerek, poliuretánok alapanyaga.', h: 'Mérgező, rontja a vér oxigénszállító képességét.' },
-    { id: 'benzoesav', s: 'OC(=O)C1=CC=CC=C1', n: 'benzolkarbonsav', k: 'benzoesav', f: 'C6H5COOH', c: 'aromas', op: '122 °C', p: 'Fehér, kristályos, gyenge sav.', u: 'Tartósítószer (E210), illatszerek.', h: 'Irritáló.' },
-    { id: 'aszpirin', s: 'CC(=O)OC1=CC=CC=C1C(=O)O', n: '2-acetoxibenzoesav', k: 'acetilszalicilsav, aszpirin', f: 'C9H8O4', c: 'aromas', p: 'Fehér kristályos anyag; egyszerre karbonsav és észter.', u: 'Fájdalom- és lázcsillapító, véralvadásgátló.', h: 'Túladagolva mérgező, gyomorvérzést okozhat; gyermekeknek csak orvosi javaslatra.' },
-    { id: 'koffein', s: 'CN1C=NC2=C1C(=O)N(C)C(=O)N2C', n: '1,3,7-trimetilxantin', k: 'koffein', f: 'C8H10N4O2', c: 'aromas', p: 'Fehér, keserű ízű kristályos anyag; két összekapcsolódó gyűrűből áll, a központi idegrendszert serkenti.', u: 'Élénkítő: kávé, tea, energiaitalok.', h: 'Nagy adagban szívdobogás, álmatlanság; gyermekeknek kerülendő.' },
+    { id: 'benzol', s: 'C1=CC=CC=C1', n: 'benzol', k: '', f: 'C6H6', c: 'aromas', fp: '80 °C', mu: 0, p: S.t('Színtelen, jellegzetes szagú folyadék; sík hatszög, hat delokalizált π-elektronja különösen stabillá teszi. (A váltakozó kettős kötések csak a rajzolás eszközei.)'), u: S.t('Műanyagok, festékek, gyógyszerek alapanyaga; oldószerként ma már kerülik.'), h: S.t('Rákkeltő (leukémiát okozhat), tűzveszélyes.') },
+    { id: 'toluol', s: 'CC1=CC=CC=C1', n: 'metilbenzol', k: 'toluol', f: 'C7H8', c: 'aromas', fp: '111 °C', p: S.t('Színtelen, jellegzetes szagú folyadék.'), u: S.t('Oldószer (festékek, hígítók), benzinadalék.'), h: S.t('Tűzveszélyes; az idegrendszert károsíthatja.') },
+    { id: 'fenol', s: 'OC1=CC=CC=C1', n: 'fenol (hidroxibenzol)', k: 'karbolsav', f: 'C6H5OH', c: 'aromas', fp: '182 °C', p: S.t('Színtelen kristályos anyag, gyenge sav (erősebb, mint az alkoholok).'), u: S.t('Műgyanták (bakelit), gyógyszerek gyártása; régen fertőtlenítőszer volt.'), h: S.t('Mérgező és maró, a bőrön át is felszívódik.') },
+    { id: 'sztirol', s: 'C=CC1=CC=CC=C1', n: 'etenilbenzol (vinilbenzol)', k: 'sztirol', f: 'C8H8', c: 'aromas', fp: '145 °C', p: S.t('Színtelen, olajos folyadék.'), u: S.t('Polisztirol (hungarocell, eldobható poharak) gyártása.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'anilin', s: 'NC1=CC=CC=C1', n: 'benzolamin (fenilamin)', k: 'anilin', f: 'C6H5NH2', c: 'aromas', fp: '184 °C', p: S.t('Színtelen, levegőn megbarnuló olajos folyadék, gyenge bázis.'), u: S.t('Festékek, gyógyszerek, poliuretánok alapanyaga.'), h: S.t('Mérgező, rontja a vér oxigénszállító képességét.') },
+    { id: 'benzoesav', s: 'OC(=O)C1=CC=CC=C1', n: 'benzolkarbonsav', k: 'benzoesav', f: 'C6H5COOH', c: 'aromas', op: '122 °C', p: S.t('Fehér, kristályos, gyenge sav.'), u: S.t('Tartósítószer (E210), illatszerek.'), h: S.t('Irritáló.') },
+    { id: 'aszpirin', s: 'CC(=O)OC1=CC=CC=C1C(=O)O', n: '2-acetoxibenzoesav', k: 'acetilszalicilsav, aszpirin', f: 'C9H8O4', c: 'aromas', p: S.t('Fehér kristályos anyag; egyszerre karbonsav és észter.'), u: S.t('Fájdalom- és lázcsillapító, véralvadásgátló.'), h: S.t('Túladagolva mérgező, gyomorvérzést okozhat; gyermekeknek csak orvosi javaslatra.') },
+    { id: 'koffein', s: 'CN1C=NC2=C1C(=O)N(C)C(=O)N2C', n: '1,3,7-trimetilxantin', k: 'koffein', f: 'C8H10N4O2', c: 'aromas', p: S.t('Fehér, keserű ízű kristályos anyag; két összekapcsolódó gyűrűből áll, a központi idegrendszert serkenti.'), u: S.t('Élénkítő: kávé, tea, energiaitalok.'), h: S.t('Nagy adagban szívdobogás, álmatlanság; gyermekeknek kerülendő.') },
     /* --- alkoholok --- */
-    { id: 'metanol', s: 'CO', n: 'metanol', k: 'metil-alkohol, faszesz', f: 'CH3OH', c: 'alkohol', fp: '65 °C', mu: 1.70, p: 'Színtelen, az etanoléhoz hasonló szagú folyadék – szagról nem lehet megkülönböztetni!', u: 'Oldószer, formaldehidgyártás, szélvédőmosó folyadék, üzemanyag.', h: 'Mérgező! Kis mennyiség is vakságot, nagyobb mennyiség halált okozhat; tűzveszélyes.' },
-    { id: 'etanol', s: 'CCO', n: 'etanol', k: 'etil-alkohol, borszesz', f: 'C2H5OH', c: 'alkohol', fp: '78 °C', mu: 1.69, p: 'Színtelen folyadék; vízzel korlátlanul elegyedik.', u: 'Szeszes italok, fertőtlenítőszer, oldószer, bioüzemanyag (E10 benzin).', h: 'Tűzveszélyes; rendszeres fogyasztása függőséget, máj- és idegkárosodást okoz.' },
-    { id: 'propan-1-ol', s: 'CCCO', n: 'propán-1-ol', k: 'n-propil-alkohol', f: 'C3H7OH', c: 'alkohol', fp: '97 °C', p: 'Színtelen folyadék, elsőrendű alkohol.', u: 'Oldószer, nyomdafestékek, fertőtlenítőszerek.', h: 'Tűzveszélyes, szemkárosító.' },
-    { id: 'propan-2-ol', s: 'CC(O)C', n: 'propán-2-ol', k: 'izopropil-alkohol', f: 'C3H7OH', c: 'alkohol', fp: '82 °C', p: 'Színtelen folyadék, másodrendű alkohol; a propán-1-ol izomerje.', u: 'Kézfertőtlenítők, elektronikai tisztítószer.', h: 'Tűzveszélyes, szemirritáló.' },
-    { id: 'butan-1-ol', s: 'CCCCO', n: 'bután-1-ol', k: 'n-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '118 °C', p: 'Színtelen folyadék, elsőrendű alkohol.', u: 'Oldószer festékekhez, lakkokhoz.', h: 'Tűzveszélyes, ártalmas.' },
-    { id: 'butan-2-ol', s: 'CCC(C)O', n: 'bután-2-ol', k: 'szek-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '99,5 °C', p: 'Másodrendű alkohol; királis molekula (két tükörképi alakja van, ezt a modell nem különbözteti meg).', u: 'Oldószer, butanon előállítása.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'izobutanol', s: 'CC(C)CO', n: '2-metilpropán-1-ol', k: 'izobutil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '108 °C', p: 'Elágazó láncú, elsőrendű alkohol.', u: 'Oldószer, lakkok, illatszerek.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'tercbutanol', s: 'CC(C)(C)O', n: '2-metilpropán-2-ol', k: 'terc-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '82 °C', p: 'Harmadrendű alkohol, nehezen oxidálható; 25 °C körül megszilárdul.', u: 'Oldószer, benzinadalékok alapanyaga.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'etilenglikol', s: 'OCCO', n: 'etán-1,2-diol', k: 'etilénglikol, glikol', f: 'C2H4(OH)2', c: 'alkohol', fp: '197 °C', p: 'Színtelen, édes ízű, szirupos folyadék; két hidroxilcsoportja van.', u: 'Fagyálló folyadék, a PET-palackok alapanyaga.', h: 'Mérgező (vesekárosodás); édes íze miatt különösen veszélyes gyerekekre és háziállatokra.' },
-    { id: 'glicerin', s: 'OCC(O)CO', n: 'propán-1,2,3-triol', k: 'glicerin', f: 'C3H5(OH)3', c: 'alkohol', fp: '290 °C', p: 'Színtelen, édes ízű, sűrű folyadék; a zsírok és olajok építőköve.', u: 'Kozmetikumok, kézkrémek, élelmiszer-adalék (E422), nitroglicerin gyártása.', h: 'Nem veszélyes.' },
+    { id: 'metanol', s: 'CO', n: 'metanol', k: S.t('metil-alkohol, faszesz'), f: 'CH3OH', c: 'alkohol', fp: '65 °C', mu: 1.70, p: S.t('Színtelen, az etanoléhoz hasonló szagú folyadék – szagról nem lehet megkülönböztetni!'), u: S.t('Oldószer, formaldehidgyártás, szélvédőmosó folyadék, üzemanyag.'), h: S.t('Mérgező! Kis mennyiség is vakságot, nagyobb mennyiség halált okozhat; tűzveszélyes.') },
+    { id: 'etanol', s: 'CCO', n: 'etanol', k: S.t('etil-alkohol, borszesz'), f: 'C2H5OH', c: 'alkohol', fp: '78 °C', mu: 1.69, p: S.t('Színtelen folyadék; vízzel korlátlanul elegyedik.'), u: S.t('Szeszes italok, fertőtlenítőszer, oldószer, bioüzemanyag (E10 benzin).'), h: S.t('Tűzveszélyes; rendszeres fogyasztása függőséget, máj- és idegkárosodást okoz.') },
+    { id: 'propan-1-ol', s: 'CCCO', n: S.t('propán-1-ol'), k: 'n-propil-alkohol', f: 'C3H7OH', c: 'alkohol', fp: '97 °C', p: S.t('Színtelen folyadék, elsőrendű alkohol.'), u: S.t('Oldószer, nyomdafestékek, fertőtlenítőszerek.'), h: S.t('Tűzveszélyes, szemkárosító.') },
+    { id: 'propan-2-ol', s: 'CC(O)C', n: S.t('propán-2-ol'), k: 'izopropil-alkohol', f: 'C3H7OH', c: 'alkohol', fp: '82 °C', p: S.t('Színtelen folyadék, másodrendű alkohol; a propán-1-ol izomerje.'), u: S.t('Kézfertőtlenítők, elektronikai tisztítószer.'), h: S.t('Tűzveszélyes, szemirritáló.') },
+    { id: 'butan-1-ol', s: 'CCCCO', n: S.t('bután-1-ol'), k: 'n-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '118 °C', p: S.t('Színtelen folyadék, elsőrendű alkohol.'), u: S.t('Oldószer festékekhez, lakkokhoz.'), h: S.t('Tűzveszélyes, ártalmas.') },
+    { id: 'butan-2-ol', s: 'CCC(C)O', n: S.t('bután-2-ol'), k: 'szek-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '99,5 °C', p: S.t('Másodrendű alkohol; királis molekula (két tükörképi alakja van, ezt a modell nem különbözteti meg).'), u: S.t('Oldószer, butanon előállítása.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'izobutanol', s: 'CC(C)CO', n: S.t('2-metilpropán-1-ol'), k: 'izobutil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '108 °C', p: S.t('Elágazó láncú, elsőrendű alkohol.'), u: S.t('Oldószer, lakkok, illatszerek.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'tercbutanol', s: 'CC(C)(C)O', n: S.t('2-metilpropán-2-ol'), k: 'terc-butil-alkohol', f: 'C4H9OH', c: 'alkohol', fp: '82 °C', p: S.t('Harmadrendű alkohol, nehezen oxidálható; 25 °C körül megszilárdul.'), u: S.t('Oldószer, benzinadalékok alapanyaga.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'etilenglikol', s: 'OCCO', n: S.t('etán-1,2-diol'), k: S.t('etilénglikol, glikol'), f: 'C2H4(OH)2', c: 'alkohol', fp: '197 °C', p: S.t('Színtelen, édes ízű, szirupos folyadék; két hidroxilcsoportja van.'), u: S.t('Fagyálló folyadék, a PET-palackok alapanyaga.'), h: S.t('Mérgező (vesekárosodás); édes íze miatt különösen veszélyes gyerekekre és háziállatokra.') },
+    { id: 'glicerin', s: 'OCC(O)CO', n: S.t('propán-1,2,3-triol'), k: 'glicerin', f: 'C3H5(OH)3', c: 'alkohol', fp: '290 °C', p: S.t('Színtelen, édes ízű, sűrű folyadék; a zsírok és olajok építőköve.'), u: S.t('Kozmetikumok, kézkrémek, élelmiszer-adalék (E422), nitroglicerin gyártása.'), h: S.t('Nem veszélyes.') },
     /* --- éterek --- */
-    { id: 'dimetil-eter', s: 'COC', n: 'metoximetán', k: 'dimetil-éter', f: 'CH3OCH3', c: 'eter', fp: '−24 °C', p: 'Színtelen gáz; az etanol izomerje (C₂H₆O), de nincs O–H kötése, ezért nem képez hidrogénkötést – ezért gáz, míg az etanol folyadék.', u: 'Aeroszolos hajtógáz, alternatív dízel-üzemanyag.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'etil-metil-eter', s: 'CCOC', n: 'metoxietán', k: 'etil-metil-éter', f: 'C2H5OCH3', c: 'eter', fp: '7 °C', p: 'Színtelen gáz; a propanolok izomerje (C₃H₈O).', u: 'Kevés gyakorlati felhasználása van.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'dietil-eter', s: 'CCOCC', n: 'etoxietán', k: 'dietil-éter, „éter”', f: 'C2H5OC2H5', c: 'eter', fp: '35 °C', mu: 1.15, p: 'Színtelen, nagyon illékony, jellegzetes szagú folyadék; a butanolok izomerje (C₄H₁₀O).', u: 'Oldószer; régen altatószer volt (1846-tól).', h: 'Rendkívül tűzveszélyes, gőze a padló mentén terjed; állás közben robbanékony peroxidok képződhetnek benne.' },
-    { id: 'metil-propil-eter', s: 'COCCC', n: '1-metoxipropán', k: 'metil-propil-éter', f: 'C4H10O', c: 'eter', p: 'A C₄H₁₀O képletű izomerek egyike (éter).', u: 'Főleg kutatás.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'izopropil-metil-eter', s: 'COC(C)C', n: '2-metoxipropán', k: 'izopropil-metil-éter', f: 'C4H10O', c: 'eter', p: 'A C₄H₁₀O képletű izomerek egyike (elágazó éter).', u: 'Főleg kutatás.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'etilen-oxid', s: 'C1CO1', n: 'oxirán', k: 'etilén-oxid', f: 'C2H4O', c: 'eter', fp: '11 °C', p: 'Háromtagú, feszült gyűrűs éter, nagyon reakcióképes; az acetaldehid izomerje.', u: 'Orvosi eszközök sterilizálása, etilénglikol gyártása.', h: 'Rákkeltő, mérgező, rendkívül tűzveszélyes.' },
+    { id: 'dimetil-eter', s: 'COC', n: S.t('metoximetán'), k: S.t('dimetil-éter'), f: 'CH3OCH3', c: 'eter', fp: '−24 °C', p: S.t('Színtelen gáz; az etanol izomerje (C₂H₆O), de nincs O–H kötése, ezért nem képez hidrogénkötést – ezért gáz, míg az etanol folyadék.'), u: S.t('Aeroszolos hajtógáz, alternatív dízel-üzemanyag.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'etil-metil-eter', s: 'CCOC', n: S.t('metoxietán'), k: S.t('etil-metil-éter'), f: 'C2H5OCH3', c: 'eter', fp: '7 °C', p: S.t('Színtelen gáz; a propanolok izomerje (C₃H₈O).'), u: S.t('Kevés gyakorlati felhasználása van.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'dietil-eter', s: 'CCOCC', n: S.t('etoxietán'), k: S.t('dietil-éter, „éter”'), f: 'C2H5OC2H5', c: 'eter', fp: '35 °C', mu: 1.15, p: S.t('Színtelen, nagyon illékony, jellegzetes szagú folyadék; a butanolok izomerje (C₄H₁₀O).'), u: S.t('Oldószer; régen altatószer volt (1846-tól).'), h: S.t('Rendkívül tűzveszélyes, gőze a padló mentén terjed; állás közben robbanékony peroxidok képződhetnek benne.') },
+    { id: 'metil-propil-eter', s: 'COCCC', n: S.t('1-metoxipropán'), k: S.t('metil-propil-éter'), f: 'C4H10O', c: 'eter', p: S.t('A C₄H₁₀O képletű izomerek egyike (éter).'), u: S.t('Főleg kutatás.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'izopropil-metil-eter', s: 'COC(C)C', n: S.t('2-metoxipropán'), k: S.t('izopropil-metil-éter'), f: 'C4H10O', c: 'eter', p: S.t('A C₄H₁₀O képletű izomerek egyike (elágazó éter).'), u: S.t('Főleg kutatás.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'etilen-oxid', s: 'C1CO1', n: S.t('oxirán'), k: S.t('etilén-oxid'), f: 'C2H4O', c: 'eter', fp: '11 °C', p: S.t('Háromtagú, feszült gyűrűs éter, nagyon reakcióképes; az acetaldehid izomerje.'), u: S.t('Orvosi eszközök sterilizálása, etilénglikol gyártása.'), h: S.t('Rákkeltő, mérgező, rendkívül tűzveszélyes.') },
     /* --- aldehidek, ketonok --- */
-    { id: 'formaldehid', s: 'C=O', n: 'metanal', k: 'formaldehid', f: 'HCHO', c: 'oxo', fp: '−19 °C', mu: 2.33, p: 'Szúrós szagú gáz, sík molekula; vizes oldata a formalin.', u: 'Műgyanták, ragasztók (forgácslap), biológiai preparátumok tartósítása.', h: 'Mérgező, rákkeltő, allergizáló.' },
-    { id: 'acetaldehid', s: 'CC=O', n: 'etanal', k: 'acetaldehid', f: 'CH3CHO', c: 'oxo', fp: '20 °C', p: 'Illékony, szúrós-gyümölcsös szagú folyadék; a szervezetben az alkohol lebontásakor keletkezik.', u: 'Ecetsav és más vegyszerek gyártása.', h: 'Rendkívül tűzveszélyes, rákkeltő gyanús.' },
-    { id: 'propanal', s: 'CCC=O', n: 'propanal', k: 'propionaldehid', f: 'C2H5CHO', c: 'oxo', fp: '48 °C', p: 'Színtelen, szúrós szagú folyadék; az aceton izomerje (C₃H₆O).', u: 'Műanyagok, gyógyszerek alapanyaga.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'aceton', s: 'CC(=O)C', n: 'propanon', k: 'aceton', f: 'CH3COCH3', c: 'oxo', fp: '56 °C', mu: 2.88, p: 'Színtelen, jellegzetes szagú, illékony folyadék, vízzel elegyedik; a legegyszerűbb keton.', u: 'Körömlakklemosó, oldószer, műanyagipar.', h: 'Rendkívül tűzveszélyes, szemirritáló.' },
-    { id: 'butanon', s: 'CCC(=O)C', n: 'butanon', k: 'etil-metil-keton (MEK)', f: 'C2H5COCH3', c: 'oxo', fp: '80 °C', p: 'Színtelen, acetonszerű szagú folyadék.', u: 'Oldószer festékekhez, ragasztókhoz.', h: 'Tűzveszélyes, irritáló.' },
+    { id: 'formaldehid', s: 'C=O', n: 'metanal', k: 'formaldehid', f: 'HCHO', c: 'oxo', fp: '−19 °C', mu: 2.33, p: S.t('Szúrós szagú gáz, sík molekula; vizes oldata a formalin.'), u: S.t('Műgyanták, ragasztók (forgácslap), biológiai preparátumok tartósítása.'), h: S.t('Mérgező, rákkeltő, allergizáló.') },
+    { id: 'acetaldehid', s: 'CC=O', n: 'etanal', k: 'acetaldehid', f: 'CH3CHO', c: 'oxo', fp: '20 °C', p: S.t('Illékony, szúrós-gyümölcsös szagú folyadék; a szervezetben az alkohol lebontásakor keletkezik.'), u: S.t('Ecetsav és más vegyszerek gyártása.'), h: S.t('Rendkívül tűzveszélyes, rákkeltő gyanús.') },
+    { id: 'propanal', s: 'CCC=O', n: 'propanal', k: 'propionaldehid', f: 'C2H5CHO', c: 'oxo', fp: '48 °C', p: S.t('Színtelen, szúrós szagú folyadék; az aceton izomerje (C₃H₆O).'), u: S.t('Műanyagok, gyógyszerek alapanyaga.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'aceton', s: 'CC(=O)C', n: 'propanon', k: 'aceton', f: 'CH3COCH3', c: 'oxo', fp: '56 °C', mu: 2.88, p: S.t('Színtelen, jellegzetes szagú, illékony folyadék, vízzel elegyedik; a legegyszerűbb keton.'), u: S.t('Körömlakklemosó, oldószer, műanyagipar.'), h: S.t('Rendkívül tűzveszélyes, szemirritáló.') },
+    { id: 'butanon', s: 'CCC(=O)C', n: 'butanon', k: S.t('etil-metil-keton (MEK)'), f: 'C2H5COCH3', c: 'oxo', fp: '80 °C', p: S.t('Színtelen, acetonszerű szagú folyadék.'), u: S.t('Oldószer festékekhez, ragasztókhoz.'), h: S.t('Tűzveszélyes, irritáló.') },
     /* --- karbonsavak --- */
-    { id: 'hangyasav', s: 'OC=O', n: 'metánsav', k: 'hangyasav', f: 'HCOOH', c: 'karbonsav', fp: '101 °C', p: 'Szúrós szagú folyadék; a hangyák és a csalán csípésében is van.', u: 'Bőrcserzés, méhészet (atkák elleni szer), tartósítás.', h: 'Maró.' },
-    { id: 'ecetsav', s: 'CC(=O)O', n: 'etánsav', k: 'ecetsav', f: 'CH3COOH', c: 'karbonsav', fp: '118 °C', p: 'Szúrós szagú, gyenge sav; a háztartási ecet ennek híg vizes oldata.', u: 'Ételecet, savanyúságok, vízkőoldás, észterek gyártása.', h: 'Tömény formában (jégecet) maró és tűzveszélyes.' },
-    { id: 'propionsav', s: 'CCC(=O)O', n: 'propánsav', k: 'propionsav', f: 'C2H5COOH', c: 'karbonsav', fp: '141 °C', p: 'Szúrós szagú folyadék, gyenge sav.', u: 'Tartósítószer (E280) pékárukban.', h: 'Maró.' },
-    { id: 'vajsav', s: 'CCCC(=O)O', n: 'butánsav', k: 'vajsav', f: 'C3H7COOH', c: 'karbonsav', fp: '164 °C', p: 'Avas vajra emlékeztető, kellemetlen szagú folyadék; az avas vaj és az izzadság szagáért is felel.', u: 'Észtereit gyümölcsös illat- és aromaanyagként használják.', h: 'Maró.' },
+    { id: 'hangyasav', s: 'OC=O', n: S.t('metánsav'), k: 'hangyasav', f: 'HCOOH', c: 'karbonsav', fp: '101 °C', p: S.t('Szúrós szagú folyadék; a hangyák és a csalán csípésében is van.'), u: S.t('Bőrcserzés, méhészet (atkák elleni szer), tartósítás.'), h: S.t('Maró.') },
+    { id: 'ecetsav', s: 'CC(=O)O', n: S.t('etánsav'), k: 'ecetsav', f: 'CH3COOH', c: 'karbonsav', fp: '118 °C', p: S.t('Szúrós szagú, gyenge sav; a háztartási ecet ennek híg vizes oldata.'), u: S.t('Ételecet, savanyúságok, vízkőoldás, észterek gyártása.'), h: S.t('Tömény formában (jégecet) maró és tűzveszélyes.') },
+    { id: 'propionsav', s: 'CCC(=O)O', n: S.t('propánsav'), k: 'propionsav', f: 'C2H5COOH', c: 'karbonsav', fp: '141 °C', p: S.t('Szúrós szagú folyadék, gyenge sav.'), u: S.t('Tartósítószer (E280) pékárukban.'), h: S.t('Maró.') },
+    { id: 'vajsav', s: 'CCCC(=O)O', n: S.t('butánsav'), k: 'vajsav', f: 'C3H7COOH', c: 'karbonsav', fp: '164 °C', p: S.t('Avas vajra emlékeztető, kellemetlen szagú folyadék; az avas vaj és az izzadság szagáért is felel.'), u: S.t('Észtereit gyümölcsös illat- és aromaanyagként használják.'), h: S.t('Maró.') },
     /* --- észterek --- */
-    { id: 'metil-acetat', s: 'CC(=O)OC', n: 'metil-etanoát', k: 'metil-acetát', f: 'CH3COOCH3', c: 'eszter', fp: '57 °C', p: 'Kellemes illatú folyadék; a propionsav izomerje.', u: 'Oldószer (ragasztók, festékek).', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'etil-acetat', s: 'CC(=O)OCC', n: 'etil-etanoát', k: 'etil-acetát', f: 'CH3COOC2H5', c: 'eszter', fp: '77 °C', p: 'Gyümölcsös illatú folyadék; ecetsavból és etanolból képződik (észterképzés).', u: 'Körömlakklemosó, ragasztók oldószere, kávé koffeinmentesítése.', h: 'Tűzveszélyes, irritáló.' },
-    { id: 'metil-formiat', s: 'O=COC', n: 'metil-metanoát', k: 'metil-formiát', f: 'HCOOCH3', c: 'eszter', fp: '32 °C', p: 'Kellemes illatú, illékony folyadék; az ecetsav izomerje (C₂H₄O₂).', u: 'Szerves szintézisek, habosítószer.', h: 'Rendkívül tűzveszélyes.' },
-    { id: 'etil-formiat', s: 'O=COCC', n: 'etil-metanoát', k: 'etil-formiát', f: 'HCOOC2H5', c: 'eszter', fp: '54 °C', p: 'Rumra emlékeztető illatú folyadék.', u: 'Aroma- és illatanyag.', h: 'Tűzveszélyes, irritáló.' },
+    { id: 'metil-acetat', s: 'CC(=O)OC', n: S.t('metil-etanoát'), k: S.t('metil-acetát'), f: 'CH3COOCH3', c: 'eszter', fp: '57 °C', p: S.t('Kellemes illatú folyadék; a propionsav izomerje.'), u: S.t('Oldószer (ragasztók, festékek).'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'etil-acetat', s: 'CC(=O)OCC', n: S.t('etil-etanoát'), k: S.t('etil-acetát'), f: 'CH3COOC2H5', c: 'eszter', fp: '77 °C', p: S.t('Gyümölcsös illatú folyadék; ecetsavból és etanolból képződik (észterképzés).'), u: S.t('Körömlakklemosó, ragasztók oldószere, kávé koffeinmentesítése.'), h: S.t('Tűzveszélyes, irritáló.') },
+    { id: 'metil-formiat', s: 'O=COC', n: S.t('metil-metanoát'), k: S.t('metil-formiát'), f: 'HCOOCH3', c: 'eszter', fp: '32 °C', p: S.t('Kellemes illatú, illékony folyadék; az ecetsav izomerje (C₂H₄O₂).'), u: S.t('Szerves szintézisek, habosítószer.'), h: S.t('Rendkívül tűzveszélyes.') },
+    { id: 'etil-formiat', s: 'O=COCC', n: S.t('etil-metanoát'), k: S.t('etil-formiát'), f: 'HCOOC2H5', c: 'eszter', fp: '54 °C', p: S.t('Rumra emlékeztető illatú folyadék.'), u: S.t('Aroma- és illatanyag.'), h: S.t('Tűzveszélyes, irritáló.') },
     /* --- halogénezett szénhidrogének --- */
-    { id: 'klormetan', s: 'CCl', n: 'klórmetán', k: 'metil-klorid', f: 'CH3Cl', c: 'halogen', fp: '−24 °C', mu: 1.89, p: 'Színtelen gáz, poláris molekula.', u: 'Szilikonok gyártása.', h: 'Rendkívül tűzveszélyes, mérgező.' },
-    { id: 'diklormetan', s: 'ClCCl', n: 'diklórmetán', k: 'metilén-klorid', f: 'CH2Cl2', c: 'halogen', fp: '40 °C', mu: 1.60, p: 'Színtelen, illékony, édeskés szagú folyadék.', u: 'Oldószer, festékeltávolító.', h: 'Ártalmas, rákkeltő gyanús.' },
-    { id: 'kloroform', s: 'ClC(Cl)Cl', n: 'triklórmetán', k: 'kloroform', f: 'CHCl3', c: 'halogen', fp: '61 °C', mu: 1.04, p: 'Édeskés szagú, a víznél nehezebb folyadék.', u: 'Laboratóriumi oldószer; régen altatószer volt.', h: 'Ártalmas, rákkeltő gyanús, máj- és vesekárosító.' },
-    { id: 'szen-tetraklorid', s: 'ClC(Cl)(Cl)Cl', n: 'tetraklórmetán', k: 'szén-tetraklorid', f: 'CCl4', c: 'halogen', fp: '77 °C', mu: 0, p: 'Apoláris folyadék: a négy poláris C–Cl kötés dipólusa a tetraéderes alak miatt kioltja egymást.', u: 'Régen tűzoltó- és tisztítószer volt; ma az ózonréteg védelme miatt tiltott.', h: 'Mérgező, májkárosító, az ózonréteget károsítja.' },
-    { id: 'vinil-klorid', s: 'C=CCl', n: 'klóretén', k: 'vinil-klorid', f: 'C2H3Cl', c: 'halogen', fp: '−13 °C', p: 'Színtelen gáz.', u: 'PVC (polivinil-klorid) gyártása.', h: 'Rákkeltő, rendkívül tűzveszélyes.' },
-    { id: '1-klorpropan', s: 'CCCCl', n: '1-klórpropán', k: 'n-propil-klorid', f: 'C3H7Cl', c: 'halogen', fp: '47 °C', p: 'A klóratom a lánc végén van.', u: 'Szerves szintézisek.', h: 'Tűzveszélyes, ártalmas.' },
-    { id: '2-klorpropan', s: 'CC(Cl)C', n: '2-klórpropán', k: 'izopropil-klorid', f: 'C3H7Cl', c: 'halogen', fp: '36 °C', p: 'A klóratom a középső szénatomon van; az 1-klórpropán izomerje.', u: 'Szerves szintézisek.', h: 'Tűzveszélyes, ártalmas.' },
-    { id: '11-diklóretan', s: 'CC(Cl)Cl', n: '1,1-diklóretán', k: 'etilidén-diklorid', f: 'C2H4Cl2', c: 'halogen', fp: '57 °C', p: 'Mindkét klór ugyanazon a szénatomon van.', u: 'Oldószer, szintézisek.', h: 'Tűzveszélyes, ártalmas.' },
-    { id: '12-diklóretan', s: 'ClCCCl', n: '1,2-diklóretán', k: 'etilén-diklorid', f: 'C2H4Cl2', c: 'halogen', fp: '84 °C', p: 'A két klór két különböző szénatomon van; az 1,1-diklóretán izomerje.', u: 'A vinil-klorid (és így a PVC) gyártásának köztiterméke.', h: 'Rákkeltő gyanús, tűzveszélyes.' },
+    { id: 'klormetan', s: 'CCl', n: S.t('klórmetán'), k: 'metil-klorid', f: 'CH3Cl', c: 'halogen', fp: '−24 °C', mu: 1.89, p: S.t('Színtelen gáz, poláris molekula.'), u: S.t('Szilikonok gyártása.'), h: S.t('Rendkívül tűzveszélyes, mérgező.') },
+    { id: 'diklormetan', s: 'ClCCl', n: S.t('diklórmetán'), k: S.t('metilén-klorid'), f: 'CH2Cl2', c: 'halogen', fp: '40 °C', mu: 1.60, p: S.t('Színtelen, illékony, édeskés szagú folyadék.'), u: S.t('Oldószer, festékeltávolító.'), h: S.t('Ártalmas, rákkeltő gyanús.') },
+    { id: 'kloroform', s: 'ClC(Cl)Cl', n: S.t('triklórmetán'), k: 'kloroform', f: 'CHCl3', c: 'halogen', fp: '61 °C', mu: 1.04, p: S.t('Édeskés szagú, a víznél nehezebb folyadék.'), u: S.t('Laboratóriumi oldószer; régen altatószer volt.'), h: S.t('Ártalmas, rákkeltő gyanús, máj- és vesekárosító.') },
+    { id: 'szen-tetraklorid', s: 'ClC(Cl)(Cl)Cl', n: S.t('tetraklórmetán'), k: S.t('szén-tetraklorid'), f: 'CCl4', c: 'halogen', fp: '77 °C', mu: 0, p: S.t('Apoláris folyadék: a négy poláris C–Cl kötés dipólusa a tetraéderes alak miatt kioltja egymást.'), u: S.t('Régen tűzoltó- és tisztítószer volt; ma az ózonréteg védelme miatt tiltott.'), h: S.t('Mérgező, májkárosító, az ózonréteget károsítja.') },
+    { id: 'vinil-klorid', s: 'C=CCl', n: S.t('klóretén'), k: 'vinil-klorid', f: 'C2H3Cl', c: 'halogen', fp: '−13 °C', p: S.t('Színtelen gáz.'), u: S.t('PVC (polivinil-klorid) gyártása.'), h: S.t('Rákkeltő, rendkívül tűzveszélyes.') },
+    { id: '1-klorpropan', s: 'CCCCl', n: S.t('1-klórpropán'), k: 'n-propil-klorid', f: 'C3H7Cl', c: 'halogen', fp: '47 °C', p: S.t('A klóratom a lánc végén van.'), u: S.t('Szerves szintézisek.'), h: S.t('Tűzveszélyes, ártalmas.') },
+    { id: '2-klorpropan', s: 'CC(Cl)C', n: S.t('2-klórpropán'), k: 'izopropil-klorid', f: 'C3H7Cl', c: 'halogen', fp: '36 °C', p: S.t('A klóratom a középső szénatomon van; az 1-klórpropán izomerje.'), u: S.t('Szerves szintézisek.'), h: S.t('Tűzveszélyes, ártalmas.') },
+    { id: '11-diklóretan', s: 'CC(Cl)Cl', n: S.t('1,1-diklóretán'), k: S.t('etilidén-diklorid'), f: 'C2H4Cl2', c: 'halogen', fp: '57 °C', p: S.t('Mindkét klór ugyanazon a szénatomon van.'), u: S.t('Oldószer, szintézisek.'), h: S.t('Tűzveszélyes, ártalmas.') },
+    { id: '12-diklóretan', s: 'ClCCCl', n: S.t('1,2-diklóretán'), k: S.t('etilén-diklorid'), f: 'C2H4Cl2', c: 'halogen', fp: '84 °C', p: S.t('A két klór két különböző szénatomon van; az 1,1-diklóretán izomerje.'), u: S.t('A vinil-klorid (és így a PVC) gyártásának köztiterméke.'), h: S.t('Rákkeltő gyanús, tűzveszélyes.') },
     /* --- nitrogéntartalmú szerves vegyületek --- */
-    { id: 'metilamin', s: 'CN', n: 'metánamin', k: 'metil-amin', f: 'CH3NH2', c: 'nitrogen', fp: '−6 °C', p: 'Halszagú gáz, gyenge bázis (az ammónia rokona).', u: 'Gyógyszerek, növényvédő szerek gyártása.', h: 'Rendkívül tűzveszélyes, maró.' },
-    { id: 'karbamid', s: 'NC(N)=O', n: 'karbamid', k: 'urea, húgysav­amid', f: 'CO(NH2)2', c: 'nitrogen', op: '133 °C', p: 'Fehér kristályos anyag; az emlősök ebben a formában ürítik a fehérjék nitrogénjét. Wöhler 1828-as karbamidszintézisét a szerves kémia egyik kezdőpontjának tartják.', u: 'Műtrágya, AdBlue dízeladalék, műgyanták, kozmetikumok.', h: 'Nem veszélyes.' },
-    { id: 'glicin', s: 'NCC(=O)O', n: 'aminoetánsav', k: 'glicin', f: 'C2H5NO2', c: 'nitrogen', p: 'A legegyszerűbb aminosav; nincs tükörképi párja.', u: 'A fehérjék építőköve, ízfokozó.', h: 'Nem veszélyes.' },
-    { id: 'alanin', s: 'CC(N)C(=O)O', n: '2-aminopropánsav', k: 'alanin', f: 'C3H7NO2', c: 'nitrogen', p: 'Fehérjealkotó aminosav, királis molekula.', u: 'A fehérjék építőköve, táplálékkiegészítők.', h: 'Nem veszélyes.' },
-    { id: 'acetonitril', s: 'CC#N', n: 'etánnitril', k: 'acetonitril', f: 'CH3CN', c: 'nitrogen', fp: '82 °C', p: 'Színtelen, poláris folyadék.', u: 'Oldószer (pl. kromatográfiában), akkumulátorok elektrolitja.', h: 'Tűzveszélyes, mérgező.' },
+    { id: 'metilamin', s: 'CN', n: S.t('metánamin'), k: 'metil-amin', f: 'CH3NH2', c: 'nitrogen', fp: '−6 °C', p: S.t('Halszagú gáz, gyenge bázis (az ammónia rokona).'), u: S.t('Gyógyszerek, növényvédő szerek gyártása.'), h: S.t('Rendkívül tűzveszélyes, maró.') },
+    { id: 'karbamid', s: 'NC(N)=O', n: 'karbamid', k: S.t('urea, húgysav­amid'), f: 'CO(NH2)2', c: 'nitrogen', op: '133 °C', p: S.t('Fehér kristályos anyag; az emlősök ebben a formában ürítik a fehérjék nitrogénjét. Wöhler 1828-as karbamidszintézisét a szerves kémia egyik kezdőpontjának tartják.'), u: S.t('Műtrágya, AdBlue dízeladalék, műgyanták, kozmetikumok.'), h: S.t('Nem veszélyes.') },
+    { id: 'glicin', s: 'NCC(=O)O', n: S.t('aminoetánsav'), k: 'glicin', f: 'C2H5NO2', c: 'nitrogen', p: S.t('A legegyszerűbb aminosav; nincs tükörképi párja.'), u: S.t('A fehérjék építőköve, ízfokozó.'), h: S.t('Nem veszélyes.') },
+    { id: 'alanin', s: 'CC(N)C(=O)O', n: S.t('2-aminopropánsav'), k: 'alanin', f: 'C3H7NO2', c: 'nitrogen', p: S.t('Fehérjealkotó aminosav, királis molekula.'), u: S.t('A fehérjék építőköve, táplálékkiegészítők.'), h: S.t('Nem veszélyes.') },
+    { id: 'acetonitril', s: 'CC#N', n: S.t('etánnitril'), k: 'acetonitril', f: 'CH3CN', c: 'nitrogen', fp: '82 °C', p: S.t('Színtelen, poláris folyadék.'), u: S.t('Oldószer (pl. kromatográfiában), akkumulátorok elektrolitja.'), h: S.t('Tűzveszélyes, mérgező.') },
     /* --- szénhidrátok --- */
-    { id: 'glukoz', s: 'OCC1OC(O)C(O)C(O)C1O', n: 'D-glükopiranóz', k: 'glükóz (szőlőcukor), gyűrűs alak', f: 'C6H12O6', c: 'szenhidrat', p: 'Hattagú gyűrű (5 C + 1 O). Az α és β alak, illetve a galaktóz és a mannóz csak a térállásban különbözik – a szerkezeti képletük ugyanez, ezért a modell nem különbözteti meg őket.', u: 'A sejtek fő energiaforrása; infúziók, édesipar.', h: 'Nem veszélyes.' },
-    { id: 'glukoz-nyilt', s: 'OCC(O)C(O)C(O)C(O)C=O', n: '2,3,4,5,6-pentahidroxihexanal', k: 'glükóz (szőlőcukor), nyílt láncú alak', f: 'C6H12O6', c: 'szenhidrat', p: 'Aldohexóz: aldehidcsoportja miatt redukáló cukor (adja az ezüsttükörpróbát). Vizes oldatban túlnyomórészt gyűrűs alakban van.', u: 'A sejtek fő energiaforrása.', h: 'Nem veszélyes.' },
-    { id: 'fruktoz', s: 'OCC(O)C(O)C(O)C(=O)CO', n: '1,3,4,5,6-pentahidroxihexán-2-on', k: 'fruktóz (gyümölcscukor), nyílt láncú alak', f: 'C6H12O6', c: 'szenhidrat', p: 'Ketohexóz, a glükóz szerkezeti izomerje; a legédesebb természetes cukor.', u: 'Gyümölcsök, méz; édesítőszer.', h: 'Nem veszélyes.' }
+    { id: 'glukoz', s: 'OCC1OC(O)C(O)C(O)C1O', n: S.t('D-glükopiranóz'), k: S.t('glükóz (szőlőcukor), gyűrűs alak'), f: 'C6H12O6', c: 'szenhidrat', p: S.t('Hattagú gyűrű (5 C + 1 O). Az α és β alak, illetve a galaktóz és a mannóz csak a térállásban különbözik – a szerkezeti képletük ugyanez, ezért a modell nem különbözteti meg őket.'), u: S.t('A sejtek fő energiaforrása; infúziók, édesipar.'), h: S.t('Nem veszélyes.') },
+    { id: 'glukoz-nyilt', s: 'OCC(O)C(O)C(O)C(O)C=O', n: '2,3,4,5,6-pentahidroxihexanal', k: S.t('glükóz (szőlőcukor), nyílt láncú alak'), f: 'C6H12O6', c: 'szenhidrat', p: S.t('Aldohexóz: aldehidcsoportja miatt redukáló cukor (adja az ezüsttükörpróbát). Vizes oldatban túlnyomórészt gyűrűs alakban van.'), u: S.t('A sejtek fő energiaforrása.'), h: S.t('Nem veszélyes.') },
+    { id: 'fruktoz', s: 'OCC(O)C(O)C(O)C(=O)CO', n: S.t('1,3,4,5,6-pentahidroxihexán-2-on'), k: S.t('fruktóz (gyümölcscukor), nyílt láncú alak'), f: 'C6H12O6', c: 'szenhidrat', p: S.t('Ketohexóz, a glükóz szerkezeti izomerje; a legédesebb természetes cukor.'), u: S.t('Gyümölcsök, méz; édesítőszer.'), h: S.t('Nem veszélyes.') }
   ];
   var BYID = {}, BYKEY = {};
   LIB.forEach(function (m) {
@@ -675,11 +675,11 @@
 
   /* VSEPR-alakok: [kötő domének (X), nemkötő párok (E)] → név, ideális szög, hibridizáció */
   var VSEPR = {
-    '2,0': ['lineáris', '180°'], '3,0': ['síkháromszög (trigonális planáris)', '120°'], '2,1': ['hajlított (V-alakú)', '< 120° (kb. 117°)'],
-    '4,0': ['tetraéderes', '109,5°'], '3,1': ['trigonális piramis', '< 109,5° (pl. NH₃: 107°)'], '2,2': ['hajlított (V-alakú)', '< 109,5° (pl. H₂O: 104,5°)'],
-    '5,0': ['trigonális bipiramis', '90° és 120°'], '4,1': ['libikóka (torzult tetraéder)', '< 90° és < 120°'], '3,2': ['T-alakú', '< 90°'], '2,3': ['lineáris', '180°'],
-    '6,0': ['oktaéderes', '90°'], '5,1': ['négyzetes piramis', '< 90°'], '4,2': ['síknégyzetes', '90°'],
-    '1,0': ['kétatomos (lineáris)', '–'], '1,1': ['kétatomos (lineáris)', '–'], '1,2': ['kétatomos (lineáris)', '–'], '1,3': ['kétatomos (lineáris)', '–']
+    '2,0': [S.t('lineáris'), '180°'], '3,0': [S.t('síkháromszög (trigonális planáris)'), '120°'], '2,1': [S.t('hajlított (V-alakú)'), '< 120° (kb. 117°)'],
+    '4,0': [S.t('tetraéderes'), '109,5°'], '3,1': [S.t('trigonális piramis'), '< 109,5° (pl. NH₃: 107°)'], '2,2': [S.t('hajlított (V-alakú)'), '< 109,5° (pl. H₂O: 104,5°)'],
+    '5,0': [S.t('trigonális bipiramis'), S.t('90° és 120°')], '4,1': [S.t('libikóka (torzult tetraéder)'), S.t('< 90° és < 120°')], '3,2': [S.t('T-alakú'), '< 90°'], '2,3': [S.t('lineáris'), '180°'],
+    '6,0': [S.t('oktaéderes'), '90°'], '5,1': [S.t('négyzetes piramis'), '< 90°'], '4,2': [S.t('síknégyzetes'), '90°'],
+    '1,0': [S.t('kétatomos (lineáris)'), '–'], '1,1': [S.t('kétatomos (lineáris)'), '–'], '1,2': [S.t('kétatomos (lineáris)'), '–'], '1,3': [S.t('kétatomos (lineáris)'), '–']
   };
   var HYB = { 2: 'sp', 3: 'sp²', 4: 'sp³', 5: 'sp³d', 6: 'sp³d²' };
 
@@ -761,18 +761,18 @@
   function parseEquation(str) {
     var s = String(str);
     var sides = s.split(/\s*(?:->|→|=>|⇌|⟶|=)\s*/);
-    if (sides.length !== 2) return { err: 'Az egyenletben pontosan egy nyíl (→, ->, =) legyen.' };
+    if (sides.length !== 2) return { err: S.t('Az egyenletben pontosan egy nyíl (→, ->, =) legyen.') };
     var sp = [[], []], err = null;
     sides.forEach(function (side, k) {
       splitSide(side).forEach(function (t) {
         var co = /^(\d+)\s*(?=[A-Z(\[e])/.exec(t), f = co ? t.slice(co[0].length) : t;
         var c = parseSpecies(f);
-        if (!c) err = 'Nem értelmezhető képlet: „' + t + '”';
+        if (!c) err = S.t('Nem értelmezhető képlet: „') + t + '”';
         sp[k].push({ f: f.trim(), c: c, given: co ? +co[1] : null });
       });
     });
     if (err) return { err: err };
-    if (!sp[0].length || !sp[1].length) return { err: 'Mindkét oldalon legyen legalább egy anyag.' };
+    if (!sp[0].length || !sp[1].length) return { err: S.t('Mindkét oldalon legyen legalább egy anyag.') };
     return { L: sp[0], R: sp[1] };
   }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
@@ -796,7 +796,7 @@
       piv.push(c); r++;
     }
     var free = []; for (c = 0; c < n; c++) if (piv.indexOf(c) < 0) free.push(c);
-    if (!free.length) return { err: 'Ennek az egyenletnek nincs megoldása: valamelyik atom (vagy a töltés) nem jelenhet meg mindkét oldalon azonos számban.' };
+    if (!free.length) return { err: S.t('Ennek az egyenletnek nincs megoldása: valamelyik atom (vagy a töltés) nem jelenhet meg mindkét oldalon azonos számban.') };
     var x = []; for (c = 0; c < n; c++) x.push(fr(0, 1));
     free.forEach(function (fc) { x[fc] = fr(1, 1); });
     piv.forEach(function (pc, row) { var s2 = fr(0, 1); free.forEach(function (fc) { s2 = fsub(s2, A[row][fc]); }); x[pc] = s2; });
@@ -804,7 +804,7 @@
     var ints = x.map(function (v) { return v[0] * (l / v[1]); }), g2 = 0;
     ints.forEach(function (v) { g2 = gcd(g2, v); }); ints = ints.map(function (v) { return v / g2; });
     if (ints.every(function (v) { return v <= 0; })) ints = ints.map(function (v) { return -v; });
-    if (!ints.every(function (v) { return v > 0; })) return { err: 'Nincs csupa pozitív egész megoldás – lehet, hogy rossz oldalra került egy anyag, vagy hiányzik egy termék.', c: ints };
+    if (!ints.every(function (v) { return v > 0; })) return { err: S.t('Nincs csupa pozitív egész megoldás – lehet, hogy rossz oldalra került egy anyag, vagy hiányzik egy termék.'), c: ints };
     return { c: ints, multi: free.length > 1 };
   }
   function sideCount(list, co) {
@@ -812,70 +812,70 @@
     return t;
   }
   var EQS = [
-    { f: 'H2 + O2 -> H2O', c: [2, 1, 2], t: 'Durranógáz: a hidrogén égése', lv: 1, tip: 'Az O₂-ben 2 oxigén van, a vízben csak 1 – kezdd a víz elé írt 2-essel!' },
-    { f: 'N2 + H2 -> NH3', c: [1, 3, 2], t: 'Ammóniaszintézis (Haber–Bosch)', lv: 1, tip: 'A 2 nitrogénatomhoz 2 NH₃ kell; utána számold meg a hidrogéneket.' },
-    { f: 'Na + Cl2 -> NaCl', c: [2, 1, 2], t: 'Nátrium égése klórban', lv: 1, tip: 'A Cl₂ két klóratomjához 2 NaCl kell.' },
-    { f: 'Mg + O2 -> MgO', c: [2, 1, 2], t: 'A magnézium égése', lv: 1, tip: 'Az O₂-ből 2 MgO lesz.' },
-    { f: 'C + O2 -> CO2', c: [1, 1, 1], t: 'A szén tökéletes égése', lv: 1, tip: 'Ez már rendezett – minden együttható 1.' },
-    { f: 'H2O2 -> H2O + O2', c: [2, 2, 1], t: 'A hidrogén-peroxid bomlása', lv: 1, tip: 'Próbáld 2 H₂O₂-vel: 4 H és 4 O áll a bal oldalon.' },
-    { f: 'NaOH + HCl -> NaCl + H2O', c: [1, 1, 1, 1], t: 'Közömbösítés: lúg + sav', lv: 1, tip: 'Számold meg: talán már minden együttható 1.' },
-    { f: 'CaCO3 -> CaO + CO2', c: [1, 1, 1], t: 'A mészkő hőbontása (mészégetés)', lv: 1, tip: 'Számold meg az atomokat mindkét oldalon.' },
-    { f: 'Zn + HCl -> ZnCl2 + H2', c: [1, 2, 1, 1], t: 'Cink oldása sósavban', lv: 1, tip: 'A ZnCl₂-ben 2 klór van, ehhez 2 HCl kell.' },
-    { f: 'CH4 + O2 -> CO2 + H2O', c: [1, 2, 1, 2], t: 'A metán (földgáz) égése', lv: 1, tip: 'Sorrend: C, aztán H, végül az O (az O₂ elé kerül az utolsó szám).' },
-    { f: 'Fe + O2 -> Fe2O3', c: [4, 3, 2], t: 'A vas rozsdásodása (egyszerűsítve)', lv: 2, tip: 'Az O-atomok: 2 és 3 legkisebb közös többszöröse 6 → 3 O₂ és 2 Fe₂O₃.' },
-    { f: 'Al + O2 -> Al2O3', c: [4, 3, 2], t: 'Az alumínium oxidációja', lv: 2, tip: 'Ugyanaz a trükk, mint a vasnál: 3 O₂ és 2 Al₂O₃.' },
-    { f: 'Na + H2O -> NaOH + H2', c: [2, 2, 2, 1], t: 'A nátrium reakciója vízzel', lv: 2, tip: 'A H₂ miatt páros számú H kell: próbálj 2 H₂O-t.' },
-    { f: 'NaOH + H2SO4 -> Na2SO4 + H2O', c: [2, 1, 1, 2], t: 'Kénsav közömbösítése', lv: 2, tip: 'A Na₂SO₄ két nátriumához 2 NaOH kell.' },
-    { f: 'CaCO3 + HCl -> CaCl2 + H2O + CO2', c: [1, 2, 1, 1, 1], t: 'Vízkő oldása sósavval', lv: 2, tip: 'A CaCl₂ két klórjához 2 HCl kell.' },
-    { f: 'KClO3 -> KCl + O2', c: [2, 2, 3], t: 'Oxigénfejlesztés kálium-klorátból', lv: 2, tip: 'Az O-atomok: 3 és 2 → 6 kell, azaz 2 KClO₃ és 3 O₂.' },
-    { f: 'Al + HCl -> AlCl3 + H2', c: [2, 6, 2, 3], t: 'Alumínium oldása sósavban', lv: 2, tip: 'A H-atomok: a H₂ miatt páros kell → 6 HCl, 3 H₂.' },
-    { f: 'C3H8 + O2 -> CO2 + H2O', c: [1, 5, 3, 4], t: 'A propán égése (gázpalack)', lv: 2, tip: 'C: 3 CO₂, H: 4 H₂O, majd O: 6 + 4 = 10 → 5 O₂.' },
-    { f: 'C2H5OH + O2 -> CO2 + H2O', c: [1, 3, 2, 3], t: 'Az etanol égése', lv: 2, tip: 'Ne felejtsd el az etanol saját oxigénjét!' },
-    { f: 'C6H12O6 + O2 -> CO2 + H2O', c: [1, 6, 6, 6], t: 'Sejtlégzés (a glükóz „elégetése”)', lv: 2, tip: 'C: 6 CO₂, H: 6 H₂O, O: 12 + 6 − 6 = 12 → 6 O₂.' },
-    { f: 'CO2 + H2O -> C6H12O6 + O2', c: [6, 6, 1, 6], t: 'Fotoszintézis', lv: 2, tip: 'A sejtlégzés fordítottja.' },
-    { f: 'Fe2O3 + CO -> Fe + CO2', c: [1, 3, 2, 3], t: 'Vasgyártás a nagyolvasztóban', lv: 2, tip: 'Minden CO egy O-t vesz fel; a Fe₂O₃-ban 3 O van.' },
-    { f: 'C2H2 + O2 -> CO2 + H2O', c: [2, 5, 4, 2], t: 'Az acetilén égése (hegesztőláng)', lv: 2, tip: 'Ha az O₂ elé tört kerülne (5/2), szorozz mindent 2-vel!' },
-    { f: 'SO2 + O2 -> SO3', c: [2, 1, 2], t: 'Kénsavgyártás: kén-trioxid előállítása', lv: 2, tip: 'Próbálj 2 SO₂-t és 2 SO₃-t.' },
-    { f: 'P4 + O2 -> P4O10', c: [1, 5, 1], t: 'A fehérfoszfor égése', lv: 2, tip: 'A P már rendben; 10 O-hoz 5 O₂ kell.' },
-    { f: 'NaHCO3 -> Na2CO3 + H2O + CO2', c: [2, 1, 1, 1], t: 'A szódabikarbóna hőbomlása (sütés)', lv: 2, tip: 'A Na₂CO₃ két nátriumához 2 NaHCO₃ kell.' },
-    { f: 'Pb(NO3)2 + KI -> PbI2 + KNO3', c: [1, 2, 1, 2], t: '„Aranyeső”: ólom-jodid csapadék', lv: 2, tip: 'A nitrátcsoportot (NO₃) kezeld egy egységként!' },
-    { f: 'C4H10 + O2 -> CO2 + H2O', c: [2, 13, 8, 10], t: 'A bután égése (öngyújtó)', lv: 3, tip: 'Az O₂ elé 13/2 jönne – szorozz mindent 2-vel.' },
-    { f: 'C8H18 + O2 -> CO2 + H2O', c: [2, 25, 16, 18], t: 'Az oktán égése (benzin)', lv: 3, tip: 'C: 8, H: 9 vízmolekula, O: 25/2 → szorozz 2-vel.' },
-    { f: 'NH3 + O2 -> NO + H2O', c: [4, 5, 4, 6], t: 'Ammónia oxidációja (salétromsavgyártás)', lv: 3, tip: 'Kezdd 2 NH₃-val és 3 H₂O-val, majd duplázz, ha tört jön ki.' },
-    { f: 'FeS2 + O2 -> Fe2O3 + SO2', c: [4, 11, 2, 8], t: 'A pirit pörkölése', lv: 3, tip: 'Fe: 2 FeS₂ → 1 Fe₂O₃, S: 4 SO₂; O: 3 + 8 = 11 → 11/2 O₂ → duplázd.' },
-    { f: 'Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O', c: [3, 2, 1, 6], t: 'Kalcium-foszfát képződése', lv: 3, tip: 'Ca: 3 Ca(OH)₂, PO₄: 2 H₃PO₄, majd a víz.' },
-    { f: 'Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4', c: [1, 3, 2, 3], t: 'Víztisztítás alumínium-szulfáttal', lv: 3, tip: 'A szulfátcsoport (SO₄) egységként kezelhető: 3 CaSO₄.' },
-    { f: 'NO2 + H2O -> HNO3 + NO', c: [3, 1, 2, 1], t: 'Nitrogén-dioxid elnyeletése vízben', lv: 3, tip: 'Diszproporció: a N egy része oxidálódik, másik része redukálódik. Próbálj 3 NO₂-t.' },
-    { f: 'Cu + HNO3 -> Cu(NO3)2 + NO + H2O', c: [3, 8, 3, 2, 4], t: 'Réz oldása híg salétromsavban', lv: 3, tip: 'Redoxi: Cu 0 → +2 (2 e⁻ le), N +5 → +2 (3 e⁻ fel) → 3 Cu és 2 NO.' },
-    { f: 'Cu + H2SO4 -> CuSO4 + SO2 + H2O', c: [1, 2, 1, 1, 2], t: 'Réz oldása tömény kénsavban', lv: 3, tip: 'Az egyik kénsav sót ad, a másik SO₂-vé redukálódik.' },
-    { f: 'KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O', c: [2, 16, 2, 2, 5, 8], t: 'Klórfejlesztés kálium-permanganáttal', lv: 3, tip: 'Mn +7 → +2 (5 e⁻), 2 Cl⁻ → Cl₂ (2 e⁻) → 2 KMnO₄ és 5 Cl₂.' },
-    { f: 'CuSO4·5H2O -> CuSO4 + H2O', c: [1, 1, 5], t: 'A rézgálic kristályvizének elvesztése', lv: 2, tip: 'A „·5H₂O” öt vízmolekulát jelent.' },
-    { f: 'Zn + Cu^2+ -> Zn^2+ + Cu', c: [1, 1, 1, 1], t: 'Ionegyenlet: cink a rézszulfát-oldatban', lv: 3, tip: 'Az ionegyenletben a töltéseknek is egyezniük kell!' },
-    { f: 'MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O', c: [1, 5, 8, 1, 5, 4], t: 'Permanganometria (vas(II) mérése)', lv: 3, tip: 'Mn: +7 → +2 (5 e⁻), Fe: +2 → +3 (1 e⁻) → 5 Fe²⁺; a töltést H⁺-val, az O-t vízzel egyenlítsd ki.' },
-    { f: 'Cr2O7^2- + I^- + H^+ -> Cr^3+ + I2 + H2O', c: [1, 6, 14, 2, 3, 7], t: 'Dikromát–jodid redoxireakció', lv: 3, tip: '2 Cr: +6 → +3 (összesen 6 e⁻) → 6 I⁻ → 3 I₂; 7 O → 7 H₂O → 14 H⁺.' }
+    { f: 'H2 + O2 -> H2O', c: [2, 1, 2], t: S.t('Durranógáz: a hidrogén égése'), lv: 1, tip: S.t('Az O₂-ben 2 oxigén van, a vízben csak 1 – kezdd a víz elé írt 2-essel!') },
+    { f: 'N2 + H2 -> NH3', c: [1, 3, 2], t: S.t('Ammóniaszintézis (Haber–Bosch)'), lv: 1, tip: S.t('A 2 nitrogénatomhoz 2 NH₃ kell; utána számold meg a hidrogéneket.') },
+    { f: 'Na + Cl2 -> NaCl', c: [2, 1, 2], t: S.t('Nátrium égése klórban'), lv: 1, tip: S.t('A Cl₂ két klóratomjához 2 NaCl kell.') },
+    { f: 'Mg + O2 -> MgO', c: [2, 1, 2], t: S.t('A magnézium égése'), lv: 1, tip: S.t('Az O₂-ből 2 MgO lesz.') },
+    { f: 'C + O2 -> CO2', c: [1, 1, 1], t: S.t('A szén tökéletes égése'), lv: 1, tip: S.t('Ez már rendezett – minden együttható 1.') },
+    { f: 'H2O2 -> H2O + O2', c: [2, 2, 1], t: S.t('A hidrogén-peroxid bomlása'), lv: 1, tip: S.t('Próbáld 2 H₂O₂-vel: 4 H és 4 O áll a bal oldalon.') },
+    { f: 'NaOH + HCl -> NaCl + H2O', c: [1, 1, 1, 1], t: S.t('Közömbösítés: lúg + sav'), lv: 1, tip: S.t('Számold meg: talán már minden együttható 1.') },
+    { f: 'CaCO3 -> CaO + CO2', c: [1, 1, 1], t: S.t('A mészkő hőbontása (mészégetés)'), lv: 1, tip: S.t('Számold meg az atomokat mindkét oldalon.') },
+    { f: 'Zn + HCl -> ZnCl2 + H2', c: [1, 2, 1, 1], t: S.t('Cink oldása sósavban'), lv: 1, tip: S.t('A ZnCl₂-ben 2 klór van, ehhez 2 HCl kell.') },
+    { f: 'CH4 + O2 -> CO2 + H2O', c: [1, 2, 1, 2], t: S.t('A metán (földgáz) égése'), lv: 1, tip: S.t('Sorrend: C, aztán H, végül az O (az O₂ elé kerül az utolsó szám).') },
+    { f: 'Fe + O2 -> Fe2O3', c: [4, 3, 2], t: S.t('A vas rozsdásodása (egyszerűsítve)'), lv: 2, tip: S.t('Az O-atomok: 2 és 3 legkisebb közös többszöröse 6 → 3 O₂ és 2 Fe₂O₃.') },
+    { f: 'Al + O2 -> Al2O3', c: [4, 3, 2], t: S.t('Az alumínium oxidációja'), lv: 2, tip: S.t('Ugyanaz a trükk, mint a vasnál: 3 O₂ és 2 Al₂O₃.') },
+    { f: 'Na + H2O -> NaOH + H2', c: [2, 2, 2, 1], t: S.t('A nátrium reakciója vízzel'), lv: 2, tip: S.t('A H₂ miatt páros számú H kell: próbálj 2 H₂O-t.') },
+    { f: 'NaOH + H2SO4 -> Na2SO4 + H2O', c: [2, 1, 1, 2], t: S.t('Kénsav közömbösítése'), lv: 2, tip: S.t('A Na₂SO₄ két nátriumához 2 NaOH kell.') },
+    { f: 'CaCO3 + HCl -> CaCl2 + H2O + CO2', c: [1, 2, 1, 1, 1], t: S.t('Vízkő oldása sósavval'), lv: 2, tip: S.t('A CaCl₂ két klórjához 2 HCl kell.') },
+    { f: 'KClO3 -> KCl + O2', c: [2, 2, 3], t: S.t('Oxigénfejlesztés kálium-klorátból'), lv: 2, tip: S.t('Az O-atomok: 3 és 2 → 6 kell, azaz 2 KClO₃ és 3 O₂.') },
+    { f: 'Al + HCl -> AlCl3 + H2', c: [2, 6, 2, 3], t: S.t('Alumínium oldása sósavban'), lv: 2, tip: S.t('A H-atomok: a H₂ miatt páros kell → 6 HCl, 3 H₂.') },
+    { f: 'C3H8 + O2 -> CO2 + H2O', c: [1, 5, 3, 4], t: S.t('A propán égése (gázpalack)'), lv: 2, tip: S.t('C: 3 CO₂, H: 4 H₂O, majd O: 6 + 4 = 10 → 5 O₂.') },
+    { f: 'C2H5OH + O2 -> CO2 + H2O', c: [1, 3, 2, 3], t: S.t('Az etanol égése'), lv: 2, tip: S.t('Ne felejtsd el az etanol saját oxigénjét!') },
+    { f: 'C6H12O6 + O2 -> CO2 + H2O', c: [1, 6, 6, 6], t: S.t('Sejtlégzés (a glükóz „elégetése”)'), lv: 2, tip: 'C: 6 CO₂, H: 6 H₂O, O: 12 + 6 − 6 = 12 → 6 O₂.' },
+    { f: 'CO2 + H2O -> C6H12O6 + O2', c: [6, 6, 1, 6], t: S.t('Fotoszintézis'), lv: 2, tip: S.t('A sejtlégzés fordítottja.') },
+    { f: 'Fe2O3 + CO -> Fe + CO2', c: [1, 3, 2, 3], t: S.t('Vasgyártás a nagyolvasztóban'), lv: 2, tip: S.t('Minden CO egy O-t vesz fel; a Fe₂O₃-ban 3 O van.') },
+    { f: 'C2H2 + O2 -> CO2 + H2O', c: [2, 5, 4, 2], t: S.t('Az acetilén égése (hegesztőláng)'), lv: 2, tip: S.t('Ha az O₂ elé tört kerülne (5/2), szorozz mindent 2-vel!') },
+    { f: 'SO2 + O2 -> SO3', c: [2, 1, 2], t: S.t('Kénsavgyártás: kén-trioxid előállítása'), lv: 2, tip: S.t('Próbálj 2 SO₂-t és 2 SO₃-t.') },
+    { f: 'P4 + O2 -> P4O10', c: [1, 5, 1], t: S.t('A fehérfoszfor égése'), lv: 2, tip: S.t('A P már rendben; 10 O-hoz 5 O₂ kell.') },
+    { f: 'NaHCO3 -> Na2CO3 + H2O + CO2', c: [2, 1, 1, 1], t: S.t('A szódabikarbóna hőbomlása (sütés)'), lv: 2, tip: S.t('A Na₂CO₃ két nátriumához 2 NaHCO₃ kell.') },
+    { f: 'Pb(NO3)2 + KI -> PbI2 + KNO3', c: [1, 2, 1, 2], t: S.t('„Aranyeső”: ólom-jodid csapadék'), lv: 2, tip: S.t('A nitrátcsoportot (NO₃) kezeld egy egységként!') },
+    { f: 'C4H10 + O2 -> CO2 + H2O', c: [2, 13, 8, 10], t: S.t('A bután égése (öngyújtó)'), lv: 3, tip: S.t('Az O₂ elé 13/2 jönne – szorozz mindent 2-vel.') },
+    { f: 'C8H18 + O2 -> CO2 + H2O', c: [2, 25, 16, 18], t: S.t('Az oktán égése (benzin)'), lv: 3, tip: S.t('C: 8, H: 9 vízmolekula, O: 25/2 → szorozz 2-vel.') },
+    { f: 'NH3 + O2 -> NO + H2O', c: [4, 5, 4, 6], t: S.t('Ammónia oxidációja (salétromsavgyártás)'), lv: 3, tip: S.t('Kezdd 2 NH₃-val és 3 H₂O-val, majd duplázz, ha tört jön ki.') },
+    { f: 'FeS2 + O2 -> Fe2O3 + SO2', c: [4, 11, 2, 8], t: S.t('A pirit pörkölése'), lv: 3, tip: S.t('Fe: 2 FeS₂ → 1 Fe₂O₃, S: 4 SO₂; O: 3 + 8 = 11 → 11/2 O₂ → duplázd.') },
+    { f: 'Ca(OH)2 + H3PO4 -> Ca3(PO4)2 + H2O', c: [3, 2, 1, 6], t: S.t('Kalcium-foszfát képződése'), lv: 3, tip: S.t('Ca: 3 Ca(OH)₂, PO₄: 2 H₃PO₄, majd a víz.') },
+    { f: 'Al2(SO4)3 + Ca(OH)2 -> Al(OH)3 + CaSO4', c: [1, 3, 2, 3], t: S.t('Víztisztítás alumínium-szulfáttal'), lv: 3, tip: S.t('A szulfátcsoport (SO₄) egységként kezelhető: 3 CaSO₄.') },
+    { f: 'NO2 + H2O -> HNO3 + NO', c: [3, 1, 2, 1], t: S.t('Nitrogén-dioxid elnyeletése vízben'), lv: 3, tip: S.t('Diszproporció: a N egy része oxidálódik, másik része redukálódik. Próbálj 3 NO₂-t.') },
+    { f: 'Cu + HNO3 -> Cu(NO3)2 + NO + H2O', c: [3, 8, 3, 2, 4], t: S.t('Réz oldása híg salétromsavban'), lv: 3, tip: S.t('Redoxi: Cu 0 → +2 (2 e⁻ le), N +5 → +2 (3 e⁻ fel) → 3 Cu és 2 NO.') },
+    { f: 'Cu + H2SO4 -> CuSO4 + SO2 + H2O', c: [1, 2, 1, 1, 2], t: S.t('Réz oldása tömény kénsavban'), lv: 3, tip: S.t('Az egyik kénsav sót ad, a másik SO₂-vé redukálódik.') },
+    { f: 'KMnO4 + HCl -> KCl + MnCl2 + Cl2 + H2O', c: [2, 16, 2, 2, 5, 8], t: S.t('Klórfejlesztés kálium-permanganáttal'), lv: 3, tip: S.t('Mn +7 → +2 (5 e⁻), 2 Cl⁻ → Cl₂ (2 e⁻) → 2 KMnO₄ és 5 Cl₂.') },
+    { f: 'CuSO4·5H2O -> CuSO4 + H2O', c: [1, 1, 5], t: S.t('A rézgálic kristályvizének elvesztése'), lv: 2, tip: S.t('A „·5H₂O” öt vízmolekulát jelent.') },
+    { f: 'Zn + Cu^2+ -> Zn^2+ + Cu', c: [1, 1, 1, 1], t: S.t('Ionegyenlet: cink a rézszulfát-oldatban'), lv: 3, tip: S.t('Az ionegyenletben a töltéseknek is egyezniük kell!') },
+    { f: 'MnO4^- + Fe^2+ + H^+ -> Mn^2+ + Fe^3+ + H2O', c: [1, 5, 8, 1, 5, 4], t: S.t('Permanganometria (vas(II) mérése)'), lv: 3, tip: S.t('Mn: +7 → +2 (5 e⁻), Fe: +2 → +3 (1 e⁻) → 5 Fe²⁺; a töltést H⁺-val, az O-t vízzel egyenlítsd ki.') },
+    { f: 'Cr2O7^2- + I^- + H^+ -> Cr^3+ + I2 + H2O', c: [1, 6, 14, 2, 3, 7], t: S.t('Dikromát–jodid redoxireakció'), lv: 3, tip: S.t('2 Cr: +6 → +3 (összesen 6 e⁻) → 6 I⁻ → 3 I₂; 7 O → 7 H₂O → 14 H⁺.') }
   ];
 
   /* ================= kihívások, izomerkészletek ================= */
   var TASKS = [
-    ['hidrogen', 'Két H-atom egyetlen kötéssel.'], ['viz', 'Egy O két H-val.'], ['hcl', 'Egy H és egy Cl.'], ['ammonia', 'A N 3 kötést létesít.'],
-    ['metan', 'A C mindig 4 kötést létesít.'], ['oxigen', 'Két O között kettős kötés kell.'], ['nitrogen', 'Két N között hármas kötés kell.'], ['szen-dioxid', 'O=C=O – két kettős kötés.'],
-    ['etan', 'Két C egyes kötéssel, a többi hely H.'], ['eten', 'C=C kettős kötés + 4 H.'], ['etin', 'C≡C hármas kötés + 2 H.'], ['metanol', 'CH₃–OH'],
-    ['etanol', 'CH₃–CH₂–OH'], ['formaldehid', 'H₂C=O'], ['hcn', 'H–C≡N'], ['propan', 'Három C egy láncban.'],
-    ['izobutan', 'Egy C-hez három másik C kapcsolódik.'], ['dimetil-eter', 'Az O két C között van: CH₃–O–CH₃.'], ['ecetsav', 'CH₃–C(=O)–OH'], ['aceton', 'A középső C-n kettős kötésű O, két oldalán CH₃.'],
-    ['propan-2-ol', 'Az OH a középső szénatomon.'], ['kensav', 'A S-hez 2 =O és 2 –OH kapcsolódik (a S 6 kötést létesít).'], ['benzol', 'Hattagú gyűrű váltakozó kettős kötésekkel.'], ['etil-acetat', 'CH₃–C(=O)–O–CH₂–CH₃'],
-    ['glicerin', 'Három C, mindegyiken egy OH.'], ['karbamid', 'Egy C=O két NH₂-csoporttal.'], ['glicin', 'H₂N–CH₂–COOH'], ['salétromsav', 'Használd a ± eszközt: N⁺ (4 kötés) és O⁻ (1 kötés).'],
-    ['szen-monoxid', 'C≡O hármas kötés; a C-re −, az O-ra + formális töltés kell.'], ['ozon', 'O⁻–O⁺=O: a középső O-n + töltés.'], ['glukoz', '5 C és 1 O alkot hattagú gyűrűt; 4 gyűrűs C-n OH, az 5.-hez CH₂OH kapcsolódik.'], ['aszpirin', 'Benzolgyűrű, rajta egymás mellett –COOH és –O–C(=O)–CH₃.']
+    ['hidrogen', S.t('Két H-atom egyetlen kötéssel.')], ['viz', S.t('Egy O két H-val.')], ['hcl', S.t('Egy H és egy Cl.')], ['ammonia', S.t('A N 3 kötést létesít.')],
+    ['metan', S.t('A C mindig 4 kötést létesít.')], ['oxigen', S.t('Két O között kettős kötés kell.')], ['nitrogen', S.t('Két N között hármas kötés kell.')], ['szen-dioxid', S.t('O=C=O – két kettős kötés.')],
+    ['etan', S.t('Két C egyes kötéssel, a többi hely H.')], ['eten', S.t('C=C kettős kötés + 4 H.')], ['etin', S.t('C≡C hármas kötés + 2 H.')], ['metanol', 'CH₃–OH'],
+    ['etanol', 'CH₃–CH₂–OH'], ['formaldehid', 'H₂C=O'], ['hcn', 'H–C≡N'], ['propan', S.t('Három C egy láncban.')],
+    ['izobutan', S.t('Egy C-hez három másik C kapcsolódik.')], ['dimetil-eter', S.t('Az O két C között van: CH₃–O–CH₃.')], ['ecetsav', 'CH₃–C(=O)–OH'], ['aceton', S.t('A középső C-n kettős kötésű O, két oldalán CH₃.')],
+    ['propan-2-ol', S.t('Az OH a középső szénatomon.')], ['kensav', S.t('A S-hez 2 =O és 2 –OH kapcsolódik (a S 6 kötést létesít).')], ['benzol', S.t('Hattagú gyűrű váltakozó kettős kötésekkel.')], ['etil-acetat', 'CH₃–C(=O)–O–CH₂–CH₃'],
+    ['glicerin', S.t('Három C, mindegyiken egy OH.')], ['karbamid', S.t('Egy C=O két NH₂-csoporttal.')], ['glicin', 'H₂N–CH₂–COOH'], ['salétromsav', S.t('Használd a ± eszközt: N⁺ (4 kötés) és O⁻ (1 kötés).')],
+    ['szen-monoxid', S.t('C≡O hármas kötés; a C-re −, az O-ra + formális töltés kell.')], ['ozon', S.t('O⁻–O⁺=O: a középső O-n + töltés.')], ['glukoz', S.t('5 C és 1 O alkot hattagú gyűrűt; 4 gyűrűs C-n OH, az 5.-hez CH₂OH kapcsolódik.')], ['aszpirin', S.t('Benzolgyűrű, rajta egymás mellett –COOH és –O–C(=O)–CH₃.')]
   ];
   var ISO = [
-    { f: 'C4H10', t: 'Bután-izomerek', d: 'Csak C és H, egyes kötések.' },
-    { f: 'C5H12', t: 'Pentán-izomerek', d: 'Elágazások: egy vagy két metilcsoport.' },
-    { f: 'C6H14', t: 'Hexán-izomerek', d: 'Figyelj: a lánc „hajlítása” nem új izomer!' },
-    { f: 'C2H6O', t: 'C₂H₆O: alkohol vagy éter?', d: 'Az O kerülhet a lánc végére vagy közepére.' },
-    { f: 'C3H8O', t: 'C₃H₈O', d: 'Két alkohol és egy éter.' },
-    { f: 'C4H10O', t: 'C₄H₁₀O', d: 'Négy alkohol és három éter.' },
-    { f: 'C4H8', t: 'C₄H₈: alkének és gyűrűk', d: 'Egy kettős kötés VAGY egy gyűrű kell. (A cisz–transz izomereket itt nem számoljuk külön.)' },
-    { f: 'C3H7Cl', t: 'C₃H₇Cl', d: 'Hová kerülhet a klóratom?' },
-    { f: 'C2H4Cl2', t: 'C₂H₄Cl₂', d: 'Egy vagy két szénatomon a két klór?' }
+    { f: 'C4H10', t: S.t('Bután-izomerek'), d: S.t('Csak C és H, egyes kötések.') },
+    { f: 'C5H12', t: S.t('Pentán-izomerek'), d: S.t('Elágazások: egy vagy két metilcsoport.') },
+    { f: 'C6H14', t: S.t('Hexán-izomerek'), d: S.t('Figyelj: a lánc „hajlítása” nem új izomer!') },
+    { f: 'C2H6O', t: S.t('C₂H₆O: alkohol vagy éter?'), d: S.t('Az O kerülhet a lánc végére vagy közepére.') },
+    { f: 'C3H8O', t: 'C₃H₈O', d: S.t('Két alkohol és egy éter.') },
+    { f: 'C4H10O', t: 'C₄H₁₀O', d: S.t('Négy alkohol és három éter.') },
+    { f: 'C4H8', t: S.t('C₄H₈: alkének és gyűrűk'), d: S.t('Egy kettős kötés VAGY egy gyűrű kell. (A cisz–transz izomereket itt nem számoljuk külön.)') },
+    { f: 'C3H7Cl', t: 'C₃H₇Cl', d: S.t('Hová kerülhet a klóratom?') },
+    { f: 'C2H4Cl2', t: 'C₂H₄Cl₂', d: S.t('Egy vagy két szénatomon a két klór?') }
   ];
   ISO.forEach(function (s) { s.list = LIB.filter(function (m) { return m.hill === s.f && !m.q; }); });
 
@@ -888,25 +888,25 @@
   var PAL = ['C', 'H', 'O', 'N', 'S', 'P', 'F', 'Cl', 'Br', 'I', 'B', 'Si', 'Na', 'K', 'Li', 'Mg', 'Ca', 'Al'];
   var BL = 56;
   function uni() { return S.level === 'egyetem'; }
-  function num(x, d) { return S.fmt ? S.fmt(x, d) : String(Math.round(x * 100) / 100).replace('.', ','); }
+  function num(x, d) { return S.fmt ? S.fmt(x, d) : S.fmtNum(Math.round(x * 100) / 100, null, 'raw'); }
   function crumbs(list) {
-    return '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>' + list.map(function (x, i) {
+    return S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span>') + list.map(function (x, i) {
       return i < list.length - 1 ? '<a href="' + x[1] + '">' + esc(x[0]) + '</a><span>›</span>' : '<span>' + esc(x[0]) + '</span>';
     }).join('') + '</nav>';
   }
   var MODES = [
-    ['epito', '🧪', 'Építő', 'Rakj le atomokat, húzz kötéseket – a program felismeri a molekulát, kiszámolja a képletét, moláris tömegét és megmutatja 3D-ben.'],
-    ['kihivas', '🎯', 'Építsd meg!', TASKS.length + ' fokozatosan nehezedő feladat a víztől az aszpirinig.'],
-    ['izomer', '🔀', 'Izomerkereső', 'Ugyanaz az összegképlet, más szerkezet: találd meg az összes izomert!'],
-    ['egyenlet', '⚖️', 'Egyenletrendező', EQS.length + ' egyenlet együtthatókkal, atommérleggel – és automatikus rendező a saját egyenleteidhez.'],
-    ['konyvtar', '📚', 'Molekulatár', LIB.length + ' molekula névvel, tulajdonságokkal, felhasználással, veszélyekkel és 3D-modellel.']
+    ['epito', '🧪', S.t('Építő'), S.t('Rakj le atomokat, húzz kötéseket – a program felismeri a molekulát, kiszámolja a képletét, moláris tömegét és megmutatja 3D-ben.')],
+    ['kihivas', '🎯', S.t('Építsd meg!'), TASKS.length + S.t(' fokozatosan nehezedő feladat a víztől az aszpirinig.')],
+    ['izomer', '🔀', S.t('Izomerkereső'), S.t('Ugyanaz az összegképlet, más szerkezet: találd meg az összes izomert!')],
+    ['egyenlet', '⚖️', S.t('Egyenletrendező'), EQS.length + S.t(' egyenlet együtthatókkal, atommérleggel – és automatikus rendező a saját egyenleteidhez.')],
+    ['konyvtar', '📚', S.t('Molekulatár'), LIB.length + S.t(' molekula névvel, tulajdonságokkal, felhasználással, veszélyekkel és 3D-modellel.')]
   ];
   function modeTabs(cur) {
     return '<div class="mk-tabs" role="tablist">' + MODES.map(function (m) {
       return '<a class="chip' + (m[0] === cur ? ' on' : '') + '" href="#/molekula/' + m[0] + '">' + m[1] + ' ' + esc(m[2]) + '</a>'; }).join('') + '</div>';
   }
   var LESSONS = [['kem-alap', 'molekulak-kepletek'], ['kem-alap', 'kemiai-valtozasok'], ['kemia', 'kemiai-kotesek'], ['kemia', 'anyagmennyiseg'], ['kemia', 'reakciok'], ['kemia', 'szerves-elektrokemia']];
-  var UNI = [['kemia-bsc', 'vsepr', 'VSEPR-elmélet'], ['kemia-bsc', 'hibridizacio', 'Hibridizáció'], ['kemia-bsc', 'elektronegativitas', 'Elektronegativitás'], ['kemia-bsc', 'redoxi', 'Redoxireakciók, oxidációs szám'], ['szerves-kemia', 'izomeria', 'Izoméria'], ['szerves-kemia', 'iupac', 'IUPAC-nevezéktan']];
+  var UNI = [['kemia-bsc', 'vsepr', S.t('VSEPR-elmélet')], ['kemia-bsc', 'hibridizacio', S.t('Hibridizáció')], ['kemia-bsc', 'elektronegativitas', S.t('Elektronegativitás')], ['kemia-bsc', 'redoxi', S.t('Redoxireakciók, oxidációs szám')], ['szerves-kemia', 'izomeria', S.t('Izoméria')], ['szerves-kemia', 'iupac', S.t('IUPAC-nevezéktan')]];
   function lessonLinks(which) {
     var out = [];
     LESSONS.forEach(function (x, i) {
@@ -915,7 +915,7 @@
       if (l) out.push('<a class="chip" href="#/lecke/' + x[0] + '/' + x[1] + '">📖 ' + esc(l.title) + (x[0] === 'kem-alap' ? ' (7–8.)' : '') + '</a>');
     });
     if (uni()) UNI.forEach(function (x) { out.push('<a class="chip" href="#/egyetem/' + x[0] + '/fogalom/' + x[1] + '">🎓 ' + esc(x[2]) + '</a>'); });
-    return out.length ? '<div class="mk-links"><b>Kapcsolódó leckék:</b> ' + out.join(' ') + '</div>' : '';
+    return out.length ? S.t('<div class="mk-links"><b>Kapcsolódó leckék:</b> ') + out.join(' ') + '</div>' : '';
   }
   function lum(hex) { var n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function sym(a) { return a.e; }
@@ -967,7 +967,7 @@
     var P = layCache[m.id] || (layCache[m.id] = layout2D(m.g)), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
     P.forEach(function (p) { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
     var C = P.map(function (p) { return { x: (p.x - x0) * BL + 24, y: (p.y - y0) * BL + 24 }; }), W = (x1 - x0) * BL + 48, H = (y1 - y0) * BL + 48;
-    return '<svg class="' + (cls || 'mk-static') + '" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" style="max-width:' + Math.min(maxW, W) + 'px;max-height:' + maxH + 'px" role="img" aria-label="' + esc(title(m)) + ' szerkezeti képlete">' + drawMol(m.g, C, { lp: uni() }) + '</svg>';
+    return '<svg class="' + (cls || 'mk-static') + '" viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" style="max-width:' + Math.min(maxW, W) + 'px;max-height:' + maxH + 'px" role="img" aria-label="' + esc(title(m)) + S.t(' szerkezeti képlete">') + drawMol(m.g, C, { lp: uni() }) + '</svg>';
   }
   function toCanvas(m, W, H) {
     var P = layout2D(m.g), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -986,14 +986,14 @@
     var st = { el: S.store.get('molekula.elem', 'C'), order: 1, tool: 'add', lp: uni() }, hist = [], sel = -1, drag = null, W = 600, H = 400;
     host.innerHTML = '<div class="mk-tb"><div class="mk-pal" role="toolbar" aria-label="Elemek">' + PAL.map(function (e) {
         return '<button type="button" class="mk-el" data-el="' + e + '" title="' + esc(ELS[e][0]) + '" style="--mk-c:' + ELS[e][5] + '">' + e + '</button>'; }).join('') + '</div>' +
-      '<div class="mk-tools"><span class="seg mk-ord" aria-label="Kötésrend">' + [1, 2, 3].map(function (o) {
-        return '<button type="button" data-o="' + o + '" title="' + ['Egyes', 'Kettős', 'Hármas'][o - 1] + ' kötés">' + ['—', '=', '≡'][o - 1] + '</button>'; }).join('') + '</span>' +
-      '<span class="seg mk-tool">' + [['add', '✏️', 'Rajzolás: koppints az üres helyre vagy egy atomra, húzz atomtól atomig'], ['move', '✋', 'Mozgatás'], ['swap', '🔁', 'Elemcsere: koppints egy atomra'], ['charge', '±', 'Formális töltés: koppints egy atomra (0 → + → −)'], ['del', '🧽', 'Radír: atom vagy kötés törlése']].map(function (t) {
+      S.t('<div class="mk-tools"><span class="seg mk-ord" aria-label="Kötésrend">') + [1, 2, 3].map(function (o) {
+        return '<button type="button" data-o="' + o + '" title="' + [S.t('Egyes'), S.t('Kettős'), S.t('Hármas')][o - 1] + S.t(' kötés">') + ['—', '=', '≡'][o - 1] + '</button>'; }).join('') + '</span>' +
+      '<span class="seg mk-tool">' + [['add', '✏️', S.t('Rajzolás: koppints az üres helyre vagy egy atomra, húzz atomtól atomig')], ['move', '✋', S.t('Mozgatás')], ['swap', '🔁', S.t('Elemcsere: koppints egy atomra')], ['charge', '±', S.t('Formális töltés: koppints egy atomra (0 → + → −)')], ['del', '🧽', S.t('Radír: atom vagy kötés törlése')]].map(function (t) {
         return '<button type="button" data-t="' + t[0] + '" title="' + t[2] + '" aria-label="' + t[2] + '">' + t[1] + '</button>'; }).join('') + '</span>' +
-      '<button type="button" class="btn sm" data-act="undo" title="Visszavonás">↶</button><button type="button" class="btn sm" data-act="clear" title="Vászon törlése">🗑</button></div></div>' +
-      '<div class="mk-stage-wrap"><svg class="mk-stage" role="application" aria-label="Molekularajzoló vászon"></svg><div class="mk-empty muted"></div></div>' +
-      '<div class="mk-acts"><button type="button" class="btn sm primary" data-act="h">➕ H-k kiegészítése</button><button type="button" class="btn sm" data-act="tidy">✨ Elrendezés</button>' +
-      '<button type="button" class="btn sm" data-act="lp">' + '⠒ Nemkötő párok</button></div>';
+      S.t('<button type="button" class="btn sm" data-act="undo" title="Visszavonás">↶</button><button type="button" class="btn sm" data-act="clear" title="Vászon törlése">🗑</button></div></div>') +
+      S.t('<div class="mk-stage-wrap"><svg class="mk-stage" role="application" aria-label="Molekularajzoló vászon"></svg><div class="mk-empty muted"></div></div>') +
+      S.t('<div class="mk-acts"><button type="button" class="btn sm primary" data-act="h">➕ H-k kiegészítése</button><button type="button" class="btn sm" data-act="tidy">✨ Elrendezés</button>') +
+      '<button type="button" class="btn sm" data-act="lp">' + S.t('⠒ Nemkötő párok</button></div>');
     var svg = host.querySelector('.mk-stage'), empty = host.querySelector('.mk-empty');
     function size() {
       var r = svg.getBoundingClientRect(); W = Math.max(260, r.width || 600); H = Math.max(240, r.height || 400);
@@ -1011,7 +1011,7 @@
       var s = drawMol(g, g.a, { check: true, lp: st.lp, sel: sel });
       if (ghost) s = '<line x1="' + ghost[0].toFixed(1) + '" y1="' + ghost[1].toFixed(1) + '" x2="' + ghost[2].toFixed(1) + '" y2="' + ghost[3].toFixed(1) + '" class="mk-ghost"/>' + s;
       svg.innerHTML = s;
-      empty.innerHTML = g.a.length ? '' : '👆 Koppints a vászonra egy <b>' + esc(ELS[st.el][0]) + '</b>atom lerakásához. Atomra koppintva új, hozzá kötött atomot kapsz; atomtól atomig húzva kötést rajzolsz, kötésre koppintva változik a kötésrend.';
+      empty.innerHTML = g.a.length ? '' : S.t('👆 Koppints a vászonra egy <b>') + esc(ELS[st.el][0]) + S.t('</b>atom lerakásához. Atomra koppintva új, hozzá kötött atomot kapsz; atomtól atomig húzva kötést rajzolsz, kötésre koppintva változik a kötésrend.');
     }
     function changed() { save(); draw(); if (opt.onChange) opt.onChange(api); }
     function pt(e) { var r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / (r.width || W), y: (e.clientY - r.top) * H / (r.height || H) }; }
@@ -1128,9 +1128,9 @@
 
   /* ---------- 3D-nézet ---------- */
   function Viewer3D(host) {
-    host.innerHTML = '<div class="mk-3d"><svg class="mk-3dsvg" viewBox="-160 -125 320 250" role="img" aria-label="Forgatható 3D-modell"></svg>' +
-      '<div class="mk-3dbar"><button type="button" class="btn sm on" data-v="auto">⟳ Forgás</button><button type="button" class="btn sm on" data-v="lp">☁ Nemkötő párok</button><button type="button" class="btn sm" data-v="lab">🏷 Jelölés</button></div>' +
-      '<p class="muted mk-3dhelp">Húzd az ujjad vagy az egeret a forgatáshoz.</p></div>';
+    host.innerHTML = S.t('<div class="mk-3d"><svg class="mk-3dsvg" viewBox="-160 -125 320 250" role="img" aria-label="Forgatható 3D-modell"></svg>') +
+      S.t('<div class="mk-3dbar"><button type="button" class="btn sm on" data-v="auto">⟳ Forgás</button><button type="button" class="btn sm on" data-v="lp">☁ Nemkötő párok</button><button type="button" class="btn sm" data-v="lab">🏷 Jelölés</button></div>') +
+      S.t('<p class="muted mk-3dhelp">Húzd az ujjad vagy az egeret a forgatáshoz.</p></div>');
     var svg = host.querySelector('svg'), rot = { a: 0.6, b: -0.35 }, E = null, gr = null, auto = true, showLp = true, lab = false, sc = 50, raf = 0, dr = null, last = 0;
     function grad() {
       return '<defs>' + Object.keys(ELS).map(function (e) {
@@ -1218,9 +1218,9 @@
         var u = list.filter(function (x, z) { return z === 0 || Math.abs(x - list[z - 1]) > 1; });
         ang = ' · <span class="muted">a modellben: ' + u.map(function (x) { return x + '°'; }).join(', ') + '</span>';
       }
-      rows.push('<li><b>' + atomLabel(g, i) + '</b>: ' + esc(v[0]) + ' – ' + X + ' kötő' + (Ee ? ' + ' + Ee + ' nemkötő' : '') + ' elektronpár(-domén)' +
-        (uni() ? ' · <span class="mk-tag">AX<sub>' + X + '</sub>' + (Ee ? 'E<sub>' + Ee + '</sub>' : '') + '</span> · hibridizáció: <b>' + (HYB[X + Ee] || '–') + '</b>' : '') +
-        ' · ideális szög: ' + esc(v[1]) + ang + '</li>');
+      rows.push('<li><b>' + atomLabel(g, i) + '</b>: ' + esc(v[0]) + ' – ' + X + S.t(' kötő') + (Ee ? ' + ' + Ee + S.t(' nemkötő') : '') + S.t(' elektronpár(-domén)') +
+        (uni() ? ' · <span class="mk-tag">AX<sub>' + X + '</sub>' + (Ee ? 'E<sub>' + Ee + '</sub>' : '') + S.t('</span> · hibridizáció: <b>') + (HYB[X + Ee] || '–') + '</b>' : '') +
+        S.t(' · ideális szög: ') + esc(v[1]) + ang + '</li>');
     });
     return rows;
   }
@@ -1228,16 +1228,16 @@
     if (!E || r.g.a.length < 2) return '';
     var d = dipole(r.g, E.P), ionic = r.g.b.some(function (b) { var x = r.g.a[b.i].e, y = r.g.a[b.j].e; return ELS[x] && ELS[y] && Math.abs(ELS[x][3] - ELS[y][3]) >= 1.7 && (METAL[x] || METAL[y]); });
     var pol, why;
-    if (ionic) { pol = 'ionos vegyület'; why = 'Fém és nemfém között nagy az elektronegativitás-különbség (ΔEN ≥ 1,7): elektronátadás történik, ionok jönnek létre.'; }
-    else if (d.maxd <= 0.4) { pol = 'apoláris'; why = 'A kötések közel apolárisak (ΔEN ≤ 0,4), ezért a molekula is apoláris.'; }
-    else if (d.m < 0.15) { pol = 'apoláris'; why = 'A kötések polárisak, de a szimmetrikus alak miatt a kötésdipólusok kioltják egymást.'; }
-    else { pol = 'poláris'; why = 'A kötésdipólusok nem oltják ki egymást: a molekulának van egy pozitívabb és egy negatívabb vége.'; }
-    var s = '<p><b>Polaritás:</b> <span class="mk-pill ' + (pol === 'apoláris' ? 'apol' : 'pol') + '">' + pol + '</span> <span class="muted">' + why + '</span></p>';
+    if (ionic) { pol = S.t('ionos vegyület'); why = S.t('Fém és nemfém között nagy az elektronegativitás-különbség (ΔEN ≥ 1,7): elektronátadás történik, ionok jönnek létre.'); }
+    else if (d.maxd <= 0.4) { pol = 'apoláris'; why = S.t('A kötések közel apolárisak (ΔEN ≤ 0,4), ezért a molekula is apoláris.'); }
+    else if (d.m < 0.15) { pol = 'apoláris'; why = S.t('A kötések polárisak, de a szimmetrikus alak miatt a kötésdipólusok kioltják egymást.'); }
+    else { pol = S.t('poláris'); why = S.t('A kötésdipólusok nem oltják ki egymást: a molekulának van egy pozitívabb és egy negatívabb vége.'); }
+    var s = S.t('<p><b>Polaritás:</b> <span class="mk-pill ') + (pol === 'apoláris' ? 'apol' : 'pol') + '">' + pol + '</span> <span class="muted">' + why + '</span></p>';
     if (uni()) {
-      s += '<p class="muted">Kötésdipólusok vektorösszege (ΔEN-egységben): ' + num(d.m, 2) + (m && m.mu != null ? ' · kísérleti dipólusmomentum: <b>' + num(m.mu, 2) + ' D</b>' : ' · durva becslés: ≈ ' + num(d.m * 1.15, 1) + ' D (kísérleti adat nélkül, csak tájékoztató)') + '</p>';
+      s += S.t('<p class="muted">Kötésdipólusok vektorösszege (ΔEN-egységben): ') + num(d.m, 2) + (m && m.mu != null ? S.t(' · kísérleti dipólusmomentum: <b>') + num(m.mu, 2) + ' D</b>' : S.t(' · durva becslés: ≈ ') + num(d.m * 1.15, 1) + S.t(' D (kísérleti adat nélkül, csak tájékoztató)')) + '</p>';
       var rows = {}; r.g.b.forEach(function (b) {
         var x = r.g.a[b.i].e, y = r.g.a[b.j].e; if (x === y) return; var k = [x, y].sort().join('–'), de = Math.abs(ELS[x][3] - ELS[y][3]);
-        rows[k] = num(de, 2) + ' (' + (de >= 1.7 ? 'ionos jellegű' : de > 0.4 ? 'poláris kovalens' : 'apoláris kovalens') + ')';
+        rows[k] = num(de, 2) + ' (' + (de >= 1.7 ? S.t('ionos jellegű') : de > 0.4 ? S.t('poláris kovalens') : S.t('apoláris kovalens')) + ')';
       });
       var ks = Object.keys(rows); if (ks.length) s += '<p class="muted">ΔEN (Pauling): ' + ks.map(function (k) { return k + ': ' + rows[k]; }).join(' · ') + '</p>';
     }
@@ -1245,45 +1245,45 @@
   }
   function factCard(m, full) {
     var props = [];
-    if (m.fp) props.push('forráspont: ' + esc(m.fp));
-    if (m.op) props.push('olvadáspont: ' + esc(m.op));
+    if (m.fp) props.push(S.t('forráspont: ') + esc(m.fp));
+    if (m.op) props.push(S.t('olvadáspont: ') + esc(m.op));
     return '<div class="mk-fact"><h3>' + esc(nameLine(m)) + '</h3>' +
-      '<p class="mk-formula">' + fF(m.f) + (m.f !== m.hill ? ' <span class="muted">(Hill-rend: ' + fF(m.hill) + ')</span>' : '') + ' · M = ' + num(m.M, 2) + ' g/mol' + (props.length ? ' · ' + props.join(' · ') : '') + '</p>' +
+      '<p class="mk-formula">' + fF(m.f) + (m.f !== m.hill ? S.t(' <span class="muted">(Hill-rend: ') + fF(m.hill) + ')</span>' : '') + ' · M = ' + num(m.M, 2) + ' g/mol' + (props.length ? ' · ' + props.join(' · ') : '') + '</p>' +
       '<p><span class="mk-cat">' + esc(CATS[m.c]) + '</span>' + (uni() ? ' <span class="muted">IUPAC: ' + esc(m.n) + '</span>' : '') + '</p>' +
-      '<p>🔬 ' + esc(m.p) + '</p><p>🏭 <b>Felhasználás:</b> ' + esc(m.u) + '</p><p class="mk-haz">⚠️ <b>Veszély:</b> ' + esc(m.h) + '</p>' +
-      (full ? '' : '<p><a href="#/molekula/konyvtar/' + m.id + '">Részletek és 3D-modell a molekulatárban →</a></p>') + '</div>';
+      '<p>🔬 ' + esc(m.p) + S.t('</p><p>🏭 <b>Felhasználás:</b> ') + esc(m.u) + S.t('</p><p class="mk-haz">⚠️ <b>Veszély:</b> ') + esc(m.h) + '</p>' +
+      (full ? '' : '<p><a href="#/molekula/konyvtar/' + m.id + S.t('">Részletek és 3D-modell a molekulatárban →</a></p>')) + '</div>';
   }
   /* elemzőpanel az építőhöz */
   function analysisHtml(g, no3d) {
-    if (!g.a.length) return '<p class="muted">A vászon üres. Kezdd egy szénatommal, vagy tölts be egy példát a <a href="#/molekula/konyvtar">molekulatárból</a>!</p>';
+    if (!g.a.length) return S.t('<p class="muted">A vászon üres. Kezdd egy szénatommal, vagy tölts be egy példát a <a href="#/molekula/konyvtar">molekulatárból</a>!</p>');
     var comps = components(g), out = '';
-    if (comps.length > 1) out += '<p class="w-msg warn">' + comps.length + ' különálló részecske van a vásznon – mindegyiket külön elemzem. (Kösd össze őket, ha egy molekulát szeretnél.)</p>';
+    if (comps.length > 1) out += '<p class="w-msg warn">' + comps.length + S.t(' különálló részecske van a vásznon – mindegyiket külön elemzem. (Kösd össze őket, ha egy molekulát szeretnél.)</p>');
     comps.forEach(function (c, ci) {
       var r = analyze(c.g), m = r.entry;
-      out += '<div class="mk-res">' + (comps.length > 1 ? '<h3 class="mk-sub">' + (ci + 1) + '. részecske</h3>' : '');
-      out += '<p class="mk-formula"><b>Összegképlet:</b> ' + fF(m ? m.f : r.hill) + (r.q ? '<sup>' + (Math.abs(r.q) > 1 ? Math.abs(r.q) : '') + (r.q > 0 ? '+' : '−') + '</sup>' : '') +
-        (m && m.f !== r.hill ? ' <span class="muted">(Hill-rend: ' + fF(r.hill) + ')</span>' : '') + ' · <b>M</b> = ' + num(r.M, 2) + ' g/mol</p>';
+      out += '<div class="mk-res">' + (comps.length > 1 ? '<h3 class="mk-sub">' + (ci + 1) + S.t('. részecske</h3>') : '');
+      out += S.t('<p class="mk-formula"><b>Összegképlet:</b> ') + fF(m ? m.f : r.hill) + (r.q ? '<sup>' + (Math.abs(r.q) > 1 ? Math.abs(r.q) : '') + (r.q > 0 ? '+' : '−') + '</sup>' : '') +
+        (m && m.f !== r.hill ? S.t(' <span class="muted">(Hill-rend: ') + fF(r.hill) + ')</span>' : '') + ' · <b>M</b> = ' + num(r.M, 2) + ' g/mol</p>';
       if (!r.valid) {
-        out += '<div class="w-msg warn"><b>Vegyértékszabály:</b><ul class="mk-probs">' + r.problems.slice(0, 6).map(function (p) {
+        out += S.t('<div class="w-msg warn"><b>Vegyértékszabály:</b><ul class="mk-probs">') + r.problems.slice(0, 6).map(function (p) {
           var a = c.g.a[p.i], inf = r.info[p.i], vs = valences(a.e, a.q || 0);
-          return '<li>' + atomLabel(c.g, p.i) + ': ' + (p.miss > 0 ? 'még <b>' + p.miss + '</b> kötés hiányzik' : 'túl sok kötés (' + inf.s + ')') + ' – ' + esc(ELS[a.e][0]) + (a.q ? ' (' + (a.q > 0 ? '+' : '−') + ' töltéssel)' : '') + ' vegyértéke: ' + (vs.length ? vs.join(' vagy ') : '–') + '</li>';
-        }).join('') + (r.problems.length > 6 ? '<li>… és még ' + (r.problems.length - 6) + '</li>' : '') + '</ul>' +
-        (r.hEntry ? '<p>💡 Hidrogénekkel kiegészítve ez lenne: <b>' + esc(nameLine(r.hEntry)) + '</b> (' + fF(r.hEntry.f) + ') – nyomd meg a „H-k kiegészítése” gombot!</p>' : r.hKey ? '<p>💡 Hidrogénekkel kiegészítve: ' + fF(r.hHill) + ' – nyomd meg a „H-k kiegészítése” gombot!</p>' : '') +
-        (r.problems.some(function (p) { return p.miss <= 0; }) && uni() ? '<p class="muted">Tipp: egyes atomok több kötést is létesíthetnek formális töltéssel (pl. N⁺: 4 kötés, O⁺: 3 kötés, O⁻: 1 kötés) – használd a ± eszközt.</p>' : '') + '</div>';
+          return '<li>' + atomLabel(c.g, p.i) + ': ' + (p.miss > 0 ? S.t('még <b>') + p.miss + S.t('</b> kötés hiányzik') : S.t('túl sok kötés (') + inf.s + ')') + ' – ' + esc(ELS[a.e][0]) + (a.q ? ' (' + (a.q > 0 ? '+' : '−') + S.t(' töltéssel)') : '') + S.t(' vegyértéke: ') + (vs.length ? vs.join(S.t(' vagy ')) : '–') + '</li>';
+        }).join('') + (r.problems.length > 6 ? S.t('<li>… és még ') + (r.problems.length - 6) + '</li>' : '') + '</ul>' +
+        (r.hEntry ? S.t('<p>💡 Hidrogénekkel kiegészítve ez lenne: <b>') + esc(nameLine(r.hEntry)) + '</b> (' + fF(r.hEntry.f) + S.t(') – nyomd meg a „H-k kiegészítése” gombot!</p>') : r.hKey ? S.t('<p>💡 Hidrogénekkel kiegészítve: ') + fF(r.hHill) + S.t(' – nyomd meg a „H-k kiegészítése” gombot!</p>') : '') +
+        (r.problems.some(function (p) { return p.miss <= 0; }) && uni() ? S.t('<p class="muted">Tipp: egyes atomok több kötést is létesíthetnek formális töltéssel (pl. N⁺: 4 kötés, O⁺: 3 kötés, O⁻: 1 kötés) – használd a ± eszközt.</p>') : '') + '</div>';
       } else if (m) {
         out += '<div class="w-msg ok">✅ Felismertem: <b>' + esc(title(m)) + '</b></div>' + factCard(m);
       } else {
-        out += '<div class="w-msg ok">✅ Szabályos szerkezet – minden atom vegyértéke rendben. Ez a molekula nincs benne a ' + LIB.length + ' molekulás könyvtárban' + (r.q ? ' (ion)' : '') + '.</div>';
+        out += S.t('<div class="w-msg ok">✅ Szabályos szerkezet – minden atom vegyértéke rendben. Ez a molekula nincs benne a ') + LIB.length + S.t(' molekulás könyvtárban') + (r.q ? ' (ion)' : '') + '.</div>';
       }
       if (!no3d && (r.valid || c.g.a.length > 1)) {
         var rows = shapeRows(r, null);
-        if (rows.length) out += '<h4 class="mk-sub">Alak (VSEPR) <span class="muted">a központi atomok körül</span></h4><ul class="mk-shape">' + rows.slice(0, 8).join('') + '</ul>' + (rows.length > 8 ? '<p class="muted">… és még ' + (rows.length - 8) + ' központi atom.</p>' : '');
+        if (rows.length) out += S.t('<h4 class="mk-sub">Alak (VSEPR) <span class="muted">a központi atomok körül</span></h4><ul class="mk-shape">') + rows.slice(0, 8).join('') + '</ul>' + (rows.length > 8 ? S.t('<p class="muted">… és még ') + (rows.length - 8) + S.t(' központi atom.</p>') : '');
       }
       if (uni() && r.valid) {
         var fc = c.g.a.map(function (a, i) { return a.q ? atomLabel(c.g, i) + ': ' + (a.q > 0 ? '+' : '−') + Math.abs(a.q) : ''; }).filter(Boolean);
-        out += '<p class="muted"><b>Formális töltések</b> (FT = vegyértékelektron − nemkötő elektron − kötések száma): ' + (fc.length ? fc.join(', ') : 'minden atomon 0') + (r.q ? ' · össztöltés: ' + (r.q > 0 ? '+' : '−') + Math.abs(r.q) : '') + '</p>';
+        out += S.t('<p class="muted"><b>Formális töltések</b> (FT = vegyértékelektron − nemkötő elektron − kötések száma): ') + (fc.length ? fc.join(', ') : S.t('minden atomon 0')) + (r.q ? S.t(' · össztöltés: ') + (r.q > 0 ? '+' : '−') + Math.abs(r.q) : '') + '</p>';
         var rad = r.info.some(function (x) { return x.rad; });
-        if (rad) out += '<p class="muted">Páratlan elektron (gyök) van a szerkezetben.</p>';
+        if (rad) out += S.t('<p class="muted">Páratlan elektron (gyök) van a szerkezetben.</p>');
       }
       out += '</div>';
     });
@@ -1293,21 +1293,21 @@
   /* ---------- közös: építő + elemzés + 3D ---------- */
   function workbench(main, opt) {
     main.querySelector('.mk-wb').innerHTML = '<div class="mk-left"><div class="mk-builder card"></div></div><div class="mk-right"><div class="mk-panel card pad" aria-live="polite"></div>' +
-      '<div class="card pad mk-3dcard"><div class="row mk-3dhead"><h3>🧊 3D-modell</h3><button type="button" class="btn sm" id="mk-3dtog"></button></div><div class="mk-3dhost"></div><div class="mk-3dinfo"></div></div></div>';
+      S.t('<div class="card pad mk-3dcard"><div class="row mk-3dhead"><h3>🧊 3D-modell</h3><button type="button" class="btn sm" id="mk-3dtog"></button></div><div class="mk-3dhost"></div><div class="mk-3dinfo"></div></div></div>');
     var panel = main.querySelector('.mk-panel'), on = S.store.get('molekula.3d', true), viewer = null, tmr = 0;
     var tog = main.querySelector('#mk-3dtog');
     function upd3d() {
-      tog.textContent = on ? 'Elrejtés' : 'Megjelenítés';
+      tog.textContent = on ? S.t('Elrejtés') : S.t('Megjelenítés');
       var host = main.querySelector('.mk-3dhost'), info = main.querySelector('.mk-3dinfo');
       if (!on) { host.innerHTML = ''; info.innerHTML = ''; viewer = null; return; }
       if (!viewer) viewer = Viewer3D(host);
       var g = B.graph(), comps = components(g), c = comps.filter(function (x) { return x.g.a.length > 1; })[0] || comps[0];
-      if (!c) { viewer.set(null); info.innerHTML = '<p class="muted">Rajzolj egy molekulát – itt térben is megjelenik.</p>'; return; }
-      if (c.g.a.length > 60) { viewer.set(null); info.innerHTML = '<p class="muted">Túl nagy a 3D-nézethez (legfeljebb 60 atom).</p>'; return; }
+      if (!c) { viewer.set(null); info.innerHTML = S.t('<p class="muted">Rajzolj egy molekulát – itt térben is megjelenik.</p>'); return; }
+      if (c.g.a.length > 60) { viewer.set(null); info.innerHTML = S.t('<p class="muted">Túl nagy a 3D-nézethez (legfeljebb 60 atom).</p>'); return; }
       var xy = c.g.a.map(function (a) { return { x: a.x / BL, y: a.y / BL }; });
       var E = viewer.set(c.g, xy), r = analyze(c.g), rows = shapeRows(r, E);
-      info.innerHTML = (comps.length > 1 ? '<p class="muted">A 3D-nézet az első többatomos részecskét mutatja.</p>' : '') +
-        (r.valid ? '' : '<p class="muted">⚠️ A szerkezet még nem szabályos, ezért a térbeli alak csak közelítő.</p>') +
+      info.innerHTML = (comps.length > 1 ? S.t('<p class="muted">A 3D-nézet az első többatomos részecskét mutatja.</p>') : '') +
+        (r.valid ? '' : S.t('<p class="muted">⚠️ A szerkezet még nem szabályos, ezért a térbeli alak csak közelítő.</p>')) +
         (rows.length ? '<ul class="mk-shape">' + rows.slice(0, 6).join('') + '</ul>' : '') + (r.valid ? polarity(r, E, r.entry) : '');
     }
     tog.addEventListener('click', function () { on = !on; S.store.set('molekula.3d', on); panel.innerHTML = analysisHtml(B.graph(), on); upd3d(); });
@@ -1325,22 +1325,22 @@
   function pageHub(main) {
     var done = S.store.get('molekula.kihivas', {}), iso = S.store.get('molekula.izomer', {}), eq = S.store.get('molekula.egyenlet', {});
     var isoDone = ISO.filter(function (s) { return (iso[s.f] || []).length >= s.list.length; }).length;
-    var stat = { kihivas: Object.keys(done).filter(function (k) { return done[k]; }).length + ' / ' + TASKS.length + ' kész', izomer: isoDone + ' / ' + ISO.length + ' készlet teljes', egyenlet: Object.keys(eq).length + ' / ' + EQS.length + ' rendezve' };
-    main.innerHTML = crumbs([['Molekulaépítő']]) + '<h1>⚛️ Molekulaépítő</h1>' +
-      '<p class="lead">' + (uni() ? 'Molekulák építése vegyértékszabállyal, gráf-izomorfizmus alapú felismeréssel, VSEPR-geometriával, hibridizációval, formális töltéssel és polaritással; reakcióegyenletek rendezése racionális lineáris algebrával.' : 'Építs molekulákat atomokból, nézd meg őket térben, keresd meg az izomereket, és rendezd a kémiai egyenleteket!') + '</p>' +
+    var stat = { kihivas: Object.keys(done).filter(function (k) { return done[k]; }).length + ' / ' + TASKS.length + S.t(' kész'), izomer: isoDone + ' / ' + ISO.length + S.t(' készlet teljes'), egyenlet: Object.keys(eq).length + ' / ' + EQS.length + S.t(' rendezve') };
+    main.innerHTML = crumbs([[S.t('Molekulaépítő')]]) + S.t('<h1>⚛️ Molekulaépítő</h1>') +
+      '<p class="lead">' + (uni() ? S.t('Molekulák építése vegyértékszabállyal, gráf-izomorfizmus alapú felismeréssel, VSEPR-geometriával, hibridizációval, formális töltéssel és polaritással; reakcióegyenletek rendezése racionális lineáris algebrával.') : S.t('Építs molekulákat atomokból, nézd meg őket térben, keresd meg az izomereket, és rendezd a kémiai egyenleteket!')) + '</p>' +
       '<div class="grid mk-hub">' + MODES.map(function (m) {
         return '<a class="card tile" style="--tile:#d9a520" href="#/molekula/' + m[0] + '"><span class="ico">' + m[1] + '</span><h3>' + esc(m[2]) + '</h3><p>' + esc(m[3]) + '</p>' + (stat[m[0]] ? '<span class="badge">' + esc(stat[m[0]]) + '</span>' : '') + '</a>';
       }).join('') + '</div>' + lessonLinks();
   }
   function pageBuilder(main, params) {
-    main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Építő']]) + '<h1>🧪 Molekulaépítő</h1>' + modeTabs('epito') +
-      '<details class="mk-help card pad"><summary>Hogyan használd?</summary><ul>' +
-      '<li><b>Atom lerakása:</b> válassz elemet, és koppints az üres vászonra.</li>' +
-      '<li><b>Atom hozzákötése:</b> koppints egy meglévő atomra – a kiválasztott elemből új atom kapcsolódik hozzá. Húzással magad döntöd el, hová kerüljön.</li>' +
-      '<li><b>Kötés két atom között:</b> húzz az egyik atomtól a másikig. Kötésre koppintva: egyes → kettős → hármas.</li>' +
-      '<li><b>Elemcsere:</b> 🔁 eszköz, vagy tartsd az ujjad egy atomon fél másodpercig.</li>' +
-      '<li><b>Formális töltés</b> (±): pl. a salétromsavban N⁺ és O⁻ kell. <b>Radír</b> (🧽): atom vagy kötés törlése.</li>' +
-      '<li>A <b>„H-k kiegészítése”</b> gomb minden szabad vegyértéket hidrogénnel tölt fel – elég a szénvázat megrajzolnod!</li></ul></details>' +
+    main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Építő')]]) + S.t('<h1>🧪 Molekulaépítő</h1>') + modeTabs('epito') +
+      S.t('<details class="mk-help card pad"><summary>Hogyan használd?</summary><ul>') +
+      S.t('<li><b>Atom lerakása:</b> válassz elemet, és koppints az üres vászonra.</li>') +
+      S.t('<li><b>Atom hozzákötése:</b> koppints egy meglévő atomra – a kiválasztott elemből új atom kapcsolódik hozzá. Húzással magad döntöd el, hová kerüljön.</li>') +
+      S.t('<li><b>Kötés két atom között:</b> húzz az egyik atomtól a másikig. Kötésre koppintva: egyes → kettős → hármas.</li>') +
+      S.t('<li><b>Elemcsere:</b> 🔁 eszköz, vagy tartsd az ujjad egy atomon fél másodpercig.</li>') +
+      S.t('<li><b>Formális töltés</b> (±): pl. a salétromsavban N⁺ és O⁻ kell. <b>Radír</b> (🧽): atom vagy kötés törlése.</li>') +
+      S.t('<li>A <b>„H-k kiegészítése”</b> gomb minden szabad vegyértéket hidrogénnel tölt fel – elég a szénvázat megrajzolnod!</li></ul></details>') +
       '<div class="mk-wb"></div>' + lessonLinks();
     var B = workbench(main, { key: 'molekula.vaszon' });
     if (params && params.m && BYID[params.m]) B.load(BYID[params.m]);
@@ -1348,23 +1348,23 @@
   function pageTasks(main, rest) {
     var done = S.store.get('molekula.kihivas', {}), n = rest[1] != null ? +rest[1] : NaN;
     if (!(n >= 1 && n <= TASKS.length)) {
-      main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Építsd meg!']]) + '<h1>🎯 Építsd meg!</h1>' + modeTabs('kihivas') +
-        '<p class="lead">' + TASKS.length + ' feladat, egyre nehezebben. A program a szerkezetet ellenőrzi: mindegy, hogyan rajzolod, csak a kapcsolódások számítanak.</p>' +
-        '<p><span class="badge">' + Object.keys(done).filter(function (k) { return done[k]; }).length + ' / ' + TASKS.length + ' kész</span></p>' +
+      main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Építsd meg!')]]) + S.t('<h1>🎯 Építsd meg!</h1>') + modeTabs('kihivas') +
+        '<p class="lead">' + TASKS.length + S.t(' feladat, egyre nehezebben. A program a szerkezetet ellenőrzi: mindegy, hogyan rajzolod, csak a kapcsolódások számítanak.</p>') +
+        '<p><span class="badge">' + Object.keys(done).filter(function (k) { return done[k]; }).length + ' / ' + TASKS.length + S.t(' kész</span></p>') +
         '<ol class="mk-tasklist">' + TASKS.map(function (t, i) {
           var m = BYID[t[0]], lv = i < 11 ? 1 : i < 24 ? 2 : 3;
-          return '<li><a class="card" href="#/molekula/kihivas/' + (i + 1) + '"><span class="mk-num' + (done[t[0]] ? ' done' : '') + '">' + (done[t[0]] ? '✓' : i + 1) + '</span><span><b>' + esc(title(m)) + '</b><small>' + (uni() || lv === 1 ? fF(m.f) + ' · ' : '') + ['', 'könnyű', 'közepes', 'nehéz'][lv] + '</small></span></a></li>';
+          return '<li><a class="card" href="#/molekula/kihivas/' + (i + 1) + '"><span class="mk-num' + (done[t[0]] ? ' done' : '') + '">' + (done[t[0]] ? '✓' : i + 1) + '</span><span><b>' + esc(title(m)) + '</b><small>' + (uni() || lv === 1 ? fF(m.f) + ' · ' : '') + ['', S.t('könnyű'), S.t('közepes'), S.t('nehéz')][lv] + '</small></span></a></li>';
         }).join('') + '</ol>' + lessonLinks([0, 2, 5]);
       return;
     }
     var t = TASKS[n - 1], m = BYID[t[0]], shown = { tip: false, f: !uni() && n <= 11 }, solved = false;
-    main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Építsd meg!', '#/molekula/kihivas'], [n + '. feladat']]) +
-      '<h1>🎯 ' + n + '. feladat: ' + esc(title(m)) + '</h1>' + modeTabs('kihivas') +
-      '<div class="card pad mk-task"><div class="mk-taskq"></div><div class="row mk-taskbtns"><button type="button" class="btn sm" data-h="tip">💡 Tipp</button><button type="button" class="btn sm" data-h="f">🧪 Képlet</button><button type="button" class="btn sm" data-h="sol">👀 Megoldás</button>' +
-      (n > 1 ? '<a class="btn sm" href="#/molekula/kihivas/' + (n - 1) + '">← Előző</a>' : '') + (n < TASKS.length ? '<a class="btn sm" href="#/molekula/kihivas/' + (n + 1) + '">Következő →</a>' : '') + '</div><div class="mk-taskres" aria-live="polite"></div></div>' +
+    main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Építsd meg!'), '#/molekula/kihivas'], [n + S.t('. feladat')]]) +
+      '<h1>🎯 ' + n + S.t('. feladat: ') + esc(title(m)) + '</h1>' + modeTabs('kihivas') +
+      S.t('<div class="card pad mk-task"><div class="mk-taskq"></div><div class="row mk-taskbtns"><button type="button" class="btn sm" data-h="tip">💡 Tipp</button><button type="button" class="btn sm" data-h="f">🧪 Képlet</button><button type="button" class="btn sm" data-h="sol">👀 Megoldás</button>') +
+      (n > 1 ? '<a class="btn sm" href="#/molekula/kihivas/' + (n - 1) + S.t('">← Előző</a>') : '') + (n < TASKS.length ? '<a class="btn sm" href="#/molekula/kihivas/' + (n + 1) + S.t('">Következő →</a>') : '') + '</div><div class="mk-taskres" aria-live="polite"></div></div>' +
       '<div class="mk-wb"></div>';
     function q() {
-      main.querySelector('.mk-taskq').innerHTML = '<p>Építsd meg ezt a molekulát: <b>' + esc(nameLine(m)) + '</b>' + (shown.f ? ' – ' + fF(m.f) : '') + '</p>' + (shown.tip ? '<p class="muted">💡 ' + esc(t[1]) + '</p>' : '') + (done[t[0]] ? '<p class="muted">✓ Ezt már egyszer megoldottad.</p>' : '');
+      main.querySelector('.mk-taskq').innerHTML = S.t('<p>Építsd meg ezt a molekulát: <b>') + esc(nameLine(m)) + '</b>' + (shown.f ? ' – ' + fF(m.f) : '') + '</p>' + (shown.tip ? '<p class="muted">💡 ' + esc(t[1]) + '</p>' : '') + (done[t[0]] ? S.t('<p class="muted">✓ Ezt már egyszer megoldottad.</p>') : '');
     }
     q();
     S.store.set('molekula.kihivas.vaszon', null);
@@ -1374,10 +1374,10 @@
       var r = analyze(g);
       if (r.entry === m) {
         if (!solved) { solved = true; done[t[0]] = true; S.store.set('molekula.kihivas', done); q(); }
-        res.innerHTML = '<div class="w-msg ok">🎉 Kész! Ez valóban ' + esc(title(m)) + '.' + (n < TASKS.length ? ' <a href="#/molekula/kihivas/' + (n + 1) + '">Jöhet a következő →</a>' : ' Az összes feladat végére értél!') + '</div>';
-      } else if (r.valid && r.entry) res.innerHTML = '<div class="w-msg warn">Ez ' + esc(title(r.entry)) + ' – szabályos molekula, de nem ezt kértük.' + (r.hill === m.hill ? ' Ugyanaz az összegképlet: ez egy <b>izomer</b>!' : '') + '</div>';
-      else if (r.valid) res.innerHTML = '<div class="w-msg warn">Szabályos molekula, de nem a keresett. ' + (r.hill === m.hill ? 'Az összegképlet stimmel – rendezd át az atomokat!' : 'Vesd össze az összegképletet: ' + fF(r.hill) + '.') + '</div>';
-      else if (r.hEntry === m) res.innerHTML = '<div class="w-msg warn">Jó úton jársz – már csak a hidrogének hiányoznak.</div>';
+        res.innerHTML = S.t('<div class="w-msg ok">🎉 Kész! Ez valóban ') + esc(title(m)) + '.' + (n < TASKS.length ? ' <a href="#/molekula/kihivas/' + (n + 1) + S.t('">Jöhet a következő →</a>') : S.t(' Az összes feladat végére értél!')) + '</div>';
+      } else if (r.valid && r.entry) res.innerHTML = '<div class="w-msg warn">Ez ' + esc(title(r.entry)) + S.t(' – szabályos molekula, de nem ezt kértük.') + (r.hill === m.hill ? S.t(' Ugyanaz az összegképlet: ez egy <b>izomer</b>!') : '') + '</div>';
+      else if (r.valid) res.innerHTML = S.t('<div class="w-msg warn">Szabályos molekula, de nem a keresett. ') + (r.hill === m.hill ? S.t('Az összegképlet stimmel – rendezd át az atomokat!') : S.t('Vesd össze az összegképletet: ') + fF(r.hill) + '.') + '</div>';
+      else if (r.hEntry === m) res.innerHTML = S.t('<div class="w-msg warn">Jó úton jársz – már csak a hidrogének hiányoznak.</div>');
       else res.innerHTML = '';
     } });
     main.querySelector('.mk-taskbtns').addEventListener('click', function (e) {
@@ -1389,24 +1389,24 @@
   function pageIso(main, rest) {
     var store = S.store.get('molekula.izomer', {}), f = rest[1], set = ISO.filter(function (s) { return s.f === f; })[0];
     if (!set) {
-      main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Izomerkereső']]) + '<h1>🔀 Izomerkereső</h1>' + modeTabs('izomer') +
-        '<p class="lead">Az <b>izomerek</b> összegképlete azonos, de az atomok másképp kapcsolódnak egymáshoz – ezért más a nevük és a tulajdonságaik. Válassz egy összegképletet, és építsd meg az összes lehetséges szerkezetet!</p>' +
+      main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Izomerkereső')]]) + S.t('<h1>🔀 Izomerkereső</h1>') + modeTabs('izomer') +
+        S.t('<p class="lead">Az <b>izomerek</b> összegképlete azonos, de az atomok másképp kapcsolódnak egymáshoz – ezért más a nevük és a tulajdonságaik. Válassz egy összegképletet, és építsd meg az összes lehetséges szerkezetet!</p>') +
         '<div class="grid">' + ISO.map(function (s) {
           var got = (store[s.f] || []).length;
-          return '<a class="card tile" style="--tile:#7b5cd6" href="#/molekula/izomer/' + s.f + '"><h3>' + fF(s.f) + '</h3><p>' + esc(s.t) + ' – ' + esc(s.d) + '</p><span class="badge' + (got >= s.list.length ? ' done' : '') + '">' + got + ' / ' + s.list.length + ' megtalálva</span></a>';
+          return '<a class="card tile" style="--tile:#7b5cd6" href="#/molekula/izomer/' + s.f + '"><h3>' + fF(s.f) + '</h3><p>' + esc(s.t) + ' – ' + esc(s.d) + '</p><span class="badge' + (got >= s.list.length ? ' done' : '') + '">' + got + ' / ' + s.list.length + S.t(' megtalálva</span></a>');
         }).join('') + '</div>' + lessonLinks([4]);
       return;
     }
     var found = store[f] || [];
-    main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Izomerkereső', '#/molekula/izomer'], [f]]) + '<h1>🔀 ' + fF(f) + ' izomerjei</h1>' + modeTabs('izomer') +
-      '<div class="card pad mk-iso"><p>' + esc(set.d) + ' Építs egy ' + fF(f) + ' képletű molekulát – ha új, felkerül a listára. Utána töröld a vásznat (🗑), és jöhet a következő!</p><div class="mk-isolist"></div><div class="row"><button type="button" class="btn sm" id="mk-isoreset">↺ Újrakezdés</button></div></div>' +
+    main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Izomerkereső'), '#/molekula/izomer'], [f]]) + '<h1>🔀 ' + fF(f) + ' izomerjei</h1>' + modeTabs('izomer') +
+      '<div class="card pad mk-iso"><p>' + esc(set.d) + S.t(' Építs egy ') + fF(f) + S.t(' képletű molekulát – ha új, felkerül a listára. Utána töröld a vásznat (🗑), és jöhet a következő!</p><div class="mk-isolist"></div><div class="row"><button type="button" class="btn sm" id="mk-isoreset">↺ Újrakezdés</button></div></div>') +
       '<div class="mk-wb"></div>';
     function list(msg) {
       var keys = found;
-      main.querySelector('.mk-isolist').innerHTML = (msg || '') + '<p><b>' + keys.length + ' / ' + set.list.length + '</b> izomer megtalálva' + (keys.length >= set.list.length ? ' – 🏆 megvan mind!' : '') + '</p>' +
+      main.querySelector('.mk-isolist').innerHTML = (msg || '') + '<p><b>' + keys.length + ' / ' + set.list.length + S.t('</b> izomer megtalálva') + (keys.length >= set.list.length ? S.t(' – 🏆 megvan mind!') : '') + '</p>' +
         '<div class="mk-bar"><span style="width:' + Math.round(100 * keys.length / set.list.length) + '%"></span></div><ul class="mk-found">' + set.list.map(function (m) {
           var ok = keys.indexOf(m.key) >= 0;
-          return '<li class="' + (ok ? 'ok' : '') + '">' + (ok ? '✅ <b>' + esc(title(m)) + '</b> <span class="muted">' + esc(m.n) + (m.fp ? ' · fp. ' + esc(m.fp) : '') + '</span>' : '❔ <span class="muted">még nem találtad meg</span>') + '</li>';
+          return '<li class="' + (ok ? 'ok' : '') + '">' + (ok ? '✅ <b>' + esc(title(m)) + '</b> <span class="muted">' + esc(m.n) + (m.fp ? ' · fp. ' + esc(m.fp) : '') + '</span>' : S.t('❔ <span class="muted">még nem találtad meg</span>')) + '</li>';
         }).join('') + '</ul>';
     }
     list();
@@ -1416,33 +1416,33 @@
       if (comps.length !== 1) return;
       var r = analyze(g);
       if (!r.valid || r.q || g.a.some(function (a) { return a.q; })) return;
-      if (r.hill !== f) { list('<p class="w-msg warn">Ez ' + fF(r.hill) + ' – nem ' + fF(f) + '.</p>'); return; }
-      if (found.indexOf(r.key) >= 0) { list('<p class="w-msg warn">Ezt már megtaláltad' + (r.entry ? ': ' + esc(title(r.entry)) : '') + '. A forgatás vagy tükrözés nem ad új izomert!</p>'); return; }
-      if (!r.entry) { list('<p class="w-msg warn">Ez szabályos ' + fF(f) + ' szerkezet, de nincs a listán – ellenőrizd, nem tartalmaz-e szokatlan gyűrűt vagy kötést.</p>'); return; }
+      if (r.hill !== f) { list('<p class="w-msg warn">Ez ' + fF(r.hill) + S.t(' – nem ') + fF(f) + '.</p>'); return; }
+      if (found.indexOf(r.key) >= 0) { list(S.t('<p class="w-msg warn">Ezt már megtaláltad') + (r.entry ? ': ' + esc(title(r.entry)) : '') + S.t('. A forgatás vagy tükrözés nem ad új izomert!</p>')); return; }
+      if (!r.entry) { list(S.t('<p class="w-msg warn">Ez szabályos ') + fF(f) + S.t(' szerkezet, de nincs a listán – ellenőrizd, nem tartalmaz-e szokatlan gyűrűt vagy kötést.</p>')); return; }
       found.push(r.key); store[f] = found; S.store.set('molekula.izomer', store);
-      list('<p class="w-msg ok">🎉 Új izomer: <b>' + esc(title(r.entry)) + '</b>!</p>');
+      list(S.t('<p class="w-msg ok">🎉 Új izomer: <b>') + esc(title(r.entry)) + '</b>!</p>');
     } });
   }
   function eqHtml(eq, co, inputs) {
     function side(list, off) {
       return list.map(function (x, i) {
         var k = off + i;
-        return '<span class="mk-sp">' + (inputs ? '<input type="number" inputmode="numeric" min="1" max="99" class="mk-co" data-k="' + k + '" value="' + (co[k] || '') + '" placeholder="1" aria-label="' + esc(x.f) + ' együtthatója">' : (co[k] > 1 ? '<b class="mk-cov">' + co[k] + '</b>' : '')) + '<span class="mk-spf">' + fF(x.f) + '</span></span>';
+        return '<span class="mk-sp">' + (inputs ? '<input type="number" inputmode="numeric" min="1" max="99" class="mk-co" data-k="' + k + '" value="' + (co[k] || '') + '" placeholder="1" aria-label="' + esc(x.f) + S.t(' együtthatója">') : (co[k] > 1 ? '<b class="mk-cov">' + co[k] + '</b>' : '')) + '<span class="mk-spf">' + fF(x.f) + '</span></span>';
       }).join('<span class="mk-plus">+</span>');
     }
     return '<div class="mk-eq">' + side(eq.L, 0) + '<span class="mk-arrow">→</span>' + side(eq.R, eq.L.length) + '</div>';
   }
   function pageEq(main, params) {
     var solvedSt = S.store.get('molekula.egyenlet', {}), idx = Math.max(0, Math.min(EQS.length - 1, (params && +params.i ? +params.i : S.store.get('molekula.egyenlet.i', 1)) - 1)), custom = null, co = [], hintN = 0;
-    main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Egyenletrendező']]) + '<h1>⚖️ Egyenletrendező</h1>' + modeTabs('egyenlet') +
-      '<p class="lead">' + (uni() ? 'Anyagmegmaradás: minden elem atomjainak (ionegyenletnél a töltésnek is) egyeznie kell a két oldalon. Az automatikus rendező a sztöchiometriai mátrix nullterét számolja ki racionális Gauss-eliminációval.' : 'A kémiai reakcióban az atomok nem tűnnek el és nem keletkeznek: csak átrendeződnek. Írd be az együtthatókat úgy, hogy minden atomból ugyanannyi legyen a két oldalon!') + '</p>' +
-      '<div class="card pad"><div class="row mk-eqsel"><button type="button" class="btn sm" id="mk-prev" aria-label="Előző egyenlet">←</button><select id="mk-eqs"></select><button type="button" class="btn sm" id="mk-next" aria-label="Következő egyenlet">→</button></div>' +
+    main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Egyenletrendező')]]) + S.t('<h1>⚖️ Egyenletrendező</h1>') + modeTabs('egyenlet') +
+      '<p class="lead">' + (uni() ? S.t('Anyagmegmaradás: minden elem atomjainak (ionegyenletnél a töltésnek is) egyeznie kell a két oldalon. Az automatikus rendező a sztöchiometriai mátrix nullterét számolja ki racionális Gauss-eliminációval.') : S.t('A kémiai reakcióban az atomok nem tűnnek el és nem keletkeznek: csak átrendeződnek. Írd be az együtthatókat úgy, hogy minden atomból ugyanannyi legyen a két oldalon!')) + '</p>' +
+      S.t('<div class="card pad"><div class="row mk-eqsel"><button type="button" class="btn sm" id="mk-prev" aria-label="Előző egyenlet">←</button><select id="mk-eqs"></select><button type="button" class="btn sm" id="mk-next" aria-label="Következő egyenlet">→</button></div>') +
       '<div id="mk-eqbox"></div></div>' +
-      '<div class="card pad mk-own"><h2>✍️ Saját egyenlet automatikus rendezése</h2><p class="muted">Írd be a képleteket „+” jelekkel és nyíllal (→, -> vagy =). Zárójel, kristályvíz (CuSO4·5H2O) és ionok is mehetnek: Fe^3+, MnO4^-.</p>' +
-      '<div class="row"><input id="mk-owni" class="mk-owni" placeholder="pl. C3H8 + O2 -> CO2 + H2O" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" id="mk-ownb">⚙️ Rendezés</button></div><div id="mk-ownout" aria-live="polite"></div></div>' + lessonLinks([0, 1, 3, 4]);
+      S.t('<div class="card pad mk-own"><h2>✍️ Saját egyenlet automatikus rendezése</h2><p class="muted">Írd be a képleteket „+” jelekkel és nyíllal (→, -> vagy =). Zárójel, kristályvíz (CuSO4·5H2O) és ionok is mehetnek: Fe^3+, MnO4^-.</p>') +
+      S.t('<div class="row"><input id="mk-owni" class="mk-owni" placeholder="pl. C3H8 + O2 -> CO2 + H2O" autocomplete="off" spellcheck="false"><button type="button" class="btn primary" id="mk-ownb">⚙️ Rendezés</button></div><div id="mk-ownout" aria-live="polite"></div></div>') + lessonLinks([0, 1, 3, 4]);
     var sel = main.querySelector('#mk-eqs');
     sel.innerHTML = [1, 2, 3].map(function (lv) {
-      return '<optgroup label="' + ['', 'Könnyű', 'Közepes', 'Nehéz (redoxi, ionegyenlet)'][lv] + '">' + EQS.map(function (e, i) {
+      return '<optgroup label="' + ['', S.t('Könnyű'), S.t('Közepes'), S.t('Nehéz (redoxi, ionegyenlet)')][lv] + '">' + EQS.map(function (e, i) {
         return e.lv === lv ? '<option value="' + i + '">' + (solvedSt[i] ? '✓ ' : '') + (i + 1) + '. ' + esc(e.t) + '</option>' : ''; }).join('') + '</optgroup>';
     }).join('');
     function cur() { return custom || { eq: parseEquation(EQS[idx].f), d: EQS[idx] }; }
@@ -1450,9 +1450,9 @@
       var c = cur(), eq = c.eq, nS = eq.L.length + eq.R.length;
       while (co.length < nS) co.push('');
       var box = main.querySelector('#mk-eqbox');
-      box.innerHTML = '<p class="mk-eqt"><b>' + esc(c.d.t) + '</b>' + (c.d.lv ? ' <span class="badge l' + Math.min(c.d.lv, 2) + '">' + ['', 'könnyű', 'közepes', 'nehéz'][c.d.lv] + '</span>' : '') + (!custom && solvedSt[idx] ? ' <span class="badge done">✓ megoldva</span>' : '') + '</p>' +
+      box.innerHTML = '<p class="mk-eqt"><b>' + esc(c.d.t) + '</b>' + (c.d.lv ? ' <span class="badge l' + Math.min(c.d.lv, 2) + '">' + ['', S.t('könnyű'), S.t('közepes'), S.t('nehéz')][c.d.lv] + '</span>' : '') + (!custom && solvedSt[idx] ? ' <span class="badge done">✓ megoldva</span>' : '') + '</p>' +
         eqHtml(eq, co, true) + '<div class="mk-scale"></div><div class="mk-tbl"></div>' +
-        '<div class="row mk-eqbtns"><button type="button" class="btn primary" data-e="check">✔ Ellenőrzés</button><button type="button" class="btn" data-e="tip">💡 Tipp</button><button type="button" class="btn" data-e="sol">👀 Megoldás</button><button type="button" class="btn" data-e="reset">↺ Törlés</button></div><div class="mk-eqmsg" aria-live="polite"></div>';
+        S.t('<div class="row mk-eqbtns"><button type="button" class="btn primary" data-e="check">✔ Ellenőrzés</button><button type="button" class="btn" data-e="tip">💡 Tipp</button><button type="button" class="btn" data-e="sol">👀 Megoldás</button><button type="button" class="btn" data-e="reset">↺ Törlés</button></div><div class="mk-eqmsg" aria-live="polite"></div>');
       box.querySelectorAll('.mk-co').forEach(function (inp) {
         inp.addEventListener('input', function () { co[+inp.dataset.k] = inp.value; live(); });
       });
@@ -1467,16 +1467,16 @@
       eq.L.forEach(function (x, i) { mL += massOf(x.c) * k[i]; }); eq.R.forEach(function (x, i) { mR += massOf(x.c) * k[eq.L.length + i]; });
       var ok = els.every(function (e) { return (L[e] || 0) === (R[e] || 0); });
       var mx = Math.max(1, Math.max.apply(null, els.map(function (e) { return Math.max(Math.abs(L[e] || 0), Math.abs(R[e] || 0)); })));
-      main.querySelector('.mk-tbl').innerHTML = '<table class="mk-atoms"><thead><tr><th>Bal oldal</th><th></th><th>Jobb oldal</th></tr></thead><tbody>' + els.map(function (e) {
-        var a = L[e] || 0, b = R[e] || 0, eqv = a === b, lab = e === '±' ? 'töltés' : e;
+      main.querySelector('.mk-tbl').innerHTML = S.t('<table class="mk-atoms"><thead><tr><th>Bal oldal</th><th></th><th>Jobb oldal</th></tr></thead><tbody>') + els.map(function (e) {
+        var a = L[e] || 0, b = R[e] || 0, eqv = a === b, lab = e === '±' ? S.t('töltés') : e;
         return '<tr class="' + (eqv ? 'ok' : 'bad') + '"><td><span class="mk-barl"><span style="width:' + Math.round(100 * Math.abs(a) / mx) + '%"></span></span><b>' + (e === '±' && a > 0 ? '+' : '') + a + '</b></td><th>' + lab + ' ' + (eqv ? '✓' : a > b ? '&gt;' : '&lt;') + '</th><td><b>' + (e === '±' && b > 0 ? '+' : '') + b + '</b><span class="mk-barr"><span style="width:' + Math.round(100 * Math.abs(b) / mx) + '%"></span></span></td></tr>';
       }).join('') + '</tbody></table>';
       var tilt = Math.max(-14, Math.min(14, (mR - mL) / Math.max(mL, mR, 1) * 40));
-      main.querySelector('.mk-scale').innerHTML = '<svg viewBox="-150 -20 300 120" class="mk-scalesvg" role="img" aria-label="Tömegmérleg">' +
+      main.querySelector('.mk-scale').innerHTML = S.t('<svg viewBox="-150 -20 300 120" class="mk-scalesvg" role="img" aria-label="Tömegmérleg">') +
         '<polygon points="-14,95 14,95 0,10" class="mk-sc-post"/><g transform="rotate(' + tilt.toFixed(1) + ')"><line x1="-120" y1="0" x2="120" y2="0" class="mk-sc-beam"/>' +
         '<g transform="translate(-110 0) rotate(' + (-tilt).toFixed(1) + ')"><line x1="0" y1="0" x2="0" y2="34" class="mk-sc-str"/><path d="M-34 34 h68 l-8 14 h-52 z" class="mk-sc-pan ' + (ok ? 'ok' : '') + '"/><text y="64" class="mk-sc-t">' + num(mL, 1) + ' g</text></g>' +
         '<g transform="translate(110 0) rotate(' + (-tilt).toFixed(1) + ')"><line x1="0" y1="0" x2="0" y2="34" class="mk-sc-str"/><path d="M-34 34 h68 l-8 14 h-52 z" class="mk-sc-pan ' + (ok ? 'ok' : '') + '"/><text y="64" class="mk-sc-t">' + num(mR, 1) + ' g</text></g></g>' +
-        '<circle r="5" class="mk-sc-pin"/></svg><p class="muted mk-sc-cap">A mérleg a két oldal tömegét mutatja (moláris tömeg × együttható). Akkor áll vízszintesen, ha a tömeg megmarad' + (ok ? ' – <b class="mk-okt">és most minden atom egyezik ✓</b>' : '') + '.</p>';
+        S.t('<circle r="5" class="mk-sc-pin"/></svg><p class="muted mk-sc-cap">A mérleg a két oldal tömegét mutatja (moláris tömeg × együttható). Akkor áll vízszintesen, ha a tömeg megmarad') + (ok ? S.t(' – <b class="mk-okt">és most minden atom egyezik ✓</b>') : '') + '.</p>';
       return ok;
     }
     function msg(h) { main.querySelector('.mk-eqmsg').innerHTML = h; }
@@ -1485,16 +1485,16 @@
       var c = cur(), want = custom ? custom.c : EQS[idx].c, k = coef(), act = b.dataset.e;
       if (act === 'check') {
         var ok = live(), g2 = 0; k.forEach(function (x) { g2 = gcd(g2, x); });
-        if (ok && g2 === 1) { msg('<div class="w-msg ok">🎉 Helyes! Minden atom' + (c.eq.L.concat(c.eq.R).some(function (x) { return x.c['±']; }) ? ' és a töltés is' : '') + ' egyezik a két oldalon.</div>'); if (!custom) { solvedSt[idx] = 1; S.store.set('molekula.egyenlet', solvedSt); } }
-        else if (ok) msg('<div class="w-msg warn">Az atomszámok egyeznek, de az együtthatók egyszerűsíthetők (mind osztható ' + g2 + '-vel). A legkisebb egész számokat szoktuk használni.</div>');
-        else msg('<div class="w-msg bad">Még nem stimmel: nézd meg a táblázat piros sorait!</div>');
+        if (ok && g2 === 1) { msg(S.t('<div class="w-msg ok">🎉 Helyes! Minden atom') + (c.eq.L.concat(c.eq.R).some(function (x) { return x.c['±']; }) ? S.t(' és a töltés is') : '') + S.t(' egyezik a két oldalon.</div>')); if (!custom) { solvedSt[idx] = 1; S.store.set('molekula.egyenlet', solvedSt); } }
+        else if (ok) msg(S.t('<div class="w-msg warn">Az atomszámok egyeznek, de az együtthatók egyszerűsíthetők (mind osztható ') + g2 + S.t('-vel). A legkisebb egész számokat szoktuk használni.</div>'));
+        else msg(S.t('<div class="w-msg bad">Még nem stimmel: nézd meg a táblázat piros sorait!</div>'));
       } else if (act === 'tip') {
         hintN++;
         var first = -1; want.forEach(function (w, i) { if (first < 0 && k[i] !== w) first = i; });
         var sp = c.eq.L.concat(c.eq.R);
-        msg('<div class="w-msg warn">💡 ' + (hintN === 1 ? esc(c.d.tip || 'Kezdd a legtöbb atomot tartalmazó molekulával; a csak egyféle atomból álló anyagokat (O₂, H₂, Fe…) hagyd a végére!') :
-          first >= 0 ? 'A(z) ' + fF(sp[first].f) + ' együtthatója: <b>' + want[first] + '</b>.' : 'Úgy tűnik, minden együttható jó – nyomd meg az Ellenőrzést!') + '</div>');
-      } else if (act === 'sol') { co = want.map(String); paint(); msg('<div class="w-msg">A rendezett egyenlet: ' + eqHtml(c.eq, want, false) + '</div>'); }
+        msg('<div class="w-msg warn">💡 ' + (hintN === 1 ? esc(c.d.tip || S.t('Kezdd a legtöbb atomot tartalmazó molekulával; a csak egyféle atomból álló anyagokat (O₂, H₂, Fe…) hagyd a végére!')) :
+          first >= 0 ? 'A(z) ' + fF(sp[first].f) + S.t(' együtthatója: <b>') + want[first] + '</b>.' : S.t('Úgy tűnik, minden együttható jó – nyomd meg az Ellenőrzést!')) + '</div>');
+      } else if (act === 'sol') { co = want.map(String); paint(); msg(S.t('<div class="w-msg">A rendezett egyenlet: ') + eqHtml(c.eq, want, false) + '</div>'); }
       else if (act === 'reset') { co = []; hintN = 0; paint(); }
     });
     function go(i) { custom = null; idx = (i + EQS.length) % EQS.length; S.store.set('molekula.egyenlet.i', idx + 1); co = []; hintN = 0; sel.value = idx; paint(); }
@@ -1508,10 +1508,10 @@
       if (eq.err) { out.innerHTML = '<div class="w-msg bad">' + esc(eq.err) + '</div>'; return; }
       var r = balance(eq);
       if (r.err) { out.innerHTML = '<div class="w-msg bad">' + esc(r.err) + '</div>'; return; }
-      out.innerHTML = '<div class="w-msg ok">Rendezve: ' + eqHtml(eq, r.c, false) + '</div>' + (r.multi ? '<p class="w-msg warn">Figyelem: ennek az egyenletnek több, egymástól független megoldása is van (valójában két reakció összege), ez csak az egyik.</p>' : '') +
-        (uni() ? '<p class="muted">Az egyenletrendszer: ' + Object.keys(sideCount(eq.L.concat(eq.R), r.c)).length + ' elem' + ' (sor) × ' + r.c.length + ' anyag (oszlop); a nulltér bázisvektorát a legkisebb pozitív egészekre skáláztam.</p>' : '') +
-        '<p><button type="button" class="btn sm" id="mk-owntry">✍️ Kipróbálom magam a fenti mérlegen</button></p>';
-      main.querySelector('#mk-owntry').addEventListener('click', function () { custom = { eq: eq, c: r.c, d: { t: 'Saját egyenlet: ' + v, tip: 'Kezdd azzal az elemmel, amelyik a legkevesebb anyagban szerepel!' } }; co = []; hintN = 0; paint(); main.querySelector('#mk-eqbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      out.innerHTML = S.t('<div class="w-msg ok">Rendezve: ') + eqHtml(eq, r.c, false) + '</div>' + (r.multi ? S.t('<p class="w-msg warn">Figyelem: ennek az egyenletnek több, egymástól független megoldása is van (valójában két reakció összege), ez csak az egyik.</p>') : '') +
+        (uni() ? S.t('<p class="muted">Az egyenletrendszer: ') + Object.keys(sideCount(eq.L.concat(eq.R), r.c)).length + S.t(' elem') + ' (sor) × ' + r.c.length + S.t(' anyag (oszlop); a nulltér bázisvektorát a legkisebb pozitív egészekre skáláztam.</p>') : '') +
+        S.t('<p><button type="button" class="btn sm" id="mk-owntry">✍️ Kipróbálom magam a fenti mérlegen</button></p>');
+      main.querySelector('#mk-owntry').addEventListener('click', function () { custom = { eq: eq, c: r.c, d: { t: S.t('Saját egyenlet: ') + v, tip: S.t('Kezdd azzal az elemmel, amelyik a legkevesebb anyagban szerepel!') } }; co = []; hintN = 0; paint(); main.querySelector('#mk-eqbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
     main.querySelector('#mk-ownb').addEventListener('click', own);
     main.querySelector('#mk-owni').addEventListener('keydown', function (e) { if (e.key === 'Enter') own(); });
@@ -1521,19 +1521,19 @@
     var id = rest[1];
     if (id && BYID[id]) {
       var m = BYID[id], r = analyze(m.g);
-      main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Molekulatár', '#/molekula/konyvtar'], [title(m)]]) + '<h1>' + esc(title(m)) + ' <span class="mk-h1f">' + fF(m.f) + '</span></h1>' + modeTabs('konyvtar') +
-        '<div class="mk-detail"><div class="card pad"><h3>Szerkezeti képlet</h3><div class="mk-statwrap">' + staticSvg(m, 520, 340) + '</div>' + factCard(m, true) +
-        '<p class="row"><a class="btn primary" href="#/molekula/epito?m=' + m.id + '">🧪 Megnyitás az építőben</a>' + (TASKS.some(function (t) { return t[0] === m.id; }) ? '<a class="btn" href="#/molekula/kihivas/' + (TASKS.map(function (t) { return t[0]; }).indexOf(m.id) + 1) + '">🎯 Építsd meg magad!</a>' : '') + '</p></div>' +
+      main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Molekulatár'), '#/molekula/konyvtar'], [title(m)]]) + '<h1>' + esc(title(m)) + ' <span class="mk-h1f">' + fF(m.f) + '</span></h1>' + modeTabs('konyvtar') +
+        S.t('<div class="mk-detail"><div class="card pad"><h3>Szerkezeti képlet</h3><div class="mk-statwrap">') + staticSvg(m, 520, 340) + '</div>' + factCard(m, true) +
+        '<p class="row"><a class="btn primary" href="#/molekula/epito?m=' + m.id + S.t('">🧪 Megnyitás az építőben</a>') + (TASKS.some(function (t) { return t[0] === m.id; }) ? '<a class="btn" href="#/molekula/kihivas/' + (TASKS.map(function (t) { return t[0]; }).indexOf(m.id) + 1) + S.t('">🎯 Építsd meg magad!</a>') : '') + '</p></div>' +
         '<div class="card pad"><h3>🧊 3D-modell</h3><div class="mk-3dhost"></div><div class="mk-3dinfo"></div></div></div>' + lessonLinks();
       var v = Viewer3D(main.querySelector('.mk-3dhost')), E = v.set(m.g, layCache[m.id]), rows = shapeRows(r, E);
-      main.querySelector('.mk-3dinfo').innerHTML = (rows.length ? '<h4 class="mk-sub">Alak (VSEPR)</h4><ul class="mk-shape">' + rows.join('') + '</ul>' : '') + polarity(r, E, m) +
-        (uni() ? '<p class="muted">Kanonikus gráfkulcs (H-atomok összevonva): <code class="mk-key">' + esc(m.key.length > 90 ? m.key.slice(0, 90) + '…' : m.key) + '</code></p>' : '');
+      main.querySelector('.mk-3dinfo').innerHTML = (rows.length ? S.t('<h4 class="mk-sub">Alak (VSEPR)</h4><ul class="mk-shape">') + rows.join('') + '</ul>' : '') + polarity(r, E, m) +
+        (uni() ? S.t('<p class="muted">Kanonikus gráfkulcs (H-atomok összevonva): <code class="mk-key">') + esc(m.key.length > 90 ? m.key.slice(0, 90) + '…' : m.key) + '</code></p>' : '');
       return;
     }
     var q = S.store.get('molekula.konyvtar.q', ''), cat = '';
-    main.innerHTML = crumbs([['Molekulaépítő', '#/molekula'], ['Molekulatár']]) + '<h1>📚 Molekulatár</h1>' + modeTabs('konyvtar') +
-      '<p class="lead">' + LIB.length + ' molekula: köznapi és IUPAC-név, összegképlet, moláris tömeg, tulajdonságok, felhasználás, veszélyek. Bármelyiket megnyithatod az építőben.</p>' +
-      '<div class="row mk-libbar"><input type="search" id="mk-q" placeholder="🔎 Név vagy képlet (pl. etanol, C2H6O)" value="' + esc(q) + '"></div><div class="mk-cats">' +
+    main.innerHTML = crumbs([[S.t('Molekulaépítő'), '#/molekula'], [S.t('Molekulatár')]]) + S.t('<h1>📚 Molekulatár</h1>') + modeTabs('konyvtar') +
+      '<p class="lead">' + LIB.length + S.t(' molekula: köznapi és IUPAC-név, összegképlet, moláris tömeg, tulajdonságok, felhasználás, veszélyek. Bármelyiket megnyithatod az építőben.</p>') +
+      S.t('<div class="row mk-libbar"><input type="search" id="mk-q" placeholder="🔎 Név vagy képlet (pl. etanol, C2H6O)" value="') + esc(q) + '"></div><div class="mk-cats">' +
       '<button type="button" class="chip on" data-c="">Mind</button>' + Object.keys(CATS).map(function (c) { return '<button type="button" class="chip" data-c="' + c + '">' + esc(CATS[c]) + '</button>'; }).join('') + '</div><div class="mk-libgrid"></div>';
     function paint() {
       var w = S.norm(q.trim()).split(/\s+/).filter(Boolean);
@@ -1544,7 +1544,7 @@
       });
       main.querySelector('.mk-libgrid').innerHTML = list.length ? list.map(function (m) {
         return '<a class="card mk-libcard" href="#/molekula/konyvtar/' + m.id + '"><span class="mk-libsvg">' + staticSvg(m, 200, 110, 'mk-mini') + '</span><b>' + esc(title(m)) + '</b><small>' + fF(m.f) + ' · ' + num(m.M, 2) + ' g/mol</small><small class="muted">' + esc(m.n) + '</small></a>';
-      }).join('') : '<p class="muted">Nincs találat.</p>';
+      }).join('') : S.t('<p class="muted">Nincs találat.</p>');
     }
     main.querySelector('#mk-q').addEventListener('input', function (e) { q = e.target.value; S.store.set('molekula.konyvtar.q', q); paint(); });
     main.querySelector('.mk-cats').addEventListener('click', function (e) {
@@ -1554,7 +1554,7 @@
     paint();
   }
 
-  S.addRoute('molekula', { title: 'Molekulaépítő', nav: '', page: function (main, rest, params) {
+  S.addRoute('molekula', { title: S.t('Molekulaépítő'), nav: '', page: function (main, rest, params) {
     rest = rest || []; var mode = rest[0] || '';
     if (mode === 'epito') pageBuilder(main, params);
     else if (mode === 'kihivas') pageTasks(main, rest);

@@ -122,7 +122,7 @@
         return '<li><b>' + esc(e.label || String(e.year)) + '</b> – ' + esc(e.title) + (compact || !e.text ? '' : ': <span class="fz-muted">' + S.inline(e.text) + '</span>') + '</li>';
       }).join('') + '</ul>';
     }
-    return '<div class="fz-widget"><span class="fz-wico" aria-hidden="true">🖐</span><div><b>Az online leckében kipróbálható:</b> ' + esc(d) + extra + '</div></div>';
+    return '<div class="fz-widget"><span class="fz-wico" aria-hidden="true">🖐</span><div><b>' + S.t('Az online leckében kipróbálható:') + '</b> ' + esc(d) + extra + '</div></div>';
   }
 
   /* ---------- a füzet ---------- */
@@ -131,26 +131,26 @@
     var uni = c.level === 'egyetem', cmp = c.compact;
     var notes = c.notes ? S.store.get('notes', {}) : {};
     var figN = 0, qn = 0, quizHtml = '', solHtml = '', sumRows = '';
-    var date = new Date().toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' });
+    var date = new Date().toLocaleDateString(S.locale || 'hu-HU', { year: 'numeric', month: 'long', day: 'numeric' });
     var mins = lessons.reduce(function (a, l) { return a + (l.minutes || 0); }, 0);
 
     var cover = '<section class="fz-sheet fz-cover">' +
-      '<div class="fz-cover-top">MiTudi · ' + esc(S.stageTitle(s.stage).replace(/^\S+\s/, '')) + '</div>' +
+      '<div class="fz-cover-top">MiTudi · ' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + '</div>' +
       '<div class="fz-cover-ico" aria-hidden="true">' + s.icon + '</div>' +
-      '<div class="fz-kicker">Jegyzetfüzet</div><h1 class="fz-title">' + esc(s.title) + '</h1>' +
+      '<div class="fz-kicker">' + S.t('Jegyzetfüzet') + '</div><h1 class="fz-title">' + esc(s.title) + '</h1>' +
       (s.description ? '<p class="fz-cover-desc">' + esc(s.description) + '</p>' : '') +
       '<p class="fz-cover-meta">' + lessons.length + ' lecke · kb. ' + mins + ' perc tananyag · ' + (uni ? '🎓 egyetemi / szakmai szint' : '🎒 iskolai szint') + (cmp ? ' · tömör változat' : '') + '</p>' +
-      '<div class="fz-cover-lines"><div><span>Név</span><i></i></div><div><span>Osztály / csoport</span><i></i></div><div><span>Kezdés dátuma</span><i></i></div></div>' +
+      '<div class="fz-cover-lines"><div><span>' + S.t('Név') + '</span><i></i></div><div><span>' + S.t('Osztály / csoport') + '</span><i></i></div><div><span>' + S.t('Kezdés dátuma') + '</span><i></i></div></div>' +
       '<div class="fz-cover-foot">Készült: ' + esc(date) + '</div></section>';
 
     var toc = '<section class="fz-sheet fz-toc"><h2 class="fz-h">Tartalom</h2><ol class="fz-toc-list">' + lessons.map(function (l, i) {
       return '<li><a href="#/fuzet/' + s.id + '" data-fzjump="fz-l-' + i + '"><b>' + esc(l.title) + '</b></a>' +
         (cmp ? '' : '<small>' + esc((l.sections || []).map(function (x) { return x.title; }).filter(Boolean).join(' · ')) + '</small>') + '</li>';
     }).join('') +
-      '<li class="fz-toc-x"><b>Összefoglaló táblázat</b></li>' +
-      (c.quiz ? '<li class="fz-toc-x"><b>Önellenőrző kérdések</b></li>' : '') +
-      (c.quiz && c.sol ? '<li class="fz-toc-x"><b>Megoldások</b></li>' : '') + '</ol>' +
-      '<div class="fz-howto"><b>Hogyan használd?</b> Minden lecke elején a célok és a kulcsfogalmak állnak; ezeket a lecke végén próbáld fejből elmondani. ' +
+      '<li class="fz-toc-x"><b>' + S.t('Összefoglaló táblázat') + '</b></li>' +
+      (c.quiz ? '<li class="fz-toc-x"><b>' + S.t('Önellenőrző kérdések') + '</b></li>' : '') +
+      (c.quiz && c.sol ? '<li class="fz-toc-x"><b>' + S.t('Megoldások') + '</b></li>' : '') + '</ol>' +
+      '<div class="fz-howto"><b>' + S.t('Hogyan használd?') + '</b> Minden lecke elején a célok és a kulcsfogalmak állnak; ezeket a lecke végén próbáld fejből elmondani. ' +
       'A 🖐 jel olyan részt jelöl, amely az online leckében interaktívan kipróbálható. A kérdések megoldásai a füzet végén, külön oldalon vannak.</div></section>';
 
     var body = lessons.map(function (l, i) {
@@ -159,8 +159,8 @@
       var secs = (l.sections || []).map(function (sec) {
         var txt = cmp ? firstBlock(sec.text) : sec.text;
         return '<div class="fz-sec">' + (sec.title ? '<h4>' + esc(sec.title) + '</h4>' : '') + S.md(txt) +
-          (!cmp && sec.tip ? '<div class="fz-box fz-tip"><b>Jó tudni:</b> ' + S.md(sec.tip) + '</div>' : '') +
-          (sec.warn ? '<div class="fz-box fz-warn"><b>⚠ Figyelem:</b> ' + S.md(cmp ? firstBlock(sec.warn) : sec.warn) + '</div>' : '') +
+          (!cmp && sec.tip ? '<div class="fz-box fz-tip"><b>' + S.t('Jó tudni:') + '</b> ' + S.md(sec.tip) + '</div>' : '') +
+          (sec.warn ? '<div class="fz-box fz-warn"><b>' + S.t('⚠ Figyelem:') + '</b> ' + S.md(cmp ? firstBlock(sec.warn) : sec.warn) + '</div>' : '') +
           (sec.widget && !cmp ? widgetBox(sec.widget, cmp) : '') + '</div>';
       }).join('');
       var ws = (l.widgets || []).concat(cmp ? (l.sections || []).map(function (x) { return x.widget; }).filter(Boolean) : []);
@@ -183,24 +183,24 @@
         '<div class="fz-lhead"><span class="fz-lnum">' + (i + 1) + '</span><div><div class="fz-kicker">' + esc(s.title) + ' · ' + (i + 1) + '. lecke · ' + (LV[l.level || 1] || '') + (l.minutes ? ' · kb. ' + l.minutes + ' perc' : '') + '</div>' +
         '<h3 class="fz-ltitle">' + esc(l.title) + '</h3></div></div>' +
         '<p class="fz-lead">' + esc(plain(l.summary)) + '</p>' +
-        '<div class="fz-goals"><div class="fz-goal"><h5>🎯 Célok – a lecke végére tudni fogod</h5><ul>' + (l.sections || []).filter(function (x) { return x.title; }).slice(0, 6).map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') + '</ul></div>' +
-        (terms.length ? '<div class="fz-goal"><h5>🔑 Kulcsfogalmak</h5><p class="fz-terms">' + terms.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p></div>' : '') + '</div>' +
-        (fs.length ? '<div class="fz-formulas"><h5>📐 Képletek, összefüggések</h5><ul>' + fs.map(function (f) { return '<li>' + S.inline('`' + f + '`') + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<div class="fz-goals"><div class="fz-goal"><h5>' + S.t('🎯 Célok – a lecke végére tudni fogod') + '</h5><ul>' + (l.sections || []).filter(function (x) { return x.title; }).slice(0, 6).map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') + '</ul></div>' +
+        (terms.length ? '<div class="fz-goal"><h5>' + S.t('🔑 Kulcsfogalmak') + '</h5><p class="fz-terms">' + terms.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p></div>' : '') + '</div>' +
+        (fs.length ? '<div class="fz-formulas"><h5>' + S.t('📐 Képletek, összefüggések') + '</h5><ul>' + fs.map(function (f) { return '<li>' + S.inline('`' + f + '`') + '</li>'; }).join('') + '</ul></div>' : '') +
         '<div class="fz-body' + (cmp ? ' fz-cmp' : '') + '">' + secs + '</div>' + figs +
         ws.map(function (w) { return widgetBox(w, cmp); }).join('') +
-        (lu ? '<div class="fz-uni"><h5>🎓 Egyetemi / szakmai kiegészítés</h5>' + (lu.text ? S.md(cmp ? firstBlock(lu.text) : lu.text) : '') +
-          (lu.glossary && lu.glossary.length ? '<table class="fz-tab"><thead><tr><th>Magyar</th><th>Szaknyelvi név</th>' + (cmp ? '' : '<th>Jelentés</th>') + '</tr></thead><tbody>' + lu.glossary.map(function (x) {
+        (lu ? '<div class="fz-uni"><h5>' + S.t('🎓 Egyetemi / szakmai kiegészítés') + '</h5>' + (lu.text ? S.md(cmp ? firstBlock(lu.text) : lu.text) : '') +
+          (lu.glossary && lu.glossary.length ? '<table class="fz-tab"><thead><tr><th>Magyar</th><th>' + S.t('Szaknyelvi név') + '</th>' + (cmp ? '' : '<th>' + S.t('Jelentés') + '</th>') + '</tr></thead><tbody>' + lu.glossary.map(function (x) {
             return '<tr><td><b>' + esc(x.hu) + '</b></td><td>' + esc([x.latin, x.en].filter(Boolean).join(' · ')) + '</td>' + (cmp ? '' : '<td>' + S.inline(x.def || '') + '</td>') + '</tr>';
           }).join('') + '</tbody></table>' : '') + '</div>' : '') +
-        (note ? '<div class="fz-box fz-note"><b>✏️ Saját jegyzetem:</b><div>' + esc(note).replace(/\n/g, '<br>') + '</div></div>' : '') +
-        (cmp ? '' : '<div class="fz-lines" aria-label="Hely a saját jegyzeteknek"><span>Jegyzeteim</span><i></i><i></i><i></i><i></i></div>') +
+        (note ? '<div class="fz-box fz-note"><b>' + S.t('✏️ Saját jegyzetem:') + '</b><div>' + esc(note).replace(/\n/g, '<br>') + '</div></div>' : '') +
+        (cmp ? '' : '<div class="fz-lines" aria-label="' + S.esc(S.t('Hely a saját jegyzeteknek')) + '"><span>Jegyzeteim</span><i></i><i></i><i></i><i></i></div>') +
         '</section>';
     }).join('');
 
-    var summary = '<section class="fz-sheet fz-summary"><h2 class="fz-h">Összefoglaló táblázat</h2>' +
-      '<div class="fz-tabwrap"><table class="fz-tab fz-sumtab"><thead><tr><th>#</th><th>Lecke</th><th>Kulcsfogalmak</th><th>Fő képletek</th><th>Szint</th></tr></thead><tbody>' + sumRows + '</tbody></table></div></section>';
-    var quiz = c.quiz && qn ? '<section class="fz-sheet fz-quiz"><h2 class="fz-h">Önellenőrző kérdések</h2><p class="fz-muted">Karikázd be vagy pipáld ki a helyes választ! Minden kérdésnél egy válasz helyes. A megoldások a következő oldalon vannak – előbb próbáld meg nélkülük.</p>' + quizHtml + '</section>' : '';
-    var sols = c.quiz && c.sol && qn ? '<section class="fz-sheet fz-solutions"><h2 class="fz-h">Megoldások</h2>' + solHtml +
+    var summary = '<section class="fz-sheet fz-summary"><h2 class="fz-h">' + S.t('Összefoglaló táblázat') + '</h2>' +
+      '<div class="fz-tabwrap"><table class="fz-tab fz-sumtab"><thead><tr><th>#</th><th>Lecke</th><th>Kulcsfogalmak</th><th>' + S.t('Fő képletek') + '</th><th>Szint</th></tr></thead><tbody>' + sumRows + '</tbody></table></div></section>';
+    var quiz = c.quiz && qn ? '<section class="fz-sheet fz-quiz"><h2 class="fz-h">' + S.t('Önellenőrző kérdések') + '</h2><p class="fz-muted">' + S.t('Karikázd be vagy pipáld ki a helyes választ! Minden kérdésnél egy válasz helyes. A megoldások a következő oldalon vannak – előbb próbáld meg nélkülük.') + '</p>' + quizHtml + '</section>' : '';
+    var sols = c.quiz && c.sol && qn ? '<section class="fz-sheet fz-solutions"><h2 class="fz-h">' + S.t('Megoldások') + '</h2>' + solHtml +
       '<p class="fz-score">Eredményem: ______ / ' + qn + ' helyes válasz</p></section>' : '';
     return { html: cover + toc + body + summary + quiz + sols, lessons: lessons.length, q: qn, figs: figN };
   }
@@ -223,10 +223,10 @@
   function pickPage(main) {
     var groups = {};
     S.subjects.forEach(function (s) { (groups[s.stage] = groups[s.stage] || []).push(s); });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Jegyzetfüzet</span></nav>' +
-      '<h1>📓 Nyomtatható jegyzetfüzet</h1><p class="lead">Válassz tantárgyat: a leckékből címlappal, tartalomjegyzékkel, összefoglaló táblázattal és önellenőrző kérdésekkel ellátott füzetet készítünk, amit kinyomtathatsz vagy PDF-be menthetsz.</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Jegyzetfüzet') + '</span></nav>' +
+      '<h1>' + S.t('📓 Nyomtatható jegyzetfüzet') + '</h1><p class="lead">' + S.t('Válassz tantárgyat: a leckékből címlappal, tartalomjegyzékkel, összefoglaló táblázattal és önellenőrző kérdésekkel ellátott füzetet készítünk, amit kinyomtathatsz vagy PDF-be menthetsz.') + '</p>' +
       Object.keys(groups).map(function (g) {
-        return '<h2>' + esc(S.stageTitle(g)) + '</h2><div class="chips">' + groups[g].map(function (s) {
+        return '<h2>' + esc(S.t(S.stageTitle(g))) + '</h2><div class="chips">' + groups[g].map(function (s) {
           return '<a class="chip" href="#/fuzet/' + s.id + '">' + s.icon + ' ' + esc(s.title) + '</a>';
         }).join('') + '</div>';
       }).join('');
@@ -240,13 +240,13 @@
     var c = conf();
     var lvl = c.level || S.level || 'iskolai';
     var off = c.off[s.id] || [];
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>Jegyzetfüzet</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + S.t('Jegyzetfüzet') + '</span></nav>' +
       '<div class="fz-ui"><h1>📓 Jegyzetfüzet: ' + esc(s.title) + '</h1>' +
-      '<p class="lead">Állítsd be, mi kerüljön bele, aztán nyomtasd ki, vagy a nyomtatási ablakban válaszd a <b>„Mentés PDF-ként”</b> lehetőséget.</p>' +
+      '<p class="lead">' + S.t('Állítsd be, mi kerüljön bele, aztán nyomtasd ki, vagy a nyomtatási ablakban válaszd a') + ' <b>' + S.t('„Mentés PDF-ként”') + '</b> ' + S.t('lehetőséget.') + '</p>' +
       '<div class="fz-panel card pad">' +
-      '<div class="fz-opt"><b>Szint</b><div class="seg" id="fz-level"><button type="button" data-v="iskolai" class="' + (lvl !== 'egyetem' ? 'on' : '') + '">🎒 Iskolai</button><button type="button" data-v="egyetem" class="' + (lvl === 'egyetem' ? 'on' : '') + '">🎓 Egyetemi</button></div>' +
-      '<small class="muted">Egyetemi szinten a leckék szaknyelvi kiegészítései és szakszótárai is bekerülnek.</small></div>' +
-      '<div class="fz-opt"><b>Betűméret</b><div class="seg" id="fz-font">' + FONTS.map(function (f) { return '<button type="button" data-v="' + f + '" class="' + (c.font === f ? 'on' : '') + '">' + f + ' pt</button>'; }).join('') + '</div></div>' +
+      '<div class="fz-opt"><b>Szint</b><div class="seg" id="fz-level"><button type="button" data-v="iskolai" class="' + (lvl !== 'egyetem' ? 'on' : '') + '">' + S.t('🎒 Iskolai') + '</button><button type="button" data-v="egyetem" class="' + (lvl === 'egyetem' ? 'on' : '') + '">' + S.t('🎓 Egyetemi') + '</button></div>' +
+      '<small class="muted">' + S.t('Egyetemi szinten a leckék szaknyelvi kiegészítései és szakszótárai is bekerülnek.') + '</small></div>' +
+      '<div class="fz-opt"><b>' + S.t('Betűméret') + '</b><div class="seg" id="fz-font">' + FONTS.map(function (f) { return '<button type="button" data-v="' + f + '" class="' + (c.font === f ? 'on' : '') + '">' + f + ' pt</button>'; }).join('') + '</div></div>' +
       '<div class="fz-checks">' +
       [['compact', 'Tömör mód', 'Csak a lényeg: rövidebb szöveg, kevesebb kérdés, kevesebb oldal.'],
         ['figs', 'Ábrák', 'A leckékhez tartozó modellek rajza.'],
@@ -255,13 +255,13 @@
         ['sol', 'Megoldások oldal', 'Külön oldalon, magyarázattal.']].map(function (x) {
         return '<label class="ts-topic"><input type="checkbox" data-k="' + x[0] + '"' + (c[x[0]] ? ' checked' : '') + '><span><b>' + x[1] + '</b><br><small class="muted">' + x[2] + '</small></span></label>';
       }).join('') + '</div>' +
-      '<details class="fz-pick"' + (off.length ? ' open' : '') + '><summary><b>Leckék</b> <span class="muted" id="fz-cnt"></span></summary>' +
+      '<details class="fz-pick"' + (off.length ? ' open' : '') + '><summary><b>' + S.t('Leckék') + '</b> <span class="muted" id="fz-cnt"></span></summary>' +
       '<div class="row" style="margin:8px 0"><button type="button" class="btn sm" id="fz-all">Mind</button><button type="button" class="btn sm" id="fz-none">Egyik sem</button></div>' +
       '<div class="fz-lgrid">' + s.lessons.map(function (l, i) {
         return '<label><input type="checkbox" data-l="' + esc(l.id) + '"' + (off.indexOf(l.id) < 0 ? ' checked' : '') + '> ' + (i + 1) + '. ' + esc(l.title) + '</label>';
       }).join('') + '</div></details>' +
-      '<div class="row"><button type="button" class="btn primary" id="fz-print">🖨 Nyomtatás / mentés PDF-be</button><span class="muted" id="fz-stat"></span></div>' +
-      '</div><h2 class="fz-prevtitle">Előnézet</h2></div>' +
+      '<div class="row"><button type="button" class="btn primary" id="fz-print">' + S.t('🖨 Nyomtatás / mentés PDF-be') + '</button><span class="muted" id="fz-stat"></span></div>' +
+      '</div><h2 class="fz-prevtitle">' + S.t('Előnézet') + '</h2></div>' +
       '<div class="fz-book" id="fz-book"></div>';
 
     var book = main.querySelector('#fz-book');
@@ -269,7 +269,7 @@
       var cc = conf(); cc.level = lvl;
       var r = buildBook(s, cc);
       book.style.fontSize = cc.font + 'pt';
-      book.innerHTML = r.lessons ? r.html : '<div class="card pad">Nincs kiválasztott lecke. Jelölj be legalább egyet!</div>';
+      book.innerHTML = r.lessons ? r.html : '<div class="card pad">' + S.t('Nincs kiválasztott lecke. Jelölj be legalább egyet!') + '</div>';
       main.querySelector('#fz-stat').textContent = r.lessons + ' lecke · ' + r.figs + ' ábra · ' + r.q + ' kérdés';
       main.querySelector('#fz-cnt').textContent = '(' + r.lessons + ' / ' + s.lessons.length + ' kiválasztva)';
       main.querySelector('#fz-print').disabled = !r.lessons;

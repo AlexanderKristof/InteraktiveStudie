@@ -36,7 +36,7 @@
       }).join('') + '</div>';
     }
     function shell(inner) {
-      main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>Tanulókártyák</span></nav>' +
+      main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + S.t('Tanulókártyák') + '</span></nav>' +
         '<h1>🃏 Tanulókártyák: ' + esc(s.title) + '</h1><p class="muted">' + all.length + ' kártya. A jól tudottak hátrébb kerülnek (5. doboz), a rosszul tudottak gyakrabban előjönnek.</p>' +
         '<div class="chips" id="kc-lessons" style="margin:0 0 12px"><a class="chip' + (lesson ? '' : ' on') + '" href="#/kartyak/' + s.id + '">Mind</a>' + s.lessons.map(function (l) {
           return '<a class="chip' + (lesson === l.id ? ' on' : '') + '" href="#/kartyak/' + s.id + '?lecke=' + l.id + '">' + esc(l.title) + '</a>';
@@ -44,8 +44,8 @@
     }
     function show() {
       if (!queue.length) {
-        shell('<div class="card pad"><h3>Kör vége</h3><p>' + good + ' / ' + seen + ' kártyát tudtál.</p><div class="row"><button type="button" class="btn primary" id="kc-again">Új kör</button>' +
-          '<button type="button" class="btn" id="kc-reset">Dobozok ürítése</button><a class="btn" href="#/teszt?targy=' + s.id + '">📝 Teszt ebből a tárgyból</a></div></div>');
+        shell('<div class="card pad"><h3>' + S.t('Kör vége') + '</h3><p>' + good + ' / ' + seen + ' kártyát tudtál.</p><div class="row"><button type="button" class="btn primary" id="kc-again">' + S.t('Új kör') + '</button>' +
+          '<button type="button" class="btn" id="kc-reset">' + S.t('Dobozok ürítése') + '</button><a class="btn" href="#/teszt?targy=' + s.id + '">' + S.t('📝 Teszt ebből a tárgyból') + '</a></div></div>');
         main.querySelector('#kc-again').addEventListener('click', function () { seen = good = 0; build(); show(); });
         main.querySelector('#kc-reset').addEventListener('click', function () {
           if (!confirm('Minden kártya visszakerül az 1. dobozba. Biztos?')) return;
@@ -55,7 +55,7 @@
       }
       cur = queue[0]; flipped = false;
       shell('<button type="button" class="flash" id="kc-card"><span class="muted">' + esc(cur.lesson.title) + ' · ' + (boxes[cur.key] || 1) + '. doboz</span>' +
-        '<span class="flash-front kc-q">' + S.inline(cur.q.q) + '</span><span class="flash-hint muted">Gondold végig a választ, aztán kattints a megfordításhoz!</span></button>' +
+        '<span class="flash-front kc-q">' + S.inline(cur.q.q) + '</span><span class="flash-hint muted">' + S.t('Gondold végig a választ, aztán kattints a megfordításhoz!') + '</span></button>' +
         '<div class="row" id="kc-act" style="justify-content:center;margin-top:12px"></div>');
       var card = main.querySelector('#kc-card');
       card.addEventListener('click', function () {
@@ -64,8 +64,8 @@
         card.innerHTML = '<span class="muted">' + S.inline(cur.q.q) + '</span><span class="flash-back"><b>' + S.inline(cur.q.options[cur.q.answer]) + '</b></span>' +
           (cur.q.explain ? '<span class="muted" style="font-size:.92rem">' + S.inline(cur.q.explain) + '</span>' : '');
         var act = main.querySelector('#kc-act');
-        act.innerHTML = '<button type="button" class="btn" id="kc-no">✘ Nem tudtam</button><button type="button" class="btn primary" id="kc-yes">✔ Tudtam</button>' +
-          '<a class="btn" href="#/lecke/' + s.id + '/' + cur.lesson.id + '">📘 Lecke</a>';
+        act.innerHTML = '<button type="button" class="btn" id="kc-no">' + S.t('✘ Nem tudtam') + '</button><button type="button" class="btn primary" id="kc-yes">' + S.t('✔ Tudtam') + '</button>' +
+          '<a class="btn" href="#/lecke/' + s.id + '/' + cur.lesson.id + '">' + S.t('📘 Lecke') + '</a>';
         act.querySelector('#kc-yes').addEventListener('click', function () { answer(true); });
         act.querySelector('#kc-no').addEventListener('click', function () { answer(false); });
         act.querySelector('#kc-yes').focus();

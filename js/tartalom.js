@@ -18,12 +18,12 @@
     var models = Object.keys(S.models).map(function (k) { return S.models[k]; }), cats = {};
     models.forEach(function (m) { (cats[m.category || 'Egyéb'] = cats[m.category || 'Egyéb'] || []).push(m); });
     counts.modell = models.length;
-    html += '<section class="toc-sec"><h2>🔍 Mi miből áll?</h2>' + Object.keys(cats).map(function (c) {
+    html += '<section class="toc-sec"><h2>' + S.t('🔍 Mi miből áll?') + '</h2>' + Object.keys(cats).map(function (c) {
       return '<details class="toc-item" data-text="' + esc(S.norm(c + ' ' + cats[c].map(function (m) { return m.title + ' ' + m.parts.map(function (p) { return p.name; }).join(' '); }).join(' '))) + '">' +
         '<summary><b>' + esc(c) + '</b> <small class="muted">' + cats[c].length + ' modell</small></summary><ul>' +
         cats[c].map(function (m) { return '<li><a href="#/felfedezo/' + m.id + '">' + m.icon + ' ' + esc(m.title) + '</a> <small class="muted">(' + m.parts.length + ' alkatrész)</small></li>'; }).join('') + '</ul></details>';
     }).join('') + '</section>';
-    html += '<section class="toc-sec"><h2>🎓 Egyetem</h2>' + (S.courses || []).map(function (c) {
+    html += '<section class="toc-sec"><h2>' + S.t('🎓 Egyetem') + '</h2>' + (S.courses || []).map(function (c) {
       counts.szakszo += c.terms.length;
       return '<details class="toc-item" data-text="' + esc(S.norm(c.title + ' ' + c.terms.map(function (t) { return t.term + ' ' + (t.en || ''); }).join(' '))) + '">' +
         '<summary><a href="#/egyetem/' + c.id + '">' + c.icon + ' ' + esc(c.title) + '</a> <small class="muted">' + c.terms.length + ' szakszó</small></summary><p class="toc-terms">' +
@@ -31,15 +31,15 @@
     }).join('') + '</section>';
     var trs = Object.keys(S.troubles || {}).map(function (k) { return S.troubles[k]; });
     counts.hiba = trs.length;
-    html += '<section class="toc-sec"><h2>🛠️ Hibakeresők</h2><details class="toc-item" open data-text="' + esc(S.norm(trs.map(function (t) { return t.title; }).join(' '))) + '"><summary><b>Lépésről lépésre hibakeresés</b> <small class="muted">' + trs.length + ' döntési fa</small></summary><ul>' +
+    html += '<section class="toc-sec"><h2>' + S.t('🛠️ Hibakeresők') + '</h2><details class="toc-item" open data-text="' + esc(S.norm(trs.map(function (t) { return t.title; }).join(' '))) + '"><summary><b>' + S.t('Lépésről lépésre hibakeresés') + '</b> <small class="muted">' + trs.length + ' döntési fa</small></summary><ul>' +
       trs.map(function (t) { var ref = (t.lessons || [])[0]; return ref ? '<li><a href="#/lecke/' + ref + '">' + esc(t.title) + '</a></li>' : ''; }).join('') + '</ul></details></section>';
-    html += '<section class="toc-sec"><h2>🧭 Tanulási útvonalak</h2><details class="toc-item" open data-text="' + esc(S.norm((S.paths || []).map(function (p) { return p.title; }).join(' '))) + '"><summary><b>Célirányos tervek</b> <small class="muted">' + (S.paths || []).length + ' útvonal</small></summary><ul>' +
+    html += '<section class="toc-sec"><h2>' + S.t('🧭 Tanulási útvonalak') + '</h2><details class="toc-item" open data-text="' + esc(S.norm((S.paths || []).map(function (p) { return p.title; }).join(' '))) + '"><summary><b>' + S.t('Célirányos tervek') + '</b> <small class="muted">' + (S.paths || []).length + ' útvonal</small></summary><ul>' +
       (S.paths || []).map(function (p) { return '<li><a href="#/utvonal/' + p.id + '">' + p.icon + ' ' + esc(p.title) + '</a></li>'; }).join('') + '</ul></details></section>';
 
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Tartalomjegyzék</span></nav><h1>Teljes tartalomjegyzék</h1>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Tartalomjegyzék') + '</span></nav><h1>' + S.t('Teljes tartalomjegyzék') + '</h1>' +
       '<p class="lead">' + S.subjects.length + ' tantárgy, ' + counts.lecke + ' lecke, ' + counts.modell + ' szétszedhető modell, ' + (S.courses || []).length + ' egyetemi kurzus ' + counts.szakszo + ' szakszóval, ' + counts.hiba + ' hibakereső.</p>' +
-      '<div class="row" style="margin-bottom:12px"><input type="search" id="toc-q" class="filter" placeholder="Szűrés a tartalomjegyzékben…" aria-label="Szűrés">' +
-      '<button type="button" class="btn" id="toc-open">Mind kinyit</button><button type="button" class="btn" id="toc-print">🖨 Nyomtatás</button></div><div id="toc">' + html + '</div>';
+      '<div class="row" style="margin-bottom:12px"><input type="search" id="toc-q" class="filter" placeholder="' + S.esc(S.t('Szűrés a tartalomjegyzékben…')) + '" aria-label="' + S.esc(S.t('Szűrés')) + '">' +
+      '<button type="button" class="btn" id="toc-open">Mind kinyit</button><button type="button" class="btn" id="toc-print">' + S.t('🖨 Nyomtatás') + '</button></div><div id="toc">' + html + '</div>';
     var q = main.querySelector('#toc-q');
     q.addEventListener('input', function () {
       var nq = S.norm(q.value.trim());

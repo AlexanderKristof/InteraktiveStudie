@@ -12,7 +12,7 @@
   function parse(s) { return new Date(s + 'T12:00:00'); }
   function addDays(s, n) { var d = parse(s); d.setDate(d.getDate() + n); return ymd(d); }
   function diff(a, b) { return Math.round((parse(b) - parse(a)) / 864e5); }
-  function huDate(s) { return parse(s).toLocaleDateString('hu-HU', { month: 'long', day: 'numeric', weekday: 'long' }); }
+  function huDate(s) { return parse(s).toLocaleDateString(S.locale || 'hu-HU', { month: 'long', day: 'numeric', weekday: 'long' }); }
   function exams() { return S.store.get('exams', []); }
   function save(list) { S.store.set('exams', list); }
   function examById(id) { return exams().filter(function (e) { return e.id === id; })[0]; }
@@ -117,8 +117,8 @@
           if (sec.warn) notes.push('⚠ ' + plain(sec.warn).split('\n')[0]);
         });
         var heads = (l.sections || []).map(function (s) { return s.title; }).filter(Boolean);
-        if (heads.length) html += '<p><b>Részek:</b> ' + heads.map(esc).join(' · ') + '</p>';
-        if (f.length) html += '<p><b>Képletek, kulcsadatok:</b> ' + f.filter(function (x, i) { return f.indexOf(x) === i; }).slice(0, 12).map(function (x) { return '<code>' + esc(x) + '</code>'; }).join(' ') + '</p>';
+        if (heads.length) html += '<p><b>' + S.t('Részek:') + '</b> ' + heads.map(esc).join(' · ') + '</p>';
+        if (f.length) html += '<p><b>' + S.t('Képletek, kulcsadatok:') + '</b> ' + f.filter(function (x, i) { return f.indexOf(x) === i; }).slice(0, 12).map(function (x) { return '<code>' + esc(x) + '</code>'; }).join(' ') + '</p>';
         if (notes.length) html += '<ul class="notes">' + notes.slice(0, 5).map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
         if (l.quiz && l.quiz.length) html += '<p><b>Tudnod kell:</b></p><ul>' + l.quiz.map(function (q) { return '<li>' + esc(plain(q.q)) + ' → <b>' + esc(plain(q.options[q.answer])) + '</b></li>'; }).join('') + '</ul>';
       } else if (course) {
@@ -128,7 +128,7 @@
         var fids = {};
         course.terms.filter(function (x) { return x.topic === t.id; }).forEach(function (x) { (x.formulas || []).forEach(function (f) { fids[f] = 1; }); });
         var fl = (course.formulas || []).filter(function (f) { return fids[f.id]; });
-        if (fl.length) html += '<p><b>Képletek:</b></p><ul>' + fl.map(function (f) { return '<li>' + esc(f.title) + ': <code>' + esc(f.parts.map(function (p) { return p.t; }).join(' ')) + '</code></li>'; }).join('') + '</ul>';
+        if (fl.length) html += '<p><b>' + S.t('Képletek:') + '</b></p><ul>' + fl.map(function (f) { return '<li>' + esc(f.title) + ': <code>' + esc(f.parts.map(function (p) { return p.t; }).join(' ')) + '</code></li>'; }).join('') + '</ul>';
       }
       html += '</section>';
     });
@@ -137,7 +137,7 @@
       '.meta{color:#555;font-size:12px;margin:2px 0 12px}section{break-inside:avoid;border-top:1px solid #ccc;padding-top:6px;margin-top:10px}' +
       'h2{font-size:15px;margin:0 0 4px}p{margin:3px 0}ul{margin:3px 0 3px 18px;padding:0}code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:12px}' +
       '.sum{font-style:italic;color:#333}.notes{list-style:none;margin-left:0}@media print{.noprint{display:none}body{margin:0 auto}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p><h1>Összefoglaló: ' + esc(ex.title) + '</h1>' +
+      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p><h1>Összefoglaló: ' + esc(ex.title) + '</h1>' +
       '<div class="meta">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(ex.date) + ' · MiTudi</div>' + html + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.'); return; }
@@ -147,7 +147,7 @@
   /* ---------- oldalak ---------- */
   function gauge(p) {
     var col = p >= 80 ? 'var(--ok)' : p >= 50 ? 'var(--warn)' : 'var(--bad)';
-    return '<div class="gauge" style="--p:' + p + ';--c:' + col + '"><b>' + p + '%</b><small>felkészültség</small></div>';
+    return '<div class="gauge" style="--p:' + p + ';--c:' + col + '"><b>' + p + '%</b><small>' + S.t('felkészültség') + '</small></div>';
   }
   function countdown(ex) {
     var d = diff(ymd(new Date()), ex.date);
@@ -160,22 +160,22 @@
     var byKind = {};
     groups.forEach(function (g) { (byKind[g.kind] = byKind[g.kind] || []).push(g); });
     var tomorrow7 = addDays(ymd(new Date()), 7);
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Vizsgafelkészítő</span></nav>' +
-      '<h1>Vizsga- és dolgozatfelkészítő</h1><p class="lead">Add meg, miből és mikor írsz. Napokra bontott tanulási tervet kapsz gyakorló tesztekkel, felkészültségi mérővel, időre menő próbavizsgával és nyomtatható összefoglalóval.</p>' +
-      (list.length ? '<h2>Vizsgáim</h2><div class="grid">' + list.map(function (ex) {
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Vizsgafelkészítő') + '</span></nav>' +
+      '<h1>' + S.t('Vizsga- és dolgozatfelkészítő') + '</h1><p class="lead">' + S.t('Add meg, miből és mikor írsz. Napokra bontott tanulási tervet kapsz gyakorló tesztekkel, felkészültségi mérővel, időre menő próbavizsgával és nyomtatható összefoglalóval.') + '</p>' +
+      (list.length ? '<h2>' + S.t('Vizsgáim') + '</h2><div class="grid">' + list.map(function (ex) {
         var g = groupOf(ex), r = readiness(ex);
         return '<a class="card tile exam-tile" style="--tile:' + (g ? g.color : '#2357d9') + '" href="#/felkeszito/' + ex.id + '"><span class="row" style="justify-content:space-between"><span class="ico">' + (g ? g.icon : '📝') + '</span>' + gauge(r.total) + '</span>' +
           '<h3>' + esc(ex.title) + '</h3><p>' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(huDate(ex.date)) + '</p><span class="meta"><b>' + countdown(ex) + '</b> · ' + ex.topics.length + ' téma</span></a>';
       }).join('') + '</div>' : '') +
-      '<h2>Új vizsga vagy dolgozat</h2><form class="card pad exam-form" id="ex-form">' +
-      '<label>Miből?<select id="ex-group" required><option value="">Válassz tantárgyat vagy kurzust…</option>' + Object.keys(byKind).map(function (k) {
+      '<h2>' + S.t('Új vizsga vagy dolgozat') + '</h2><form class="card pad exam-form" id="ex-form">' +
+      '<label>' + S.t('Miből?') + '<select id="ex-group" required><option value="">' + S.t('Válassz tantárgyat vagy kurzust…') + '</option>' + Object.keys(byKind).map(function (k) {
         return '<optgroup label="' + esc(k) + '">' + byKind[k].map(function (g) { return '<option value="' + g.id + '">' + esc(g.title) + '</option>'; }).join('') + '</optgroup>';
       }).join('') + '</select></label>' +
-      '<label>Milyen számonkérés?<select id="ex-kind">' + KINDS.map(function (k) { return '<option value="' + k[0] + '">' + k[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label>Mikor lesz?<input type="date" id="ex-date" value="' + tomorrow7 + '" min="' + ymd(new Date()) + '" required></label>' +
-      '<label>Elnevezés<input type="text" id="ex-title" placeholder="pl. Fizika témazáró"></label>' +
+      '<label>' + S.t('Milyen számonkérés?') + '<select id="ex-kind">' + KINDS.map(function (k) { return '<option value="' + k[0] + '">' + k[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + S.t('Mikor lesz?') + '<input type="date" id="ex-date" value="' + tomorrow7 + '" min="' + ymd(new Date()) + '" required></label>' +
+      '<label>' + S.t('Elnevezés') + '<input type="text" id="ex-title" placeholder="' + S.esc(S.t('pl. Fizika témazáró')) + '"></label>' +
       '<div id="ex-topics" class="ex-topics"></div>' +
-      '<button class="btn primary" type="submit">Terv készítése →</button></form>';
+      '<button class="btn primary" type="submit">' + S.t('Terv készítése →') + '</button></form>';
     var gs = main.querySelector('#ex-group'), ks = main.querySelector('#ex-kind'), ti = main.querySelector('#ex-title'), tb = main.querySelector('#ex-topics');
     var autoTitle = true;
     ti.addEventListener('input', function () { autoTitle = !ti.value; });
@@ -183,7 +183,7 @@
       var g = groups.filter(function (x) { return x.id === gs.value; })[0];
       if (!g) { tb.innerHTML = ''; return; }
       if (autoTitle) ti.value = g.title + ' – ' + kindOf(ks.value)[1].toLowerCase();
-      tb.innerHTML = '<p class="muted" style="margin:4px 0">Mely témák lesznek benne?</p>' + g.topics.map(function (t) {
+      tb.innerHTML = '<p class="muted" style="margin:4px 0">' + S.t('Mely témák lesznek benne?') + '</p>' + g.topics.map(function (t) {
         return '<label class="ts-topic"><input type="checkbox" value="' + t.id + '" checked><span>' + esc(t.title) + '</span><small>' + t.questions.length + '</small></label>';
       }).join('');
     }
@@ -213,25 +213,25 @@
     var all = 0, done = 0;
     days.forEach(function (d) { d.tasks.forEach(function (t) { all++; if (taskDone(ex, t)) done++; }); });
     var weak = r.topics.filter(function (x) { return x.n && x.pct < 70; });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/felkeszito">Vizsgafelkészítő</a><span>›</span><span>' + esc(ex.title) + '</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/felkeszito">' + S.t('Vizsgafelkészítő') + '</a><span>›</span><span>' + esc(ex.title) + '</span></nav>' +
       '<div class="exam-head card pad" style="--tile:' + (g ? g.color : '#2357d9') + '">' + gauge(r.total) +
       '<div><h1 style="margin:0">' + esc(ex.title) + '</h1><p class="muted" style="margin:4px 0">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(huDate(ex.date)) + ' · <b>' + countdown(ex) + '</b></p>' +
       '<div class="row"><span class="muted">' + done + ' / ' + all + ' feladat kész</span><span class="bar" style="flex:1;max-width:260px"><i style="width:' + (all ? Math.round(done / all * 100) : 0) + '%"></i></span></div>' +
-      '<div class="row" style="margin-top:10px"><button class="btn primary" id="ex-mock">⏱ Próbavizsga most</button><button class="btn" id="ex-sum">🖨 Összefoglaló lap</button>' +
-      (weak.length ? '<button class="btn" id="ex-weak">🎯 Gyenge témák gyakorlása</button>' : '') + '<button class="btn" id="ex-del">Törlés</button></div></div></div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn primary" id="ex-mock">' + S.t('⏱ Próbavizsga most') + '</button><button class="btn" id="ex-sum">' + S.t('🖨 Összefoglaló lap') + '</button>' +
+      (weak.length ? '<button class="btn" id="ex-weak">' + S.t('🎯 Gyenge témák gyakorlása') + '</button>' : '') + '<button class="btn" id="ex-del">' + S.t('Törlés') + '</button></div></div></div>' +
       (ex.mocks && ex.mocks.length ? '<p class="muted">Próbavizsgáid: ' + ex.mocks.map(function (m) { var gr = S.testGrade(m.pct); return m.date.slice(5) + ': <b>' + m.pct + '%</b> (' + gr[0] + ')'; }).join(' · ') + '</p>' : '') +
-      '<h2>Témák felkészültsége</h2><div class="ts-topicres">' + r.topics.map(function (x) {
+      '<h2>' + S.t('Témák felkészültsége') + '</h2><div class="ts-topicres">' + r.topics.map(function (x) {
         var col = x.pct == null ? 'var(--line)' : x.pct >= 80 ? 'var(--ok)' : x.pct >= 50 ? 'var(--warn)' : 'var(--bad)';
         return '<a class="card" href="' + x.t.href + '"><span>' + esc(x.t.title) + '</span><span class="bar" style="--tile:' + col + '"><i style="width:' + Math.round(x.score) + '%"></i></span><b>' + (x.pct == null ? '–' : x.pct + '%') + '</b></a>';
-      }).join('') + '</div><p class="muted" style="font-size:.85rem">A felkészültség a gyakorló tesztek eredményéből számolódik. Egy téma akkor számít teljesen, ha legalább 10 kérdést megoldottál belőle.</p>' +
-      '<h2>Tanulási terv</h2><div class="plan">' + days.map(function (d) {
+      }).join('') + '</div><p class="muted" style="font-size:.85rem">' + S.t('A felkészültség a gyakorló tesztek eredményéből számolódik. Egy téma akkor számít teljesen, ha legalább 10 kérdést megoldottál belőle.') + '</p>' +
+      '<h2>' + S.t('Tanulási terv') + '</h2><div class="plan">' + days.map(function (d) {
         var cls = d.date === today ? 'today' : d.date < today ? 'past' : '';
         return '<div class="card plan-day ' + cls + '"><div class="plan-date">' + (d.date === today ? '📍 Ma, ' : '') + esc(huDate(d.date)) + '</div>' + d.tasks.map(function (t) {
           var dn = taskDone(ex, t);
-          return '<div class="plan-task' + (dn ? ' done' : '') + '"><input type="checkbox" data-key="' + t.key + '"' + (dn ? ' checked' : '') + ' aria-label="Kész">' +
+          return '<div class="plan-task' + (dn ? ' done' : '') + '"><input type="checkbox" data-key="' + t.key + '"' + (dn ? ' checked' : '') + ' aria-label="' + S.esc(S.t('Kész')) + '">' +
             (t.href ? '<a href="' + t.href + '">' + esc(t.title) + '</a>' : '<button type="button" class="linkish" data-task="' + t.key + '">' + esc(t.title) + '</button>') + '</div>';
         }).join('') + '</div>';
-      }).join('') + '<div class="card plan-day exam-day"><div class="plan-date">🍀 ' + esc(huDate(ex.date)) + ': ' + esc(kindOf(ex.kind)[1]) + '</div><p style="margin:4px 0">Pihenj, aludj eleget, és nézd át még egyszer az összefoglalót. Sok sikert!</p></div></div>';
+      }).join('') + '<div class="card plan-day exam-day"><div class="plan-date">🍀 ' + esc(huDate(ex.date)) + ': ' + esc(kindOf(ex.kind)[1]) + '</div><p style="margin:4px 0">' + S.t('Pihenj, aludj eleget, és nézd át még egyszer az összefoglalót. Sok sikert!') + '</p></div></div>';
 
     var taskByKey = {};
     days.forEach(function (d) { d.tasks.forEach(function (t) { taskByKey[t.key] = t; }); });
@@ -255,7 +255,7 @@
     var today = ymd(new Date()), next = exams().filter(function (e) { return e.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0];
     if (!next) return '';
     var r = readiness(next);
-    return '<a class="card daily" href="#/felkeszito/' + next.id + '" style="text-decoration:none;color:inherit"><span class="ico">📅</span><span><b>' + esc(next.title) + ': ' + countdown(next) + '</b><small>Felkészültség: ' + r.total + '%. Nézd meg a mai feladataidat!</small></span><span class="btn">Megnyitás →</span></a>';
+    return '<a class="card daily" href="#/felkeszito/' + next.id + '" style="text-decoration:none;color:inherit"><span class="ico">📅</span><span><b>' + esc(next.title) + ': ' + countdown(next) + '</b><small>Felkészültség: ' + r.total + '%. Nézd meg a mai feladataidat!</small></span><span class="btn">' + S.t('Megnyitás →') + '</span></a>';
   };
   S.examsReady = function () { return exams().some(function (e) { return readiness(e).total >= 80; }); };
 })();

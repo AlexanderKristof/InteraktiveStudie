@@ -47,7 +47,7 @@
   function f1(x) { return x.toFixed(1); }
   function norm360(x) { x %= 360; return x < 0 ? x + 360 : x; }
   function jdOf(ms) { return ms / 86400000 + 2440587.5; }
-  var HONAP = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+  var HONAP = ['jan.', 'febr.', S.t('márc.'), S.t('ápr.'), S.t('máj.'), S.t('jún.'), S.t('júl.'), 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
   function huDate(d) { return d.getFullYear() + '. ' + HONAP[d.getMonth()] + ' ' + d.getDate() + '.'; }
 
   /* ---------- közös égimechanika ---------- */
@@ -101,14 +101,14 @@
   function moonAge(jd) { var a = (jd - NEW0) % SYN; return a < 0 ? a + SYN : a; }
   function phaseName(age) {
     var f = age / SYN;
-    if (f < 0.0339 || f > 0.9661) return 'újhold';
-    if (f < 0.216) return 'növő sarló';
-    if (f < 0.284) return 'első negyed (növő félhold)';
-    if (f < 0.466) return 'növő hold (dagadó)';
+    if (f < 0.0339 || f > 0.9661) return S.t('újhold');
+    if (f < 0.216) return S.t('növő sarló');
+    if (f < 0.284) return S.t('első negyed (növő félhold)');
+    if (f < 0.466) return S.t('növő hold (dagadó)');
     if (f < 0.534) return 'telihold';
-    if (f < 0.716) return 'fogyó hold';
-    if (f < 0.784) return 'utolsó negyed (fogyó félhold)';
-    return 'fogyó sarló';
+    if (f < 0.716) return S.t('fogyó hold');
+    if (f < 0.784) return S.t('utolsó negyed (fogyó félhold)');
+    return S.t('fogyó sarló');
   }
   /* A Hold korongja a Földről (északi félteke): age napokban. Visszaad egy SVG-töredéket. */
   function moonDisc(cx, cy, R, age) {
@@ -128,25 +128,25 @@
    * ===================================================================== */
   var PL = [
     // id, név, a [CSE], keringési idő [nap], átmérő [km], szín, tömeg [Föld=1], nap hossza, holdak, hőmérséklet, érdekesség
-    ['merkur', 'Merkúr', 0.387, 87.97, 4879, '#b9b0a2', 0.055, '176 földi nap (napkeltétől napkeltéig)', '0', '−180 … +430 °C', 'A legkisebb bolygó. Szinte nincs légköre, ezért nappal izzik, éjjel fagyos.'],
-    ['venusz', 'Vénusz', 0.723, 224.70, 12104, '#e8c27a', 0.815, '117 földi nap; visszafelé forog', '0', 'kb. +465 °C', 'Sűrű szén-dioxid légköre miatt a legforróbb bolygó, forróbb a Merkúrnál is.'],
-    ['fold', 'Föld', 1.000, 365.26, 12756, '#3b82f6', 1, '24 óra', '1', 'átlag kb. +15 °C', 'Az egyetlen ismert bolygó, ahol élet van, és a felszínén folyékony víz.'],
-    ['mars', 'Mars', 1.524, 686.98, 6792, '#e0703f', 0.107, '24 óra 40 perc', '2 (Phobos, Deimos)', 'átlag kb. −65 °C', 'Itt van a Naprendszer legmagasabb vulkánja, az Olympus Mons (kb. 22 km).'],
-    ['jupiter', 'Jupiter', 5.203, 4332.6, 142984, '#d8b08c', 317.8, '9 óra 56 perc', 'több mint 100', 'felhőtető kb. −110 °C', 'A legnagyobb bolygó: tömege több mint kétszerese az összes többi bolygóénak együtt. A Nagy Vörös Folt nagyobb a Földnél.'],
-    ['szaturnusz', 'Szaturnusz', 9.537, 10759, 120536, '#e3cf8f', 95.2, '10 óra 33 perc', 'több mint 280', 'felhőtető kb. −140 °C', 'Gyűrűi jégdarabokból állnak, átmérőjük kb. 270 000 km, de vastagságuk általában csak néhány tíz méter.'],
-    ['uranusz', 'Uránusz', 19.19, 30687, 51118, '#9fd8e0', 14.5, '17 óra 14 perc', '28–29', 'kb. −195 °C', 'Kb. 98°-ban megdőlt tengellyel szinte „gurulva” kering a Nap körül.'],
-    ['neptunusz', 'Neptunusz', 30.07, 60190, 49528, '#5b7cf0', 17.1, '16 óra 6 perc', '16', 'kb. −200 °C', 'Itt fújnak a Naprendszer leggyorsabb szelei, több mint 2000 km/h sebességgel.']
+    ['merkur', S.t('Merkúr'), 0.387, 87.97, 4879, '#b9b0a2', 0.055, S.t('176 földi nap (napkeltétől napkeltéig)'), '0', '−180 … +430 °C', S.t('A legkisebb bolygó. Szinte nincs légköre, ezért nappal izzik, éjjel fagyos.')],
+    ['venusz', S.t('Vénusz'), 0.723, 224.70, 12104, '#e8c27a', 0.815, S.t('117 földi nap; visszafelé forog'), '0', 'kb. +465 °C', S.t('Sűrű szén-dioxid légköre miatt a legforróbb bolygó, forróbb a Merkúrnál is.')],
+    ['fold', S.t('Föld'), 1.000, 365.26, 12756, '#3b82f6', 1, S.t('24 óra'), '1', S.t('átlag kb. +15 °C'), S.t('Az egyetlen ismert bolygó, ahol élet van, és a felszínén folyékony víz.')],
+    ['mars', 'Mars', 1.524, 686.98, 6792, '#e0703f', 0.107, S.t('24 óra 40 perc'), '2 (Phobos, Deimos)', S.t('átlag kb. −65 °C'), S.t('Itt van a Naprendszer legmagasabb vulkánja, az Olympus Mons (kb. 22 km).')],
+    ['jupiter', 'Jupiter', 5.203, 4332.6, 142984, '#d8b08c', 317.8, S.t('9 óra 56 perc'), S.t('több mint 100'), S.t('felhőtető kb. −110 °C'), S.t('A legnagyobb bolygó: tömege több mint kétszerese az összes többi bolygóénak együtt. A Nagy Vörös Folt nagyobb a Földnél.')],
+    ['szaturnusz', 'Szaturnusz', 9.537, 10759, 120536, '#e3cf8f', 95.2, S.t('10 óra 33 perc'), S.t('több mint 280'), S.t('felhőtető kb. −140 °C'), S.t('Gyűrűi jégdarabokból állnak, átmérőjük kb. 270 000 km, de vastagságuk általában csak néhány tíz méter.')],
+    ['uranusz', S.t('Uránusz'), 19.19, 30687, 51118, '#9fd8e0', 14.5, S.t('17 óra 14 perc'), '28–29', 'kb. −195 °C', S.t('Kb. 98°-ban megdőlt tengellyel szinte „gurulva” kering a Nap körül.')],
+    ['neptunusz', 'Neptunusz', 30.07, 60190, 49528, '#5b7cf0', 17.1, S.t('16 óra 6 perc'), '16', 'kb. −200 °C', S.t('Itt fújnak a Naprendszer leggyorsabb szelei, több mint 2000 km/h sebességgel.')]
   ];
   var AU_KM = 149597871;
   S.addWidget('naprendszer', function (el) {
     var dist = 'belso', size = 'nagyitott', speed = 10, t = Date.now(), sel = 'fold';
     var W = 520, C = 260, RMAX = 245;
     el.classList.add('ur');
-    el.innerHTML = head('A Naprendszer felülről', 'A bolygók a valódi keringési idejük arányában mozognak (a kiinduló állás a mai napé). A pályákat körnek rajzoltuk; a valóságban enyhén elnyúlt ellipszisek. **Kattints egy bolygóra!**') +
+    el.innerHTML = head(S.t('A Naprendszer felülről'), S.t('A bolygók a valódi keringési idejük arányában mozognak (a kiinduló állás a mai napé). A pályákat körnek rajzoltuk; a valóságban enyhén elnyúlt ellipszisek. **Kattints egy bolygóra!**')) +
       '<div class="ur-ctrls">' +
-      '<div><small>Távolságok</small>' + seg('d', [['belso', 'Belső bolygók (valós arány)'], ['valos', 'Mind (valós arány)'], ['tomoritett', 'Mind (összenyomva)']], dist) + '</div>' +
-      '<div><small>Bolygóméretek</small>' + seg('s', [['nagyitott', 'Felnagyítva'], ['valos', 'Valós arányban']], size) + '</div>' +
-      '<div><small>Idő</small>' + seg('v', [['0', '⏸ Áll'], ['1', '1 nap/s'], ['10', '10 nap/s'], ['60', '2 hónap/s'], ['365', '1 év/s'], ['3650', '10 év/s']], speed) + '</div>' +
+      S.t('<div><small>Távolságok</small>') + seg('d', [['belso', S.t('Belső bolygók (valós arány)')], ['valos', S.t('Mind (valós arány)')], ['tomoritett', S.t('Mind (összenyomva)')]], dist) + '</div>' +
+      S.t('<div><small>Bolygóméretek</small>') + seg('s', [['nagyitott', S.t('Felnagyítva')], ['valos', S.t('Valós arányban')]], size) + '</div>' +
+      S.t('<div><small>Idő</small>') + seg('v', [['0', S.t('⏸ Áll')], ['1', S.t('1 nap/s')], ['10', S.t('10 nap/s')], ['60', S.t('2 hónap/s')], ['365', S.t('1 év/s')], ['3650', S.t('10 év/s')]], speed) + '</div>' +
       '</div>' +
       '<div class="ur-split"><svg class="w-svg ur-space" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Naprendszer-modell"></svg>' +
       '<div class="ur-side"><div class="ur-date"><b data-o="date"></b> <button type="button" class="btn sm" data-a="ma">Ma</button></div>' +
@@ -188,7 +188,7 @@
           '<text class="ur-lbl" y="' + f1(-Math.max(s, 5) - 4) + '" text-anchor="middle">' + esc(p[1]) + '</text></g>';
       });
       h += '<text class="ur-lbl" x="10" y="' + (W - 10) + '" style="font-size:11px;opacity:.75">' +
-        (dist === 'tomoritett' ? 'A távolságok összenyomva – NEM arányosak!' : 'Lépték: 1 CSE = ' + fmt(scaleAU(), 0) + ' képpont') + '</text>';
+        (dist === 'tomoritett' ? S.t('A távolságok összenyomva – NEM arányosak!') : S.t('Lépték: 1 CSE = ') + fmt(scaleAU(), 0) + S.t(' képpont')) + '</text>';
       svg.innerHTML = h;
       svg.querySelectorAll('.ur-pl').forEach(function (g) {
         g.addEventListener('click', function () { sel = g.dataset.id; build(); info(); });
@@ -212,10 +212,10 @@
     }
     function note() {
       var n = [];
-      if (dist === 'belso') n.push('A Jupiter és a külső bolygók ebben a léptékben kívül esnek a képen: a Jupiter 3,4-szer messzebb van a Naptól, mint a Mars.');
-      if (dist === 'valos') n.push('Valós távolságokkal a belső bolygók szinte a Napba olvadnak, pedig a kép a valóságnál már így is jóval „zsúfoltabb”.');
-      if (size === 'valos') n.push('**Valós méretarányban** a bolygók és sokszor még a Nap is kisebbek egy képpontnál – ezért jelöltük őket gyűrűvel. A valódi méretek és távolságok egyszerre nem férnek ki semmilyen képernyőre.');
-      else n.push('A bolygóméreteket erősen felnagyítottuk. A Nap valójában a Földnél 109-szer nagyobb átmérőjű.');
+      if (dist === 'belso') n.push(S.t('A Jupiter és a külső bolygók ebben a léptékben kívül esnek a képen: a Jupiter 3,4-szer messzebb van a Naptól, mint a Mars.'));
+      if (dist === 'valos') n.push(S.t('Valós távolságokkal a belső bolygók szinte a Napba olvadnak, pedig a kép a valóságnál már így is jóval „zsúfoltabb”.'));
+      if (size === 'valos') n.push(S.t('**Valós méretarányban** a bolygók és sokszor még a Nap is kisebbek egy képpontnál – ezért jelöltük őket gyűrűvel. A valódi méretek és távolságok egyszerre nem férnek ki semmilyen képernyőre.'));
+      else n.push(S.t('A bolygóméreteket erősen felnagyítottuk. A Nap valójában a Földnél 109-szer nagyobb átmérőjű.'));
       el.querySelector('[data-o="note"]').innerHTML = S.inline(n.join(' '));
     }
     function info() {
@@ -223,13 +223,13 @@
       var yrs = p[3] / 365.256;
       el.querySelector('[data-o="info"]').innerHTML = '<b style="color:' + p[5] + '">● ' + esc(p[1]) + '</b>' +
         '<table class="ur-tab"><tbody>' +
-        '<tr><td>Átlagos távolság a Naptól</td><td>' + fmt(p[2], 3) + ' CSE (' + fmt(p[2] * 149.6, 1) + ' millió km)</td></tr>' +
-        '<tr><td>Keringési idő (év)</td><td>' + (yrs < 2 ? fmt(p[3], 1) + ' nap' : fmt(yrs, 2) + ' földi év') + '</td></tr>' +
-        '<tr><td>Átmérő</td><td>' + fmt(p[4], 0) + ' km (' + fmt(p[4] / 12756, 2) + ' × Föld)</td></tr>' +
-        '<tr><td>Tömeg</td><td>' + fmt(p[6], 3) + ' × Föld</td></tr>' +
-        '<tr><td>Egy nap hossza</td><td>' + esc(p[7]) + '</td></tr>' +
+        S.t('<tr><td>Átlagos távolság a Naptól</td><td>') + fmt(p[2], 3) + ' CSE (' + fmt(p[2] * 149.6, 1) + S.t(' millió km)</td></tr>') +
+        S.t('<tr><td>Keringési idő (év)</td><td>') + (yrs < 2 ? fmt(p[3], 1) + S.t(' nap') : fmt(yrs, 2) + S.t(' földi év')) + '</td></tr>' +
+        S.t('<tr><td>Átmérő</td><td>') + fmt(p[4], 0) + ' km (' + fmt(p[4] / 12756, 2) + S.t(' × Föld)</td></tr>') +
+        S.t('<tr><td>Tömeg</td><td>') + fmt(p[6], 3) + S.t(' × Föld</td></tr>') +
+        S.t('<tr><td>Egy nap hossza</td><td>') + esc(p[7]) + '</td></tr>' +
         '<tr><td>Ismert holdak (2026)</td><td>' + esc(p[8]) + '</td></tr>' +
-        '<tr><td>Hőmérséklet</td><td>' + esc(p[9]) + '</td></tr></tbody></table>' +
+        S.t('<tr><td>Hőmérséklet</td><td>') + esc(p[9]) + '</td></tr></tbody></table>' +
         '<p class="ur-note">' + esc(p[10]) + '</p>';
     }
     onSeg(el, 'd', function (v) { dist = v; build(); });
@@ -247,12 +247,12 @@
   S.addWidget('palyaszim', function (el) {
     var v = 7.67, h = 400, ang = 0, path = [], tAnim = 0, Ttot = 1, kind = '', VR = RE * 1.3;
     el.classList.add('ur');
-    el.innerHTML = head('Pályaszimulátor: Newton ágyúgolyója', 'Egy test indul a Föld fölött adott magasságból, vízszintesen (vagy kicsit felfelé). A számítógép kis időlépésekben kiszámolja a mozgását (numerikus integrálás). **Légellenállás nélkül** számolunk – a valóságban 100–200 km alatt a légkör gyorsan lefékezné.') +
-      '<div class="ur-ctrls"><div><small>Gyors beállítás</small>' + seg('p', [['lees', 'Leesik'], ['kor', 'Körpálya'], ['ell', 'Ellipszis'], ['szok', 'Szökés']], 'kor') + '</div></div>' +
+    el.innerHTML = head(S.t('Pályaszimulátor: Newton ágyúgolyója'), S.t('Egy test indul a Föld fölött adott magasságból, vízszintesen (vagy kicsit felfelé). A számítógép kis időlépésekben kiszámolja a mozgását (numerikus integrálás). **Légellenállás nélkül** számolunk – a valóságban 100–200 km alatt a légkör gyorsan lefékezné.')) +
+      S.t('<div class="ur-ctrls"><div><small>Gyors beállítás</small>') + seg('p', [['lees', 'Leesik'], ['kor', S.t('Körpálya')], ['ell', 'Ellipszis'], ['szok', S.t('Szökés')]], 'kor') + '</div></div>' +
       '<div class="w-grid"><div class="w-ctrl">' +
-      rng('v', 'Kezdősebesség', 2, 13, 0.01, v, 'km/s') + rng('h', 'Indulási magasság', 100, 3000, 10, h, 'km') + rng('a', 'Emelkedési szög', 0, 40, 1, ang, '°') +
-      '<button type="button" class="btn primary" data-a="go">🚀 Újra</button><div data-o="r"></div></div>' +
-      '<div class="w-out"><svg class="w-svg ur-space" viewBox="0 0 520 440" role="img" aria-label="Pálya a Föld körül"></svg>' +
+      rng('v', S.t('Kezdősebesség'), 2, 13, 0.01, v, 'km/s') + rng('h', S.t('Indulási magasság'), 100, 3000, 10, h, 'km') + rng('a', S.t('Emelkedési szög'), 0, 40, 1, ang, '°') +
+      S.t('<button type="button" class="btn primary" data-a="go">🚀 Újra</button><div data-o="r"></div></div>') +
+      S.t('<div class="w-out"><svg class="w-svg ur-space" viewBox="0 0 520 440" role="img" aria-label="Pálya a Föld körül"></svg>') +
       '<div class="w-formula">v₁ = √(γM/r) · v₂ = √(2γM/r) = √2 · v₁</div></div></div>';
     var svg = el.querySelector('svg'), CX = 260, CY = 220, PIX = 205;
     function readIn() {
@@ -291,19 +291,19 @@
       }
       Ttot = path[path.length - 1][2] || 1; tAnim = 0;
       var v1 = Math.sqrt(MU / r0), v2 = Math.sqrt(2 * MU / r0);
-      var names = { lees: '💥 Leesik', kor: '⭕ Körpálya', ell: '🥚 Ellipszispálya', szok: '🚀 Szökés' };
-      var items = [['Eredmény', names[kind]], ['Körsebesség ezen a magasságon', fmt(v1, 2) + ' km/s'], ['Szökési sebesség itt', fmt(v2, 2) + ' km/s']];
+      var names = { lees: '💥 Leesik', kor: S.t('⭕ Körpálya'), ell: S.t('🥚 Ellipszispálya'), szok: S.t('🚀 Szökés') };
+      var items = [[S.t('Eredmény'), names[kind]], [S.t('Körsebesség ezen a magasságon'), fmt(v1, 2) + ' km/s'], [S.t('Szökési sebesség itt'), fmt(v2, 2) + ' km/s']];
       if (kind === 'kor' || kind === 'ell') {
-        items.push(['Keringési idő', T < 7200 ? fmt(T / 60, 1) + ' perc' : fmt(T / 3600, 1) + ' óra']);
-        items.push(['Legkisebb magasság', fmt(rp - RE, 0) + ' km']);
-        items.push(['Legnagyobb magasság', fmt(ra - RE, 0) + ' km']);
+        items.push([S.t('Keringési idő'), T < 7200 ? fmt(T / 60, 1) + S.t(' perc') : fmt(T / 3600, 1) + S.t(' óra')]);
+        items.push([S.t('Legkisebb magasság'), fmt(rp - RE, 0) + ' km']);
+        items.push([S.t('Legnagyobb magasság'), fmt(ra - RE, 0) + ' km']);
       }
-      if (kind === 'lees') items.push(['Repülési idő', fmt(Ttot / 60, 1) + ' perc']);
+      if (kind === 'lees') items.push([S.t('Repülési idő'), fmt(Ttot / 60, 1) + S.t(' perc')]);
       el.querySelector('[data-o="r"]').innerHTML = res(items) + '<p class="ur-note">' + S.inline({
-        lees: 'A sebesség kevés: a pálya metszi a Föld felszínét. Gyorsabb test messzebb ér földet.',
-        kor: 'Pont akkora a sebesség, hogy esés közben a Föld felszíne ugyanannyit görbül el alatta: a test folyamatosan „mellé esik”.',
-        ell: 'A körsebességnél gyorsabb (vagy ferdén induló) test **ellipszispályára** áll: napközel helyett itt **földközel** és **földtávol** pontja van.',
-        szok: 'Elérte a szökési sebességet: a mozgási energiája legyőzi a gravitációs kötést, és végleg elhagyja a Földet (hiperbola- vagy parabolapálya).'
+        lees: S.t('A sebesség kevés: a pálya metszi a Föld felszínét. Gyorsabb test messzebb ér földet.'),
+        kor: S.t('Pont akkora a sebesség, hogy esés közben a Föld felszíne ugyanannyit görbül el alatta: a test folyamatosan „mellé esik”.'),
+        ell: S.t('A körsebességnél gyorsabb (vagy ferdén induló) test **ellipszispályára** áll: napközel helyett itt **földközel** és **földtávol** pontja van.'),
+        szok: S.t('Elérte a szökési sebességet: a mozgási energiája legyőzi a gravitációs kötést, és végleg elhagyja a Földet (hiperbola- vagy parabolapálya).')
       }[kind]) + '</p>';
       setSeg(el, 'p', kind);
       draw();
@@ -332,8 +332,8 @@
       hh += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.4"/>';
       var cur = P(path[k][0], path[k][1]);
       hh += '<circle cx="' + f1(cur[0]) + '" cy="' + f1(cur[1]) + '" r="5" fill="#fff" stroke="' + col + '" stroke-width="2"/>';
-      hh += '<text class="ur-lbl" x="10" y="20">Föld (valódi méretarányban) · szaggatott kör: az indulási magasság</text>';
-      hh += '<text class="ur-lbl" x="10" y="430" style="font-size:11px;opacity:.75">a látómező sugara: ' + fmt(VR, 0) + ' km · világoskék sáv: a légkör alsó 100 km-e</text>';
+      hh += S.t('<text class="ur-lbl" x="10" y="20">Föld (valódi méretarányban) · szaggatott kör: az indulási magasság</text>');
+      hh += S.t('<text class="ur-lbl" x="10" y="430" style="font-size:11px;opacity:.75">a látómező sugara: ') + fmt(VR, 0) + S.t(' km · világoskék sáv: a légkör alsó 100 km-e</text>');
       svg.innerHTML = hh;
     }
     el.querySelectorAll('input[type=range]').forEach(function (i) { i.addEventListener('input', function () { readIn(); simulate(); }); });
@@ -359,28 +359,28 @@
   S.addWidget('holdfazis', function (el) {
     var age = moonAge(jdOf(Date.now())), play = false;
     el.classList.add('ur');
-    el.innerHTML = head('Holdfázisok: felülnézet és nézet a Földről', 'Bal oldalon felülről (az északi pólus felől) látod a Napot, a Földet és a Hold pályáját; jobb oldalon azt, amit Magyarországról látsz az égen. A Hold mindkét képen pontosan félig van megvilágítva – csak a nézőpont más.') +
-      '<div class="ur-ctrls"><label class="ur-wide"><span class="lv"><span>A Hold „kora” (napok az újhold óta)</span><b data-o="age"></b></span><input type="range" min="0" max="29.5" step="0.05" data-k="age"></label>' +
-      '<div class="ur-btns"><button type="button" class="btn" data-a="play">▶ Lejátszás</button><button type="button" class="btn" data-a="ma">🌙 A mai Hold</button></div></div>' +
-      '<div class="ur-two"><svg class="w-svg ur-space" viewBox="0 0 360 300" data-o="top" role="img" aria-label="Nap, Föld és Hold felülről"></svg>' +
-      '<svg class="w-svg ur-space" viewBox="0 0 240 300" data-o="view" role="img" aria-label="A Hold a Földről nézve"></svg></div><div data-o="r"></div>';
+    el.innerHTML = head(S.t('Holdfázisok: felülnézet és nézet a Földről'), S.t('Bal oldalon felülről (az északi pólus felől) látod a Napot, a Földet és a Hold pályáját; jobb oldalon azt, amit Magyarországról látsz az égen. A Hold mindkét képen pontosan félig van megvilágítva – csak a nézőpont más.')) +
+      S.t('<div class="ur-ctrls"><label class="ur-wide"><span class="lv"><span>A Hold „kora” (napok az újhold óta)</span><b data-o="age"></b></span><input type="range" min="0" max="29.5" step="0.05" data-k="age"></label>') +
+      S.t('<div class="ur-btns"><button type="button" class="btn" data-a="play">▶ Lejátszás</button><button type="button" class="btn" data-a="ma">🌙 A mai Hold</button></div></div>') +
+      S.t('<div class="ur-two"><svg class="w-svg ur-space" viewBox="0 0 360 300" data-o="top" role="img" aria-label="Nap, Föld és Hold felülről"></svg>') +
+      S.t('<svg class="w-svg ur-space" viewBox="0 0 240 300" data-o="view" role="img" aria-label="A Hold a Földről nézve"></svg></div><div data-o="r"></div>');
     var inp = el.querySelector('input[data-k="age"]');
     function draw() {
       inp.value = age.toFixed(2);
-      el.querySelector('[data-o="age"]').textContent = fmt(age, 1) + ' nap';
+      el.querySelector('[data-o="age"]').textContent = fmt(age, 1) + S.t(' nap');
       var cx = 205, cy = 150, R = 105, ps = 180 + age / SYN * 360, mx = cx + R * Math.cos(ps * RAD), my = cy - R * Math.sin(ps * RAD);
       var h = '';
       for (var i = 0; i < 6; i++) { var yy = 40 + i * 44; h += '<line x1="6" y1="' + yy + '" x2="44" y2="' + yy + '" stroke="#ffcf4a" stroke-width="1.5" stroke-opacity=".7"/><path d="M44 ' + (yy - 4) + ' L52 ' + yy + ' L44 ' + (yy + 4) + 'Z" fill="#ffcf4a" fill-opacity=".7"/>'; }
-      h += '<text class="ur-lbl" x="8" y="20">☀ napfény</text>';
+      h += S.t('<text class="ur-lbl" x="8" y="20">☀ napfény</text>');
       h += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="rgba(180,190,220,.35)" stroke-dasharray="3 4"/>';
       // fázisnevek a pálya mentén
-      [[180, 'újhold'], [270, 'első negyed'], [0, 'telihold'], [90, 'utolsó negyed']].forEach(function (q) {
+      [[180, S.t('újhold')], [270, S.t('első negyed')], [0, 'telihold'], [90, S.t('utolsó negyed')]].forEach(function (q) {
         var lx = cx + (R + 22) * Math.cos(q[0] * RAD), ly = cy - (R + 22) * Math.sin(q[0] * RAD) + 4;
         h += '<text class="ur-lbl" x="' + f1(Math.max(28, Math.min(332, lx))) + '" y="' + f1(Math.max(12, Math.min(296, ly))) + '" text-anchor="middle" style="font-size:10px;opacity:.75">' + q[1] + '</text>';
       });
       // Föld: nappali (bal) és éjszakai (jobb) fél
       h += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="#1b3060"/><path d="M' + cx + ' ' + (cy - 16) + ' A16 16 0 0 0 ' + cx + ' ' + (cy + 16) + ' Z" fill="#4b93ff"/>';
-      h += '<text class="ur-lbl" x="' + cx + '" y="' + (cy + 32) + '" text-anchor="middle">Föld</text>';
+      h += '<text class="ur-lbl" x="' + cx + '" y="' + (cy + 32) + S.t('" text-anchor="middle">Föld</text>');
       // látóirány a Földről a Holdhoz
       h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + f1(mx) + '" y2="' + f1(my) + '" stroke="rgba(255,255,255,.35)" stroke-dasharray="2 3"/>';
       // Hold: a Nap felé eső (bal) fele világos
@@ -388,26 +388,26 @@
       // a Föld felől látható félgömb határa
       var ux = (cx - mx) / R, uy = (cy - my) / R, px = -uy, py = ux;
       h += '<line x1="' + f1(mx + px * 15) + '" y1="' + f1(my + py * 15) + '" x2="' + f1(mx - px * 15) + '" y2="' + f1(my - py * 15) + '" stroke="#4ade80" stroke-width="1.4"/>';
-      h += '<text class="ur-lbl" x="352" y="292" text-anchor="end" style="font-size:10px;fill:#4ade80">zöld vonal: eddig látunk rá a Holdra</text>';
-      h += '<path d="M330 40 A22 22 0 1 0 352 62" fill="none" stroke="rgba(255,255,255,.5)"/><path d="M352 62 l-6 -2 l4 -5z" fill="rgba(255,255,255,.5)"/><text class="ur-lbl" x="318" y="24" style="font-size:10px;opacity:.75">keringés</text>';
+      h += S.t('<text class="ur-lbl" x="352" y="292" text-anchor="end" style="font-size:10px;fill:#4ade80">zöld vonal: eddig látunk rá a Holdra</text>');
+      h += S.t('<path d="M330 40 A22 22 0 1 0 352 62" fill="none" stroke="rgba(255,255,255,.5)"/><path d="M352 62 l-6 -2 l4 -5z" fill="rgba(255,255,255,.5)"/><text class="ur-lbl" x="318" y="24" style="font-size:10px;opacity:.75">keringés</text>');
       el.querySelector('[data-o="top"]').innerHTML = h;
       var fr = illum(age), name = phaseName(age);
       var v = moonDisc(120, 135, 82, age) + '<text class="ur-lbl" x="120" y="250" text-anchor="middle" style="font-size:14px;font-weight:700">' + esc(name) + '</text>' +
-        '<text class="ur-lbl" x="120" y="270" text-anchor="middle">megvilágítva: ' + Math.round(fr * 100) + '%</text>' +
-        '<text class="ur-lbl" x="120" y="24" text-anchor="middle" style="opacity:.75">Így látod Magyarországról</text>';
+        S.t('<text class="ur-lbl" x="120" y="270" text-anchor="middle">megvilágítva: ') + Math.round(fr * 100) + '%</text>' +
+        S.t('<text class="ur-lbl" x="120" y="24" text-anchor="middle" style="opacity:.75">Így látod Magyarországról</text>');
       el.querySelector('[data-o="view"]').innerHTML = v;
       // kelés és delelés hozzávetőleg: újholdkor a Nappal együtt (kb. 6 és 12 óra), naponta kb. 50 perccel később
       var shift = age / SYN * 24, rise = (6 + shift) % 24, tr = (12 + shift) % 24;
       function hm(x) { var hh2 = Math.floor(x), mm = Math.round((x - hh2) * 60); if (mm === 60) { hh2 = (hh2 + 1) % 24; mm = 0; } return hh2 + ':' + (mm < 10 ? '0' : '') + mm; }
-      var tip = age < 1.5 || age > 28 ? 'Újholdkor a Hold a Nappal együtt jár az égen, ezért nem látszik. Ha ilyenkor pont a Nap elé kerül, **napfogyatkozás** van.' :
-        Math.abs(age - SYN / 2) < 1.2 ? 'Teliholdkor a Hold a Nappal szemben áll: napnyugtakor kel, éjfélkor delel. Ha a Föld árnyékába kerül, **holdfogyatkozás** van.' :
-        age < SYN / 2 ? 'Növő Hold: a jobb oldala világos, esténként látszik a nyugati-déli égen.' : 'Fogyó Hold: a bal oldala világos, éjjel kel, hajnalban és délelőtt látszik.';
-      el.querySelector('[data-o="r"]').innerHTML = res([['Fázis', esc(name)], ['Kel (kb.)', hm(rise)], ['Delel, délen áll (kb.)', hm(tr)], ['Következő telihold', age < SYN / 2 ? fmt(SYN / 2 - age, 1) + ' nap múlva' : fmt(SYN * 1.5 - age, 1) + ' nap múlva']]) +
-        '<p class="ur-note">' + S.inline(tip) + ' A kelési és delelési idő csak hozzávetőleges (évszaktól függően órákkal is eltérhet).</p>';
+      var tip = age < 1.5 || age > 28 ? S.t('Újholdkor a Hold a Nappal együtt jár az égen, ezért nem látszik. Ha ilyenkor pont a Nap elé kerül, **napfogyatkozás** van.') :
+        Math.abs(age - SYN / 2) < 1.2 ? S.t('Teliholdkor a Hold a Nappal szemben áll: napnyugtakor kel, éjfélkor delel. Ha a Föld árnyékába kerül, **holdfogyatkozás** van.') :
+        age < SYN / 2 ? S.t('Növő Hold: a jobb oldala világos, esténként látszik a nyugati-déli égen.') : S.t('Fogyó Hold: a bal oldala világos, éjjel kel, hajnalban és délelőtt látszik.');
+      el.querySelector('[data-o="r"]').innerHTML = res([[S.t('Fázis'), esc(name)], ['Kel (kb.)', hm(rise)], [S.t('Delel, délen áll (kb.)'), hm(tr)], [S.t('Következő telihold'), age < SYN / 2 ? fmt(SYN / 2 - age, 1) + S.t(' nap múlva') : fmt(SYN * 1.5 - age, 1) + S.t(' nap múlva')]]) +
+        '<p class="ur-note">' + S.inline(tip) + S.t(' A kelési és delelési idő csak hozzávetőleges (évszaktól függően órákkal is eltérhet).</p>');
     }
     inp.addEventListener('input', function () { age = parseFloat(inp.value); draw(); });
     var pb = el.querySelector('[data-a="play"]');
-    pb.addEventListener('click', function () { play = !play; pb.textContent = play ? '⏸ Megállítás' : '▶ Lejátszás'; });
+    pb.addEventListener('click', function () { play = !play; pb.textContent = play ? S.t('⏸ Megállítás') : S.t('▶ Lejátszás'); });
     el.querySelector('[data-a="ma"]').addEventListener('click', function () { age = moonAge(jdOf(Date.now())); draw(); });
     draw();
     loop(el, function (dt) { if (play) { age = (age + dt * 3) % SYN; draw(); } });
@@ -434,7 +434,7 @@
     ['Castor', 7.577, 31.89, 1.6, 'Gem'], ['Pollux', 7.755, 28.03, 1.15, 'Gem'], ['Alhena', 6.629, 16.40, 1.9, 'Gem'], ['Mebsuta', 6.732, 25.13, 3.0, 'Gem'],
     ['Tejat', 6.383, 22.51, 2.9, 'Gem'], ['Propus', 6.248, 22.51, 3.3, 'Gem'], ['Wasat', 7.335, 21.98, 3.5, 'Gem'],
     ['Procyon', 7.655, 5.22, 0.34, 'CMi'], ['Gomeisa', 7.453, 8.29, 2.9, 'CMi'],
-    ['Szíriusz', 6.752, -16.72, -1.46, 'CMa'], ['Mirzam', 6.378, -17.96, 2.0, 'CMa'], ['Wezen', 7.140, -26.39, 1.8, 'CMa'], ['Adhara', 6.977, -28.97, 1.5, 'CMa'],
+    [S.t('Szíriusz'), 6.752, -16.72, -1.46, 'CMa'], ['Mirzam', 6.378, -17.96, 2.0, 'CMa'], ['Wezen', 7.140, -26.39, 1.8, 'CMa'], ['Adhara', 6.977, -28.97, 1.5, 'CMa'],
     ['Aludra', 7.401, -29.30, 2.45, 'CMa'], ['Furud', 6.338, -30.06, 3.0, 'CMa'], ['ο2 CMa', 7.050, -23.83, 3.0, 'CMa'],
     ['Capella', 5.278, 46.00, 0.08, 'Aur'], ['Menkalinan', 5.992, 44.95, 1.9, 'Aur'], ['θ Aur', 5.995, 37.21, 2.6, 'Aur'], ['Hassaleh', 4.950, 33.17, 2.7, 'Aur'], ['ε Aur', 5.033, 43.82, 3.0, 'Aur'],
     ['Mirfak', 3.405, 49.86, 1.8, 'Per'], ['Algol', 3.136, 40.96, 2.1, 'Per'], ['δ Per', 3.715, 47.79, 3.0, 'Per'], ['ε Per', 3.964, 40.01, 2.9, 'Per'],
@@ -481,7 +481,7 @@
     ['ζ Tau', 'Aldebaran', 'θ Tau', 'γ Tau', 'δ Tau', 'ε Tau', 'Elnath'], ['γ Tau', 'λ Tau'],
     ['Castor', 'Mebsuta', 'Tejat', 'Propus'], ['Pollux', 'Wasat', 'Alhena'], ['Castor', 'Pollux'],
     ['Procyon', 'Gomeisa'],
-    ['Mirzam', 'Szíriusz', 'ο2 CMa', 'Wezen', 'Aludra'], ['Wezen', 'Adhara', 'Furud'],
+    ['Mirzam', S.t('Szíriusz'), 'ο2 CMa', 'Wezen', 'Aludra'], ['Wezen', 'Adhara', 'Furud'],
     ['Capella', 'Menkalinan', 'θ Aur', 'Elnath', 'Hassaleh', 'ε Aur', 'Capella'],
     ['η Per', 'γ Per', 'Mirfak', 'δ Per', 'ε Per', 'ζ Per'], ['Mirfak', 'Algol'],
     ['Alpheratz', 'Scheat', 'Markab', 'Algenib', 'Alpheratz'], ['Markab', 'Homam', 'Biham', 'Enif'], ['Scheat', 'Matar'], ['Alpheratz', 'δ And', 'Mirach', 'Almach'],
@@ -497,12 +497,12 @@
     ['Gienah Crv', 'Algorab', 'Kraz', 'Minkar', 'Gienah Crv'],
     ['Zubeneschamali', 'Zubenelgenubi'], ['Hamal', 'Sheratan'], ['Dabih', 'Deneb Algedi'], ['Sadalsuud', 'Sadalmelik']
   ];
-  var CONST = { UMa: 'Nagy Medve (Göncölszekér)', UMi: 'Kis Medve', Cas: 'Kassziopeia', Cep: 'Cepheus', Cyg: 'Hattyú', Lyr: 'Lant', Aql: 'Sas', Ori: 'Orion', Tau: 'Bika',
-    Gem: 'Ikrek', CMi: 'Kis Kutya', CMa: 'Nagy Kutya', Aur: 'Szekeres', Per: 'Perszeusz', And: 'Androméda', Peg: 'Pegazus', Leo: 'Oroszlán', Boo: 'Ökörhajcsár',
-    CrB: 'Északi Korona', Vir: 'Szűz', Sco: 'Skorpió', Sgr: 'Nyilas', Her: 'Herkules', Oph: 'Kígyótartó', Dra: 'Sárkány', Crv: 'Holló', Lib: 'Mérleg', Ari: 'Kos',
-    PsA: 'Déli Hal', Cet: 'Cet', Hya: 'Északi Vízikígyó', CVn: 'Vadászebek', Cap: 'Bak', Aqr: 'Vízöntő' };
-  var PLANETS = [['merkur', 'Merkúr', '#cfc6b8'], ['venusz', 'Vénusz', '#fff3c4'], ['mars', 'Mars', '#ff8a5c'], ['jupiter', 'Jupiter', '#ffe2b8'], ['szaturnusz', 'Szaturnusz', '#f1dc9a']];
-  var PLACES = [['bp', 'Budapest', 47.50, 19.04], ['deb', 'Debrecen', 47.53, 21.63], ['sze', 'Szeged', 46.25, 20.15], ['pec', 'Pécs', 46.07, 18.23], ['sop', 'Sopron', 47.68, 16.58]];
+  var CONST = { UMa: S.t('Nagy Medve (Göncölszekér)'), UMi: 'Kis Medve', Cas: 'Kassziopeia', Cep: 'Cepheus', Cyg: S.t('Hattyú'), Lyr: 'Lant', Aql: 'Sas', Ori: 'Orion', Tau: 'Bika',
+    Gem: 'Ikrek', CMi: 'Kis Kutya', CMa: 'Nagy Kutya', Aur: 'Szekeres', Per: 'Perszeusz', And: S.t('Androméda'), Peg: 'Pegazus', Leo: S.t('Oroszlán'), Boo: S.t('Ökörhajcsár'),
+    CrB: S.t('Északi Korona'), Vir: S.t('Szűz'), Sco: S.t('Skorpió'), Sgr: 'Nyilas', Her: 'Herkules', Oph: S.t('Kígyótartó'), Dra: S.t('Sárkány'), Crv: S.t('Holló'), Lib: S.t('Mérleg'), Ari: 'Kos',
+    PsA: S.t('Déli Hal'), Cet: 'Cet', Hya: S.t('Északi Vízikígyó'), CVn: S.t('Vadászebek'), Cap: 'Bak', Aqr: S.t('Vízöntő') };
+  var PLANETS = [['merkur', S.t('Merkúr'), '#cfc6b8'], ['venusz', S.t('Vénusz'), '#fff3c4'], ['mars', 'Mars', '#ff8a5c'], ['jupiter', 'Jupiter', '#ffe2b8'], ['szaturnusz', 'Szaturnusz', '#f1dc9a']];
+  var PLACES = [['bp', 'Budapest', 47.50, 19.04], ['deb', 'Debrecen', 47.53, 21.63], ['sze', 'Szeged', 46.25, 20.15], ['pec', S.t('Pécs'), 46.07, 18.23], ['sop', 'Sopron', 47.68, 16.58]];
   /* Magyar helyi idő → UTC: CET (UTC+1), nyári időszámítás (UTC+2) márc. utolsó vasárnapja 1:00 UTC és okt. utolsó vasárnapja 1:00 UTC között */
   function lastSunday(y, m) { var d = new Date(Date.UTC(y, m + 1, 0)); return d.getUTCDate() - d.getUTCDay(); }
   function huToUtcMs(y, mo, d, hh, mi) {
@@ -516,21 +516,21 @@
     return { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
   }
   function p2(n) { return (n < 10 ? '0' : '') + n; }
-  var DIRS = ['É', 'ÉÉK', 'ÉK', 'KÉK', 'K', 'KDK', 'DK', 'DDK', 'D', 'DDNy', 'DNy', 'NyDNy', 'Ny', 'NyÉNy', 'ÉNy', 'ÉÉNy'];
+  var DIRS = [S.t('É'), S.t('ÉÉK'), S.t('ÉK'), S.t('KÉK'), 'K', 'KDK', 'DK', 'DDK', 'D', 'DDNy', 'DNy', 'NyDNy', 'Ny', S.t('NyÉNy'), S.t('ÉNy'), S.t('ÉÉNy')];
   function dirName(az) { return DIRS[Math.round(norm360(az) / 22.5) % 16]; }
 
   S.addWidget('egbolt', function (el) {
     var n = huNowParts(), place = PLACES[0], showC = true, showS = true;
     el.classList.add('ur');
-    el.innerHTML = head('Égbolttérkép a magyar égre', 'Válaszd ki a dátumot, az órát (magyar idő szerint) és a helyet. A kör széle a **horizont**, a közepe a fejed fölötti pont (**zenit**). Tartsd a térképet a fejed fölé, az „É” jelet észak felé fordítva: így lesz a kelet bal oldalon.') +
+    el.innerHTML = head(S.t('Égbolttérkép a magyar égre'), S.t('Válaszd ki a dátumot, az órát (magyar idő szerint) és a helyet. A kör széle a **horizont**, a közepe a fejed fölötti pont (**zenit**). Tartsd a térképet a fejed fölé, az „É” jelet észak felé fordítva: így lesz a kelet bal oldalon.')) +
       '<div class="ur-ctrls ur-sky-ctrl">' +
-      '<label><small>Dátum</small><input type="date" data-k="date" value="' + n.y + '-' + p2(n.mo + 1) + '-' + p2(n.d) + '"></label>' +
-      '<label><small>Idő (magyar idő)</small><input type="time" data-k="time" value="' + p2(n.h) + ':' + p2(n.mi) + '"></label>' +
+      S.t('<label><small>Dátum</small><input type="date" data-k="date" value="') + n.y + '-' + p2(n.mo + 1) + '-' + p2(n.d) + '"></label>' +
+      S.t('<label><small>Idő (magyar idő)</small><input type="time" data-k="time" value="') + p2(n.h) + ':' + p2(n.mi) + '"></label>' +
       '<label><small>Hely</small><select data-k="hely">' + PLACES.map(function (p) { return '<option value="' + p[0] + '">' + esc(p[1]) + '</option>'; }).join('') + '</select></label>' +
-      '<div class="ur-btns"><button type="button" class="btn sm" data-a="most">Most</button><button type="button" class="btn sm" data-a="m1">−1 óra</button><button type="button" class="btn sm" data-a="p1">+1 óra</button><button type="button" class="btn sm" data-a="este">Ma 21:00</button></div>' +
-      '<label class="ur-chk"><input type="checkbox" data-k="cn" checked> csillagképnevek</label><label class="ur-chk"><input type="checkbox" data-k="sn" checked> csillagnevek</label>' +
+      S.t('<div class="ur-btns"><button type="button" class="btn sm" data-a="most">Most</button><button type="button" class="btn sm" data-a="m1">−1 óra</button><button type="button" class="btn sm" data-a="p1">+1 óra</button><button type="button" class="btn sm" data-a="este">Ma 21:00</button></div>') +
+      S.t('<label class="ur-chk"><input type="checkbox" data-k="cn" checked> csillagképnevek</label><label class="ur-chk"><input type="checkbox" data-k="sn" checked> csillagnevek</label>') +
       '</div>' +
-      '<div class="ur-split"><svg class="w-svg ur-space ur-sky" viewBox="0 0 520 520" role="img" aria-label="Égbolttérkép"></svg><div class="ur-side" data-o="list"></div></div>';
+      S.t('<div class="ur-split"><svg class="w-svg ur-space ur-sky" viewBox="0 0 520 520" role="img" aria-label="Égbolttérkép"></svg><div class="ur-side" data-o="list"></div></div>');
     var svg = el.querySelector('svg'), CX = 260, CY = 260, R = 226;
     var di = el.querySelector('[data-k="date"]'), ti = el.querySelector('[data-k="time"]');
     function hor(raDeg, dec, lst, lat) {
@@ -567,7 +567,7 @@
         var a = pos[s[0]]; if (a[0] < 0) return;
         var p = xy(a[0], a[1]), r = Math.max(0.9, 3.4 - 0.72 * s[3]);
         (cs[s[4]] = cs[s[4]] || []).push(p);
-        h += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + f1(r) + '" fill="#fff"><title>' + esc(s[0] + ' (' + (CONST[s[4]] || '') + '), fényesség: ' + fmt(s[3], 1) + ' magnitúdó, magasság: ' + Math.round(a[0]) + '°') + '</title></circle>';
+        h += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + f1(r) + '" fill="#fff"><title>' + esc(s[0] + ' (' + (CONST[s[4]] || '') + S.t('), fényesség: ') + fmt(s[3], 1) + S.t(' magnitúdó, magasság: ') + Math.round(a[0]) + '°') + '</title></circle>';
         if (showS && (s[3] < 1.6 || s[0] === 'Sarkcsillag' || s[0] === 'Fiastyúk')) h += '<text class="ur-lbl ur-star" x="' + f1(p[0] + 5) + '" y="' + f1(p[1] - 4) + '">' + esc(s[0]) + '</text>';
       });
       if (showC) Object.keys(cs).forEach(function (k) {
@@ -590,19 +590,19 @@
       if (mh[0] > 0) { var mp = xy(mh[0], mh[1]); h += '<g transform="translate(' + f1(mp[0] - 9) + ' ' + f1(mp[1] - 9) + ') scale(0.11)">' + moonDisc(82, 82, 80, age) + '</g><text class="ur-lbl ur-planet" x="' + f1(mp[0] + 11) + '" y="' + f1(mp[1] + 4) + '">Hold</text>'; }
       if (sh[0] > -1) { var sp = xy(Math.max(sh[0], 0), sh[1]); h += '<circle cx="' + f1(sp[0]) + '" cy="' + f1(sp[1]) + '" r="9" fill="#ffd23c"/><text class="ur-lbl ur-planet" x="' + f1(sp[0] + 12) + '" y="' + f1(sp[1] + 4) + '">Nap</text>'; }
       // égtájak
-      [['É', 0], ['K', 90], ['D', 180], ['Ny', 270]].forEach(function (d) {
+      [[S.t('É'), 0], ['K', 90], ['D', 180], ['Ny', 270]].forEach(function (d) {
         var p = xy(-90 * 16 / R, d[1]);
         h += '<text class="ur-lbl ur-dir" x="' + f1(p[0]) + '" y="' + f1(p[1] + 5) + '" text-anchor="middle">' + d[0] + '</text>';
       });
       h += '<text class="ur-lbl" x="' + CX + '" y="' + (CY + 3) + '" text-anchor="middle" style="font-size:9px;opacity:.45">+ zenit</text>';
       svg.innerHTML = h;
       // oldalsáv
-      var dayMsg = sh[0] > 0 ? '☀️ **Nappal van** – a Nap fénye miatt a csillagok most nem látszanak (a térkép mégis megmutatja, hol vannak).' :
-        sh[0] > -12 ? '🌆 **Szürkület** – csak a legfényesebb csillagok és bolygók látszanak.' : '🌌 **Sötét éjszaka** van.';
-      var lst2 = '<p class="ur-note">' + S.inline(dayMsg) + '</p><b>Bolygók és a Hold</b><ul class="ur-list">';
-      vis.forEach(function (v) { lst2 += '<li>' + (v[1][0] > 0 ? '✅ ' : '⬇️ ') + '<b>' + esc(v[0]) + '</b>: ' + (v[1][0] > 0 ? Math.round(v[1][0]) + '° magasan, ' + dirName(v[1][1]) + ' felé' : 'a horizont alatt') + '</li>'; });
-      lst2 += '<li>' + (mh[0] > 0 ? '✅ ' : '⬇️ ') + '<b>Hold</b> (' + esc(phaseName(age)) + ', ' + Math.round(illum(age) * 100) + '%): ' + (mh[0] > 0 ? Math.round(mh[0]) + '° magasan, ' + dirName(mh[1]) + ' felé' : 'a horizont alatt') + '</li></ul>';
-      lst2 += '<p class="ur-note">A Merkúr és a Vénusz mindig a Nap közelében jár: csak napnyugta után vagy napkelte előtt, alacsonyan keresd őket. A számítás kb. 1°-os pontosságú.</p>';
+      var dayMsg = sh[0] > 0 ? S.t('☀️ **Nappal van** – a Nap fénye miatt a csillagok most nem látszanak (a térkép mégis megmutatja, hol vannak).') :
+        sh[0] > -12 ? S.t('🌆 **Szürkület** – csak a legfényesebb csillagok és bolygók látszanak.') : S.t('🌌 **Sötét éjszaka** van.');
+      var lst2 = '<p class="ur-note">' + S.inline(dayMsg) + S.t('</p><b>Bolygók és a Hold</b><ul class="ur-list">');
+      vis.forEach(function (v) { lst2 += '<li>' + (v[1][0] > 0 ? '✅ ' : '⬇️ ') + '<b>' + esc(v[0]) + '</b>: ' + (v[1][0] > 0 ? Math.round(v[1][0]) + '° magasan, ' + dirName(v[1][1]) + S.t(' felé') : 'a horizont alatt') + '</li>'; });
+      lst2 += '<li>' + (mh[0] > 0 ? '✅ ' : '⬇️ ') + '<b>Hold</b> (' + esc(phaseName(age)) + ', ' + Math.round(illum(age) * 100) + '%): ' + (mh[0] > 0 ? Math.round(mh[0]) + '° magasan, ' + dirName(mh[1]) + S.t(' felé') : 'a horizont alatt') + '</li></ul>';
+      lst2 += S.t('<p class="ur-note">A Merkúr és a Vénusz mindig a Nap közelében jár: csak napnyugta után vagy napkelte előtt, alacsonyan keresd őket. A számítás kb. 1°-os pontosságú.</p>');
       el.querySelector('[data-o="list"]').innerHTML = lst2;
     }
     function shift(hrs) {

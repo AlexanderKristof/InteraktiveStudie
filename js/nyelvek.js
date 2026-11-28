@@ -189,8 +189,8 @@
   }
   S.pageNyelvek = function (main) {
     var st = streak(), d = daily()[today()] || 0;
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Nyelvek</span></nav>' +
-      '<section class="lang-hero"><h1>🗣️ Nyelvtanulás játékosan</h1><p class="lead">Rövid, 3–5 perces körök: szavak, mondatépítés, hallás utáni értés, párosítás. ' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>Nyelvek</span></nav>' +
+      '<section class="lang-hero"><h1>' + S.t('🗣️ Nyelvtanulás játékosan') + '</h1><p class="lead">Rövid, 3–5 perces körök: szavak, mondatépítés, hallás utáni értés, párosítás. ' +
       'Napi pár kör, és a sorozatod nő!</p>' + statsBar(st, d) + '</section>' +
       LANG_GROUPS.map(function (g) {
         var list = S.langCourses.filter(function (c) { return (LANG_GROUP_OF[c.id] || 'europa') === g[0]; });
@@ -198,9 +198,9 @@
         if (!list.length) return '';
         return '<h2 class="lang-group">' + g[1] + '</h2>' + (g[2] ? '<p class="muted" style="margin-top:-6px">' + g[2] + '</p>' : '') + '<div class="lang-grid">' + list.map(langCard).join('') + '</div>';
       }).join('') +
-      '<div class="card pad" style="margin-top:16px"><b>🎯 Napi cél:</b> <span class="row" style="display:inline-flex;gap:6px;flex-wrap:wrap">' +
+      '<div class="card pad" style="margin-top:16px"><b>' + S.t('🎯 Napi cél:') + '</b> <span class="row" style="display:inline-flex;gap:6px;flex-wrap:wrap">' +
       [10, 30, 50, 100].map(function (g) { return '<button type="button" class="chip' + (goal() === g ? ' on' : '') + '" data-goal="' + g + '">' + g + ' XP</button>'; }).join('') + '</span>' +
-      '<p class="muted" style="margin:8px 0 0">Egy kör kb. 10–15 XP. A kiejtést a böngésző felolvasója mondja ki; ha nincs hozzá hang telepítve, a hallgatós feladatok kimaradnak.</p></div>';
+      '<p class="muted" style="margin:8px 0 0">' + S.t('Egy kör kb. 10–15 XP. A kiejtést a böngésző felolvasója mondja ki; ha nincs hozzá hang telepítve, a hallgatós feladatok kimaradnak.') + '</p></div>';
     main.querySelectorAll('[data-goal]').forEach(function (b) {
       b.addEventListener('click', function () { S.store.set('nyelv.cel', +b.dataset.goal); S.pageNyelvek(main); });
     });
@@ -208,14 +208,14 @@
   };
   function statsBar(st, d) {
     var g = goal();
-    return '<div class="lang-stats"><span>🔥 <b>' + st + '</b> nap sorozat</span><span>⚡ ma <b>' + d + '</b> / ' + g + ' XP</span>' +
+    return '<div class="lang-stats"><span>🔥 <b>' + st + '</b> ' + S.t('nap sorozat') + '</span><span>' + S.t('⚡ ma') + ' <b>' + d + '</b> / ' + g + ' XP</span>' +
       '<span class="bar goal"><i style="width:' + Math.min(100, Math.round(d / g * 100)) + '%"></i></span></div>';
   }
 
   S.pageNyelv = function (main, id) {
     var c = S.langById(id); if (!c) return false;
     var p = prog(c), next = c.units.findIndex(function (u) { return (p.units[u.id] || 0) < MAXLV; });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/nyelvek">Nyelvek</a><span>›</span><span>' + esc(c.title) + '</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/nyelvek">Nyelvek</a><span>›</span><span>' + esc(c.title) + '</span></nav>' +
       '<section class="lang-hero"><h1>' + c.flag + ' ' + esc(c.title) + '</h1>' + (c.intro ? '<p class="lead">' + S.inline(c.intro) + '</p>' : '') +
       statsBar(streak(), daily()[today()] || 0) + '<p style="margin:8px 0 0">⭐ ' + (p.xp || 0) + ' XP ebben a nyelvben</p></section>' +
       '<div id="lang-voice"></div>' + reviewBar(c, p) +
@@ -224,7 +224,7 @@
         return '<li class="lp-node' + (lv >= MAXLV ? ' done' : lv ? ' started' : '') + (cur ? ' current' : '') + '" style="--off:' + [0, 40, 60, 40, 0, -40, -60, -40][i % 8] + 'px">' +
           '<button type="button" class="lp-btn" data-unit="' + i + '" aria-label="' + esc(u.title) + '"><span>' + (u.icon || '⭐') + '</span></button>' +
           '<div class="lp-info"><b>' + (i + 1) + '. ' + esc(u.title) + '</b><span class="crowns">' + [1, 2, 3].map(function (k) { return k <= lv ? '👑' : '◦'; }).join('') + '</span>' +
-          (cur ? '<span class="badge">Most ez jön</span>' : '') + '</div></li>';
+          (cur ? '<span class="badge">' + S.t('Most ez jön') + '</span>' : '') + '</div></li>';
       }).join('') + '</ol>' +
       '<div id="unit-pop"></div>';
     main.querySelectorAll('[data-unit]').forEach(function (b) {
@@ -249,8 +249,8 @@
     var nWeak = Object.keys(weak(c)).length, nDone = c.units.filter(function (u) { return (p.units[u.id] || 0) > 0; }).length;
     if (!nWeak && !nDone) return '';
     return '<div class="review-bar">' +
-      (nWeak ? '<button type="button" class="card review-btn" data-review="gyenge"><span class="ico">🧠</span><span><b>Gyengéim gyakorlása</b><small>' + nWeak + ' szó/mondat, amit eddig elrontottál</small></span></button>' : '') +
-      (nDone ? '<button type="button" class="card review-btn" data-review="vegyes"><span class="ico">🔀</span><span><b>Vegyes ismétlés</b><small>Kevert kör a már elkezdett ' + nDone + ' egységből</small></span></button>' : '') + '</div>';
+      (nWeak ? '<button type="button" class="card review-btn" data-review="gyenge"><span class="ico">🧠</span><span><b>' + S.t('Gyengéim gyakorlása') + '</b><small>' + nWeak + ' szó/mondat, amit eddig elrontottál</small></span></button>' : '') +
+      (nDone ? '<button type="button" class="card review-btn" data-review="vegyes"><span class="ico">🔀</span><span><b>' + S.t('Vegyes ismétlés') + '</b><small>Kevert kör a már elkezdett ' + nDone + ' egységből</small></span></button>' : '') + '</div>';
   }
 
   function unitPop(main, c, i) {
@@ -259,13 +259,13 @@
     box.innerHTML = '<div class="modal-back"><div class="modal card pad" role="dialog" aria-label="' + esc(u.title) + '">' +
       '<h2 style="margin-top:0">' + (u.icon || '⭐') + ' ' + esc(u.title) + '</h2>' +
       '<p class="muted">Szint: ' + lv + ' / ' + MAXLV + '. ' + (u.words || []).length + ' szó, ' + (u.sentences || []).length + ' mondat.</p>' +
-      (u.tip ? '<details class="lang-tip"><summary>💡 Nyelvtani tipp</summary>' + S.md(u.tip) + '</details>' : '') +
-      '<details class="lang-tip"><summary>📖 Szólista</summary><table class="gloss"><tbody>' + (u.words || []).map(function (w) {
+      (u.tip ? '<details class="lang-tip"><summary>' + S.t('💡 Nyelvtani tipp') + '</summary>' + S.md(u.tip) + '</details>' : '') +
+      '<details class="lang-tip"><summary>' + S.t('📖 Szólista') + '</summary><table class="gloss"><tbody>' + (u.words || []).map(function (w) {
         return '<tr><td><button type="button" class="linkish" data-say="' + esc(w[0]) + '">🔊</button> <b>' + shown(c, w) + '</b></td><td>' + esc(w[1]) + '</td></tr>';
       }).join('') + '</tbody></table></details>' +
       '<div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" data-go="' + Math.min(lv, MAXLV - 1) + '">' + (lv >= MAXLV ? '🔁 Gyakorlás' : lv ? '▶ Következő szint' : '▶ Kezdés') + '</button>' +
-      (lv > 0 ? '<button type="button" class="btn" data-go="0">Könnyű kör</button>' : '') +
-      '<button type="button" class="btn" data-close>Bezárás</button></div></div></div>';
+      (lv > 0 ? '<button type="button" class="btn" data-go="0">' + S.t('Könnyű kör') + '</button>' : '') +
+      '<button type="button" class="btn" data-close>' + S.t('Bezárás') + '</button></div></div></div>';
     box.querySelector('[data-close]').addEventListener('click', function () { box.innerHTML = ''; });
     box.querySelector('.modal-back').addEventListener('click', function (e) { if (e.target.classList.contains('modal-back')) box.innerHTML = ''; });
     box.querySelectorAll('[data-say]').forEach(function (b) { b.addEventListener('click', function () { say(c, b.dataset.say); }); });
@@ -276,7 +276,7 @@
   function runRound(main, c, ui, level, preset) {
     var u = preset ? { id: null, title: preset.title } : c.units[ui], items = preset ? preset.items : makeRound(c, ui, level), idx = 0, mistakes = [], good = 0, combo = 0, bestCombo = 0, retry = false;
     function shell(inner, foot) {
-      main.innerHTML = '<div class="lesson-run"><div class="lr-top"><button type="button" class="btn sm" id="lr-quit" aria-label="Kilépés">✕</button>' +
+      main.innerHTML = '<div class="lesson-run"><div class="lr-top"><button type="button" class="btn sm" id="lr-quit" aria-label="' + S.esc(S.t('Kilépés')) + '">✕</button>' +
         '<span class="bar lr-bar"><i style="width:' + Math.round(idx / (items.length + mistakes.length || 1) * 100) + '%"></i></span>' +
         (combo >= 3 ? '<span class="combo">🔥 ' + combo + '</span>' : '') + '</div><div class="lr-body">' + inner + '</div><div class="lr-foot" id="lr-foot">' + (foot || '') + '</div></div>';
       main.querySelector('#lr-quit').addEventListener('click', function () { if (confirm('Biztosan kilépsz? Ennek a körnek az eredménye elvész.')) location.hash = '#/nyelv/' + c.id; });
@@ -295,13 +295,13 @@
       foot.className = 'lr-foot ' + (ok ? 'ok' : 'bad');
       foot.innerHTML = '<div><b>' + (ok ? ['Szuper!', 'Ügyes!', 'Pontosan!', 'Így van!'][Math.floor(Math.random() * 4)] : 'Nem egészen.') + '</b>' +
         (correctHtml ? '<div>' + (ok ? '' : 'Helyesen: ') + correctHtml + '</div>' : '') + (extra ? '<div class="muted">' + extra + '</div>' : '') + '</div>' +
-        '<button type="button" class="btn primary" id="lr-next">Tovább →</button>';
+        '<button type="button" class="btn primary" id="lr-next">' + S.t('Tovább →') + '</button>';
       var nb = foot.querySelector('#lr-next'); nb.focus();
       nb.addEventListener('click', function () { idx++; next(); });
     }
     function checkBtn(fn) {
       var foot = main.querySelector('#lr-foot');
-      foot.innerHTML = '<span></span><button type="button" class="btn primary" id="lr-check" disabled>Ellenőrzés</button>';
+      foot.innerHTML = '<span></span><button type="button" class="btn primary" id="lr-check" disabled>' + S.t('Ellenőrzés') + '</button>';
       var b = foot.querySelector('#lr-check'); b.addEventListener('click', fn); return b;
     }
     function optsHtml(list, label) {
@@ -320,7 +320,7 @@
 
     function show(x) {
       if (x.k === 'intro') {
-        shell('<p class="lr-kind">✨ Új szó</p><div class="lr-new"><button type="button" class="speak" id="sp">🔊</button><b>' + shown(c, x.w) + '</b><span>= ' + esc(x.w[1]) + '</span></div>' +
+        shell('<p class="lr-kind">' + S.t('✨ Új szó') + '</p><div class="lr-new"><button type="button" class="speak" id="sp">🔊</button><b>' + shown(c, x.w) + '</b><span>= ' + esc(x.w[1]) + '</span></div>' +
           '<p class="lr-q">Mit jelent: <b>' + shown(c, x.w) + '</b>?</p>' + optsHtml(x.opts, function (o) { return esc(o[1]); }));
         main.querySelector('#sp').addEventListener('click', function () { say(c, x.w[0]); }); say(c, x.w[0]);
         bindOpts(function (p) { lock(); feedback(x.opts[p] === x.w, esc(x.w[0]) + ' = ' + esc(x.w[1])); });
@@ -332,7 +332,7 @@
         var spb = main.querySelector('#sp'); if (spb) { spb.addEventListener('click', function () { say(c, x.w[0]); }); say(c, x.w[0]); }
         bindOpts(function (p) { lock(); var ok = x.opts[p] === x.w; if (rev) say(c, x.w[0]); feedback(ok, shown(c, x.w) + ' = ' + esc(x.w[1])); });
       } else if (x.k === 'listen') {
-        shell('<p class="lr-kind">🎧 Mit hallasz?</p><p class="lr-q"><button type="button" class="speak big" id="sp">🔊</button> <button type="button" class="speak sm" id="sps" title="Lassan">🐢</button></p>' +
+        shell('<p class="lr-kind">' + S.t('🎧 Mit hallasz?') + '</p><p class="lr-q"><button type="button" class="speak big" id="sp">🔊</button> <button type="button" class="speak sm" id="sps" title="Lassan">🐢</button></p>' +
           optsHtml(x.opts, function (o) { return shown(c, o); }));
         main.querySelector('#sp').addEventListener('click', function () { say(c, x.w[0]); });
         main.querySelector('#sps').addEventListener('click', function () { say(c, x.w[0], true); });
@@ -351,9 +351,9 @@
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !btn.disabled) btn.click(); });
       } else if (x.k === 'pairs') {
         var left = S.shuffle(x.list.slice()), right = S.shuffle(x.list.slice()), sel = null, done = 0, miss = 0;
-        shell('<p class="lr-kind">🔗 Párosítsd!</p><div class="lr-pairs"><div>' + left.map(function (w, i) { return '<button type="button" class="lr-opt" data-l="' + i + '">' + shown(c, w) + '</button>'; }).join('') + '</div><div>' +
+        shell('<p class="lr-kind">' + S.t('🔗 Párosítsd!') + '</p><div class="lr-pairs"><div>' + left.map(function (w, i) { return '<button type="button" class="lr-opt" data-l="' + i + '">' + shown(c, w) + '</button>'; }).join('') + '</div><div>' +
           right.map(function (w, i) { return '<button type="button" class="lr-opt" data-r="' + i + '">' + esc(w[1]) + '</button>'; }).join('') + '</div></div>');
-        main.querySelector('#lr-foot').innerHTML = '<span class="muted">Koppints egy szóra, majd a jelentésére.</span><span></span>';
+        main.querySelector('#lr-foot').innerHTML = '<span class="muted">' + S.t('Koppints egy szóra, majd a jelentésére.') + '</span><span></span>';
         main.querySelectorAll('.lr-pairs .lr-opt').forEach(function (b) {
           b.addEventListener('click', function () {
             if (b.classList.contains('matched')) return;
@@ -409,12 +409,12 @@
       if (S.logActivity) S.logActivity('lang', c.id);
       var st = streak(), g = goal(), dx = dd[today()];
       main.innerHTML = '<div class="lesson-run lr-done"><div class="lr-body" style="text-align:center">' +
-        '<div class="big-emoji">' + (acc >= 90 ? '🏆' : acc >= 70 ? '🎉' : '💪') + '</div><h1>Kör teljesítve!</h1>' +
-        '<div class="lr-score"><div><b>+' + xp + '</b><small>XP</small></div><div><b>' + acc + '%</b><small>pontosság</small></div><div><b>🔥 ' + st + '</b><small>nap sorozat</small></div></div>' +
-        (u.id && p.units[u.id] > before ? '<p>👑 Új szint: <b>' + esc(u.title) + '</b> ' + p.units[u.id] + ' / ' + MAXLV + '</p>' : '') +
+        '<div class="big-emoji">' + (acc >= 90 ? '🏆' : acc >= 70 ? '🎉' : '💪') + '</div><h1>' + S.t('Kör teljesítve!') + '</h1>' +
+        '<div class="lr-score"><div><b>+' + xp + '</b><small>XP</small></div><div><b>' + acc + '%</b><small>' + S.t('pontosság') + '</small></div><div><b>🔥 ' + st + '</b><small>' + S.t('nap sorozat') + '</small></div></div>' +
+        (u.id && p.units[u.id] > before ? '<p>' + S.t('👑 Új szint:') + ' <b>' + esc(u.title) + '</b> ' + p.units[u.id] + ' / ' + MAXLV + '</p>' : '') +
         '<p class="muted">' + (dx >= g ? '🎯 Megvan a mai cél (' + dx + ' / ' + g + ' XP)! Holnap is gyere!' : 'Mai cél: ' + dx + ' / ' + g + ' XP – még ' + (g - dx) + ' XP.') + '</p>' +
-        '<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#/nyelv/' + c.id + '">Tovább az ösvényen →</a>' +
-        '<button type="button" class="btn" id="again">🔁 Még egy kör</button></div></div></div>';
+        '<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#/nyelv/' + c.id + '">' + S.t('Tovább az ösvényen →') + '</a>' +
+        '<button type="button" class="btn" id="again">' + S.t('🔁 Még egy kör') + '</button></div></div></div>';
       main.querySelector('#again').addEventListener('click', function () {
         if (preset) { var it = reviewRound(c, preset.title === 'Gyengéim gyakorlása' ? 'gyenge' : 'vegyes'); if (it.length < 3) { location.hash = '#/nyelv/' + c.id; return; } runRound(main, c, -1, 0, { items: it, title: preset.title }); }
         else runRound(main, c, ui, Math.min(p.units[u.id] || 0, MAXLV - 1));

@@ -17,18 +17,20 @@
     if (document.getElementById('mnav')) return;
     var extra = EXTRA.filter(function (e) { return (S.routes && S.routes[e[0]]) || e[0] === 'setup'; }).map(function (e) { return ['#/' + e[0], e[1], e[2]]; });
     var nav = document.createElement('nav');
-    nav.id = 'mnav'; nav.className = 'mnav'; nav.setAttribute('aria-label', 'Alsó menü');
-    nav.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" data-m="' + t[3] + '"><span>' + t[1] + '</span><small>' + t[2] + '</small></a>'; }).join('') +
-      '<button type="button" id="mnav-more" aria-expanded="false"><span>☰</span><small>Menü</small></button>';
+    var T = S.t || function (x) { return x; };
+    nav.id = 'mnav'; nav.className = 'mnav'; nav.setAttribute('aria-label', T('Alsó menü'));
+    nav.innerHTML = TABS.map(function (t) { return '<a href="' + t[0] + '" data-m="' + t[3] + '"><span>' + t[1] + '</span><small>' + T(t[2]) + '</small></a>'; }).join('') +
+      '<button type="button" id="mnav-more" aria-expanded="false"><span>☰</span><small>' + T('Menü') + '</small></button>';
     var sheet = document.createElement('div');
     sheet.id = 'msheet'; sheet.className = 'msheet'; sheet.hidden = true;
-    sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-label="Menü"><div class="msheet-h"><b>Minden oldal</b><button type="button" class="btn sm" id="msheet-x">✕</button></div><div class="msheet-g">' +
-      MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + m[2] + '</small></a>'; }).join('') + '</div></div>';
+    sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-label="' + S.esc(T('Menü')) + '"><div class="msheet-h"><b>' + T('Minden oldal') + '</b><button type="button" class="btn sm" id="msheet-x" aria-label="' + S.esc(T('Bezárás')) + '">✕</button></div>' +
+      (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-g">' +
+      MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }).join('') + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
     var more = nav.querySelector('#mnav-more');
     function close() { sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); }
     more.addEventListener('click', function () { sheet.hidden = !sheet.hidden; more.setAttribute('aria-expanded', String(!sheet.hidden)); });
-    sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('a') || e.target.id === 'msheet-x') close(); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet || (e.target.closest('a') && !e.target.closest('.i18n-online')) || e.target.id === 'msheet-x') close(); });
     window.addEventListener('hashchange', function () { close(); mark(); });
     mark();
   }

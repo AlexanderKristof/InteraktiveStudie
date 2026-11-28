@@ -11,48 +11,48 @@
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
-  var TIERS = { k: { ico: '🧒', name: 'Kicsi (6–10 év)', short: 'Kicsi' }, i: { ico: '🎒', name: 'Iskolás', short: 'Iskolás' }, f: { ico: '🧑', name: 'Felnőtt', short: 'Felnőtt' } };
+  var TIERS = { k: { ico: '🧒', name: S.t('Kicsi (6–10 év)'), short: S.t('Kicsi') }, i: { ico: '🎒', name: S.t('Iskolás'), short: S.t('Iskolás') }, f: { ico: '🧑', name: S.t('Felnőtt'), short: S.t('Felnőtt') } };
   var AVA = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐢', '🦉'];
   var COL = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#4d7c0f'];
   /* Kategóriák → tantárgyak korosztályonként; 'fz' = képes füzetek azonosítói. */
   var CATS = [
-    { id: 'matek', ico: '🔢', name: 'Matek', i: ['mat-alap'], f: ['matematika', 'mat-alap'] },
-    { id: 'termeszet', ico: '🌿', name: 'Természet és tudomány', i: ['termeszet', 'bio-alap', 'fiz-alap', 'kem-alap'], fz: ['emberi-test', 'allatok', 'dinoszauruszok', 'idojaras'], f: ['biologia', 'fizika', 'kemia', 'klima', 'felfedezo'] },
-    { id: 'foldrajz', ico: '🌍', name: 'Földrajz', i: ['foldrajz'], fz: ['oceanok'], f: ['foldrajz'] },
-    { id: 'tortenelem', ico: '🏰', name: 'Történelem', i: ['tori-alap'], fz: ['lovagok-varak'], f: ['tortenelem', 'allampolgari'] },
-    { id: 'nyelv', ico: '📖', name: 'Nyelv és irodalom', i: ['magyar', 'angol'], f: ['magyar', 'angol'] },
-    { id: 'muveszet', ico: '🎨', name: 'Művészet és zene', i: ['enek-zene', 'vizualis'], f: ['enek-zene', 'vizualis'] },
-    { id: 'ur', ico: '🚀', name: 'Űr és csillagok', i: ['csillagaszat'], fz: ['ur-bolygok'], f: ['csillagaszat'] },
-    { id: 'technika', ico: '💡', name: 'Technika és találmányok', i: ['informatika'], fz: ['feltalalasok'], f: ['informatika', 'mi', 'digitalis', 'napelem', 'elektromos-auto'] },
-    { id: 'elet', ico: '🏠', name: 'Mindennapi élet', i: ['haztartas'], f: ['haztartas', 'felnott-elet', 'penz-mindennap', 'tulelotudas', 'pszichologia', 'kritikus'] },
+    { id: 'matek', ico: '🔢', name: S.t('Matek'), i: ['mat-alap'], f: ['matematika', 'mat-alap'] },
+    { id: 'termeszet', ico: '🌿', name: S.t('Természet és tudomány'), i: ['termeszet', 'bio-alap', 'fiz-alap', 'kem-alap'], fz: ['emberi-test', 'allatok', 'dinoszauruszok', 'idojaras'], f: ['biologia', 'fizika', 'kemia', 'klima', 'felfedezo'] },
+    { id: 'foldrajz', ico: '🌍', name: S.t('Földrajz'), i: ['foldrajz'], fz: ['oceanok'], f: ['foldrajz'] },
+    { id: 'tortenelem', ico: '🏰', name: S.t('Történelem'), i: ['tori-alap'], fz: ['lovagok-varak'], f: ['tortenelem', 'allampolgari'] },
+    { id: 'nyelv', ico: '📖', name: S.t('Nyelv és irodalom'), i: ['magyar', 'angol'], f: ['magyar', 'angol'] },
+    { id: 'muveszet', ico: '🎨', name: S.t('Művészet és zene'), i: ['enek-zene', 'vizualis'], f: ['enek-zene', 'vizualis'] },
+    { id: 'ur', ico: '🚀', name: S.t('Űr és csillagok'), i: ['csillagaszat'], fz: ['ur-bolygok'], f: ['csillagaszat'] },
+    { id: 'technika', ico: '💡', name: S.t('Technika és találmányok'), i: ['informatika'], fz: ['feltalalasok'], f: ['informatika', 'mi', 'digitalis', 'napelem', 'elektromos-auto'] },
+    { id: 'elet', ico: '🏠', name: S.t('Mindennapi élet'), i: ['haztartas'], f: ['haztartas', 'felnott-elet', 'penz-mindennap', 'tulelotudas', 'pszichologia', 'kritikus'] },
     { id: 'sport', ico: '⚽', name: 'Sport', i: ['sport'], f: ['sport'] }
   ];
   /* Kicsiknek: rövid, egyértelmű, 3 válaszos kérdések (az első válasz a helyes; játék közben keverjük). */
   var KIDS = {
-    matek: [['Mennyi 2 + 3?', '5', '4', '6'], ['Mennyi 10 − 4?', '6', '5', '7'], ['Hány lába van 2 kutyának összesen?', '8', '4', '6'], ['Melyik szám nagyobb: 17 vagy 71?', '71', '17', 'Egyformák'], ['Hány oldala van egy háromszögnek?', '3', '4', '5'],
-      ['Mennyi 5 + 5?', '10', '55', '9'], ['Hány perc egy óra?', '60', '100', '30'], ['Hány nap van egy héten?', '7', '5', '10'], ['Mennyi 3 × 2?', '6', '5', '9'], ['Melyik szám jön a 19 után?', '20', '18', '21']],
-    termeszet: [['Melyik évszakban hullanak le a fák levelei?', 'Ősszel', 'Tavasszal', 'Nyáron'], ['Mivé lesz a víz, ha nagyon hideg lesz (fagy)?', 'Jéggé', 'Gőzzé', 'Homokká'], ['Mi kell a növényeknek a növekedéshez?', 'Fény és víz', 'Csak sötétség', 'Csak kő'],
-      ['Melyik testrészünkkel látunk?', 'A szemünkkel', 'A fülünkkel', 'Az orrunkkal'], ['Melyik állat tojik tojást?', 'A tyúk', 'A tehén', 'A kutya'], ['Mi a hernyóból lesz?', 'Lepke', 'Béka', 'Csiga'],
-      ['Mi a neve a béka kicsinyének?', 'Ebihal', 'Kiscsikó', 'Csibe'], ['Melyik állat él a vízben, és kopoltyúval lélegzik?', 'A hal', 'A cica', 'A ló'], ['Melyik a legnagyobb ma élő állat?', 'A kék bálna', 'Az elefánt', 'A zsiráf'], ['Hány lába van egy póknak?', '8', '6', '4'],
-      ['Mit eszik a panda leginkább?', 'Bambuszt', 'Halat', 'Csokit'], ['Melyik állat tud repülni?', 'A denevér', 'A pingvin', 'A strucc']],
-    foldrajz: [['Mi Magyarország fővárosa?', 'Budapest', 'Debrecen', 'Szeged'], ['Melyik a legnagyobb tó Magyarországon?', 'A Balaton', 'A Velencei-tó', 'A Tisza-tó'], ['Melyik folyó folyik át Budapesten?', 'A Duna', 'A Tisza', 'A Rába'],
-      ['Milyen színű a térképen általában a víz?', 'Kék', 'Piros', 'Fekete'], ['Melyik égtáj felől kel fel a Nap?', 'Kelet felől', 'Nyugat felől', 'Észak felől'], ['Hol élnek a jegesmedvék?', 'Az Északi-sark környékén', 'A sivatagban', 'Az esőerdőben'],
-      ['Mi van a sivatagban nagyon sok?', 'Homok', 'Jég', 'Hó'], ['Milyen ízű a tenger vize?', 'Sós', 'Édes', 'Savanyú']],
-    tortenelem: [['Kik laktak régen a várakban?', 'Királyok, várurak és katonák', 'Űrhajósok', 'Dinoszauruszok'], ['Mit viseltek a lovagok a csatában, hogy védjék magukat?', 'Páncélt', 'Fürdőruhát', 'Pizsamát'], ['Mivel közlekedtek az emberek az autó feltalálása előtt?', 'Lovaskocsival', 'Repülővel', 'Metróval'],
-      ['Mi a magyar zászló három színe?', 'Piros, fehér, zöld', 'Kék, sárga, piros', 'Fekete, piros, sárga'], ['Hová festettek állatokat az ősemberek?', 'A barlangok falára', 'Felhőkarcolókra', 'Telefonokra'], ['Melyik ünnepen emlékezünk az 1848-as forradalomra?', 'Március 15-én', 'Karácsonykor', 'Húsvétkor']],
-    nyelv: [['Melyik betűvel kezdődik az „alma” szó?', 'A', 'L', 'M'], ['Mi a „kutya” szó többes száma?', 'Kutyák', 'Kutyás', 'Kutyus'], ['Melyik szó rímel a „ház” szóra?', 'Száz', 'Kert', 'Fa'], ['Hány betűből áll a „cica” szó?', '4', '3', '5'],
-      ['Mi a „nagy” szó ellentéte?', 'Kicsi', 'Magas', 'Széles'], ['Ki szokott a mesékben a „hétfejű sárkánnyal” megküzdeni?', 'A legkisebb királyfi', 'A postás', 'A szakács'], ['Hogy mondják angolul, hogy „kutya”?', 'Dog', 'Cat', 'House'], ['Hogy mondják angolul az „egy” számot?', 'One', 'Two', 'Three']],
-    muveszet: [['Milyen színt kapunk, ha a kéket és a sárgát összekeverjük?', 'Zöldet', 'Pirosat', 'Lilát'], ['Melyik hangszeren játszanak billentyűkkel?', 'Zongorán', 'Dobon', 'Furulyán'], ['Hány húrja van egy hegedűnek?', '4', '1', '10'],
-      ['Milyen színt kapunk, ha a pirosat és a fehéret összekeverjük?', 'Rózsaszínt', 'Feketét', 'Kéket'], ['Mivel ütik a dobot?', 'Dobverővel', 'Vonóval', 'Ecsettel'], ['Milyen színű a szivárvány legfelső (külső) csíkja?', 'Piros', 'Lila', 'Zöld']],
-    ur: [['Melyik bolygón élünk?', 'A Földön', 'A Marson', 'A Jupiteren'], ['Mi a Nap?', 'Egy csillag', 'Egy bolygó', 'Egy hold'], ['Mi kering a Föld körül, és éjjel gyakran látjuk az égen?', 'A Hold', 'A Mars', 'A Nap'],
-      ['Mit visel az űrhajós az űrsétán?', 'Űrruhát', 'Esőkabátot', 'Fürdőköpenyt'], ['Melyik bolygónak vannak gyönyörű, jól látható gyűrűi?', 'A Szaturnusznak', 'A Földnek', 'A Merkúrnak'], ['Melyik bolygót hívják „vörös bolygónak”?', 'A Marsot', 'A Vénuszt', 'A Neptunuszt'],
-      ['Mivel jutnak fel az űrhajósok az űrbe?', 'Rakétával', 'Léggömbbel', 'Biciklivel']],
-    technika: [['Mi kell egy zseblámpa működéséhez?', 'Elem', 'Víz', 'Homok'], ['Mivel beszélhetünk valakivel, aki messze van?', 'Telefonnal', 'Vonalzóval', 'Kanállal'], ['Mire való a hűtőszekrény?', 'Hidegen tartja az ételt', 'Megfőzi az ételt', 'Kimossa a ruhát'],
-      ['Mi forgatja a szélmalom lapátjait?', 'A szél', 'A hó', 'A Hold'], ['Melyik jármű megy síneken?', 'A vonat', 'A kerékpár', 'A hajó'], ['Mire való a mágnes?', 'Magához vonzza a vasat', 'Világít a sötétben', 'Meleget ad']],
-    elet: [['Milyen színnél szabad átmenni a gyalogos átkelőn?', 'Zöldnél', 'Pirosnál', 'Bármikor'], ['Hányszor kell naponta fogat mosni?', 'Legalább kétszer', 'Hetente egyszer', 'Soha'], ['Mit kell tenni evés előtt?', 'Kezet mosni', 'Futni egy kört', 'Aludni'],
-      ['Melyik telefonszámon kérhetünk segítséget vészhelyzetben Magyarországon?', '112', '555', '000'], ['Melyik egészségesebb uzsonna?', 'Alma', 'Cukorka', 'Chips'], ['Mit tegyél fel biciklizés előtt a fejed védelmére?', 'Bukósisakot', 'Sapkát', 'Napszemüveget']],
-    sport: [['Hány játékos van egy focicsapatban a pályán (a kapussal együtt)?', '11', '5', '20'], ['Melyik sportban használnak ütőt és labdát háló fölött?', 'Teniszben', 'Úszásban', 'Futásban'], ['Hol rendezik az úszóversenyeket?', 'Medencében', 'Jégpályán', 'Homokban'],
-      ['Mivel csúsznak a síelők a havon?', 'Sílécen', 'Görkorcsolyán', 'Biciklin'], ['Hány karikából áll az olimpiai jelkép?', '5', '3', '7'], ['Melyik sportban kell kosárba dobni a labdát?', 'Kosárlabdában', 'Vízilabdában', 'Röplabdában']]
+    matek: [[S.t('Mennyi 2 + 3?'), '5', '4', '6'], [S.t('Mennyi 10 − 4?'), '6', '5', '7'], [S.t('Hány lába van 2 kutyának összesen?'), '8', '4', '6'], [S.t('Melyik szám nagyobb: 17 vagy 71?'), '71', '17', S.t('Egyformák')], [S.t('Hány oldala van egy háromszögnek?'), '3', '4', '5'],
+      [S.t('Mennyi 5 + 5?'), '10', '55', '9'], [S.t('Hány perc egy óra?'), '60', '100', '30'], [S.t('Hány nap van egy héten?'), '7', '5', '10'], [S.t('Mennyi 3 × 2?'), '6', '5', '9'], [S.t('Melyik szám jön a 19 után?'), '20', '18', '21']],
+    termeszet: [[S.t('Melyik évszakban hullanak le a fák levelei?'), S.t('Ősszel'), 'Tavasszal', S.t('Nyáron')], [S.t('Mivé lesz a víz, ha nagyon hideg lesz (fagy)?'), S.t('Jéggé'), S.t('Gőzzé'), S.t('Homokká')], [S.t('Mi kell a növényeknek a növekedéshez?'), S.t('Fény és víz'), S.t('Csak sötétség'), S.t('Csak kő')],
+      [S.t('Melyik testrészünkkel látunk?'), S.t('A szemünkkel'), S.t('A fülünkkel'), 'Az orrunkkal'], [S.t('Melyik állat tojik tojást?'), S.t('A tyúk'), S.t('A tehén'), 'A kutya'], [S.t('Mi a hernyóból lesz?'), 'Lepke', S.t('Béka'), 'Csiga'],
+      [S.t('Mi a neve a béka kicsinyének?'), 'Ebihal', S.t('Kiscsikó'), 'Csibe'], [S.t('Melyik állat él a vízben, és kopoltyúval lélegzik?'), 'A hal', 'A cica', S.t('A ló')], [S.t('Melyik a legnagyobb ma élő állat?'), S.t('A kék bálna'), S.t('Az elefánt'), S.t('A zsiráf')], [S.t('Hány lába van egy póknak?'), '8', '6', '4'],
+      [S.t('Mit eszik a panda leginkább?'), 'Bambuszt', 'Halat', 'Csokit'], [S.t('Melyik állat tud repülni?'), S.t('A denevér'), 'A pingvin', 'A strucc']],
+    foldrajz: [[S.t('Mi Magyarország fővárosa?'), 'Budapest', 'Debrecen', 'Szeged'], [S.t('Melyik a legnagyobb tó Magyarországon?'), 'A Balaton', S.t('A Velencei-tó'), S.t('A Tisza-tó')], [S.t('Melyik folyó folyik át Budapesten?'), S.t('A Duna'), 'A Tisza', S.t('A Rába')],
+      [S.t('Milyen színű a térképen általában a víz?'), S.t('Kék'), S.t('Piros'), S.t('Fekete')], [S.t('Melyik égtáj felől kel fel a Nap?'), S.t('Kelet felől'), S.t('Nyugat felől'), S.t('Észak felől')], [S.t('Hol élnek a jegesmedvék?'), S.t('Az Északi-sark környékén'), S.t('A sivatagban'), S.t('Az esőerdőben')],
+      [S.t('Mi van a sivatagban nagyon sok?'), 'Homok', S.t('Jég'), S.t('Hó')], [S.t('Milyen ízű a tenger vize?'), S.t('Sós'), S.t('Édes'), S.t('Savanyú')]],
+    tortenelem: [[S.t('Kik laktak régen a várakban?'), S.t('Királyok, várurak és katonák'), S.t('Űrhajósok'), 'Dinoszauruszok'], [S.t('Mit viseltek a lovagok a csatában, hogy védjék magukat?'), S.t('Páncélt'), S.t('Fürdőruhát'), S.t('Pizsamát')], [S.t('Mivel közlekedtek az emberek az autó feltalálása előtt?'), 'Lovaskocsival', S.t('Repülővel'), S.t('Metróval')],
+      [S.t('Mi a magyar zászló három színe?'), S.t('Piros, fehér, zöld'), S.t('Kék, sárga, piros'), S.t('Fekete, piros, sárga')], [S.t('Hová festettek állatokat az ősemberek?'), S.t('A barlangok falára'), S.t('Felhőkarcolókra'), 'Telefonokra'], [S.t('Melyik ünnepen emlékezünk az 1848-as forradalomra?'), S.t('Március 15-én'), S.t('Karácsonykor'), S.t('Húsvétkor')]],
+    nyelv: [[S.t('Melyik betűvel kezdődik az „alma” szó?'), 'A', 'L', 'M'], [S.t('Mi a „kutya” szó többes száma?'), S.t('Kutyák'), S.t('Kutyás'), 'Kutyus'], [S.t('Melyik szó rímel a „ház” szóra?'), S.t('Száz'), 'Kert', 'Fa'], [S.t('Hány betűből áll a „cica” szó?'), '4', '3', '5'],
+      [S.t('Mi a „nagy” szó ellentéte?'), S.t('Kicsi'), S.t('Magas'), S.t('Széles')], [S.t('Ki szokott a mesékben a „hétfejű sárkánnyal” megküzdeni?'), S.t('A legkisebb királyfi'), S.t('A postás'), S.t('A szakács')], [S.t('Hogy mondják angolul, hogy „kutya”?'), 'Dog', 'Cat', 'House'], [S.t('Hogy mondják angolul az „egy” számot?'), 'One', 'Two', 'Three']],
+    muveszet: [[S.t('Milyen színt kapunk, ha a kéket és a sárgát összekeverjük?'), S.t('Zöldet'), S.t('Pirosat'), S.t('Lilát')], [S.t('Melyik hangszeren játszanak billentyűkkel?'), S.t('Zongorán'), 'Dobon', S.t('Furulyán')], [S.t('Hány húrja van egy hegedűnek?'), '4', '1', '10'],
+      [S.t('Milyen színt kapunk, ha a pirosat és a fehéret összekeverjük?'), S.t('Rózsaszínt'), S.t('Feketét'), S.t('Kéket')], [S.t('Mivel ütik a dobot?'), S.t('Dobverővel'), S.t('Vonóval'), 'Ecsettel'], [S.t('Milyen színű a szivárvány legfelső (külső) csíkja?'), S.t('Piros'), S.t('Lila'), S.t('Zöld')]],
+    ur: [[S.t('Melyik bolygón élünk?'), S.t('A Földön'), S.t('A Marson'), S.t('A Jupiteren')], [S.t('Mi a Nap?'), S.t('Egy csillag'), S.t('Egy bolygó'), 'Egy hold'], [S.t('Mi kering a Föld körül, és éjjel gyakran látjuk az égen?'), 'A Hold', 'A Mars', S.t('A Nap')],
+      [S.t('Mit visel az űrhajós az űrsétán?'), S.t('Űrruhát'), S.t('Esőkabátot'), S.t('Fürdőköpenyt')], [S.t('Melyik bolygónak vannak gyönyörű, jól látható gyűrűi?'), 'A Szaturnusznak', S.t('A Földnek'), S.t('A Merkúrnak')], [S.t('Melyik bolygót hívják „vörös bolygónak”?'), 'A Marsot', S.t('A Vénuszt'), 'A Neptunuszt'],
+      [S.t('Mivel jutnak fel az űrhajósok az űrbe?'), S.t('Rakétával'), S.t('Léggömbbel'), 'Biciklivel']],
+    technika: [[S.t('Mi kell egy zseblámpa működéséhez?'), S.t('Elem'), S.t('Víz'), 'Homok'], [S.t('Mivel beszélhetünk valakivel, aki messze van?'), S.t('Telefonnal'), S.t('Vonalzóval'), S.t('Kanállal')], [S.t('Mire való a hűtőszekrény?'), S.t('Hidegen tartja az ételt'), S.t('Megfőzi az ételt'), S.t('Kimossa a ruhát')],
+      [S.t('Mi forgatja a szélmalom lapátjait?'), S.t('A szél'), S.t('A hó'), 'A Hold'], [S.t('Melyik jármű megy síneken?'), 'A vonat', S.t('A kerékpár'), S.t('A hajó')], [S.t('Mire való a mágnes?'), S.t('Magához vonzza a vasat'), S.t('Világít a sötétben'), 'Meleget ad']],
+    elet: [[S.t('Milyen színnél szabad átmenni a gyalogos átkelőn?'), S.t('Zöldnél'), S.t('Pirosnál'), S.t('Bármikor')], [S.t('Hányszor kell naponta fogat mosni?'), S.t('Legalább kétszer'), S.t('Hetente egyszer'), S.t('Soha')], [S.t('Mit kell tenni evés előtt?'), S.t('Kezet mosni'), S.t('Futni egy kört'), 'Aludni'],
+      [S.t('Melyik telefonszámon kérhetünk segítséget vészhelyzetben Magyarországon?'), '112', '555', '000'], [S.t('Melyik egészségesebb uzsonna?'), 'Alma', 'Cukorka', 'Chips'], [S.t('Mit tegyél fel biciklizés előtt a fejed védelmére?'), S.t('Bukósisakot'), S.t('Sapkát'), S.t('Napszemüveget')]],
+    sport: [[S.t('Hány játékos van egy focicsapatban a pályán (a kapussal együtt)?'), '11', '5', '20'], [S.t('Melyik sportban használnak ütőt és labdát háló fölött?'), 'Teniszben', S.t('Úszásban'), S.t('Futásban')], [S.t('Hol rendezik az úszóversenyeket?'), S.t('Medencében'), S.t('Jégpályán'), 'Homokban'],
+      [S.t('Mivel csúsznak a síelők a havon?'), S.t('Sílécen'), S.t('Görkorcsolyán'), 'Biciklin'], [S.t('Hány karikából áll az olimpiai jelkép?'), '5', '3', '7'], [S.t('Melyik sportban kell kosárba dobni a labdát?'), S.t('Kosárlabdában'), S.t('Vízilabdában'), S.t('Röplabdában')]]
   };
   var BAD_Q = /(ábr|képen|kép alapján|fenti|alábbi|lenti|táblázat|a leckében|a szövegben|grafikon|\[\[|melyik állítás|melyik igaz|melyik hamis|NEM igaz|nem igaz|helytelen)/i;
   /* számolós, évhez kötött vagy „kb.” kérdések: családi játékban vitára adnak okot */
@@ -101,8 +101,8 @@
     try {
       if (!window.speechSynthesis) return false;
       speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text); u.lang = 'hu-HU'; u.rate = 0.95;
-      var v = speechSynthesis.getVoices().filter(function (x) { return /^hu/i.test(x.lang); })[0]; if (v) u.voice = v;
+      var u = new SpeechSynthesisUtterance(text); u.lang = S.speechLang || 'hu-HU'; u.rate = 0.95;
+      var v = speechSynthesis.getVoices().filter(function (x) { return (S.lang === 'en' ? /^en/i : /^hu/i).test(x.lang); })[0]; if (v) u.voice = v;
       speechSynthesis.speak(u); return true;
     } catch (e) { return false; }
   }
@@ -110,32 +110,32 @@
 
   /* ---------- beállítás ---------- */
   function defaults() {
-    return { players: [{ n: 'Anya', t: 'f' }, { n: 'Peti', t: 'i' }, { n: 'Lili', t: 'k' }], cats: CATS.map(function (c) { return c.id; }), rounds: 5, time: 0, jok: true, read: true };
+    return { players: [{ n: S.t('Anya'), t: 'f' }, { n: 'Peti', t: 'i' }, { n: 'Lili', t: 'k' }], cats: CATS.map(function (c) { return c.id; }), rounds: 5, time: 0, jok: true, read: true };
   }
   function setup(main) {
     var st = S.store.get('kvizest.beall', null) || defaults();
     var saved = S.store.get('kvizest.jatek', null);
     function paint() {
-      main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Családi kvízest</span></nav>' +
-        '<section class="learn-hero kq-hero"><h1>🎉 Családi kvízest</h1><p class="lead">Egy képernyő, 2–8 játékos vagy csapat. Mindenki a saját korának megfelelő kérdést kap – így a nagymama, az anya és a hatéves is egyenlő eséllyel indul! Tedd ki a tévére, és jöhet a verseny.</p></section>' +
-        (saved && !saved.over ? '<div class="note tip kq-resume"><b>▶ Van egy félbehagyott játék</b> (' + saved.pl.length + ' játékos, ' + (saved.r + 1) + '. kör).<div class="row" style="margin-top:8px"><button type="button" class="btn primary" id="kq-cont">Folytatás</button><button type="button" class="btn" id="kq-drop">Új játék</button></div></div>' : '') +
-        '<div class="kq-setup"><section class="card pad"><h2>👪 Játékosok (' + st.players.length + ')</h2><div class="kq-plist">' + st.players.map(function (p, i) {
-          return '<div class="kq-prow" style="--kc:' + COL[i] + '"><span class="kq-ava">' + AVA[i] + '</span><input class="kq-pn" data-i="' + i + '" maxlength="18" value="' + esc(p.n) + '" aria-label="' + (i + 1) + '. játékos neve">' +
-            '<div class="kq-tiers" role="group" aria-label="Korosztály">' + Object.keys(TIERS).map(function (t) { return '<button type="button" class="kq-tier' + (p.t === t ? ' on' : '') + '" data-i="' + i + '" data-t="' + t + '" aria-pressed="' + (p.t === t) + '" title="' + TIERS[t].name + '">' + TIERS[t].ico + '<span> ' + TIERS[t].short + '</span></button>'; }).join('') + '</div>' +
-            (st.players.length > 2 ? '<button type="button" class="kq-del" data-i="' + i + '" aria-label="Játékos törlése">✕</button>' : '') + '</div>';
+      main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Családi kvízest</span></nav>') +
+        S.t('<section class="learn-hero kq-hero"><h1>🎉 Családi kvízest</h1><p class="lead">Egy képernyő, 2–8 játékos vagy csapat. Mindenki a saját korának megfelelő kérdést kap – így a nagymama, az anya és a hatéves is egyenlő eséllyel indul! Tedd ki a tévére, és jöhet a verseny.</p></section>') +
+        (saved && !saved.over ? S.t('<div class="note tip kq-resume"><b>▶ Van egy félbehagyott játék</b> (') + saved.pl.length + S.t(' játékos, ') + (saved.r + 1) + S.t('. kör).<div class="row" style="margin-top:8px"><button type="button" class="btn primary" id="kq-cont">Folytatás</button><button type="button" class="btn" id="kq-drop">Új játék</button></div></div>') : '') +
+        S.t('<div class="kq-setup"><section class="card pad"><h2>👪 Játékosok (') + st.players.length + ')</h2><div class="kq-plist">' + st.players.map(function (p, i) {
+          return '<div class="kq-prow" style="--kc:' + COL[i] + '"><span class="kq-ava">' + AVA[i] + '</span><input class="kq-pn" data-i="' + i + '" maxlength="18" value="' + esc(p.n) + '" aria-label="' + (i + 1) + S.t('. játékos neve">') +
+            S.t('<div class="kq-tiers" role="group" aria-label="Korosztály">') + Object.keys(TIERS).map(function (t) { return '<button type="button" class="kq-tier' + (p.t === t ? ' on' : '') + '" data-i="' + i + '" data-t="' + t + '" aria-pressed="' + (p.t === t) + '" title="' + TIERS[t].name + '">' + TIERS[t].ico + '<span> ' + TIERS[t].short + '</span></button>'; }).join('') + '</div>' +
+            (st.players.length > 2 ? '<button type="button" class="kq-del" data-i="' + i + S.t('" aria-label="Játékos törlése">✕</button>') : '') + '</div>';
         }).join('') + '</div>' +
-        (st.players.length < 8 ? '<button type="button" class="btn" id="kq-add">➕ Játékos vagy csapat hozzáadása</button>' : '<p class="muted">Legfeljebb 8 játékos lehet.</p>') +
-        '<p class="muted kq-small">🧒 Kicsi: 6–10 éveseknek, egyszerű kérdések, felolvasással · 🎒 Iskolás: általános iskolai tananyag · 🧑 Felnőtt: középiskolai és felnőtt tudás.</p></section>' +
-        '<section class="card pad"><h2>🗂️ Témák</h2><div class="kq-cats">' + CATS.map(function (c) {
+        (st.players.length < 8 ? S.t('<button type="button" class="btn" id="kq-add">➕ Játékos vagy csapat hozzáadása</button>') : S.t('<p class="muted">Legfeljebb 8 játékos lehet.</p>')) +
+        S.t('<p class="muted kq-small">🧒 Kicsi: 6–10 éveseknek, egyszerű kérdések, felolvasással · 🎒 Iskolás: általános iskolai tananyag · 🧑 Felnőtt: középiskolai és felnőtt tudás.</p></section>') +
+        S.t('<section class="card pad"><h2>🗂️ Témák</h2><div class="kq-cats">') + CATS.map(function (c) {
           return '<button type="button" class="kq-cat' + (st.cats.indexOf(c.id) >= 0 ? ' on' : '') + '" data-c="' + c.id + '" aria-pressed="' + (st.cats.indexOf(c.id) >= 0) + '">' + c.ico + ' ' + esc(c.name) + '</button>'; }).join('') + '</div>' +
-        '<p class="row"><button type="button" class="btn sm" id="kq-all">Mind</button><button type="button" class="btn sm" id="kq-none">Egyik sem</button></p>' +
-        '<h2>⚙️ Beállítások</h2><div class="kq-opts">' +
-        '<label class="kq-f"><span>Körök száma</span><select id="kq-r">' + [3, 5, 8, 10].map(function (n) { return '<option value="' + n + '"' + (n === st.rounds ? ' selected' : '') + '>' + n + ' kör (mindenki ' + n + ' kérdést kap)</option>'; }).join('') + '</select></label>' +
-        '<label class="kq-f"><span>Időlimit</span><select id="kq-t">' + [[0, 'Nincs időlimit'], [20, '20 másodperc'], [30, '30 másodperc'], [45, '45 másodperc']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.time ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-        '<label class="kq-chk"><input type="checkbox" id="kq-j"' + (st.jok ? ' checked' : '') + '> 🃏 Jokerek (fejenként 1 felezés és 1 „kérdezd meg a családot”)</label>' +
-        '<label class="kq-chk"><input type="checkbox" id="kq-read"' + (st.read ? ' checked' : '') + '> 🔊 A kicsiknek felolvassa a kérdést</label></div>' +
-        '<p class="muted kq-small">A kicsik időlimitje dupla. Pontok: helyes válasz 500 pont, plusz ' + 'gyorsasági vagy sorozatbónusz (legfeljebb +500).</p>' +
-        '<p><button type="button" class="btn primary kq-go" id="kq-start">🎉 Indulhat a kvízest!</button></p><p id="kq-err" class="kq-err" role="alert"></p></section></div>';
+        S.t('<p class="row"><button type="button" class="btn sm" id="kq-all">Mind</button><button type="button" class="btn sm" id="kq-none">Egyik sem</button></p>') +
+        S.t('<h2>⚙️ Beállítások</h2><div class="kq-opts">') +
+        S.t('<label class="kq-f"><span>Körök száma</span><select id="kq-r">') + [3, 5, 8, 10].map(function (n) { return '<option value="' + n + '"' + (n === st.rounds ? ' selected' : '') + '>' + n + S.t(' kör (mindenki ') + n + S.t(' kérdést kap)</option>'); }).join('') + '</select></label>' +
+        S.t('<label class="kq-f"><span>Időlimit</span><select id="kq-t">') + [[0, S.t('Nincs időlimit')], [20, S.t('20 másodperc')], [30, S.t('30 másodperc')], [45, S.t('45 másodperc')]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.time ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<label class="kq-chk"><input type="checkbox" id="kq-j"' + (st.jok ? ' checked' : '') + S.t('> 🃏 Jokerek (fejenként 1 felezés és 1 „kérdezd meg a családot”)</label>') +
+        '<label class="kq-chk"><input type="checkbox" id="kq-read"' + (st.read ? ' checked' : '') + S.t('> 🔊 A kicsiknek felolvassa a kérdést</label></div>') +
+        S.t('<p class="muted kq-small">A kicsik időlimitje dupla. Pontok: helyes válasz 500 pont, plusz ') + S.t('gyorsasági vagy sorozatbónusz (legfeljebb +500).</p>') +
+        S.t('<p><button type="button" class="btn primary kq-go" id="kq-start">🎉 Indulhat a kvízest!</button></p><p id="kq-err" class="kq-err" role="alert"></p></section></div>');
       bind();
     }
     function readInputs() { main.querySelectorAll('.kq-pn').forEach(function (inp) { st.players[+inp.dataset.i].n = inp.value; }); }
@@ -143,7 +143,7 @@
       main.querySelectorAll('.kq-tier').forEach(function (b) { b.addEventListener('click', function () { readInputs(); st.players[+b.dataset.i].t = b.dataset.t; save(); paint(); }); });
       main.querySelectorAll('.kq-del').forEach(function (b) { b.addEventListener('click', function () { readInputs(); st.players.splice(+b.dataset.i, 1); save(); paint(); }); });
       main.querySelectorAll('.kq-pn').forEach(function (inp) { inp.addEventListener('change', function () { readInputs(); save(); }); });
-      var add = main.querySelector('#kq-add'); if (add) add.addEventListener('click', function () { readInputs(); st.players.push({ n: (st.players.length + 1) + '. játékos', t: 'i' }); save(); paint(); var l = main.querySelectorAll('.kq-pn'); l[l.length - 1].select(); });
+      var add = main.querySelector('#kq-add'); if (add) add.addEventListener('click', function () { readInputs(); st.players.push({ n: (st.players.length + 1) + S.t('. játékos'), t: 'i' }); save(); paint(); var l = main.querySelectorAll('.kq-pn'); l[l.length - 1].select(); });
       main.querySelectorAll('.kq-cat').forEach(function (b) { b.addEventListener('click', function () { readInputs(); var i = st.cats.indexOf(b.dataset.c); if (i >= 0) st.cats.splice(i, 1); else st.cats.push(b.dataset.c); save(); paint(); }); });
       main.querySelector('#kq-all').addEventListener('click', function () { readInputs(); st.cats = CATS.map(function (c) { return c.id; }); save(); paint(); });
       main.querySelector('#kq-none').addEventListener('click', function () { readInputs(); st.cats = []; save(); paint(); });
@@ -153,8 +153,8 @@
       main.querySelector('#kq-start').addEventListener('click', function () {
         readInputs(); opts(); save();
         var err = main.querySelector('#kq-err');
-        if (!st.cats.length) { err.textContent = 'Válassz legalább egy témát!'; return; }
-        var pl = st.players.map(function (p, i) { return { n: (p.n || '').trim() || (i + 1) + '. játékos', t: p.t, i: i, s: 0, c: 0, a: 0, st: 0, j: st.jok ? { half: 1, fam: 1 } : {} }; });
+        if (!st.cats.length) { err.textContent = S.t('Válassz legalább egy témát!'); return; }
+        var pl = st.players.map(function (p, i) { return { n: (p.n || '').trim() || (i + 1) + S.t('. játékos'), t: p.t, i: i, s: 0, c: 0, a: 0, st: 0, j: st.jok ? { half: 1, fam: 1 } : {} }; });
         play(main, { pl: pl, cats: st.cats.slice(), rounds: st.rounds, time: st.time, read: st.read, r: 0, p: 0, used: {}, phase: 'ready', at: Date.now() });
       });
     }
@@ -187,12 +187,12 @@
     }
     function shell(inner) {
       var fs = document.fullscreenElement || document.webkitFullscreenElement;
-      main.innerHTML = '<div class="kq-stage" id="kq-stage"><div class="kq-top"><span class="kq-round">' + (G.over ? '🏁 Vége' : (G.r + 1) + '. kör / ' + G.rounds) + '</span>' +
-        '<span class="kq-tbtns"><button type="button" class="btn sm" id="kq-fs">' + (fs ? '🗗 Kilépés a teljes képernyőből' : '⛶ Teljes képernyő') + '</button><button type="button" class="btn sm" id="kq-quit">✕ Kilépés</button></span></div>' +
+      main.innerHTML = '<div class="kq-stage" id="kq-stage"><div class="kq-top"><span class="kq-round">' + (G.over ? S.t('🏁 Vége') : (G.r + 1) + S.t('. kör / ') + G.rounds) + '</span>' +
+        '<span class="kq-tbtns"><button type="button" class="btn sm" id="kq-fs">' + (fs ? S.t('🗗 Kilépés a teljes képernyőből') : S.t('⛶ Teljes képernyő')) + S.t('</button><button type="button" class="btn sm" id="kq-quit">✕ Kilépés</button></span></div>') +
         board() + '<div class="kq-body">' + inner + '</div></div>';
       try { window.scrollTo(0, 0); } catch (e) { /* */ }
       main.querySelector('#kq-fs').addEventListener('click', toggleFs);
-      main.querySelector('#kq-quit').addEventListener('click', function () { if (!G.over && !confirm('Kilépsz? A játék elmentve marad, később folytathatod.')) return; stop(); exitFs(); location.hash = '#/kvizest'; S.routes.kvizest.page(main, [], {}); });
+      main.querySelector('#kq-quit').addEventListener('click', function () { if (!G.over && !confirm(S.t('Kilépsz? A játék elmentve marad, később folytathatod.'))) return; stop(); exitFs(); location.hash = '#/kvizest'; S.routes.kvizest.page(main, [], {}); });
     }
     function toggleFs() {
       var el = document.documentElement;
@@ -204,8 +204,8 @@
     function ready() {
       stop(); G.phase = 'ready'; persist();
       var p = G.pl[G.p];
-      shell('<div class="kq-ready" style="--kc:' + COL[p.i] + '"><div class="kq-bigava">' + AVA[p.i] + '</div><p class="kq-next">Következik:</p><h2 class="kq-pname">' + esc(p.n) + '</h2><p class="kq-tierlab">' + TIERS[p.t].ico + ' ' + TIERS[p.t].name + '</p>' +
-        '<button type="button" class="btn primary kq-huge" id="kq-go">' + (p.t === 'k' ? '🙋 Itt vagyok, jöhet a kérdés!' : '▶ Mutasd a kérdést') + '</button></div>');
+      shell('<div class="kq-ready" style="--kc:' + COL[p.i] + '"><div class="kq-bigava">' + AVA[p.i] + S.t('</div><p class="kq-next">Következik:</p><h2 class="kq-pname">') + esc(p.n) + '</h2><p class="kq-tierlab">' + TIERS[p.t].ico + ' ' + TIERS[p.t].name + '</p>' +
+        '<button type="button" class="btn primary kq-huge" id="kq-go">' + (p.t === 'k' ? S.t('🙋 Itt vagyok, jöhet a kérdés!') : S.t('▶ Mutasd a kérdést')) + '</button></div>');
       main.querySelector('#kq-go').addEventListener('click', ask);
       main.querySelector('#kq-go').focus();
     }
@@ -219,13 +219,13 @@
         var c = CATS.filter(function (x) { return x.id === cur.cat; })[0];
         shell('<div class="kq-q' + (p.t === 'k' ? ' kid' : '') + '" style="--kc:' + COL[p.i] + '"><div class="kq-qhead"><span class="kq-who">' + AVA[p.i] + ' ' + esc(p.n) + '</span>' + (c ? '<span class="kq-catlab">' + c.ico + ' ' + esc(c.name) + '</span>' : '') + '</div>' +
           (L ? '<div class="kq-timer" aria-hidden="true"><i id="kq-bar" style="width:' + (left / L * 100) + '%"></i></div><p class="kq-sec" id="kq-sec">⏱ ' + Math.ceil(left) + ' mp</p>' : '') +
-          '<h2 class="kq-qt">' + S.inline(cur.q) + '</h2>' + (cur.fam ? '<p class="kq-famnote">👪 A család most súghat! Beszéljétek meg – de a választ ' + esc(p.n) + ' adja meg.</p>' : '') +
+          '<h2 class="kq-qt">' + S.inline(cur.q) + '</h2>' + (cur.fam ? S.t('<p class="kq-famnote">👪 A család most súghat! Beszéljétek meg – de a választ ') + esc(p.n) + S.t(' adja meg.</p>') : '') +
           '<div class="kq-opts n' + cur.o.length + '">' + cur.o.map(function (o, k) {
             return '<button type="button" class="kq-opt" data-k="' + k + '"' + (cur.hid.indexOf(k) >= 0 ? ' disabled aria-hidden="true" style="visibility:hidden"' : '') + '><span class="kq-let">' + 'ABCD'[k] + '</span><span>' + S.inline(o.t) + '</span></button>';
           }).join('') + '</div>' +
-          '<div class="kq-jokers"><button type="button" class="btn" id="kq-say">🔊 Felolvasás</button>' +
-          (p.j.half ? '<button type="button" class="btn" id="kq-half">✂️ Felezés</button>' : '') +
-          (p.j.fam ? '<button type="button" class="btn" id="kq-fam">👪 Kérdezd meg a családot</button>' : '') + '</div></div>');
+          S.t('<div class="kq-jokers"><button type="button" class="btn" id="kq-say">🔊 Felolvasás</button>') +
+          (p.j.half ? S.t('<button type="button" class="btn" id="kq-half">✂️ Felezés</button>') : '') +
+          (p.j.fam ? S.t('<button type="button" class="btn" id="kq-fam">👪 Kérdezd meg a családot</button>') : '') + '</div></div>');
         main.querySelectorAll('.kq-opt').forEach(function (b) { b.addEventListener('click', function () { answer(+b.dataset.k); }); });
         main.querySelector('#kq-say').addEventListener('click', read);
         var h = main.querySelector('#kq-half'); if (h) h.addEventListener('click', function () {
@@ -268,13 +268,13 @@
       var kid = p.t === 'k';
       shell('<div class="kq-res ' + (L.ok ? 'ok' : 'bad') + '" style="--kc:' + COL[p.i] + '">' +
         '<div class="kq-resbig">' + (L.ok ? (kid ? '🌟' : '✅') : L.k < 0 ? '⏰' : (kid ? '🤗' : '❌')) + '</div>' +
-        '<h2>' + (L.ok ? (kid ? 'Ügyes vagy, ' + esc(p.n) + '!' : 'Helyes, ' + esc(p.n) + '!') : L.k < 0 ? 'Lejárt az idő!' : (kid ? 'Majdnem! Legközelebb sikerül!' : 'Sajnos nem talált.')) + '</h2>' +
-        (L.ok ? '<p class="kq-pts">+' + fmt(L.pts) + ' pont</p>' : '') +
-        '<p class="kq-right">A helyes válasz: <b>' + S.inline(right.t) + '</b></p>' + (cur.ex ? '<p class="kq-ex">' + S.inline(plain(cur.ex)) + '</p>' : '') +
-        '<button type="button" class="btn primary kq-huge" id="kq-next">' + (isLast() ? '🏁 Eredményhirdetés' : 'Tovább ▶') + '</button></div>');
+        '<h2>' + (L.ok ? (kid ? S.t('Ügyes vagy, ') + esc(p.n) + '!' : S.t('Helyes, ') + esc(p.n) + '!') : L.k < 0 ? S.t('Lejárt az idő!') : (kid ? S.t('Majdnem! Legközelebb sikerül!') : S.t('Sajnos nem talált.'))) + '</h2>' +
+        (L.ok ? '<p class="kq-pts">+' + fmt(L.pts) + S.t(' pont</p>') : '') +
+        S.t('<p class="kq-right">A helyes válasz: <b>') + S.inline(right.t) + '</b></p>' + (cur.ex ? '<p class="kq-ex">' + S.inline(plain(cur.ex)) + '</p>' : '') +
+        '<button type="button" class="btn primary kq-huge" id="kq-next">' + (isLast() ? S.t('🏁 Eredményhirdetés') : S.t('Tovább ▶')) + '</button></div>');
       main.querySelector('#kq-next').addEventListener('click', next);
       main.querySelector('#kq-next').focus();
-      if (kid && G.read) speak(L.ok ? 'Ügyes vagy!' : 'A helyes válasz: ' + plain(right.t));
+      if (kid && G.read) speak(L.ok ? S.t('Ügyes vagy!') : S.t('A helyes válasz: ') + plain(right.t));
     }
     function isLast() { return G.r === G.rounds - 1 && G.p === G.pl.length - 1; }
     function next() {
@@ -289,12 +289,12 @@
       var places = []; order.forEach(function (p, i) { places[i] = i && p.s === order[i - 1].s ? places[i - 1] : i + 1; });
       var pod = [1, 0, 2].filter(function (i) { return order[i]; }).map(function (i) {
         var p = order[i], pl = places[i];
-        return '<div class="kq-pod p' + pl + '" style="--kc:' + COL[p.i] + '"><div class="kq-podava">' + AVA[p.i] + '</div><b>' + esc(p.n) + '</b><span>' + fmt(p.s) + ' pont</span><div class="kq-step">' + ['🥇', '🥈', '🥉'][pl - 1] + '<br>' + pl + '.</div></div>';
+        return '<div class="kq-pod p' + pl + '" style="--kc:' + COL[p.i] + '"><div class="kq-podava">' + AVA[p.i] + '</div><b>' + esc(p.n) + '</b><span>' + fmt(p.s) + S.t(' pont</span><div class="kq-step">') + ['🥇', '🥈', '🥉'][pl - 1] + '<br>' + pl + '.</div></div>';
       }).join('');
-      shell('<div class="kq-end"><h2>🎉 Eredményhirdetés</h2><div class="kq-podium">' + pod + '</div>' +
-        '<table class="kq-table"><thead><tr><th>#</th><th>Játékos</th><th>Korosztály</th><th>Helyes</th><th>Pont</th></tr></thead><tbody>' + order.map(function (p, i) {
+      shell(S.t('<div class="kq-end"><h2>🎉 Eredményhirdetés</h2><div class="kq-podium">') + pod + '</div>' +
+        S.t('<table class="kq-table"><thead><tr><th>#</th><th>Játékos</th><th>Korosztály</th><th>Helyes</th><th>Pont</th></tr></thead><tbody>') + order.map(function (p, i) {
           return '<tr><td>' + places[i] + '.</td><td>' + AVA[p.i] + ' ' + esc(p.n) + '</td><td>' + TIERS[p.t].ico + ' ' + TIERS[p.t].short + '</td><td>' + p.c + ' / ' + p.a + '</td><td><b>' + fmt(p.s) + '</b></td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="row kq-endbtns"><button type="button" class="btn primary" id="kq-cert">🖨️ Oklevelek nyomtatása</button><button type="button" class="btn" id="kq-again">🔁 Visszavágó (ugyanezekkel)</button><button type="button" class="btn" id="kq-new">⚙️ Új beállítás</button></p></div>');
+        S.t('<p class="row kq-endbtns"><button type="button" class="btn primary" id="kq-cert">🖨️ Oklevelek nyomtatása</button><button type="button" class="btn" id="kq-again">🔁 Visszavágó (ugyanezekkel)</button><button type="button" class="btn" id="kq-new">⚙️ Új beállítás</button></p></div>'));
       main.querySelector('#kq-cert').addEventListener('click', function () { certs(order, places); });
       main.querySelector('#kq-again').addEventListener('click', function () {
         var jk = (S.store.get('kvizest.beall', {}) || {}).jok;
@@ -305,27 +305,27 @@
       if (!G.ce) {
         G.ce = true; persist();
         var c = 0, a = 0; G.pl.forEach(function (p) { c += p.c; a += p.a; });
-        if (S.classEvent && a > 0) S.classEvent({ type: 'kvizest', gid: 'kvizest', tid: 'csaladi-kvizest', sn: '🎉 Családi kvízest', tn: 'Családi kvízest (' + G.pl.length + ' játékos)', score: order[0].s, correct: c, total: a,
-          label: '🎉 Családi kvízest – győztes: ' + order[0].n + ' (' + fmt(order[0].s) + ' pont)', href: '#/kvizest' });
+        if (S.classEvent && a > 0) S.classEvent({ type: 'kvizest', gid: 'kvizest', tid: 'csaladi-kvizest', sn: S.t('🎉 Családi kvízest'), tn: S.t('Családi kvízest (') + G.pl.length + S.t(' játékos)'), score: order[0].s, correct: c, total: a,
+          label: S.t('🎉 Családi kvízest – győztes: ') + order[0].n + ' (' + fmt(order[0].s) + S.t(' pont)'), href: '#/kvizest' });
       }
     }
     function certs(order, places) {
-      var d = new Date(), m = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+      var d = new Date(), m = [S.t('január'), S.t('február'), S.t('március'), S.t('április'), S.t('május'), S.t('június'), S.t('július'), 'augusztus', 'szeptember', S.t('október'), 'november', 'december'];
       var ds = d.getFullYear() + '. ' + m[d.getMonth()] + ' ' + d.getDate() + '.';
       var body = order.map(function (p, i) {
         var pl = places[i];
-        return '<div class="cert"><div class="in"><div class="ico">' + (pl <= 3 ? ['🥇', '🥈', '🥉'][pl - 1] : '🎉') + '</div><h1>OKLEVÉL</h1><p class="sub">A családi kvízesten</p><p class="nm">' + esc(p.n) + '</p>' +
-          '<p class="sub">' + (pl === 1 ? 'az <b>1. helyezést</b> érte el – gratulálunk a győzelemhez!' : 'a(z) <b>' + pl + '. helyezést</b> érte el.') + '</p>' +
-          '<p class="pts">' + fmt(p.s) + ' pont · ' + p.c + ' helyes válasz ' + p.a + ' kérdésből</p><div class="sig"><span>' + ds + '<br><small>dátum</small></span><span>&nbsp;<br><small>játékvezető</small></span></div></div></div>';
+        return '<div class="cert"><div class="in"><div class="ico">' + (pl <= 3 ? ['🥇', '🥈', '🥉'][pl - 1] : '🎉') + S.t('</div><h1>OKLEVÉL</h1><p class="sub">A családi kvízesten</p><p class="nm">') + esc(p.n) + '</p>' +
+          '<p class="sub">' + (pl === 1 ? S.t('az <b>1. helyezést</b> érte el – gratulálunk a győzelemhez!') : 'a(z) <b>' + pl + S.t('. helyezést</b> érte el.')) + '</p>' +
+          '<p class="pts">' + fmt(p.s) + S.t(' pont · ') + p.c + S.t(' helyes válasz ') + p.a + S.t(' kérdésből</p><div class="sig"><span>') + ds + S.t('<br><small>dátum</small></span><span>&nbsp;<br><small>játékvezető</small></span></div></div></div>');
       }).join('');
-      var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Oklevelek – Családi kvízest</title><style>' +
+      var html = S.t('<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Oklevelek – Családi kvízest</title><style>') +
         'body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;margin:0;padding:20px}@page{size:A4 landscape;margin:12mm}@media print{.noprint{display:none}body{padding:0}}' +
         '.cert{border:6px double #d97706;padding:10px;max-width:980px;margin:0 auto 20px;break-after:page}.cert:last-child{break-after:auto}.in{border:2px solid #d97706;padding:30px 40px;text-align:center}' +
         '.ico{font-size:60px}h1{font:700 46px Georgia,serif;letter-spacing:8px;margin:6px 0;color:#b45309}.sub{margin:6px 0;color:#333;font-size:18px}.pts{font-size:16px;color:#444}' +
         '.nm{font:italic 700 36px Georgia,serif;margin:10px 0;border-bottom:1px solid #999;display:inline-block;min-width:60%;padding:0 20px 4px}.sig{display:flex;justify-content:space-around;margin-top:34px}.sig span{border-top:1px solid #555;min-width:200px;padding-top:4px}' +
-        '</style></head><body><p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>' + body + '</body></html>';
+        S.t('</style></head><body><p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>') + body + '</body></html>';
       var w = window.open('', '_blank');
-      if (!w) { alert('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.'); return; }
+      if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
       w.document.open(); w.document.write(html); w.document.close();
     }
     /* indulás / folytatás */
@@ -337,8 +337,8 @@
 
   function onHash() { if (!/^#\/kvizest/.test(location.hash)) { hush(); document.body.classList.remove('kq-tv'); } }
   if (window.addEventListener) window.addEventListener('hashchange', onHash);
-  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) document.body.classList.remove('kq-tv'); var b = document.getElementById('kq-fs'); if (b) b.textContent = document.fullscreenElement ? '🗗 Kilépés a teljes képernyőből' : '⛶ Teljes képernyő'; });
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) document.body.classList.remove('kq-tv'); var b = document.getElementById('kq-fs'); if (b) b.textContent = document.fullscreenElement ? S.t('🗗 Kilépés a teljes képernyőből') : S.t('⛶ Teljes képernyő'); });
 
-  S.addRoute('kvizest', { title: 'Családi kvízest', nav: '', page: function (main) { return setup(main); } });
+  S.addRoute('kvizest', { title: S.t('Családi kvízest'), nav: '', page: function (main) { return setup(main); } });
   S.kvizest = { pool: poolFor, clean: clean, cats: CATS, kids: KIDS };
 })();

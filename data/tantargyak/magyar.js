@@ -2,6 +2,7 @@
 STUDIE.addSubject({
   id: 'magyar',
   stage: 'altalanos',
+  region: 'HU', /* 🌍 magyar-specifikus tartalom: más nyelven „Hungary-specific” jelzést kap, nem fordítjuk */
   title: 'Magyar nyelv és irodalom',
   icon: '📚',
   color: '#c2417a',

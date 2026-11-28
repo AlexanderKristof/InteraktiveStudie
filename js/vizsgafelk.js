@@ -19,7 +19,7 @@
   };
   S.addSzakmaFeladatok = function (sid, list) { V.feladat[sid] = (V.feladat[sid] || []).concat(list); };
 
-  function fmtN(n) { return Math.round(n).toLocaleString('hu-HU'); }
+  function fmtN(n) { return Math.round(n).toLocaleString(S.locale || 'hu-HU'); }
   function uni() { return S.level === 'egyetem'; }
 
   /* ===================== SVG: KRESZ-táblák ===================== */
@@ -277,7 +277,7 @@
     var game = Math.round(pct * 10) * (r.n >= 10 ? 1 : 0.5); /* gyakorlópont: 0–1000 (rövid sornál fele) */
     game = Math.round(game / 10) * 10;
     var hist = S.store.get('vizsga.hist', []);
-    if (r.n) { hist.unshift({ set: o.setKey || '', title: o.title, pct: pct, pts: r.pts, max: r.max, pass: pass, mode: o.mode, date: new Date().toLocaleDateString('hu-HU') }); S.store.set('vizsga.hist', hist.slice(0, 40)); }
+    if (r.n) { hist.unshift({ set: o.setKey || '', title: o.title, pct: pct, pts: r.pts, max: r.max, pass: pass, mode: o.mode, date: new Date().toLocaleDateString(S.locale || 'hu-HU') }); S.store.set('vizsga.hist', hist.slice(0, 40)); }
     var tps = Object.keys(r.topics).map(function (k) { var t = r.topics[k]; t.pct = t.max ? Math.round(t.pts / t.max * 100) : 0; return t; }).sort(function (a, b) { return a.pct - b.pct; });
     var wrong = r.items.map(function (it, k) { return { it: it, a: r.ans[k] }; }).filter(function (x) { return !isRight(x.it, x.a); });
     main.innerHTML = crumbsHtml(o.crumbs) + '<h1>' + esc(o.title) + ' – eredmény</h1>' +

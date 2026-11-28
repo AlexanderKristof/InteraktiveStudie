@@ -24,18 +24,18 @@
       if (n.result) {
         var lv = n.level || (n.pro ? 'warn' : 'ok');
         body = '<div class="tb-result ' + lv + '"><div class="tb-kicker">' + (lv === 'bad' ? '⚠️ Valószínű hiba' : lv === 'warn' ? '🔎 Valószínű hiba' : '✅ Megvan!') + '</div>' +
-          '<h3>' + S.inline(n.result) + '</h3>' + (n.fix ? '<div class="tb-fix"><b>Mit tegyél?</b>' + S.md(n.fix) + '</div>' : '') +
-          (n.pro ? '<div class="note warn"><b class="t">Szakemberre tartozik</b><p>Ezt a javítást képesítéssel rendelkező szakember végezze el.</p></div>' : '') + '</div>';
+          '<h3>' + S.inline(n.result) + '</h3>' + (n.fix ? '<div class="tb-fix"><b>' + S.t('Mit tegyél?') + '</b>' + S.md(n.fix) + '</div>' : '') +
+          (n.pro ? '<div class="note warn"><b class="t">' + S.t('Szakemberre tartozik') + '</b><p>' + S.t('Ezt a javítást képesítéssel rendelkező szakember végezze el.') + '</p></div>' : '') + '</div>';
       } else {
         body = '<div class="tb-q"><div class="tb-kicker">' + (path.length + 1) + '. lépés</div><h3>' + S.inline(n.q) + '</h3>' +
-          (n.check ? '<div class="tb-check"><b>🔧 Ellenőrzés / mérés:</b> ' + S.inline(n.check) + '</div>' : '') +
+          (n.check ? '<div class="tb-check"><b>' + S.t('🔧 Ellenőrzés / mérés:') + '</b> ' + S.inline(n.check) + '</div>' : '') +
           '<div class="tb-answers">' + n.answers.map(function (a, i) {
             return '<button type="button" class="btn" data-a="' + i + '">' + S.inline(a.t) + '</button>';
           }).join('') + '</div></div>';
       }
       el.innerHTML = '<div class="w-title">🛠️ Hibakereső: ' + esc(tr.title) + '</div>' + (tr.intro ? '<p class="w-help">' + S.inline(tr.intro) + '</p>' : '') +
         (trail ? '<ol class="tb-trail">' + trail + '</ol>' : '') + body +
-        '<div class="row" style="margin-top:12px">' + (path.length ? '<button type="button" class="btn" id="tb-back">← Vissza egy lépést</button><button type="button" class="btn" id="tb-restart">↻ Újrakezdés</button>' : '') + '</div>';
+        '<div class="row" style="margin-top:12px">' + (path.length ? '<button type="button" class="btn" id="tb-back">' + S.t('← Vissza egy lépést') + '</button><button type="button" class="btn" id="tb-restart">' + S.t('↻ Újrakezdés') + '</button>' : '') + '</div>';
       el.querySelectorAll('[data-a]').forEach(function (b) {
         b.addEventListener('click', function () {
           var a = n.answers[+b.dataset.a];

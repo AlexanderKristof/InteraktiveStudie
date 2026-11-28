@@ -46,8 +46,8 @@
   S.pathCards = function (n) { return S.paths.slice(0, n || S.paths.length).map(card).join(''); };
 
   S.pageUtvonalak = function (main) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Tanulási útvonalak</span></nav>' +
-      '<h1>Tanulási útvonalak</h1><p class="lead">Nem tudod, hol kezdd? Válassz egy célt. Az útvonal lépésről lépésre végigvezet a leckéken, modelleken, szakszavakon és teszteken, tantárgyakon átívelve. A haladásod automatikusan követi, mit végeztél már el.</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Tanulási útvonalak') + '</span></nav>' +
+      '<h1>' + S.t('Tanulási útvonalak') + '</h1><p class="lead">' + S.t('Nem tudod, hol kezdd? Válassz egy célt. Az útvonal lépésről lépésre végigvezet a leckéken, modelleken, szakszavakon és teszteken, tantárgyakon átívelve. A haladásod automatikusan követi, mit végeztél már el.') + '</p>' +
       '<div class="grid" style="margin-top:16px">' + S.paths.map(card).join('') + '</div>';
   };
 
@@ -55,10 +55,10 @@
     var p = S.paths.filter(function (x) { return x.id === id; })[0];
     if (!p) return false;
     var x = stats(p), next = x.steps.filter(function (s) { return !s.done; })[0];
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/utvonalak">Tanulási útvonalak</a><span>›</span><span>' + esc(p.title) + '</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/utvonalak">' + S.t('Tanulási útvonalak') + '</a><span>›</span><span>' + esc(p.title) + '</span></nav>' +
       '<div class="subject-head" style="--tile:' + p.color + '"><span class="ico">' + p.icon + '</span><div><h1>' + esc(p.title) + '</h1><p class="lead" style="margin:0">' + esc(p.description) + '</p></div></div>' +
       '<div class="row" style="--tile:' + p.color + ';margin:14px 0"><span class="muted">' + x.done + ' / ' + x.steps.length + ' lépés kész</span><span class="bar" style="flex:1;max-width:320px"><i style="width:' + x.pct + '%"></i></span>' +
-      (next ? '<a class="btn primary" href="' + next.href + '">Következő lépés: ' + esc(next.title) + ' →</a>' : '<span class="badge done">🎉 Útvonal teljesítve!</span>') + '</div>' +
+      (next ? '<a class="btn primary" href="' + next.href + '">Következő lépés: ' + esc(next.title) + ' →</a>' : '<span class="badge done">' + S.t('🎉 Útvonal teljesítve!') + '</span>') + '</div>' +
       '<ol class="path">' + x.steps.map(function (s, i) {
         return '<li class="' + (s.done ? 'done' : s === next ? 'next' : '') + '"><span class="pnum">' + (s.done ? '✓' : i + 1) + '</span>' +
           '<a class="card" href="' + s.href + '"><span class="ico">' + s.icon + '</span><span class="t"><small>' + s.kind + ' · ' + esc(s.sub) + '</small><b>' + esc(s.title) + '</b>' +

@@ -52,7 +52,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik a forráskritika négy alapkérdése?', options: ['Ki, mikor, miért, honnan tudja?', 'Hány like, hány megosztás, hány komment, hány követő?', 'Milyen hosszú, milyen színes, milyen nyelvű, milyen betűtípusú?', 'Tetszik-e, egyetértek-e, vicces-e, rövid-e?'], answer: 0, explain: 'A szerző, az időpont, a cél és a forrás (honnan tudja) együtt mutatja meg, mennyire bízhatunk egy állításban.' },
-        { q: 'Egy híres sportoló egy videóban azt állítja, hogy egy gyógytea gyógyítja a cukorbetegséget. Mi a fő probléma a forrással?', options: ['A sportolók mindig hazudnak', 'A videó túl rövid', 'A sportoló nem orvos: a szakértelme nem erre a témára vonatkozik', 'A teák soha nem egészségesek'], answer: 2, explain: 'A szakértelem témához kötött. Egészségügyi állításnál orvosi, kutatási forrás kell.' },
+        { q: 'Egy híres sportoló egy videóban azt állítja, hogy egy gyógytea gyógyítja a cukorbetegséget. Mi a fő probléma a forrással?', options: ['A sportolók mindig hazudnak a reklámokban', 'A videó túl rövid ahhoz, hogy igaz legyen', 'A sportoló nem orvos: a szakértelme nem erre vonatkozik', 'A gyógyteák soha nem egészségesek'], answer: 2, explain: 'A szakértelem témához kötött. Egészségügyi állításnál orvosi, kutatási forrás kell.' },
         { q: 'Melyik ELSŐDLEGES forrás egy kutatási eredményről?', options: ['Egy újságcikk a kutatásról', 'Maga a kutatók által közölt tanulmány', 'Egy barátod összefoglalója', 'Egy poszt, amely egy cikket idéz'], answer: 1, explain: 'Az elsődleges forrás az eredeti tanulmány; a róla szóló cikkek másodlagos források.' }
       ]
     },
@@ -92,9 +92,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a laterális olvasás?', options: ['Az oldal szövegét lassan, többször elolvasni', 'Új lapon más forrásokban utánanézni, mit írnak az oldalról és a szerzőről', 'Csak a címet és az első bekezdést elolvasni', 'A kommenteket elolvasni a cikk alatt'], answer: 1, explain: 'A profi tényellenőrzők nem az oldal dizájnja alapján döntenek, hanem kívülről, más forrásokból ellenőriznek.' },
+        { q: 'Mit jelent a laterális olvasás?', options: ['Az oldal szövegét lassan, többször elolvasni', 'Új lapon más forrásokban utánanézni az oldalnak és a szerzőnek', 'Csak a címet és az első bekezdést elolvasni', 'A cikk alatti kommenteket elolvasni'], answer: 1, explain: 'A profi tényellenőrzők nem az oldal dizájnja alapján döntenek, hanem kívülről, más forrásokból ellenőriznek.' },
         { q: 'Mire jó a fordított képkeresés?', options: ['Megmutatja, hol és mikor jelent meg korábban ugyanaz a kép', 'Kijavítja a kép színeit', 'Megmondja, ki van a képen, név szerint', 'Minden képről eldönti, hogy MI készítette-e'], answer: 0, explain: 'Így kiderül, ha egy régi vagy más helyen készült képet új hírhez használnak.' },
-        { q: 'Egy hír nagyon feldühít, és azonnal továbbküldenéd. Mi a teendő a tényellenőrzés első lépése szerint?', options: ['Küldd tovább gyorsan, mielőtt törlik', 'Írj dühös kommentet', 'Állj meg, és ne oszd meg, amíg nem nézted meg, honnan származik', 'Lájkold, de ne oszd meg'], answer: 2, explain: 'Az erős érzelem a legjobb jel arra, hogy álljunk meg, mielőtt cselekszünk.' }
+        { q: 'Egy hír nagyon feldühít, és azonnal továbbküldenéd. Mi a teendő a tényellenőrzés első lépése szerint?', options: ['Küldd tovább gyorsan, mielőtt törlik az oldalról', 'Írj egy dühös, határozott kommentet alá', 'Állj meg, és ne oszd meg, amíg nem nézted meg a forrását', 'Lájkold, de még ne oszd meg a barátaiddal'], answer: 2, explain: 'Az erős érzelem a legjobb jel arra, hogy álljunk meg, mielőtt cselekszünk.' }
       ]
     },
     /* ------------------------------------------------------------------ 3 */
@@ -130,7 +130,7 @@ STUDIE.addSubject({
       quiz: [
         { q: '„Azt mondod, szigorúbb ellenőrzés kell a menzán? Szóval éheztetni akarod a gyerekeket!” Melyik érvelési hiba ez?', options: ['Körkörös érvelés', 'Post hoc', 'Szalmabáb', 'Tudatlanságra hivatkozás'], answer: 2, explain: 'A válaszoló eltorzítja a másik álláspontját, és a torz változatot támadja.' },
         { q: 'Mit állít a post hoc érvelési hiba?', options: ['Hogy amit sokan hisznek, az igaz', 'Hogy ha B az A után történt, akkor A okozta B-t', 'Hogy csak két lehetőség van', 'Hogy a régi dolgok jobbak'], answer: 1, explain: 'Az időbeli sorrend önmagában nem bizonyítja az ok-okozati kapcsolatot.' },
-        { q: 'Ha egy érvben érvelési hibát találunk, mit mondhatunk biztosan az állításról?', options: ['Hogy biztosan hamis', 'Hogy biztosan igaz', 'Hogy a beszélő szándékosan hazudik', 'Hogy ez az indoklás nem bizonyítja – de az állítás attól még lehet igaz'], answer: 3, explain: 'A hibás érv nem cáfolja az állítást, csak nem támasztja alá.' }
+        { q: 'Ha egy érvben érvelési hibát találunk, mit mondhatunk biztosan az állításról?', options: ['Hogy az állítás biztosan, minden esetben hamis', 'Hogy az állítás ettől biztosan igaz', 'Hogy a beszélő szándékosan hazudik nekünk', 'Ez az indoklás nem bizonyítja, de az állítás lehet igaz'], answer: 3, explain: 'A hibás érv nem cáfolja az állítást, csak nem támasztja alá.' }
       ]
     },
     /* ------------------------------------------------------------------ 4 */
@@ -170,9 +170,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Azokban a városokban, ahol több tűzoltó van, több tűzeset is van. Mi a legvalószínűbb magyarázat?', options: ['A tűzoltók okozzák a tüzeket', 'Egy harmadik tényező: a nagyobb városokban több a tűzoltó és több a tűz is', 'A tüzek miatt költöznek oda a tűzoltók, más ok nincs', 'Ez csak véletlen, nincs semmi összefüggés'], answer: 1, explain: 'A város mérete mindkettőt növeli – klasszikus harmadik tényező.' },
+        { q: 'Azokban a városokban, ahol több tűzoltó van, több tűzeset is van. Mi a legvalószínűbb magyarázat?', options: ['A tűzoltók okozzák a tüzek egy részét', 'Egy harmadik tényező: a nagyobb városban több a tűzoltó és a tűz', 'A tüzek miatt költöznek oda a tűzoltók, más ok nincs', 'Ez csak véletlen, nincs semmilyen összefüggés'], answer: 1, explain: 'A város mérete mindkettőt növeli – klasszikus harmadik tényező.' },
         { q: 'Mikor mutatja jobban a „jellemző” értéket a medián, mint az átlag?', options: ['Ha minden érték pontosan egyforma', 'Ha nagyon kevés adatunk van, de mind egyforma', 'Ha néhány nagyon kiugró érték van (pl. pár nagyon magas fizetés)', 'Soha'], answer: 2, explain: 'A kiugró értékek elhúzzák az átlagot, a mediánt alig.' },
-        { q: 'Egy kockázat 1000 emberből 4-ről 6-ra nő. Mekkora ez relatív és abszolút értelemben?', options: ['Relatív: +50%, abszolút: 1000-ből 2 emberrel több', 'Relatív: +2%, abszolút: +50%', 'Relatív és abszolút is +50%', 'Relatív: +6%, abszolút: +4%'], answer: 0, explain: '4 → 6 ötven százalékos relatív növekedés; abszolút értelemben 1000 emberből 2-vel több (0,2 százalékpont).' }
+        { q: 'Egy kockázat 1000 emberből 4-ről 6-ra nő. Mekkora ez relatív és abszolút értelemben?', options: ['Relatív: +50%, abszolút: 1000-ből 2-vel több', 'Relatív: +2%, abszolút: 1000-ből 50-nel több', 'Relatív és abszolút is pontosan +50%', 'Relatív: +6%, abszolút: 1000-ből 4-gyel több'], answer: 0, explain: '4 → 6 ötven százalékos relatív növekedés; abszolút értelemben 1000 emberből 2-vel több (0,2 százalékpont).' }
       ]
     },
     /* ------------------------------------------------------------------ 5 */
@@ -211,9 +211,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a 2022. május 28. óta érvényes „30 napos szabály” az akcióknál?', options: ['Egy akció legfeljebb 30 napig tarthat', 'Az áthúzott korábbi árnak az akciót megelőző 30 nap legalacsonyabb árának kell lennie', 'Minden terméket 30 napon belül vissza lehet vinni', 'A boltnak 30 naponta kötelező akciót tartania'], answer: 1, explain: 'Így nem lehet a „korábbi” árat előbb felemelni, majd látványosan „leakciózni”.' },
+        { q: 'Mit jelent a 2022. május 28. óta érvényes „30 napos szabály” az akcióknál?', options: ['Egy akció legfeljebb 30 napig tarthat', 'Az áthúzott ár az előző 30 nap legalacsonyabb ára legyen', 'Minden akciós termék 30 napon belül visszavihető', 'A boltnak 30 naponta kötelező akciót tartania'], answer: 1, explain: 'Így nem lehet a „korábbi” árat előbb felemelni, majd látványosan „leakciózni”.' },
         { q: 'Egy influenszer ingyen kap egy cipőt, és bemutatja a videójában. Kell-e reklámként jelölnie?', options: ['Nem, mert nem kapott pénzt', 'Csak ha több mint 10 000 követője van', 'Igen, mert az ingyen termék is ellenszolgáltatás', 'Csak angolul kell jelölnie'], answer: 2, explain: 'Bármilyen ellenszolgáltatás – pénz, termék, utazás – esetén jelölni kell, magyarul, a bejegyzés elején.' },
-        { q: '„Akár 70% kedvezmény mindenre!” Mire figyelj?', options: ['Az „akár” szó azt jelenti, hogy a 70% csak a legnagyobb kedvezmény, lehet, hogy csak néhány termékre', 'Minden termék 70%-kal olcsóbb', 'A 70% a legkisebb kedvezmény', 'Ez a mondat semmit nem jelent, ezért figyelmen kívül hagyható'], answer: 0, explain: 'Az „akár” a legjobb esetet mutatja, nem a jellemzőt.' }
+        { q: '„Akár 70% kedvezmény mindenre!” Mire figyelj?', options: ['Az „akár” miatt a 70% csak a legnagyobb, talán csak pár terméknél', 'Minden egyes termék pontosan 70%-kal olcsóbb', 'A 70% a legkisebb kedvezmény, ennél több is lehet', 'A mondat semmit nem jelent, figyelmen kívül hagyható'], answer: 0, explain: 'Az „akár” a legjobb esetet mutatja, nem a jellemzőt.' }
       ]
     },
     /* ------------------------------------------------------------------ 6 */
@@ -247,8 +247,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Miért fontos a kontrollcsoport egy gyógyszerkísérletben?', options: ['Hogy több ember kapjon gyógyszert', 'Hogy olcsóbb legyen a kísérlet', 'Hogy a kutatók tudják, ki melyik csoportban van', 'Hogy össze lehessen hasonlítani: mi történik a kezelés nélkül'], answer: 3, explain: 'Kontroll nélkül nem tudjuk, a javulás a kezelésnek köszönhető-e, vagy magától is bekövetkezett volna.' },
-        { q: 'Mit jelent a kettős vak vizsgálat?', options: ['Sem a résztvevő, sem a vizsgáló nem tudja, ki kapta a valódi kezelést', 'A résztvevők bekötött szemmel vesznek részt', 'Két vak kutató végzi a kísérletet', 'Az eredményt senki nem nézi meg'], answer: 0, explain: 'Így sem a résztvevők, sem a vizsgálók elvárásai nem torzítják az eredményt.' },
-        { q: 'Melyik a legerősebb bizonyíték egy kezelés hatásáról?', options: ['Egy híresség beszámolója', 'Egy beteg esettanulmánya', 'Sok jó minőségű randomizált vizsgálat szisztematikus áttekintése', 'Egy egérkísérlet'], answer: 2, explain: 'A szisztematikus áttekintés és metaanalízis sok vizsgálat eredményét összegzi.' }
+        { q: 'Mit jelent a kettős vak vizsgálat?', options: ['Sem a résztvevő, sem a vizsgáló nem tudja, ki kapta a kezelést', 'A résztvevők bekötött szemmel vesznek részt', 'Két vak kutató végzi a kísérletet együtt', 'Az eredményt a végén senki nem nézi meg'], answer: 0, explain: 'Így sem a résztvevők, sem a vizsgálók elvárásai nem torzítják az eredményt.' },
+        { q: 'Melyik a legerősebb bizonyíték egy kezelés hatásáról?', options: ['Egy híresség lelkes beszámolója', 'Egyetlen beteg részletes esettanulmánya', 'Sok jó randomizált vizsgálat szisztematikus áttekintése', 'Egy nagy létszámú egérkísérlet'], answer: 2, explain: 'A szisztematikus áttekintés és metaanalízis sok vizsgálat eredményét összegzi.' }
       ]
     },
     /* ------------------------------------------------------------------ 7 */
@@ -283,7 +283,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik figyelmeztető jele az összeesküvés-gondolkodásnak?', options: ['Ha valaki forrásokat keres', 'Ha minden ellenbizonyítékot a titkolózás újabb bizonyítékának tekint', 'Ha valaki megváltoztatja a véleményét új adatok alapján', 'Ha valaki hivatalos dokumentumokat olvas'], answer: 1, explain: 'A cáfolhatatlanság – hogy semmi nem győzhetné meg az ellenkezőjéről – tipikus jel.' },
         { q: 'Miben különbözik a Watergate-ügy egy összeesküvés-elmélettől?', options: ['Bizonyítékok alapján derült ki és bizonyosodott be', 'Semmiben, az is csak egy elmélet', 'Abban, hogy kevesebb ember vett részt benne', 'Abban, hogy régen történt'], answer: 0, explain: 'A valódi összeesküvéseket dokumentumok, tanúk, bíróságok bizonyítják.' },
-        { q: 'Mi a leghasznosabb hozzáállás, ha egy barátod egy összeesküvés-elméletről beszél?', options: ['Kinevetni, hogy belássa, milyen nevetséges', 'Megszakítani vele a kapcsolatot', 'Kíváncsian kérdezni, és egy-egy konkrét állításról tisztelettel beszélgetni', 'Mindenben egyetérteni vele'], answer: 2, explain: 'A megalázás ellenállást szül; a tiszteletteljes, kérdező beszélgetés többet ér.' }
+        { q: 'Mi a leghasznosabb hozzáállás, ha egy barátod egy összeesküvés-elméletről beszél?', options: ['Kinevetni, hogy belássa, milyen nevetséges', 'Megszakítani vele a kapcsolatot azonnal', 'Kíváncsian kérdezni, egy-egy állításról tisztelettel beszélni', 'Mindenben egyetérteni vele a béke kedvéért'], answer: 2, explain: 'A megalázás ellenállást szül; a tiszteletteljes, kérdező beszélgetés többet ér.' }
       ]
     },
     /* ------------------------------------------------------------------ 8 */
@@ -319,8 +319,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Wason 2–4–6 feladatában mi vezetett a helyes szabályhoz?', options: ['Olyan számhármasok mondása, amelyek a saját sejtést igazolják', 'Minél több páros szám kipróbálása', 'Olyan számhármasok mondása, amelyek a saját sejtést cáfolhatják', 'A feladat kihagyása'], answer: 2, explain: 'Aki cáfolni próbálta a sejtését, hamarabb rájött, hogy a szabály csak „három növekvő szám”.' },
-        { q: 'Mit mutatott ki valójában Dunning és Kruger 1999-es kutatása?', options: ['Hogy a leggyengébben teljesítők jelentősen túlbecsülték a saját teljesítményüket', 'Hogy az okos emberek mindig bizonytalanok', 'Hogy mindenki pontosan meg tudja becsülni a saját tudását', 'Hogy a magabiztosság a tudás biztos jele'], answer: 0, explain: 'A gyenge teljesítők túlbecsülték magukat; a népszerű „butaság csúcsa” görbe nem az eredeti kutatásból való.' },
-        { q: 'Mi a vakfolt-torzítás?', options: ['Ha nem látunk jól sötétben', 'Ha a régi dolgokat jobbnak gondoljuk', 'Ha mindig az első információra emlékszünk', 'Hogy másoknál könnyebben észrevesszük a torzításokat, mint magunknál'], answer: 3, explain: 'A saját elfogultságunk a legnehezebben látható.' }
+        { q: 'Mit mutatott ki valójában Dunning és Kruger 1999-es kutatása?', options: ['A leggyengébben teljesítők jelentősen túlbecsülték magukat', 'Hogy az okos emberek mindig bizonytalanok', 'Hogy mindenki pontosan becsüli a saját tudását', 'Hogy a magabiztosság a tudás biztos jele'], answer: 0, explain: 'A gyenge teljesítők túlbecsülték magukat; a népszerű „butaság csúcsa” görbe nem az eredeti kutatásból való.' },
+        { q: 'Mi a vakfolt-torzítás?', options: ['Ha nem látunk jól sötétben, az autóban', 'Ha a régi dolgokat jobbnak gondoljuk', 'Ha mindig az első információra emlékszünk', 'Másoknál könnyebben látjuk a torzítást, mint magunknál'], answer: 3, explain: 'A saját elfogultságunk a legnehezebben látható.' }
       ]
     },
     /* ------------------------------------------------------------------ 9 */
@@ -356,8 +356,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik egy alternatívát kereső kérdés?', options: ['„Mit értesz ez alatt?”', '„Mi más magyarázhatja ugyanezt az eredményt?”', '„Ki írta?”', '„Tetszett?”'], answer: 1, explain: 'Az alternatív magyarázatok keresése megóv az elhamarkodott ok-okozati következtetéstől.' },
-        { q: 'Miért csapdakérdés az, hogy „Abbahagytad már a puskázást?”', options: ['Mert túl hosszú', 'Mert nyitott kérdés', 'Mert idegen szót tartalmaz', 'Mert bármelyik válasz elismeri, hogy puskáztál'], answer: 3, explain: 'A kérdés olyan feltételezést rejt, amelyet a válaszadó nem fogadott el.' },
+        { q: 'Melyik egy alternatívát kereső kérdés?', options: ['„Mit értesz pontosan ez alatt?”', '„Mi más magyarázhatja ugyanezt?”', '„Ki írta, és mikor?”', '„Tetszett neked az egész?”'], answer: 1, explain: 'Az alternatív magyarázatok keresése megóv az elhamarkodott ok-okozati következtetéstől.' },
+        { q: 'Miért csapdakérdés az, hogy „Abbahagytad már a puskázást?”', options: ['Mert túl hosszú és bonyolult', 'Mert nyitott, kifejtős kérdés', 'Mert idegen szót tartalmaz', 'Mert bármelyik válasz elismeri a puskázást'], answer: 3, explain: 'A kérdés olyan feltételezést rejt, amelyet a válaszadó nem fogadott el.' },
         { q: 'Mi a legjobb, amit egy MI-csevegő hivatkozásával tehetsz?', options: ['Megnyitod, és ellenőrzöd, létezik-e, és tényleg azt írja-e', 'Elhiszed, mert a gép nem téved', 'Bemásolod a dolgozatodba ellenőrzés nélkül', 'Figyelmen kívül hagyod az összes MI-választ'], answer: 0, explain: 'A csevegők kitalálhatnak forrásokat, ezért mindig ellenőrizni kell.' }
       ]
     },
@@ -393,8 +393,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik TÉNYállítás (ellenőrizhető)?', options: ['„A matek a legunalmasabb tantárgy.”', '„Ez a dal túl hangos.”', '„Ma reggel 7 órakor 3 °C volt az udvaron.”', '„Ő a legjobb énekes a világon.”'], answer: 2, explain: 'A mért hőmérséklet ellenőrizhető; a többi értékítélet, vélemény.' },
-        { q: 'Mit jelent az „acélember” a vitában?', options: ['A másik álláspontját a legerősebb formájában fogalmazod meg, és arra válaszolsz', 'Hangosabban és határozottabban beszélsz', 'Soha nem változtatsz a véleményeden', 'A másik gyenge pontját emeled ki gúnyosan'], answer: 0, explain: 'A szalmabáb ellentéte: a legerősebb ellenérvvel foglalkozol.' },
-        { q: 'Mi a teendő egy szándékosan provokáló trollal?', options: ['Minél hosszabb választ írni neki', 'Ugyanúgy sértegetni', 'Megosztani a kommentjét mindenhol', 'Nem etetni: nem reagálni, szükség esetén jelenteni vagy letiltani'], answer: 3, explain: 'A troll a reakcióból él; a figyelem megvonása a leghatékonyabb.' }
+        { q: 'Mit jelent az „acélember” a vitában?', options: ['A másik álláspontját a legerősebb formában fogalmazod meg, arra felelsz', 'Hangosabban és határozottabban beszélsz a másiknál', 'Soha, semmilyen érvre nem változtatsz a véleményeden', 'A másik gyenge pontját emeled ki gúnyosan, nyilvánosan'], answer: 0, explain: 'A szalmabáb ellentéte: a legerősebb ellenérvvel foglalkozol.' },
+        { q: 'Mi a teendő egy szándékosan provokáló trollal?', options: ['Minél hosszabb, részletes választ írni neki', 'Ugyanúgy, keményen visszasértegetni', 'Megosztani a kommentjét mindenhol', 'Nem etetni: nem reagálni, ha kell, jelenteni, letiltani'], answer: 3, explain: 'A troll a reakcióból él; a figyelem megvonása a leghatékonyabb.' }
       ]
     }
   ]

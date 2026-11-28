@@ -26,14 +26,14 @@
   S.pageOsszeallito = function (main, params) {
     var IX = index(), q = params && params.q || '', kind = params && params.k || '', grp = params && params.g || '';
     var kinds = []; S.testGroups().forEach(function (g) { if (kinds.indexOf(g.kind) < 0) kinds.push(g.kind); });
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/teszt">Tesztközpont</a><span>›</span><span>Kérdés-összeállító</span></nav>' +
-      '<h1>🧩 Kérdés-összeállító</h1><p class="lead">Keress rá bármilyen témára az összes tantárgy, egyetemi kurzus és modell <b>' + IX.all.length + '</b> kérdése között, válogasd össze, amire szükséged van, és indíts belőle <b>gyakorló tesztet</b>, <b>időre menő vizsgát</b>, vagy nyomtass <b>dolgozatot megoldókulccsal</b>.</p>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/teszt">' + S.t('Tesztközpont') + '</a><span>›</span><span>' + S.t('Kérdés-összeállító') + '</span></nav>' +
+      '<h1>' + S.t('🧩 Kérdés-összeállító') + '</h1><p class="lead">' + S.t('Keress rá bármilyen témára az összes tantárgy, egyetemi kurzus és modell') + ' <b>' + IX.all.length + '</b> ' + S.t('kérdése között, válogasd össze, amire szükséged van, és indíts belőle') + ' <b>' + S.t('gyakorló tesztet') + '</b>, <b>' + S.t('időre menő vizsgát') + '</b>' + S.t(', vagy nyomtass') + ' <b>' + S.t('dolgozatot megoldókulccsal') + '</b>.</p>' +
       '<div class="osz-layout"><section class="card pad osz-search">' +
-      '<div class="row" style="gap:8px;flex-wrap:wrap"><input type="search" id="oz-q" value="' + esc(q) + '" placeholder="Keresés: pl. Ohm, fotoszintézis, 1848, deriválás, ÁFA…" style="flex:1;min-width:220px">' +
-      '<select id="oz-k"><option value="">Minden terület</option>' + kinds.map(function (k) { return '<option' + (k === kind ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' +
-      '<select id="oz-g"><option value="">Minden tantárgy / kurzus</option>' + S.testGroups().filter(function (g) { return !kind || g.kind === kind; }).map(function (g) {
+      '<div class="row" style="gap:8px;flex-wrap:wrap"><input type="search" id="oz-q" value="' + esc(q) + '" placeholder="' + S.esc(S.t('Keresés: pl. Ohm, fotoszintézis, 1848, deriválás, ÁFA…')) + '" style="flex:1;min-width:220px">' +
+      '<select id="oz-k"><option value="">' + S.t('Minden terület') + '</option>' + kinds.map(function (k) { return '<option' + (k === kind ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' +
+      '<select id="oz-g"><option value="">' + S.t('Minden tantárgy / kurzus') + '</option>' + S.testGroups().filter(function (g) { return !kind || g.kind === kind; }).map(function (g) {
         return '<option value="' + g.id + '"' + (g.id === grp ? ' selected' : '') + '>' + esc(g.icon + ' ' + g.title) + '</option>'; }).join('') + '</select></div>' +
-      '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="oz-ans"> mutasd a helyes választ is</label>' +
+      '<label class="muted" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="oz-ans"> ' + S.t('mutasd a helyes választ is') + '</label>' +
       '<div id="oz-res"></div></section>' +
       '<aside class="card pad osz-cart" id="oz-cart"></aside></div>';
 
@@ -71,7 +71,7 @@
               return '<li><label><input type="checkbox" data-qid="' + esc(it.id) + '"' + (inC ? ' checked' : '') + '> ' + S.inline(it.q.q) + '</label>' +
                 (showAns ? '<div class="osz-ans">✓ ' + S.inline(String(it.q.options[it.q.answer])) + '</div>' : '') + '</li>';
             }).join('') + '</ol></details>';
-        }).join('') + (list.length > 250 ? '<p class="muted">Csak az első kb. 250 kérdés látszik – szűkítsd a keresést, vagy add hozzá mindet egyszerre.</p>' : '');
+        }).join('') + (list.length > 250 ? '<p class="muted">' + S.t('Csak az első kb. 250 kérdés látszik – szűkítsd a keresést, vagy add hozzá mindet egyszerre.') + '</p>' : '');
       resBox.querySelectorAll('[data-qid]').forEach(function (b) {
         b.addEventListener('change', function () {
           var c2 = cart(), i = c2.indexOf(b.dataset.qid);
@@ -91,14 +91,14 @@
     function paintCart() {
       var its = items(), byG = {};
       its.forEach(function (it) { byG[it.g.title] = (byG[it.g.title] || 0) + 1; });
-      cartBox.innerHTML = '<h2 style="margin-top:0">🧺 Összeállítás</h2>' +
-        (its.length ? '<p><b>' + its.length + '</b> kérdés kiválasztva</p><ul class="osz-sum">' + Object.keys(byG).map(function (k) { return '<li>' + esc(k) + ': ' + byG[k] + '</li>'; }).join('') + '</ul>' +
-          '<label class="pw-f"><span>Cím (nyomtatáshoz)</span><input id="oz-title" type="text" value="' + esc(S.store.get('osszeallito.cim', 'Témazáró dolgozat')) + '"></label>' +
-          '<label class="pw-f"><span>Hány kérdés legyen? (véletlenszerű válogatás)</span><input id="oz-n" type="number" min="1" max="' + its.length + '" value="' + Math.min(its.length, 20) + '"></label>' +
-          '<label class="pw-f"><span>Időkorlát vizsgánál (perc, 0 = nincs)</span><input id="oz-min" type="number" min="0" max="240" value="0"></label>' +
-          '<div class="osz-actions"><button type="button" class="btn primary" data-go="azonnali">⚡ Gyakorló teszt</button><button type="button" class="btn" data-go="vizsga">📝 Vizsga mód</button>' +
-          '<button type="button" class="btn" id="oz-print">🖨 Dolgozat + megoldókulcs</button><button type="button" class="btn" id="oz-clear">🗑 Kosár ürítése</button></div>' +
-          '<p class="muted" style="font-size:.85rem">A kosár megmarad ezen a gépen, a következő alkalommal is folytathatod.</p>'
+      cartBox.innerHTML = '<h2 style="margin-top:0">' + S.t('🧺 Összeállítás') + '</h2>' +
+        (its.length ? '<p><b>' + its.length + '</b> ' + S.t('kérdés kiválasztva') + '</p><ul class="osz-sum">' + Object.keys(byG).map(function (k) { return '<li>' + esc(k) + ': ' + byG[k] + '</li>'; }).join('') + '</ul>' +
+          '<label class="pw-f"><span>' + S.t('Cím (nyomtatáshoz)') + '</span><input id="oz-title" type="text" value="' + esc(S.store.get('osszeallito.cim', 'Témazáró dolgozat')) + '"></label>' +
+          '<label class="pw-f"><span>' + S.t('Hány kérdés legyen? (véletlenszerű válogatás)') + '</span><input id="oz-n" type="number" min="1" max="' + its.length + '" value="' + Math.min(its.length, 20) + '"></label>' +
+          '<label class="pw-f"><span>' + S.t('Időkorlát vizsgánál (perc, 0 = nincs)') + '</span><input id="oz-min" type="number" min="0" max="240" value="0"></label>' +
+          '<div class="osz-actions"><button type="button" class="btn primary" data-go="azonnali">' + S.t('⚡ Gyakorló teszt') + '</button><button type="button" class="btn" data-go="vizsga">' + S.t('📝 Vizsga mód') + '</button>' +
+          '<button type="button" class="btn" id="oz-print">🖨 Dolgozat + megoldókulcs</button><button type="button" class="btn" id="oz-clear">' + S.t('🗑 Kosár ürítése') + '</button></div>' +
+          '<p class="muted" style="font-size:.85rem">' + S.t('A kosár megmarad ezen a gépen, a következő alkalommal is folytathatod.') + '</p>'
           : '<p class="muted">Még üres. Pipáld ki a kérdéseket a találatok között, vagy add hozzá egy egész témát a „+ téma” gombbal.</p>');
       if (!its.length) return;
       function pick() { var n = Math.max(1, Math.min(its.length, +cartBox.querySelector('#oz-n').value || its.length)); return S.shuffle(its.slice()).slice(0, n); }

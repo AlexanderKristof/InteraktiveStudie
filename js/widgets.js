@@ -61,16 +61,16 @@
 
   /* ---------- 1. Ohm-törvény ---------- */
   S.addWidget('ohm', function (el, o) {
-    el.innerHTML = head(o.title || 'Ohm törvénye – próbáld ki!', o.help || 'Állítsd a feszültséget és az ellenállást, és figyeld, hogyan változik az áram és a teljesítmény. Az izzó fényereje a teljesítménnyel nő.') +
+    el.innerHTML = head(o.title || S.t('Ohm törvénye – próbáld ki!'), o.help || S.t('Állítsd a feszültséget és az ellenállást, és figyeld, hogyan változik az áram és a teljesítmény. Az izzó fényereje a teljesítménnyel nő.')) +
       '<div class="w-grid"><div class="w-ctrl">' +
-      rng('u', 'Feszültség (U)', 0, o.maxU || 24, 0.5, o.u || 12, 'V') +
-      rng('r', 'Ellenállás (R)', 1, o.maxR || 100, 1, o.r || 12, 'Ω') +
+      rng('u', S.t('Feszültség (U)'), 0, o.maxU || 24, 0.5, o.u || 12, 'V') +
+      rng('r', S.t('Ellenállás (R)'), 1, o.maxR || 100, 1, o.r || 12, 'Ω') +
       '</div><div class="w-out"><svg class="w-svg" viewBox="0 0 320 170">' +
       '<rect x="40" y="30" width="240" height="110" rx="10" fill="none" stroke-width="4" class="svg-line"/>' +
       '<rect x="20" y="62" width="40" height="46" rx="4" fill="var(--surface)" stroke-width="3" class="svg-line"/>' +
       '<text x="40" y="82" text-anchor="middle" class="svg-text" font-size="13" font-weight="700">+</text><text x="40" y="100" text-anchor="middle" class="svg-text" font-size="13">−</text>' +
       '<rect x="125" y="128" width="70" height="24" rx="3" fill="#c9a26b" stroke="#7a5a2b" stroke-width="2"/>' +
-      '<text x="160" y="166" text-anchor="middle" class="svg-muted" font-size="11">ellenállás</text>' +
+      '<text x="160" y="166" text-anchor="middle" class="svg-muted" font-size="11">' + S.t('ellenállás') + '</text>' +
       '<circle id="glow" cx="160" cy="30" r="30" fill="#ffd54a" opacity="0"/>' +
       '<circle cx="160" cy="30" r="16" fill="var(--surface)" stroke-width="3" class="svg-line"/>' +
       '<path d="M152 34 q4 -12 8 0 q4 -12 8 0" fill="none" stroke="#b8860b" stroke-width="2"/>' +
@@ -89,7 +89,7 @@
     bind(el, function (v) {
       I = v.u / v.r; var P = v.u * I;
       el.querySelector('#f').textContent = 'I = U / R = ' + fmt(v.u) + ' V / ' + fmt(v.r) + ' Ω = ' + fmt(I, 3) + ' A';
-      el.querySelector('#r').innerHTML = res([['Áramerősség (I)', fmt(I, 3) + ' A'], ['Teljesítmény (P = U·I)', fmt(P, 2) + ' W'], ['Áram mA-ben', fmt(I * 1000, 0) + ' mA']]);
+      el.querySelector('#r').innerHTML = res([[S.t('Áramerősség (I)'), fmt(I, 3) + ' A'], [S.t('Teljesítmény (P = U·I)'), fmt(P, 2) + ' W'], [S.t('Áram mA-ben'), fmt(I * 1000, 0) + ' mA']]);
       glow.setAttribute('opacity', Math.min(1, P / 20).toFixed(2));
     });
     loop(el, function (dt) {
@@ -101,9 +101,9 @@
   /* ---------- 2. Soros és párhuzamos kapcsolás ---------- */
   S.addWidget('soros-parhuzamos', function (el, o) {
     var mode = 'soros';
-    el.innerHTML = head('Soros vagy párhuzamos?', 'Válts a két kapcsolás között, és nézd meg, hogyan oszlik meg a feszültség és az áram.') +
-      '<div class="row" style="margin-bottom:10px">' + seg('m', [['soros', 'Soros'], ['parhuzamos', 'Párhuzamos']], mode) + '</div>' +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('u', 'Tápfeszültség (U)', 1, 48, 1, 12, 'V') + rng('r1', 'R1', 1, 100, 1, 10, 'Ω') + rng('r2', 'R2', 1, 100, 1, 30, 'Ω') +
+    el.innerHTML = head(S.t('Soros vagy párhuzamos?'), S.t('Válts a két kapcsolás között, és nézd meg, hogyan oszlik meg a feszültség és az áram.')) +
+      '<div class="row" style="margin-bottom:10px">' + seg('m', [['soros', 'Soros'], ['parhuzamos', S.t('Párhuzamos')]], mode) + '</div>' +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('u', S.t('Tápfeszültség (U)'), 1, 48, 1, 12, 'V') + rng('r1', 'R1', 1, 100, 1, 10, 'Ω') + rng('r2', 'R2', 1, 100, 1, 30, 'Ω') +
       '</div><div class="w-out"><svg class="w-svg" viewBox="0 0 320 170" id="sch"></svg><div id="r"></div><div class="w-formula" id="f"></div></div></div>';
     var read;
     function draw(v) {
@@ -125,12 +125,12 @@
       var Re, I, rows, f;
       if (mode === 'soros') {
         Re = v.r1 + v.r2; I = v.u / Re;
-        rows = [['Eredő ellenállás', fmt(Re) + ' Ω'], ['Áram (mindenhol ugyanannyi)', fmt(I, 3) + ' A'], ['U1 (R1-en)', fmt(I * v.r1) + ' V'], ['U2 (R2-n)', fmt(I * v.r2) + ' V']];
+        rows = [[S.t('Eredő ellenállás'), fmt(Re) + ' Ω'], [S.t('Áram (mindenhol ugyanannyi)'), fmt(I, 3) + ' A'], ['U1 (R1-en)', fmt(I * v.r1) + ' V'], ['U2 (R2-n)', fmt(I * v.r2) + ' V']];
         f = 'Re = R1 + R2   |   U = U1 + U2';
       } else {
         Re = v.r1 * v.r2 / (v.r1 + v.r2); I = v.u / Re;
-        rows = [['Eredő ellenállás', fmt(Re) + ' Ω'], ['Teljes áram', fmt(I, 3) + ' A'], ['I1 (R1-en)', fmt(v.u / v.r1, 3) + ' A'], ['I2 (R2-n)', fmt(v.u / v.r2, 3) + ' A']];
-        f = '1/Re = 1/R1 + 1/R2   |   I = I1 + I2   |   feszültség mindkettőn ' + fmt(v.u) + ' V';
+        rows = [[S.t('Eredő ellenállás'), fmt(Re) + ' Ω'], [S.t('Teljes áram'), fmt(I, 3) + ' A'], ['I1 (R1-en)', fmt(v.u / v.r1, 3) + ' A'], ['I2 (R2-n)', fmt(v.u / v.r2, 3) + ' A']];
+        f = S.t('1/Re = 1/R1 + 1/R2   |   I = I1 + I2   |   feszültség mindkettőn ') + fmt(v.u) + ' V';
       }
       el.querySelector('#r').innerHTML = res(rows);
       el.querySelector('#f').textContent = f;
@@ -142,19 +142,19 @@
   /* ---------- 3. Vezeték feszültségesése ---------- */
   S.addWidget('feszultsegeses', function (el) {
     var A = 2.5;
-    el.innerHTML = head('Mekkora vezeték kell? – feszültségesés', 'Egyfázisú, 230 V-os rézvezeték. Állítsd a hosszt és az áramot, válaszd ki a keresztmetszetet. Lakásban általában legfeljebb kb. 3–4% esés a megengedett.') +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('l', 'Vezetékhossz (egy irányban)', 1, 100, 1, 25, 'm') + rng('i', 'Terhelő áram', 1, 32, 1, 16, 'A') +
-      '<div><small class="muted">Keresztmetszet</small><br>' + seg('a', [['1.5', '1,5 mm²'], ['2.5', '2,5 mm²'], ['4', '4 mm²'], ['6', '6 mm²'], ['10', '10 mm²']], '2.5') + '</div>' +
-      '</div><div class="w-out"><div class="w-formula">ΔU = 2 · L · I · ρ / A,  ρ(réz) = 0,0175 Ω·mm²/m</div><div id="r"></div><div id="m"></div></div></div>';
+    el.innerHTML = head(S.t('Mekkora vezeték kell? – feszültségesés'), S.t('Egyfázisú, 230 V-os rézvezeték. Állítsd a hosszt és az áramot, válaszd ki a keresztmetszetet. Lakásban általában legfeljebb kb. 3–4% esés a megengedett.')) +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('l', S.t('Vezetékhossz (egy irányban)'), 1, 100, 1, 25, 'm') + rng('i', S.t('Terhelő áram'), 1, 32, 1, 16, 'A') +
+      '<div><small class="muted">' + S.t('Keresztmetszet') + '</small><br>' + seg('a', [['1.5', '1,5 mm²'], ['2.5', '2,5 mm²'], ['4', '4 mm²'], ['6', '6 mm²'], ['10', '10 mm²']], '2.5') + '</div>' +
+      '</div><div class="w-out"><div class="w-formula">' + S.t('ΔU = 2 · L · I · ρ / A,  ρ(réz) = 0,0175 Ω·mm²/m') + '</div><div id="r"></div><div id="m"></div></div></div>';
     var read = bind(el, update);
     onSeg(el, 'a', function (v) { A = parseFloat(v); update(read()); });
     function update(v) {
       var du = 2 * v.l * v.i * 0.0175 / A, pct = du / 230 * 100, loss = du * v.i;
-      el.querySelector('#r').innerHTML = res([['Feszültségesés', fmt(du) + ' V'], ['Százalékban', fmt(pct) + ' %'], ['A fogyasztónál', fmt(230 - du, 1) + ' V'], ['Hőveszteség a vezetékben', fmt(loss, 1) + ' W']]);
+      el.querySelector('#r').innerHTML = res([[S.t('Feszültségesés'), fmt(du) + ' V'], [S.t('Százalékban'), fmt(pct) + ' %'], [S.t('A fogyasztónál'), fmt(230 - du, 1) + ' V'], [S.t('Hőveszteség a vezetékben'), fmt(loss, 1) + ' W']]);
       var max = { 1.5: 16, 2.5: 20, 4: 27, 6: 34, 10: 46 }[A];
-      var msg = v.i > max ? ['bad', 'Túl nagy áram ehhez a keresztmetszethez! A vezeték túlmelegedhet (tájékoztató terhelhetőség kb. ' + max + ' A, szerelési módtól függ).']
-        : pct > 4 ? ['bad', 'Túl nagy a feszültségesés. Válassz vastagabb vezetéket vagy rövidebb nyomvonalat.']
-          : pct > 3 ? ['warn', 'Határeset. Érdemes vastagabb vezetéket választani.'] : ['ok', 'Rendben: a feszültségesés elfogadható.'];
+      var msg = v.i > max ? ['bad', S.t('Túl nagy áram ehhez a keresztmetszethez! A vezeték túlmelegedhet (tájékoztató terhelhetőség kb. ') + max + S.t(' A, szerelési módtól függ).')]
+        : pct > 4 ? ['bad', S.t('Túl nagy a feszültségesés. Válassz vastagabb vezetéket vagy rövidebb nyomvonalat.')]
+          : pct > 3 ? ['warn', S.t('Határeset. Érdemes vastagabb vezetéket választani.')] : ['ok', S.t('Rendben: a feszültségesés elfogadható.')];
       el.querySelector('#m').innerHTML = '<div class="w-msg ' + msg[0] + '">' + msg[1] + '</div>';
     }
   });
@@ -162,18 +162,18 @@
   /* ---------- 4. Négyütemű motor animáció ---------- */
   S.addWidget('negyutemu', function (el) {
     var PH = [
-      ['1. Szívás', 'A dugattyú lefelé mozog, a **szívószelep nyitva**: üzemanyag–levegő keverék áramlik a hengerbe.', '#7fb3ff'],
-      ['2. Sűrítés', 'Mindkét szelep zárva. A dugattyú felfelé mozog és kb. tizedére **összenyomja** a keveréket, ami közben felmelegszik.', '#a58bff'],
-      ['3. Munkaütem (égés)', 'A gyertya szikrája **meggyújtja** a keveréket. A forró gáz nagy erővel lenyomja a dugattyút: ez az egyetlen ütem, ami munkát végez.', '#ff8a3d'],
-      ['4. Kipufogás', 'A **kipufogószelep nyitva**, a felfelé mozgó dugattyú kitolja az égéstermékeket. Utána kezdődik újra a szívás.', '#9aa0a6']
+      [S.t('1. Szívás'), S.t('A dugattyú lefelé mozog, a **szívószelep nyitva**: üzemanyag–levegő keverék áramlik a hengerbe.'), '#7fb3ff'],
+      [S.t('2. Sűrítés'), S.t('Mindkét szelep zárva. A dugattyú felfelé mozog és kb. tizedére **összenyomja** a keveréket, ami közben felmelegszik.'), '#a58bff'],
+      [S.t('3. Munkaütem (égés)'), S.t('A gyertya szikrája **meggyújtja** a keveréket. A forró gáz nagy erővel lenyomja a dugattyút: ez az egyetlen ütem, ami munkát végez.'), '#ff8a3d'],
+      [S.t('4. Kipufogás'), S.t('A **kipufogószelep nyitva**, a felfelé mozgó dugattyú kitolja az égéstermékeket. Utána kezdődik újra a szívás.'), '#9aa0a6']
     ];
-    el.innerHTML = head('Négyütemű benzinmotor működés közben', 'Egy teljes ciklus két főtengely-fordulat (720°). Indítsd el, lassítsd le, vagy ugorj egy ütemre.') +
+    el.innerHTML = head(S.t('Négyütemű benzinmotor működés közben'), S.t('Egy teljes ciklus két főtengely-fordulat (720°). Indítsd el, lassítsd le, vagy ugorj egy ütemre.')) +
       '<div class="w-grid"><svg class="w-svg" viewBox="0 0 300 340" id="eng">' +
       '<rect x="95" y="40" width="110" height="170" fill="var(--surface)" stroke-width="4" class="svg-line"/>' +
       '<rect id="gas" x="97" y="42" width="106" height="60" fill="#7fb3ff" opacity=".55"/>' +
       '<rect x="80" y="22" width="140" height="22" rx="3" fill="#8d96a8"/>' +
       '<path d="M40 30 H105 M195 30 H260" stroke="#8d96a8" stroke-width="16"/>' +
-      '<text x="40" y="16" class="svg-muted" font-size="11">szívás</text><text x="215" y="16" class="svg-muted" font-size="11">kipufogó</text>' +
+      '<text x="40" y="16" class="svg-muted" font-size="11">' + S.t('szívás') + '</text><text x="215" y="16" class="svg-muted" font-size="11">' + S.t('kipufogó') + '</text>' +
       '<g id="vi"><rect x="117" y="10" width="6" height="34" fill="#596275"/><rect x="104" y="42" width="32" height="6" rx="2" fill="#596275"/></g>' +
       '<g id="ve"><rect x="177" y="10" width="6" height="34" fill="#596275"/><rect x="164" y="42" width="32" height="6" rx="2" fill="#596275"/></g>' +
       '<rect x="146" y="6" width="8" height="30" fill="#e6e6e6" stroke="#777"/><circle id="spark" cx="150" cy="50" r="10" fill="#fff36b" opacity="0"/>' +
@@ -185,13 +185,13 @@
       '<circle id="pin" r="7" fill="#d7dbe3" stroke="#596275" stroke-width="2"/>' +
       '<text x="150" y="330" text-anchor="middle" class="svg-muted" font-size="11" id="deg"></text></svg>' +
       '<div class="w-out"><h3 id="ph" style="margin:0"></h3><p id="pt" style="margin:0"></p>' +
-      '<div class="row"><button type="button" class="btn primary" id="play">⏸ Szünet</button>' + rng('sp', 'Sebesség', 0.1, 2, 0.1, 0.5, '×').replace('<label>', '<label style="flex:1;min-width:150px">') + '</div>' +
+      '<div class="row"><button type="button" class="btn primary" id="play">' + S.t('⏸ Szünet') + '</button>' + rng('sp', S.t('Sebesség'), 0.1, 2, 0.1, 0.5, '×').replace('<label>', '<label style="flex:1;min-width:150px">') + '</div>' +
       '<div class="row">' + PH.map(function (p, i) { return '<button type="button" class="btn" data-ph="' + i + '">' + p[0] + '</button>'; }).join('') + '</div></div></div>';
     var th = 0, playing = true, speed = 0.5, lastPh = -1;
     var r = 40, l = 115, cx = 150, cy = 275;
     var $ = function (s) { return el.querySelector(s); };
     bind(el, function (v) { speed = v.sp; });
-    $('#play').addEventListener('click', function () { playing = !playing; this.textContent = playing ? '⏸ Szünet' : '▶ Indítás'; });
+    $('#play').addEventListener('click', function () { playing = !playing; this.textContent = playing ? S.t('⏸ Szünet') : S.t('▶ Indítás'); });
     el.querySelectorAll('[data-ph]').forEach(function (b) { b.addEventListener('click', function () { th = +b.dataset.ph * 180 + 1; draw(); }); });
     function draw() {
       var a = th * Math.PI / 180, ph = Math.floor((th % 720) / 180);
@@ -208,7 +208,7 @@
       $('#vi').setAttribute('transform', 'translate(0 ' + (ph === 0 ? 10 * Math.sin(local / 180 * Math.PI) : 0) + ')');
       $('#ve').setAttribute('transform', 'translate(0 ' + (ph === 3 ? 10 * Math.sin(local / 180 * Math.PI) : 0) + ')');
       $('#spark').setAttribute('opacity', ph === 2 && local < 25 ? (1 - local / 25).toFixed(2) : 0);
-      $('#deg').textContent = 'főtengely: ' + Math.round(th % 720) + '° / 720°';
+      $('#deg').textContent = S.t('főtengely: ') + Math.round(th % 720) + '° / 720°';
       if (ph !== lastPh) {
         lastPh = ph;
         $('#ph').textContent = PH[ph][0];
@@ -232,9 +232,9 @@
     return d + 'Z';
   }
   S.addWidget('attetel', function (el) {
-    el.innerHTML = head('Fogaskerék-áttétel', 'A kis kerék hajtja a nagyot. Nagyobb hajtott kerék: lassabb forgás, de **nagyobb nyomaték**. Így működik a sebességváltó is.') +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('z1', 'Hajtó kerék fogszáma (z1)', 8, 30, 1, 12, 'fog') + rng('z2', 'Hajtott kerék fogszáma (z2)', 8, 40, 1, 24, 'fog') +
-      rng('n', 'Motor fordulatszáma', 500, 6000, 100, 3000, '1/perc') + rng('m', 'Motor nyomatéka', 50, 400, 10, 200, 'Nm') +
+    el.innerHTML = head(S.t('Fogaskerék-áttétel'), S.t('A kis kerék hajtja a nagyot. Nagyobb hajtott kerék: lassabb forgás, de **nagyobb nyomaték**. Így működik a sebességváltó is.')) +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('z1', S.t('Hajtó kerék fogszáma (z1)'), 8, 30, 1, 12, 'fog') + rng('z2', S.t('Hajtott kerék fogszáma (z2)'), 8, 40, 1, 24, 'fog') +
+      rng('n', S.t('Motor fordulatszáma'), 500, 6000, 100, 3000, '1/perc') + rng('m', S.t('Motor nyomatéka'), 50, 400, 10, 200, 'Nm') +
       '</div><div class="w-out"><svg class="w-svg" viewBox="0 0 340 200" id="g"></svg><div id="r"></div></div></div>';
     var v0, a1 = 0;
     var mod = 5;
@@ -250,17 +250,17 @@
         '<g transform="rotate(' + a1 + ' ' + c1x + ' ' + cy + ')"><path d="' + gearPath(c1x, cy, v.z1, mod) + '" fill="#2f7bf6" opacity=".85"/><circle cx="' + c1x + '" cy="' + cy + '" r="5" fill="var(--surface)"/><line x1="' + c1x + '" y1="' + cy + '" x2="' + (c1x + r1 * 0.7) + '" y2="' + cy + '" stroke="var(--surface)" stroke-width="3"/></g>' +
         '<g transform="rotate(' + a2 + ' ' + c2x + ' ' + cy + ')"><path d="' + gearPath(c2x, cy, v.z2, mod) + '" fill="#f08c2e" opacity=".85"/><circle cx="' + c2x + '" cy="' + cy + '" r="6" fill="var(--surface)"/><line x1="' + c2x + '" y1="' + cy + '" x2="' + (c2x + r2 * 0.7) + '" y2="' + cy + '" stroke="var(--surface)" stroke-width="3"/></g></g>';
       var i = v.z2 / v.z1;
-      el.querySelector('#r').innerHTML = res([['Áttétel (i = z2/z1)', fmt(i) + ' : 1'], ['Kimenő fordulat', fmt(v.n / i, 0) + ' 1/perc'], ['Kimenő nyomaték', fmt(v.m * i, 0) + ' Nm'], ['Teljesítmény (nem változik)', fmt(v.m * v.n * 2 * Math.PI / 60 / 1000, 1) + ' kW']]);
+      el.querySelector('#r').innerHTML = res([[S.t('Áttétel (i = z2/z1)'), fmt(i) + ' : 1'], [S.t('Kimenő fordulat'), fmt(v.n / i, 0) + ' 1/perc'], [S.t('Kimenő nyomaték'), fmt(v.m * i, 0) + ' Nm'], [S.t('Teljesítmény (nem változik)'), fmt(v.m * v.n * 2 * Math.PI / 60 / 1000, 1) + ' kW']]);
     });
   });
 
   /* ---------- 6. Akkupakk tervező (elektromos autó) ---------- */
   S.addWidget('akkupakk', function (el) {
     var chem = 'nmc';
-    el.innerHTML = head('Tervezz akkumulátort egy elektromos autóba!', 'A cellákat sorba kötve nő a **feszültség**, párhuzamosan kötve a **kapacitás**. A kettő szorzata adja az energiát (kWh).') +
+    el.innerHTML = head(S.t('Tervezz akkumulátort egy elektromos autóba!'), S.t('A cellákat sorba kötve nő a **feszültség**, párhuzamosan kötve a **kapacitás**. A kettő szorzata adja az energiát (kWh).')) +
       '<div class="row" style="margin-bottom:10px">' + seg('c', [['nmc', 'NMC cella (3,6 V)'], ['lfp', 'LFP cella (3,2 V)']], chem) + '</div>' +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('s', 'Sorba kötött cellák (S)', 1, 200, 1, 96, 'db') + rng('p', 'Párhuzamos ágak (P)', 1, 60, 1, 46, 'db') +
-      rng('ah', 'Egy cella kapacitása', 1, 100, 0.5, 5, 'Ah') + rng('c', 'Fogyasztás', 12, 25, 0.5, 16, 'kWh/100 km') +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('s', S.t('Sorba kötött cellák (S)'), 1, 200, 1, 96, 'db') + rng('p', S.t('Párhuzamos ágak (P)'), 1, 60, 1, 46, 'db') +
+      rng('ah', S.t('Egy cella kapacitása'), 1, 100, 0.5, 5, 'Ah') + rng('c', S.t('Fogyasztás'), 12, 25, 0.5, 16, 'kWh/100 km') +
       '</div><div class="w-out"><svg class="w-svg" viewBox="0 0 320 120" id="cells"></svg><div id="r"></div><div id="m"></div></div></div>';
     var read = bind(el, update);
     onSeg(el, 'c', function (v) { chem = v; update(read()); });
@@ -269,16 +269,16 @@
       var U = v.s * vc, Ah = v.p * v.ah, kWh = U * Ah / 1000, n = v.s * v.p;
       var wPerCell = vc * v.ah; // Wh
       var mass = n * wPerCell / (chem === 'nmc' ? 250 : 160) * (1 + 0.45); // cellatömeg + ház, hűtés, BMS kb. +45%
-      el.querySelector('#r').innerHTML = res([['Pakk feszültség', fmt(U, 0) + ' V'], ['Pakk kapacitás', fmt(Ah, 0) + ' Ah'], ['Energia', fmt(kWh, 1) + ' kWh'],
-        ['Cellák száma', fmt(n, 0) + ' db'], ['Becsült hatótáv', fmt(kWh * 0.92 / v.c * 100, 0) + ' km'], ['Becsült tömeg', fmt(mass, 0) + ' kg']]);
-      var msg = U > 1000 ? ['bad', 'Ez már túl nagy feszültség egy személyautóhoz.'] : U >= 600 ? ['ok', '800 V-os rendszer: gyorsabb töltés, vékonyabb kábelek (pl. néhány prémium modell).']
-        : U >= 300 ? ['ok', 'Tipikus 400 V-os rendszer, mint a legtöbb mai villanyautóban.'] : ['warn', 'Alacsony feszültség: nagy áram kellene ugyanakkora teljesítményhez, ezért vastagabb kábel kellene.'];
+      el.querySelector('#r').innerHTML = res([[S.t('Pakk feszültség'), fmt(U, 0) + ' V'], [S.t('Pakk kapacitás'), fmt(Ah, 0) + ' Ah'], ['Energia', fmt(kWh, 1) + ' kWh'],
+        [S.t('Cellák száma'), fmt(n, 0) + ' db'], [S.t('Becsült hatótáv'), fmt(kWh * 0.92 / v.c * 100, 0) + ' km'], [S.t('Becsült tömeg'), fmt(mass, 0) + ' kg']]);
+      var msg = U > 1000 ? ['bad', S.t('Ez már túl nagy feszültség egy személyautóhoz.')] : U >= 600 ? ['ok', S.t('800 V-os rendszer: gyorsabb töltés, vékonyabb kábelek (pl. néhány prémium modell).')]
+        : U >= 300 ? ['ok', S.t('Tipikus 400 V-os rendszer, mint a legtöbb mai villanyautóban.')] : ['warn', S.t('Alacsony feszültség: nagy áram kellene ugyanakkora teljesítményhez, ezért vastagabb kábel kellene.')];
       el.querySelector('#m').innerHTML = '<div class="w-msg ' + msg[0] + '">' + msg[1] + '</div>';
       var cols = Math.min(v.s, 24), rows = Math.min(v.p, 6), w = 300 / cols, h = 100 / rows, s = '';
       for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
         s += '<rect x="' + (10 + c * w + 1) + '" y="' + (10 + r * h + 1) + '" width="' + Math.max(1, w - 2) + '" height="' + Math.max(1, h - 2) + '" rx="2" fill="' + (chem === 'nmc' ? '#2f9e6a' : '#3478c6') + '"/>';
       }
-      if (v.s > 24 || v.p > 6) s += '<text x="310" y="114" text-anchor="end" class="svg-muted" font-size="10">(a rajz csak egy részletet mutat)</text>';
+      if (v.s > 24 || v.p > 6) s += '<text x="310" y="114" text-anchor="end" class="svg-muted" font-size="10">' + S.t('(a rajz csak egy részletet mutat)') + '</text>';
       el.querySelector('#cells').innerHTML = s;
     }
   });
@@ -287,10 +287,10 @@
   S.addWidget('fuggveny', function (el, o) {
     var kind = o.kind || 'masodfoku';
     var X = 10;
-    el.innerHTML = head(kind === 'linearis' ? 'Lineáris függvény: y = m·x + b' : 'Másodfokú függvény: y = a·x² + b·x + c',
-      kind === 'linearis' ? 'Az **m** a meredekség (mennyit lép fel, ha egyet lépsz jobbra), a **b** az y-tengellyel vett metszéspont.' : 'Figyeld meg: az **a** előjele dönti el, felfelé vagy lefelé nyílik-e a parabola. A diszkrimináns megmondja, hány zérushely van.') +
+    el.innerHTML = head(kind === 'linearis' ? S.t('Lineáris függvény: y = m·x + b') : S.t('Másodfokú függvény: y = a·x² + b·x + c'),
+      kind === 'linearis' ? S.t('Az **m** a meredekség (mennyit lép fel, ha egyet lépsz jobbra), a **b** az y-tengellyel vett metszéspont.') : S.t('Figyeld meg: az **a** előjele dönti el, felfelé vagy lefelé nyílik-e a parabola. A diszkrimináns megmondja, hány zérushely van.')) +
       '<div class="w-grid"><div class="w-ctrl">' +
-      (kind === 'linearis' ? rng('a', 'm (meredekség)', -5, 5, 0.1, 1, '') + rng('b', 'b (eltolás)', -8, 8, 0.5, 2, '')
+      (kind === 'linearis' ? rng('a', S.t('m (meredekség)'), -5, 5, 0.1, 1, '') + rng('b', S.t('b (eltolás)'), -8, 8, 0.5, 2, '')
         : rng('a', 'a', -3, 3, 0.1, 1, '') + rng('b', 'b', -8, 8, 0.5, 0, '') + rng('c', 'c', -8, 8, 0.5, -4, '')) +
       '<div id="r"></div></div><div class="w-out"><svg class="w-svg" viewBox="-11 -11 22 22" id="p"></svg><div class="w-formula" id="f"></div></div></div>';
     var grid = '';
@@ -307,21 +307,21 @@
       var extra = '', rows = [], ftxt;
       if (kind === 'linearis') {
         ftxt = 'y = ' + fmt(v.a) + '·x ' + (v.b < 0 ? '− ' + fmt(-v.b) : '+ ' + fmt(v.b));
-        rows.push(['Meredekség', fmt(v.a)], ['Metszés az y-tengelyen', '(0; ' + fmt(v.b) + ')']);
-        if (v.a !== 0) { var z = -v.b / v.a; rows.push(['Zérushely', 'x = ' + fmt(z)]); extra += '<circle cx="' + z + '" cy="0" r="0.3" fill="#e5484d"/>'; }
-        rows.push(['Növekvő?', v.a > 0 ? 'igen' : v.a < 0 ? 'nem, csökkenő' : 'konstans']);
+        rows.push([S.t('Meredekség'), fmt(v.a)], [S.t('Metszés az y-tengelyen'), '(0; ' + fmt(v.b) + ')']);
+        if (v.a !== 0) { var z = -v.b / v.a; rows.push([S.t('Zérushely'), 'x = ' + fmt(z)]); extra += '<circle cx="' + z + '" cy="0" r="0.3" fill="#e5484d"/>'; }
+        rows.push([S.t('Növekvő?'), v.a > 0 ? 'igen' : v.a < 0 ? S.t('nem, csökkenő') : 'konstans']);
       } else {
         ftxt = 'y = ' + fmt(v.a) + '·x² ' + (v.b < 0 ? '− ' + fmt(-v.b) : '+ ' + fmt(v.b)) + '·x ' + (v.c < 0 ? '− ' + fmt(-v.c) : '+ ' + fmt(v.c));
-        if (Math.abs(v.a) < 1e-9) rows.push(['Figyelem', 'a = 0: ez már nem parabola, hanem egyenes!']);
+        if (Math.abs(v.a) < 1e-9) rows.push(['Figyelem', S.t('a = 0: ez már nem parabola, hanem egyenes!')]);
         else {
           var D = v.b * v.b - 4 * v.a * v.c, vx = -v.b / (2 * v.a), vy = f(vx);
-          rows.push(['Diszkrimináns (D = b² − 4ac)', fmt(D)], ['Csúcspont', '(' + fmt(vx) + '; ' + fmt(vy) + ')']);
+          rows.push([S.t('Diszkrimináns (D = b² − 4ac)'), fmt(D)], [S.t('Csúcspont'), '(' + fmt(vx) + '; ' + fmt(vy) + ')']);
           if (D > 0) {
             var x1 = (-v.b - Math.sqrt(D)) / (2 * v.a), x2 = (-v.b + Math.sqrt(D)) / (2 * v.a);
-            rows.push(['Zérushelyek', 'x₁ = ' + fmt(x1) + ', x₂ = ' + fmt(x2)]);
+            rows.push([S.t('Zérushelyek'), 'x₁ = ' + fmt(x1) + ', x₂ = ' + fmt(x2)]);
             extra += '<circle cx="' + x1 + '" cy="0" r="0.3" fill="#e5484d"/><circle cx="' + x2 + '" cy="0" r="0.3" fill="#e5484d"/>';
-          } else if (D === 0) { rows.push(['Zérushely', 'egy: x = ' + fmt(vx)]); extra += '<circle cx="' + vx + '" cy="0" r="0.3" fill="#e5484d"/>'; }
-          else rows.push(['Zérushely', 'nincs (D < 0)']);
+          } else if (D === 0) { rows.push([S.t('Zérushely'), 'egy: x = ' + fmt(vx)]); extra += '<circle cx="' + vx + '" cy="0" r="0.3" fill="#e5484d"/>'; }
+          else rows.push([S.t('Zérushely'), 'nincs (D < 0)']);
           extra += '<circle cx="' + vx + '" cy="' + (-vy) + '" r="0.3" fill="#f08c2e"/>';
         }
       }
@@ -333,8 +333,8 @@
 
   /* ---------- 8. Pitagorasz-tétel ---------- */
   S.addWidget('pitagorasz', function (el) {
-    el.innerHTML = head('Pitagorasz-tétel: a² + b² = c²', 'A két befogóra rajzolt négyzet területe együtt pontosan akkora, mint az átfogóra rajzolt négyzeté. Próbáld ki bármilyen oldalakkal!') +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('a', 'a befogó', 1, 12, 0.5, 3, 'egység') + rng('b', 'b befogó', 1, 12, 0.5, 4, 'egység') +
+    el.innerHTML = head(S.t('Pitagorasz-tétel: a² + b² = c²'), S.t('A két befogóra rajzolt négyzet területe együtt pontosan akkora, mint az átfogóra rajzolt négyzeté. Próbáld ki bármilyen oldalakkal!')) +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('a', S.t('a befogó'), 1, 12, 0.5, 3, S.t('egység')) + rng('b', S.t('b befogó'), 1, 12, 0.5, 4, S.t('egység')) +
       '<div id="r"></div></div><div class="w-out"><svg class="w-svg" id="p"></svg><div class="w-formula" id="f"></div></div></div>';
     bind(el, function (v) {
       var a = v.a, b = v.b, c = Math.sqrt(a * a + b * b);
@@ -354,7 +354,7 @@
         '<text x="' + -b / 2 + '" y="' + -b / 2 + '" font-size="' + fs + '" text-anchor="middle" class="svg-text">b² = ' + fmt(b * b) + '</text>' +
         '<text x="' + (a + b) / 2 + '" y="' + -(a + b) / 2 + '" font-size="' + fs + '" text-anchor="middle" class="svg-text">c² = ' + fmt(c * c) + '</text>';
       el.querySelector('#f').textContent = fmt(a) + '² + ' + fmt(b) + '² = ' + fmt(a * a) + ' + ' + fmt(b * b) + ' = ' + fmt(c * c) + ' = c²';
-      el.querySelector('#r').innerHTML = res([['Átfogó (c)', fmt(c, 3)], ['Egész szám?', Math.abs(c - Math.round(c)) < 1e-9 ? 'igen – pitagoraszi számhármas!' : 'nem']]);
+      el.querySelector('#r').innerHTML = res([[S.t('Átfogó (c)'), fmt(c, 3)], [S.t('Egész szám?'), Math.abs(c - Math.round(c)) < 1e-9 ? S.t('igen – pitagoraszi számhármas!') : 'nem']]);
     });
   });
 
@@ -364,7 +364,7 @@
     egyenlet: function () {
       var x = ri(-9, 9), a = ri(2, 9) * (Math.random() < 0.2 ? -1 : 1), b = ri(-20, 20), c = a * x + b;
       return { task: a + '·x ' + (b < 0 ? '− ' + -b : '+ ' + b) + ' = ' + c, answer: x,
-        steps: ['Vonjuk ki mindkét oldalból a(z) ' + b + '-t: ' + a + '·x = ' + (c - b), 'Osszuk el mindkét oldalt ' + a + '-val: x = ' + x] };
+        steps: [S.t('Vonjuk ki mindkét oldalból a(z) ') + b + '-t: ' + a + '·x = ' + (c - b), S.t('Osszuk el mindkét oldalt ') + a + '-val: x = ' + x] };
     },
     szazalek: function () {
       var p = [5, 10, 15, 20, 25, 30, 40, 50, 75][ri(0, 8)], base = ri(2, 40) * 20;
@@ -381,14 +381,14 @@
       var a = ri(1, 5), b = ri(2, 6), c = ri(1, 5), d = ri(2, 6);
       function g(x, y) { return y ? g(y, x % y) : x; }
       var n = a * d + c * b, m = b * d, k = g(n, m);
-      return { task: a + '/' + b + ' + ' + c + '/' + d + ' = ? (tizedes törtként)', answer: Math.round(n / m * 100) / 100, tol: 0.01,
-        steps: ['Közös nevező: ' + b + '·' + d + ' = ' + m, 'Számláló: ' + a + '·' + d + ' + ' + c + '·' + b + ' = ' + n, 'Eredmény: ' + n + '/' + m + (k > 1 ? ' = ' + n / k + '/' + m / k : '') + ' ≈ ' + fmt(n / m)] };
+      return { task: a + '/' + b + ' + ' + c + '/' + d + S.t(' = ? (tizedes törtként)'), answer: Math.round(n / m * 100) / 100, tol: 0.01,
+        steps: [S.t('Közös nevező: ') + b + '·' + d + ' = ' + m, S.t('Számláló: ') + a + '·' + d + ' + ' + c + '·' + b + ' = ' + n, S.t('Eredmény: ') + n + '/' + m + (k > 1 ? ' = ' + n / k + '/' + m / k : '') + ' ≈ ' + fmt(n / m)] };
     },
     szamrendszer: function () {
       var n = ri(5, 255), k = ri(0, 2);
-      if (k === 0) return { task: n + ' (tízes) = ? (kettes számrendszerben)', answerStr: n.toString(2), steps: ['Oszd el sorban 2-vel, és írd le a maradékokat alulról felfelé.', n + ' = ' + n.toString(2) + '₂'] };
-      if (k === 1) { var b = n.toString(2); return { task: b + '₂ = ? (tízes számrendszerben)', answer: n, steps: [b.split('').map(function (d, i) { return d + '·2^' + (b.length - 1 - i); }).join(' + ') + ' = ' + n] }; }
-      return { task: n + ' (tízes) = ? (tizenhatos, hexadecimális)', answerStr: n.toString(16).toUpperCase(), steps: [n + ' = ' + Math.floor(n / 16) + '·16 + ' + (n % 16), 'A 10–15 számjegyek: A–F. Eredmény: ' + n.toString(16).toUpperCase() + '₁₆'] };
+      if (k === 0) return { task: n + S.t(' (tízes) = ? (kettes számrendszerben)'), answerStr: n.toString(2), steps: [S.t('Oszd el sorban 2-vel, és írd le a maradékokat alulról felfelé.'), n + ' = ' + n.toString(2) + '₂'] };
+      if (k === 1) { var b = n.toString(2); return { task: b + S.t('₂ = ? (tízes számrendszerben)'), answer: n, steps: [b.split('').map(function (d, i) { return d + '·2^' + (b.length - 1 - i); }).join(' + ') + ' = ' + n] }; }
+      return { task: n + S.t(' (tízes) = ? (tizenhatos, hexadecimális)'), answerStr: n.toString(16).toUpperCase(), steps: [n + ' = ' + Math.floor(n / 16) + '·16 + ' + (n % 16), S.t('A 10–15 számjegyek: A–F. Eredmény: ') + n.toString(16).toUpperCase() + '₁₆'] };
     },
     oszthatosag: function () {
       function g(x, y) { return y ? g(y, x % y) : x; }
@@ -396,44 +396,44 @@
       if (a === b) b += f;
       var lnko = g(a, b), lkkt = a * b / lnko;
       return Math.random() < 0.5
-        ? { task: 'Mennyi (' + a + '; ' + b + ') legnagyobb közös osztója?', answer: lnko, steps: ['Euklideszi algoritmus vagy prímtényezős felbontás: a közös prímtényezők a legkisebb kitevőn.', 'LNKO = ' + lnko] }
-        : { task: 'Mennyi [' + a + '; ' + b + '] legkisebb közös többszöröse?', answer: lkkt, steps: ['LKKT = a · b / LNKO = ' + a + ' · ' + b + ' / ' + lnko, 'LKKT = ' + lkkt] };
+        ? { task: 'Mennyi (' + a + '; ' + b + S.t(') legnagyobb közös osztója?'), answer: lnko, steps: [S.t('Euklideszi algoritmus vagy prímtényezős felbontás: a közös prímtényezők a legkisebb kitevőn.'), 'LNKO = ' + lnko] }
+        : { task: 'Mennyi [' + a + '; ' + b + S.t('] legkisebb közös többszöröse?'), answer: lkkt, steps: ['LKKT = a · b / LNKO = ' + a + ' · ' + b + ' / ' + lnko, 'LKKT = ' + lkkt] };
     },
     negativ: function () {
       var a = ri(-20, 20), b = ri(-12, 12), op = ['+', '−', '·'][ri(0, 2)];
       var r = op === '+' ? a + b : op === '−' ? a - b : a * b;
       function p(x) { return x < 0 ? '(' + x + ')' : '' + x; }
       return { task: p(a) + ' ' + op + ' ' + p(b) + ' = ?', answer: r,
-        steps: [op === '·' ? 'Szorzásnál: azonos előjelek → pozitív, különbözők → negatív eredmény.' : op === '−' ? 'Negatív szám kivonása = az ellentettjének hozzáadása: ' + a + ' + ' + p(-b) : 'Különböző előjelűeknél: a nagyobb abszolút értékűből vond ki a kisebbet, az előjel a nagyobbé.', '= ' + r] };
+        steps: [op === '·' ? S.t('Szorzásnál: azonos előjelek → pozitív, különbözők → negatív eredmény.') : op === '−' ? S.t('Negatív szám kivonása = az ellentettjének hozzáadása: ') + a + ' + ' + p(-b) : S.t('Különböző előjelűeknél: a nagyobb abszolút értékűből vond ki a kisebbet, az előjel a nagyobbé.'), '= ' + r] };
     },
     mertekegyseg: function () {
-      var T = [['km', 'm', 1000], ['m', 'cm', 100], ['cm', 'mm', 10], ['kg', 'g', 1000], ['t', 'kg', 1000], ['l', 'dl', 10], ['l', 'ml', 1000], ['óra', 'perc', 60], ['perc', 'másodperc', 60], ['m²', 'dm²', 100], ['m²', 'cm²', 10000], ['dm³', 'cm³', 1000], ['m³', 'l', 1000]];
+      var T = [['km', 'm', 1000], ['m', 'cm', 100], ['cm', 'mm', 10], ['kg', 'g', 1000], ['t', 'kg', 1000], ['l', 'dl', 10], ['l', 'ml', 1000], [S.t('óra'), 'perc', 60], ['perc', S.t('másodperc'), 60], ['m²', 'dm²', 100], ['m²', 'cm²', 10000], ['dm³', 'cm³', 1000], ['m³', 'l', 1000]];
       var t = T[ri(0, T.length - 1)], v = ri(1, 40) / [1, 2, 4, 5, 10][ri(0, 4)];
-      if (Math.random() < 0.5) return { task: fmt(v) + ' ' + t[0] + ' = ? ' + t[1], answer: v * t[2], tol: 1e-6, steps: ['1 ' + t[0] + ' = ' + t[2] + ' ' + t[1] + ', tehát szorozni kell: ' + fmt(v) + ' · ' + t[2] + ' = ' + fmt(v * t[2]) + ' ' + t[1]] };
+      if (Math.random() < 0.5) return { task: fmt(v) + ' ' + t[0] + ' = ? ' + t[1], answer: v * t[2], tol: 1e-6, steps: ['1 ' + t[0] + ' = ' + t[2] + ' ' + t[1] + S.t(', tehát szorozni kell: ') + fmt(v) + ' · ' + t[2] + ' = ' + fmt(v * t[2]) + ' ' + t[1]] };
       var w = v * t[2];
-      return { task: fmt(w) + ' ' + t[1] + ' = ? ' + t[0], answer: v, tol: 1e-6, steps: ['1 ' + t[0] + ' = ' + t[2] + ' ' + t[1] + ', tehát osztani kell: ' + fmt(w) + ' / ' + t[2] + ' = ' + fmt(v) + ' ' + t[0]] };
+      return { task: fmt(w) + ' ' + t[1] + ' = ? ' + t[0], answer: v, tol: 1e-6, steps: ['1 ' + t[0] + ' = ' + t[2] + ' ' + t[1] + S.t(', tehát osztani kell: ') + fmt(w) + ' / ' + t[2] + ' = ' + fmt(v) + ' ' + t[0]] };
     },
     kerulet: function () {
       var k = ri(0, 4), a = ri(2, 15), b = ri(2, 15), r = ri(1, 10);
-      if (k === 0) return { task: 'Téglalap: a = ' + a + ' cm, b = ' + b + ' cm. Kerülete = ? cm', answer: 2 * (a + b), steps: ['K = 2·(a + b) = 2·(' + a + ' + ' + b + ') = ' + 2 * (a + b) + ' cm'] };
-      if (k === 1) return { task: 'Téglalap: a = ' + a + ' cm, b = ' + b + ' cm. Területe = ? cm²', answer: a * b, steps: ['T = a·b = ' + a + '·' + b + ' = ' + a * b + ' cm²'] };
-      if (k === 2) return { task: 'Háromszög: alap = ' + a + ' cm, magasság = ' + b + ' cm. Területe = ? cm²', answer: a * b / 2, steps: ['T = a·m / 2 = ' + a + '·' + b + ' / 2 = ' + fmt(a * b / 2) + ' cm²'] };
-      if (k === 3) return { task: 'Kör: r = ' + r + ' cm. Területe = ? cm² (π ≈ 3,14, két tizedesre)', answer: Math.round(3.14 * r * r * 100) / 100, tol: 0.06, steps: ['T = r²·π = ' + r + '²·3,14 = ' + fmt(3.14 * r * r) + ' cm²'] };
-      return { task: 'Kocka: a = ' + r + ' cm. Térfogata = ? cm³', answer: r * r * r, steps: ['V = a³ = ' + r + '³ = ' + r * r * r + ' cm³'] };
+      if (k === 0) return { task: S.t('Téglalap: a = ') + a + ' cm, b = ' + b + S.t(' cm. Kerülete = ? cm'), answer: 2 * (a + b), steps: ['K = 2·(a + b) = 2·(' + a + ' + ' + b + ') = ' + 2 * (a + b) + ' cm'] };
+      if (k === 1) return { task: S.t('Téglalap: a = ') + a + ' cm, b = ' + b + S.t(' cm. Területe = ? cm²'), answer: a * b, steps: ['T = a·b = ' + a + '·' + b + ' = ' + a * b + ' cm²'] };
+      if (k === 2) return { task: S.t('Háromszög: alap = ') + a + S.t(' cm, magasság = ') + b + S.t(' cm. Területe = ? cm²'), answer: a * b / 2, steps: ['T = a·m / 2 = ' + a + '·' + b + ' / 2 = ' + fmt(a * b / 2) + ' cm²'] };
+      if (k === 3) return { task: S.t('Kör: r = ') + r + S.t(' cm. Területe = ? cm² (π ≈ 3,14, két tizedesre)'), answer: Math.round(3.14 * r * r * 100) / 100, tol: 0.06, steps: ['T = r²·π = ' + r + '²·3,14 = ' + fmt(3.14 * r * r) + ' cm²'] };
+      return { task: 'Kocka: a = ' + r + S.t(' cm. Térfogata = ? cm³'), answer: r * r * r, steps: ['V = a³ = ' + r + '³ = ' + r * r * r + ' cm³'] };
     },
     mol: function () {
       var S2 = [['H₂O', 18], ['CO₂', 44], ['NaCl', 58.5], ['O₂', 32], ['C', 12], ['CH₄', 16], ['NH₃', 17], ['Fe', 56]];
       var s = S2[ri(0, S2.length - 1)], n = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5][ri(0, 7)], m = s[1] * n;
       return Math.random() < 0.5
-        ? { task: fmt(m) + ' g ' + s[0] + ' hány mol? (M = ' + fmt(s[1]) + ' g/mol)', answer: n, tol: 0.01, steps: ['n = m / M = ' + fmt(m) + ' / ' + fmt(s[1]) + ' = ' + fmt(n) + ' mol'] }
-        : { task: fmt(n) + ' mol ' + s[0] + ' tömege hány gramm? (M = ' + fmt(s[1]) + ' g/mol)', answer: m, tol: 0.01, steps: ['m = n · M = ' + fmt(n) + ' · ' + fmt(s[1]) + ' = ' + fmt(m) + ' g'] };
+        ? { task: fmt(m) + ' g ' + s[0] + S.t(' hány mol? (M = ') + fmt(s[1]) + ' g/mol)', answer: n, tol: 0.01, steps: ['n = m / M = ' + fmt(m) + ' / ' + fmt(s[1]) + ' = ' + fmt(n) + ' mol'] }
+        : { task: fmt(n) + ' mol ' + s[0] + S.t(' tömege hány gramm? (M = ') + fmt(s[1]) + ' g/mol)', answer: m, tol: 0.01, steps: ['m = n · M = ' + fmt(n) + ' · ' + fmt(s[1]) + ' = ' + fmt(m) + ' g'] };
     }
   };
   S.addWidget('gyakorlas', function (el, o) {
     var kind = o.kind || 'egyenlet', cur, streak = 0, total = 0, good = 0;
-    el.innerHTML = head(o.title || 'Gyakorolj!', o.help || 'Végtelen sok feladat: mindig újat kapsz. Írd be a választ, és nézd meg a megoldás lépéseit.') +
-      '<div class="practice"><div class="task" id="t"></div><form class="row" id="fm"><input type="text" inputmode="' + (kind === 'szamrendszer' ? 'text' : 'decimal') + '" id="in" aria-label="Válasz" placeholder="válasz">' +
-      '<button class="btn primary" type="submit">Ellenőrzés</button><button class="btn" type="button" id="nx">Új feladat</button></form>' +
+    el.innerHTML = head(o.title || 'Gyakorolj!', o.help || S.t('Végtelen sok feladat: mindig újat kapsz. Írd be a választ, és nézd meg a megoldás lépéseit.')) +
+      '<div class="practice"><div class="task" id="t"></div><form class="row" id="fm"><input type="text" inputmode="' + (kind === 'szamrendszer' ? 'text' : 'decimal') + '" id="in" aria-label="' + S.esc(S.t('Válasz')) + '" placeholder="' + S.esc(S.t('válasz')) + '">' +
+      '<button class="btn primary" type="submit">' + S.t('Ellenőrzés') + '</button><button class="btn" type="button" id="nx">' + S.t('Új feladat') + '</button></form>' +
       '<div id="fb" style="margin-top:10px"></div><p class="muted" id="st"></p></div>';
     var $ = function (s) { return el.querySelector(s); };
     function next() { cur = GEN[kind](); $('#t').textContent = cur.task; $('#in').value = ''; $('#fb').innerHTML = ''; }
@@ -441,17 +441,17 @@
       e.preventDefault();
       var raw = $('#in').value.replace(/\s/g, ''), ok;
       if (cur.answerStr != null) {
-        if (!raw) { $('#fb').innerHTML = '<div class="w-msg warn">Írj be egy választ!</div>'; return; }
+        if (!raw) { $('#fb').innerHTML = '<div class="w-msg warn">' + S.t('Írj be egy választ!') + '</div>'; return; }
         ok = raw.toUpperCase().replace(/^0+(?=.)/, '') === cur.answerStr;
       } else {
         var val = parseFloat(raw.replace(',', '.'));
-        if (isNaN(val)) { $('#fb').innerHTML = '<div class="w-msg warn">Írj be egy számot!</div>'; return; }
+        if (isNaN(val)) { $('#fb').innerHTML = '<div class="w-msg warn">' + S.t('Írj be egy számot!') + '</div>'; return; }
         ok = Math.abs(val - cur.answer) <= (cur.tol || 1e-6);
       }
       total++; if (ok) { good++; streak++; } else streak = 0;
-      $('#fb').innerHTML = '<div class="w-msg ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✔ Helyes!' : '✘ Nem jó. A helyes válasz: ' + (cur.answerStr != null ? cur.answerStr : fmt(cur.answer))) + '</div>' +
+      $('#fb').innerHTML = '<div class="w-msg ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✔ Helyes!' : S.t('✘ Nem jó. A helyes válasz: ') + (cur.answerStr != null ? cur.answerStr : fmt(cur.answer))) + '</div>' +
         '<div class="w-formula" style="margin-top:8px">' + cur.steps.map(esc).join('<br>') + '</div>';
-      $('#st').textContent = 'Eredmény: ' + good + ' / ' + total + (streak > 1 ? ' · sorozat: ' + streak + ' 🔥' : '');
+      $('#st').textContent = S.t('Eredmény: ') + good + ' / ' + total + (streak > 1 ? ' · sorozat: ' + streak + ' 🔥' : '');
     });
     $('#nx').addEventListener('click', next);
     next();
@@ -461,12 +461,12 @@
   S.addWidget('idovonal', function (el, o) {
     var ev = (o.events || []).slice().sort(function (a, b) { return a.year - b.year; });
     var sel = 0;
-    el.innerHTML = head(o.title || 'Idővonal', o.help || (o.steps ? 'Kattints egy lépésre a részletekért, utána próbáld ki a sorrendi játékot!' : 'Kattints egy évszámra a részletekért, utána próbáld ki az időrendi játékot!')) +
+    el.innerHTML = head(o.title || S.t('Idővonal'), o.help || (o.steps ? S.t('Kattints egy lépésre a részletekért, utána próbáld ki a sorrendi játékot!') : S.t('Kattints egy évszámra a részletekért, utána próbáld ki az időrendi játékot!'))) +
       '<div class="tl" id="tl">' + ev.map(function (e, i) {
         return '<button type="button" data-i="' + i + '"><i></i><b>' + esc(e.label || e.year) + '</b><span>' + esc(e.title) + '</span></button>';
       }).join('') + '</div><div class="tl-detail" id="d"></div>' +
-      '<div class="order-game"><b>' + (o.steps ? 'Játék: tedd helyes sorrendbe!' : 'Játék: tedd időrendbe!') + '</b><span class="muted">' + (o.steps ? 'Kattints a lépésekre az elsőtől az utolsóig.' : 'Kattints az eseményekre a legkorábbitól a legkésőbbiig.') + '</span><div class="pool" id="pool"></div><div id="gm"></div>' +
-      '<div><button type="button" class="btn" id="ng">Új kör</button></div></div>';
+      '<div class="order-game"><b>' + (o.steps ? S.t('Játék: tedd helyes sorrendbe!') : S.t('Játék: tedd időrendbe!')) + '</b><span class="muted">' + (o.steps ? S.t('Kattints a lépésekre az elsőtől az utolsóig.') : S.t('Kattints az eseményekre a legkorábbitól a legkésőbbiig.')) + '</span><div class="pool" id="pool"></div><div id="gm"></div>' +
+      '<div><button type="button" class="btn" id="ng">' + S.t('Új kör') + '</button></div></div>';
     function paint() {
       el.querySelectorAll('#tl button').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === sel); });
       var e = ev[sel];
@@ -484,8 +484,8 @@
           var e = pick[+b.dataset.i];
           if (e === sorted[k]) {
             k++; b.disabled = true; b.textContent = k + '. ' + e.title + ' (' + (e.label || e.year) + ')';
-            if (k === sorted.length) el.querySelector('#gm').innerHTML = '<div class="w-msg ok">Kész! ' + (miss ? miss + ' tévedéssel.' : 'Hibátlanul! 🎉') + '</div>';
-          } else { miss++; el.querySelector('#gm').innerHTML = '<div class="w-msg bad">Nem ez következik. Gondold át újra!</div>'; }
+            if (k === sorted.length) el.querySelector('#gm').innerHTML = S.t('<div class="w-msg ok">Kész! ') + (miss ? miss + ' tévedéssel.' : S.t('Hibátlanul! 🎉')) + '</div>';
+          } else { miss++; el.querySelector('#gm').innerHTML = '<div class="w-msg bad">' + S.t('Nem ez következik. Gondold át újra!') + '</div>'; }
         });
       });
     }
@@ -496,11 +496,11 @@
   /* ---------- 11. Ferde hajítás ---------- */
   S.addWidget('hajitas', function (el) {
     var g = 9.81, t = null;
-    el.innerHTML = head('Ferde hajítás', 'Állítsd be a kezdősebességet és a szöget, válaszd ki a bolygót, és lőj! (A légellenállást most elhanyagoljuk.)') +
-      '<div class="row" style="margin-bottom:10px">' + seg('g', [['9.81', 'Föld'], ['1.62', 'Hold'], ['3.71', 'Mars'], ['24.79', 'Jupiter']], '9.81') + '</div>' +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('v', 'Kezdősebesség', 5, 50, 1, 20, 'm/s') + rng('a', 'Kilövési szög', 5, 85, 1, 45, '°') +
-      '<button type="button" class="btn primary" id="go">🚀 Kilövés</button><div id="r"></div></div>' +
-      '<div class="w-out"><svg class="w-svg" viewBox="0 0 400 220" id="s"></svg><div class="w-formula">távolság = v²·sin(2α) / g,   max. magasság = v²·sin²(α) / (2g)</div></div></div>';
+    el.innerHTML = head(S.t('Ferde hajítás'), S.t('Állítsd be a kezdősebességet és a szöget, válaszd ki a bolygót, és lőj! (A légellenállást most elhanyagoljuk.)')) +
+      '<div class="row" style="margin-bottom:10px">' + seg('g', [['9.81', S.t('Föld')], ['1.62', 'Hold'], ['3.71', 'Mars'], ['24.79', 'Jupiter']], '9.81') + '</div>' +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('v', S.t('Kezdősebesség'), 5, 50, 1, 20, 'm/s') + rng('a', S.t('Kilövési szög'), 5, 85, 1, 45, '°') +
+      '<button type="button" class="btn primary" id="go">' + S.t('🚀 Kilövés') + '</button><div id="r"></div></div>' +
+      '<div class="w-out"><svg class="w-svg" viewBox="0 0 400 220" id="s"></svg><div class="w-formula">' + S.t('távolság = v²·sin(2α) / g,   max. magasság = v²·sin²(α) / (2g)') + '</div></div></div>';
     var cur;
     var read = bind(el, function (v) { cur = v; t = null; draw(); });
     onSeg(el, 'g', function (val) { g = parseFloat(val); t = null; draw(); });
@@ -518,7 +518,7 @@
         '<line x1="' + (20 + R / 2 * sc) + '" y1="200" x2="' + (20 + R / 2 * sc) + '" y2="' + (200 - H * sc) + '" stroke="var(--muted)" stroke-dasharray="2 3"/>' +
         '<text x="' + (24 + R / 2 * sc) + '" y="' + (196 - H * sc) + '" font-size="11" class="svg-muted">' + fmt(H, 1) + ' m</text>' +
         '<text x="' + Math.min(380, 20 + R * sc) + '" y="214" font-size="11" text-anchor="end" class="svg-muted">' + fmt(R, 1) + ' m</text>' + ball;
-      el.querySelector('#r').innerHTML = res([['Távolság', fmt(R, 1) + ' m'], ['Max. magasság', fmt(H, 1) + ' m'], ['Repülési idő', fmt(T, 2) + ' s']]);
+      el.querySelector('#r').innerHTML = res([[S.t('Távolság'), fmt(R, 1) + ' m'], [S.t('Max. magasság'), fmt(H, 1) + ' m'], [S.t('Repülési idő'), fmt(T, 2) + ' s']]);
       return T;
     }
     loop(el, function (dt) {
@@ -530,12 +530,12 @@
   });
 
   /* ---------- 12. Atomépítő ---------- */
-  var EL = [['H', 'hidrogén', 0], ['He', 'hélium', 2], ['Li', 'lítium', 4], ['Be', 'berillium', 5], ['B', 'bór', 6], ['C', 'szén', 6], ['N', 'nitrogén', 7],
-    ['O', 'oxigén', 8], ['F', 'fluor', 10], ['Ne', 'neon', 10], ['Na', 'nátrium', 12], ['Mg', 'magnézium', 12], ['Al', 'alumínium', 14], ['Si', 'szilícium', 14],
-    ['P', 'foszfor', 16], ['S', 'kén', 16], ['Cl', 'klór', 18], ['Ar', 'argon', 22], ['K', 'kálium', 20], ['Ca', 'kalcium', 20]];
+  var EL = [['H', S.t('hidrogén'), 0], ['He', S.t('hélium'), 2], ['Li', S.t('lítium'), 4], ['Be', 'berillium', 5], ['B', S.t('bór'), 6], ['C', S.t('szén'), 6], ['N', S.t('nitrogén'), 7],
+    ['O', S.t('oxigén'), 8], ['F', 'fluor', 10], ['Ne', 'neon', 10], ['Na', S.t('nátrium'), 12], ['Mg', S.t('magnézium'), 12], ['Al', S.t('alumínium'), 14], ['Si', S.t('szilícium'), 14],
+    ['P', 'foszfor', 16], ['S', S.t('kén'), 16], ['Cl', S.t('klór'), 18], ['Ar', 'argon', 22], ['K', S.t('kálium'), 20], ['Ca', 'kalcium', 20]];
   S.addWidget('atomepito', function (el, o) {
     var st = { p: o.p || 6, n: o.n != null ? o.n : 6, e: o.e || 6 };
-    el.innerHTML = head('Építs atomot!', 'A **protonok száma** dönti el, melyik elemről van szó. A neutronok az izotópot, az elektronok a töltést változtatják.') +
+    el.innerHTML = head(S.t('Építs atomot!'), S.t('A **protonok száma** dönti el, melyik elemről van szó. A neutronok az izotópot, az elektronok a töltést változtatják.')) +
       '<div class="w-grid"><div class="w-ctrl">' +
       [['p', 'Protonok (+)', '#e5484d'], ['n', 'Neutronok (0)', '#8d96a8'], ['e', 'Elektronok (−)', '#2f7bf6']].map(function (x) {
         return '<div class="counter"><span style="width:130px"><span style="color:' + x[2] + '">●</span> ' + x[1] + '</span><button type="button" data-d="-1" data-k="' + x[0] + '">−</button><b id="c' + x[0] + '"></b><button type="button" data-d="1" data-k="' + x[0] + '">+</button></div>';
@@ -551,9 +551,9 @@
       ['p', 'n', 'e'].forEach(function (k) { el.querySelector('#c' + k).textContent = st[k]; });
       var E = EL[st.p - 1], q = st.p - st.e, A = st.p + st.n;
       var name = E[1] + (q ? (q > 0 ? ' ion (' + q + '+)' : ' ion (' + -q + '−)') : ' atom');
-      el.querySelector('#r').innerHTML = res([['Elem', E[0] + ' – ' + E[1]], ['Rendszám (Z)', st.p], ['Tömegszám (A)', A], ['Töltés', q === 0 ? 'semleges' : (q > 0 ? '+' : '−') + Math.abs(q)]]);
+      el.querySelector('#r').innerHTML = res([['Elem', E[0] + ' – ' + E[1]], [S.t('Rendszám (Z)'), st.p], [S.t('Tömegszám (A)'), A], [S.t('Töltés'), q === 0 ? 'semleges' : (q > 0 ? '+' : '−') + Math.abs(q)]]);
       var stable = st.n === E[2] || (st.p === 1 && st.n <= 1) || (Math.abs(st.n - E[2]) <= 1 && st.p > 5);
-      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (stable ? 'ok' : 'warn') + '">' + esc(name) + ' · ' + E[0] + '-' + A + (stable ? ' – létező, stabil (vagy közel stabil) izotóp.' : ' – ez az izotóp instabil vagy nagyon ritka.') + '</div>';
+      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (stable ? 'ok' : 'warn') + '">' + esc(name) + ' · ' + E[0] + '-' + A + (stable ? S.t(' – létező, stabil (vagy közel stabil) izotóp.') : S.t(' – ez az izotóp instabil vagy nagyon ritka.')) + '</div>';
     }
     loop(el, function (dt) {
       rot += dt * 25;
@@ -584,10 +584,10 @@
   });
   /* ---------- 13. MOSFET kimeneti karakterisztika (egyetemi) ---------- */
   S.addWidget('mosfet-iv', function (el, o) {
-    el.innerHTML = head(o.title || 'MOSFET kimeneti karakterisztika: I_D(U_DS)', o.help || 'Négyzetes (Shichman–Hodges) modell, n-csatornás MOSFET. Állítsd a gate-feszültséget, a drain-feszültséget és a hőmérsékletet: a piros pont a munkapont. Melegben csökken a mozgékonyság (és a küszöbfeszültség), ezért kisebb lesz a telítési áram.') +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('ugs', 'Gate–source feszültség (U_GS)', 0, 5, 0.1, 3, 'V') + rng('uds', 'Drain–source feszültség (U_DS)', 0, 5, 0.05, 2, 'V') +
-      rng('t', 'Hőmérséklet', -40, 150, 5, 25, '°C') + '<div id="r"></div><div id="m"></div></div>' +
-      '<div class="w-out"><svg class="w-svg" viewBox="0 0 360 260" id="p"></svg><div class="w-formula">lineáris: I_D = k·[(U_GS − U_T)·U_DS − U_DS²/2]·(1 + λ·U_DS)<br>telítés: I_D = (k/2)·(U_GS − U_T)²·(1 + λ·U_DS)</div></div></div>';
+    el.innerHTML = head(o.title || 'MOSFET kimeneti karakterisztika: I_D(U_DS)', o.help || S.t('Négyzetes (Shichman–Hodges) modell, n-csatornás MOSFET. Állítsd a gate-feszültséget, a drain-feszültséget és a hőmérsékletet: a piros pont a munkapont. Melegben csökken a mozgékonyság (és a küszöbfeszültség), ezért kisebb lesz a telítési áram.')) +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('ugs', S.t('Gate–source feszültség (U_GS)'), 0, 5, 0.1, 3, 'V') + rng('uds', S.t('Drain–source feszültség (U_DS)'), 0, 5, 0.05, 2, 'V') +
+      rng('t', S.t('Hőmérséklet'), -40, 150, 5, 25, '°C') + '<div id="r"></div><div id="m"></div></div>' +
+      S.t('<div class="w-out"><svg class="w-svg" viewBox="0 0 360 260" id="p"></svg><div class="w-formula">lineáris: I_D = k·[(U_GS − U_T)·U_DS − U_DS²/2]·(1 + λ·U_DS)<br>telítés: I_D = (k/2)·(U_GS − U_T)²·(1 + λ·U_DS)</div></div></div>');
     var X0 = 44, Y0 = 228, W = 300, H = 210, IMAX = 40;
     function model(T) {
       var TK = T + 273.15;
@@ -605,7 +605,7 @@
       var m = model(v.t), s = '';
       for (var g = 0; g <= 5; g++) s += '<line x1="' + sx(g) + '" y1="' + Y0 + '" x2="' + sx(g) + '" y2="' + (Y0 - H) + '" class="svg-grid"/><text x="' + sx(g) + '" y="' + (Y0 + 16) + '" text-anchor="middle" font-size="11" class="svg-muted">' + g + '</text>';
       for (var i = 0; i <= IMAX; i += 10) s += '<line x1="' + X0 + '" y1="' + sy(i) + '" x2="' + (X0 + W) + '" y2="' + sy(i) + '" class="svg-grid"/><text x="' + (X0 - 6) + '" y="' + (sy(i) + 4) + '" text-anchor="end" font-size="11" class="svg-muted">' + i + '</text>';
-      s += '<text x="' + (X0 + W) + '" y="' + (Y0 + 30) + '" text-anchor="end" font-size="11" class="svg-muted">U_DS [V]</text><text x="6" y="' + (Y0 - H - 6) + '" font-size="11" class="svg-muted">I_D [mA]</text>';
+      s += '<text x="' + (X0 + W) + '" y="' + (Y0 + 30) + '" text-anchor="end" font-size="11" class="svg-muted">' + S.t('U_DS [V]') + '</text><text x="6" y="' + (Y0 - H - 6) + '" font-size="11" class="svg-muted">' + S.t('I_D [mA]') + '</text>';
       // telítési határ (U_DS = U_GS − U_T) parabolája
       var b = '';
       for (var u = 0; u <= 4.6; u += 0.1) { var ib = m.k / 2 * u * u * (1 + m.lam * u); b += (u ? 'L' : 'M') + sx(u).toFixed(1) + ' ' + sy(ib).toFixed(1); }
@@ -620,40 +620,40 @@
       var I = id(m, v.ugs, v.uds);
       s += '<path d="' + cur + '" fill="none" stroke="#2f7bf6" stroke-width="3"/><circle cx="' + sx(v.uds) + '" cy="' + sy(I) + '" r="6" fill="#e5484d" stroke="var(--surface)" stroke-width="2"/>';
       el.querySelector('#p').innerHTML = s;
-      var ov = v.ugs - m.ut, reg = ov <= 0 ? 'lezárt (cut-off)' : v.uds < ov ? 'lineáris / trióda' : 'telítéses (aktív)';
+      var ov = v.ugs - m.ut, reg = ov <= 0 ? S.t('lezárt (cut-off)') : v.uds < ov ? S.t('lineáris / trióda') : S.t('telítéses (aktív)');
       var gm = ov <= 0 ? 0 : v.uds < ov ? m.k * v.uds : m.k * ov * (1 + m.lam * v.uds);
-      el.querySelector('#r').innerHTML = res([['Munkatartomány', reg], ['Drain-áram (I_D)', fmt(I, 2) + ' mA'], ['Küszöbfeszültség (U_T)', fmt(m.ut, 3) + ' V'], ['U_DS,sat = U_GS − U_T', ov > 0 ? fmt(ov, 2) + ' V' : '–'], ['Meredekség (g_m)', fmt(gm, 2) + ' mS'], ['k (μ·C_ox·W/L)', fmt(m.k, 2) + ' mA/V²']]);
-      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (ov <= 0 ? 'warn' : 'ok') + '">' + (ov <= 0 ? 'U_GS < U_T: nincs inverziós csatorna, a tranzisztor zárva van (digitálisan: kikapcsolt állapot).'
-        : v.uds < ov ? 'Lineáris tartomány: a csatorna végig kialakult, a tranzisztor vezérelt ellenállásként viselkedik (digitálisan: bekapcsolt kapcsoló).'
-          : 'Telítés: a csatorna a drain felől elzáródott (pinch-off), az áram alig függ U_DS-től. Analóg erősítők itt dolgoznak.') + '</div>';
+      el.querySelector('#r').innerHTML = res([[S.t('Munkatartomány'), reg], [S.t('Drain-áram (I_D)'), fmt(I, 2) + ' mA'], [S.t('Küszöbfeszültség (U_T)'), fmt(m.ut, 3) + ' V'], ['U_DS,sat = U_GS − U_T', ov > 0 ? fmt(ov, 2) + ' V' : '–'], [S.t('Meredekség (g_m)'), fmt(gm, 2) + ' mS'], ['k (μ·C_ox·W/L)', fmt(m.k, 2) + ' mA/V²']]);
+      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (ov <= 0 ? 'warn' : 'ok') + '">' + (ov <= 0 ? S.t('U_GS < U_T: nincs inverziós csatorna, a tranzisztor zárva van (digitálisan: kikapcsolt állapot).')
+        : v.uds < ov ? S.t('Lineáris tartomány: a csatorna végig kialakult, a tranzisztor vezérelt ellenállásként viselkedik (digitálisan: bekapcsolt kapcsoló).')
+          : S.t('Telítés: a csatorna a drain felől elzáródott (pinch-off), az áram alig függ U_DS-től. Analóg erősítők itt dolgoznak.')) + '</div>';
     });
   });
 
   /* ---------- 14. Processzor teljesítményfelvétele (egyetemi) ---------- */
   S.addWidget('cpu-teljesitmeny', function (el, o) {
-    el.innerHTML = head(o.title || 'Mennyit fogyaszt egy processzor? P = α·C·V²·f + P_szivárgás', o.help || 'Állítsd a paramétereket, és figyeld, hogyan nő a hőtermelés. A feszültség négyzetesen számít!') +
-      '<div class="w-grid"><div class="w-ctrl">' + rng('f', 'Órajel (f)', 0.5, 6, 0.1, 4, 'GHz') + rng('v', 'Tápfeszültség (V)', 0.6, 1.5, 0.01, 1.2, 'V') +
-      rng('c', 'Kapcsolt kapacitás (C)', 2, 60, 1, 25, 'nF') + rng('a', 'Aktivitási tényező (α)', 0.05, 0.6, 0.01, 0.2, '') + rng('il', 'Szivárgási áram', 0, 40, 1, 10, 'A') +
+    el.innerHTML = head(o.title || S.t('Mennyit fogyaszt egy processzor? P = α·C·V²·f + P_szivárgás'), o.help || S.t('Állítsd a paramétereket, és figyeld, hogyan nő a hőtermelés. A feszültség négyzetesen számít!')) +
+      '<div class="w-grid"><div class="w-ctrl">' + rng('f', S.t('Órajel (f)'), 0.5, 6, 0.1, 4, 'GHz') + rng('v', S.t('Tápfeszültség (V)'), 0.6, 1.5, 0.01, 1.2, 'V') +
+      rng('c', S.t('Kapcsolt kapacitás (C)'), 2, 60, 1, 25, 'nF') + rng('a', S.t('Aktivitási tényező (α)'), 0.05, 0.6, 0.01, 0.2, '') + rng('il', S.t('Szivárgási áram'), 0, 40, 1, 10, 'A') +
       '</div><div class="w-out"><svg class="w-svg" viewBox="0 0 360 150" id="b"></svg><div id="r"></div><div id="m"></div></div></div>';
     bind(el, function (v) {
       var pd = v.a * v.c * v.v * v.v * v.f, pl = v.il * v.v, P = pd + pl, sc = 320 / Math.max(250, P);
       el.querySelector('#b').innerHTML = '<rect x="20" y="40" width="' + (pd * sc).toFixed(1) + '" height="40" fill="#f08c2e" rx="4"/><rect x="' + (20 + pd * sc).toFixed(1) + '" y="40" width="' + (pl * sc).toFixed(1) + '" height="40" fill="#7c5cd6" rx="4"/>' +
-        '<line x1="' + (20 + 125 * sc) + '" y1="26" x2="' + (20 + 125 * sc) + '" y2="96" stroke="#e5484d" stroke-dasharray="4 3" stroke-width="2"/><text x="' + (16 + 125 * sc) + '" y="22" font-size="11" text-anchor="end" fill="#e5484d">asztali hűtés határa ~125 W</text>' +
-        '<rect x="20" y="112" width="12" height="12" fill="#f08c2e"/><text x="38" y="122" font-size="11" class="svg-text">dinamikus (kapcsolás)</text><rect x="180" y="112" width="12" height="12" fill="#7c5cd6"/><text x="198" y="122" font-size="11" class="svg-text">statikus (szivárgás)</text>';
-      el.querySelector('#r').innerHTML = res([['Dinamikus', fmt(pd, 1) + ' W'], ['Szivárgási', fmt(pl, 1) + ' W'], ['Összesen', fmt(P, 1) + ' W'], ['Áramfelvétel', fmt(P / v.v, 0) + ' A']]);
-      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (P > 125 ? 'bad' : P > 65 ? 'warn' : 'ok') + '">' + (P > 125 ? 'Ezt egy átlagos hűtő már nem bírja: a processzor visszaveszi az órajelet (thermal throttling).' : P > 65 ? 'Erős hűtés kell (asztali, nagy teljesítményű kategória).' : 'Laptopban vagy kis gépben is hűthető.') +
-        ' Figyeld meg: a ' + fmt(P / v.v, 0) + ' A-es áramot az alaplap feszültségszabályzójának (VRM) kell előállítania!</div>';
+        '<line x1="' + (20 + 125 * sc) + '" y1="26" x2="' + (20 + 125 * sc) + '" y2="96" stroke="#e5484d" stroke-dasharray="4 3" stroke-width="2"/><text x="' + (16 + 125 * sc) + '" y="22" font-size="11" text-anchor="end" fill="#e5484d">' + S.t('asztali hűtés határa ~125 W') + '</text>' +
+        '<rect x="20" y="112" width="12" height="12" fill="#f08c2e"/><text x="38" y="122" font-size="11" class="svg-text">' + S.t('dinamikus (kapcsolás)') + '</text><rect x="180" y="112" width="12" height="12" fill="#7c5cd6"/><text x="198" y="122" font-size="11" class="svg-text">' + S.t('statikus (szivárgás)') + '</text>';
+      el.querySelector('#r').innerHTML = res([['Dinamikus', fmt(pd, 1) + ' W'], [S.t('Szivárgási'), fmt(pl, 1) + ' W'], [S.t('Összesen'), fmt(P, 1) + ' W'], [S.t('Áramfelvétel'), fmt(P / v.v, 0) + ' A']]);
+      el.querySelector('#m').innerHTML = '<div class="w-msg ' + (P > 125 ? 'bad' : P > 65 ? 'warn' : 'ok') + '">' + (P > 125 ? S.t('Ezt egy átlagos hűtő már nem bírja: a processzor visszaveszi az órajelet (thermal throttling).') : P > 65 ? S.t('Erős hűtés kell (asztali, nagy teljesítményű kategória).') : S.t('Laptopban vagy kis gépben is hűthető.')) +
+        ' Figyeld meg: a ' + fmt(P / v.v, 0) + S.t(' A-es áramot az alaplap feszültségszabályzójának (VRM) kell előállítania!</div>');
     });
   });
   /* ---------- 15. Periódusos rendszer (1–36) ---------- */
-  var PT = [[1,'H','hidrogén',1.008,1,'nf'],[2,'He','hélium',4.003,18,'ng'],[3,'Li','lítium',6.94,1,'af'],[4,'Be','berillium',9.012,2,'aff'],[5,'B','bór',10.81,13,'ff'],
-    [6,'C','szén',12.011,14,'nf'],[7,'N','nitrogén',14.007,15,'nf'],[8,'O','oxigén',15.999,16,'nf'],[9,'F','fluor',18.998,17,'hal'],[10,'Ne','neon',20.18,18,'ng'],
-    [11,'Na','nátrium',22.99,1,'af'],[12,'Mg','magnézium',24.305,2,'aff'],[13,'Al','alumínium',26.982,13,'fem'],[14,'Si','szilícium',28.085,14,'ff'],[15,'P','foszfor',30.974,15,'nf'],
-    [16,'S','kén',32.06,16,'nf'],[17,'Cl','klór',35.45,17,'hal'],[18,'Ar','argon',39.948,18,'ng'],[19,'K','kálium',39.098,1,'af'],[20,'Ca','kalcium',40.078,2,'aff'],
-    [21,'Sc','szkandium',44.956,3,'atm'],[22,'Ti','titán',47.867,4,'atm'],[23,'V','vanádium',50.942,5,'atm'],[24,'Cr','króm',51.996,6,'atm'],[25,'Mn','mangán',54.938,7,'atm'],
-    [26,'Fe','vas',55.845,8,'atm'],[27,'Co','kobalt',58.933,9,'atm'],[28,'Ni','nikkel',58.693,10,'atm'],[29,'Cu','réz',63.546,11,'atm'],[30,'Zn','cink',65.38,12,'atm'],
-    [31,'Ga','gallium',69.723,13,'fem'],[32,'Ge','germánium',72.63,14,'ff'],[33,'As','arzén',74.922,15,'ff'],[34,'Se','szelén',78.971,16,'nf'],[35,'Br','bróm',79.904,17,'hal'],[36,'Kr','kripton',83.798,18,'ng']];
-  var PTCAT = { af: ['Alkálifém', '#f08c2e'], aff: ['Alkáliföldfém', '#d9a520'], atm: ['Átmenetifém', '#e5484d'], fem: ['Egyéb fém', '#8d96a8'], ff: ['Félfém', '#0e9aa7'], nf: ['Nemfém', '#2f9e6a'], hal: ['Halogén', '#2f7bf6'], ng: ['Nemesgáz', '#7c5cd6'] };
+  var PT = [[1,'H',S.t('hidrogén'),1.008,1,'nf'],[2,'He',S.t('hélium'),4.003,18,'ng'],[3,'Li',S.t('lítium'),6.94,1,'af'],[4,'Be','berillium',9.012,2,'aff'],[5,'B',S.t('bór'),10.81,13,'ff'],
+    [6,'C',S.t('szén'),12.011,14,'nf'],[7,'N',S.t('nitrogén'),14.007,15,'nf'],[8,'O',S.t('oxigén'),15.999,16,'nf'],[9,'F','fluor',18.998,17,'hal'],[10,'Ne','neon',20.18,18,'ng'],
+    [11,'Na',S.t('nátrium'),22.99,1,'af'],[12,'Mg',S.t('magnézium'),24.305,2,'aff'],[13,'Al',S.t('alumínium'),26.982,13,'fem'],[14,'Si',S.t('szilícium'),28.085,14,'ff'],[15,'P','foszfor',30.974,15,'nf'],
+    [16,'S',S.t('kén'),32.06,16,'nf'],[17,'Cl',S.t('klór'),35.45,17,'hal'],[18,'Ar','argon',39.948,18,'ng'],[19,'K',S.t('kálium'),39.098,1,'af'],[20,'Ca','kalcium',40.078,2,'aff'],
+    [21,'Sc','szkandium',44.956,3,'atm'],[22,'Ti',S.t('titán'),47.867,4,'atm'],[23,'V',S.t('vanádium'),50.942,5,'atm'],[24,'Cr',S.t('króm'),51.996,6,'atm'],[25,'Mn',S.t('mangán'),54.938,7,'atm'],
+    [26,'Fe','vas',55.845,8,'atm'],[27,'Co','kobalt',58.933,9,'atm'],[28,'Ni','nikkel',58.693,10,'atm'],[29,'Cu',S.t('réz'),63.546,11,'atm'],[30,'Zn','cink',65.38,12,'atm'],
+    [31,'Ga','gallium',69.723,13,'fem'],[32,'Ge',S.t('germánium'),72.63,14,'ff'],[33,'As',S.t('arzén'),74.922,15,'ff'],[34,'Se',S.t('szelén'),78.971,16,'nf'],[35,'Br',S.t('bróm'),79.904,17,'hal'],[36,'Kr','kripton',83.798,18,'ng']];
+  var PTCAT = { af: [S.t('Alkálifém'), '#f08c2e'], aff: [S.t('Alkáliföldfém'), '#d9a520'], atm: [S.t('Átmenetifém'), '#e5484d'], fem: [S.t('Egyéb fém'), '#8d96a8'], ff: [S.t('Félfém'), '#0e9aa7'], nf: [S.t('Nemfém'), '#2f9e6a'], hal: [S.t('Halogén'), '#2f7bf6'], ng: [S.t('Nemesgáz'), '#7c5cd6'] };
   function econf(z) {
     var orb = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2], ['3d', 10], ['4p', 6]], left = z, out = [];
     orb.forEach(function (o) { if (left > 0) { var n = Math.min(left, o[1]); out.push([o[0], n]); left -= n; } });
@@ -664,10 +664,10 @@
   S.addWidget('periodusos', function (el, o) {
     var sel = o.z || 6, game = null;
     var gas = { 1: 1, 2: 1, 7: 1, 8: 1, 9: 1, 10: 1, 17: 1, 18: 1, 36: 1 };
-    el.innerHTML = head(o.title || 'Periódusos rendszer (az első 36 elem)', o.help || 'Kattints egy elemre a részletekért. A színek az elemcsoportokat jelölik. Próbáld ki a „Találd meg!” játékot is!') +
+    el.innerHTML = head(o.title || S.t('Periódusos rendszer (az első 36 elem)'), o.help || S.t('Kattints egy elemre a részletekért. A színek az elemcsoportokat jelölik. Próbáld ki a „Találd meg!” játékot is!')) +
       '<div class="pt-wrap"><div class="pt" id="pt"></div></div><div class="chips" style="margin:8px 0">' + Object.keys(PTCAT).map(function (k) {
         return '<span class="chip" style="--tc:' + PTCAT[k][1] + '"><i class="dot"></i>' + PTCAT[k][0] + '</span>';
-      }).join('') + '</div><div id="d"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="g">🎯 Találd meg!</button><span id="gm"></span></div>';
+      }).join('') + '</div><div id="d"></div><div class="row" style="margin-top:10px"><button type="button" class="btn" id="g">' + S.t('🎯 Találd meg!') + '</button><span id="gm"></span></div>';
     var box = el.querySelector('#pt');
     box.innerHTML = PT.map(function (e) {
       var per = e[0] <= 2 ? 1 : e[0] <= 10 ? 2 : e[0] <= 18 ? 3 : 4;
@@ -677,15 +677,15 @@
       var e = PT[sel - 1], per = sel <= 2 ? 1 : sel <= 10 ? 2 : sel <= 18 ? 3 : 4;
       var val = e[4] <= 2 ? e[4] : e[4] >= 13 ? (sel === 2 ? 2 : e[4] - 10) : null;
       box.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.z === sel); });
-      el.querySelector('#d').innerHTML = res([['Elem', e[1] + ' – ' + e[2]], ['Rendszám (protonok)', e[0]], ['Moláris tömeg', fmt(e[3], 3) + ' g/mol'], ['Csoport / periódus', e[4] + '. csoport, ' + per + '. periódus'],
-        ['Kategória', PTCAT[e[5]][0]], ['Halmazállapot (25 °C)', sel === 35 ? 'folyékony' : gas[sel] ? 'gáz' : 'szilárd'], ['Vegyértékelektronok', val != null ? val : 'átmenetifém (d-pálya)'], ['Elektronszerkezet', econf(sel)]]);
+      el.querySelector('#d').innerHTML = res([['Elem', e[1] + ' – ' + e[2]], [S.t('Rendszám (protonok)'), e[0]], [S.t('Moláris tömeg'), fmt(e[3], 3) + ' g/mol'], [S.t('Csoport / periódus'), e[4] + '. csoport, ' + per + S.t('. periódus')],
+        [S.t('Kategória'), PTCAT[e[5]][0]], [S.t('Halmazállapot (25 °C)'), sel === 35 ? S.t('folyékony') : gas[sel] ? S.t('gáz') : S.t('szilárd')], [S.t('Vegyértékelektronok'), val != null ? val : S.t('átmenetifém (d-pálya)')], ['Elektronszerkezet', econf(sel)]]);
     }
     box.querySelectorAll('button').forEach(function (b) {
       b.addEventListener('click', function () {
         var z = +b.dataset.z;
         if (game) {
-          if (z === game.z) { game.ok++; el.querySelector('#gm').innerHTML = '<span class="w-msg ok">✔ Igen, ez a(z) ' + PT[z - 1][2] + '! (' + game.ok + ' találat)</span>'; sel = z; info(); nextGame(); }
-          else el.querySelector('#gm').innerHTML = '<span class="w-msg bad">✘ Ez a(z) ' + PT[z - 1][2] + '. Keresd tovább: <b>' + PT[game.z - 1][2] + '</b></span>';
+          if (z === game.z) { game.ok++; el.querySelector('#gm').innerHTML = '<span class="w-msg ok">✔ Igen, ez a(z) ' + PT[z - 1][2] + '! (' + game.ok + S.t(' találat)</span>'); sel = z; info(); nextGame(); }
+          else el.querySelector('#gm').innerHTML = '<span class="w-msg bad">✘ Ez a(z) ' + PT[z - 1][2] + S.t('. Keresd tovább: <b>') + PT[game.z - 1][2] + '</b></span>';
           return;
         }
         sel = z; info();
@@ -693,8 +693,8 @@
     });
     function nextGame() { game.z = ri(1, 36); el.querySelector('#g').textContent = '🎯 Hol van: ' + PT[game.z - 1][2] + '?'; }
     el.querySelector('#g').addEventListener('click', function () {
-      if (game) { game = null; this.textContent = '🎯 Találd meg!'; el.querySelector('#gm').innerHTML = ''; return; }
-      game = { ok: 0 }; nextGame(); el.querySelector('#gm').innerHTML = '<span class="muted">Kattints a keresett elemre! (A gombra kattintva kiléphetsz.)</span>';
+      if (game) { game = null; this.textContent = S.t('🎯 Találd meg!'); el.querySelector('#gm').innerHTML = ''; return; }
+      game = { ok: 0 }; nextGame(); el.querySelector('#gm').innerHTML = '<span class="muted">' + S.t('Kattints a keresett elemre! (A gombra kattintva kiléphetsz.)') + '</span>';
     });
     info();
   });
@@ -708,15 +708,15 @@
       sel = null; done = 0; miss = 0; paint();
     }
     function paint() {
-      el.innerHTML = head(o.title || 'Párosítsd össze!', o.help || 'Kattints egy elemre a bal oldalon, majd a hozzá tartozóra a jobb oldalon.') +
+      el.innerHTML = head(o.title || S.t('Párosítsd össze!'), o.help || S.t('Kattints egy elemre a bal oldalon, majd a hozzá tartozóra a jobb oldalon.')) +
         '<div class="pair-grid"><div>' + left.map(function (x, i) { return '<button type="button" class="pair-btn' + (x.ok ? ' ok' : sel === i ? ' sel' : '') + '" data-l="' + i + '"' + (x.ok ? ' disabled' : '') + '>' + S.inline(x.t) + '</button>'; }).join('') + '</div>' +
         '<div>' + right.map(function (x, i) { return '<button type="button" class="pair-btn' + (x.ok ? ' ok' : '') + '" data-r="' + i + '"' + (x.ok ? ' disabled' : '') + '>' + S.inline(x.t) + '</button>'; }).join('') + '</div></div>' +
-        '<div id="pm" style="margin-top:8px">' + (done === left.length ? '<div class="w-msg ok">Kész! ' + (miss ? miss + ' tévesztéssel.' : 'Hibátlanul! 🎉') + '</div>' : '') + '</div>' +
-        '<button type="button" class="btn" id="pn" style="margin-top:8px">Új kör</button>';
+        '<div id="pm" style="margin-top:8px">' + (done === left.length ? S.t('<div class="w-msg ok">Kész! ') + (miss ? miss + ' tévesztéssel.' : S.t('Hibátlanul! 🎉')) + '</div>' : '') + '</div>' +
+        '<button type="button" class="btn" id="pn" style="margin-top:8px">' + S.t('Új kör') + '</button>';
       el.querySelectorAll('[data-l]').forEach(function (b) { b.addEventListener('click', function () { sel = +b.dataset.l; paint(); }); });
       el.querySelectorAll('[data-r]').forEach(function (b) {
         b.addEventListener('click', function () {
-          if (sel == null) { el.querySelector('#pm').innerHTML = '<div class="w-msg warn">Előbb a bal oldalon válassz!</div>'; return; }
+          if (sel == null) { el.querySelector('#pm').innerHTML = '<div class="w-msg warn">' + S.t('Előbb a bal oldalon válassz!') + '</div>'; return; }
           var r = right[+b.dataset.r];
           if (r.k === left[sel].k) { r.ok = left[sel].ok = true; done++; sel = null; paint(); }
           else { miss++; b.classList.add('bad'); setTimeout(function () { b.classList.remove('bad'); }, 500); }
@@ -728,8 +728,8 @@
   });
   /* ---------- 17. Zongora: hangok, skálák, akkordok, hangköz-felismerés (WebAudio, offline) ---------- */
   var NOTE_HU = ['C', 'Cisz', 'D', 'Disz', 'E', 'F', 'Fisz', 'G', 'Gisz', 'A', 'B', 'H'];
-  var SOLMI = { 0: 'dó', 2: 'ré', 4: 'mi', 5: 'fá', 7: 'szó', 9: 'lá', 11: 'ti' };
-  var INTERVALS = [[1, 'kis szekund'], [2, 'nagy szekund'], [3, 'kis terc'], [4, 'nagy terc'], [5, 'tiszta kvart'], [7, 'tiszta kvint'], [8, 'kis szext'], [9, 'nagy szext'], [12, 'tiszta oktáv']];
+  var SOLMI = { 0: S.t('dó'), 2: S.t('ré'), 4: 'mi', 5: S.t('fá'), 7: S.t('szó'), 9: S.t('lá'), 11: 'ti' };
+  var INTERVALS = [[1, 'kis szekund'], [2, 'nagy szekund'], [3, 'kis terc'], [4, 'nagy terc'], [5, 'tiszta kvart'], [7, 'tiszta kvint'], [8, 'kis szext'], [9, 'nagy szext'], [12, S.t('tiszta oktáv')]];
   var actx = null;
   function tone(midi, when, dur) {
     try {
@@ -742,10 +742,10 @@
   }
   S.addWidget('zongora', function (el, o) {
     var base = 60, keys = 25, hl = {};
-    el.innerHTML = head(o.title || 'Zongora', o.help || 'Kattints a billentyűkre (vagy használd a gépeled A–K sorát)! Alatta skálákat, akkordokat hallgathatsz, és kipróbálhatod a hangköz-felismerő játékot.') +
+    el.innerHTML = head(o.title || 'Zongora', o.help || S.t('Kattints a billentyűkre (vagy használd a gépeled A–K sorát)! Alatta skálákat, akkordokat hallgathatsz, és kipróbálhatod a hangköz-felismerő játékot.')) +
       '<div class="piano" id="pn"></div><div class="row" style="margin-top:10px"><span id="pn-name" class="pn-name">–</span></div>' +
-      '<div class="row" style="margin-top:8px">' + seg('sk', [['dur', 'C-dúr skála'], ['moll', 'a-moll skála'], ['penta', 'Pentaton (dó)'], ['akkord', 'C-dúr hármashangzat'], ['makkord', 'a-moll hármashangzat']], '') + '</div>' +
-      '<div class="pn-game"><b>🎧 Hangköz-felismerés</b> <button type="button" class="btn sm" id="pn-play">▶ Új hangköz</button> <button type="button" class="btn sm" id="pn-again">↻ Ismét</button>' +
+      '<div class="row" style="margin-top:8px">' + seg('sk', [['dur', S.t('C-dúr skála')], ['moll', S.t('a-moll skála')], ['penta', S.t('Pentaton (dó)')], ['akkord', S.t('C-dúr hármashangzat')], ['makkord', S.t('a-moll hármashangzat')]], '') + '</div>' +
+      '<div class="pn-game"><b>' + S.t('🎧 Hangköz-felismerés') + '</b> <button type="button" class="btn sm" id="pn-play">' + S.t('▶ Új hangköz') + '</button> <button type="button" class="btn sm" id="pn-again">' + S.t('↻ Ismét') + '</button>' +
       '<div class="chips" id="pn-opts" style="margin-top:6px"></div><div id="pn-res"></div></div>';
     var pn = el.querySelector('#pn'), whites = [], html = '';
     for (var i = 0; i < keys; i++) { var pc = (base + i) % 12; if ([1, 3, 6, 8, 10].indexOf(pc) < 0) whites.push(base + i); }
@@ -791,7 +791,7 @@
           if (!cur) return;
           all++; var good = +b.dataset.iv === cur[1]; if (good) ok++;
           var right = INTERVALS.filter(function (x) { return x[0] === cur[1]; })[0][1];
-          el.querySelector('#pn-res').innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? '✔ Helyes: ' : '✘ Ez ' ) + right + (good ? '' : ' volt') + ' (' + name(cur[0]).split(' ·')[0] + ' → ' + name(cur[0] + cur[1]).split(' ·')[0] + ', ' + cur[1] + ' félhang). Eredmény: ' + ok + ' / ' + all + '</div>';
+          el.querySelector('#pn-res').innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? '✔ Helyes: ' : '✘ Ez ' ) + right + (good ? '' : ' volt') + ' (' + name(cur[0]).split(' ·')[0] + ' → ' + name(cur[0] + cur[1]).split(' ·')[0] + ', ' + cur[1] + S.t(' félhang). Eredmény: ') + ok + ' / ' + all + '</div>';
           cur = null;
         });
       });
@@ -804,12 +804,12 @@
   /* ---------- 18. Színkeverő: additív (fény) és szubtraktív (festék) keverés ---------- */
   S.addWidget('szinkever', function (el, o) {
     var mode = o.mode || 'feny';
-    el.innerHTML = head(o.title || 'Színkeverés', o.help || 'Fénynél (képernyő, színpad) a színek összeadódnak: piros + zöld + kék = fehér. Festéknél (nyomtatás) elnyelik egymás fényét: cián + bíbor + sárga ≈ fekete.') +
-      '<div class="row" style="margin-bottom:10px">' + seg('md', [['feny', '💡 Fény (RGB)'], ['festek', '🎨 Festék (CMY)']], mode) + '</div>' +
+    el.innerHTML = head(o.title || S.t('Színkeverés'), o.help || S.t('Fénynél (képernyő, színpad) a színek összeadódnak: piros + zöld + kék = fehér. Festéknél (nyomtatás) elnyelik egymás fényét: cián + bíbor + sárga ≈ fekete.')) +
+      '<div class="row" style="margin-bottom:10px">' + seg('md', [['feny', S.t('💡 Fény (RGB)')], ['festek', S.t('🎨 Festék (CMY)')]], mode) + '</div>' +
       '<div class="w-grid"><div class="w-ctrl" id="sk-ctrl"></div><div class="w-out"><svg class="w-svg" viewBox="0 0 300 240" id="sk-svg"></svg><div id="sk-res"></div></div></div>';
     var read;
     function build() {
-      var L = mode === 'feny' ? [['a', 'Piros (R)'], ['b', 'Zöld (G)'], ['c', 'Kék (B)']] : [['a', 'Cián (C)'], ['b', 'Bíbor (M)'], ['c', 'Sárga (Y)']];
+      var L = mode === 'feny' ? [['a', 'Piros (R)'], ['b', S.t('Zöld (G)')], ['c', S.t('Kék (B)')]] : [['a', S.t('Cián (C)')], ['b', S.t('Bíbor (M)')], ['c', S.t('Sárga (Y)')]];
       el.querySelector('#sk-ctrl').innerHTML = L.map(function (x) { return rng(x[0], x[1], 0, 255, 1, 255, ''); }).join('');
       read = bind(el.querySelector('#sk-ctrl'), paint);
     }
@@ -824,8 +824,8 @@
         '<circle cx="180" cy="95" r="65" fill="' + cols[1] + '" style="mix-blend-mode:' + (add ? 'screen' : 'multiply') + '"/>' +
         '<circle cx="150" cy="148" r="65" fill="' + cols[2] + '" style="mix-blend-mode:' + (add ? 'screen' : 'multiply') + '"/></g>';
       var comp = hex(255 - r, 255 - g, 255 - b);
-      el.querySelector('#sk-res').innerHTML = '<div class="sk-swatches"><div><i style="background:' + hex(r, g, b) + '"></i><small>Keverék (középen)</small><b>' + hex(r, g, b) + '</b></div>' +
-        '<div><i style="background:' + comp + '"></i><small>Kiegészítő színe</small><b>' + comp + '</b></div></div>' +
+      el.querySelector('#sk-res').innerHTML = '<div class="sk-swatches"><div><i style="background:' + hex(r, g, b) + '"></i><small>' + S.t('Keverék (középen)') + '</small><b>' + hex(r, g, b) + '</b></div>' +
+        '<div><i style="background:' + comp + '"></i><small>' + S.t('Kiegészítő színe') + '</small><b>' + comp + '</b></div></div>' +
         '<div class="w-formula">RGB(' + Math.round(r) + ', ' + Math.round(g) + ', ' + Math.round(b) + ')' + (add ? '' : '  ←  CMY(' + v.a + ', ' + v.b + ', ' + v.c + ')') + '</div>';
     }
     onSeg(el, 'md', function (v) { mode = v; build(); });

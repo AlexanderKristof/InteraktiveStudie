@@ -524,7 +524,7 @@
     this.o = o; this.wrap = wrap;
     var cv = this.cv = document.createElement('canvas');
     cv.className = 'jt-cv'; cv.tabIndex = 0;
-    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.label || 'Fizikai szimuláció');
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.label || S.t('Fizikai szimuláció'));
     wrap.appendChild(cv);
     this.g = cv.getContext('2d');
     this.paused = false; this.speed = 1; this.acc = 0; this.dirty = true; this.fps = 60; this.frames = 0;
@@ -694,15 +694,15 @@
   /* ---------- vezérlők ---------- */
   function ctrlBar(extra) {
     return '<div class="jt-bar">' +
-      '<button type="button" class="btn" data-c="pause">⏸ Szünet</button>' +
-      '<button type="button" class="btn" data-c="step" title="Egy lépés: 1/60 másodperc">⏭ Lépés</button>' +
-      '<button type="button" class="btn" data-c="reset">↺ Újraindítás</button>' +
-      '<span class="seg jt-speed" role="group" aria-label="Lejátszási sebesség"><button type="button" data-sp="0.25">¼×</button><button type="button" data-sp="0.5">½×</button><button type="button" data-sp="1" class="on">1×</button></span>' +
+      S.t('<button type="button" class="btn" data-c="pause">⏸ Szünet</button>') +
+      S.t('<button type="button" class="btn" data-c="step" title="Egy lépés: 1/60 másodperc">⏭ Lépés</button>') +
+      S.t('<button type="button" class="btn" data-c="reset">↺ Újraindítás</button>') +
+      S.t('<span class="seg jt-speed" role="group" aria-label="Lejátszási sebesség"><button type="button" data-sp="0.25">¼×</button><button type="button" data-sp="0.5">½×</button><button type="button" data-sp="1" class="on">1×</button></span>') +
       (extra || '') + '<span class="jt-fps muted" data-j="fps" aria-hidden="true"></span></div>';
   }
   function wireBar(root, st, mode) {
     var bar = root.querySelector('.jt-bar'), pb = bar.querySelector('[data-c="pause"]');
-    st.paintPause = function () { pb.textContent = st.paused ? '▶ Folytatás' : '⏸ Szünet'; pb.classList.toggle('primary', st.paused); };
+    st.paintPause = function () { pb.textContent = st.paused ? S.t('▶ Folytatás') : S.t('⏸ Szünet'); pb.classList.toggle('primary', st.paused); };
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.dataset.c === 'pause') st.togglePause();
@@ -762,35 +762,35 @@
 
   /* ---------------- 3.1 Homokozó ---------------- */
   function mountHomokozo(app) {
-    var GR = [['fold', 'Föld · 9,81'], ['hold', 'Hold · 1,62'], ['mars', 'Mars · 3,71'], ['nulla', 'Súlytalanság']];
+    var GR = [['fold', S.t('Föld · 9,81')], ['hold', 'Hold · 1,62'], ['mars', 'Mars · 3,71'], ['nulla', S.t('Súlytalanság')]];
     var GV = { fold: 9.81, hold: 1.62, mars: 3.71, nulla: 0 };
-    var TOOLS = [['huz', '✋', 'Húzás'], ['kor', '⚪', 'Golyó'], ['doboz', '🟫', 'Doboz'], ['rugo', '〰️', 'Rugó'], ['kotel', '🪢', 'Kötél'], ['rud', '➖', 'Rúd'], ['csuklo', '📌', 'Rögzítés'], ['torol', '🗑️', 'Törlés']];
+    var TOOLS = [['huz', '✋', S.t('Húzás')], ['kor', '⚪', S.t('Golyó')], ['doboz', '🟫', S.t('Doboz')], ['rugo', '〰️', S.t('Rugó')], ['kotel', '🪢', S.t('Kötél')], ['rud', '➖', S.t('Rúd')], ['csuklo', '📌', S.t('Rögzítés')], ['torol', '🗑️', S.t('Törlés')]];
     var HELP = {
-      huz: 'Fogj meg egy testet, és húzd/dobd el!', kor: 'Koppints egy üres helyre: golyó kerül oda. Meglévő testet ezzel is húzhatsz.',
-      doboz: 'Koppints egy üres helyre: doboz kerül oda. Meglévő testet ezzel is húzhatsz.',
-      rugo: 'Húzz egy vonalat két test (vagy egy test és a háttér) között: rugó köti össze őket.',
-      kotel: 'Húzz egy vonalat két test (vagy egy test és a háttér) között: kötél – csak húzni tud, tolni nem.',
-      rud: 'Húzz egy vonalat két test (vagy egy test és a háttér) között: merev rúd tartja őket állandó távolságra.',
-      csuklo: 'Koppints egy test egy pontjára: ott a háttérhez szögeled, körülötte foroghat.',
-      torol: 'Koppints egy testre vagy egy összekötő elemre a törléshez.'
+      huz: S.t('Fogj meg egy testet, és húzd/dobd el!'), kor: S.t('Koppints egy üres helyre: golyó kerül oda. Meglévő testet ezzel is húzhatsz.'),
+      doboz: S.t('Koppints egy üres helyre: doboz kerül oda. Meglévő testet ezzel is húzhatsz.'),
+      rugo: S.t('Húzz egy vonalat két test (vagy egy test és a háttér) között: rugó köti össze őket.'),
+      kotel: S.t('Húzz egy vonalat két test (vagy egy test és a háttér) között: kötél – csak húzni tud, tolni nem.'),
+      rud: S.t('Húzz egy vonalat két test (vagy egy test és a háttér) között: merev rúd tartja őket állandó távolságra.'),
+      csuklo: S.t('Koppints egy test egy pontjára: ott a háttérhez szögeled, körülötte foroghat.'),
+      torol: S.t('Koppints egy testre vagy egy összekötő elemre a törléshez.')
     };
     var cfg = S.store.get('jatekter.homokozo', null) || {};
     cfg = { g: GV[cfg.g] != null ? cfg.g : 'fold', mu: cfg.mu != null ? cfg.mu : 0.5, e: cfg.e != null ? cfg.e : 0.3, tool: 'kor', size: cfg.size || 'm', pre: cfg.pre || 'halom' };
     function save() { S.store.set('jatekter.homokozo', { g: cfg.g, mu: cfg.mu, e: cfg.e, size: cfg.size, pre: cfg.pre }); }
     app.innerHTML =
       '<div class="jt-top">' +
-      '<div class="jt-tools" role="toolbar" aria-label="Eszközök">' + TOOLS.map(function (t) {
+      S.t('<div class="jt-tools" role="toolbar" aria-label="Eszközök">') + TOOLS.map(function (t) {
         return '<button type="button" class="btn' + (t[0] === cfg.tool ? ' on' : '') + '" data-tool="' + t[0] + '"><span aria-hidden="true">' + t[1] + '</span> ' + t[2] + '</button>';
       }).join('') + '</div>' +
       '<div class="jt-opts">' +
-      '<div class="jt-opt"><b>Gravitáció (m/s²)</b>' + seg('g', GR, cfg.g) + '</div>' +
-      rng('mu', 'Súrlódási együttható', 0, 1, 0.05, cfg.mu, '', 2) +
-      rng('e', 'Rugalmasság (ütközési szám)', 0, 1, 0.05, cfg.e, '', 2) +
-      '<div class="jt-opt"><b>Új test mérete</b>' + seg('size', [['s', 'Kicsi'], ['m', 'Közepes'], ['l', 'Nagy']], cfg.size) + '</div>' +
-      '<div class="jt-opt"><b>Kiinduló jelenet</b>' + seg('pre', [['halom', 'Halom'], ['domino', 'Dominó'], ['inga', 'Ingák, rugók'], ['lejto', 'Lejtő'], ['ures', 'Üres']], cfg.pre) + '</div>' +
+      S.t('<div class="jt-opt"><b>Gravitáció (m/s²)</b>') + seg('g', GR, cfg.g) + '</div>' +
+      rng('mu', S.t('Súrlódási együttható'), 0, 1, 0.05, cfg.mu, '', 2) +
+      rng('e', S.t('Rugalmasság (ütközési szám)'), 0, 1, 0.05, cfg.e, '', 2) +
+      S.t('<div class="jt-opt"><b>Új test mérete</b>') + seg('size', [['s', S.t('Kicsi')], ['m', S.t('Közepes')], ['l', S.t('Nagy')]], cfg.size) + '</div>' +
+      S.t('<div class="jt-opt"><b>Kiinduló jelenet</b>') + seg('pre', [['halom', 'Halom'], ['domino', S.t('Dominó')], ['inga', S.t('Ingák, rugók')], ['lejto', S.t('Lejtő')], ['ures', S.t('Üres')]], cfg.pre) + '</div>' +
       '</div></div>' +
       '<p class="jt-help muted" data-j="help">' + esc(HELP[cfg.tool]) + '</p>' +
-      '<div class="jt-stage"></div>' + ctrlBar('<button type="button" class="btn" data-c="clear">🧹 Mindent töröl</button>') +
+      '<div class="jt-stage"></div>' + ctrlBar(S.t('<button type="button" class="btn" data-c="clear">🧹 Mindent töröl</button>')) +
       '<div class="jt-info" data-j="info"></div>';
     var W, ci = 0, link = null, hover = null, SIZE = { s: 0.7, m: 1, l: 1.5 };
     var X0 = -8, X1 = 8;
@@ -844,7 +844,7 @@
       return best;
     }
     var mode = {
-      label: 'Homokozó: fizikai testek egy dobozban',
+      label: S.t('Homokozó: fizikai testek egy dobozban'),
       aspect: 16 / 9, aspectM: 4 / 3.4,
       view: function () { return { x0: X0 - 0.15, x1: X1 + 0.15, y0: -0.25, y1: 9 }; },
       step: function (dt) { W.step(dt); },
@@ -885,14 +885,14 @@
         W.joints.forEach(function (j) { if (j.kind === 'pin') st.joint(j, th.fg); });
         if (W.drag) { var p = W.drag.b.toWorld(W.drag.lx, W.drag.ly); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(W.drag.tx, W.drag.ty); g.strokeStyle = th.accent; g.lineWidth = st.px(2); g.setLineDash([st.px(5), st.px(4)]); g.stroke(); g.setLineDash([]); }
         if (link) { g.beginPath(); g.moveTo(link.x0, link.y0); g.lineTo(link.x, link.y); g.strokeStyle = th.accent; g.lineWidth = st.px(3); g.setLineDash([st.px(6), st.px(4)]); g.stroke(); g.setLineDash([]); }
-        if (!W.bodies.some(function (b) { return !b.isStatic(); })) st.label('Koppints a dobozba testek lerakásához!', st.W / 2, st.H / 2, { align: 'center', col: th.muted, size: 15 });
+        if (!W.bodies.some(function (b) { return !b.isStatic(); })) st.label(S.t('Koppints a dobozba testek lerakásához!'), st.W / 2, st.H / 2, { align: 'center', col: th.muted, size: 15 });
       },
       tick: function () {
         var E = W.energy(), n = W.bodies.filter(function (b) { return !b.isStatic(); }).length;
         info.innerHTML = '<span><b>' + n + '</b> test</span><span>g = <b>' + f(GV[cfg.g], 2) + '</b> m/s²</span>' +
-          '<span>Mozgási energia: <b>' + f(E.ek, 1) + '</b> J</span><span>Helyzeti energia: <b>' + f(E.ep, 1) + '</b> J</span>' +
-          (W.springs.length ? '<span>Rugóenergia: <b>' + f(E.es, 1) + '</b> J</span>' : '') +
-          '<span>Összesen: <b>' + f(E.tot, 1) + '</b> J</span><span class="muted">idő: ' + f(W.time, 1) + ' s</span>';
+          S.t('<span>Mozgási energia: <b>') + f(E.ek, 1) + S.t('</b> J</span><span>Helyzeti energia: <b>') + f(E.ep, 1) + '</b> J</span>' +
+          (W.springs.length ? S.t('<span>Rugóenergia: <b>') + f(E.es, 1) + '</b> J</span>' : '') +
+          S.t('<span>Összesen: <b>') + f(E.tot, 1) + S.t('</b> J</span><span class="muted">idő: ') + f(W.time, 1) + ' s</span>';
       }
     };
     var info = app.querySelector('[data-j="info"]');
@@ -919,18 +919,18 @@
   /* ---------------- 3.2 Ferde hajítás célba ---------------- */
   /* cel: [középx, középy, szélesség, magasság] – érzékelő; akad: [x0, y0, x1, y1] – akadályok; h0: az ágyú tengelyének magassága */
   var HAJ = [
-    { nev: 'Első lövés', h0: 1, cel: [30, 0.6, 4, 1.2], akad: [], v: [45, 16], tipp: 'Kezdd 45°-kal, és a sebességgel állítsd be a távolságot!' },
-    { nev: 'Messzi cél', h0: 1, cel: [70, 0.6, 3, 1.2], akad: [], v: [85, 24], tipp: 'Légüres térben 45° adja a legnagyobb hatótávot.' },
-    { nev: 'Fal mögött', h0: 1, cel: [40, 0.6, 4, 1.2], akad: [[22, 0, 23.5, 14]], v: [50, 22], tipp: 'Meredekebb szög kell, hogy átrepüljön a falon – ugyanaz a távolság két szöggel is elérhető!' },
-    { nev: 'Emelvény', h0: 1, cel: [52, 12.6, 4, 1.2], akad: [[48, 0, 56, 12]], v: [65, 26], tipp: 'A cél 12 m magasan van: a pálya ereszkedő ágának kell eltalálnia.' },
-    { nev: 'Alagút', h0: 1, cel: [54, 0.6, 4, 1.2], akad: [[18, 7, 48, 11]], v: [62, 18], tipp: 'A plafon alatt kell elrepülnie: lapos szög, nagy sebesség. A csúcsmagasság h₀ + (v·sin α)²/(2g).' },
-    { nev: 'Valódi levegő', h0: 1, cel: [42, 0.6, 4, 1.2], akad: [], air: true, lov: 'labda', v: [55, 20], tipp: 'Bekapcsolt légellenállás, könnyű labda: a légüres térre számolt sebesség itt kevés lesz!' },
-    { nev: 'Szakadék', h0: 30, cel: [60, 0.6, 3, 1.2], akad: [], v: [75, 40], tipp: 'Magasról lősz: itt nem a 45° a legjobb, a vízszinteshez közelebbi szög is messzire visz.' },
-    { nev: 'Kosár', h0: 1, cel: [35, 9.75, 2.2, 0.7], akad: [[34.8, 0, 35.2, 9.2], [33.4, 9, 36.6, 9.3], [33.4, 9.3, 33.6, 10.8], [36.4, 9.3, 36.6, 10.8]], v: [45, 20], tipp: 'A labdának felülről kell a kosárba esnie – ehhez magas ív kell.' }
+    { nev: S.t('Első lövés'), h0: 1, cel: [30, 0.6, 4, 1.2], akad: [], v: [45, 16], tipp: S.t('Kezdd 45°-kal, és a sebességgel állítsd be a távolságot!') },
+    { nev: S.t('Messzi cél'), h0: 1, cel: [70, 0.6, 3, 1.2], akad: [], v: [85, 24], tipp: S.t('Légüres térben 45° adja a legnagyobb hatótávot.') },
+    { nev: S.t('Fal mögött'), h0: 1, cel: [40, 0.6, 4, 1.2], akad: [[22, 0, 23.5, 14]], v: [50, 22], tipp: S.t('Meredekebb szög kell, hogy átrepüljön a falon – ugyanaz a távolság két szöggel is elérhető!') },
+    { nev: S.t('Emelvény'), h0: 1, cel: [52, 12.6, 4, 1.2], akad: [[48, 0, 56, 12]], v: [65, 26], tipp: S.t('A cél 12 m magasan van: a pálya ereszkedő ágának kell eltalálnia.') },
+    { nev: S.t('Alagút'), h0: 1, cel: [54, 0.6, 4, 1.2], akad: [[18, 7, 48, 11]], v: [62, 18], tipp: S.t('A plafon alatt kell elrepülnie: lapos szög, nagy sebesség. A csúcsmagasság h₀ + (v·sin α)²/(2g).') },
+    { nev: S.t('Valódi levegő'), h0: 1, cel: [42, 0.6, 4, 1.2], akad: [], air: true, lov: 'labda', v: [55, 20], tipp: S.t('Bekapcsolt légellenállás, könnyű labda: a légüres térre számolt sebesség itt kevés lesz!') },
+    { nev: S.t('Szakadék'), h0: 30, cel: [60, 0.6, 3, 1.2], akad: [], v: [75, 40], tipp: S.t('Magasról lősz: itt nem a 45° a legjobb, a vízszinteshez közelebbi szög is messzire visz.') },
+    { nev: S.t('Kosár'), h0: 1, cel: [35, 9.75, 2.2, 0.7], akad: [[34.8, 0, 35.2, 9.2], [33.4, 9, 36.6, 9.3], [33.4, 9.3, 33.6, 10.8], [36.4, 9.3, 36.6, 10.8]], v: [45, 20], tipp: S.t('A labdának felülről kell a kosárba esnie – ehhez magas ív kell.') }
   ];
   var LOV = {
-    labda: { nev: 'Labda (0,45 kg)', r: 0.11, m: 0.45, col: '#f2994a' },
-    vas: { nev: 'Vasgolyó (4,1 kg)', r: 0.05, m: 4.1, col: '#5b6677' }
+    labda: { nev: S.t('Labda (0,45 kg)'), r: 0.11, m: 0.45, col: '#f2994a' },
+    vas: { nev: S.t('Vasgolyó (4,1 kg)'), r: 0.05, m: 4.1, col: '#5b6677' }
   };
   /* F = ½·ρ·c·A·v²,  ρ = 1,2 kg/m³ (levegő), c = 0,47 (sima gömb) */
   function dragK(r) { return 0.5 * 1.2 * 0.47 * Math.PI * r * r; }
@@ -948,16 +948,16 @@
       '<p class="jt-help" data-j="tipp"></p>' +
       '<div class="jt-stage"><div class="jt-msg" data-j="msg" hidden></div></div>' + ctrlBar() +
       '<div class="jt-top"><div class="jt-opts">' +
-      rng('ang', 'Szög (α)', 0, 90, 1, s.ang, '°', 0) + rng('v', 'Kezdősebesség (v₀)', 5, 40, 0.5, s.v, 'm/s', 1) +
-      '<div class="jt-opt"><b>Lövedék</b>' + seg('lov', [['labda', LOV.labda.nev], ['vas', LOV.vas.nev]], s.lov) + '</div>' +
-      '<div class="jt-opt jt-checks"><label><input type="checkbox" data-k2="air"> Légellenállás</label><label><input type="checkbox" data-k2="elm"> Elméleti pálya (légüres tér)</label></div>' +
-      '<div class="jt-opt"><button type="button" class="btn primary jt-fire" data-c="fire">💥 Tűz!</button></div>' +
+      rng('ang', S.t('Szög (α)'), 0, 90, 1, s.ang, '°', 0) + rng('v', S.t('Kezdősebesség (v₀)'), 5, 40, 0.5, s.v, 'm/s', 1) +
+      S.t('<div class="jt-opt"><b>Lövedék</b>') + seg('lov', [['labda', LOV.labda.nev], ['vas', LOV.vas.nev]], s.lov) + '</div>' +
+      S.t('<div class="jt-opt jt-checks"><label><input type="checkbox" data-k2="air"> Légellenállás</label><label><input type="checkbox" data-k2="elm"> Elméleti pálya (légüres tér)</label></div>') +
+      S.t('<div class="jt-opt"><button type="button" class="btn primary jt-fire" data-c="fire">💥 Tűz!</button></div>') +
       '</div></div>' +
-      '<p class="muted jt-help">Tipp: a vásznon húzással is célozhatsz (az ágyútól húzott nyíl iránya a szög, hossza a sebesség).</p>' +
+      S.t('<p class="muted jt-help">Tipp: a vásznon húzással is célozhatsz (az ágyútól húzott nyíl iránya a szög, hossza a sebesség).</p>') +
       '<div class="jt-tablewrap" data-j="tab"></div>';
     var info = app.querySelector('[data-j="tab"]'), msgEl = app.querySelector('[data-j="msg"]');
     function lvChips() {
-      app.querySelector('[data-j="lv"]').innerHTML = '<span class="muted">Szint:</span> ' + HAJ.map(function (h, i) {
+      app.querySelector('[data-j="lv"]').innerHTML = S.t('<span class="muted">Szint:</span> ') + HAJ.map(function (h, i) {
         var p = getProg('hajitas', i);
         return '<button type="button" class="chip' + (i === lvl ? ' on' : '') + '" data-lv="' + i + '" title="' + esc(h.nev) + '">' + (i + 1) + (p ? ' <small>' + stars(p) + '</small>' : '') + '</button>';
       }).join('');
@@ -985,8 +985,8 @@
     }
     function showMsg(n) {
       msgEl.hidden = false;
-      msgEl.innerHTML = '<b>🎯 Talált!</b> <span class="jt-stars">' + stars(n) + '</span><br><small>' + shots + ' lövésből</small>' +
-        (lvl < HAJ.length - 1 ? '<br><button type="button" class="btn primary" data-c="next">Következő szint →</button>' : '<br><small>Az összes szintet teljesítetted! 🏆</small>');
+      msgEl.innerHTML = S.t('<b>🎯 Talált!</b> <span class="jt-stars">') + stars(n) + '</span><br><small>' + shots + S.t(' lövésből</small>') +
+        (lvl < HAJ.length - 1 ? S.t('<br><button type="button" class="btn primary" data-c="next">Következő szint →</button>') : S.t('<br><small>Az összes szintet teljesítetted! 🏆</small>'));
     }
     function hideMsg() { msgEl.hidden = true; msgEl.innerHTML = ''; }
     msgEl.addEventListener('click', function (e) { if (e.target.closest('[data-c="next"]')) { lvl++; build(); st.dirty = true; } });
@@ -1004,24 +1004,24 @@
     }
     function table() {
       var r = rec, g = 9.81;
-      if (!r) { info.innerHTML = '<p class="muted">Lőj egyet, és itt összevetheted a mért értékeket a légüres térre számolt elméleti értékekkel!</p>'; return; }
+      if (!r) { info.innerHTML = S.t('<p class="muted">Lőj egyet, és itt összevetheted a mért értékeket a légüres térre számolt elméleti értékekkel!</p>'); return; }
       var T = hajElmelet(r.v, r.ang, L.h0, LOV[r.lov].r, g);
       function row(n, th, sim, u, d) {
         var diff = sim == null || !isFinite(th) || !th ? '—' : f((sim - th) / th * 100, 1) + ' %';
         return '<tr><th scope="row">' + n + '</th><td>' + (isFinite(th) ? f(th, d) + ' ' + u : '—') + '</td><td>' + (sim == null ? '…' : f(sim, d) + ' ' + u) + '</td><td>' + diff + '</td></tr>';
       }
-      info.innerHTML = '<table class="jt-table"><caption>Lövés: v₀ = ' + f(r.v, 1) + ' m/s, α = ' + r.ang + '°, ' + esc(LOV[r.lov].nev.toLowerCase()) + (r.air ? ', <b>légellenállással</b>' : ', légellenállás nélkül') + '</caption>' +
-        '<thead><tr><th></th><th>Elmélet (légüres tér)</th><th>Szimuláció</th><th>Eltérés</th></tr></thead><tbody>' +
-        row('Csúcsmagasság', T.H, r.tc ? r.H : null, 'm', 2) +
-        row('Idő a csúcsig', T.tc, r.tc || null, 's', 2) +
-        row('Repülési idő (talajig)', T.tf, r.blocked ? null : r.tf, 's', 2) +
-        row('Vízszintes távolság (talajig)', T.R, r.blocked ? null : r.R, 'm', 2) + '</tbody></table>' +
-        (r.blocked && r.R == null ? '<p class="muted jt-note">A lövedék akadályba ütközött, mielőtt a talajszintet elérte volna, ezért a távolságot nem lehetett megmérni.</p>' : '') +
-        (r.air ? '<p class="muted jt-note">Légellenállással a mért csúcsmagasság és távolság kisebb az elméletinél – a könnyű labdánál sokkal jobban, mint a nehéz vasgolyónál.</p>' :
-          '<p class="muted jt-note">Légüres térben az eltérés csak a lépésenkénti (numerikus) számolásból adódik – ' + (uni() ? 'a félig implicit Euler-módszer hibája O(Δt), itt Δt = 1/120 s.' : 'minél kisebb az időlépés, annál kisebb.') + '</p>');
+      info.innerHTML = S.t('<table class="jt-table"><caption>Lövés: v₀ = ') + f(r.v, 1) + ' m/s, α = ' + r.ang + '°, ' + esc(LOV[r.lov].nev.toLowerCase()) + (r.air ? S.t(', <b>légellenállással</b>') : S.t(', légellenállás nélkül')) + '</caption>' +
+        S.t('<thead><tr><th></th><th>Elmélet (légüres tér)</th><th>Szimuláció</th><th>Eltérés</th></tr></thead><tbody>') +
+        row(S.t('Csúcsmagasság'), T.H, r.tc ? r.H : null, 'm', 2) +
+        row(S.t('Idő a csúcsig'), T.tc, r.tc || null, 's', 2) +
+        row(S.t('Repülési idő (talajig)'), T.tf, r.blocked ? null : r.tf, 's', 2) +
+        row(S.t('Vízszintes távolság (talajig)'), T.R, r.blocked ? null : r.R, 'm', 2) + '</tbody></table>' +
+        (r.blocked && r.R == null ? S.t('<p class="muted jt-note">A lövedék akadályba ütközött, mielőtt a talajszintet elérte volna, ezért a távolságot nem lehetett megmérni.</p>') : '') +
+        (r.air ? S.t('<p class="muted jt-note">Légellenállással a mért csúcsmagasság és távolság kisebb az elméletinél – a könnyű labdánál sokkal jobban, mint a nehéz vasgolyónál.</p>') :
+          S.t('<p class="muted jt-note">Légüres térben az eltérés csak a lépésenkénti (numerikus) számolásból adódik – ') + (uni() ? S.t('a félig implicit Euler-módszer hibája O(Δt), itt Δt = 1/120 s.') : S.t('minél kisebb az időlépés, annál kisebb.')) + '</p>');
     }
     var mode = {
-      label: 'Ferde hajítás: ágyú, céltábla, pálya',
+      label: S.t('Ferde hajítás: ágyú, céltábla, pálya'),
       aspect: 16 / 9, aspectM: 1.45,
       view: function () { return { x0: -4, x1: L.v[0], y0: -1, y1: Math.max(L.v[1], 8) }; },
       step: function (dt) {
@@ -1068,7 +1068,7 @@
         }
         for (i = 0; i < traces.length; i++) trace(traces[i], th.muted, 0.35 + 0.1 * i);
         trace(cur, '#eb5757', 0.9);
-        if (rec && rec.tc && cur) st.wlabel('csúcs: ' + f(rec.H, 1) + ' m', rec.Hx, rec.H + st.px(8), { align: 'center', size: 11, col: th.muted });
+        if (rec && rec.tc && cur) st.wlabel(S.t('csúcs: ') + f(rec.H, 1) + ' m', rec.Hx, rec.H + st.px(8), { align: 'center', size: 11, col: th.muted });
         /* ágyú */
         var an = s.ang * Math.PI / 180, bl = Math.max(1.6, st.px(26)), bw = Math.max(0.35, st.px(7));
         g.save(); g.translate(0, L.h0); g.rotate(an);
@@ -1079,7 +1079,7 @@
         /* feliratok */
         st.wlabel('🎯', c[0], c[1] + c[3] / 2 + st.px(4), { align: 'center', size: 18 });
         if (ball && rec && !rec.done) st.label('v = ' + f(Math.hypot(ball.vx, ball.vy), 1) + ' m/s   x = ' + f(ball.x, 1) + ' m   y = ' + f(ball.y, 1) + ' m', 10, 20, { col: th.fg, bg: th.dark ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.75)' });
-        st.label('Lövések: ' + shots, st.W - 10, 20, { align: 'right', col: th.muted });
+        st.label(S.t('Lövések: ') + shots, st.W - 10, 20, { align: 'right', col: th.muted });
         st.worldTf();
         var lbl = L.v[0] > 60 ? 10 : 5;
         for (i = lbl; i < L.v[0]; i += lbl) st.wlabel(i + ' m', i, -0.2 - st.px(12), { align: 'center', size: 11, col: th.muted });
@@ -1106,11 +1106,11 @@
     var TRK = 10, CW = 0.8, CH = 0.4;
     app.innerHTML =
       '<div class="jt-top"><div class="jt-opts jt-opts4">' +
-      rng('m1', 'Kék kocsi tömege (m₁)', 0.5, 5, 0.5, s.m1, 'kg', 1) + rng('v1', 'Kék kocsi sebessége (v₁)', -3, 3, 0.1, s.v1, 'm/s', 1) +
-      rng('m2', 'Narancs kocsi tömege (m₂)', 0.5, 5, 0.5, s.m2, 'kg', 1) + rng('v2', 'Narancs kocsi sebessége (v₂)', -3, 3, 0.1, s.v2, 'm/s', 1) +
-      rng('e', 'Ütközési szám (e)', 0, 1, 0.05, s.e, '', 2) +
-      '<div class="jt-opt jt-wide"><b>Gyors beállítás</b>' + seg('pre', [['1', 'Rugalmas (e = 1)'], ['0', 'Tépőzáras (e = 0)'], ['eq', 'Egyforma kocsik'], ['fal', 'Nehéz és könnyű']], '') + '</div>' +
-      '<div class="jt-opt"><button type="button" class="btn primary" data-c="go">▶ Indítás</button></div>' +
+      rng('m1', S.t('Kék kocsi tömege (m₁)'), 0.5, 5, 0.5, s.m1, 'kg', 1) + rng('v1', S.t('Kék kocsi sebessége (v₁)'), -3, 3, 0.1, s.v1, 'm/s', 1) +
+      rng('m2', S.t('Narancs kocsi tömege (m₂)'), 0.5, 5, 0.5, s.m2, 'kg', 1) + rng('v2', S.t('Narancs kocsi sebessége (v₂)'), -3, 3, 0.1, s.v2, 'm/s', 1) +
+      rng('e', S.t('Ütközési szám (e)'), 0, 1, 0.05, s.e, '', 2) +
+      S.t('<div class="jt-opt jt-wide"><b>Gyors beállítás</b>') + seg('pre', [['1', S.t('Rugalmas (e = 1)')], ['0', S.t('Tépőzáras (e = 0)')], ['eq', S.t('Egyforma kocsik')], ['fal', S.t('Nehéz és könnyű')]], '') + '</div>' +
+      S.t('<div class="jt-opt"><button type="button" class="btn primary" data-c="go">▶ Indítás</button></div>') +
       '</div></div>' +
       '<div class="jt-stage"></div>' + ctrlBar() +
       '<div class="jt-lab" data-j="info"></div>';
@@ -1134,7 +1134,7 @@
       return { u1: (P + m2 * e * (v2 - v1)) / M, u2: (P + m1 * e * (v1 - v2)) / M, meet: v1 > v2 };
     }
     var mode = {
-      label: 'Ütközések laborja: két kocsi egy sínen', center: true,
+      label: S.t('Ütközések laborja: két kocsi egy sínen'), center: true,
       aspect: 16 / 5, aspectM: 16 / 8,
       view: function () { return { x0: -0.4, x1: TRK + 0.4, y0: -0.7, y1: 1.6 }; },
       step: function (dt) {
@@ -1142,7 +1142,7 @@
         W.step(dt);
         if (!glued && s.e === 0 && W.arbs.length) { glued = true; W.addJoint(new Motor.DistJ(c1, c2)); }
         if (W.steps % 3 === 0) { hist.push([W.time, c1.m * c1.vx + c2.m * c2.vx, 0.5 * c1.m * c1.vx * c1.vx + 0.5 * c2.m * c2.vx * c2.vx]); if (hist.length > 400) hist.shift(); }
-        if (c1.x < CW / 2 || c2.x > TRK - CW / 2 || c1.x > TRK - CW / 2 || c2.x < CW / 2 || W.time > 12) { run = false; done = 'A kocsi a sín végére ért – a mérés kész.'; }
+        if (c1.x < CW / 2 || c2.x > TRK - CW / 2 || c1.x > TRK - CW / 2 || c2.x < CW / 2 || W.time > 12) { run = false; done = S.t('A kocsi a sín végére ért – a mérés kész.'); }
       },
       reset: function () { build(); },
       draw: function (st) {
@@ -1161,9 +1161,9 @@
           if (Math.abs(v) > 0.01) st.arrow(c.x, c.y + 0.45, v * 0.6, 0, i ? '#d9822b' : '#3a6fd8', 3);
           st.wlabel(f(v, 2) + ' m/s', c.x, c.y + 0.62, { align: 'center', size: 12, col: th.fg });
         });
-        if (glued) st.wlabel('összetapadtak', (c1.x + c2.x) / 2, 1.1, { align: 'center', size: 12, col: th.muted });
+        if (glued) st.wlabel(S.t('összetapadtak'), (c1.x + c2.x) / 2, 1.1, { align: 'center', size: 12, col: th.muted });
         if (done) st.label(done, st.W / 2, 18, { align: 'center', col: th.muted, size: 12 });
-        else if (!run) st.label('Állítsd be a kocsikat, majd nyomd meg az Indítás gombot!', st.W / 2, 18, { align: 'center', col: th.muted, size: 12 });
+        else if (!run) st.label(S.t('Állítsd be a kocsikat, majd nyomd meg az Indítás gombot!'), st.W / 2, 18, { align: 'center', col: th.muted, size: 12 });
       },
       tick: function () {
         var pr = pred(), pv1 = run || done ? c1.vx : s.v1, pv2 = run || done ? c2.vx : s.v2;
@@ -1173,14 +1173,14 @@
         function bar(lbl, v, col) { var w = Math.abs(v) / mx * 100; return '<div class="jt-barrow"><span>' + lbl + '</span><span class="jt-bartrack"><i style="width:' + w.toFixed(1) + '%;background:' + col + '"></i></span><b>' + f(v, 2) + '</b></div>'; }
         info.innerHTML =
           '<div class="jt-labgrid"><table class="jt-table"><thead><tr><th></th><th>v₁ (m/s)</th><th>v₂ (m/s)</th><th>Σp (kg·m/s)</th><th>ΣE<sub>mozg</sub> (J)</th></tr></thead><tbody>' +
-          '<tr><th scope="row">Ütközés előtt</th><td>' + f(s.v1) + '</td><td>' + f(s.v2) + '</td><td>' + f(P0) + '</td><td>' + f(K0) + '</td></tr>' +
-          '<tr><th scope="row">Most (szimuláció)</th><td>' + f(pv1) + '</td><td>' + f(pv2) + '</td><td>' + f(P) + '</td><td>' + f(K) + '</td></tr>' +
-          '<tr><th scope="row">Elmélet szerint utána</th><td>' + (pr.meet ? f(pr.u1) : '—') + '</td><td>' + (pr.meet ? f(pr.u2) : '—') + '</td><td>' + f(P0) + '</td><td>' + (pr.meet ? f(Kp) : f(K0)) + '</td></tr>' +
+          S.t('<tr><th scope="row">Ütközés előtt</th><td>') + f(s.v1) + '</td><td>' + f(s.v2) + '</td><td>' + f(P0) + '</td><td>' + f(K0) + '</td></tr>' +
+          S.t('<tr><th scope="row">Most (szimuláció)</th><td>') + f(pv1) + '</td><td>' + f(pv2) + '</td><td>' + f(P) + '</td><td>' + f(K) + '</td></tr>' +
+          S.t('<tr><th scope="row">Elmélet szerint utána</th><td>') + (pr.meet ? f(pr.u1) : '—') + '</td><td>' + (pr.meet ? f(pr.u2) : '—') + '</td><td>' + f(P0) + '</td><td>' + (pr.meet ? f(Kp) : f(K0)) + '</td></tr>' +
           '</tbody></table>' +
-          '<div class="jt-bars"><div class="jt-bartitle">Lendület (kg·m/s)</div>' + bar('előtte', P0, '#7b61ff') + bar('most', P, '#7b61ff') +
-          '<div class="jt-bartitle">Mozgási energia (J)</div>' + bar('előtte', K0, '#27ae60') + bar('most', K, '#27ae60') + '</div></div>' +
-          (!pr.meet ? '<p class="jt-note">⚠️ Ezekkel a sebességekkel a kék kocsi nem éri utol a narancsot – nem lesz ütközés.</p>' :
-            '<p class="jt-note">Energiaveszteség az elmélet szerint: <b>' + (K0 ? f((K0 - Kp) / K0 * 100, 1) : '0') + ' %</b>' + (s.e === 1 ? ' – tökéletesen rugalmas ütközésnél semennyi.' : s.e === 0 ? ' – tökéletesen rugalmatlan ütközésnél ez a legnagyobb lehetséges.' : '.') + ' A lendület viszont minden esetben megmarad.</p>');
+          S.t('<div class="jt-bars"><div class="jt-bartitle">Lendület (kg·m/s)</div>') + bar(S.t('előtte'), P0, '#7b61ff') + bar('most', P, '#7b61ff') +
+          S.t('<div class="jt-bartitle">Mozgási energia (J)</div>') + bar(S.t('előtte'), K0, '#27ae60') + bar('most', K, '#27ae60') + '</div></div>' +
+          (!pr.meet ? S.t('<p class="jt-note">⚠️ Ezekkel a sebességekkel a kék kocsi nem éri utol a narancsot – nem lesz ütközés.</p>') :
+            S.t('<p class="jt-note">Energiaveszteség az elmélet szerint: <b>') + (K0 ? f((K0 - Kp) / K0 * 100, 1) : '0') + ' %</b>' + (s.e === 1 ? S.t(' – tökéletesen rugalmas ütközésnél semennyi.') : s.e === 0 ? S.t(' – tökéletesen rugalmatlan ütközésnél ez a legnagyobb lehetséges.') : '.') + S.t(' A lendület viszont minden esetben megmarad.</p>'));
       }
     };
     build();
@@ -1200,27 +1200,27 @@
 
   /* ---------------- 3.4 Hídépítő ---------------- */
   var HMAT = {
-    ut: { nev: 'Útpálya', ar: 200, rho: 60, maxF: 0, maxL: 2.25, road: true, col: '#7a5c45', colD: '#b08d70', w: 7 },
+    ut: { nev: S.t('Útpálya'), ar: 200, rho: 60, maxF: 0, maxL: 2.25, road: true, col: '#7a5c45', colD: '#b08d70', w: 7 },
     fa: { nev: 'Fa', ar: 100, rho: 25, maxF: 0, maxL: 3.2, col: '#d4a15a', colD: '#d9ad6f', w: 5 },
-    acel: { nev: 'Acél', ar: 230, rho: 45, maxF: 0, maxL: 4.3, col: '#6f7f99', colD: '#a5b3cc', w: 5 },
-    kabel: { nev: 'Acélsodrony', ar: 60, rho: 8, maxF: 0, maxL: 12, rope: true, col: '#3a3f4a', colD: '#c7ccd6', w: 2 }
+    acel: { nev: S.t('Acél'), ar: 230, rho: 45, maxF: 0, maxL: 4.3, col: '#6f7f99', colD: '#a5b3cc', w: 5 },
+    kabel: { nev: S.t('Acélsodrony'), ar: 60, rho: 8, maxF: 0, maxL: 12, rope: true, col: '#3a3f4a', colD: '#c7ccd6', w: 2 }
   };
   /* szakítóerők [N] – a node-os tesztek (tools/jatekter-teszt.js) a minta-megoldásokkal ellenőrzik */
   HMAT.ut.maxF = 34000; HMAT.fa.maxF = 20000; HMAT.acel.maxF = 60000; HMAT.kabel.maxF = 45000;
   var AUTOK = {
-    auto: { nev: 'személyautó', w: 3.0, h: 0.7, m: 700, r: 0.4, wm: 40, wx: 1.05, wy: -0.45, col: '#eb5757' },
-    teher: { nev: 'teherautó', w: 4.2, h: 1.2, m: 1900, r: 0.5, wm: 90, wx: 1.55, wy: -0.65, col: '#2d9cdb' }
+    auto: { nev: S.t('személyautó'), w: 3.0, h: 0.7, m: 700, r: 0.4, wm: 40, wx: 1.05, wy: -0.45, col: '#eb5757' },
+    teher: { nev: S.t('teherautó'), w: 4.2, h: 1.2, m: 1900, r: 0.5, wm: 90, wx: 1.55, wy: -0.65, col: '#2d9cdb' }
   };
   /* gap: a szakadék szélessége; yR: a jobb part magassága; fix: további rögzítési pontok; pill: pillér (x, felső y); pylon: függőhíd-torony */
   var HID = [
-    { nev: 'Patak', gap: 4, fix: [], auto: 'auto', k: 1.3, ref: function () { return warren(4, 1, 'fa', 'fa'); }, tipp: 'Két útelem a part között még nem elég: a középső csomópontot háromszögekkel kell megtámasztani.' },
-    { nev: 'Szakadék', gap: 6, fix: [[0, -2], [6, -2]], auto: 'auto', k: 1.25, ref: function () { return under(6, [[0, -2], [6, -2]]); }, tipp: 'A part oldalában lévő alsó rögzítési pontokról ferde támaszokkal alulról is megtámaszthatod az utat.' },
-    { nev: 'Folyó', gap: 8, fix: [], auto: 'auto', k: 1.25, ref: function () { return warren(8, 2, 'fa', 'fa'); }, tipp: 'A háromszögekből álló rácsos tartó (például Warren-rács) merev: a háromszög alakja nem változhat, ha az oldalai nem nyúlnak.' },
-    { nev: 'Pillér', gap: 12, fix: [[6, -3]], pill: [6, -3], auto: 'auto', k: 1.25, ref: function () { return warren(12, 1, 'fa', 'fa', [[6, -3]]); }, tipp: 'Használd ki a középső pillért: két rövidebb fesztáv kevesebb anyagból is kitart.' },
-    { nev: 'Teherautó', gap: 8, fix: [[0, -2], [8, -2]], auto: 'teher', k: 1.15, ref: function () { return warren(8, 2, 'acel', 'acel'); }, tipp: 'Ez a teherautó majdnem háromszor nehezebb. Ahol a feszültség piros, oda erősebb anyag (acél) kell.' },
-    { nev: 'Függőhíd', gap: 16, fix: [[-1, 7], [17, 7]], pylon: true, auto: 'auto', k: 1.3, ref: function () { return susp(16); }, tipp: 'Az acélsodrony olcsó és erős, de csak húzni tud. Akaszd fel az utat a tornyokra!' },
-    { nev: 'Emelkedő', gap: 10, yR: 1, fix: [], auto: 'auto', k: 1.2, ref: function () { return warren(10, 2, 'acel', 'acel', null, 1); }, tipp: 'A túlsó part 1 m-rel magasabb: az útnak emelkednie kell. Túl meredek rámpán az autó megcsúszhat!' },
-    { nev: 'Szűk keret', gap: 10, fix: [[0, -2], [10, -2]], auto: 'auto', k: 1.06, ref: function () { return warren(10, 2, 'fa', 'fa'); }, tipp: 'Nagyon kevés a pénz: gondold végig, melyik elem dolgozik igazán, és melyik felesleges.' }
+    { nev: S.t('Patak'), gap: 4, fix: [], auto: 'auto', k: 1.3, ref: function () { return warren(4, 1, 'fa', 'fa'); }, tipp: S.t('Két útelem a part között még nem elég: a középső csomópontot háromszögekkel kell megtámasztani.') },
+    { nev: S.t('Szakadék'), gap: 6, fix: [[0, -2], [6, -2]], auto: 'auto', k: 1.25, ref: function () { return under(6, [[0, -2], [6, -2]]); }, tipp: S.t('A part oldalában lévő alsó rögzítési pontokról ferde támaszokkal alulról is megtámaszthatod az utat.') },
+    { nev: S.t('Folyó'), gap: 8, fix: [], auto: 'auto', k: 1.25, ref: function () { return warren(8, 2, 'fa', 'fa'); }, tipp: S.t('A háromszögekből álló rácsos tartó (például Warren-rács) merev: a háromszög alakja nem változhat, ha az oldalai nem nyúlnak.') },
+    { nev: S.t('Pillér'), gap: 12, fix: [[6, -3]], pill: [6, -3], auto: 'auto', k: 1.25, ref: function () { return warren(12, 1, 'fa', 'fa', [[6, -3]]); }, tipp: S.t('Használd ki a középső pillért: két rövidebb fesztáv kevesebb anyagból is kitart.') },
+    { nev: S.t('Teherautó'), gap: 8, fix: [[0, -2], [8, -2]], auto: 'teher', k: 1.15, ref: function () { return warren(8, 2, 'acel', 'acel'); }, tipp: S.t('Ez a teherautó majdnem háromszor nehezebb. Ahol a feszültség piros, oda erősebb anyag (acél) kell.') },
+    { nev: S.t('Függőhíd'), gap: 16, fix: [[-1, 7], [17, 7]], pylon: true, auto: 'auto', k: 1.3, ref: function () { return susp(16); }, tipp: S.t('Az acélsodrony olcsó és erős, de csak húzni tud. Akaszd fel az utat a tornyokra!') },
+    { nev: S.t('Emelkedő'), gap: 10, yR: 1, fix: [], auto: 'auto', k: 1.2, ref: function () { return warren(10, 2, 'acel', 'acel', null, 1); }, tipp: S.t('A túlsó part 1 m-rel magasabb: az útnak emelkednie kell. Túl meredek rámpán az autó megcsúszhat!') },
+    { nev: S.t('Szűk keret'), gap: 10, fix: [[0, -2], [10, -2]], auto: 'auto', k: 1.06, ref: function () { return warren(10, 2, 'fa', 'fa'); }, tipp: S.t('Nagyon kevés a pénz: gondold végig, melyik elem dolgozik igazán, és melyik felesleges.') }
   ];
   /* minta-megoldások (csak a tesztekhez és a költségkeret kiszámításához) */
   function deckY(x, gap, yR) { return yR && x > gap - 2 ? (x - (gap - 2)) / 2 * yR : 0; }
@@ -1267,7 +1267,7 @@
     var W = new World({ iter: 40, gy: -9.81, jbeta: 0.25, slop: 0.003 }), yR = L.yR || 0, RT = W.roadHalf, AU = AUTOK[L.auto];
     staticBox(W, -60, -25, 0, RT, { tag: 'part', mu: 0.9 });
     staticBox(W, L.gap, -25, L.gap + 60, yR + RT, { tag: 'part', mu: 0.9 });
-    if (L.pill) staticBox(W, L.pill[0] - 0.4, -25, L.pill[0] + 0.4, L.pill[1] - 0.15, { tag: 'pillér' });
+    if (L.pill) staticBox(W, L.pill[0] - 0.4, -25, L.pill[0] + 0.4, L.pill[1] - 0.15, { tag: S.t('pillér') });
     var fx = hidFix(L), mass = d.n.map(function () { return 5; });
     d.r.forEach(function (q) { var a = d.n[q[0]], b = d.n[q[1]], m = Math.hypot(b[0] - a[0], b[1] - a[1]) * HMAT[q[2]].rho / 2; mass[q[0]] += m; mass[q[1]] += m; });
     var nodes = d.n.map(function (p, i) {
@@ -1317,17 +1317,17 @@
     app.innerHTML =
       '<div class="jt-levels" data-j="lv"></div><p class="jt-help" data-j="tipp"></p>' +
       '<div class="jt-top"><div class="jt-opts">' +
-      '<div class="jt-opt"><b>Anyag</b>' + seg('mat', Object.keys(HMAT).map(function (k) { return [k, HMAT[k].nev + ' · ' + HMAT[k].ar + ' Ft/m']; }), mat) + '</div>' +
-      '<div class="jt-opt"><b>Eszköz</b>' + seg('tool', [['epit', '🔨 Építés'], ['torol', '🗑️ Törlés']], tool) + '</div>' +
-      '<div class="jt-opt jt-btnrow"><button type="button" class="btn" data-c="undo">↶ Vissza</button><button type="button" class="btn" data-c="wipe">🧹 Új terv</button>' +
-      '<button type="button" class="btn primary" data-c="test">🚗 Teszt</button></div>' +
+      S.t('<div class="jt-opt"><b>Anyag</b>') + seg('mat', Object.keys(HMAT).map(function (k) { return [k, HMAT[k].nev + ' · ' + HMAT[k].ar + ' Ft/m']; }), mat) + '</div>' +
+      S.t('<div class="jt-opt"><b>Eszköz</b>') + seg('tool', [['epit', S.t('🔨 Építés')], ['torol', S.t('🗑️ Törlés')]], tool) + '</div>' +
+      S.t('<div class="jt-opt jt-btnrow"><button type="button" class="btn" data-c="undo">↶ Vissza</button><button type="button" class="btn" data-c="wipe">🧹 Új terv</button>') +
+      S.t('<button type="button" class="btn primary" data-c="test">🚗 Teszt</button></div>') +
       '</div></div>' +
       '<div class="jt-budget" data-j="budget"></div>' +
       '<div class="jt-stage"><div class="jt-msg" data-j="msg" hidden></div></div>' + ctrlBar() +
       '<p class="muted jt-help" data-j="help"></p>';
     var msgEl = app.querySelector('[data-j="msg"]'), budEl = app.querySelector('[data-j="budget"]'), helpEl = app.querySelector('[data-j="help"]');
     function lvChips() {
-      app.querySelector('[data-j="lv"]').innerHTML = '<span class="muted">Szint:</span> ' + HID.map(function (h, i) {
+      app.querySelector('[data-j="lv"]').innerHTML = S.t('<span class="muted">Szint:</span> ') + HID.map(function (h, i) {
         var p = getProg('hid', i);
         return '<button type="button" class="chip' + (i === lvl ? ' on' : '') + '" data-lv="' + i + '" title="' + esc(h.nev) + '">' + (i + 1) + (p ? ' <small>' + stars(p.cs) + '</small>' : '') + '</button>';
       }).join('');
@@ -1339,21 +1339,21 @@
       var pl = plans[lvl];
       d = pl && pl.n && pl.r ? { n: pl.n.slice(), r: pl.r.slice() } : { n: fixPts().map(function (p) { return p.slice(); }), r: [] };
       fixPts().forEach(function (p) { if (!d.n.some(function (q) { return q[0] === p[0] && q[1] === p[1]; })) d.n.push(p.slice()); });
-      app.querySelector('[data-j="tipp"]').innerHTML = '<b>' + (lvl + 1) + '. ' + esc(L.nev) + '.</b> ' + esc(L.tipp) + ' <span class="muted">(Jármű: ' + AUTOK[L.auto].nev + ', ' + f(AUTOK[L.auto].m + 2 * AUTOK[L.auto].wm, 0) + ' kg.)</span>';
+      app.querySelector('[data-j="tipp"]').innerHTML = '<b>' + (lvl + 1) + '. ' + esc(L.nev) + '.</b> ' + esc(L.tipp) + S.t(' <span class="muted">(Jármű: ') + AUTOK[L.auto].nev + ', ' + f(AUTOK[L.auto].m + 2 * AUTOK[L.auto].wm, 0) + ' kg.)</span>';
       lvChips(); paint(); hideMsg();
     }
     function persist() { plans[lvl] = { n: d.n, r: d.r }; S.store.set('jatekter.hid.terv', plans); }
     function cost() { return hidCost(d.n, d.r); }
     function paint() {
       var c = cost(), over = c > L.budget + 1e-6, testing = !!H;
-      budEl.innerHTML = '<span>Költség: <b class="' + (over ? 'jt-bad' : '') + '">' + f(c, 0) + ' Ft</b> / ' + f(L.budget, 0) + ' Ft</span>' +
+      budEl.innerHTML = S.t('<span>Költség: <b class="') + (over ? 'jt-bad' : '') + '">' + f(c, 0) + ' Ft</b> / ' + f(L.budget, 0) + ' Ft</span>' +
         '<span class="jt-budbar"><i style="width:' + Math.min(100, c / L.budget * 100).toFixed(1) + '%" class="' + (over ? 'over' : '') + '"></i></span>' +
-        '<span class="muted">' + d.r.length + ' elem</span>' + (over ? '<span class="jt-bad">Túllépted a keretet!</span>' : '');
+        '<span class="muted">' + d.r.length + S.t(' elem</span>') + (over ? S.t('<span class="jt-bad">Túllépted a keretet!</span>') : '');
       var tb = app.querySelector('[data-c="test"]');
-      tb.textContent = testing ? '✎ Szerkesztés' : '🚗 Teszt'; tb.disabled = !testing && (over || !d.r.length);
-      helpEl.textContent = testing ? 'A rudak színe a terhelésüket mutatja: zöld = kicsi, sárga = közepes, piros = a szakítás határán. A túlterhelt rúd elszakad.' :
-        tool === 'torol' ? 'Koppints egy elemre vagy csomópontra a törléshez.' :
-        'Húzz egy meglévő csomópontból (vagy koppints egymás után két pontra) egy új elem lerakásához. Az útpálya legfeljebb ' + f(HMAT.ut.maxL, 2) + ' m, a fa ' + f(HMAT.fa.maxL, 1) + ' m, az acél ' + f(HMAT.acel.maxL, 1) + ' m, a sodrony ' + f(HMAT.kabel.maxL, 1) + ' m hosszú lehet.';
+      tb.textContent = testing ? S.t('✎ Szerkesztés') : S.t('🚗 Teszt'); tb.disabled = !testing && (over || !d.r.length);
+      helpEl.textContent = testing ? S.t('A rudak színe a terhelésüket mutatja: zöld = kicsi, sárga = közepes, piros = a szakítás határán. A túlterhelt rúd elszakad.') :
+        tool === 'torol' ? S.t('Koppints egy elemre vagy csomópontra a törléshez.') :
+        S.t('Húzz egy meglévő csomópontból (vagy koppints egymás után két pontra) egy új elem lerakásához. Az útpálya legfeljebb ') + f(HMAT.ut.maxL, 2) + ' m, a fa ' + f(HMAT.fa.maxL, 1) + S.t(' m, az acél ') + f(HMAT.acel.maxL, 1) + ' m, a sodrony ' + f(HMAT.kabel.maxL, 1) + S.t(' m hosszú lehet.');
       st && (st.dirty = true);
     }
     function snap(x, y) { return [Math.round(x), Math.round(y)]; }
@@ -1404,11 +1404,11 @@
         var c = cost(), n = H.br ? 1 : c <= L.budget * 0.9 ? 3 : 2, old = getProg('hid', lvl);
         if (!old || n > old.cs || (n === old.cs && c < old.ar)) setProg('hid', lvl, { cs: n, ar: Math.round(c) });
         lvChips();
-        showMsg('<b>🎉 Átért!</b> <span class="jt-stars">' + stars(n) + '</span><br><small>Költség: ' + f(c, 0) + ' Ft · legnagyobb terhelés: ' + f(H.maxS * 100, 0) + ' %' + (H.br ? ' · ' + H.br + ' elem elszakadt' : '') + '</small><br>' +
-          '<small class="muted">' + (H.br ? 'Elem szakadása nélkül 2★, a keret 90 %-a alatt 3★ jár.' : n < 3 ? 'A keret 90 %-a alatt 3★ jár.' : 'Tökéletes!') + '</small>' +
-          (lvl < HID.length - 1 ? '<br><button type="button" class="btn primary" data-c="next">Következő szint →</button>' : ''));
+        showMsg(S.t('<b>🎉 Átért!</b> <span class="jt-stars">') + stars(n) + S.t('</span><br><small>Költség: ') + f(c, 0) + S.t(' Ft · legnagyobb terhelés: ') + f(H.maxS * 100, 0) + ' %' + (H.br ? ' · ' + H.br + S.t(' elem elszakadt') : '') + '</small><br>' +
+          '<small class="muted">' + (H.br ? S.t('Elem szakadása nélkül 2★, a keret 90 %-a alatt 3★ jár.') : n < 3 ? S.t('A keret 90 %-a alatt 3★ jár.') : S.t('Tökéletes!')) + '</small>' +
+          (lvl < HID.length - 1 ? S.t('<br><button type="button" class="btn primary" data-c="next">Következő szint →</button>') : ''));
       } else {
-        showMsg('<b>' + (H.state === 'leesett' ? '💥 Leszakadt a híd!' : '⏱️ Az autó elakadt.') + '</b><br><small>' + (H.br ? H.br + ' elem szakadt el. ' : '') + 'Nézd meg, hol lett piros a szerkezet, és erősítsd meg ott!</small><br><button type="button" class="btn" data-c="edit">✎ Vissza a szerkesztéshez</button>');
+        showMsg('<b>' + (H.state === 'leesett' ? S.t('💥 Leszakadt a híd!') : S.t('⏱️ Az autó elakadt.')) + '</b><br><small>' + (H.br ? H.br + S.t(' elem szakadt el. ') : '') + S.t('Nézd meg, hol lett piros a szerkezet, és erősítsd meg ott!</small><br><button type="button" class="btn" data-c="edit">✎ Vissza a szerkesztéshez</button>'));
       }
     }
     msgEl.addEventListener('click', function (e) {
@@ -1416,7 +1416,7 @@
       else if (e.target.closest('[data-c="edit"]')) stopTest();
     });
     var mode = {
-      label: 'Hídépítő: rudakból híd két part között',
+      label: S.t('Hídépítő: rudakból híd két part között'),
       aspect: 16 / 9, aspectM: 4 / 3.6,
       view: function () {
         var ys = fixPts().map(function (p) { return p[1]; }), top = Math.max(4, Math.max.apply(null, ys) + 3);
@@ -1477,7 +1477,7 @@
           H.nodes.forEach(function (b) { g.beginPath(); g.arc(b.x, b.y, st.px(b.isStatic() ? 5 : 3), 0, 2 * Math.PI); g.fillStyle = b.isStatic() ? th.fg : (th.dark ? '#dfe5f2' : '#2a3142'); g.fill(); });
           st.body(H.car, H.car.color, shade(H.car.color, -0.4));
           H.wheels.forEach(function (w) { st.body(w, th.dark ? '#262b36' : '#2a2f3a', '#11141a'); });
-          st.label('Legnagyobb terhelés: ' + f(H.maxS * 100, 0) + ' %' + (H.br ? '   Elszakadt: ' + H.br : ''), 10, 20, { col: th.fg, bg: th.dark ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.8)' });
+          st.label(S.t('Legnagyobb terhelés: ') + f(H.maxS * 100, 0) + ' %' + (H.br ? '   Elszakadt: ' + H.br : ''), 10, 20, { col: th.fg, bg: th.dark ? 'rgba(0,0,0,.45)' : 'rgba(255,255,255,.8)' });
           var lx = st.W - 150, ly = 14;
           for (var q = 0; q <= 20; q++) { g.fillStyle = stressCol(q / 20); g.fillRect(lx + q * 6.5, ly, 7, 8); }
           st.label('0 %', lx, ly + 22, { size: 11, col: th.muted }); st.label('100 %', lx + 136, ly + 22, { size: 11, col: th.muted, align: 'right' });
@@ -1539,7 +1539,7 @@
     for (i = 0; i < Math.round(0.95 / dt); i++) C.W.step(dt);
     var ke = C.balls.map(function (b) { return 0.5 * b.m * (b.vx * b.vx + b.vy * b.vy); }), tot = ke.reduce(function (a, b) { return a + b; }, 0);
     var right = ke.slice(NB.N - k).reduce(function (a, b) { return a + b; }, 0), q = right / tot;
-    return { ok: q > 0.95, info: 'a mozgási energia ' + (q * 100).toFixed(1) + ' %-a a jobb oldali ' + k + ' golyóban' };
+    return { ok: q > 0.95, info: S.t('a mozgási energia ') + (q * 100).toFixed(1) + S.t(' %-a a jobb oldali ') + k + S.t(' golyóban') };
   }
   function dpWorld(t1, t2) {
     var W = new World({ iter: 20, jbeta: 0.1 }), L1 = 1.2, L2 = 1.2, out = [];
@@ -1559,18 +1559,18 @@
     var C = null, D = null, trail = [], split = null, E0 = null, drag = null;
     app.innerHTML =
       '<div class="jt-top"><div class="jt-opts">' +
-      '<div class="jt-opt"><b>Kísérlet</b>' + seg('sub', [['bolcso', 'Newton-bölcső'], ['kettos', 'Kettős inga (káosz)']], s.sub) + '</div>' +
-      '<div class="jt-opt" data-only="bolcso"><b>Elengedett golyók</b>' + seg('k', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], s.k) + '</div>' +
-      '<div data-only="bolcso">' + rng('e', 'Ütközési szám (e)', 0.5, 1, 0.01, s.e, '', 2) + '</div>' +
-      '<div data-only="kettos">' + rng('t1', 'Felső kar szöge', -180, 180, 1, s.t1, '°', 0) + '</div>' +
-      '<div data-only="kettos">' + rng('t2', 'Alsó kar szöge', -180, 180, 1, s.t2, '°', 0) + '</div>' +
-      '<div class="jt-opt"><button type="button" class="btn primary" data-c="go">▶ Elengedés</button></div>' +
+      S.t('<div class="jt-opt"><b>Kísérlet</b>') + seg('sub', [['bolcso', S.t('Newton-bölcső')], ['kettos', S.t('Kettős inga (káosz)')]], s.sub) + '</div>' +
+      S.t('<div class="jt-opt" data-only="bolcso"><b>Elengedett golyók</b>') + seg('k', [[1, '1'], [2, '2'], [3, '3'], [4, '4']], s.k) + '</div>' +
+      '<div data-only="bolcso">' + rng('e', S.t('Ütközési szám (e)'), 0.5, 1, 0.01, s.e, '', 2) + '</div>' +
+      '<div data-only="kettos">' + rng('t1', S.t('Felső kar szöge'), -180, 180, 1, s.t1, '°', 0) + '</div>' +
+      '<div data-only="kettos">' + rng('t2', S.t('Alsó kar szöge'), -180, 180, 1, s.t2, '°', 0) + '</div>' +
+      S.t('<div class="jt-opt"><button type="button" class="btn primary" data-c="go">▶ Elengedés</button></div>') +
       '</div></div>' +
       '<div class="jt-stage"></div>' + ctrlBar() + '<p class="muted jt-help" data-j="help"></p><div class="jt-info" data-j="info"></div>';
     var info = app.querySelector('[data-j="info"]');
     function vis() {
       [].forEach.call(app.querySelectorAll('[data-only]'), function (el) { el.hidden = el.dataset.only !== s.sub; });
-      app.querySelector('[data-j="help"]').textContent = s.sub === 'bolcso' ? 'Húzd félre egérrel vagy ujjal a bal oldali golyót, vagy válaszd ki, hány golyót engedjen el, és nyomd meg az Elengedés gombot!' : 'A két inga szinte ugyanonnan indul (a felső kar szögében 0,001 rad = 0,06° a különbség). Meddig mozognak együtt?';
+      app.querySelector('[data-j="help"]').textContent = s.sub === 'bolcso' ? S.t('Húzd félre egérrel vagy ujjal a bal oldali golyót, vagy válaszd ki, hány golyót engedjen el, és nyomd meg az Elengedés gombot!') : S.t('A két inga szinte ugyanonnan indul (a felső kar szögében 0,001 rad = 0,06° a különbség). Meddig mozognak együtt?');
     }
     function build() {
       trail = []; split = null;
@@ -1579,7 +1579,7 @@
     }
     function energy1() { var p = D.p[0]; return D.W.energy(function (b) { return b === p[0] || b === p[1]; }).tot; }
     var mode = {
-      label: s.sub === 'bolcso' ? 'Newton-bölcső' : 'Kettős inga',
+      label: s.sub === 'bolcso' ? S.t('Newton-bölcső') : S.t('Kettős inga'),
       aspect: 16 / 9, aspectM: 1, center: true,
       view: function () { return C ? { x0: -2.6, x1: 2.6, y0: 0.2, y1: 2.8 } : { x0: -2.7, x1: 2.7, y0: -2.6, y1: 0.6 }; },
       step: function (dt) {
@@ -1627,17 +1627,17 @@
             g.globalAlpha = 1;
           }
           g.beginPath(); g.arc(0, 0, st.px(5), 0, 2 * Math.PI); g.fillStyle = th.fg; g.fill();
-          st.label('kék: eredeti · narancs: 0,06°-kal eltérő indítás', 10, 20, { col: th.muted, size: 12 });
+          st.label(S.t('kék: eredeti · narancs: 0,06°-kal eltérő indítás'), 10, 20, { col: th.muted, size: 12 });
         }
       },
       tick: function () {
         if (C) {
           var E = C.W.energy(), P = C.W.momentum();
-          info.innerHTML = '<span>Teljes energia: <b>' + f(E.tot, 3) + '</b> J' + (E0 ? ' <small class="muted">(kezdetben ' + f(E0, 3) + ' J)</small>' : '') + '</span><span>Vízszintes lendület: <b>' + f(P[0], 3) + '</b> kg·m/s</span><span class="muted">idő: ' + f(C.W.time, 1) + ' s</span>';
+          info.innerHTML = S.t('<span>Teljes energia: <b>') + f(E.tot, 3) + '</b> J' + (E0 ? ' <small class="muted">(kezdetben ' + f(E0, 3) + ' J)</small>' : '') + S.t('</span><span>Vízszintes lendület: <b>') + f(P[0], 3) + S.t('</b> kg·m/s</span><span class="muted">idő: ') + f(C.W.time, 1) + ' s</span>';
         } else if (D) {
           var e1 = energy1();
-          info.innerHTML = '<span>Energia (kék inga): <b>' + f(e1, 3) + '</b> J <small class="muted">(eltérés a kezdetitől: ' + f((e1 - E0) / Math.max(1e-6, Math.abs(E0)) * 100, 2) + ' %)</small></span>' +
-            '<span>Szétválás (> 30 cm): <b>' + (split == null ? 'még együtt mozognak…' : f(split, 1) + ' s után') + '</b></span><span class="muted">idő: ' + f(D.W.time, 1) + ' s</span>';
+          info.innerHTML = S.t('<span>Energia (kék inga): <b>') + f(e1, 3) + S.t('</b> J <small class="muted">(eltérés a kezdetitől: ') + f((e1 - E0) / Math.max(1e-6, Math.abs(E0)) * 100, 2) + ' %)</small></span>' +
+            S.t('<span>Szétválás (> 30 cm): <b>') + (split == null ? S.t('még együtt mozognak…') : f(split, 1) + S.t(' s után')) + S.t('</b></span><span class="muted">idő: ') + f(D.W.time, 1) + ' s</span>';
         }
       }
     };
@@ -1653,11 +1653,11 @@
   /* ---------------- 3.6 Holdraszállás ---------------- */
   /* ter: [x0, x1, felszín y]; pad: [x0, x1, y]; start: [x, y, vx, vy]; a: hajtómű-gyorsulás (m/s²); fuel: égési idő (s) */
   var LAND = [
-    { nev: 'Hold – első leszállás', hely: 'hold', g: 1.62, a: 4, fuel: 30, start: [0, 45, 0, -2], ter: [[-300, 300, 0]], pad: [-5, 5, 0], tipp: 'Engedd zuhanni egy kicsit, majd a ▲ gombbal fékezz. Leszálláskor legfeljebb 2,5 m/s-mal érj földet!' },
-    { nev: 'Hold – oldalt a cél', hely: 'hold', g: 1.62, a: 4, fuel: 25, start: [-60, 40, 7, 0], ter: [[-300, -35, 0], [-35, -20, 6], [-20, 300, 0]], pad: [30, 38, 0], tipp: 'Az oldalirányú sebességet csak a rakéta megdöntésével tudod csökkenteni (◀ ▶).' },
-    { nev: 'Hold – kráter', hely: 'hold', g: 1.62, a: 4, fuel: 30, start: [-40, 55, 3, 0], ter: [[-300, -8, 18], [-8, 8, 0], [8, 300, 18]], pad: [-3, 3, 0], tipp: 'A leszállóhely egy szűk kráter alján van: először állj meg felette, aztán ereszkedj függőlegesen.' },
-    { nev: 'Mars', hely: 'mars', g: 3.71, a: 9, fuel: 22, start: [-30, 70, 6, -8], ter: [[-300, 0, 0], [0, 25, 3], [25, 300, 0]], pad: [10, 18, 3], tipp: 'A Marson több mint kétszer akkora a gravitáció, mint a Holdon – korábban kell fékezni.' },
-    { nev: 'Föld – visszatérő rakétafokozat', hely: 'fold', g: 9.81, a: 16, fuel: 10, start: [0, 160, 0, -30], ter: [[-300, 300, 0]], pad: [-6, 6, 0], tipp: 'Kevés az üzemanyag: a fékezést csak kb. 120 m magasan kezdd, és ne lebegj sokáig!' }
+    { nev: S.t('Hold – első leszállás'), hely: 'hold', g: 1.62, a: 4, fuel: 30, start: [0, 45, 0, -2], ter: [[-300, 300, 0]], pad: [-5, 5, 0], tipp: S.t('Engedd zuhanni egy kicsit, majd a ▲ gombbal fékezz. Leszálláskor legfeljebb 2,5 m/s-mal érj földet!') },
+    { nev: S.t('Hold – oldalt a cél'), hely: 'hold', g: 1.62, a: 4, fuel: 25, start: [-60, 40, 7, 0], ter: [[-300, -35, 0], [-35, -20, 6], [-20, 300, 0]], pad: [30, 38, 0], tipp: S.t('Az oldalirányú sebességet csak a rakéta megdöntésével tudod csökkenteni (◀ ▶).') },
+    { nev: S.t('Hold – kráter'), hely: 'hold', g: 1.62, a: 4, fuel: 30, start: [-40, 55, 3, 0], ter: [[-300, -8, 18], [-8, 8, 0], [8, 300, 18]], pad: [-3, 3, 0], tipp: S.t('A leszállóhely egy szűk kráter alján van: először állj meg felette, aztán ereszkedj függőlegesen.') },
+    { nev: 'Mars', hely: 'mars', g: 3.71, a: 9, fuel: 22, start: [-30, 70, 6, -8], ter: [[-300, 0, 0], [0, 25, 3], [25, 300, 0]], pad: [10, 18, 3], tipp: S.t('A Marson több mint kétszer akkora a gravitáció, mint a Holdon – korábban kell fékezni.') },
+    { nev: S.t('Föld – visszatérő rakétafokozat'), hely: 'fold', g: 9.81, a: 16, fuel: 10, start: [0, 160, 0, -30], ter: [[-300, 300, 0]], pad: [-6, 6, 0], tipp: S.t('Kevés az üzemanyag: a fékezést csak kb. 120 m magasan kezdd, és ne lebegj sokáig!') }
   ];
   var HELY = { hold: { sky: '#0b1020', ter: '#8d929c', edge: '#5d626c' }, mars: { sky: '#2a1410', ter: '#b5653d', edge: '#7d3f22' }, fold: { sky: '#9ec9ee', skyD: '#1d3047', ter: '#6b8f4e', edge: '#45603a' } };
   function mountLeszallas(app, start) {
@@ -1666,11 +1666,11 @@
     app.innerHTML =
       '<div class="jt-levels" data-j="lv"></div><p class="jt-help" data-j="tipp"></p>' +
       '<div class="jt-stage"><div class="jt-msg" data-j="msg" hidden></div></div>' +
-      '<div class="jt-pad" aria-label="Irányítás"><button type="button" class="btn jt-hold" data-key="l" aria-label="Forgatás balra">⟲</button><button type="button" class="btn jt-hold jt-thr" data-key="up">▲ Hajtómű</button><button type="button" class="btn jt-hold" data-key="r" aria-label="Forgatás jobbra">⟳</button></div>' +
-      ctrlBar() + '<p class="muted jt-help">Billentyűzet: ↑ vagy W = hajtómű, ← → vagy A D = forgatás, szóköz = szünet.</p><div class="jt-info" data-j="info"></div>';
+      S.t('<div class="jt-pad" aria-label="Irányítás"><button type="button" class="btn jt-hold" data-key="l" aria-label="Forgatás balra">⟲</button><button type="button" class="btn jt-hold jt-thr" data-key="up">▲ Hajtómű</button><button type="button" class="btn jt-hold" data-key="r" aria-label="Forgatás jobbra">⟳</button></div>') +
+      ctrlBar() + S.t('<p class="muted jt-help">Billentyűzet: ↑ vagy W = hajtómű, ← → vagy A D = forgatás, szóköz = szünet.</p><div class="jt-info" data-j="info"></div>');
     var msgEl = app.querySelector('[data-j="msg"]'), info = app.querySelector('[data-j="info"]');
     function lvChips() {
-      app.querySelector('[data-j="lv"]').innerHTML = '<span class="muted">Küldetés:</span> ' + LAND.map(function (h, i) {
+      app.querySelector('[data-j="lv"]').innerHTML = S.t('<span class="muted">Küldetés:</span> ') + LAND.map(function (h, i) {
         var p = getProg('leszallas', i);
         return '<button type="button" class="chip' + (i === lvl ? ' on' : '') + '" data-lv="' + i + '" title="' + esc(h.nev) + '">' + (i + 1) + (p ? ' <small>' + stars(p) + '</small>' : '') + '</button>';
       }).join('');
@@ -1682,7 +1682,7 @@
       staticBox(W, L.pad[0], L.pad[2], L.pad[1], L.pad[2] + 0.3, { tag: 'pad', mu: 0.9, e: 0 });
       rk = W.add(new Body({ shape: 'box', w: RW, h: RH, m: 1000, x: L.start[0], y: L.start[1], vx: L.start[2], vy: L.start[3], mu: 0.8, e: 0.05, tag: 'raketa' }));
       fuel = L.fuel; state = 'repul'; impact = 0; touchT = 0; still = 0; debris = null; msgShown = false;
-      app.querySelector('[data-j="tipp"]').innerHTML = '<b>' + (lvl + 1) + '. ' + esc(L.nev) + '.</b> ' + esc(L.tipp) + ' <span class="muted">(g = ' + f(L.g, 2) + ' m/s², hajtómű: ' + f(L.a, 1) + ' m/s²)</span>';
+      app.querySelector('[data-j="tipp"]').innerHTML = '<b>' + (lvl + 1) + '. ' + esc(L.nev) + '.</b> ' + esc(L.tipp) + ' <span class="muted">(g = ' + f(L.g, 2) + S.t(' m/s², hajtómű: ') + f(L.a, 1) + ' m/s²)</span>';
       hideMsg(); lvChips();
     }
     function showMsg(h) { msgEl.hidden = false; msgEl.innerHTML = h; }
@@ -1698,9 +1698,9 @@
         var q = fuel / L.fuel, n = q >= 0.4 ? 3 : q >= 0.15 ? 2 : 1, old = getProg('leszallas', lvl) || 0;
         if (n > old) setProg('leszallas', lvl, n);
         lvChips();
-        showMsg('<b>🚀 Sikeres leszállás!</b> <span class="jt-stars">' + stars(n) + '</span><br><small>Földet érés: ' + f(impact, 2) + ' m/s · maradék üzemanyag: ' + f(q * 100, 0) + ' %</small>' +
-          (lvl < LAND.length - 1 ? '<br><button type="button" class="btn primary" data-c="next">Következő küldetés →</button>' : '<br><small>Minden küldetést teljesítettél! 🏆</small>'));
-      } else showMsg('<b>' + why + '</b><br><button type="button" class="btn" data-c="again">↺ Újra</button>');
+        showMsg(S.t('<b>🚀 Sikeres leszállás!</b> <span class="jt-stars">') + stars(n) + S.t('</span><br><small>Földet érés: ') + f(impact, 2) + S.t(' m/s · maradék üzemanyag: ') + f(q * 100, 0) + ' %</small>' +
+          (lvl < LAND.length - 1 ? S.t('<br><button type="button" class="btn primary" data-c="next">Következő küldetés →</button>') : S.t('<br><small>Minden küldetést teljesítettél! 🏆</small>')));
+      } else showMsg('<b>' + why + S.t('</b><br><button type="button" class="btn" data-c="again">↺ Újra</button>'));
     }
     msgEl.addEventListener('click', function (e) {
       if (e.target.closest('[data-c="next"]')) { lvl++; build(); st.dirty = true; }
@@ -1714,7 +1714,7 @@
     }
     window.addEventListener('keydown', winKey); window.addEventListener('keyup', winKey);
     var mode = {
-      label: 'Holdraszállás: irányítsd a leszállóegységet',
+      label: S.t('Holdraszállás: irányítsd a leszállóegységet'),
       aspect: 16 / 9, aspectM: 1,
       sky: function (th) { var h = HELY[L.hely]; return th.dark && h.skyD ? h.skyD : h.sky; },
       view: function () {
@@ -1733,13 +1733,13 @@
         W.arbs.forEach(function (a) { if (a.A === rk || a.B === rk) { var o = a.A === rk ? a.B : a.A; if (!touch || o.tag === 'pad') touch = o; vn = Math.max(vn, -a.vn); } });
         var deg = Math.abs(((rk.a * 180 / Math.PI) + 540) % 360 - 180);
         if (touch) {
-          if (!touchT) { impact = Math.max(vn, Math.hypot(rk.vx, rk.vy)); if (impact > (touch.tag === 'pad' ? 2.5 : 1.8) || deg > 20) { explode(); end(false, '💥 Túl kemény becsapódás (' + f(impact, 1) + ' m/s)' + (deg > 20 ? ' és túl nagy dőlés' : '') + '!'); return; } }
+          if (!touchT) { impact = Math.max(vn, Math.hypot(rk.vx, rk.vy)); if (impact > (touch.tag === 'pad' ? 2.5 : 1.8) || deg > 20) { explode(); end(false, S.t('💥 Túl kemény becsapódás (') + f(impact, 1) + ' m/s)' + (deg > 20 ? S.t(' és túl nagy dőlés') : '') + '!'); return; } }
           touchT += dt; state = 'all';
           still = Math.hypot(rk.vx, rk.vy) < 0.15 && Math.abs(rk.av) < 0.15 ? still + dt : 0;
-          if (deg > 50) { explode(); end(false, '💥 A leszállóegység felborult!'); return; }
-          if (still > 1) end(touch.tag === 'pad' && deg < 12, touch.tag === 'pad' ? '⚠️ Túlságosan megdőlve álltál meg.' : '🧭 Leszálltál, de nem a leszállóhelyen. Próbáld újra!');
+          if (deg > 50) { explode(); end(false, S.t('💥 A leszállóegység felborult!')); return; }
+          if (still > 1) end(touch.tag === 'pad' && deg < 12, touch.tag === 'pad' ? S.t('⚠️ Túlságosan megdőlve álltál meg.') : S.t('🧭 Leszálltál, de nem a leszállóhelyen. Próbáld újra!'));
         } else if (state === 'all' && !msgShown) { state = 'repul'; touchT = 0; }
-        if (rk.y > 400 || Math.abs(rk.x) > 280) { explode(); end(false, '🛰️ Elhagytad a küldetési területet.'); }
+        if (rk.y > 400 || Math.abs(rk.x) > 280) { explode(); end(false, S.t('🛰️ Elhagytad a küldetési területet.')); }
       },
       reset: function () { build(); },
       draw: function (st) {
@@ -1772,20 +1772,20 @@
           g.beginPath(); g.arc(0, 0.5, 0.28, 0, 2 * Math.PI); g.fillStyle = '#4f86f7'; g.fill();
           g.restore();
           var alt = rk.y - RH / 2 - L.pad[2], vy = rk.vy, bad = vy < -2.5;
-          st.label('Magasság: ' + f(Math.max(0, alt), 1) + ' m', 10, 20, { col: '#fff', bg: 'rgba(0,0,0,.45)' });
-          st.label('Függőleges sebesség: ' + f(vy, 1) + ' m/s', 10, 44, { col: bad ? '#ff8a80' : '#fff', bg: 'rgba(0,0,0,.45)' });
-          st.label('Vízszintes sebesség: ' + f(rk.vx, 1) + ' m/s', 10, 68, { col: Math.abs(rk.vx) > 1.5 ? '#ff8a80' : '#fff', bg: 'rgba(0,0,0,.45)' });
+          st.label(S.t('Magasság: ') + f(Math.max(0, alt), 1) + ' m', 10, 20, { col: '#fff', bg: 'rgba(0,0,0,.45)' });
+          st.label(S.t('Függőleges sebesség: ') + f(vy, 1) + ' m/s', 10, 44, { col: bad ? '#ff8a80' : '#fff', bg: 'rgba(0,0,0,.45)' });
+          st.label(S.t('Vízszintes sebesség: ') + f(rk.vx, 1) + ' m/s', 10, 68, { col: Math.abs(rk.vx) > 1.5 ? '#ff8a80' : '#fff', bg: 'rgba(0,0,0,.45)' });
           var bw = Math.min(160, st.W * 0.3), q = fuel / L.fuel;
           st.screenTf();
           g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(st.W - bw - 14, 10, bw + 4, 18);
           g.fillStyle = q > 0.3 ? '#27ae60' : q > 0.1 ? '#e2b33c' : '#eb5757'; g.fillRect(st.W - bw - 12, 12, bw * q, 14);
-          st.label('Üzemanyag', st.W - 12, 44, { align: 'right', col: '#fff', size: 12, bg: 'rgba(0,0,0,.45)' });
-          if (alt > 25) { var ps = st.toS(pc, L.pad[2]); st.label('▼ leszállóhely', clamp(ps[0], 60, st.W - 60), st.H - 10, { align: 'center', col: '#e2b33c', size: 12 }); }
+          st.label(S.t('Üzemanyag'), st.W - 12, 44, { align: 'right', col: '#fff', size: 12, bg: 'rgba(0,0,0,.45)' });
+          if (alt > 25) { var ps = st.toS(pc, L.pad[2]); st.label(S.t('▼ leszállóhely'), clamp(ps[0], 60, st.W - 60), st.H - 10, { align: 'center', col: '#e2b33c', size: 12 }); }
         }
       },
       tick: function () {
         if (!rk) return;
-        info.innerHTML = state === 'robbant' ? '' : '<span>Dőlés: <b>' + f(rk.a * 180 / Math.PI, 0) + '°</b></span><span>Tolóerő/súly: <b>' + f(L.a / L.g, 2) + '</b></span><span>Üzemanyag: <b>' + f(fuel, 1) + ' s</b></span><span class="muted">idő: ' + f(W.time, 1) + ' s</span>';
+        info.innerHTML = state === 'robbant' ? '' : S.t('<span>Dőlés: <b>') + f(rk.a * 180 / Math.PI, 0) + S.t('°</b></span><span>Tolóerő/súly: <b>') + f(L.a / L.g, 2) + S.t('</b></span><span>Üzemanyag: <b>') + f(fuel, 1) + S.t(' s</b></span><span class="muted">idő: ') + f(W.time, 1) + ' s</span>';
       },
       destroy: function () { window.removeEventListener('keydown', winKey); window.removeEventListener('keyup', winKey); }
     };
@@ -1807,69 +1807,69 @@
    *  4. MÓDOK LEÍRÁSA, OLDALAK
    * ===================================================================== */
   var MODES = [
-    { id: 'homokozo', ico: '🧱', nev: 'Homokozó', rovid: 'Golyók, dobozok, rugók, kötelek – állítható gravitációval, súrlódással és rugalmassággal.', mount: mountHomokozo,
-      lead: 'Rakj le testeket, kösd össze őket rugóval vagy kötéllel, dobd el őket – és nézd meg, mit csinál velük a gravitáció a Földön, a Holdon, a Marson vagy súlytalanságban.',
-      figyel: ['Ejts le egymás mellől egy kicsi és egy nagy golyót: egyszerre érnek le – a gravitáció minden testet ugyanúgy gyorsít.', 'Holdon minden lassabban esik, de hogy milyen magasra pattan vissza egy golyó, azt a rugalmasság dönti el, nem a gravitáció.', 'A Lejtő jelenetben csökkentsd a súrlódást: kb. 0,45 alatt a dobozok megcsúsznak (a lejtő 25°-os, tan 25° ≈ 0,47), a golyó viszont mindig gurul.', 'A rugón lógó doboz egyre kisebb kilengésekkel rezeg, a kötélen lógó golyó viszont a kötél megfeszülésekor rándul.', 'A Dominó jelenetben a lökés végigfut a soron – minden dominó a következőnek adja tovább az energiát.'],
-      figyelE: ['Figyeld az „Összesen” energiát: súrlódás nélkül és tökéletesen rugalmas ütközéseknél közel állandó, egyébként csökken – soha nem nő.'],
-      miert: 'A gravitáció minden testet ugyanakkora **gyorsulással** húz lefelé, a tömegétől függetlenül (a Földön g ≈ 9,81 m/s², a Holdon 1,62 m/s², a Marson 3,71 m/s²). Amikor két test összeér, a program kiszámolja, mekkora **lökést** kell kapniuk, hogy ne hatoljanak egymásba. A **rugalmasság** (ütközési szám, 0 és 1 között) megmondja, a közeledési sebesség hányad részével pattannak szét. A **súrlódás** a felület mentén fékez; legfeljebb a testet a felülethez nyomó erő μ-szöröse lehet – ezért csúszik meg a doboz, ha a lejtő túl meredek.',
-      egyetem: 'A motor merevtest-dinamikát számol: minden testnek tömege és tehetetlenségi nyomatéka van (korong: `I = ½·m·r²`, téglalap: `I = m·(a² + b²)/12`). Minden időlépésben (Δt = 1/120 s) **félig implicit (szimplektikus) Euler**-lépést tesz: először a sebességet frissíti (`v ← v + a·Δt`), majd az új sebességgel a helyzetet (`x ← x + v·Δt`). Az explicit Euler-módszerrel ellentétben ez nem „pumpál” energiát a rendszerbe; az energia hibája korlátos marad.\n\nAz érintkezéseket **szekvenciális impulzusokkal** oldja meg – ez a sebességszintű lineáris komplementaritási feladat projektált Gauss–Seidel-iterációja: a normál impulzus nem lehet negatív (`P_n ≥ 0`, a testek csak tolni tudják egymást), a súrlódási impulzust a Coulomb-kúpba vágja (`|P_t| ≤ μ·P_n`). A **melegindítás** (warm start) az előző lépés impulzusaiból indul, ezért stabilak a halmok. A behatolást külön „ál-sebességgel” korrigálja (split impulse), így a helyzetkorrekció nem ad valódi mozgási energiát. A visszapattanás Newton-féle modell: `v_n′ = −e·v_n`. Két téglalap ütközését a szeparáló tengelyek tételével (SAT) ismeri fel, az érintkezési pontokat élvágással (clipping) kapja.' },
-    { id: 'hajitas', ico: '🎯', nev: 'Ferde hajítás célba', rovid: HAJ.length + ' pálya: szög, sebesség, légellenállás – az elmélet és a szimuláció összevetve.', mount: mountHajitas, levels: HAJ.length,
-      lead: 'Állítsd be az ágyú szögét és a kezdősebességet, és találd el a célt! Minden lövés után összevetheted a mért csúcsmagasságot, repülési időt és távolságot a képletekből számolt értékekkel.',
-      figyel: ['Légüres térben ugyanaz a távolság két szöggel is elérhető: α-val és 90° − α-val (például 30° és 60°). A meredekebb lövés tovább repül.', 'Vízszintesen a sebesség végig állandó, függőlegesen egyenletesen változik – ezért parabola a pálya.', 'Kapcsold be a légellenállást: a pálya nem szimmetrikus, a leszálló ága meredekebb, mint a felszálló.', 'A nehéz vasgolyót a levegő alig fékezi, a könnyű labdát nagyon – légüres térben viszont egyformán repülnek.'],
-      figyelE: ['A táblázatban légüres térben az eltérés csak néhány tized százalék: ez a numerikus integrálás hibája, és Δt-vel arányosan csökken.'],
-      miert: 'Az elhajított test mozgása két egyszerű mozgásra bontható: vízszintesen **egyenletes** (`x = v₀·cos α · t`), függőlegesen **egyenletesen gyorsuló** (`y = h₀ + v₀·sin α · t − g·t²/2`). A csúcsmagasság `H = h₀ + (v₀·sin α)²/(2g)`; ha a kilövés és a becsapódás azonos szinten van, a hatótáv `R = v₀²·sin 2α / g` – ez 45°-nál a legnagyobb. A levegő a sebesség négyzetével arányos erővel fékez (`F = ½·ρ·c·A·v²`), ezért gyors, könnyű testeknél sokat számít.',
-      egyetem: 'A légellenállásos mozgásegyenlet `m·dv/dt = m·g − k·|v|·v`, ahol `k = ½·ρ·c_w·A` (a modellben ρ = 1,2 kg/m³, c_w = 0,47 – sima gömb). Ennek nincs zárt alakú megoldása, a szimuláció numerikusan integrál. A határsebesség `v_h = √(m·g/k)`: a 0,45 kg-os, 11 cm sugarú labdára ≈ 20 m/s, a 4,1 kg-os, 5 cm sugarú vasgolyóra ≈ 135 m/s – ezért fékezi a levegő annyira másként a kettőt.\n\nLégüres térben a félig implicit Euler-módszer **elsőrendű**: a hatótáv relatív hibája O(Δt), Δt = 1/120 s mellett néhány tized százalék (a node-os teszt 20 m/s-os, 40°-os lövésre 0,3 % alatti eltérést ellenőriz). Egy másodrendű módszer (pl. Verlet vagy RK4) pontosabb lenne, de ütközésekkel együtt az impulzus-alapú megoldóhoz ez a séma illik.' },
-    { id: 'utkozes', ico: '🚃', nev: 'Ütközések laborja', rovid: 'Két kocsi egy sínen: lendület és mozgási energia ütközés előtt és után.', mount: mountUtkozes,
-      lead: 'Két kocsi gurul egymással szemben egy súrlódásmentes sínen. Állítsd be a tömegüket, a sebességüket és az ütközés rugalmasságát, és figyeld, mi marad meg és mi nem!',
-      figyel: ['Egyforma kocsik, rugalmas ütközés: a mozgó kocsi megáll, az álló ugyanazzal a sebességgel megy tovább.', 'Tépőzárral (e = 0) a kocsik összetapadnak és együtt mennek tovább: a lendület megmarad, de a mozgási energia egy része elvész.', 'Könnyű kocsi a nehéznek ütközve visszapattan – mint a labda a falról.', 'A Σp oszlop az ütközés előtt és után mindig ugyanannyi, bármit állítasz be.'],
-      figyelE: ['Ellenőrizd: ha a második kocsi állt és e = 0, az elvesző mozgási energia aránya pontosan m₂/(m₁ + m₂).'],
-      miert: 'Ha a két kocsira csak egymás ereje hat, akkor a **lendületük** (p = m·v) összege nem változhat: ugyanakkora erő hat mindkettőre ellentétes irányban, ugyanannyi ideig (Newton III. törvénye) – amennyi lendületet az egyik kap, annyit a másik veszít. A **mozgási energia** (`E = ½·m·v²`) viszont csak **rugalmas** ütközésnél marad meg; rugalmatlan ütközésnél egy része hővé, hanggá és alakváltozássá alakul.',
-      egyetem: 'Egydimenziós ütközésnél a lendületmegmaradás és a Newton-féle ütközési törvény (`v₂′ − v₁′ = −e·(v₂ − v₁)`) együtt egyértelműen meghatározza a végsebességeket: `v₁′ = (m₁v₁ + m₂v₂ + m₂·e·(v₂ − v₁))/(m₁ + m₂)`, és szimmetrikusan v₂′. Az energiaveszteség `ΔE = ½·μ·(1 − e²)·(v₁ − v₂)²`, ahol `μ = m₁m₂/(m₁ + m₂)` a redukált tömeg.\n\nA motorban az ütközés impulzusok sorozata, és mindegyik ugyanakkora, ellentétes irányú impulzust ad a két testnek – ezért a lendület **gépi pontossággal** megmarad (a node-os teszt 10⁻⁹ pontossággal ellenőrzi), a mozgási energia pedig e = 1-nél a numerikus hibán belül. A behatolás korrekciója nem módosítja a valódi sebességeket (split impulse), különben a rugalmatlan ütközés után is szétlökődnének a kocsik.' },
-    { id: 'hid', ico: '🌉', nev: 'Hídépítő', rovid: HID.length + ' szint: építs hidat rudakból korlátozott keretből – aztán ráhajt egy autó.', mount: mountHid, levels: HID.length,
-      lead: 'Építs hidat a két part közé útpályából, fa- és acélrudakból vagy acélsodronyból, a rendelkezésre álló pénzből! Aztán jön a teszt: ráhajt egy autó – a túlterhelt elemek elszakadnak.',
-      figyel: ['A háromszögekből álló szerkezet merev, a négyszög viszont összecsuklik, ha nincs benne átló.', 'A színek a terhelést mutatják: ahol piros a rúd, ott a legnagyobb az erő – gyakran a partok közelében és középen.', 'Az autó haladtával vándorol a terhelés: más rúd lesz piros, amikor a híd elején és amikor a közepén jár.', 'Ha alulról támasztod meg az utat, a támaszokat nyomja a teher; ha felülről függeszted fel, a kábeleket húzza.'],
-      figyelE: ['Az elemek csak a végpontjukban, csuklósan kapcsolódnak (rácsos tartó), ezért bennük csak húzó- vagy nyomóerő ébred, hajlítás nincs.'],
-      miert: 'A híd minden csomópontjának egyensúlyban kell lennie: a rudakban ébredő erők együtt tartják meg a csomópontot és a rá nehezedő terhet. Egy vízszintes rúd függőleges terhet csak óriási erővel tud megtartani (gondolj egy kifeszített kötélre, amelyre ráülsz) – ezért kellenek a **ferde** elemek, amelyek **háromszögeket** alkotnak. Minden anyagnak van **szakítószilárdsága**: ha a rúdban ébredő erő meghaladja, a rúd elszakad.',
-      egyetem: 'A szerkezet minden rúdja merev távolságkényszer két pontszerű csomópont között; a csomópont tömege a hozzá csatlakozó rudak tömegének fele. A megoldó a kényszerimpulzusból számolja a rúderőt (`F = P/Δt`), és ennek rövid simítás utáni abszolút értékét veti össze az anyag szakítóerejével (útpálya ' + HMAT.ut.maxF / 1000 + ' kN, fa ' + HMAT.fa.maxF / 1000 + ' kN, acél ' + HMAT.acel.maxF / 1000 + ' kN, sodrony ' + HMAT.kabel.maxF / 1000 + ' kN – ez csak húzásra).\n\nSíkbeli csuklós rácsnál a statikai határozottság feltétele `r = 2c − 3` (c: csomópontok, r: rudak – a rögzített pontok miatt itt a támaszok számával módosul). Határozott tartónál a rúderők a csomóponti módszerrel kézzel is kiszámolhatók; túlhatározottnál az erőeloszlás a merevségektől függ – itt a merev rudak és az iteratív megoldó miatt a konvergencia során alakul ki. Az autó kereke három test közötti érintkezéssel adja át a terhet: az impulzus a kerék és az útpálya-szakasz két végpontja között oszlik meg, az érintkezési pont helyének arányában.' },
-    { id: 'inga', ico: '🔮', nev: 'Newton-bölcső és kettős inga', rovid: 'Lendületátadás egy golyósorban – és a káosz egy egyszerű ingában.', mount: mountInga,
-      lead: 'Két híres inga: a Newton-bölcsőben a lendület és az energia együtt halad végig a golyósoron, a kettős inga pedig a káosz iskolapéldája – a mozgása hosszú távon megjósolhatatlan.',
-      figyel: ['Egy golyót elengedve a túloldalon pontosan egy lendül ki, kettőt elengedve kettő.', 'Közben a középső golyók szinte meg sem mozdulnak – rajtuk csak „átfut” a lendület.', 'e < 1 esetén a mozgás lassan elhal, és a golyók végül együtt lengenek.', 'Kettős ingánál a két, szinte azonos helyzetből indított inga egy darabig együtt mozog, aztán teljesen eltérő utat jár be.'],
-      figyelE: ['Kettős ingánál figyeld az energiát: a kényszerek numerikus stabilizálása miatt lassan csökken – ez numerikus csillapítás, nem fizika.'],
-      miert: 'Rugalmas ütközésnél a **lendületnek és a mozgási energiának is** meg kell maradnia. Egyforma golyóknál ez csak úgy lehetséges, ha ugyanannyi golyó lendül ki, ahány becsapódott, ugyanakkora sebességgel. A kettős inga **kaotikus**: a kezdőhelyzet parányi különbsége (itt 0,001 rad, azaz kb. 0,06°) idővel óriásira nő, ezért a mozgása hosszú távon nem jósolható meg – pedig a törvényei pontosan ismertek.',
-      egyetem: 'A Newton-bölcső „egy be, egy ki” viselkedése azon múlik, hogy az ütközések **egymás után**, páronként zajlanak (a valódi golyók között parányi rés van, vagy rugalmasan deformálódnak). Ha egy impulzus-alapú megoldó a teljesen összeérő golyósor összes érintkezését egyszerre oldaná meg, a lendület szétkenődne a golyók között. Ezért itt a golyók között 4 mm a rés, és az időlépés 1/480 s (a node-os teszt ellenőrzi, hogy az energia több mint 95 %-a a megfelelő számú golyóba kerül).\n\nA kettős inga mozgásegyenletei csatoltak és nemlineárisak; a közeli pályák exponenciálisan távolodnak (pozitív Ljapunov-exponens). A numerikus hiba is ilyen „parányi különbség”: két különböző időlépéssel számolt pálya is szétválik, ezért hosszú távon csak a statisztikai jellemzők jósolhatók. A rudakat sebességszintű kényszerek és Baumgarte-stabilizáció tartják hosszon, ami kis numerikus csillapítást okoz – szimplektikus, kényszereket pontosan tartó integrátorral (pl. RATTLE) ez elkerülhető lenne.' },
-    { id: 'leszallas', ico: '🚀', nev: 'Holdraszállás', rovid: LAND.length + ' küldetés: tedd le a leszállóegységet a Holdon, a Marson és a Földön.', mount: mountLeszallas, levels: LAND.length,
-      lead: 'Irányítsd a leszállóegységet: a hajtóművel fékezhetsz, megdöntve oldalra is gyorsíthatsz. Érj földet finoman a leszállóhelyen, mielőtt kifogy az üzemanyag!',
-      figyel: ['Ha a hajtómű nem működik, a lefelé mutató sebesség egyenletesen nő – a Holdon kb. hatszor lassabban, mint a Földön.', 'A hajtómű a rakéta tengelye irányában tol: döntött rakétánál oldalra is gyorsít.', 'Lebegéshez a tolóerőnek pontosan akkorának kell lennie, mint a súlynak – közben fogy az üzemanyag.', 'A Földön a fékezést az utolsó pillanatra kell hagyni, különben elfogy az üzemanyag.'],
-      figyelE: ['Becsüld meg a fékutat: állandó lassulásnál `s = v²/(2·(a_t − g))` – a Föld-küldetésben ebből kiszámolható, mikor kell begyújtani.'],
-      miert: 'A rakétára két erő hat: a **gravitáció** lefelé és a hajtómű **tolóereje** a rakéta tengelye mentén. Ha a tolóerő nagyobb a súlynál, a rakéta lassul (vagy emelkedik), ha kisebb, gyorsul lefelé. A Holdon nincs levegő, ami fékezné az oldalirányú mozgást: a vízszintes sebességet csak a rakéta megdöntésével, a tolóerő oldalirányú összetevőjével lehet csökkenteni.',
-      egyetem: 'A modellben a tolóerőből származó gyorsulás állandó (`a_t`), a tömeg csökkenését elhanyagoljuk. Valójában a Ciolkovszkij-egyenlet szerint `Δv = v_e·ln(m₀/m₁)`, és a fogyó tömeg miatt állandó tolóerőnél a gyorsulás nő. Állandó lassulással a fékút `s = v²/(2·(a_t − g))`; ebből adódik a „suicide burn” stratégia, amely az üzemanyag-szükségletet (a gravitációs veszteséget) minimalizálja. A becsapódási sebességet a motor érintkezési adataiból (a normális irányú közeledési sebességből) olvassuk ki; a forgást egy egyszerű sebességszabályozó végzi (a valóságban reakciós fúvókák, RCS).' }
+    { id: 'homokozo', ico: '🧱', nev: S.t('Homokozó'), rovid: S.t('Golyók, dobozok, rugók, kötelek – állítható gravitációval, súrlódással és rugalmassággal.'), mount: mountHomokozo,
+      lead: S.t('Rakj le testeket, kösd össze őket rugóval vagy kötéllel, dobd el őket – és nézd meg, mit csinál velük a gravitáció a Földön, a Holdon, a Marson vagy súlytalanságban.'),
+      figyel: [S.t('Ejts le egymás mellől egy kicsi és egy nagy golyót: egyszerre érnek le – a gravitáció minden testet ugyanúgy gyorsít.'), S.t('Holdon minden lassabban esik, de hogy milyen magasra pattan vissza egy golyó, azt a rugalmasság dönti el, nem a gravitáció.'), S.t('A Lejtő jelenetben csökkentsd a súrlódást: kb. 0,45 alatt a dobozok megcsúsznak (a lejtő 25°-os, tan 25° ≈ 0,47), a golyó viszont mindig gurul.'), S.t('A rugón lógó doboz egyre kisebb kilengésekkel rezeg, a kötélen lógó golyó viszont a kötél megfeszülésekor rándul.'), S.t('A Dominó jelenetben a lökés végigfut a soron – minden dominó a következőnek adja tovább az energiát.')],
+      figyelE: [S.t('Figyeld az „Összesen” energiát: súrlódás nélkül és tökéletesen rugalmas ütközéseknél közel állandó, egyébként csökken – soha nem nő.')],
+      miert: S.t('A gravitáció minden testet ugyanakkora **gyorsulással** húz lefelé, a tömegétől függetlenül (a Földön g ≈ 9,81 m/s², a Holdon 1,62 m/s², a Marson 3,71 m/s²). Amikor két test összeér, a program kiszámolja, mekkora **lökést** kell kapniuk, hogy ne hatoljanak egymásba. A **rugalmasság** (ütközési szám, 0 és 1 között) megmondja, a közeledési sebesség hányad részével pattannak szét. A **súrlódás** a felület mentén fékez; legfeljebb a testet a felülethez nyomó erő μ-szöröse lehet – ezért csúszik meg a doboz, ha a lejtő túl meredek.'),
+      egyetem: S.t('A motor merevtest-dinamikát számol: minden testnek tömege és tehetetlenségi nyomatéka van (korong: `I = ½·m·r²`, téglalap: `I = m·(a² + b²)/12`). Minden időlépésben (Δt = 1/120 s) **félig implicit (szimplektikus) Euler**-lépést tesz: először a sebességet frissíti (`v ← v + a·Δt`), majd az új sebességgel a helyzetet (`x ← x + v·Δt`). Az explicit Euler-módszerrel ellentétben ez nem „pumpál” energiát a rendszerbe; az energia hibája korlátos marad.\n\nAz érintkezéseket **szekvenciális impulzusokkal** oldja meg – ez a sebességszintű lineáris komplementaritási feladat projektált Gauss–Seidel-iterációja: a normál impulzus nem lehet negatív (`P_n ≥ 0`, a testek csak tolni tudják egymást), a súrlódási impulzust a Coulomb-kúpba vágja (`|P_t| ≤ μ·P_n`). A **melegindítás** (warm start) az előző lépés impulzusaiból indul, ezért stabilak a halmok. A behatolást külön „ál-sebességgel” korrigálja (split impulse), így a helyzetkorrekció nem ad valódi mozgási energiát. A visszapattanás Newton-féle modell: `v_n′ = −e·v_n`. Két téglalap ütközését a szeparáló tengelyek tételével (SAT) ismeri fel, az érintkezési pontokat élvágással (clipping) kapja.') },
+    { id: 'hajitas', ico: '🎯', nev: S.t('Ferde hajítás célba'), rovid: HAJ.length + S.t(' pálya: szög, sebesség, légellenállás – az elmélet és a szimuláció összevetve.'), mount: mountHajitas, levels: HAJ.length,
+      lead: S.t('Állítsd be az ágyú szögét és a kezdősebességet, és találd el a célt! Minden lövés után összevetheted a mért csúcsmagasságot, repülési időt és távolságot a képletekből számolt értékekkel.'),
+      figyel: [S.t('Légüres térben ugyanaz a távolság két szöggel is elérhető: α-val és 90° − α-val (például 30° és 60°). A meredekebb lövés tovább repül.'), S.t('Vízszintesen a sebesség végig állandó, függőlegesen egyenletesen változik – ezért parabola a pálya.'), S.t('Kapcsold be a légellenállást: a pálya nem szimmetrikus, a leszálló ága meredekebb, mint a felszálló.'), S.t('A nehéz vasgolyót a levegő alig fékezi, a könnyű labdát nagyon – légüres térben viszont egyformán repülnek.')],
+      figyelE: [S.t('A táblázatban légüres térben az eltérés csak néhány tized százalék: ez a numerikus integrálás hibája, és Δt-vel arányosan csökken.')],
+      miert: S.t('Az elhajított test mozgása két egyszerű mozgásra bontható: vízszintesen **egyenletes** (`x = v₀·cos α · t`), függőlegesen **egyenletesen gyorsuló** (`y = h₀ + v₀·sin α · t − g·t²/2`). A csúcsmagasság `H = h₀ + (v₀·sin α)²/(2g)`; ha a kilövés és a becsapódás azonos szinten van, a hatótáv `R = v₀²·sin 2α / g` – ez 45°-nál a legnagyobb. A levegő a sebesség négyzetével arányos erővel fékez (`F = ½·ρ·c·A·v²`), ezért gyors, könnyű testeknél sokat számít.'),
+      egyetem: S.t('A légellenállásos mozgásegyenlet `m·dv/dt = m·g − k·|v|·v`, ahol `k = ½·ρ·c_w·A` (a modellben ρ = 1,2 kg/m³, c_w = 0,47 – sima gömb). Ennek nincs zárt alakú megoldása, a szimuláció numerikusan integrál. A határsebesség `v_h = √(m·g/k)`: a 0,45 kg-os, 11 cm sugarú labdára ≈ 20 m/s, a 4,1 kg-os, 5 cm sugarú vasgolyóra ≈ 135 m/s – ezért fékezi a levegő annyira másként a kettőt.\n\nLégüres térben a félig implicit Euler-módszer **elsőrendű**: a hatótáv relatív hibája O(Δt), Δt = 1/120 s mellett néhány tized százalék (a node-os teszt 20 m/s-os, 40°-os lövésre 0,3 % alatti eltérést ellenőriz). Egy másodrendű módszer (pl. Verlet vagy RK4) pontosabb lenne, de ütközésekkel együtt az impulzus-alapú megoldóhoz ez a séma illik.') },
+    { id: 'utkozes', ico: '🚃', nev: S.t('Ütközések laborja'), rovid: S.t('Két kocsi egy sínen: lendület és mozgási energia ütközés előtt és után.'), mount: mountUtkozes,
+      lead: S.t('Két kocsi gurul egymással szemben egy súrlódásmentes sínen. Állítsd be a tömegüket, a sebességüket és az ütközés rugalmasságát, és figyeld, mi marad meg és mi nem!'),
+      figyel: [S.t('Egyforma kocsik, rugalmas ütközés: a mozgó kocsi megáll, az álló ugyanazzal a sebességgel megy tovább.'), S.t('Tépőzárral (e = 0) a kocsik összetapadnak és együtt mennek tovább: a lendület megmarad, de a mozgási energia egy része elvész.'), S.t('Könnyű kocsi a nehéznek ütközve visszapattan – mint a labda a falról.'), S.t('A Σp oszlop az ütközés előtt és után mindig ugyanannyi, bármit állítasz be.')],
+      figyelE: [S.t('Ellenőrizd: ha a második kocsi állt és e = 0, az elvesző mozgási energia aránya pontosan m₂/(m₁ + m₂).')],
+      miert: S.t('Ha a két kocsira csak egymás ereje hat, akkor a **lendületük** (p = m·v) összege nem változhat: ugyanakkora erő hat mindkettőre ellentétes irányban, ugyanannyi ideig (Newton III. törvénye) – amennyi lendületet az egyik kap, annyit a másik veszít. A **mozgási energia** (`E = ½·m·v²`) viszont csak **rugalmas** ütközésnél marad meg; rugalmatlan ütközésnél egy része hővé, hanggá és alakváltozássá alakul.'),
+      egyetem: S.t('Egydimenziós ütközésnél a lendületmegmaradás és a Newton-féle ütközési törvény (`v₂′ − v₁′ = −e·(v₂ − v₁)`) együtt egyértelműen meghatározza a végsebességeket: `v₁′ = (m₁v₁ + m₂v₂ + m₂·e·(v₂ − v₁))/(m₁ + m₂)`, és szimmetrikusan v₂′. Az energiaveszteség `ΔE = ½·μ·(1 − e²)·(v₁ − v₂)²`, ahol `μ = m₁m₂/(m₁ + m₂)` a redukált tömeg.\n\nA motorban az ütközés impulzusok sorozata, és mindegyik ugyanakkora, ellentétes irányú impulzust ad a két testnek – ezért a lendület **gépi pontossággal** megmarad (a node-os teszt 10⁻⁹ pontossággal ellenőrzi), a mozgási energia pedig e = 1-nél a numerikus hibán belül. A behatolás korrekciója nem módosítja a valódi sebességeket (split impulse), különben a rugalmatlan ütközés után is szétlökődnének a kocsik.') },
+    { id: 'hid', ico: '🌉', nev: S.t('Hídépítő'), rovid: HID.length + S.t(' szint: építs hidat rudakból korlátozott keretből – aztán ráhajt egy autó.'), mount: mountHid, levels: HID.length,
+      lead: S.t('Építs hidat a két part közé útpályából, fa- és acélrudakból vagy acélsodronyból, a rendelkezésre álló pénzből! Aztán jön a teszt: ráhajt egy autó – a túlterhelt elemek elszakadnak.'),
+      figyel: [S.t('A háromszögekből álló szerkezet merev, a négyszög viszont összecsuklik, ha nincs benne átló.'), S.t('A színek a terhelést mutatják: ahol piros a rúd, ott a legnagyobb az erő – gyakran a partok közelében és középen.'), S.t('Az autó haladtával vándorol a terhelés: más rúd lesz piros, amikor a híd elején és amikor a közepén jár.'), S.t('Ha alulról támasztod meg az utat, a támaszokat nyomja a teher; ha felülről függeszted fel, a kábeleket húzza.')],
+      figyelE: [S.t('Az elemek csak a végpontjukban, csuklósan kapcsolódnak (rácsos tartó), ezért bennük csak húzó- vagy nyomóerő ébred, hajlítás nincs.')],
+      miert: S.t('A híd minden csomópontjának egyensúlyban kell lennie: a rudakban ébredő erők együtt tartják meg a csomópontot és a rá nehezedő terhet. Egy vízszintes rúd függőleges terhet csak óriási erővel tud megtartani (gondolj egy kifeszített kötélre, amelyre ráülsz) – ezért kellenek a **ferde** elemek, amelyek **háromszögeket** alkotnak. Minden anyagnak van **szakítószilárdsága**: ha a rúdban ébredő erő meghaladja, a rúd elszakad.'),
+      egyetem: S.t('A szerkezet minden rúdja merev távolságkényszer két pontszerű csomópont között; a csomópont tömege a hozzá csatlakozó rudak tömegének fele. A megoldó a kényszerimpulzusból számolja a rúderőt (`F = P/Δt`), és ennek rövid simítás utáni abszolút értékét veti össze az anyag szakítóerejével (útpálya ') + HMAT.ut.maxF / 1000 + ' kN, fa ' + HMAT.fa.maxF / 1000 + S.t(' kN, acél ') + HMAT.acel.maxF / 1000 + ' kN, sodrony ' + HMAT.kabel.maxF / 1000 + S.t(' kN – ez csak húzásra).\n\nSíkbeli csuklós rácsnál a statikai határozottság feltétele `r = 2c − 3` (c: csomópontok, r: rudak – a rögzített pontok miatt itt a támaszok számával módosul). Határozott tartónál a rúderők a csomóponti módszerrel kézzel is kiszámolhatók; túlhatározottnál az erőeloszlás a merevségektől függ – itt a merev rudak és az iteratív megoldó miatt a konvergencia során alakul ki. Az autó kereke három test közötti érintkezéssel adja át a terhet: az impulzus a kerék és az útpálya-szakasz két végpontja között oszlik meg, az érintkezési pont helyének arányában.') },
+    { id: 'inga', ico: '🔮', nev: S.t('Newton-bölcső és kettős inga'), rovid: S.t('Lendületátadás egy golyósorban – és a káosz egy egyszerű ingában.'), mount: mountInga,
+      lead: S.t('Két híres inga: a Newton-bölcsőben a lendület és az energia együtt halad végig a golyósoron, a kettős inga pedig a káosz iskolapéldája – a mozgása hosszú távon megjósolhatatlan.'),
+      figyel: [S.t('Egy golyót elengedve a túloldalon pontosan egy lendül ki, kettőt elengedve kettő.'), S.t('Közben a középső golyók szinte meg sem mozdulnak – rajtuk csak „átfut” a lendület.'), S.t('e < 1 esetén a mozgás lassan elhal, és a golyók végül együtt lengenek.'), S.t('Kettős ingánál a két, szinte azonos helyzetből indított inga egy darabig együtt mozog, aztán teljesen eltérő utat jár be.')],
+      figyelE: [S.t('Kettős ingánál figyeld az energiát: a kényszerek numerikus stabilizálása miatt lassan csökken – ez numerikus csillapítás, nem fizika.')],
+      miert: S.t('Rugalmas ütközésnél a **lendületnek és a mozgási energiának is** meg kell maradnia. Egyforma golyóknál ez csak úgy lehetséges, ha ugyanannyi golyó lendül ki, ahány becsapódott, ugyanakkora sebességgel. A kettős inga **kaotikus**: a kezdőhelyzet parányi különbsége (itt 0,001 rad, azaz kb. 0,06°) idővel óriásira nő, ezért a mozgása hosszú távon nem jósolható meg – pedig a törvényei pontosan ismertek.'),
+      egyetem: S.t('A Newton-bölcső „egy be, egy ki” viselkedése azon múlik, hogy az ütközések **egymás után**, páronként zajlanak (a valódi golyók között parányi rés van, vagy rugalmasan deformálódnak). Ha egy impulzus-alapú megoldó a teljesen összeérő golyósor összes érintkezését egyszerre oldaná meg, a lendület szétkenődne a golyók között. Ezért itt a golyók között 4 mm a rés, és az időlépés 1/480 s (a node-os teszt ellenőrzi, hogy az energia több mint 95 %-a a megfelelő számú golyóba kerül).\n\nA kettős inga mozgásegyenletei csatoltak és nemlineárisak; a közeli pályák exponenciálisan távolodnak (pozitív Ljapunov-exponens). A numerikus hiba is ilyen „parányi különbség”: két különböző időlépéssel számolt pálya is szétválik, ezért hosszú távon csak a statisztikai jellemzők jósolhatók. A rudakat sebességszintű kényszerek és Baumgarte-stabilizáció tartják hosszon, ami kis numerikus csillapítást okoz – szimplektikus, kényszereket pontosan tartó integrátorral (pl. RATTLE) ez elkerülhető lenne.') },
+    { id: 'leszallas', ico: '🚀', nev: S.t('Holdraszállás'), rovid: LAND.length + S.t(' küldetés: tedd le a leszállóegységet a Holdon, a Marson és a Földön.'), mount: mountLeszallas, levels: LAND.length,
+      lead: S.t('Irányítsd a leszállóegységet: a hajtóművel fékezhetsz, megdöntve oldalra is gyorsíthatsz. Érj földet finoman a leszállóhelyen, mielőtt kifogy az üzemanyag!'),
+      figyel: [S.t('Ha a hajtómű nem működik, a lefelé mutató sebesség egyenletesen nő – a Holdon kb. hatszor lassabban, mint a Földön.'), S.t('A hajtómű a rakéta tengelye irányában tol: döntött rakétánál oldalra is gyorsít.'), S.t('Lebegéshez a tolóerőnek pontosan akkorának kell lennie, mint a súlynak – közben fogy az üzemanyag.'), S.t('A Földön a fékezést az utolsó pillanatra kell hagyni, különben elfogy az üzemanyag.')],
+      figyelE: [S.t('Becsüld meg a fékutat: állandó lassulásnál `s = v²/(2·(a_t − g))` – a Föld-küldetésben ebből kiszámolható, mikor kell begyújtani.')],
+      miert: S.t('A rakétára két erő hat: a **gravitáció** lefelé és a hajtómű **tolóereje** a rakéta tengelye mentén. Ha a tolóerő nagyobb a súlynál, a rakéta lassul (vagy emelkedik), ha kisebb, gyorsul lefelé. A Holdon nincs levegő, ami fékezné az oldalirányú mozgást: a vízszintes sebességet csak a rakéta megdöntésével, a tolóerő oldalirányú összetevőjével lehet csökkenteni.'),
+      egyetem: S.t('A modellben a tolóerőből származó gyorsulás állandó (`a_t`), a tömeg csökkenését elhanyagoljuk. Valójában a Ciolkovszkij-egyenlet szerint `Δv = v_e·ln(m₀/m₁)`, és a fogyó tömeg miatt állandó tolóerőnél a gyorsulás nő. Állandó lassulással a fékút `s = v²/(2·(a_t − g))`; ebből adódik a „suicide burn” stratégia, amely az üzemanyag-szükségletet (a gravitációs veszteséget) minimalizálja. A becsapódási sebességet a motor érintkezési adataiból (a normális irányú közeledési sebességből) olvassuk ki; a forgást egy egyszerű sebességszabályozó végzi (a valóságban reakciós fúvókák, RCS).') }
   ];
   function modeById(id) { for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i]; return null; }
   function done(M) {
     if (!M.levels) return '';
     var p = prog()[M.id] || {}, n = 0, s = 0;
     Object.keys(p).forEach(function (k) { var v = p[k]; var c = typeof v === 'object' ? v.cs : v; if (c) { n++; s += c; } });
-    return '<span class="jt-prog">' + n + '/' + M.levels + ' teljesítve · ' + s + '★</span>';
+    return '<span class="jt-prog">' + n + '/' + M.levels + S.t(' teljesítve · ') + s + '★</span>';
   }
   function explain(M) {
     var u = uni(), items = M.figyel.concat(u ? M.figyelE : []);
-    return '<div class="jt-explain"><section class="card jt-ex"><h2>👀 Mit figyelj meg?</h2><ul>' + items.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ul></section>' +
-      '<section class="card jt-ex"><h2>💡 Miért?</h2>' + S.md(M.miert) +
-      (u ? '<div class="jt-uni"><h3>🎓 A szimuláció mögött</h3>' + S.md(M.egyetem) + '</div>' : '<p class="muted jt-hint">🎓 Egyetemi szinten itt a numerikus módszerekről és a megmaradási törvényekről is olvashatsz. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p>') +
+    return S.t('<div class="jt-explain"><section class="card jt-ex"><h2>👀 Mit figyelj meg?</h2><ul>') + items.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ul></section>' +
+      S.t('<section class="card jt-ex"><h2>💡 Miért?</h2>') + S.md(M.miert) +
+      (u ? S.t('<div class="jt-uni"><h3>🎓 A szimuláció mögött</h3>') + S.md(M.egyetem) + '</div>' : S.t('<p class="muted jt-hint">🎓 Egyetemi szinten itt a numerikus módszerekről és a megmaradási törvényekről is olvashatsz. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p>')) +
       '</section></div>';
   }
   function hub(main) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Fizikai játéktér</span></nav>' +
-      '<h1>🎱 Fizikai játéktér</h1><p class="lead">Kísérletezz egy valódi fizikamotorral: testek esnek, pattannak, csúsznak, ütköznek, rugók rezegnek, hidak hajlanak és szakadnak. Minden módban megtudhatod, mit érdemes megfigyelni, és miért történik.</p>' +
+    main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Fizikai játéktér</span></nav>') +
+      S.t('<h1>🎱 Fizikai játéktér</h1><p class="lead">Kísérletezz egy valódi fizikamotorral: testek esnek, pattannak, csúsznak, ütköznek, rugók rezegnek, hidak hajlanak és szakadnak. Minden módban megtudhatod, mit érdemes megfigyelni, és miért történik.</p>') +
       '<div class="jt-hub">' + MODES.map(function (M) {
         return '<a class="card jt-card" href="#/jatekter/' + M.id + '"><span class="jt-ico" aria-hidden="true">' + M.ico + '</span><b>' + esc(M.nev) + '</b><small>' + esc(M.rovid) + '</small>' + done(M) + '</a>';
       }).join('') + '</div>' +
-      '<details class="card jt-how"><summary>⚙️ Hogyan működik a motor?</summary>' + S.md(
-        'A játéktér saját, böngészőben futó **kétdimenziós fizikamotort** használ (külső program nélkül). Körök és forgó téglalapok mozognak benne gravitáció, súrlódás és ütközések hatására; a testeket rudak, kötelek, rugók és csuklók köthetik össze.\n\n' +
-        '- Az idő apró, **egyforma lépésekben** halad (másodpercenként 120 lépés), így a lassú és a gyors gépen is ugyanaz történik.\n' +
-        '- Ütközéskor a program kiszámolja, mekkora **lökés (impulzus)** kell, hogy a testek ne hatoljanak egymásba – ebből adódik a visszapattanás és a súrlódás is.\n' +
-        '- Mivel minden lökés párban, ellentétes irányban hat, a **lendület** az ütközésekben pontosan megmarad.') +
-      (uni() ? S.md('**Egyetemi kiegészítés.** Integrátor: félig implicit (szimplektikus) Euler, Δt = 1/120 s. Kényszermegoldó: szekvenciális impulzusok (projektált Gauss–Seidel) melegindítással, Baumgarte-stabilizációval a kényszereknél és ál-sebességes (split impulse) behatolás-korrekcióval az érintkezéseknél. Ütközésfelismerés: AABB-előszűrés, kör–kör, kör–téglalap, és téglalap–téglalap SAT + élvágás (legfeljebb két érintkezési pont). A motor node-ból tesztelhető (`node tools/jatekter-teszt.js`): energia- és lendületmegmaradás rugalmas ütközésben, nyugvó halmok stabilitása, inga- és rugóperiódus, hajítási hatótáv, Newton-bölcső, és minden hídszint megoldhatósága.') : '') +
+      S.t('<details class="card jt-how"><summary>⚙️ Hogyan működik a motor?</summary>') + S.md(
+        S.t('A játéktér saját, böngészőben futó **kétdimenziós fizikamotort** használ (külső program nélkül). Körök és forgó téglalapok mozognak benne gravitáció, súrlódás és ütközések hatására; a testeket rudak, kötelek, rugók és csuklók köthetik össze.\n\n') +
+        S.t('- Az idő apró, **egyforma lépésekben** halad (másodpercenként 120 lépés), így a lassú és a gyors gépen is ugyanaz történik.\n') +
+        S.t('- Ütközéskor a program kiszámolja, mekkora **lökés (impulzus)** kell, hogy a testek ne hatoljanak egymásba – ebből adódik a visszapattanás és a súrlódás is.\n') +
+        S.t('- Mivel minden lökés párban, ellentétes irányban hat, a **lendület** az ütközésekben pontosan megmarad.')) +
+      (uni() ? S.md(S.t('**Egyetemi kiegészítés.** Integrátor: félig implicit (szimplektikus) Euler, Δt = 1/120 s. Kényszermegoldó: szekvenciális impulzusok (projektált Gauss–Seidel) melegindítással, Baumgarte-stabilizációval a kényszereknél és ál-sebességes (split impulse) behatolás-korrekcióval az érintkezéseknél. Ütközésfelismerés: AABB-előszűrés, kör–kör, kör–téglalap, és téglalap–téglalap SAT + élvágás (legfeljebb két érintkezési pont). A motor node-ból tesztelhető (`node tools/jatekter-teszt.js`): energia- és lendületmegmaradás rugalmas ütközésben, nyugvó halmok stabilitása, inga- és rugóperiódus, hajítási hatótáv, Newton-bölcső, és minden hídszint megoldhatósága.')) : '') +
       '</details>';
     return true;
   }
@@ -1878,16 +1878,16 @@
     if (!id) return hub(main);
     var M = modeById(id); if (!M) return false;
     var lv = rest[1] ? clamp((parseInt(rest[1], 10) || 1) - 1, 0, 50) : 0;
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/jatekter">Fizikai játéktér</a><span>›</span><span>' + esc(M.nev) + '</span></nav>' +
+    main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/jatekter">Fizikai játéktér</a><span>›</span><span>') + esc(M.nev) + '</span></nav>' +
       '<h1>' + M.ico + ' ' + esc(M.nev) + '</h1><p class="lead">' + esc(M.lead) + '</p>' +
-      '<div class="jt-modenav" role="navigation" aria-label="Módok">' + MODES.map(function (x) {
+      S.t('<div class="jt-modenav" role="navigation" aria-label="Módok">') + MODES.map(function (x) {
         return '<a class="chip' + (x === M ? ' on' : '') + '" href="#/jatekter/' + x.id + '"' + (x === M ? ' aria-current="page"' : '') + '>' + x.ico + ' ' + esc(x.nev) + '</a>';
       }).join('') + '</div>' +
       '<div class="card jt-app" id="jt-app"></div>' + explain(M);
     M.mount(main.querySelector('#jt-app'), lv);
     return true;
   }
-  S.addRoute('jatekter', { title: 'Fizikai játéktér', nav: '', page: page });
+  S.addRoute('jatekter', { title: S.t('Fizikai játéktér'), nav: '', page: page });
 
   S.jatekter = {
     Motor: Motor, modes: MODES.map(function (m) { return m.id; }),
@@ -1904,7 +1904,7 @@
       }
       var N = hidRun(L, naive);
       return { ok: H.state === 'siker' && H.broken === 0 && c <= L.budget && N.state !== 'siker',
-        info: 'minta: ' + H.state + ', ' + H.broken + ' szakadás, max. terhelés ' + Math.round(H.maxS * 100) + ' %, költség ' + Math.round(c) + ' / ' + L.budget + ' Ft; csak útpálya: ' + N.state + ' (' + N.broken + ' szakadás)' };
+        info: S.t('minta: ') + H.state + ', ' + H.broken + S.t(' szakadás, max. terhelés ') + Math.round(H.maxS * 100) + S.t(' %, költség ') + Math.round(c) + ' / ' + L.budget + S.t(' Ft; csak útpálya: ') + N.state + ' (' + N.broken + S.t(' szakadás)') };
     }
   };
 })();

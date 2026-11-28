@@ -2,6 +2,7 @@
 STUDIE.addSubject({
   id: 'tori-alap',
   stage: 'altalanos',
+  region: 'HU', /* 🌍 magyar-specifikus tartalom: más nyelven „Hungary-specific” jelzést kap, nem fordítjuk */
   title: 'Történelem (5–8. osztály)',
   icon: '📜',
   color: '#b7791f',
