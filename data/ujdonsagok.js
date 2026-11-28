@@ -4,8 +4,9 @@
   var N = STUDIE.addNews;
 
   N({ id: '2026-11-28-hullam2', date: '2026-11-28', title: '🗺️ Térképjáték, 📕 irodalom, 🧫 biológia, 🚗 KRESZ, 🎉 kvízest és még sok más',
-    plus: [['+10', 'új oldal'], ['+214', 'saját KRESZ-kérdés'], ['+150', 'szakmai helyzetfeladat'], ['+12', 'kötelező olvasmány kalauza'], ['+8', 'biológiai szimuláció'], ['+8', 'többhetes projekt'], ['+54', 'jeles nap'], ['+23', 'kérdésjavítás']],
+    plus: [['+10', 'új oldal'], ['+1', 'online játékmód (Dühöngő, 6 játékfajta)'], ['+214', 'saját KRESZ-kérdés'], ['+150', 'szakmai helyzetfeladat'], ['+12', 'kötelező olvasmány kalauza'], ['+8', 'biológiai szimuláció'], ['+8', 'többhetes projekt'], ['+54', 'jeles nap'], ['+23', 'kérdésjavítás']],
     items: [
+      ['🔥 Dühöngő – vegyes online szoba: térképes tipp, számtipp, sorba rendezés, párosítás, igaz/hamis és kvíz vegyesen, élőben a barátaiddal (a párbajszobában „Játékmód: Dühöngő”)', '#/szoba'],
       ['🗺️ Térképjáték: 195 ország, Európa, megyék, folyók, hegyek – „Hol van?”, „Mi ez?”, fővárosok, térképes tipp (pl. hol volt a thermopülai csata?)', '#/terkep'],
       ['📕 Irodalmi kalauz: 12 kötelező olvasmány szereplőhálóval, cselekmény-idővonallal, értelmezéssel és kvízzel', '#/irodalom'],
       ['🧫 Biológiai szimulációk: róka–nyúl populáció, Punnett-tábla és családfák, járványmodell, természetes szelekció', '#/biosim'],

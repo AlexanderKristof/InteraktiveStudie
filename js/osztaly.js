@@ -732,7 +732,7 @@
       var res = events.filter(function (e) { return e.type === 'szoba'; });
       var can = !cls.archived && S.szoba && S.testGroups;
       return '<div class="card pad ot-dnew"><h2>⚔️ Osztálytermi párbaj</h2><p>Egy gombbal online párbajszobát nyitsz – az osztályterem tagjai itt, a ranglista fölött látják, és egy kattintással beléphetnek. Az eredmény bekerül az osztályterembe.</p>' +
-        (can ? '<label class="ot-f"><span>Téma</span>' + S.szoba.topicSelect(S.store.get('osztaly.ptema', '')) + '</label>' +
+        (can ? '<label class="ot-f"><span>Téma</span>' + S.szoba.topicSelect(S.store.get('osztaly.ptema', '')) + '</label>' + (S.szoba.modeField ? S.szoba.modeField() : '') +
           '<label class="ot-f"><span>Kérdések száma</span><select id="ot-dn">' + [5, 10, 15].map(function (n) { return '<option' + (n === 10 ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
           '<p><button type="button" class="btn primary ot-big" id="ot-dgo">⚔️ Párbaj indítása</button></p><p class="ot-msg" id="ot-dm" role="alert"></p>'
           : '<p class="muted">' + (cls.archived ? 'Archivált osztályteremben nem indítható párbaj.' : 'A párbajszobák most nem érhetők el.') + '</p>') + '</div>' +
