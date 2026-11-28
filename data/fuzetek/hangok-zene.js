@@ -355,13 +355,14 @@
 
   S.addFuzet({
     id: 'hangok-zene',
-    order: 11,
+    order: 15,
     title: 'Hangok és zene',
     icon: '🎻',
     color: '#7a3a6a',
     blurb: 'Mi a hang, hogyan halljuk, és hogyan szólnak a hangszerek – a dobtól a zongoráig.',
     cover: cover,
     links: [
+      { href: '#/felfedezo/ful', label: '👂 A fül – modell' },
       { href: '#/zene', label: '🎹 Zene: zongora, ritmus, hallásfejlesztés' },
       { href: '#/zene/hangszerek', label: '🎺 Hangszerismeret – játék' },
       { href: '#/lecke/enek-zene/hang-alapjai', label: '🎵 A hang és a zene alapjai – lecke' },

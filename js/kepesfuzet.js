@@ -253,7 +253,7 @@
         '<div class="kf-stks">' + sticker(f, 'read', d.stickers[f.id + ':read']) + sticker(f, 'quiz', d.stickers[f.id + ':quiz']) + '</div>' +
         '<p><a class="btn" href="#/fuzetek/matricak">🗂️ A matricaalbumom</a></p>' +
         (f.links && f.links.length ? '<h3 class="kf-h3">🔗 Nézz utána itt is!</h3><div class="kf-links">' + f.links.map(function (l) { return '<a class="chip" href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join('') + '</div>' : '') +
-        (S.fuzetek.length < 2 ? '' : '<h3 class="kf-h3">📚 Másik füzet?</h3><div class="kf-links">' + S.fuzetek.filter(function (x) { return x.id !== f.id; }).map(function (x) {
+        (S.fuzetek.length < 2 ? '' : '<h3 class="kf-h3 kf-more">📚 Másik füzet?</h3><div class="kf-links kf-more">' + S.fuzetek.filter(function (x) { return x.id !== f.id; }).map(function (x) {
           return '<a class="chip" href="#/fuzetek/' + x.id + '">' + esc((x.icon || '') + ' ' + x.title) + '</a>'; }).join('') + '</div>');
     }
     return '<section class="kf-page kf-k-' + pg.kind + (pg.p ? ' kf-t-' + (pg.p.type || 'kerdes') : '') + '" data-i="' + i + '"><div class="kf-in">' + h + '</div>' + no + '</section>';
@@ -404,6 +404,8 @@
       '<p><button type="button" class="btn primary kf-bigbtn" id="kf-print">🖨️ Nyomtatás / mentés PDF-be</button> <a class="btn" href="#/fuzetek/' + f.id + '">📖 Vissza a füzethez</a></p></div>' +
       '<div class="kf-print">' + body + '</div>';
     main.querySelectorAll('.kf-print details').forEach(function (x) { x.open = true; });
+    /* a sok füzet listája nyomtatásban nem fér a végoldalra – ott elhagyjuk */
+    main.querySelectorAll('.kf-print .kf-more').forEach(function (x) { x.parentNode.removeChild(x); });
     main.querySelector('#kf-print').addEventListener('click', function () { window.print(); });
     return true;
   }

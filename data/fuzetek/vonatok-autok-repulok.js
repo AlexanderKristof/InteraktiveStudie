@@ -404,13 +404,14 @@
 
   S.addFuzet({
     id: 'vonatok-autok-repulok',
-    order: 9,
+    order: 13,
     title: 'Vonatok, autók és repülők',
     icon: '🚂',
     color: '#8a3324',
     blurb: 'Hogyan húz a gőzmozdony, mitől megy az autó, miért repül a repülő – és mit adtak hozzá a magyar mérnökök?',
     cover: cover,
     links: [
+      { href: '#/felfedezo/villanymozdony', label: '🚆 A villanymozdony – modell' },
       { href: '#/felfedezo/benzinmotor', label: '⚙️ A benzinmotor – modell' },
       { href: '#/felfedezo/elektromos-auto', label: '🔋 Az elektromos autó – modell' },
       { href: '#/felfedezo/repulogep', label: '✈️ A repülőgép – modell' },

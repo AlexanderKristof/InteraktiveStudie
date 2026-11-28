@@ -370,7 +370,7 @@
 
   S.addFuzet({
     id: 'szamok-meres',
-    order: 10,
+    order: 14,
     title: 'A számok és a mérés története',
     icon: '📏',
     color: '#2f6a5a',
