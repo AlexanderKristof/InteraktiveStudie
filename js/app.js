@@ -116,6 +116,7 @@
       ['jatekter', '🎱', 'Fizikai játéktér', 'Hajítás, ütközés, hídépítés, holdraszállás – saját fizikamotor'],
       ['molekula', '⚗️', 'Molekulaépítő', 'Építs molekulát, az app felismeri és 3D-ben megmutatja'],
       ['hangos', '🎧', 'Hangos tanulás', 'Leckék podcastként, felolvasott kvízzel – képernyő nélkül'],
+      ['penzterv', '💼', 'Pénzügyi terv és háztartás', 'Költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem és szigetelés – kalkulátorok'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {
