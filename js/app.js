@@ -128,6 +128,8 @@
       ['szamolas', '🔢', 'Számolás játszva', 'Szorzótábla, fejszámolás, óra, pénz és pizzatörtek 6–10 éveseknek'],
       ['mesek', '📖', 'Felfedező mesék', 'Interaktív mesék, amelyekben te döntesz – természet, test, történelem, biztonság'],
       ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek', 'Lapozható, rajzos füzetek kvízzel és matricagyűjtéssel 6–12 éveseknek'],
+      ['projektek', '🏕️', 'Táborok és projektek', 'Többhetes, lépésről lépésre vezetett projektek oklevéllel és tábori programmal'],
+      ['kvizest', '🎉', 'Családi kvízest', 'Több játékos egy képernyőn, mindenki a saját korának megfelelő kérdést kapja'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {
