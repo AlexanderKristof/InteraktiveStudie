@@ -133,6 +133,7 @@
       ['biosim', '🧫', 'Biológiai szimulációk', 'Róka–nyúl populációk, öröklődés, járványmodell és evolúció – kipróbálható modellekkel'],
       ['jegyzetkartya', '🪄', 'Jegyzetből kártya', 'A jegyzeteidből automatikus tanulókártyák és kérdések'],
       ['naptar', '🗓️', 'Jeles napok naptára', 'Ünnepek, évfordulók, világnapok – ismertető és mini-kvíz'],
+      ['terkep', '🗺️', 'Térképjáték', 'Országok, fővárosok, megyék, folyók – bökj a térképre!'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {

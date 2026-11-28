@@ -4626,3 +4626,4 @@ body.kq-tv .kq-stage { min-height: calc(100vh - 32px); }
   .szz-ico.big { font-size: 2.4rem; }
 }
 .tj-ctrl [hidden], .tj-map [hidden], .tj-ctrl[hidden] { display: none !important; }
+@media (max-width: 640px) { .tj-maps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; } .tj-maps .chip { flex: 0 0 auto; } .tj-mode .muted { font-size: .92rem; } }
