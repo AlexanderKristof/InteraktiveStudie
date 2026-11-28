@@ -24,7 +24,7 @@
   S.pageUjdonsagok = function (main) {
     var s = seen();
     main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Újdonságok</span></nav>' +
-      '<h1>🆕 Újdonságok</h1><p class="lead">Minden frissítés itt jelenik meg: mi lett új, mennyivel bővült, és egy kattintással oda is mehetsz.</p>' +
+      '<h1>🆕 Újdonságok</h1><p class="lead">Minden frissítés itt jelenik meg: mi lett új, mennyivel bővült, és egy kattintással oda is mehetsz. <a class="nw-rss" href="feed.xml" title="Feliratkozás RSS-olvasóval">📡 RSS</a></p>' +
       S.news.map(function (n) {
         return '<section class="card pad nw-item' + (!s[n.id] ? ' fresh' : '') + '"><div class="nw-head"><h2>' + esc(n.title) + '</h2><small class="muted">' + esc(n.date) + (!s[n.id] ? ' · <b class="nw-new">ÚJ</b>' : '') + '</small></div>' +
           (n.plus && n.plus.length ? '<div class="nw-pl">' + plusHtml(n) + '</div>' : '') +

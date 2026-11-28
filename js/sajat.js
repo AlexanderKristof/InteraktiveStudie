@@ -17,6 +17,7 @@
         return { q: String(q.q).slice(0, 500), options: q.options.slice(0, 4).map(function (o) { return String(o).slice(0, 200); }), answer: Math.max(0, Math.min(3, +q.answer || 0)), explain: String(q.explain || '').slice(0, 600) };
       }) };
   }
+  S.sajatUpsert = function (deck) { var c = clean(deck); upsert(c); return c; }; /* a js/jegyzetkartya.js is ezzel ment */
   function items(deck) {
     return deck.items.map(function (q, i) {
       return { q: Object.assign({ id: 'sajat-' + deck.id + '-' + i }, q), g: { id: 'sajat-' + deck.id, title: deck.title, icon: '✏️', srs: true }, t: { id: 'sajat', title: deck.title, href: '#/sajat/' + deck.id } };

@@ -4563,3 +4563,66 @@ body.kq-tv .kq-stage { min-height: calc(100vh - 32px); }
   .bs-pd { width: 34px; height: 34px; }
   .bs-nav .btn { flex: 1 1 100%; text-align: center; }
 }
+
+/* ==== Jegyzetből kártya (jk-) és Szezonális naptár (szz-) ==== */
+.jk-src { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 12px 0; }
+.jk-src h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.jk-src textarea, .jk-f textarea, .jk-f input { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.jk-notes { display: grid; gap: 6px; max-height: 280px; overflow: auto; }
+.jk-note { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.jk-note > span { display: grid; gap: 2px; min-width: 0; } .jk-note small { overflow-wrap: anywhere; }
+.jk-help ul { margin: 8px 0 0; padding-left: 20px; } .jk-help li { margin: 4px 0; }
+.jk-rev { display: flex; gap: 6px; align-items: center; }
+.jk-go { font-size: 1.05rem; padding: 10px 18px; }
+.jk-list { display: grid; gap: 10px; margin: 12px 0; }
+.jk-card.warn { border-left: 4px solid var(--warn); }
+.jk-chead { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; } .jk-chead .jk-del { margin-left: auto; }
+.jk-badge { font-size: .82rem; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--fg); }
+.jk-f { display: grid; gap: 3px; margin: 6px 0; } .jk-f > span { font-size: .85rem; color: var(--muted); }
+.jk-warnmsg { margin: 4px 0 0; color: var(--warn); font-size: .9rem; }
+.jk-done { text-align: center; } .jk-big { font-size: 3.2rem; line-height: 1; }
+.jk-prog { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0; } .jk-prog i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.jk-flash { display: grid; place-items: center; gap: 10px; width: 100%; min-height: 230px; padding: 22px; font: inherit; font-size: 1.25rem; text-align: center; cursor: pointer; color: var(--fg); border: 2px solid var(--line); overflow-wrap: anywhere; }
+.jk-flash.back { background: var(--accent-soft); border-color: var(--accent); } .jk-flash small { font-size: .9rem; color: var(--muted); }
+.jk-judge { gap: 10px; justify-content: center; margin-top: 12px; } .jk-judge .btn { min-width: 150px; padding: 12px 16px; font-size: 1.05rem; }
+.jk-no { border-color: var(--warn); }
+
+.szz-card { padding: 16px 18px; margin: 14px 0; border-top: 4px solid var(--accent); }
+.szz-top { display: flex; gap: 12px; align-items: center; }
+.szz-top h2 { margin: 2px 0 0; font-size: 1.25rem; } .szz-top h2 a { color: var(--fg); text-decoration: none; } .szz-top h2 a:hover { text-decoration: underline; }
+.szz-ico { font-size: 2.3rem; line-height: 1; } .szz-ico.big { font-size: 3.2rem; }
+.szz-when { color: var(--muted); font-weight: 600; }
+.szz-txt { margin: 10px 0; } .szz-uni { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft); }
+.szz-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 10px 0; }
+.szz-link { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); text-decoration: none; background: var(--surface); min-width: 0; }
+.szz-link:hover { border-color: var(--accent); } .szz-link > span:last-child { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; font-size: .93rem; }
+.szz-link small { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .03em; } .szz-li { font-size: 1.3rem; }
+.szz-det summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.szz-q { margin: 10px 0; } .szz-qt { margin: 0 0 6px; }
+.szz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px; }
+.szz-opt { text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }
+.szz-opt:hover:not(:disabled) { border-color: var(--accent); }
+.szz-opt.right { background: var(--ok-soft); border-color: var(--ok); font-weight: 600; } .szz-opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.szz-opt:disabled { cursor: default; }
+.szz-ex { margin: 6px 0 0; font-size: .93rem; } .szz-q.ok .szz-ex { color: var(--ok); } .szz-q.bad .szz-ex { color: var(--fg); }
+.szz-score { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 1.05rem; }
+.szz-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .szz-all { font-weight: 600; }
+.szz-yr { gap: 6px; flex-wrap: wrap; }
+.szz-year { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; margin-top: 14px; }
+.szz-month h2 { margin: 0 0 8px; font-size: 1.15rem; } .szz-month.now { border: 2px solid var(--accent); } .szz-sea { font-size: .85rem; font-weight: 400; }
+.szz-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.szz-days a { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 5px 6px; border-radius: 8px; color: var(--fg); text-decoration: none; }
+.szz-days a:hover { background: var(--accent-soft); } .szz-days li.on a { background: var(--accent-soft); font-weight: 600; }
+.szz-d { color: var(--muted); font-size: .9rem; } .szz-now { font-size: .72rem; color: var(--accent-fg); background: var(--accent); padding: 1px 6px; border-radius: 99px; }
+.szz-dhead { display: flex; gap: 14px; align-items: center; } .szz-dhead h1 { margin: 0; } .szz-dhead p { margin: 2px 0 0; }
+.szz-links.wide { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.nw-rss { white-space: nowrap; font-size: .9rem; margin-left: 4px; }
+@media (max-width: 640px) {
+  .jk-src, .szz-year, .szz-links, .szz-links.wide, .szz-opts { grid-template-columns: minmax(0, 1fr); }
+  .jk-judge .btn { min-width: 0; flex: 1; }
+  .jk-flash { min-height: 190px; font-size: 1.1rem; padding: 16px; }
+  .szz-card { padding: 14px; }
+  .szz-days a { grid-template-columns: 82px minmax(0, 1fr); }
+  .szz-ico.big { font-size: 2.4rem; }
+}
+.tj-ctrl [hidden], .tj-map [hidden], .tj-ctrl[hidden] { display: none !important; }

@@ -80,6 +80,7 @@
     var fk = sortByDate(favs), nk = sortByDate(notes);
     main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Jegyzeteim</span></nav><h1>Jegyzeteim és kedvenceim</h1>' +
       '<p class="lead">Minden leckénél, modellnél és szakszónál a cím alatti ☆ és 📝 gombbal menthetsz. Itt minden egy helyen van. A Haladásom oldalon fájlba is mentheted.</p>' +
+      (S.routes && S.routes.jegyzetkartya ? '<p><a class="btn primary" href="#/jegyzetkartya">🪄 Kártyák a jegyzeteimből</a></p>' : '') +
       '<h2>⭐ Kedvencek (' + fk.length + ')</h2>' + (fk.length ? '<div class="card results">' + fk.map(function (k) {
         var f = favs[k];
         return '<div class="sr"><span class="ico">' + (f.icon || '⭐') + '</span><a class="t" href="' + f.href + '" style="text-decoration:none;color:inherit"><b>' + esc(f.title) + '</b><span>' + esc(f.kind || '') + '</span></a>' +

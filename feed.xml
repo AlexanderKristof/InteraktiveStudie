@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tudásműhely – Újdonságok</title>
+    <link>https://mitudi.hu/#/ujdonsagok</link>
+    <atom:link href="https://mitudi.hu/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök – ingyenes, offline is működő interaktív tananyag.</description>
+    <language>hu</language>
+    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <item>
+      <title>🎉 Nagy bővítés: kicsiknek, felnőtteknek, szülőknek – 12 új oldal, 4 új tantárgy, 8 képes füzet</title>
+      <link>https://mitudi.hu/#/fuzetek</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-hullam1</guid>
+      <pubDate>Sat, 28 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+12&lt;/b&gt; új oldal · &lt;b&gt;+4&lt;/b&gt; tantárgy · &lt;b&gt;+40&lt;/b&gt; lecke · &lt;b&gt;+142&lt;/b&gt; leckekvíz-kérdés · &lt;b&gt;+272&lt;/b&gt; tesztkérdés · &lt;b&gt;+29&lt;/b&gt; „Tudtad?” tény · &lt;b&gt;+8&lt;/b&gt; képes füzet · &lt;b&gt;+6&lt;/b&gt; interaktív mese&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/fuzetek&quot;&gt;📚 Miért? Hogyan? – 8 lapozható képes füzet (dinoszauruszok, emberi test, űr, lovagok, óceánok, állatok, feltalálások, időjárás), nyomtatható, matricagyűjtéssel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szamolas&quot;&gt;🔢 Számolás játszva (szorzótábla, fejszámolás, óra, pénz, pizzatörtek) és 📖 6 interaktív Felfedező mese&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szulo&quot;&gt;👪 Szülői felület (mit gyakorolt a gyerek, célok, heti jelentés) és Szülőknek tantárgy&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/digi&quot;&gt;🖱️ Digitális készségek tantárgy + mini táblázatkezelő, e-mail-gyakorló, jelszómérő, adathalász-kvíz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/penzterv&quot;&gt;💼 Pénzügyi terv és háztartás: költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem, szigetelés&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/karrier&quot;&gt;💼 Karrier és soft skillek: interjú-szimulátor, helyzetgyakorlatok, Eisenhower-mátrix, prezentáció-időzítő&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/agytorna&quot;&gt;🧩 Agytorna (sudoku, mintázat, memória, téri látás, logika, napi feladvány) és ⌨️ gépelés-tanuló magyar billentyűzettel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/kritikus&quot;&gt;🔍 Kritikus gondolkodás: álhír-felismerő, érvelési hibák, félrevezető grafikonok, reklámtrükkök&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/zene&quot;&gt;🎵 Zene (zongora, ritmus, hallás, kotta, hangszerek) és 🎨 Rajz (10 lecke lépésenként, rajzvászon)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🏫 Osztályterem – közös tanulás, látható eredmények</title>
+      <link>https://mitudi.hu/#/osztaly</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-osztaly</guid>
+      <pubDate>Sat, 28 Nov 2026 11:59:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; online osztályterem · &lt;b&gt;+5&lt;/b&gt; nézet (ranglista, tantárgyak, tagok, idővonal, párbaj)&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/osztaly&quot;&gt;Hozz létre osztálytermet, és hívd meg a többieket kóddal, linkkel vagy QR-kóddal – bármennyien beléphetnek becenévvel, fiók nélkül&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/osztaly&quot;&gt;A tagok eredményei automatikusan bekerülnek (tesztek, kvízek, leckék, Igaz vagy hamis, feladatmegoldó, párbajok), és mindenki látja: ranglista, tantárgyankénti bontás szinttel, tagprofil, idővonal&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/osztaly&quot;&gt;Osztálytermi párbaj egy gombbal; a létrehozó átnevezhet, lezárhat, új kódot kérhet, tagot távolíthat el&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🌐 Online párbajszobák – versenyezz a barátaiddal interneten keresztül!</title>
+      <link>https://mitudi.hu/#/szoba</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-szobak</guid>
+      <pubDate>Sat, 28 Nov 2026 11:58:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; online játékmód · &lt;b&gt;+1&lt;/b&gt; új oldal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;Hozz létre szobát (téma, kérdésszám, gondolkodási idő), és hívd meg a barátaidat linkkel, kóddal vagy QR-kóddal – fiók nélkül, becenévvel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;Mindenki ugyanazt a kérdést kapja: kijelölöd, majd „✔ Véglegesítem” – látod, ha a többiek már választottak, és onnan legfeljebb 20 mp-ed marad&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;Jó válasz 500 pont + gyorsasági bónusz, élő ranglista, dobogó, visszavágó – a szobák és eredmények megmaradnak&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>📝 Teszt: az előző kérdés megoldása kint marad</title>
+      <link>https://mitudi.hu/#/teszt</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-teszt-magyarazat</guid>
+      <pubDate>Sat, 28 Nov 2026 11:57:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; magyarázó panel&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/teszt&quot;&gt;Azonnali visszajelzés módban a kérdésszámok alatt továbblépés után is látszik az előző kérdés: a te válaszod, a helyes válasz, a „Miért?” magyarázat, link a leckéhez és egy kapcsolódó „💡 Tudtad?” érdekesség.&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Javítva: kosárlabda-kérdés a lapos dobásról (két helyes válasza volt, félrevezető megfogalmazás).&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>⚡ Igaz vagy hamis?: sorozat-pontozás, nagy visszajelzés</title>
+      <link>https://mitudi.hu/#/tanulas/igazhamis</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-igazhamis</guid>
+      <pubDate>Sat, 28 Nov 2026 11:56:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; játékszabály-javítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tanulas/igazhamis&quot;&gt;Egy hibás válasz lenullázza a pontot (a pont a jelenlegi sorozat); a rekord a leghosszabb sorozat.&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tanulas/igazhamis&quot;&gt;A visszajelzés ugyanannál a kérdésnél jelenik meg: hamis állításnál mindig látod az igazi választ (zölddel, ha eltaláltad, pirossal, ha nem), a helyes gomb kiszíneződik – hibánál pirosan villog. Közben az idő megáll.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🤖 Átláthatóság és ✉️ hibajelzés</title>
+      <link>https://mitudi.hu/#/ujdonsagok</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-28-atlathatosag</guid>
+      <pubDate>Sat, 28 Nov 2026 11:55:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; hibajelentő gomb minden oldalon · &lt;b&gt;+1&lt;/b&gt; nyílt licenc&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Minden oldal alján: a tartalom MI segítségével készült, ezért érdemes kritikusan kezelni. A „✉️ Hibát jelzek” gomb előre kitöltött e-mailt nyit az oldal címével – kijavítjuk!&lt;/li&gt;&lt;li&gt;Nyílt licenc: a programkód MIT, a tananyag CC BY 4.0 – szabadon felhasználható a forrás megjelölésével&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>📊 Könyvvizsgálat: ISA-standardok, állítások, IFRS-kalkulátorok</title>
+      <link>https://mitudi.hu/#/egyetem/isa</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-27-isa</guid>
+      <pubDate>Fri, 27 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; egyetemi kurzus (ISA) · &lt;b&gt;+57&lt;/b&gt; szakszó · &lt;b&gt;+105&lt;/b&gt; tesztkérdés · &lt;b&gt;+11&lt;/b&gt; interaktív gyakorló · &lt;b&gt;+7&lt;/b&gt; kalkulátor&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem/isa&quot;&gt;Nemzetközi könyvvizsgálati standardok (ISA): 36 standardkártya (ISA 200–720, ISQM 1–2) céllal, követelményekkel, vizsgakérdéssel, gyakori hibával&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem/isa&quot;&gt;Vezetői állítások (assertionök) az ISA 315 szerint, eljárás ↔ állítás tábla 8 mérlegtételre; „Melyik állítás?” (46 helyzet), „Vouching vagy tracing?”&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem/isa&quot;&gt;Lényegesség-kalkulátor (ISA 320), könyvvizsgálói jelentés döntőfa (ISA 700/705/706)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem/msc-ifrs&quot;&gt;IFRS-kalkulátorok: IFRS 16 lízing, IFRS 9 ECL, IFRS 15 ügyletiár-felosztás, IAS 36 értékvesztés, IAS 12 halasztott adó, IAS 2; új: IFRS 18&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🤖 MI, 🌍 klíma, 🧠 pszichológia, 🔭 csillagászat + képletek, játéktér, molekulák, hangos tanulás</title>
+      <link>https://mitudi.hu/#/tantargy/mi</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-tudomany</guid>
+      <pubDate>Thu, 26 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+4&lt;/b&gt; tantárgy · &lt;b&gt;+40&lt;/b&gt; lecke · &lt;b&gt;+133&lt;/b&gt; leckekvíz-kérdés · &lt;b&gt;+276&lt;/b&gt; tesztkérdés · &lt;b&gt;+45&lt;/b&gt; „Tudtad?” tény · &lt;b&gt;+238&lt;/b&gt; képlet kalkulátorral · &lt;b&gt;+16&lt;/b&gt; interaktív eszköz · &lt;b&gt;+1&lt;/b&gt; szétszedhető modell (rakéta) · &lt;b&gt;+4&lt;/b&gt; új oldal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/mi&quot;&gt;Mesterséges intelligencia (10 lecke): „Tanítsd a gépet!”, neurálisháló-játszótér, „Következő szó”, „Valódi vagy MI?”&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/klima&quot;&gt;Környezet és klíma (10 lecke): energiamix-szimulátor, ökológiai lábnyom-kalkulátor, üvegházhatás-modell&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/pszichologia&quot;&gt;Pszichológia és mentális egészség (10 lecke): segélyvonalak, légzőgyakorlat, hangulatnapló, gondolatcsapda-kvíz, halogatás-tervező&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/csillagaszat&quot;&gt;Csillagászat és űr (10 lecke): mozgó Naprendszer, pályaszimulátor, Hold-fázisok, égbolttérkép, hordozórakéta-modell&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/kepletek&quot;&gt;Képletgyűjtemény: 238 képlet, bármelyik betűt kiszámolja, mértékegység-váltással és lépésekkel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/jatekter&quot;&gt;Fizikai játéktér: homokozó, ferde hajítás célba, ütközések, hídépítő, Newton-bölcső, holdraszállás&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/molekula&quot;&gt;Molekulaépítő: 119 felismert molekula 3D-ben, 32 kihívás, izomerkereső, 41 reakcióegyenlet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/hangos&quot;&gt;Hangos tanulás: minden lecke podcastként, felolvasott kvízzel, lejátszási listákkal&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>📊 Névtelen látogatásszámlálás</title>
+      <link>https://mitudi.hu/#/nevjegy</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-statisztika</guid>
+      <pubDate>Thu, 26 Nov 2026 11:59:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; kikapcsolható beállítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/nevjegy&quot;&gt;A weboldal névtelenül, süti nélkül számolja, melyik oldalt hányan nézik meg (a haladásod soha nem kerül bele). Kikapcsolható a Letöltés és használat oldalon.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🎓 Érettségi, 💻 programozás, 🔐 szabadulószoba, 🕰️ idővonal</title>
+      <link>https://mitudi.hu/#/erettsegi</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-erettsegi</guid>
+      <pubDate>Thu, 26 Nov 2026 11:58:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+211&lt;/b&gt; érettségi-szerű feladat (13 próbasor) · &lt;b&gt;+29&lt;/b&gt; programozási feladat · &lt;b&gt;+4&lt;/b&gt; szabadulószoba (24 rejtvény) · &lt;b&gt;+221&lt;/b&gt; történelmi esemény · &lt;b&gt;+8&lt;/b&gt; történelmi térkép · &lt;b&gt;+9&lt;/b&gt; új oldal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/erettsegi&quot;&gt;Érettségi próbavizsgák: matek, fizika, kémia, biológia, történelem, informatika – időre, pontozással, érdemjeggyel, javítókulccsal, nyomtatható&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/kodolas&quot;&gt;Programozás játszva: 14 robotos pálya + 15 algoritmus-feladat, lépésenkénti futtatás változókkal&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szabadulo&quot;&gt;Szabadulószoba: 4 szoba (labor, tengeralattjáró, időgép, könyvtár), a lakatokat tananyaggal nyitod&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/idovonal&quot;&gt;Történelmi idővonal (221 esemény, 4 sáv) és 8 vázlatos térkép (honfoglalás, felfedezések, világháborúk…), „Rakd sorba!” játék&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/gyengepontok&quot;&gt;Gyengepont-térkép és hibanapló: hol hibázol a legtöbbet, és mit gyakorolj&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/magyarazd&quot;&gt;Magyarázd el! – a saját magyarázatodra visszajelzést kapsz (Feynman-technika)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/fuzet&quot;&gt;Nyomtatható jegyzetfüzet bármely tantárgyból&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szinkron&quot;&gt;Haladás átvitele másik eszközre fiók nélkül: link vagy QR-kód, összefésüléssel&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/beallitasok&quot;&gt;Új színtémák, magas kontraszt, csökkentett mozgás a Beállításokban&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🧰 Új szakmák, hétköznapi túlélőtudás, új modellek</title>
+      <link>https://mitudi.hu/#/tantargy/tulelotudas</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-szakmak</guid>
+      <pubDate>Thu, 26 Nov 2026 11:57:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+5&lt;/b&gt; tantárgy · &lt;b&gt;+46&lt;/b&gt; lecke · &lt;b&gt;+166&lt;/b&gt; leckekvíz-kérdés · &lt;b&gt;+326&lt;/b&gt; tesztkérdés · &lt;b&gt;+3&lt;/b&gt; szétszedhető modell (37 alkatrész) · &lt;b&gt;+30&lt;/b&gt; „Tudtad?” tény · &lt;b&gt;+20&lt;/b&gt; tényjavítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/tulelotudas&quot;&gt;Hétköznapi túlélőtudás (14 lecke): elsősegély, háztartási javítások, albérlet, fogyasztóvédelem, csalások…&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/fodrasz&quot;&gt;Fodrász és kozmetikus (8 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/apolas&quot;&gt;Ápolás és egészségügyi alapok (8 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/logisztika&quot;&gt;Logisztika és raktározás (8 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/pek&quot;&gt;Pék és cukrász (8 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/felfedezo&quot;&gt;Új modellek: mosógép, drón, 3D nyomtató&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Tényellenőrzés: 2026-os adó- és támogatási adatok frissítve (pl. Wekerle Plusz, 0%-os gyógyszer-áfa), sportadatok&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🛠 Interaktív műhely: feladatmegoldó, labor, párbaj, szimulátorok</title>
+      <link>https://mitudi.hu/#/feladatok</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-muhely</guid>
+      <pubDate>Thu, 26 Nov 2026 11:56:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+21&lt;/b&gt; lépésenkénti feladattípus · &lt;b&gt;+10&lt;/b&gt; labor-kísérlet · &lt;b&gt;+6&lt;/b&gt; szétszedhető modell (76 alkatrész) · &lt;b&gt;+3&lt;/b&gt; gazdasági szimulátor · &lt;b&gt;+46&lt;/b&gt; szakma-profil · &lt;b&gt;+1&lt;/b&gt; áramkör-labor · &lt;b&gt;+9&lt;/b&gt; új oldal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/feladatok&quot;&gt;Lépésenkénti feladatmegoldó: 21 feladattípus matekból, fizikából, kémiából és pénzügyből, 3 szinten – tippek, lépésenként kibontható megoldás, végtelen új feladat&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/labor&quot;&gt;Virtuális labor: inga, rugó, fénytörés, lencse, interferencia, titrálás, pH-skála, gáztörvények, úszás, olvadás–forrás&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/aramkor&quot;&gt;Áramkör-labor: építs áramkört telepből, izzóból, LED-ből, kapcsolóból, és mérj&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/felfedezo&quot;&gt;Új modellek: repülőgép, emberi csontváz, vulkán, hűtőszekrény, robotporszívó, otthoni hálózat és internet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szimulatorok&quot;&gt;Gazdasági szimulátorok: tőzsdejáték, saját vállalkozás, családi költségvetés&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/palya&quot;&gt;Pályaorientáció: érdeklődés-teszt és 46 szakma bemutatása&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/ismetles&quot;&gt;Okos ismétlés: a rosszul megválaszolt kérdések a megfelelő napon visszajönnek&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/parbaj&quot;&gt;Párbaj: kvízcsata két játékosnak egy telefonon, vagy kihívó link a barátodnak&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/sajat&quot;&gt;Saját kérdések és kártyák: írd meg, tanuld, nyomtasd, oszd meg linkként&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>📱 Telefonos menü, akadálymentesség, gyorsabb betöltés</title>
+      <link>https://mitudi.hu/#/</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-26-kenyelem</guid>
+      <pubDate>Thu, 26 Nov 2026 11:55:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; alsó menüsor telefonon · &lt;b&gt;+5&lt;/b&gt; akadálymentességi beállítás · &lt;b&gt;~2,5×&lt;/b&gt; gyorsabb első betöltés&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/&quot;&gt;Telefonon alul menüsor (Kezdőlap, Keresés, Teszt, Tanulás, Menü) – mint egy appban&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/beallitasok&quot;&gt;Diszlexiabarát betű, nagyobb sorköz, olvasóvonalzó, egész oldal felolvasása, aláhúzott linkek&lt;/a&gt;&lt;/li&gt;&lt;li&gt;A kezdőlap azonnal megjelenik, a nagy adatcsomagok a háttérben töltődnek (mobilnet-szimulációban 9,3 s → 3,6 s)&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🔄 Mindig a friss változat töltődik be</title>
+      <link>https://mitudi.hu/#/ujdonsagok</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-frissites</guid>
+      <pubDate>Wed, 25 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; javítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ha van internet, az oldal mindig a legújabb változatot tölti be (telefonon is); internet nélkül a tárolt változat működik tovább.&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🏁 Motorsport, 👩‍🏫 tanárok, 🏋️ edzők</title>
+      <link>https://mitudi.hu/#/setup</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-motorsport</guid>
+      <pubDate>Wed, 25 Nov 2026 11:59:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+3&lt;/b&gt; tantárgy · &lt;b&gt;+27&lt;/b&gt; lecke · &lt;b&gt;+840&lt;/b&gt; tesztkérdés · &lt;b&gt;+36&lt;/b&gt; „Tudtad?” tény · &lt;b&gt;+2&lt;/b&gt; interaktív eszköz · &lt;b&gt;+3&lt;/b&gt; új oldal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/setup&quot;&gt;Setup-szimulátor: 25 állítható beállítás egy versenyautón (guminyomás, dőlésszög, szárnyak, rugók…), mindegyiknél előnyök és hátrányok, köridő, egyensúly, gumihő&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/motorsport&quot;&gt;Motorsport-szerelő és versenymérnök tantárgy (9 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tanaroknak&quot;&gt;Tanároknak oldal: minden tanári eszköz egy helyen + ötletek az órára&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/tanari&quot;&gt;Tanári módszertan és pedagógia tantárgy (9 lecke)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/edzoknek&quot;&gt;Edzőknek oldal edzésterhelés-kalkulátorral (sRPE, ACWR)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/edzo&quot;&gt;Edzői ismeretek tantárgy (9 lecke)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🆕 Újdonságok oldal</title>
+      <link>https://mitudi.hu/#/ujdonsagok</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-ujdonsagok</guid>
+      <pubDate>Wed, 25 Nov 2026 11:58:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; oldal (ez)&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/ujdonsagok&quot;&gt;Itt látod mindig, mi került fel legutóbb – közvetlen linkekkel. A menüben és a kezdőlapon jelzés mutatja, ha van még meg nem nézett újdonság.&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🔎 Keresés a választólistákban</title>
+      <link>https://mitudi.hu/#/teszt</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-kereses</guid>
+      <pubDate>Wed, 25 Nov 2026 11:57:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+6&lt;/b&gt; kereshető lista&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/teszt&quot;&gt;Tesztközpont: keresés tantárgyra, témára és a kérdések szövegében&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tanulas&quot;&gt;Vizsgafelkészítő, Kérdés-összeállító, Tanulássegéd: minden választólista fölött kereső&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🎓 MSc – mesterképzés</title>
+      <link>https://mitudi.hu/#/egyetem</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-msc</guid>
+      <pubDate>Wed, 25 Nov 2026 11:56:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+14&lt;/b&gt; MSc-kurzus · &lt;b&gt;+435&lt;/b&gt; MSc-szakszó · &lt;b&gt;+302&lt;/b&gt; új BSc-szakszó · &lt;b&gt;+1&lt;/b&gt; Kérdés-összeállító&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Informatika: Gépi tanulás, Elosztott rendszerek, Kriptográfia és IT-biztonság&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Villamosmérnök: Teljesítményelektronika, Beágyazott rendszerek, Haladó irányítástechnika&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Matematika: Numerikus módszerek, Optimalizálás, Sztochasztikus folyamatok&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Gazdaság: Haladó vállalati pénzügyek, IFRS, Kontrolling&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Élettudomány: Élettan és kórélettan, Molekuláris biológia és farmakológia&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Mind a 21 BSc-kurzus bővült (13–16 új, időtálló fogalom kurzusonként)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/osszeallito&quot;&gt;Kérdés-összeállító: keresés az összes kérdés között, kosár, vizsga, nyomtatható dolgozat&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🎒 Egyetem egyszerűen + 📚 Tanulássegéd</title>
+      <link>https://mitudi.hu/#/egyetem</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-egyszeru</guid>
+      <pubDate>Wed, 25 Nov 2026 11:55:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+567&lt;/b&gt; egyszerű magyarázat · &lt;b&gt;+5&lt;/b&gt; tanulási eszköz · &lt;b&gt;+6&lt;/b&gt; nyelv · &lt;b&gt;+16&lt;/b&gt; B1-egység&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Iskolai nézetben minden egyetemi szakszó elöl egyszerű, szakszó nélküli magyarázatot kap&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tanulas&quot;&gt;Tanulássegéd: írd le fejből, gondolattérkép, Igaz vagy hamis?, fogalomkitaláló, Pomodoro&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/nyelvek&quot;&gt;Új nyelvek: finn, lengyel, holland, svéd, török, görög; angol és német B1&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🗣️ Kínai, koreai, portugál + Gyengéim gyakorlása</title>
+      <link>https://mitudi.hu/#/nyelvek</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-25-nyelvek2</guid>
+      <pubDate>Wed, 25 Nov 2026 11:54:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+3&lt;/b&gt; nyelv · &lt;b&gt;+2&lt;/b&gt; ismétlő mód · &lt;b&gt;+3&lt;/b&gt; kitűző&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/nyelvek&quot;&gt;Kínai (pinjinnel), koreai (hangullal), portugál; „Gyengéim gyakorlása” és „Vegyes ismétlés”&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🧭 Felnőtt élet + pénzügyi kurzusok</title>
+      <link>https://mitudi.hu/#/tantargy/penz-mindennap</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-24-felnott</guid>
+      <pubDate>Tue, 24 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+3&lt;/b&gt; tantárgy · &lt;b&gt;+4&lt;/b&gt; egyetemi kurzus · &lt;b&gt;+3&lt;/b&gt; kalkulátor · &lt;b&gt;+2&lt;/b&gt; tanulási útvonal&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/penz-mindennap&quot;&gt;Pénz a mindennapokban (ÁFA, SZJA-bevallás, bérpapír, bank, megtakarítás…)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/felnott-elet&quot;&gt;Hivatalos ügyek és a munka világa&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tantargy/haztartas&quot;&gt;Önálló élet és háztartás&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/egyetem&quot;&gt;Számvitel, Könyvvizsgálat, Vállalati pénzügyek, Adózás&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>🏋️ Így edzenek a legjobbak</title>
+      <link>https://mitudi.hu/#/sport</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-24-edzes</guid>
+      <pubDate>Tue, 24 Nov 2026 11:59:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+111&lt;/b&gt; edzéstitok · &lt;b&gt;+1&lt;/b&gt; témaszűrő&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/sport&quot;&gt;Ronaldo, Curry, Phelps, Kipchoge, Verstappen és még sokan – tudományos magyarázattal&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>⚽ Sport és 🗣️ nyelvek</title>
+      <link>https://mitudi.hu/#/sport</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-24-sport-nyelv</guid>
+      <pubDate>Tue, 24 Nov 2026 11:58:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; tantárgy (9 lecke) · &lt;b&gt;+193&lt;/b&gt; sportos tény · &lt;b&gt;+1&lt;/b&gt; F1-modell · &lt;b&gt;+7&lt;/b&gt; nyelv&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/sport&quot;&gt;Sport és tudomány: 17 sportág, kedvenc sportolók keresése&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/felfedezo/f1-auto&quot;&gt;Szétszedhető Forma–1-es autó&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/nyelvek&quot;&gt;Játékos nyelvtanulás: angol, német, spanyol, francia, olasz, japán, orosz&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
+      <title>💡 Tudtad? és szakmai réteg</title>
+      <link>https://mitudi.hu/#/tudtad</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-24-tudtad</guid>
+      <pubDate>Tue, 24 Nov 2026 11:57:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+321&lt;/b&gt; „Tudtad?” tény · &lt;b&gt;+100&lt;/b&gt; lecke egyetemi/szakmai réteggel&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/tudtad&quot;&gt;Meglepő, de igaz tények mindenről, minden leckéhez&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+  </channel>
+</rss>
