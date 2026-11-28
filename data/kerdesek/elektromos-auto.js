@@ -63,7 +63,7 @@ STUDIE.addQuestions('elektromos-auto', {
       explain: 'A túltöltődött cellákról ellenálláson „elégeti” a többletet, amíg a többi utoléri őket. Az aktív kiegyenlítés ezzel szemben átpakolja az energiát.' },
     { q: 'Mi a **pouch** cella?', options: ['Merev fémdobozos, lapos cella', 'Puha fóliatasakba csomagolt cella', 'Henger alakú cella', 'Ólomsavas indítóakku'], answer: 1,
       explain: 'A pouch cella puha fóliában van. A merev fémdobozos a prizmatikus, a henger alakú (pl. 2170, 4680) a hengeres cella.' },
-    { q: 'Mi gyorsítja leginkább az akku **degradációját**?', options: ['A 20–40 °C közötti hőmérséklet', 'A 30–70% közötti töltöttség', 'A tartósan 100%-os töltöttség és a magas hőmérséklet', 'A lassú AC töltés'], answer: 2,
+    { q: 'Mi gyorsítja leginkább az akku **degradációját**?', options: ['A 15–25 °C közötti hőmérséklet', 'A 30–70% közötti töltöttség', 'A tartósan 100%-os töltöttség és a magas hőmérséklet', 'A lassú AC töltés'], answer: 2,
       explain: 'A teli, forró akkuban gyorsabbak a káros mellékreakciók. A közepes töltöttség és a mérsékelt hőmérséklet kíméli a cellákat.' },
     { q: 'Miért kisebb télen a hatótáv és lassabb a töltés?', options: ['Mert hidegben kevesebb lítium van az akkuban', 'Mert a töltőoszlopok télen kisebb teljesítményre állnak', 'Mert hidegben nő a cellák feszültsége', 'Mert hidegben nő a cellák belső ellenállása'], answer: 3,
       explain: 'A hideg elektrolitban lassabban mozognak az ionok, nő a belső ellenállás, és a BMS korlátozza a töltőáramot. Ráadásul az utastér és az akku fűtése is energiát visz.' },

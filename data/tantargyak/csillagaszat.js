@@ -107,7 +107,7 @@ STUDIE.addSubject({
         { q: 'Mit mond ki a Hubble–Lemaître-törvény?', options: ['A galaxisok annál gyorsabban távolodnak, minél messzebb vannak', 'A bolygók ellipszispályán keringenek', 'A csillagok színe a hőmérsékletüktől függ', 'A fény sebessége állandó'], answer: 0, explain: 'v = H₀ · d: a távolodási sebesség arányos a távolsággal.' },
         { q: 'Mi a vöröseltolódás?', options: ['A távolodó fényforrás fénye a hosszabb hullámhosszak felé tolódik', 'A csillagok vörös színe', 'A Mars felszínének színe', 'A naplemente vörös fénye'], answer: 0, explain: 'A távolodás miatt a hullámok „széthúzódnak”, a fény a vörös felé tolódik.' },
         { q: 'Kb. milyen idős a világegyetem?', options: ['13,8 milliárd év', '4,6 milliárd év', '6000 év', '100 milliárd év'], answer: 0, explain: 'A 4,6 milliárd év a Nap és a Föld kora; a világegyetem kb. 13,8 milliárd éves.' },
-        { q: 'Mi a legtávolabbi égitest, amelyet szabad szemmel láthatunk?', options: ['Az Androméda-galaxis', 'A Plútó', 'A Proxima Centauri', 'A Neptunusz'], answer: 0, explain: 'A kb. 2,5 millió fényévre lévő Androméda-galaxis sötét égen halvány foltként látszik.' }
+        { q: 'A felsoroltak közül melyik a legtávolabbi égitest, amely szabad szemmel is látható?', options: ['Az Androméda-galaxis', 'A Plútó', 'A Proxima Centauri', 'A Neptunusz'], answer: 0, explain: 'A kb. 2,5 millió fényévre lévő Androméda-galaxis sötét égen halvány foltként látszik.' }
       ]
     },
     {

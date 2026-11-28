@@ -28,7 +28,7 @@ STUDIE.addQuestions('epitoipar', {
       explain: 'A fagyhatár (Magyarországon kb. 80 cm) alatt a talaj nem fagy meg, így nincs felfagyás, ami megemelhetné és megrepeszthetné az épületet.' },
     { q: 'Melyik alaptípus fut folyamatos sávként a teherhordó falak alatt?', options: ['Pontalap', 'Cölöpalap', 'Sávalap', 'Lemezalap'], answer: 2,
       explain: 'A sávalap a családi házak leggyakoribb alapja. A pontalap pillér alatt van, a lemezalap az egész alaprajz alatt.' },
-    { q: 'Mi a kötésrend legfontosabb szabálya?', options: ['Az álló hézagok soha ne kerüljenek egymás fölé', 'Minden sor más anyagból legyen', 'A fekvő hézag legalább 5 cm legyen', 'A sarkokat nem kell átkötni'], answer: 0,
+    { q: 'Mi a kötésrend legfontosabb szabálya?', options: ['Két egymás feletti sorban az álló hézagok ne essenek egy vonalba', 'Minden sor más anyagból legyen', 'A fekvő hézag legalább 5 cm legyen', 'A sarkokat nem kell átkötni'], answer: 0,
       explain: 'Az álló hézagokat soronként el kell tolni (kisméretű téglánál legalább negyed téglányival), így a falazat egységesen dolgozik.' },
     { q: 'Kb. milyen vastag a fekvőhézag hagyományos habarcsos falazásnál?', options: ['1–2 mm', '3–4 cm', '10 cm', '10–12 mm'], answer: 3,
       explain: 'Hagyományos habarcsnál kb. 10–12 mm. Csiszolt falazóblokknál, vékonyágyazatú ragasztóhabarccsal csak 1–3 mm.' },

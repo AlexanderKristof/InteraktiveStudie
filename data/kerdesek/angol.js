@@ -51,7 +51,7 @@ STUDIE.addQuestions('angol', {
   ],
   nevelok: [
     { q: 'Melyik névelő kell? „I waited for ___ hour.”', options: ['a', 'an', 'the', '(nem kell)'], answer: 1, explain: 'Az hour szóban a h néma, magánhangzóval ejtjük, ezért an hour.' },
-    { q: 'Melyik névelő kell? „She goes to ___ university in Szeged.”', options: ['an', 'the', 'a', '(nem kell)'], answer: 2, explain: 'A university kiejtése [ju…], mássalhangzó-hanggal kezdődik, ezért a university. A kiejtés dönt, nem a betű.' },
+    { q: 'Melyik névelő kell? „My sister is ___ university student.”', options: ['an', 'the', 'a', '(nem kell)'], answer: 2, explain: 'A university kiejtése [ju…], mássalhangzó-hanggal kezdődik, ezért a university. A kiejtés dönt, nem a betű.' },
     { q: 'Melyik mondat helyes?', options: ['I love the chocolate.', 'I love chocolate.', 'I love a chocolate.', 'I love an chocolate.'], answer: 1, explain: 'Általános értelemben (a csokit általában) nem teszünk névelőt: I love chocolate.' },
     { q: 'Mi a „knife” többes száma?', options: ['knifes', 'knives', 'knifs', 'knivs'], answer: 1, explain: 'Az -f/-fe végű szavak többes száma gyakran -ves: knife – knives.' },
     { q: 'Mi a „tooth” többes száma?', options: ['tooths', 'teeths', 'toothes', 'teeth'], answer: 3, explain: 'Rendhagyó többes szám: tooth – teeth (mint foot – feet).' },
@@ -59,13 +59,13 @@ STUDIE.addQuestions('angol', {
     { q: 'Egészítsd ki: „How ___ brothers and sisters have you got?”', options: ['many', 'much', 'any', 'lot'], answer: 0, explain: 'A brothers megszámlálható többes szám, ezért How many.' },
     { q: 'Melyik mondat helyes?', options: ['Can you give me an advice?', 'Can you give me some advices?', 'Can you give me some advice?', 'Can you give me many advice?'], answer: 2, explain: 'Az advice megszámlálhatatlan: nincs többes száma, nem áll előtte a/an. Helyesen: some advice vagy a piece of advice.' },
     { q: 'Hogyan fordítod: „Három gyerekük van.”?', options: ['They have three child.', 'They have three childs.', 'They have three children.', 'They have three childrens.'], answer: 2, explain: 'Számnév után többes szám kell, a child többes száma rendhagyó: children.' },
-    { q: 'Egészítsd ki: „Would you like ___ tea?”', options: ['any', 'many', 'a', 'some'], answer: 3, explain: 'Kínálásnál, udvarias kérdésben some kell, és a tea itt megszámlálhatatlan.' }
+    { q: 'Egészítsd ki: „Would you like ___ tea?”', options: ['any', 'many', 'much', 'some'], answer: 3, explain: 'Kínálásnál, udvarias kérdésben some kell, és a tea itt megszámlálhatatlan.' }
   ],
   kerdesek: [
     { q: 'Melyik kérdés helyes?', options: ['What time the film starts?', 'What time does the film start?', 'What time does the film starts?', 'What time do the film start?'], answer: 1, explain: 'A film = it, ezért does kell, utána a főige alapalakban: does the film start.' },
     { q: 'Melyik kérdőszó illik ide? „___ are you crying? – Because I’m sad.”', options: ['Why', 'Where', 'When', 'Who'], answer: 0, explain: 'A because (mert) válasz miértre felel: Why are you crying?' },
     { q: 'Melyik kérdőszó illik ide? „___ do you go swimming? – Twice a week.”', options: ['How long', 'How often', 'How much', 'How far'], answer: 1, explain: 'A twice a week (hetente kétszer) gyakoriság, ezért How often.' },
-    { q: 'Hogyan fordítod: „Ki lakik ebben a házban?”', options: ['Who does live in this house?', 'Who lives in this house?', 'Who live in this house?', 'Who do live in this house?'], answer: 1, explain: 'A who itt az alany, ezért nem kell does, és az ige -s-t kap: Who lives…?' },
+    { q: 'Hogyan fordítod: „Ki lakik ebben a házban?”', options: ['Who is live in this house?', 'Who lives in this house?', 'Who live in this house?', 'Who do live in this house?'], answer: 1, explain: 'A who itt az alany, ezért nem kell does, és az ige -s-t kap: Who lives…?' },
     { q: 'Melyik a helyes rövid válasz? „Can you swim?” – „No, …”', options: ['I don’t.', 'I can’t.', 'I’m not.', 'I didn’t.'], answer: 1, explain: 'A rövid válaszban a kérdés segédigéjét ismételjük: can – No, I can’t.' },
     { q: 'Melyik mondat helyes?', options: ['I didn’t see nobody.', 'I didn’t see anybody.', 'I not saw anybody.', 'I don’t saw nobody.'], answer: 1, explain: 'Az angolban nincs kettős tagadás: didn’t + anybody (vagy I saw nobody).' },
     { q: 'Egészítsd ki: „___ bag is this? – It’s Kate’s.”', options: ['Who', 'Who’s', 'Whose', 'Which'], answer: 2, explain: 'A whose = kié. A who’s = who is (ki az), kiejtésre ugyanaz, de jelentésre más.' },

@@ -103,7 +103,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hogyan hívjuk magyarul azt a hangot, amely angolul „B”?', options: ['B', 'H', 'Hesz', 'Bisz'], answer: 1, explain: 'A magyar hangsor C D E F G A H. A magyar B a H-nál fél hanggal mélyebb hang (angolul B flat).' },
-        { q: 'Mi lesz a Cisz hang neve, ha a C-t kereszttel emeljük?', options: ['Cesz', 'Desz', 'Cisz', 'Ciz'], answer: 2, explain: 'A kereszt -isz végződést ad: C → Cisz. (Ugyanaz a billentyű a Desz is, de ezt a D leszállításával kapjuk.)' },
+        { q: 'Mi lesz a C hang neve, ha kereszttel emeljük?', options: ['Cesz', 'Desz', 'Cisz', 'Ciz'], answer: 2, explain: 'A kereszt -isz végződést ad: C → Cisz. (Ugyanaz a billentyű a Desz is, de ezt a D leszállításával kapjuk.)' },
         { q: 'Hány negyed fér egy 3/4-es ütembe?', options: ['3', '4', '2', '6'], answer: 0, explain: 'A felső szám az egységek száma, az alsó (4) azt jelenti, hogy az egység a negyed.' },
         { q: 'Hány negyednyi ideig tart egy egész hang?', options: ['1', '2', '3', '4'], answer: 3, explain: 'Egész = 2 fél = 4 negyed = 8 nyolcad.' }
       ]

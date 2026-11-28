@@ -64,7 +64,7 @@ STUDIE.addSubject({
         { q: 'Milyen kötés alakul ki a nátrium és a klór között a konyhasóban?', options: ['Apoláris kovalens', 'Fémes', 'Ionos', 'Hidrogénkötés'], answer: 2, explain: 'Fém és nemfém, nagy EN-különbséggel (2,1): a Na elektront ad a Cl-nak, Na⁺ és Cl⁻ ionok jönnek létre.' },
         { q: 'Melyik molekula apoláris, pedig poláris kötései vannak?', options: ['H₂O', 'CO₂', 'NH₃', 'HCl'], answer: 1, explain: 'A CO₂ lineáris, a két C=O kötés polaritása kioltja egymást.' },
         { q: 'Miért vezetik a fémek az elektromos áramot?', options: ['Mert szabadon mozgó elektronjaik vannak', 'Mert ionrácsuk van', 'Mert molekulákból állnak', 'Mert nagy az elektronegativitásuk'], answer: 0, explain: 'A fémes kötésben a külső elektronok delokalizáltak, szabadon elmozdulhatnak.' },
-        { q: 'Milyen alakú a vízmolekula?', options: ['Lineáris', 'Tetraéderes', 'Síkháromszög', 'V alakú'], answer: 3, explain: 'Az oxigén két nemkötő elektronpárja „összenyomja” a kötésszöget kb. 104,5°-ra.' }
+        { q: 'Milyen a vízmolekula alakja (az atomok térbeli elhelyezkedése)?', options: ['Lineáris', 'Tetraéderes', 'Síkháromszög', 'V alakú'], answer: 3, explain: 'Az oxigén két nemkötő elektronpárja „összenyomja” a kötésszöget kb. 104,5°-ra.' }
       ]
     },
     {
@@ -152,7 +152,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Brønsted szerint mi a sav?', options: ['Protonfelvevő anyag', 'Protonleadó anyag', 'Elektronleadó anyag', 'Bármely savanyú ízű anyag'], answer: 1, explain: 'A sav protont (H⁺) ad le, a bázis protont vesz fel.' },
         { q: 'Mennyi a pH-ja a 0,001 mol/dm³-es sósavnak?', options: ['3', '1', '0,001', '11'], answer: 0, explain: '[H₃O⁺] = 10⁻³ mol/dm³, tehát pH = −lg 10⁻³ = 3.' },
-        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Színtelen', 'Piros', 'Lila (rózsaszín)', 'Kék'], answer: 2, explain: 'A fenolftalein savas és semleges közegben színtelen, lúgos közegben lila.' },
+        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Színtelen', 'Sárga', 'Lila (rózsaszín)', 'Kék'], answer: 2, explain: 'A fenolftalein savas és semleges közegben színtelen, lúgos közegben lila.' },
         { q: 'Hogyan hígítunk tömény kénsavat?', options: ['A vizet öntjük a savba', 'Egyszerre öntjük össze', 'Felforraljuk előtte', 'A savat öntjük lassan a vízbe'], answer: 3, explain: 'Így a felszabaduló hőt a sok víz elnyeli, és nem fröccsen ki a sav.' }
       ]
     },

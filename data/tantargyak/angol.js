@@ -277,7 +277,7 @@ STUDIE.addSubject({
         { q: 'Melyik kérdés helyes?', options: ['Where you live?', 'Where do you live?', 'Where does you live?', 'Where you do live?'], answer: 1, explain: 'Present Simple kérdés: kérdőszó + do + alany + alapalak: Where do you live?' },
         { q: 'Melyik kérdőszóval kérdezzük, hogy „kié”?', options: ['Who', 'Which', 'Whose', 'What'], answer: 2, explain: 'Whose = kié? Például: Whose phone is this?' },
         { q: 'Melyik a helyes fordítás: „Nem csináltam semmit.”?', options: ['I didn’t do nothing.', 'I didn’t do anything.', 'I don’t did anything.', 'I not did anything.'], answer: 1, explain: 'Az angolban nincs kettős tagadás: didn’t + anything.' },
-        { q: 'Egészítsd ki: „Who ___ the cake? – Tom did.”', options: ['did eat', 'ate', 'does eat', 'eaten'], answer: 1, explain: 'A who itt az alany (ki ette meg?), ezért nem kell did: Who ate the cake?' }
+        { q: 'Egészítsd ki: „Who ___ the cake? – Tom did.”', options: ['did ate', 'ate', 'does eat', 'eaten'], answer: 1, explain: 'A who itt az alany (ki ette meg?), ezért nem kell did: Who ate the cake?' }
       ]
     },
     /* ------------------------------------------------------------------ */

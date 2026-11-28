@@ -75,7 +75,7 @@ STUDIE.addQuestions('hegesztes', {
     { q: 'Milyen jelleggörbéjű gép kell a MIG/MAG hegesztéshez?', options: ['Állandó feszültségű (lapos jelleggörbéjű)', 'Állandó áramú (eső jelleggörbéjű)', 'Bármilyen', 'Csak váltakozó áramú'], answer: 0,
       explain: 'MIG/MAG-nál a feszültséget állítod, és az ív önszabályozó: az áramot a huzalelőtolás határozza meg.' },
     { q: 'Kb. mekkora áramot állítasz be egy 3,2 mm-es rutilos elektródához?', options: ['30–40 A', '250–300 A', '10–20 A', '100–140 A'], answer: 3,
-      explain: 'Kb. 30–40 A milliméterenként: 3,2 · 30–40 ≈ 100–130 A. A pontos tartomány a dobozon van.' },
+      explain: 'Kb. 30–40 A milliméterenként: 3,2 · (30–40) ≈ 96–128 A, a gyakorlatban kb. 100–140 A. A pontos tartomány a dobozon van.' },
     { q: 'Mi a túl kicsi hegesztőáram tipikus jele?', options: ['Erős fröcskölés és alámetszés', 'Az elektróda leragad, és nincs beolvadás', 'Átég a lemez', 'Izzik az elektróda vége'], answer: 1,
       explain: 'Kis áramnál nincs elég hő: az ív nehezen gyullad, a varrat „ráül” a lemezre.' },
     { q: 'Kb. mekkora legyen az ívhossz bevont elektródánál?', options: ['Kb. az elektróda magátmérője', 'Kb. 2 cm', 'Nulla, az elektróda érjen a lemezhez', 'Az elektróda hosszának fele'], answer: 0,
