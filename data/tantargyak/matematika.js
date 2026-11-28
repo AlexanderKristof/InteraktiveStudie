@@ -107,7 +107,7 @@ STUDIE.addSubject({
         { q: 'Mennyi x, ha 4x − 3 = 17?', options: ['5', '3,5', '20', '14'], answer: 0, explain: 'Adj hozzá 3-at: 4x = 20, majd ossz 4-gyel: x = 5.' },
         { q: 'Mennyi x, ha 2(x − 1) = 10?', options: ['6', '5', '4', '11'], answer: 0, explain: 'Zárójelbontás: 2x − 2 = 10, így 2x = 12, x = 6.' },
         { q: 'Hogyan fejezhető ki t a v = s / t képletből?', options: ['t = s / v', 't = v · s', 't = v / s', 't = s − v'], answer: 0, explain: 'Szorozz t-vel: v · t = s, majd ossz v-vel: t = s / v.' },
-        { q: 'Mit szabad csinálni egy egyenlet két oldalával?', options: ['Ugyanazt a műveletet mindkét oldalon', 'Csak a bal oldalt változtatni', 'Mindkettőt nullával szorozni', 'Az egyik oldalhoz hozzáadni, a másikból kivonni'], answer: 0, explain: 'A mérlegelv: ha mindkét oldallal ugyanazt teszed (nullával való osztás és szorzás nélkül), az egyenlőség megmarad.' }
+        { q: 'Mit szabad csinálni egy egyenlet két oldalával?', options: ['Ugyanazt a műveletet mindkét oldalon (a nullával való szorzás és osztás kivételével)', 'Csak a bal oldalt változtatni', 'Mindkettőt nullával szorozni', 'Az egyik oldalhoz hozzáadni, a másikból kivonni'], answer: 0, explain: 'A mérlegelv: ha mindkét oldallal ugyanazt teszed (nullával való osztás és szorzás nélkül), az egyenlőség megmarad.' }
       ]
     },
     {

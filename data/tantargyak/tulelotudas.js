@@ -490,7 +490,7 @@ STUDIE.addSubject({
         { q: 'Mit ne tegyél az Európai baleseti bejelentővel?', options: ['Ne rajzolj helyszínrajzot', 'Ne írj alá olyat, amivel nem értesz egyet', 'Ne add meg a biztosítód nevét', 'Ne tarts belőle a kocsiban'], answer: 1, explain: 'Az aláírt bejelentő a kárrendezés alapja; vitatott helyzetben inkább rendőrt hívj.' },
         { q: 'Kinek a biztosítója fizeti a károsult autójának kárát egy KGFB-ügyben?', options: ['A károsult saját KGFB-je', 'A károkozó KGFB-biztosítója', 'Az állam', 'A rendőrség'], answer: 1, explain: 'A KGFB a károkozó felelősségét biztosítja, vagyis a másik félnek okozott kárt téríti.' },
         { q: 'Hány munkanapon belül kell a károkozónak bejelentenie a kárt a saját KGFB-biztosítójának?', options: ['1', '5', '30', '90'], answer: 1, explain: 'A Gfbt. szerint 5 munkanapon belül, írásban.' },
-        { q: 'Mikor kötelező a láthatósági mellény kiszálláskor?', options: ['Csak a lakott területen belül nappal', 'Lakott területen kívül, korlátozott látási viszonyok között', 'Soha', 'Csak motorosoknak'], answer: 1, explain: 'Éjjel, ködben lakott területen kívül kötelező, de máskor is ajánlott.' }
+        { q: 'Mikor kötelező a láthatósági mellény kiszálláskor?', options: ['Csak a lakott területen belül nappal', 'Lakott területen kívül, éjszaka vagy korlátozott látási viszonyok között', 'Soha', 'Csak motorosoknak'], answer: 1, explain: 'Éjjel, ködben lakott területen kívül kötelező, de máskor is ajánlott.' }
       ]
     },
     /* ---------------------------------------------------------------- */
