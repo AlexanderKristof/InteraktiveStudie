@@ -27,13 +27,14 @@
   }
   /* Nagy Szfinx oldalról (jobbra néz), (x,y) a talp középen */
   function sphinx(x, y, s) {
-    var nem = 'M14 -34 L18 -62 C20 -72 28 -76 34 -76 C42 -76 50 -70 51 -62 L54 -34 Z';
+    var nem = 'M10 -34 L16 -64 C18 -74 28 -80 38 -78 C44 -76 46 -70 44 -64 L42 -48 L44 -34 Z';
     return G(x, y, s, 0, '<g stroke-width="' + f1(1.4 / s) + '">' +
       P('M-84 0 C-86 -14 -78 -26 -60 -28 L4 -28 C10 -28 14 -32 16 -36 L46 -36 L48 -10 L84 -10 C90 -10 90 0 84 0 Z', K.grad('l', ['#e9cf94', '#c9a466'], { x1: 0, y1: 0, x2: 0, y2: 1 }), 1.4 / s) +
       '<path d="M-60 -10 C-50 -16 -30 -16 -20 -10 M50 -10 L50 0 M70 -10 L70 0" fill="none" stroke="#8a6a3a" stroke-width="' + f1(1 / s) + '"/>' +
       P(nem, K.grad('l', ['#e2c88a', '#b8945a']), 1.4 / s) + '<path d="' + nem + '" fill="' + K.pat('hatch', '#8a6a3a', { op: 0.4, s: 0.6, r: 45 }) + '"/>' +
-      P('M32 -66 C38 -68 46 -64 46 -56 L48 -50 L45 -47 L45 -42 C42 -40 37 -40 33 -42 L32 -50 Z', K.grad('l', ['#efd6a0', '#c9a466']), 1.2 / s) +
-      '<ellipse cx="41" cy="-60" rx="2" ry="1.2" fill="#3a2a1a"/></g>');
+      P('M38 -70 C44 -70 48 -66 48 -60 L51 -54 L48 -51 L48 -44 C46 -40 40 -40 36 -42 L34 -56 Z', K.grad('l', ['#efd6a0', '#c9a466']), 1.2 / s) +
+      P('M36 -48 L42 -32 L30 -32 Z', K.grad('l', ['#e2c88a', '#b8945a']), 1 / s) +
+      '<ellipse cx="44" cy="-62" rx="2" ry="1.2" fill="#3a2a1a"/></g>');
   }
   function palm(x, y, s) {
     return G(x, y, s, 0, '<path d="M0 0 C2 -20 -2 -40 4 -60" fill="none" stroke="' + INK + '" stroke-width="' + f1(6 + 2 / s) + '"/><path d="M0 0 C2 -20 -2 -40 4 -60" fill="none" stroke="#8a6a3a" stroke-width="6" stroke-dasharray="3 2"/>' +
@@ -61,7 +62,7 @@
     pyr(40, 236, 40, 52) + pyr(140, 234, 92, 124, true) + pyr(268, 232, 112, 146) +
     '<rect x="0" y="236" width="400" height="64" fill="' + K.grad('l', ['#e9cb88', '#cfa860']) + '"/><rect x="0" y="236" width="400" height="64" fill="' + K.pat('sand', '#a8803c', { op: 0.5 }) + '"/>' +
     '<line x1="0" y1="236" x2="400" y2="236" stroke="' + INK + '" stroke-width="1.4"/>' +
-    K.shadow(120, 272, 70, 5) + sphinx(118, 270, 0.95) +
+    K.shadow(110, 276, 90, 6) + sphinx(108, 274, 1.2) +
     '<path d="M300 300 C320 280 360 276 400 272 L400 300 Z" fill="' + K.grad('l', ['#7fb8e6', '#2f6fae']) + '" stroke="' + INK + '" stroke-width="1.2"/>' +
     palm(330, 270, 0.75) + palm(366, 266, 0.9),
     'Borító: a három gízai piramis naplementében, előttük a Nagy Szfinx, jobbra pálmafák a Nílus partján');
@@ -88,8 +89,8 @@
     L(250, 250, 310, 262, 'Asszuán', 'start') +
     L(238, 284, 170, 284, 'Abu Szimbel', 'end') +
     L(246, 120, 330, 96, 'termékeny\n„fekete föld”', 'end') +
-    L(80, 220, 70, 250, 'sivatag:\n„vörös föld”', 'middle') +
-    '<g transform="translate(40 110)"><circle r="16" fill="#fffdf5" stroke="' + INK + '" stroke-width="1.2"/><polygon points="0,-13 5,2 0,-2 -5,2" fill="#c0392b"/>' + T(0, 12, 'É', { s: 11, w: 700 }) + '</g>',
+    L(70, 246, 92, 216, 'sivatag:\n„vörös föld”', 'middle') +
+    '<circle cx="30" cy="278" r="16" fill="#fffdf5" stroke="' + INK + '" stroke-width="1.2"/><polygon points="30,265 35,280 30,276 25,280" fill="#c0392b"/>' + T(30, 290, 'É', { s: 11, w: 700 }),
     'Az ókori Egyiptom térképe: a Nílus két partján keskeny zöld sáv, körülötte sivatag; Nílus-delta, Gíza, Théba, Asszuán, Abu Szimbel');
 
   /* ---------- 2. A gízai piramisok ---------- */
@@ -99,11 +100,11 @@
     '<rect x="0" y="244" width="400" height="56" fill="' + K.grad('l', ['#ecd194', '#d6b06a']) + '"/><rect x="0" y="244" width="400" height="56" fill="' + K.pat('sand', '#a8803c', { op: 0.5 }) + '"/><line x1="0" y1="244" x2="400" y2="244" stroke="' + INK + '" stroke-width="1.4"/>' +
     K.shadow(222, 280, 64, 4) + sphinx(218, 278, 0.72) +
     K.human(110, 280, 14, { c: '#e8e2d0', p: '#e8e2d0', skin: SKIN, hair: '#1d1d1d' }) +
-    L(325, 120, 350, 40, 'Kheopsz (Hufu) piramisa:\neredetileg 146 m magas', 'middle') +
+    L(325, 120, 396, 40, 'Kheopsz (Hufu) piramisa:\neredetileg 146 m magas', 'end') +
     L(196, 104, 150, 40, 'Khephrén (Hafré) piramisa:\nfent megmaradt a burkolat', 'middle') +
-    L(70, 180, 50, 120, 'Mükerinosz\n(Menkauré) piramisa', 'middle') +
+    L(70, 180, 8, 120, 'Mükerinosz\n(Menkauré) piramisa', 'start') +
     L(54, 238, 30, 196, 'királynék\npiramisai', 'middle')+
-    L(250, 240, 290, 270, 'Nagy Szfinx: 73 m hosszú', 'start') +
+    L(246, 236, 396, 286, 'Nagy Szfinx: 73 m hosszú', 'end') +
     L(110, 268, 90, 290, 'ember', 'end'),
     'A gízai piramisok: Kheopsz, Khephrén és Mükerinosz piramisa, a királynék kis piramisai és a Nagy Szfinx');
 
@@ -158,9 +159,9 @@
     L(120, 196, 96, 120, 'kőtömb: átlagosan\nkb. 2,5 tonna', 'middle') +
     L(126, 222, 60, 280, 'fa szán', 'middle') +
     L(250, 196, 236, 120, 'kötelek', 'middle') +
-    L(160, 210, 190, 286, 'vízzel locsolt homok:\nkönnyebben csúszik', 'middle') +
-    L(250, 240, 312, 286, 'rámpa', 'middle') +
-    L(360, 120, 372, 40, 'épülő piramis', 'middle'),
+    L(160, 210, 190, 262, 'vízzel locsolt homok:\nkönnyebben csúszik', 'middle') +
+    L(250, 240, 318, 272, 'rámpa', 'middle') +
+    L(360, 120, 396, 40, 'épülő piramis', 'end'),
     'Piramisépítés: munkások fa szánon húznak egy kőtömböt a rámpán, egyikük vizet önt a homokra');
 
   /* ---------- 5. A fáraó ---------- */
@@ -227,21 +228,21 @@
     P('M84 44 C84 34 116 34 116 44 L116 70 C116 84 108 92 100 92 C92 92 84 84 84 70 Z', K.grad('l', ['#ffe58a', '#d9a42a']), 1.4) +
     '<path d="M89 56 h8 M103 56 h8" stroke="#1d1d1d" stroke-width="2"/><path d="M100 60 L98 70 L102 70" fill="none" stroke="#8a6a1a"/><path d="M96 78 Q100 80 104 78" fill="none" stroke="#8a4a1a" stroke-width="1.4"/>' +
     '<ellipse cx="100" cy="132" rx="12" ry="9" fill="' + K.ball('#3fa8c8') + '" stroke="' + INK + '" stroke-width="1.3"/><path d="M88 128 C80 120 82 140 88 136 M112 128 C120 120 118 140 112 136" fill="#3fa8c8" stroke="' + INK + '"/>' +
-    jar(190, 196, 'ember') + jar(240, 196, 'pavian') + jar(290, 196, 'sakal') + jar(340, 196, 'solyom') +
-    T(190, 212, 'Imszeti', { s: 10.5, w: 700 }) + T(240, 212, 'Hápi', { s: 10.5, w: 700 }) + T(290, 212, 'Duamutef', { s: 10.5, w: 700 }) + T(340, 212, 'Kebehszenuf', { s: 10.5, w: 700 }) +
+    jar(186, 196, 'ember') + jar(238, 196, 'pavian') + jar(290, 196, 'sakal') + jar(342, 196, 'solyom') +
+    T(186, 212, 'Imszeti', { s: 10.5, w: 700 }) + T(238, 226, 'Hápi', { s: 10.5, w: 700 }) + T(290, 212, 'Duamutef', { s: 10.5, w: 700 }) + T(342, 226, 'Kebehszenuf', { s: 10.5, w: 700 }) +
     P('M240 262 C240 284 330 284 330 262 Z', K.grad('l', ['#c9864a', '#8a5a2a']), 1.5) + '<path d="M246 262 C260 246 310 246 324 262 Z" fill="#fbfbf4" stroke="' + INK + '" stroke-width="1.2"/>' +
     '<path d="M246 262 C260 246 310 246 324 262 Z" fill="' + K.pat('sand', '#b8b0a0', { op: 0.8, s: 0.6 }) + '"/>' +
     L(110, 58, 160, 30, 'aranyozott maszk', 'start') +
     L(126, 170, 166, 250, 'vászonpólyák', 'middle') +
     L(110, 132, 156, 100, 'szkarabeusz-amulett', 'start') +
     L(262, 160, 270, 78, 'kanópuszedények:\nbennük a belső szervek', 'middle') +
-    L(306, 254, 360, 236, 'nátron: só, amely\nkiszárítja a testet', 'middle'),
+    L(310, 258, 396, 290, 'nátron (szárító só)', 'end'),
     'Bepólyált múmia aranyozott maszkkal és szkarabeusz-amulettel; négy kanópuszedény ember-, pávián-, sakál- és sólyomfejű fedővel; nátronsó');
 
   /* ---------- 7. Hieroglifák ---------- */
   function glyph(kind) {
     var o = ' stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
-    if (kind === 'm') return '<path d="M-6 16 L-10 -2 C-10 -12 -4 -16 2 -14 C8 -18 12 -12 10 -6 L12 4 L16 16 Z" fill="#c9a066"' + o + '/><circle cx="0" cy="-8" r="2.2" fill="#1d1d1d"/><circle cx="7" cy="-9" r="2.2" fill="#1d1d1d"/><path d="M-2 16 l-3 4 M8 16 l3 4" fill="none"' + o + '/>';
+    if (kind === 'm') return '<path d="M-10 18 L-14 22 M-6 18 C-14 8 -14 -6 -6 -10 L8 -8 C14 -2 14 10 8 18 Z" fill="#b8864a"' + o + '/><path d="M-4 0 C0 4 4 4 8 0 M-4 8 C0 12 4 12 8 8" fill="none" stroke="#7a4a1a" stroke-width="1"/><circle cx="2" cy="-12" r="9" fill="#d8a868"' + o + '/><path d="M-6 -18 L-8 -24 L-2 -20 M10 -18 L12 -24 L6 -20" fill="#d8a868"' + o + '/><circle cx="-2" cy="-12" r="2.6" fill="#1d1d1d"/><circle cx="6" cy="-12" r="2.6" fill="#1d1d1d"/><path d="M2 -9 L2 -5" stroke="#7a4a1a" stroke-width="1.4"/><path d="M-2 18 l-2 4 M6 18 l2 4" fill="none"' + o + '/>';
     if (kind === 'n') return '<path d="M-18 2 L-14 -4 L-10 2 L-6 -4 L-2 2 L2 -4 L6 2 L10 -4 L14 2 L18 -4" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>';
     if (kind === 'r') return '<path d="M-16 0 C-10 -8 10 -8 16 0 C10 8 -10 8 -16 0 Z" fill="#d9442a"' + o + '/><path d="M-12 0 H12" stroke="#7a1a10" stroke-width="1.2"/>';
     if (kind === 't') return '<path d="M-13 8 C-13 -8 13 -8 13 8 Z" fill="#c98a3a"' + o + '/>';
@@ -265,7 +266,7 @@
     G(80, 196, 1, 0, '<path d="M-6 -16 C-12 -6 -2 0 -6 12 L6 12 C2 0 12 -6 6 -16 Z" fill="#e8e2d2" stroke="' + INK + '" stroke-width="1.6"/>') +
     grid +
     T(258, 36, 'Néhány hieroglifa és a hangja', { w: 700 }) +
-    L(94, 140, 120, 262, 'kártus: ebbe\nírták a fáraó nevét', 'middle') +
+    L(92, 222, 67, 262, 'kártus: ebbe\nírták a fáraó nevét', 'middle') +
     L(80, 78, 124, 50, 'Ré (Nap)', 'start') +
     T(258, 290, 'Bagoly = M, víz = N, száj = R, kenyér = T …', { s: 11.5 }),
     'Kártus II. Ramszesz nevével, és nyolc hieroglifa a hangjával: bagoly M, víz N, száj R, kenyér T, nád I, láb B, vipera F, kéz D');
@@ -313,7 +314,7 @@
   [[LAPIS, 0], [GOLD, 12], ['#c0392b', 22], ['#3fa8a0', 32], [GOLD, 42], [LAPIS, 52]].forEach(function (b) {
     collarM += '<path d="M' + (110 + b[1] * 0.3) + ' ' + (292) + ' C' + (120 + b[1] * 0.4) + ' ' + (236 + b[1]) + ' ' + (160) + ' ' + (210 + b[1]) + ' 200 ' + (210 + b[1]) + ' C240 ' + (210 + b[1]) + ' ' + (280 - b[1] * 0.4) + ' ' + (236 + b[1]) + ' ' + (290 - b[1] * 0.3) + ' 292" fill="none" stroke="' + b[0] + '" stroke-width="9"/>';
   });
-  var p9 = K.svg(K.sky('#2f3550', '#5a5a6a') +
+  var p9 = K.svg(K.sky('#e9dcc0', '#c9b088') +
     '<rect x="0" y="0" width="400" height="300" fill="' + K.grad('r', [[0, '#fff3c0', 0.5], [1, '#fff3c0', 0]], { cx: 0.5, cy: 0.4, r: 0.55 }) + '"/>' +
     collarM + '<path d="M106 292 C114 220 160 196 200 196 C240 196 286 220 294 292" fill="none" stroke="' + INK + '" stroke-width="1.6"/>' +
     P('M140 120 L120 270 L162 270 L160 130 Z', GOLD, 1.6) + lap +
@@ -336,15 +337,15 @@
     L(150, 90, 70, 60, 'nemesz-fejkendő:\nkék üveg és arany', 'middle') +
     L(190, 66, 120, 20, 'keselyű', 'middle') +
     L(212, 60, 280, 20, 'kobra', 'middle') +
-    L(184, 116, 80, 140, 'kifestett szem', 'end') +
+    L(180, 116, 112, 150, 'kifestett szem', 'end') +
     L(208, 224, 320, 190, 'műszakáll', 'start') +
-    L(268, 260, 330, 236, 'széles gallér\nfélkövekkel', 'start') +
+    L(268, 262, 396, 246, 'széles gallér\nfélkövekkel', 'end') +
     L(226, 150, 330, 120, 'arany arc', 'start'),
     'Tutanhamon arany halotti maszkja szemből: nemesz-fejkendő, keselyű és kobra a homlokon, kifestett szem, műszakáll, széles gallér');
 
   /* ---------- 10. Saduf ---------- */
   var p10 = K.svg(K.sky('#cfe7f7', '#fbf2dc') +
-    K.sun(340, 44, 18) +
+    K.sun(40, 40, 16) +
     P('M0 240 C40 236 80 244 120 238 L120 300 L0 300 Z', K.grad('l', ['#6fb0e6', '#2f6fae']), 1.4) +
     '<path d="M10 254 q8 -4 16 0 t16 0 M60 268 q8 -4 16 0 t16 0" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>' +
     P('M120 238 C130 230 140 226 160 226 L400 226 L400 300 L120 300 Z', K.grad('l', ['#7a6a4a', '#5a4a30']), 1.6) +
@@ -359,7 +360,7 @@
     '<path d="M86 178 L86 232" stroke="#7a5a2a" stroke-width="2"/>' +
     P('M76 232 L96 232 L92 250 L80 250 Z', K.grad('l', ['#c98a4a', '#8a5a2a']), 1.4) +
     worker(130, 238, 0.85, -1, { arms: '<path d="M20 -74 L44 -88" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round"/><path d="M20 -74 L44 -88" stroke="' + SKIN + '" stroke-width="5" stroke-linecap="round"/>' }) +
-    L(296, 80, 330, 110, 'ellensúly\n(kő vagy agyag)', 'start') +
+    L(292, 74, 316, 20, 'ellensúly (kő vagy agyag)', 'middle') +
     L(160, 146, 150, 70, 'hosszú emelőrúd', 'middle') +
     L(222, 114, 240, 40, 'forgópont', 'middle') +
     L(240, 180, 290, 150, 'tartóoszlopok', 'start') +
@@ -395,7 +396,7 @@
       '<circle cx="20" cy="-156" r="4" fill="none" stroke="' + GOLD + '" stroke-width="2.4"/>' +
       '<path d="M-20 0 V-40 M20 0 V-40" stroke="#1d1a18" stroke-width="1.4"/>') +
     L(220, 114, 290, 90, 'arany fülbevaló', 'start') +
-    L(204, 176, 290, 170, 'szkarabeusz-medál', 'start') +
+    L(204, 176, 290, 170, 'nyakék', 'start') +
     T(200, 296, 'Básztet istennő szent állata', { s: 11.5, w: 700 }),
     'Ülő, bronz macskaszobor arany fülbevalóval és nyakéket');
 
