@@ -119,6 +119,8 @@
       ['penzterv', '💼', 'Pénzügyi terv és háztartás', 'Költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem és szigetelés – kalkulátorok'],
       ['szulo', '👪', 'Szülői felület', 'Mit gyakorolt a gyerek, célok, heti jelentés – minden az eszközön marad'],
       ['kritikus', '🔍', 'Kritikus gondolkodás', 'Álhír-felismerő, érvelési hibák, félrevezető grafikonok, reklámtrükkök'],
+      ['zene', '🎵', 'Zene', 'Zongora, ritmus, hallásfejlesztés, kottaolvasás és hangszerek'],
+      ['rajz', '🎨', 'Rajz', 'Rajztechnikák lépésenként, mellette rajzvászon mentéssel'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {

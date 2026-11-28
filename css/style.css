@@ -3939,3 +3939,4 @@ body[data-page="gepeles"] kbd { font-family: var(--mono); font-size: .9em; borde
   .gir-rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gir-box { padding: 12px; }
 }
+@media (max-width: 640px) { .gir-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .gir-lesson { padding: 12px; } }
