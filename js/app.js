@@ -134,6 +134,7 @@
       ['jegyzetkartya', '🪄', 'Jegyzetből kártya', 'A jegyzeteidből automatikus tanulókártyák és kérdések'],
       ['naptar', '🗓️', 'Jeles napok naptára', 'Ünnepek, évfordulók, világnapok – ismertető és mini-kvíz'],
       ['terkep', '🗺️', 'Térképjáték', 'Országok, fővárosok, megyék, folyók – bökj a térképre!'],
+      ['irodalom', '📕', 'Irodalmi kalauz', 'Kötelező olvasmányok: szereplők hálója, cselekmény-idővonal, értelmezés, kvíz'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
     return W.length ? '<div class="section-title" style="margin-top:22px"><h2>🛠 Interaktív műhely</h2></div><div class="role-row">' + W.map(function (w) {

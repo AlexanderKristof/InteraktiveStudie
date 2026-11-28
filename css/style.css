@@ -4627,3 +4627,112 @@ body.kq-tv .kq-stage { min-height: calc(100vh - 32px); }
 }
 .tj-ctrl [hidden], .tj-map [hidden], .tj-ctrl[hidden] { display: none !important; }
 @media (max-width: 640px) { .tj-maps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; } .tj-maps .chip { flex: 0 0 auto; } .tj-mode .muted { font-size: .92rem; } }
+
+/* ==== irodalom (Irodalmi művek kalauza) ==== */
+.ir-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; max-width: 560px; }
+.ir-stats .card { display: flex; flex-direction: column; gap: 2px; }
+.ir-stats b { font-size: 1.6rem; color: var(--accent); }
+.ir-stats span { color: var(--fg-2); font-size: .9rem; }
+.ir-filter { align-items: center; margin-bottom: 16px; }
+.ir-search { flex: 1 1 200px; min-width: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.ir-tile .meta { color: var(--fg-2); }
+.ir-era { margin-top: 20px; }
+.ir-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.ir-erasv { width: 100%; min-width: 640px; height: auto; display: block; }
+.ir-axis { stroke: var(--line); stroke-width: 3; }
+.ir-tick { stroke: var(--muted); stroke-width: 1.5; }
+.ir-ticklab { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+.ir-estem { stroke: var(--line); stroke-width: 1.5; }
+.ir-elab { fill: var(--fg); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.ir-edot circle { stroke: var(--surface); stroke-width: 2; transition: r .15s; }
+.ir-edot:hover circle, .ir-edot:focus circle { r: 10; }
+.ir-edot:hover .ir-elab, .ir-edot:focus .ir-elab { fill: var(--accent); }
+.ir-note { margin-top: 20px; }
+.ir-head { display: flex; gap: 16px; align-items: center; margin: 8px 0 4px; }
+.ir-head h1 { margin: 0; }
+.ir-hico { flex: none; font-size: 2.2rem; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--tile, var(--accent)) 18%, transparent); }
+.ir-meta { margin: 4px 0; color: var(--fg-2); }
+.ir-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.ir-b-ved { background: var(--warn-soft); color: var(--fg); }
+.ir-b-kk { background: var(--ok-soft); color: var(--fg); }
+.ir-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.ir-jump { margin: 8px 0 16px; }
+.ir-sec, .ir-ch { scroll-margin-top: 130px; }
+.ir-sec { margin: 16px 0; }
+.ir-sec h2 { margin-top: 0; }
+.ir-sec h3 { margin: 16px 0 8px; }
+.ir-warn { background: var(--warn-soft); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
+.ir-chapters { display: grid; gap: 8px; }
+.ir-ch { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ir-ch > summary { cursor: pointer; padding: 10px 14px; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.ir-ch > summary::-webkit-details-marker { display: none; }
+.ir-ch > summary::before { content: '▸'; color: var(--accent); transition: transform .15s; }
+.ir-ch[open] > summary::before { transform: rotate(90deg); }
+.ir-chn { font-weight: 700; }
+.ir-cht { color: var(--fg-2); }
+.ir-chb { padding: 0 14px 10px 32px; }
+.ir-chb p { margin: 6px 0; }
+.ir-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.ir-legend .chip { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; }
+.ir-legend .chip.on { background: var(--surface-2); color: var(--fg); border-color: var(--fg-2); }
+.ir-legend .chip:not(.on) { opacity: .5; text-decoration: line-through; }
+.ir-graphwrap { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.ir-graph { display: block; width: 100%; min-width: 620px; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ir-e line { stroke-width: 2.5; transition: opacity .15s; }
+.ir-e.on line { stroke-width: 4.5; }
+.ir-e.dim { opacity: .15; }
+.ir-elabel { font-size: 11px; fill: var(--fg-2); text-anchor: middle; paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.ir-e.on .ir-elabel { fill: var(--fg); font-weight: 700; font-size: 12px; }
+.ir-n { cursor: pointer; transition: opacity .15s; outline: none; }
+.ir-n circle { stroke: var(--surface); stroke-width: 3; }
+.ir-n.on circle { stroke: var(--fg); stroke-width: 4; }
+.ir-n:focus-visible circle { stroke: var(--accent); stroke-width: 5; }
+.ir-n.dim { opacity: .3; }
+.ir-nico { font-size: 20px; text-anchor: middle; pointer-events: none; }
+.ir-nlab { font-size: 13px; font-weight: 650; fill: var(--fg); text-anchor: middle; paint-order: stroke; stroke: var(--surface-2); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.ir-pick { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+.ir-pick select { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; max-width: 100%; }
+.ir-pcard { border-left: 5px solid var(--pc, var(--accent)); padding: 4px 0 4px 14px; }
+.ir-pcard h3 { margin: 0 0 2px; }
+.ir-pcard h4 { margin: 12px 0 6px; }
+.ir-role { color: var(--fg-2); font-style: italic; margin: 0 0 6px; }
+.ir-rels, .ir-edges ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.ir-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.ir-edges { margin-top: 14px; }
+.ir-edges summary { cursor: pointer; color: var(--accent); }
+.ir-edges ul { margin-top: 8px; }
+.ir-blur { position: relative; cursor: pointer; border-radius: 8px; }
+.ir-blur:not(.open) .ir-blurin { filter: blur(6px); user-select: none; pointer-events: none; }
+.ir-blurlab { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 650; font-size: .9rem; color: var(--fg); background: color-mix(in srgb, var(--surface) 35%, transparent); border-radius: 8px; text-align: center; padding: 4px; }
+.ir-blur.open { cursor: default; }
+.ir-blur.open .ir-blurlab { display: none; }
+.ir-tl { list-style: none; display: flex; gap: 0; padding: 8px 4px 4px; margin: 0; position: relative; min-width: min-content; }
+.ir-tl li { flex: 0 0 auto; position: relative; }
+.ir-tl li::before { content: ''; position: absolute; top: 25px; left: 0; right: 0; height: 3px; background: var(--line); }
+.ir-tl li:first-child::before { left: 50%; } .ir-tl li:last-child::before { right: 50%; }
+.ir-tlp { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 108px; padding: 4px; border: 0; background: none; cursor: pointer; color: var(--fg); font: inherit; text-align: center; border-radius: 10px; }
+.ir-tlp:hover .ir-tln { border-color: var(--accent); }
+.ir-tln { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); font-weight: 800; flex: none; }
+.ir-tlp.on .ir-tln { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ir-tlt { font-size: .82rem; line-height: 1.25; }
+.ir-tlp small { color: var(--muted); font-size: .72rem; }
+.ir-tlp.on .ir-tlt { font-weight: 700; color: var(--accent); }
+.ir-tlcard { margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--surface-2); }
+.ir-tlhead { display: flex; gap: 12px; align-items: center; }
+.ir-tlhead h3 { margin: 0; }
+.ir-tlcard .ir-tln { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ir-tlcard .row { justify-content: space-between; margin-top: 8px; }
+.ir-places, .ir-motifs { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.ir-place, .ir-motif { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ir-place p, .ir-motif p { margin: 4px 0 0; color: var(--fg-2); font-size: .95rem; }
+.ir-themes li, .ir-facts li { margin: 6px 0; }
+.ir-quiz { margin-top: 8px; }
+@media (max-width: 640px) {
+  .ir-head { gap: 10px; }
+  .ir-hico { width: 48px; height: 48px; font-size: 1.6rem; border-radius: 12px; }
+  .ir-head h1 { font-size: 1.5rem; }
+  .ir-tlp { width: 92px; }
+  .ir-graph { min-width: 540px; }
+  .ir-chb { padding-left: 14px; }
+  .ir-sec.card.pad { padding: 14px; }
+}
