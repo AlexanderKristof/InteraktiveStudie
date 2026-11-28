@@ -3,6 +3,15 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-28-mitudi', date: '2026-11-28', title: '✨ Új név: MiTudi – új logó, kalauz-figura, szebb képes füzetek',
+    plus: [['+1', 'új név és logó'], ['+1', 'kalauz-figura'], ['+99', 'újrarajzolt ábra a képes füzetekben'], ['+542', 'kereshető oldal a Google-nek']],
+    items: [
+      ['A Tudásműhely mostantól MiTudi néven fut (mitudi.hu) – a haladásod, mentéseid és linkjeid megmaradtak', '#/nevjegy'],
+      ['Új logó, ikonok és egy barátságos gepárd kalauz, aki a kezdőlapon, a gyerekeknek szóló részekben és az üres oldalakon segít', '#/'],
+      ['A 8 képes füzet mind a 99 ábrája újrarajzolva: árnyékolás, textúrák, pontos arányok', '#/fuzetek'],
+      ['Minden tantárgy, lecke, modell és kurzus megtalálható a Google-ben is', '']
+    ] });
+
   N({ id: '2026-11-28-hullam2', date: '2026-11-28', title: '🗺️ Térképjáték, 📕 irodalom, 🧫 biológia, 🚗 KRESZ, 🎉 kvízest és még sok más',
     plus: [['+10', 'új oldal'], ['+1', 'online játékmód (Dühöngő, 6 játékfajta)'], ['+214', 'saját KRESZ-kérdés'], ['+150', 'szakmai helyzetfeladat'], ['+12', 'kötelező olvasmány kalauza'], ['+8', 'biológiai szimuláció'], ['+8', 'többhetes projekt'], ['+54', 'jeles nap'], ['+23', 'kérdésjavítás']],
     items: [
