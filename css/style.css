@@ -3790,7 +3790,7 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
 .ag-pad4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ag-pad6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .ag-pad10 { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 8px; max-width: 360px; }
-.ag-num { font-size: 1.35rem; font-weight: 700; min-height: 50px; padding: 4px; }
+.ag-num { justify-content: center; text-align: center; display: flex; align-items: center; font-size: 1.35rem; font-weight: 700; min-height: 50px; padding: 4px; }
 .ag-num.used { opacity: .35; }
 .ag-tools .btn.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 /* memória */
@@ -3829,7 +3829,8 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
 .ag-clues { margin: 6px 0 10px; padding-left: 1.6em; display: grid; gap: 4px; }
 .ag-clues label { cursor: pointer; }
 .ag-clues input:checked + * , .ag-clues label:has(input:checked) { color: var(--muted); text-decoration: line-through; }
-.ag-logtab { display: grid; gap: 6px; align-items: center; overflow-x: auto; }
+.ag-logtab { display: grid; gap: 6px; align-items: center; grid-template-columns: var(--dcols); }
+.ag-logtab > * { grid-row: var(--r); grid-column: var(--c); }
 .ag-hh { text-align: center; }
 .ag-house { width: 100%; max-width: 70px; }
 .ag-ah { font-weight: 600; font-size: .92rem; }
@@ -3847,10 +3848,12 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
   .ag-mem12 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ag-card2 { aspect-ratio: 1; }
   .ag-sudside { max-width: none; }
-  .ag-logtab { grid-template-columns: 1fr !important; }
-  .ag-logtab > div:first-child { display: none; }
-  .ag-hh { display: none; }
-  .ag-sel { font-size: 1rem; }
+  .ag-logtab { grid-template-columns: var(--mcols); gap: 4px; }
+  .ag-logtab > * { grid-row: var(--mr); grid-column: var(--mc); }
+  .ag-ah { font-size: .72rem; text-align: center; line-height: 1.1; }
+  .ag-ah span { display: block; }
+  .ag-house { max-width: 42px; }
+  .ag-sel { font-size: .85rem; padding: 8px 2px; }
   .ag-dailycard { align-items: flex-start; }
 }
 
