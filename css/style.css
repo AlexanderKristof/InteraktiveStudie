@@ -3940,3 +3940,101 @@ body[data-page="gepeles"] kbd { font-family: var(--mono); font-size: .9em; borde
   .gir-box { padding: 12px; }
 }
 @media (max-width: 640px) { .gir-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .gir-lesson { padding: 12px; } }
+
+/* ==== Digitális készségek (dg-) ==== */
+.dg-tab, .dg-mail, .dg-pw, .dg-ph { font-size: 1.02rem; }
+.dg-tasks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.dg-tasks .chip { font-size: .95rem; padding: 7px 13px; min-height: 38px; }
+.dg-tasks .chip.dg-done:not(.on) { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+.dg-task { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.dg-task p { margin: 6px 0; } .dg-task ol, .dg-task ul { margin: 6px 0; padding-left: 22px; }
+.dg-tt { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.dg-hint { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; }
+.dg-bar { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); margin-bottom: 8px; }
+.dg-name { min-width: 54px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: var(--surface-2); border-right: 1px solid var(--line); padding: 0 8px; font-family: var(--mono); }
+.dg-fx { display: flex; align-items: center; padding: 0 8px; color: var(--muted); font-style: italic; border-right: 1px solid var(--line); }
+.dg-fxin { flex: 1 1 auto; min-width: 0; border: 0; padding: 10px; font: inherit; font-family: var(--mono); font-size: 1.02rem; background: transparent; color: var(--fg); }
+.dg-fxin:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dg-tools, .dg-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+.dg-tools .btn.sm { padding: 7px 11px; font-size: .9rem; }
+.dg-score { margin-left: auto; color: var(--fg-2); font-size: .95rem; }
+.dg-gridwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; max-width: 100%; }
+.dg-grid { border-collapse: collapse; min-width: 100%; font-size: 1rem; }
+.dg-grid th { background: var(--surface-2); color: var(--fg-2); font-weight: 600; padding: 4px 6px; border: 1px solid var(--line); font-size: .85rem; text-align: center; position: sticky; top: 0; }
+.dg-grid tbody th { position: sticky; left: 0; z-index: 1; min-width: 34px; }
+.dg-grid td { border: 1px solid var(--line); padding: 0; min-width: 96px; background: var(--surface); position: relative; }
+.dg-grid td input { width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--fg); font: inherit; padding: 9px 8px; min-height: 40px; }
+.dg-grid td input:focus { outline: none; font-family: var(--mono); }
+.dg-grid td.dg-num input { text-align: right; }
+.dg-grid td.dg-head input { font-weight: 700; }
+.dg-grid td.dg-f { background: var(--accent-soft); }
+.dg-grid td.dg-target { box-shadow: inset 0 0 0 2px var(--warn); }
+.dg-grid td.dg-sel { box-shadow: inset 0 0 0 3px var(--accent); }
+.dg-grid td.dg-err input { color: var(--bad); font-weight: 700; }
+.dg-grid td.dg-good { background: var(--ok-soft); box-shadow: inset 0 0 0 2px var(--ok); }
+.dg-grid td.dg-bad { background: var(--bad-soft); box-shadow: inset 0 0 0 2px var(--bad); }
+.dg-grid td.dg-sel.dg-good, .dg-grid td.dg-sel.dg-bad { box-shadow: inset 0 0 0 3px var(--accent); }
+.dg-chart { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.dg-bars { display: grid; gap: 6px; }
+.dg-barrow { display: grid; grid-template-columns: minmax(60px, 120px) minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: .92rem; }
+.dg-bl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg-2); }
+.dg-bt { height: 18px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.dg-bt i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+.dg-fb { margin-top: 8px; }
+.dg-ok { color: var(--ok); font-weight: 700; font-size: 1.08rem; }
+.dg-no, .dg-warn { color: var(--bad); font-weight: 600; }
+.dg-checks { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 5px; }
+.dg-checks li { padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); }
+.dg-checks li.ok { background: var(--ok-soft); border-color: var(--ok); }
+.dg-checks li.no { background: var(--bad-soft); border-color: var(--bad); }
+/* e-mail */
+.dg-mform { display: grid; gap: 8px; padding: 12px; }
+.dg-mform label { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px; align-items: center; }
+.dg-mform label > span { color: var(--fg-2); font-weight: 600; font-size: .95rem; }
+.dg-mform input, .dg-mform textarea { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.dg-mform label.dg-body { align-items: start; }
+.dg-mform textarea { resize: vertical; min-height: 180px; line-height: 1.45; }
+.dg-att { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dg-files { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+.dg-files p { flex-basis: 100%; margin: 0; }
+.dg-x { border: 0; background: none; color: var(--bad); cursor: pointer; font: inherit; padding: 0 2px; }
+.dg-preview, .dg-mailv { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.dg-preview small, .dg-mailv small { color: var(--muted); display: inline-block; min-width: 70px; }
+.dg-preview pre, .dg-mailv pre { white-space: pre-wrap; font: inherit; margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+/* jelszó */
+.dg-pwf { display: grid; gap: 5px; margin: 8px 0; } .dg-pwf > span:first-child { color: var(--fg-2); font-weight: 600; font-size: .95rem; }
+.dg-pwrow { display: flex; gap: 6px; } .dg-pwrow input { flex: 1 1 auto; min-width: 0; }
+.dg-pwf input { padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 1.08rem; box-sizing: border-box; width: 100%; }
+.dg-pwrow .btn { white-space: nowrap; }
+.dg-meter { height: 14px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin: 10px 0 6px; }
+.dg-meter i { display: block; height: 100%; width: 0; transition: width .25s, background .25s; }
+.dg-verdict { font-size: 1.05rem; margin: 4px 0; }
+.dg-small { font-size: .88rem; } .dg-gen code { overflow-wrap: anywhere; }
+/* adathalász */
+.dg-prog { color: var(--fg-2); margin: 0 0 6px; }
+.dg-note { background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; }
+.dg-phone { max-width: 420px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 22px; padding: 14px; }
+.dg-phead { font-size: .9rem; color: var(--fg-2); margin-bottom: 8px; overflow-wrap: anywhere; }
+.dg-bubble { background: var(--surface); border: 1px solid var(--line); border-radius: 16px 16px 16px 4px; padding: 10px 12px; overflow-wrap: anywhere; line-height: 1.45; }
+.dg-choice { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.dg-choice .btn { flex: 1 1 200px; min-height: 52px; font-size: 1.05rem; font-weight: 600; }
+.dg-choice .btn.dg-picked { outline: 3px solid var(--accent); }
+.dg-bfake { border-color: var(--bad); } .dg-breal { border-color: var(--ok); }
+.dg-end { text-align: center; padding: 10px 0; } .dg-big { font-size: 2rem; font-weight: 800; margin: 6px 0; }
+/* saját oldal */
+.dg-ptop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.dg-ptop h1 { margin: 0; }
+.dg-ptabs { margin: 6px 0 4px; } .dg-ptabs button { padding: 10px 16px; font-size: 1rem; }
+.dg-page.dg-bigtext { font-size: 1.2rem; }
+.dg-page.dg-bigtext .widget, .dg-page.dg-bigtext .dg-tab, .dg-page.dg-bigtext .dg-mail, .dg-page.dg-bigtext .dg-pw, .dg-page.dg-bigtext .dg-ph { font-size: 1.18rem; }
+.dg-page.dg-bigtext .btn, .dg-page.dg-bigtext .chip, .dg-page.dg-bigtext .dg-ptabs button, .dg-page.dg-bigtext .w-help { font-size: 1.08rem; }
+.dg-page.dg-bigtext .dg-grid, .dg-page.dg-bigtext .dg-fxin { font-size: 1.15rem; }
+@media (max-width: 640px) {
+  .dg-mform label { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .dg-grid td { min-width: 84px; }
+  .dg-score { margin-left: 0; flex-basis: 100%; }
+  .dg-tools .btn.sm { flex: 1 1 45%; }
+  .dg-ptabs { display: flex; width: 100%; } .dg-ptabs button { flex: 1 1 45%; padding: 9px 6px; }
+  .dg-barrow { grid-template-columns: minmax(50px, 90px) minmax(0, 1fr) auto; }
+  .dg-actions .btn { flex: 1 1 auto; }
+}
