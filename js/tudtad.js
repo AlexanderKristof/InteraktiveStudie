@@ -1,4 +1,4 @@
-/* Tudásműhely – „💡 Tudtad?” érdekes tények.
+/* MiTudi – „💡 Tudtad?” érdekes tények.
  * Adat: STUDIE.addFacts([{ id, cat, q: 'A meglepő állítás', why: 'Magyarázat (jelölőnyelv)',
  *        links: ['modell:sziv', 'modell:sziv#billentyuk', 'lecke:biologia/keringes-legzes', 'tantargy:fizika', 'szakszo:anatomia/ekg'] }])
  * Megjelenik: saját oldalon (#/tudtad), a felfedező alkatrészeinél külön fülön, a leckék alján és a kezdőlapon („A nap ténye”). */

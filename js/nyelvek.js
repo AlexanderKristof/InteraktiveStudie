@@ -1,4 +1,4 @@
-/* Tudásműhely – 🗣️ Nyelvtanulás: játékos, rövid gyakorlókörök (ösvény, XP, napi cél, sorozat).
+/* MiTudi – 🗣️ Nyelvtanulás: játékos, rövid gyakorlókörök (ösvény, XP, napi cél, sorozat).
  * Adat: STUDIE.addLangCourse({
  *   id: 'nemet', title: 'Német', flag: '🇩🇪', tts: 'de-DE', noSpaces: false, script: false,
  *   intro: 'rövid bemutató',

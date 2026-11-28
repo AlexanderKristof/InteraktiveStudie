@@ -1,4 +1,4 @@
-/* Tudásműhely – 🧮 Számolás játszva (Kicsiknek, 6–10 év).
+/* MiTudi – 🧮 Számolás játszva (Kicsiknek, 6–10 év).
  * Útvonalak: #/szamolas (választó)  ·  #/szamolas/szorzo | fejszamolas | ora | penz | tortek
  * Közös játékmotor: kör (10 kérdés vagy 60 másodperc), első próbára 100 pont + gyorsasági bónusz,
  * második próbára 50 pont, jutalom-animáció, csillagok, legjobb eredmények az S.store-ban
@@ -147,7 +147,7 @@
           label: '🧮 Számolás játszva – ' + cfg.label, href: '#/szamolas/' + cfg.game });
       }
       var msg = stars === 3 ? 'Fantasztikus voltál!' : stars === 2 ? 'Nagyon ügyes!' : stars === 1 ? 'Szép munka! Gyakorolj még, és több csillagod lesz!' : 'Jó kezdés! Próbáld újra, minden körrel ügyesebb leszel!';
-      stage.innerHTML = '<div class="kk-end"><div class="kk-bigstars">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= stars ? 'on' : '') + '" style="animation-delay:' + (k * 220) + 'ms">★</span>'; }).join('') + '</div>' +
+      stage.innerHTML = '<div class="kk-end">' + (stars === 3 && S.kabala ? '<div class="mt-kabala-c">' + S.kabala('unnepel', 88) + '</div>' : '') + '<div class="kk-bigstars">' + [1, 2, 3].map(function (k) { return '<span class="' + (k <= stars ? 'on' : '') + '" style="animation-delay:' + (k * 220) + 'ms">★</span>'; }).join('') + '</div>' +
         '<h2>' + msg + '</h2>' +
         '<p class="kk-endpts"><b>' + fmt(st.score) + '</b> pont</p>' +
         '<p class="muted">' + st.c + ' jó válasz elsőre' + (cfg.time ? ' ' + cfg.time + ' másodperc alatt' : ' / ' + cfg.n) + ' · ' + Math.round(ms / 1000) + ' mp' + '</p>' +
@@ -701,7 +701,7 @@
     var b = bestAll(), stars = +S.store.get('szamolas.csillag', 0) || 0, uni = S.level === 'egyetem';
     function gb(id) { var m = 0, st = 0; Object.keys(b).forEach(function (k) { if (k.indexOf(id === 'fejszamolas' ? 'fej-' : id === 'tortek' ? 'tort-' : id + '-') === 0) { if (b[k].s > m) m = b[k].s; st = Math.max(st, b[k].st || 0); } }); return m ? '🏆 ' + fmt(m) + ' pont ' + new Array(st + 1).join('⭐') : 'Még nem játszottad'; }
     main.innerHTML = crumbs('Számolás játszva') +
-      '<div class="kk-page"><section class="kk-hero"><h1>🧮 Számolás játszva</h1><p class="lead">Szorzótábla, fejszámolás, óra, pénz és pizzatörtek – játékosan, 6–10 éveseknek. Minden jó válasz pontot és csillagot ér!</p>' +
+      '<div class="kk-page"><section class="kk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('koszon', 104) + '</span>' : '') + '<h1>🧮 Számolás játszva</h1><p class="lead">Szorzótábla, fejszámolás, óra, pénz és pizzatörtek – játékosan, 6–10 éveseknek. Minden jó válasz pontot és csillagot ér!</p>' +
       '<div class="kk-jar"><span class="kk-jar-ico">🫙</span><span><b>' + fmt(stars) + ' ⭐</b><small>csillag a befőttesüvegben</small></span></div>' +
       (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="kk-auto"' + (autoRead() ? ' checked' : '') + '> 🔊 Olvassa fel a kérdéseket magától</label>' : '') + '</section>' +
       '<div class="kk-games">' + GAMES.map(function (g) {

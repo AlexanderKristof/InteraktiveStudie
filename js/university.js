@@ -1,4 +1,4 @@
-/* Tudásműhely – Egyetem: szakszótár, képlet-boncoló, fogalomtérkép, tanulókártyák.
+/* MiTudi – Egyetem: szakszótár, képlet-boncoló, fogalomtérkép, tanulókártyák.
  * Adat: STUDIE.addCourse({ id, title, icon, color, level, description, topics, terms, formulas }) – lásd data/egyetem/. */
 (function () {
   'use strict';

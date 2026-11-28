@@ -1,4 +1,4 @@
-/* Tudásműhely – tanulási útvonalak: tantárgyakon átívelő, lépésenkénti tanulási tervek.
+/* MiTudi – tanulási útvonalak: tantárgyakon átívelő, lépésenkénti tanulási tervek.
  * Adat: STUDIE.addPath({ id, title, icon, color, level, description, steps: [
  *   { lecke: 'tantárgy/lecke' } | { modell: 'id' } | { szakszo: 'kurzus/fogalom' } | { teszt: 'tantárgy- vagy kurzusId' },
  *   (opcionálisan mindegyikhez: note: 'miért fontos ez a lépés') ] }) */

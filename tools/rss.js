@@ -18,7 +18,7 @@ const news = ctx.STUDIE.news;
 const cname = fs.existsSync(path.join(root, 'CNAME')) ? fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim() : '';
 const base = (cname ? 'https://' + cname : 'https://mitudi.hu') + '/';
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const brand = ((html.match(/<span class="brand-name">([^<]+)<\/span>/) || [])[1] || 'Tanulóapp').trim();
+const brand = ((html.match(/<span class="brand-name">([\s\S]*?)<\/span>\s*<\/a>/) || [])[1] || 'Tanulóapp').replace(/<[^>]+>/g, '').trim(); /* a szóvédjegyben belső <span> is lehet (Mi<span>Tudi</span>) */
 
 const x = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 const abs = href => !href ? base + '#/ujdonsagok' : /^https?:/.test(href) ? href : base + String(href).replace(/^\.?\//, '');

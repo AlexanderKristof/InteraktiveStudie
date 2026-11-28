@@ -1,4 +1,4 @@
-/* Tudásműhely – 🔐 Szabadulószoba.
+/* MiTudi – 🔐 Szabadulószoba.
  * Négy rajzolt szoba, mindegyikben 6 egymásra épülő, tananyagra épülő rejtvény (számzár, betűzár),
  * hátizsák kombinálható tárgyakkal, 3 szintű tippek, időmérő, csillagok, mentett legjobb idő.
  * Az iskolai / egyetemi szint (S.level) ugyanazokban a szobákban más (nehezebb) feladatokat ad.

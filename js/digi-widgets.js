@@ -1,4 +1,4 @@
-/* Tudásműhely – Digitális készségek: interaktív gyakorlók.
+/* MiTudi – Digitális készségek: interaktív gyakorlók.
  * Leckében:  widget: { type: 'digi-tablazat', options: { set: 'alap' | 'halado' | 'mind' } }  – mini táblázatkezelő saját képletértelmezővel + ellenőrzött feladatok
  *            widget: { type: 'digi-email' }      – e-mail-író gyakorló (címzett, másolat, titkos másolat, tárgy, melléklet, udvarias levél)
  *            widget: { type: 'digi-jelszo' }     – jelszóerősség-mérő (csak helyben számol, semmit nem küld és nem ment el)

@@ -1,4 +1,4 @@
-/* Tudásműhely – 🩺 Hibanapló és gyengepont-térkép.
+/* MiTudi – 🩺 Hibanapló és gyengepont-térkép.
  * Közös naplózás: S.logAnswer(meta, ok) – a lecke-/modell-/egyetemi kvíz (app.js renderQuiz) és a Tesztközpont
  * (teszt.js results) hívja minden megválaszolt kérdés után.
  *   meta: { key: 'tantárgy/lecke' | 'model/id' | 'course/kurzus' }  VAGY  { gid, tid },

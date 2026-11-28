@@ -1,4 +1,4 @@
-/* Tudásműhely – 🎓 Érettségi próbavizsgák.
+/* MiTudi – 🎓 Érettségi próbavizsgák.
  * Saját, érettségi-SZERŰ feladatsorok (nem a hivatalos feladatlapok másolatai) hat tárgyból:
  * matematika (közép + emelt), fizika, kémia, biológia, történelem, informatika (digitális kultúra).
  * Minden feladat automatikusan javítható: feleletválasztás, többszörös választás, szám (tűréssel,
@@ -1010,7 +1010,7 @@
     var ex = build(s, params.sor || 'k1', seed); if (!ex) return false;
     var base = '#/erettsegi/' + s.id + '/nyomtat?sor=' + ex.info.id + '&seed=' + seed;
     var html = '<div class="er-print"><header class="er-phead"><h1>' + s.icon + ' ' + esc(s.title) + ' – ' + esc(ex.info.title) + (kulcs ? ' · JAVÍTÓKULCS' : '') + '</h1>' +
-      '<p>Tudásműhely · saját, érettségi-szerű próbasor (nem hivatalos feladatlap) · változat: ' + seed + '</p>' +
+      '<p>MiTudi · saját, érettségi-szerű próbasor (nem hivatalos feladatlap) · változat: ' + seed + '</p>' +
       (kulcs ? '' : '<p class="er-lines">Név: ______________________________ &emsp; Dátum: ______________ &emsp; Időkeret: ' + ex.info.ido + ' perc &emsp; Elérhető: ' + ex.max + ' pont</p>') + '</header>';
     var last = -1;
     ex.items.forEach(function (it, i) {

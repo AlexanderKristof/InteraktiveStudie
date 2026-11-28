@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Képfelismerés és képgenerálás – Mesterséges intelligencia | MiTudi</title>
+<meta name="description" content="Hogyan „lát” egy gép, hogyan lesz zajból kép, és hol vannak a korlátok.">
+<link rel="canonical" href="https://mitudi.hu/l/mi/kepek.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MiTudi">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Képfelismerés és képgenerálás – Mesterséges intelligencia">
+<meta property="og:description" content="Hogyan „lát” egy gép, hogyan lesz zajból kép, és hol vannak a korlátok.">
+<meta property="og:url" content="https://mitudi.hu/l/mi/kepek.html">
+<meta property="og:image" content="https://mitudi.hu/icons/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Képfelismerés és képgenerálás – Mesterséges intelligencia">
+<meta name="twitter:description" content="Hogyan „lát” egy gép, hogyan lesz zajból kép, és hol vannak a korlátok.">
+<meta name="twitter:image" content="https://mitudi.hu/icons/og-image.jpg">
+<meta name="theme-color" content="#1f4fd1">
+<link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/seo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","learningResourceType":"lecke","educationalLevel":"Középiskola","timeRequired":"PT12M","about":"Mesterséges intelligencia","keywords":"képfelismerés, gépi látás, pixel, arcfelismerés, képgenerálás, diffúzió, zaj, deepfake, orvosi képalkotás, önvezető autó","url":"https://mitudi.hu/l/mi/kepek.html","name":"Képfelismerés és képgenerálás – Mesterséges intelligencia","description":"Hogyan „lát” egy gép, hogyan lesz zajból kép, és hol vannak a korlátok.","inLanguage":"hu","isPartOf":{"@type":"WebSite","name":"MiTudi","url":"https://mitudi.hu/"},"publisher":{"@type":"EducationalOrganization","name":"MiTudi","url":"https://mitudi.hu/"}}</script>
+</head>
+<body>
+<header class="sx-top"><a class="sx-brand" href="../../index.html"><svg class="sx-mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1f4fd1"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg><span>Mi<b>Tudi</b></span></a><a class="sx-open sx-open-sm" href="../../index.html#/lecke/mi/kepek">▶ Megnyitás</a></header>
+<main class="sx-main">
+<nav class="sx-crumbs" aria-label="Morzsamenü"><a href="../../o/tartalom.html">MiTudi</a> <span aria-hidden="true">›</span> <a href="./">Mesterséges intelligencia</a> <span aria-hidden="true">›</span> <span>Képfelismerés és képgenerálás</span></nav>
+<h1>Képfelismerés és képgenerálás</h1>
+<p class="sx-lead">Hogyan „lát” egy gép, hogyan lesz zajból kép, és hol vannak a korlátok.</p>
+<p class="sx-cta"><a class="sx-open" href="../../index.html#/lecke/mi/kepek">▶ Megnyitás az interaktív MiTudiban</a><small>3 kvízkérdés és interaktív elemek várnak</small></p>
+<p class="sx-meta">🤖 Mesterséges intelligencia · Középszint · kb. 12 perc</p><section><h2>A kép a gép számára: számok</h2><p>Egy digitális kép apró pontokból, <strong>pixelekből</strong> áll, és minden pixel színe néhány szám (lásd: <a href="../../l/informatika/szamrendszerek.html">hogyan lesz a képből szám</a>). Egy telefonos fotó több millió pixel, vagyis a gépnek egy óriási számtáblázatot kell „értelmeznie”.</p><p>A képfelismerő hálók kis „ablakokkal” végigpásztázzák a képet, és mindenhol ugyanazokat a mintákat keresik: éleket, foltokat, mintázatokat. Ezekből rakják össze a nagyobb formákat. Így mindegy, hogy a macska a kép bal sarkában vagy a közepén van.</p><div class="sx-tip" role="note"><b>Tipp:</b> Hol találkozol vele? Telefonos arcfelismerés, a fotóalbum, ami „megtalálja a kutyás képeket”, rendszámfelismerő kamera, orvosi röntgen- és CT-képek elemzése, gyári minőségellenőrzés, önvezető és vezetéstámogató rendszerek.</div></section><section><h2>Ahol a gépi látás hibázik</h2><ul><li><strong>Szokatlan helyzet</strong>: ha a tanítóképeken a tehenek mindig füves legelőn álltak, egy homokos tengerparton álló tehenet a gép nehezebben ismer fel.</li><li><strong>Apró, embernek láthatatlan változtatások</strong>: egy képen pár pixelt ügyesen módosítva néha teljesen más eredményt ad a gép, pedig mi semmi különbséget nem látunk.</li><li><strong>Torz tanítóadat</strong>: ha egy arcfelismerőt főleg egyfajta arcokon tanítottak, másfajta arcoknál többet hibázhat. Ez komoly igazságtalansághoz vezethet.</li></ul><p>Ezért fontos döntéseknél (orvosi diagnózis, rendőrségi azonosítás) a gép <strong>csak segít</strong>, és ember ellenőriz.</p></section><section><h2>Képgenerálás: zajból kép</h2><p>A képgeneráló MI egy szöveges leírásból („egy róka űrhajósruhában, akvarellstílusban”) új képet készít. Egy elterjedt módszer működése egyszerűsítve:</p><ol><li><strong>Tanítás</strong>: rengeteg képet fokozatosan „összezajosítanak”, amíg csak tévéhavazás-szerű zaj marad. A gép megtanulja ezt a folyamatot <strong>visszafelé</strong>: egy kicsit zajos képből kicsit kevésbé zajosat csinálni.</li><li><strong>Rajzolás</strong>: tiszta zajból indul, és sok lépésben, a leírás alapján „kitisztítja”, amíg egy új kép elő nem bukkan.</li></ol><p>A gép tehát nem egy meglévő képet keres elő, hanem a tanult mintákból <strong>újat rak össze</strong>. Hasonló elven készülhet videó és hang is.</p><div class="sx-warn" role="note"><b>Figyelem:</b> Valakiről a beleegyezése nélkül megtévesztő vagy megalázó képet, videót készíteni és terjeszteni súlyosan bántó, és bűncselekmény is lehet. Erről a felelős használat leckében lesz szó.</div></section><section><h2>Fogalmak</h2><p>Párosítsd a fogalmakat!</p><p class="sx-widget">🧩 Ehhez a részhez interaktív elem tartozik – az interaktív változatban kipróbálhatod.</p></section><section><h2>Egyetemi és szakmai kitekintés</h2><p>Konvolúció. Egy k×k-s szűrő (kernel) súlyait a kép minden pozíciójában ugyanúgy alkalmazzuk: (I * K)(i, j) = Σ<sub>m</sub> Σ<sub>n</sub> I(i+m, j+n)·K(m, n) (a gépi tanulásban valójában keresztkorreláció). A súlymegosztás miatt a paraméterszám független a kép méretétől, és a réteg eltolás-ekvivariáns; a pooling és a mélység növeli a receptív mezőt. Lásd: konvolúciós háló. Újabban a képeket foltokra (patch) bontva transformerrel is feldolgozzák.</p><p class="sx-widget">A teljes kitekintés az interaktív változatban, egyetemi szinten olvasható.</p></section><nav class="sx-pager" aria-label="Lapozás a leckék között"><a href="nyelvi-modellek.html">← Nagy nyelvi modellek: hogyan „beszél” a gép?</a><a href="mindennapok.html">MI a mindennapokban →</a></nav>
+<p class="sx-cta sx-cta-end"><a class="sx-open" href="../../index.html#/lecke/mi/kepek">▶ Megnyitás az interaktív MiTudiban</a></p>
+</main>
+<footer class="sx-foot"><p><b>MiTudi</b> – ingyenes, interaktív tananyag, offline is működik. Ez az oldal a tananyag szöveges változata; a kvízek, ábrák és szimulációk az interaktív változatban vannak.</p><p>🤖 Mesterséges intelligencia segítségével készült – az MI és az ember is tévedhet, fontos ügyekben ellenőrizd más forrásból is. Hibát találtál? <a href="mailto:mitudi.hibak@gmail.com?subject=Hibajelz%C3%A9s%3A%20K%C3%A9pfelismer%C3%A9s%20%C3%A9s%20k%C3%A9pgener%C3%A1l%C3%A1s%20%E2%80%93%20Mesters%C3%A9ges%20intelligencia">Írd meg nekünk!</a></p><p><a href="../../o/tartalom.html">Minden oldal</a> · <a href="../../index.html">MiTudi megnyitása</a> · Tananyag: CC BY 4.0, kód: MIT</p></footer>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Tudásműhely – gyűjtőoldalak szerepek szerint: 👩‍🏫 Tanároknak (#/tanaroknak) és 🏋️ Edzőknek (#/edzoknek). */
+/* MiTudi – gyűjtőoldalak szerepek szerint: 👩‍🏫 Tanároknak (#/tanaroknak) és 🏋️ Edzőknek (#/edzoknek). */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

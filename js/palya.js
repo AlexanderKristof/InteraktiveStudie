@@ -1,4 +1,4 @@
-/* Tudásműhely – 🧭 Pályaorientáció (#/palya).
+/* MiTudi – 🧭 Pályaorientáció (#/palya).
  * Érdeklődés-kérdőív (Holland-féle RIASEC-dimenziók), profilábra, illő pályák és pályaleírások.
  * Adat: STUDIE.addPalya({ id, title, icon, code: 'RIC', szint: 'szakma'|'diploma'|'vegyes', terulet, short,
  *   mit, nap, tulajdonsagok: [...], ut: [...], tantargyak: [...], kereset, kilatas,

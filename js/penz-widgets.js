@@ -1,4 +1,4 @@
-/* Tudásműhely – pénzügyi kalkulátorok: afa, berkalkulator, megtakaritas.
+/* MiTudi – pénzügyi kalkulátorok: afa, berkalkulator, megtakaritas.
  * Leckében: widget: { type: 'afa' }  ·  { type: 'berkalkulator' }  ·  { type: 'megtakaritas' }
  * Az alapértelmezett kulcsok a 2026-os magyar szabályok; minden kulcs átírható, mert évente változhatnak. */
 (function () {

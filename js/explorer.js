@@ -1,4 +1,4 @@
-/* Tudásműhely – „Mi miből áll?” felfedező.
+/* MiTudi – „Mi miből áll?” felfedező.
  * Egy modell alkatrészekből áll. Minden alkatrész saját SVG-rajzot, szétszedési
  * eltolást és leírást kap (mi ez, miből van, hogyan készül). Ha egy alkatrésznek
  * van "link" mezője, egy másik modellbe lehet "belenézni" (egy szinttel lejjebb). */

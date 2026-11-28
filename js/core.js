@@ -1,4 +1,4 @@
-/* Tudásműhely – mag: regiszter és közös segédfüggvények.
+/* MiTudi – mag: regiszter és közös segédfüggvények.
  * Minden tartalomfájl (data/...) ezt használja: STUDIE.addSubject(...), STUDIE.addModel(...).
  * Szándékosan nincs modulrendszer és nincs fetch: így a program egyszerűen
  * megnyitható dupla kattintással (file://) is, internet nélkül. */
@@ -105,7 +105,9 @@
     }).join('');
   };
 
-  /* Böngészőben tárolt haladás. Ha a tárolás nem elérhető, csendben kihagyjuk. */
+  /* Böngészőben tárolt haladás. Ha a tárolás nem elérhető, csendben kihagyjuk.
+   * FONTOS: a 'tudasmuhely.' előtag a MiTudi-átnevezés után is MARAD – ha megváltozna,
+   * a felhasználók eddigi haladása, jegyzetei és beállításai „eltűnnének” (más kulcs alatt keresnénk). */
   S.store = {
     get: function (k, d) {
       try { var v = localStorage.getItem('tudasmuhely.' + k); return v ? JSON.parse(v) : d; }

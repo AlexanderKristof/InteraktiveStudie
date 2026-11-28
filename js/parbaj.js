@@ -1,4 +1,4 @@
-/* Tudásműhely – ⚔️ Párbaj mód.
+/* MiTudi – ⚔️ Párbaj mód.
  * 1) Egy eszközön, két játékos egymással szemben: középen a kérdés, mindkét oldalon saját válaszgombok.
  *    Aki előbb jól válaszol, pontot kap; aki rosszat nyom, arra a kérdésre kiesik.
  * 2) Kihívás linkkel: ugyanaz a kérdéssor (seed) mindenkinek; a végén az eredmény megosztható szövegként.
@@ -55,7 +55,7 @@
       main.querySelector('#pb-linkout').innerHTML = '<input readonly value="' + esc(url) + '" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line)"><p class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn sm" id="pb-copy">📋 Másolás</button>' +
         (navigator.share ? '<button type="button" class="btn sm" id="pb-share">📤 Megosztás</button>' : '') + '<a class="btn sm primary" href="#/parbaj?c=' + code + '">▶ Én is kitöltöm</a></p>';
       var cp = main.querySelector('#pb-copy'); cp.addEventListener('click', function () { var i = main.querySelector('#pb-linkout input'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } cp.textContent = '✓ Másolva'; });
-      var sh = main.querySelector('#pb-share'); if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Párbaj-kihívás', text: 'Kihívlak egy ' + c.n + ' kérdéses párbajra a Tudásműhelyen!', url: url }).catch(function () {}); });
+      var sh = main.querySelector('#pb-share'); if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Párbaj-kihívás', text: 'Kihívlak egy ' + c.n + ' kérdéses párbajra a MiTudiban!', url: url }).catch(function () {}); });
     });
     return true;
   } });

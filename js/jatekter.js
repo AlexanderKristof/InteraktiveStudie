@@ -1,4 +1,4 @@
-/* Tudásműhely – 🎱 Fizikai játéktér: saját 2D merevtest-fizikamotorral (külső könyvtár nélkül).
+/* MiTudi – 🎱 Fizikai játéktér: saját 2D merevtest-fizikamotorral (külső könyvtár nélkül).
  * Oldalak:  #/jatekter  (áttekintő)   ·   #/jatekter/<mod>
  *   homokozo · hajitas · utkozes · hid · inga · leszallas
  * Motor: STUDIE.jatekter.Motor  (node-ból is tesztelhető: tools/jatekter-teszt.js)

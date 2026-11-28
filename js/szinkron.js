@@ -1,10 +1,11 @@
-/* Tudásműhely – 🔄 Haladás átvitele eszközök között, fiók és szerver nélkül (#/szinkron).
+/* MiTudi – 🔄 Haladás átvitele eszközök között, fiók és szerver nélkül (#/szinkron).
  * A haladás (minden 'tudasmuhely.' kulcs) tömörítve egy linkbe / QR-kódba / szövegkódba kerül.
  * A másik eszközön a link megnyitásával vagy a kód beillesztésével betölthető: összefésülve vagy felülírva.
  * Saját QR-kódoló (bájt mód, L hibajavítás, 1–40. verzió) a Nayuki-féle referencia-algoritmus alapján. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
+  /* a 'tudasmuhely' előtag / app-azonosító szándékosan marad a MiTudi-átnevezés után: így a régi linkek, kódok és mentett adatok is működnek */
   var PREFIX = 'tudasmuhely.', SITE = 'https://mitudi.hu/';
   var SKIP = { 'szinkron.last': 1, 'pszicho.hangulat': 1 }; /* a hangulatnapló érzékeny, nem utazik linkben */
 
@@ -243,12 +244,12 @@
       else if (ok) flash('Másolva!');
     });
     var sh = main.querySelector('#sy-share');
-    if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'Tudásműhely – haladásom', url: url }).catch(function () {}); });
+    if (sh) sh.addEventListener('click', function () { navigator.share({ title: 'MiTudi – haladásom', url: url }).catch(function () {}); });
     function flash(t) { var b = main.querySelector('#sy-copy'), o = b.textContent; b.textContent = '✔ ' + t; setTimeout(function () { b.textContent = o; }, 1500); }
     function offer(box, code) {
       box.innerHTML = '<p class="muted">Kicsomagolás…</p>';
       unpack(code, function (err, j) {
-        if (err) { box.innerHTML = '<p class="sy-err">' + (err === 'old' ? 'Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.' : 'Ez nem érvényes Tudásműhely-link vagy -kód (lehet, hogy nem másolódott ki teljesen).') + '</p>'; return; }
+        if (err) { box.innerHTML = '<p class="sy-err">' + (err === 'old' ? 'Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.' : 'Ez nem érvényes MiTudi-link vagy -kód (lehet, hogy nem másolódott ki teljesen).') + '</p>'; return; }
         var s = summarize(j.data);
         box.innerHTML = '<p>Mentés ideje: <b>' + esc(new Date(j.date).toLocaleString('hu-HU')) + '</b> · ' + s.done + ' kész lecke · ' + s.keys + ' adatcsoport.</p>' +
           '<div class="row"><button type="button" class="btn primary" data-m="merge">🔀 Összefésülés (ajánlott)</button><button type="button" class="btn" data-m="over">♻️ Felülírás</button></div>' +

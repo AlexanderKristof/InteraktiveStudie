@@ -1,4 +1,4 @@
-/* Tudásműhely – klíma-widgetek (Környezet és klíma tantárgy).
+/* MiTudi – klíma-widgetek (Környezet és klíma tantárgy).
  * Leckében:  widget: { type: 'energiamix' }  ·  { type: 'labnyom' }  ·  { type: 'uveghaz-modell' }
  * Minden szám nagyságrendi, oktatási célú becslés; a kiinduló értékek a 2025-ös magyar adatokhoz közeliek
  * (MAVIR, Ember, IPCC AR5/AR6, WMO). */

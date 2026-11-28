@@ -1,4 +1,4 @@
-/* Tudásműhely – 📖 Felfedező mesék (Kicsiknek, 6–10 év): interaktív, elágazó történetek.
+/* MiTudi – 📖 Felfedező mesék (Kicsiknek, 6–10 év): interaktív, elágazó történetek.
  * Jelenet: { text, pic: 'háttér|elem x y [méret] [változat]|…', ch: [[gomb szövege, következő jelenet], …] | next,
  *            q: { q, a: [válaszok], ok: helyes index, why }, end: true }
  * A „kitérő” jelenetek (…b) kedvesen visszaterelnek – nincs kudarc, nincs ijesztő vég.

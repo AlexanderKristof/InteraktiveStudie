@@ -1,7 +1,9 @@
-# Tudásműhely – interaktív tanulás, offline is
+# MiTudi – interaktív tanulás, offline is
 
 Ingyenes, letölthető tananyag diákoknak, amiből **egyedül, a saját tempójukban** lehet tanulni.
 Nem kell hozzá internet, regisztráció vagy telepítés: egy sima weboldal, ami a saját gépen fut.
+
+🌐 **Élő változat:** [mitudi.hu](https://mitudi.hu/) · A projekt korábbi neve: *Tudásműhely* (a régi linkek és a mentett haladás továbbra is működnek).
 
 ## Mi van benne?
 
@@ -113,7 +115,7 @@ mobilbarát felület.
 
 ## Letöltés és használat
 
-1. **Egyetlen fájl (a legegyszerűbb).** Töltsd le a [`dist/tudasmuhely-offline.html`](dist/tudasmuhely-offline.html)
+1. **Egyetlen fájl (a legegyszerűbb).** Töltsd le a [`dist/mitudi-offline.html`](dist/mitudi-offline.html)
    fájlt, és nyisd meg dupla kattintással. Pendrive-on vagy e-mailben is továbbadható.
 2. **A teljes mappa.** GitHubon: *Code → Download ZIP*, csomagold ki, és nyisd meg az `index.html` fájlt.
 3. **Telepíthető alkalmazásként (PWA).** Ha a mappát egy webszerverre teszed (pl. GitHub Pages vagy az iskola
@@ -148,6 +150,20 @@ Az egyfájlos változat újragenerálása (Node.js kell hozzá):
 node tools/build-single.js
 ```
 
+**Tartalomváltozás után** (új vagy módosított lecke, modell, kurzus, újdonság) futtasd le ezt a kettőt is, és töltsd fel az eredményt:
+
+```
+node tools/seo.js     # kereshető statikus oldalak (l/, m/, e/, o/), sitemap.xml, robots.txt
+node tools/rss.js     # feed.xml (az Újdonságok RSS-csatornája)
+```
+
+A `tools/seo.js` minden tantárgyhoz, leckéhez, modellhez, egyetemi kurzushoz és fő eszközoldalhoz saját, a Google által is
+bejárható HTML-oldalt készít (cím, leírás, kanonikus cím, megosztási előnézet, a tartalom szöveges változata és egy
+„▶ Megnyitás az interaktív MiTudiban” gomb). Az `l/`, `m/`, `e/`, `o/` mappákat kézzel ne szerkeszd – minden futás újraírja őket.
+
+Az arculati képfájlok (PNG-ikonok, megosztási kép, a manifest képernyőképei) újragenerálása az SVG-forrásokból
+(Playwright kell hozzá): `node tools/arculat.js --kepernyokep`.
+
 ## Felépítés
 
 ```
@@ -176,8 +192,22 @@ js/setup-szim.js      versenyautó setup-szimulátor
 js/szerepek.js        Tanároknak / Edzőknek oldalak
 data/                 a tananyag
 sw.js, manifest       offline mód és telepíthetőség
+js/kabala.js          a kalauz-figura (gepárd / farkas) SVG-rajzai: S.kabala(póz, méret)
+icons/                logó (logo-vilagos/sotet.svg), ikonok, favicon, megosztási kép, kabala.svg
+css/seo.css           a kereshető statikus oldalak stílusa
+l/ m/ e/ o/           kereshető statikus oldalak (generált: tools/seo.js)
 tools/build-single.js egyfájlos változat készítése
+tools/seo.js          kereshető oldalak, sitemap.xml, robots.txt
+tools/rss.js          feed.xml
+tools/arculat.js      PNG-ikonok, megosztási kép, képernyőképek
+docs/android.md       Android-alkalmazás (Google Play) – teendők
 ```
+
+## Arculat
+
+- **Név:** MiTudi (nagy M, nagy T). **Logó:** kék lekerekített négyzet, fehér „M” és fölötte arany pont (az „i” pontja) – `icons/icon.svg`, egyszerűsített favicon: `icons/favicon.svg`, szóvédjegy: `icons/logo-vilagos.svg`, `icons/logo-sotet.svg`.
+- **Színek:** MiTudi-kék `#1f4fd1` (sötét módban `#7aa2ff`), gepárd-arany `#f2a516` (díszítő szín), a teljes paletta a `css/style.css` elején (a kontrasztértékek ott, kommentben – mind WCAG AA felett).
+- **Kalauz-figura:** gepárd (alapértelmezett) vagy farkas, három pózban (köszön, magyaráz, ünnepel) – `js/kabala.js`, előnézet: `icons/kabala-gepard.svg`, `icons/kabala-farkas.svg`. Váltás: `S.KABALA_FAJ = 'farkas'` a `js/kabala.js` elején.
 
 ## Biztonsági megjegyzés
 
@@ -186,6 +216,6 @@ nagyfeszültségű (HV) járműrendszeren csak megfelelő képesítéssel rendel
 
 ## Hogyan készült? / Licenc
 
-🤖 **Mesterséges intelligencia segítségével készült.** A Tudásműhely tartalmát és programját MI segítségével írtuk – ez teszi lehetővé, hogy ilyen sok témát, ilyen részletesen és ingyen kínálhassunk. Az MI és az ember is tévedhet, ezért az itt olvasottakat érdemes kritikusan kezelni, és fontos ügyekben más forrásból is ellenőrizni. **Hibát találtál?** Írd meg: mitudi.hibak@gmail.com – kijavítjuk!
+🤖 **Mesterséges intelligencia segítségével készült.** A MiTudi tartalmát és programját MI segítségével írtuk – ez teszi lehetővé, hogy ilyen sok témát, ilyen részletesen és ingyen kínálhassunk. Az MI és az ember is tévedhet, ezért az itt olvasottakat érdemes kritikusan kezelni, és fontos ügyekben más forrásból is ellenőrizni. **Hibát találtál?** Írd meg: mitudi.hibak@gmail.com – kijavítjuk!
 
 Licenc: a programkód **MIT**, a tananyag **CC BY 4.0** (részletek: `LICENSE`).

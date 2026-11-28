@@ -1,4 +1,4 @@
-/* Tudásműhely – 🔥 „Dühöngő” – vegyes online játékszoba: adatok, körgenerátor, értékelés.
+/* MiTudi – 🔥 „Dühöngő” – vegyes online játékszoba: adatok, körgenerátor, értékelés.
  * A szoba motorja a js/szobak.js (route 'szoba'); ez a fájl csak a játékfajtákat adja:
  *   mc   – feleletválasztós (a tesztközpont kérdésbankjából, mint a klasszikus szoba)
  *   tf   – igaz/hamis (bankkérdés + a helyes vagy egy rossz opció, mint a js/tanulas.js „Igaz vagy hamis?” játéka)

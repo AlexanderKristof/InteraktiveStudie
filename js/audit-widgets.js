@@ -1,4 +1,4 @@
-/* Tudásműhely – könyvvizsgálati és IFRS-gyakorlók, kalkulátorok.
+/* MiTudi – könyvvizsgálati és IFRS-gyakorlók, kalkulátorok.
  * Szakszóban:  widget: { type: 'audit-allitas' }
  *   Könyvvizsgálat (ISA): audit-allitas („Melyik állítás?”), audit-vouching („Vouching vagy tracing?”),
  *                         audit-matrix (eljárás ↔ állítás tábla), audit-lenyegesseg (ISA 320), audit-jelentes (ISA 700/705/706 döntőfa)

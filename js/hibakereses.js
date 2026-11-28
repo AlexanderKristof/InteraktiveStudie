@@ -1,4 +1,4 @@
-/* Tudásműhely – hibakereső szimulátor (döntési fa).
+/* MiTudi – hibakereső szimulátor (döntési fa).
  * Adat: STUDIE.addTrouble({ id, title, intro, lessons: ['tantárgy/lecke', …], start, nodes: {
  *   csomópontId: { q: 'Kérdés', check: 'Mit és hogyan ellenőrizz/mérj', answers: [ { t: 'Válasz', next: 'id' }, … ] },
  *   eredményId:  { result: 'Mi a hiba', fix: 'Mit kell tenni', level: 'ok' | 'warn' | 'bad', pro: true ha szakemberre tartozik }

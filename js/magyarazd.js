@@ -1,4 +1,4 @@
-/* Tudásműhely – 🗣️ „Magyarázd el!” mód (Feynman-technika).
+/* MiTudi – 🗣️ „Magyarázd el!” mód (Feynman-technika).
  * Választasz egy fogalmat (egyetemi szakszavak: S.courses[].terms, iskolai szinten az egyszerű magyarázatokkal: S.simple;
  * a leckék szakszótárai: S.lessonUni[...].glossary), saját szavaiddal elmagyarázod, és a program kulcsszó-egyezés
  * alapján visszajelez: mit említettél, mi hiányzik, hány pont, majd megmutatja a mintamagyarázatot.

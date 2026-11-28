@@ -1,4 +1,4 @@
-/* Tudásműhely – tantárgyi tanulókártyák (Leitner-módszer, 5 doboz).
+/* MiTudi – tantárgyi tanulókártyák (Leitner-módszer, 5 doboz).
  * A kártyák a leckék kvízkérdéseiből és a kérdésbankból készülnek: elöl a kérdés, hátul a helyes válasz és a magyarázat.
  * Tárolás: 'kartya.<tantárgy>' → { 'lecke/q3': doboz, 'lecke/b7': doboz } */
 (function () {

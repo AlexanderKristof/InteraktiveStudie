@@ -1,4 +1,4 @@
-/* Tudásműhely – ⚛️ Molekulaépítő.
+/* MiTudi – ⚛️ Molekulaépítő.
  * Útvonalak:  #/molekula (központ) · #/molekula/epito[?m=<id>] · #/molekula/kihivas[/<n>] ·
  *             #/molekula/izomer[/<képlet>] · #/molekula/egyenlet · #/molekula/konyvtar[/<id>]
  * Motor (S.molekula): SMILES-szerű leírás → gráf, vegyértékszabály, gráf-izomorfizmus alapú kanonikus

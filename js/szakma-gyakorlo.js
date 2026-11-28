@@ -1,4 +1,4 @@
-/* Tudásműhely – szakmai számolásgyakorló widget (végtelen feladatsor, lépésenkénti megoldással).
+/* MiTudi – szakmai számolásgyakorló widget (végtelen feladatsor, lépésenkénti megoldással).
  * Használat egy lecke szakaszában: widget: { type: 'szakma-gyakorlo', options: { kind: 'adag' | 'ean' | 'rendelesipont' | 'eoq' | 'pekszazalek' | 'oxidalo' | 'arkepzes', title, help } }
  * Kizárólag gyakorlásra: a valódi munkában (különösen a gyógyszerelésben) mindig a rendelés, a protokoll és a kettős ellenőrzés az irányadó. */
 (function () {

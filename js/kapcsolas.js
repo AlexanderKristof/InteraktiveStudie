@@ -1,4 +1,4 @@
-/* Tudásműhely – kapcsolás-építő játék (lámpa bekötése).
+/* MiTudi – kapcsolás-építő játék (lámpa bekötése).
  * Widget: { type: 'kapcsolas', options: { feladat: 'egyszeru' | 'valto' } }
  * A diák kapcsokat köt össze vezetékkel; a program szimulálja az áramkört
  * (unió–keresés a vezetékeken és a zárt kapcsolóérintkezőkön), és ellenőrzi a szabályokat. */

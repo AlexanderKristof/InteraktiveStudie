@@ -1,4 +1,4 @@
-/* Tudásműhely – Lépésenkénti feladatmegoldó.
+/* MiTudi – Lépésenkénti feladatmegoldó.
  * Véletlen, de „szép” számokkal készülő feladatok matekból, fizikából, kémiából és pénzügyből:
  * feladatszöveg, helyes válasz (tűréssel, mértékegységgel), 2–3 fokozatos tipp és
  * lépésről lépésre felfedhető teljes megoldás.

@@ -1,4 +1,4 @@
-/* Tudásműhely – 📈 Gazdasági szimulátorok (#/szimulatorok, #/szimulatorok/<id>)
+/* MiTudi – 📈 Gazdasági szimulátorok (#/szimulatorok, #/szimulatorok/<id>)
  *   tozsde       – Tőzsdejáték kitalált részvényekkel, indexalappal és kötvénnyel (52 hét)
  *   vallalkozas  – Saját vállalkozás: büfé / webshop / bringaszerviz (12 hónap)
  *   koltsegvetes – Családi költségvetés hónapról hónapra (12 hónap)

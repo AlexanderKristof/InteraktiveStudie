@@ -1,4 +1,4 @@
-/* Tudásműhely – Tesztközpont: témákra bontott kérdésbank, 4 válaszlehetőség,
+/* MiTudi – Tesztközpont: témákra bontott kérdésbank, 4 válaszlehetőség,
  * azonnali visszajelzés vagy vizsga mód (értékelés csak a végén).
  *
  * Extra kérdések hozzáadása (data/kerdesek/*.js):
@@ -298,7 +298,7 @@
     });
     var topics = [];
     qs.forEach(function (x) { var n = x.g.title + ' – ' + x.t.title; if (topics.indexOf(n) < 0) topics.push(n); });
-    var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Feladatlap – Tudásműhely</title><style>' +
+    var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Feladatlap – MiTudi</title><style>' +
       'body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;max-width:780px;margin:24px auto;padding:0 16px}' +
       'h1{font-size:20px;margin:0 0 4px}.meta{color:#555;font-size:12px;margin-bottom:14px}.name{display:flex;gap:24px;margin:10px 0 18px}' +
       '.name span{flex:1;border-bottom:1px solid #999;padding-bottom:2px}ol.q>li{margin:0 0 12px;break-inside:avoid}ol.q>li>b{display:block;margin-bottom:4px}' +
@@ -306,7 +306,7 @@
       '.key{break-before:page}.key ol{columns:3;font-size:12px}.key li{break-inside:avoid;margin-bottom:4px}' +
       '@media print{.noprint{display:none}}</style></head><body>' +
       '<p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>' +
-      '<h1>' + esc(title || 'Feladatlap') + '</h1><div class="meta">' + (topics.length > 6 ? topics.slice(0, 6).map(esc).join(' · ') + ' · …' : topics.map(esc).join(' · ')) + '<br>' + qs.length + ' kérdés · Tudásműhely</div>' +
+      '<h1>' + esc(title || 'Feladatlap') + '</h1><div class="meta">' + (topics.length > 6 ? topics.slice(0, 6).map(esc).join(' · ') + ' · …' : topics.map(esc).join(' · ')) + '<br>' + qs.length + ' kérdés · MiTudi</div>' +
       '<div class="name"><span>Név:</span><span>Osztály:</span><span>Dátum:</span><span>Pont: &nbsp;&nbsp;&nbsp;/ ' + qs.length + '</span></div>' +
       '<ol class="q">' + qs.map(function (x) {
         return '<li><b>' + esc(plain(x.q.q)) + '</b><div class="o">' + x.opts.map(function (o, k) { return '<div>' + LETTERS[k] + ') ' + esc(plain(o.t)) + '</div>'; }).join('') + '</div></li>';

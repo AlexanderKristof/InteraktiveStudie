@@ -1,4 +1,4 @@
-/* Tudásműhely – 🆕 Újdonságok: mi került fel legutóbb (#/ujdonsagok). Adat: data/ujdonsagok.js */
+/* MiTudi – 🆕 Újdonságok: mi került fel legutóbb (#/ujdonsagok). Adat: data/ujdonsagok.js */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

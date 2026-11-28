@@ -1,4 +1,4 @@
-/* Tudásműhely – Nyomtatható jegyzetfüzet (#/fuzet/<tantárgy>).
+/* MiTudi – Nyomtatható jegyzetfüzet (#/fuzet/<tantárgy>).
  * Egy tantárgy leckéiből szép, nyomtatható (böngészőből PDF-be menthető) összefoglaló füzetet készít:
  * címlap, tartalomjegyzék, leckénként célok, kulcsfogalmak, képletek, a lényeg, statikus ábrák
  * (a kapcsolódó szétszedhető modellek összerakott rajza), interaktív elemek helyett rövid leírás,
@@ -135,7 +135,7 @@
     var mins = lessons.reduce(function (a, l) { return a + (l.minutes || 0); }, 0);
 
     var cover = '<section class="fz-sheet fz-cover">' +
-      '<div class="fz-cover-top">Tudásműhely · ' + esc(S.stageTitle(s.stage).replace(/^\S+\s/, '')) + '</div>' +
+      '<div class="fz-cover-top">MiTudi · ' + esc(S.stageTitle(s.stage).replace(/^\S+\s/, '')) + '</div>' +
       '<div class="fz-cover-ico" aria-hidden="true">' + s.icon + '</div>' +
       '<div class="fz-kicker">Jegyzetfüzet</div><h1 class="fz-title">' + esc(s.title) + '</h1>' +
       (s.description ? '<p class="fz-cover-desc">' + esc(s.description) + '</p>' : '') +
@@ -212,7 +212,7 @@
     var t = (s.title + ' – Jegyzetfüzet').replace(/["\\]/g, '');
     el.textContent = '@page { size: A4; margin: 16mm 15mm 17mm; ' +
       '@top-left { content: "' + t + '"; font: 8pt system-ui, sans-serif; color: #444; } ' +
-      '@top-right { content: "Tudásműhely"; font: 8pt system-ui, sans-serif; color: #444; } ' +
+      '@top-right { content: "MiTudi"; font: 8pt system-ui, sans-serif; color: #444; } ' +
       '@bottom-center { content: counter(page) " / " counter(pages); font: 8pt system-ui, sans-serif; color: #444; } } ' +
       '@page :first { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }';
   }

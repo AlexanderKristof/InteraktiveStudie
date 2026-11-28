@@ -1,4 +1,4 @@
-/* Tudásműhely – 🤖 Programozás játszva.
+/* MiTudi – 🤖 Programozás játszva.
  * Saját, Python-szerű tanulónyelv saját értelmezővel (NEM eval):
  *   tokenizáló (behúzás → INDENT/DEDENT) → rekurzív leszálló parser (AST) → fordító (verem-gépi utasítások) → VM.
  * A VM utasításonként lép, így a program lépésenként futtatható: aktuális sor, változók, kimenet, lépéslimit.

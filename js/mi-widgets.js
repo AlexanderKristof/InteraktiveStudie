@@ -1,4 +1,4 @@
-/* Tudásműhely – mesterséges intelligencia interaktív elemek (offline, canvas + SVG).
+/* MiTudi – mesterséges intelligencia interaktív elemek (offline, canvas + SVG).
  * Leckében:  widget: { type: 'mi-tanito' }       – „Tanítsd a gépet!”: pontok két színben, élőben tanuló modell
  *            widget: { type: 'mi-halo' }         – neurális háló játszótér (rétegek, neuronok, színezett súlyok)
  *            widget: { type: 'mi-kovetkezo-szo' } – bigram-modell egy kis magyar szövegen, hőmérséklettel

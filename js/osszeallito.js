@@ -1,4 +1,4 @@
-/* Tudásműhely – 🧩 Kérdés-összeállító: keresés az összes kérdés között (tantárgyak, kurzusok, modellek),
+/* MiTudi – 🧩 Kérdés-összeállító: keresés az összes kérdés között (tantárgyak, kurzusok, modellek),
  * kiválogatás egy „kosárba”, majd gyakorló teszt, időre menő vizsga vagy nyomtatható dolgozat megoldókulccsal.
  * Útvonal: #/osszeallito?q=…  ·  A kosár: localStorage 'osszeallito.kosar' (kérdés-azonosítók). */
 (function () {

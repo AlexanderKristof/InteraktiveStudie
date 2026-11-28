@@ -1,4 +1,4 @@
-/* Tudásműhely – Vizsga- és dolgozatfelkészítő.
+/* MiTudi – Vizsga- és dolgozatfelkészítő.
  * A diák felvesz egy vizsgát (tantárgy/kurzus, témák, dátum, típus); a program napokra bontott
  * tanulási tervet készít, méri a felkészültséget, időre menő próbavizsgát és nyomtatható összefoglalót ad.
  * Tárolás: S.store 'exams' (tömb). */
@@ -138,7 +138,7 @@
       'h2{font-size:15px;margin:0 0 4px}p{margin:3px 0}ul{margin:3px 0 3px 18px;padding:0}code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:12px}' +
       '.sum{font-style:italic;color:#333}.notes{list-style:none;margin-left:0}@media print{.noprint{display:none}body{margin:0 auto}}</style></head><body>' +
       '<p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p><h1>Összefoglaló: ' + esc(ex.title) + '</h1>' +
-      '<div class="meta">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(ex.date) + ' · Tudásműhely</div>' + html + '</body></html>';
+      '<div class="meta">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(ex.date) + ' · MiTudi</div>' + html + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.'); return; }
     w.document.open(); w.document.write(doc); w.document.close();

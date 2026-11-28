@@ -1,4 +1,4 @@
-/* Tudásműhely – csillagászati widgetek (Csillagászat és űr tantárgy).
+/* MiTudi – csillagászati widgetek (Csillagászat és űr tantárgy).
  * Leckében:  widget: { type: 'naprendszer' } · { type: 'palyaszim' } · { type: 'holdfazis' } · { type: 'egbolt' }
  * Mindegyik önálló (nincs külső könyvtár), a számítások saját, egyszerűsített csillagászati képletekkel készülnek:
  *   – bolygópályák: JPL „Keplerian elements for approximate positions” (J2000 elemek, 1800–2050 között ~1° pontosság),

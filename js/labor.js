@@ -1,4 +1,4 @@
-/* Tudásműhely – 🧪 Virtuális labor: fizikai és kémiai kísérletek.
+/* MiTudi – 🧪 Virtuális labor: fizikai és kémiai kísérletek.
  * Oldalak:  #/labor  (áttekintő)   ·   #/labor/<kiserlet>  (pl. #/labor/inga)
  * Widgetek (leckébe is beilleszthetők: widget: { type: 'labor-inga' }):
  *   labor-inga, labor-rugo, labor-fenytores, labor-lencse, labor-interferencia,
@@ -1048,7 +1048,7 @@
     if (idx < 0) return false;
     var e = list[idx], prev = list[(idx - 1 + list.length) % list.length], next = list[(idx + 1) % list.length];
     var sn = seen(); sn[e[0]] = 1; S.store.set('labor.seen', sn);
-    document.title = e[2] + ' – Virtuális labor – Tudásműhely';
+    document.title = e[2] + ' – Virtuális labor – MiTudi';
     var grp = GROUPS.filter(function (g) { return g[0] === e[4]; })[0];
     main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/labor">Virtuális labor</a><span>›</span><span>' + esc(e[2]) + '</span></nav>' +
       '<h1>' + e[1] + ' ' + esc(e[2]) + '</h1><p class="lead">' + esc(e[3]) + ' <span class="lb-tag">' + esc(grp ? grp[1] : '') + '</span></p>' +

@@ -1,4 +1,4 @@
-/* Tudásműhely – 📚 Tanulássegéd: kutatással igazolt tanulási módszerek kipróbálható eszközökként.
+/* MiTudi – 📚 Tanulássegéd: kutatással igazolt tanulási módszerek kipróbálható eszközökként.
  * #/tanulas                      – áttekintés és módszerek
  * #/tanulas/felidezes?l=s/l      – „Írd le, amire emlékszel” (aktív felidézés / Feynman), kulcsfogalom-ellenőrzéssel
  * #/tanulas/terkep?l=s/l         – gondolattérkép a leckéből

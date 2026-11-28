@@ -1,4 +1,4 @@
-/* Tudásműhely – teljes tartalomjegyzék: minden tantárgy, lecke, modell, kurzus, hibakereső és útvonal egy helyen. */
+/* MiTudi – teljes tartalomjegyzék: minden tantárgy, lecke, modell, kurzus, hibakereső és útvonal egy helyen. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

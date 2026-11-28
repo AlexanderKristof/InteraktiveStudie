@@ -1,4 +1,4 @@
-/* Tudásműhely – ∑ Képletgyűjtemény adatai (a megjelenítés és a kalkulátor: js/kepletek.js).
+/* MiTudi – ∑ Képletgyűjtemény adatai (a megjelenítés és a kalkulátor: js/kepletek.js).
  * Egy képlet: { id, c: 'kategória/alkategória', n: név, f: 'y = kifejezés', inv: { változó: 'átrendezett alak' vagy [több alak] },
  *   v: [[kulcs, jelentés, 'dimenzió:alapértelmezett egység', példaérték, { s: jel-HTML, c: állandó, neg, int, rng: [min, max] SI-ben }]],
  *   e: iskolai magyarázat, u: egyetemi (pontosabb) magyarázat, p: példa-szöveg, ln: kapcsolódó tananyag, k: kulcsszavak, h: kézzel írt képlet-HTML }

@@ -1,4 +1,4 @@
-/* Tudásműhely – 🔍 Kritikus gondolkodás: interaktív elemek és saját oldal (#/kritikus).
+/* MiTudi – 🔍 Kritikus gondolkodás: interaktív elemek és saját oldal (#/kritikus).
  * Leckében:  widget: { type: 'kg-alhir' }    – Álhír-felismerő: 16 kitalált cikk/poszt/kép, gyanús jelek megjelölése kattintással
  *            widget: { type: 'kg-erveles' }  – Érvelési hiba felismerő kvíz (23 példa, körönként 10)
  *            widget: { type: 'kg-grafikon' } – Félrevezető grafikon javító (levágott tengely, egyenetlen időtengely, terület-trükk)

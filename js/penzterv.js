@@ -1,4 +1,4 @@
-/* Tudásműhely – 💼 Személyes pénzügyi terv és 🏡 fenntartható háztartás (#/penzterv, #/penzterv/<eszkoz>)
+/* MiTudi – 💼 Személyes pénzügyi terv és 🏡 fenntartható háztartás (#/penzterv, #/penzterv/<eszkoz>)
  *   koltsegvetes – saját havi költségvetés, 50/30/20 összevetés, CSV export/import
  *   celok        – megtakarítási célok: határidő → havi összeg, haladás, kamatos kamat
  *   nyugdij      – nyugdíj-előtakarékosság (ÖNYP, NYESZ, nyugdíjbiztosítás, 20% adójóváírás)

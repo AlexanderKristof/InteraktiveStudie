@@ -1,4 +1,4 @@
-/* Tudásműhely – 🔁 Okos ismétlés (elosztott ismétlés az egész programban).
+/* MiTudi – 🔁 Okos ismétlés (elosztott ismétlés az egész programban).
  * Minden rossz válasz (Tesztközpont, lecke-kvíz, modell-kvíz, egyetemi kvíz, párbaj) bekerül egy ismétlő dobozba.
  * Az ismétlésnél jó válasz → hosszabb szünet (1 → 3 → 7 → 16 → 35 nap), rossz → vissza az 1. dobozba.
  * 5 jó ismétlés után a kérdés „megtanultnak” számít, és kikerül. Tárolás: 'srs' a böngészőben. */

@@ -1,4 +1,4 @@
-/* Tudásműhely – ⚽ Sport és tudomány: sportágak, kedvenc sportolók, leckék, F1-modell.
+/* MiTudi – ⚽ Sport és tudomány: sportágak, kedvenc sportolók, leckék, F1-modell.
  * A tartalom a „Tudtad?” tényekből jön: cat: 'sport', sport: 'foci', athletes: ['Puskás Ferenc'] */
 (function () {
   'use strict';

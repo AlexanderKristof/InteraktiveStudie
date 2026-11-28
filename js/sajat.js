@@ -1,4 +1,4 @@
-/* Tudásműhely – ✏️ Saját kérdések és kártyák.
+/* MiTudi – ✏️ Saját kérdések és kártyák.
  * Diák vagy tanár saját paklit (kérdéssort) írhat: 4 válaszos kérdések magyarázattal.
  * Gyakorlás teszt- vagy kártyamódban, nyomtatható feladatlap, megosztás fájlként (.json) vagy linkként.
  * Útvonal: #/sajat, #/sajat/<pakliId>, #/sajat?p=<kód> (megosztott pakli importálása). Tárolás: 'sajat.paklik'. */

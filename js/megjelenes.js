@@ -1,4 +1,4 @@
-/* Tudásműhely – Témák és megjelenés.
+/* MiTudi – Témák és megjelenés.
  * Színtémák (Alap, Óceán, Erdő, Naplemente, Lila – világos és sötét változattal, csak CSS-változók),
  * világos/sötét/rendszer szerinti mód, betűméret-csúszka élő előnézettel (80–160%),
  * a magas kontraszt és a csökkentett mozgás kapcsoló a Beállítások „Megjelenés” blokkjában.
@@ -12,7 +12,7 @@
 
   /* minta-színek a választógombokhoz: [világos akcentus, világos felület, sötét akcentus, sötét felület] */
   S.SCHEMES = [
-    { id: '', name: 'Alap', sw: ['#2357d9', '#eef1f8', '#6f9bff', '#171e2d'] },
+    { id: '', name: 'Alap', sw: ['#1f4fd1', '#eef1f8', '#7aa2ff', '#171e2d'] },
     { id: 'ocean', name: 'Óceán', sw: ['#086a80', '#e4f1f5', '#4fc6e0', '#10232a'] },
     { id: 'forest', name: 'Erdő', sw: ['#246a2b', '#e8f1e4', '#73d07d', '#152019'] },
     { id: 'sunset', name: 'Naplemente', sw: ['#b3431a', '#f7ebe3', '#ff9d6e', '#251a16'] },

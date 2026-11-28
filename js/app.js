@@ -1,4 +1,4 @@
-/* Tudásműhely – alkalmazás: útválasztás, oldalak, keresés, kvíz, haladás. */
+/* MiTudi – alkalmazás: útválasztás, oldalak, keresés, kvíz, haladás. */
 (function () {
   'use strict';
   var S = window.STUDIE;
@@ -42,8 +42,8 @@
         b.addEventListener('click', function () {
           var picked = opts[+b.dataset.k];
           if (picked.ok) score++;
-          if (S.srsRecord) S.srsRecord(q, picked.ok, { label: document.title.replace(/ – Tudásműhely$/, '') || 'Kvíz', href: location.hash });
-          if (S.logAnswer) S.logAnswer({ key: key, q: q.q, your: picked.t, right: q.options[q.answer], href: location.hash, label: document.title.replace(/ – Tudásműhely$/, '') }, picked.ok);
+          if (S.srsRecord) S.srsRecord(q, picked.ok, { label: document.title.replace(/ – MiTudi$/, '') || 'Kvíz', href: location.hash });
+          if (S.logAnswer) S.logAnswer({ key: key, q: q.q, your: picked.t, right: q.options[q.answer], href: location.hash, label: document.title.replace(/ – MiTudi$/, '') }, picked.ok);
           box.querySelectorAll('.opt').forEach(function (x) {
             x.disabled = true;
             if (opts[+x.dataset.k].ok) x.classList.add('right');
@@ -93,7 +93,7 @@
   function setNav(which) {
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('active', a.dataset.nav === which); });
   }
-  function title(t) { document.title = t ? t + ' – Tudásműhely' : 'Tudásműhely – interaktív tanulás'; }
+  function title(t) { document.title = t ? t + ' – MiTudi' : 'MiTudi – interaktív tanulás'; }
 
   function workshopRow() {
     var W = [['feladatok', '🧮', 'Feladatmegoldó', 'Matek, fizika, kémia, pénzügy – tippekkel és lépésenkénti megoldással'],
@@ -154,7 +154,7 @@
     }
     var models = Object.keys(S.models).map(function (k) { return S.models[k]; });
     main.innerHTML =
-      '<section class="hero"><h1>Tanulj bármit, a saját tempódban.</h1>' +
+      '<section class="hero">' + (S.kabala ? '<span class="mt-kabala mt-hero-kabala">' + S.kabala('koszon', 132) + '</span>' : '') + '<h1>Tanulj bármit, a saját tempódban.</h1>' +
       '<p class="lead">Interaktív leckék, kísérletek és kvízek, és egy felfedező, ami alkatrészeire szedve mutatja meg, mi miből áll és hogyan készül. Letöltés után internet nélkül is működik.</p>' +
       '<form class="search-big" id="hero-search"><input type="search" name="q" placeholder="Mi érdekel? pl. processzor, atom, Ohm-törvény…" aria-label="Keresés"><button class="btn primary" type="submit">Keresés</button></form>' +
       '<div class="chips">' + ['processzor', 'atom', 'akkumulátor', 'Ohm', 'FI relé', 'Pitagorasz', 'négyütemű motor', 'honfoglalás'].map(function (c) {
@@ -514,7 +514,7 @@
     main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Keresés</span></nav>' +
       '<h1>Keresés: „' + esc(q) + '”</h1><p class="muted">' + res.length + ' találat</p>' +
       (res.length ? '<div class="card results">' + res.slice(0, 60).map(function (it) { return resultRow(it, q); }).join('') + '</div>'
-        : '<div class="card empty"><p>Erre még nincs tananyag.</p><p>Próbáld másképp: rövidebb szóval, vagy nézz körül a <a href="#/">tantárgyak</a> és a <a href="#/felfedezo">felfedező</a> között.</p></div>');
+        : '<div class="card empty mt-empty">' + (S.kabala ? S.kabala('magyaraz', 84) : '') + '<p>Erre még nincs tananyag.</p><p>Próbáld másképp: rövidebb szóval, vagy nézz körül a <a href="#/">tantárgyak</a> és a <a href="#/felfedezo">felfedező</a> között.</p></div>');
     var input = document.getElementById('search');
     if (document.activeElement !== input) input.value = q;
   }
@@ -522,9 +522,14 @@
   function pageAbout() {
     setNav(''); title('Letöltés és használat');
     main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><span>Letöltés</span></nav>' +
-      '<article class="lesson-body"><h1>Hogyan töltsem le és használjam?</h1>' + md(
-        'A Tudásműhely egy egyszerű weboldal, ami **teljesen a saját gépeden fut**: nem kell hozzá internet, regisztráció vagy telepítés.\n\n' +
-        '**1. lehetőség: egyetlen fájl.** Töltsd le a `tudasmuhely-offline.html` fájlt (a `dist` mappában található), és nyisd meg dupla kattintással bármilyen böngészőben. Pendrive-ra is másolható, e-mailben is elküldhető.\n\n' +
+      '<article class="lesson-body"><section class="card pad mt-about">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('koszon', 96) + '</span>' : '') + '<h2 style="margin-top:0">Mi a MiTudi?</h2>' + md(
+        'A **MiTudi** ingyenes, magyar nyelvű, interaktív tanulóoldal mindenkinek: általános és középiskolásoknak, szakmát tanulóknak, egyetemistáknak és felnőtteknek. ' +
+        'Leckék, kvízek, szimulációk, virtuális kísérletek, képes füzetek és a „Mi miből áll?” felfedező – regisztráció és reklám nélkül, letöltve internet nélkül is.\n\n' +
+        'A név kérdés és válasz egyszerre: **„Mi tudi?”** – mit tudsz már, és mit tudhatsz meg ma? A kalauzunk egy kíváncsi ' + (S.kabalaNev ? S.kabalaNev().toLowerCase() : 'gepárd') + ', aki végigkísér a gyerekeknek szóló részeken. ' +
+        'A tananyag szabadon felhasználható (kód: MIT, tartalom: CC BY 4.0), a webcím: **mitudi.hu**.') + '</section>' +
+      '<h1>Hogyan töltsem le és használjam?</h1>' + md(
+        'A MiTudi egy egyszerű weboldal, ami **teljesen a saját gépeden fut**: nem kell hozzá internet, regisztráció vagy telepítés.\n\n' +
+        '**1. lehetőség: egyetlen fájl.** Töltsd le a `mitudi-offline.html` fájlt (a `dist` mappában található), és nyisd meg dupla kattintással bármilyen böngészőben. Pendrive-ra is másolható, e-mailben is elküldhető.\n\n' +
         '**2. lehetőség: a teljes mappa.** Töltsd le a projektet ZIP-ként (GitHubon: Code → Download ZIP), csomagold ki, és nyisd meg az `index.html` fájlt.\n\n' +
         '**3. lehetőség: telepítés alkalmazásként.** Ha a tananyag egy weboldalon van közzétéve (például az iskola szerverén), a böngésző menüjében válaszd a „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz” lehetőséget. Az első megnyitás után offline is működik, telefonon is.\n\n' +
         'A haladásod (elvégzett leckék, kvízeredmények) a böngésződben tárolódik ezen az eszközön. Ha másik gépre ülsz, ott elölről indul.\n\n' +
@@ -540,7 +545,8 @@
 
   function notFound() {
     title('Nem található');
-    main.innerHTML = '<div class="empty card"><h1>Ezt nem találjuk</h1><p>Lehet, hogy elírás van a címben.</p><a class="btn primary" href="#/">Vissza a kezdőlapra</a></div>';
+    main.innerHTML = '<div class="empty card mt-404">' + (S.kabala ? S.kabala('magyaraz', 120) : '') + '<h1>Ezt nem találjuk</h1><p>Lehet, hogy elírás van a címben, vagy ez az oldal már máshol van.</p>' +
+      '<p class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#/">Vissza a kezdőlapra</a> <a class="btn" href="#/tartalom">📚 Tartalomjegyzék</a></p></div>';
   }
 
   /* ---------- útválasztó ---------- */
@@ -678,7 +684,7 @@
       'table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:6px 6px;text-align:left;vertical-align:top}th{background:#f2f2f2;font-size:12px}' +
       'small{color:#444}.sec{font-size:12px;color:#333;margin-top:3px}.w{font-size:12px;color:#2357d9;margin-top:2px}@media print{.noprint{display:none}}</style></head><body>' +
       '<p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p><h1>Tanmenet: ' + esc(s.icon + ' ' + s.title) + '</h1>' +
-      '<div class="meta">' + esc(S.stageTitle(s.stage).replace(/^\S+\s/, '')) + ' · ' + s.lessons.length + ' lecke · kb. ' + total + ' perc önálló tanulás · Tudásműhely</div>' +
+      '<div class="meta">' + esc(S.stageTitle(s.stage).replace(/^\S+\s/, '')) + ' · ' + s.lessons.length + ' lecke · kb. ' + total + ' perc önálló tanulás · MiTudi</div>' +
       (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
       '<table><thead><tr><th>#</th><th>Lecke, részei, interaktív elemek</th><th>Szint</th><th>Idő</th><th>Kvíz + bank</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
     var w = window.open('', '_blank');

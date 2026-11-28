@@ -1,4 +1,4 @@
-/* Tudásműhely – 🕰️ Történelmi idővonal és térképek.
+/* MiTudi – 🕰️ Történelmi idővonal és térképek.
  *   Oldal:   #/idovonal  ·  #/idovonal/<korszak>  (pl. #/idovonal/kozepkor)  ·  ?e=<esemény-id> egy esemény kártyája
  *            #/idovonal/terkep  ·  #/idovonal/terkep/<térkép-id>  ·  #/idovonal/jatek  („Rakd sorba!”)
  *   Widget:  widget: { type: 'idovonal', options: { korszak: 'kozepkor', sav: 'hu' } }        – nagyítható idővonal

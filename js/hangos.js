@@ -1,4 +1,4 @@
-/* Tudásműhely – 🎧 Hangos tanulás.
+/* MiTudi – 🎧 Hangos tanulás.
  * A leckékből „podcast” készül: bevezető, a szakaszok felolvasható szövegre alakítva (jelölés, emojik,
  * képletek, mértékegységek, rövidítések, tizedes törtek kiejthető alakban), szünetek, a végén felolvasott
  * kvízkérdések gondolkodási idővel. A böngésző beépített felolvasóját (Web Speech API) használja.
@@ -294,10 +294,10 @@
     var mins = Math.max(1, Math.round((chars / 14 + pauses / 1000) / 60));
     var sum = l.summary ? endDot(toSpeech(l.summary)) : '';
     var introT = uni
-      ? 'Üdvözöllek! Ez a Tudásműhely hangos leckéje, egyetemi szinten. Tantárgy: ' + toSpeech(s.title) + '. Téma: ' + endDot(toSpeech(l.title)) + ' ' + sum + ' ' +
+      ? 'Üdvözöllek! Ez a MiTudi hangos leckéje, egyetemi szinten. Tantárgy: ' + toSpeech(s.title) + '. Téma: ' + endDot(toSpeech(l.title)) + ' ' + sum + ' ' +
         (lu && lu.text ? 'Először a szakmai összefoglaló következik' + (lu.glossary && lu.glossary.length ? ', majd a legfontosabb szakszavak' : '') + ', utána az alapok' : 'Ehhez a leckéhez nincs külön egyetemi kiegészítés, ezért az alapanyagot hallod') +
         (qs.length ? ', végül ' + qs.length + ' ellenőrző kérdés.' : '.') + ' A hanganyag nagyjából ' + mins + ' perc.'
-      : 'Szia! Ez a Tudásműhely hangos leckéje. Tantárgy: ' + toSpeech(s.title) + '. A mai téma: ' + endDot(toSpeech(l.title)) + ' ' + sum + ' Nagyjából ' + mins + ' percig tart' +
+      : 'Szia! Ez a MiTudi hangos leckéje. Tantárgy: ' + toSpeech(s.title) + '. A mai téma: ' + endDot(toSpeech(l.title)) + ' ' + sum + ' Nagyjából ' + mins + ' percig tart' +
         (qs.length ? ', a végén pedig ' + qs.length + ' kérdéssel ellenőrizheted magad.' : '.') + ' Kezdjük!';
     intro.items = chunks(introT.replace(/\s+/g, ' ')).map(function (c) { return { t: c, p: 380 }; });
     intro.items[intro.items.length - 1].p = 1000;
@@ -474,7 +474,7 @@
   function mediaSetup() {
     if (typeof navigator === 'undefined' || !navigator.mediaSession || !P.l) return;
     try {
-      if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: P.l.title, artist: 'Tudásműhely – Hangos tanulás', album: P.s.title + (P.list ? ' · ' + listTitle(P.list).replace(/^\S+\s/, '') : '') });
+      if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: P.l.title, artist: 'MiTudi – Hangos tanulás', album: P.s.title + (P.list ? ' · ' + listTitle(P.list).replace(/^\S+\s/, '') : '') });
       var h = { play: play, pause: pause, stop: pause, previoustrack: prevSeg, nexttrack: nextSeg, seekbackward: function () { go(P.i - 1); }, seekforward: function () { go(P.i + 1); } };
       Object.keys(h).forEach(function (k) { try { navigator.mediaSession.setActionHandler(k, h[k]); } catch (e) { /* nem támogatott művelet */ } });
     } catch (e) { /* */ }

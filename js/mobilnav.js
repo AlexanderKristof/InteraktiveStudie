@@ -1,4 +1,4 @@
-/* Tudásműhely – 📱 alsó menüsor telefonon (mint egy appban) + „Menü” lap az összes oldallal. */
+/* MiTudi – 📱 alsó menüsor telefonon (mint egy appban) + „Menü” lap az összes oldallal. */
 (function () {
   'use strict';
   if (typeof document === 'undefined') return;
@@ -9,7 +9,7 @@
     ['#/teszt', '📝', 'Tesztközpont'], ['#/ismetles', '🔁', 'Mai ismétlés'], ['#/parbaj', '⚔️', 'Párbaj'], ['#/sajat', '✏️', 'Saját kérdések'],
     ['#/tanulas', '📚', 'Tanulássegéd'], ['#/felkeszito', '📅', 'Vizsgára'], ['#/tudtad', '💡', 'Tudtad?'], ['#/sport', '⚽', 'Sport'],
     ['#/nyelvek', '🗣️', 'Nyelvek'], ['#/utvonalak', '🧭', 'Útvonalak'], ['#/tanaroknak', '👩‍🏫', 'Tanároknak'], ['#/edzoknek', '🏋️', 'Edzőknek'],
-    ['#/tartalom', '📚', 'Tartalomjegyzék'], ['#/haladas', '📈', 'Haladásom'], ['#/jegyzetek', '📝', 'Jegyzeteim'], ['#/beallitasok', '⚙️', 'Beállítások']
+    ['#/tartalom', '🗂️', 'Tartalomjegyzék'], ['#/haladas', '📈', 'Haladásom'], ['#/jegyzetek', '🗒️', 'Jegyzeteim'], ['#/beallitasok', '⚙️', 'Beállítások']
   ];
   /* a bővítmények (labor, szimulátorok, pályaorientáció…) maguktól is felkerülnek, ha léteznek */
   var EXTRA = [['labor', '🧪', 'Virtuális labor'], ['aramkor', '🔌', 'Áramkör-labor'], ['feladatok', '🧮', 'Feladatmegoldó'], ['szimulatorok', '💹', 'Szimulátorok'], ['palya', '🧭', 'Pályaorientáció'], ['setup', '🏁', 'Setup-szimulátor'], ['erettsegi', '🎓', 'Érettségi'], ['szoba', '🌐', 'Online szoba'], ['osztaly', '🏫', 'Osztályterem'], ['kodolas', '💻', 'Programozás'], ['szabadulo', '🔐', 'Szabadulószoba'], ['idovonal', '🕰️', 'Idővonal'], ['gyengepontok', '🎯', 'Gyengepontok'], ['magyarazd', '🗣️', 'Magyarázd el!'], ['fuzet', '📓', 'Jegyzetfüzet'], ['kepletek', '📐', 'Képletek'], ['jatekter', '🎱', 'Játéktér'], ['molekula', '⚗️', 'Molekulaépítő'], ['hangos', '🎧', 'Hangos tanulás'], ['penzterv', '💼', 'Pénzügyi terv és háztartás'], ['szulo', '👪', 'Szülői felület'], ['kritikus', '🔍', 'Kritikus gondolkodás'], ['zene', '🎵', 'Zene'], ['rajz', '🎨', 'Rajz'], ['agytorna', '🧩', 'Agytorna'], ['gepeles', '⌨️', 'Gépelés-tanuló'], ['digi', '🖱️', 'Digitális gyakorló'], ['karrier', '💼', 'Karrier-műhely'], ['szamolas', '🔢', 'Számolás játszva'], ['mesek', '📖', 'Felfedező mesék'], ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek'], ['projektek', '🏕️', 'Táborok és projektek'], ['kvizest', '🎉', 'Családi kvízest'], ['biosim', '🧫', 'Biológiai szimulációk'], ['jegyzetkartya', '🪄', 'Jegyzetből kártya'], ['naptar', '🗓️', 'Jeles napok naptára'], ['terkep', '🗺️', 'Térképjáték'], ['irodalom', '📕', 'Irodalmi kalauz'], ['vizsga', '🚗', 'KRESZ és szakmai vizsgák'], ['szakmasim', '🧰', 'Szakmai szimulátorok'], ['szinkron', '🔄', 'Átvitel']];

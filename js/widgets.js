@@ -1,4 +1,4 @@
-/* Tudásműhely – interaktív elemek (widgetek).
+/* MiTudi – interaktív elemek (widgetek).
  * Leckében így lehet használni:  widget: { type: 'ohm', options: { ... } }
  * Elérhető típusok: ohm, soros-parhuzamos, feszultsegeses, negyutemu, attetel,
  * akkupakk, fuggveny, pitagorasz, gyakorlas, idovonal, hajitas, atomepito. */

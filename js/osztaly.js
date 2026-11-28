@@ -1,4 +1,4 @@
-/* Tudásműhely (MiTudi) – 🏫 Osztályterem.
+/* MiTudi – 🏫 Osztályterem.
  * Bárki létrehoz egy osztálytermet (név) → belépési kód + meghívó link (#/osztaly/KOD) + QR-kód. A tagok becenévvel,
  * fiók nélkül lépnek be (Supabase névtelen munkamenet, ugyanaz, mint a párbajszobáknál: S.sb – js/szobak.js).
  * A tagok eredményei mindenből automatikusan bekerülnek, és az osztályterem minden tagja látja mindenki eredményét.

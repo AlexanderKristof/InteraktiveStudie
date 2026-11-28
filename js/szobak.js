@@ -1,4 +1,4 @@
-/* Tudásműhely (MiTudi) – 🌐 Online párbajszobák.
+/* MiTudi – 🌐 Online párbajszobák.
  * Valódi többjátékos kvíz távoli barátokkal: a gazda szobát nyit, a többiek linkkel / kóddal / QR-kóddal lépnek be,
  * mindenki a saját eszközén válaszol, a ranglista élőben frissül (Supabase: Postgres + Realtime).
  *

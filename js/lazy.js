@@ -1,4 +1,4 @@
-/* Tudásműhely – ⚡ gyorsabb betöltés.
+/* MiTudi – ⚡ gyorsabb betöltés.
  * A nagy adatcsomagok (egyetemi kurzusok, egyszerű magyarázatok, kérdésbank, Tudtad?, nyelvek,
  * szakmai kiegészítők) nem az első képernyő előtt töltődnek be, hanem utána, a háttérben.
  * Az index.html-ben így szerepelnek:  <script data-lazy="csoport" data-src="data/…/fajl.js"></script>

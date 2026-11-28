@@ -1,0 +1,7 @@
+# MiTudi – minden tartalom szabadon bejárható. A statikus, kereshető oldalakat a tools/seo.js generálja.
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /supabase/
+
+Sitemap: https://mitudi.hu/sitemap.xml

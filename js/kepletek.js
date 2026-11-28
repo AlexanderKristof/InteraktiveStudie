@@ -1,4 +1,4 @@
-/* Tudásműhely – ∑ Képletgyűjtemény és kalkulátorok.
+/* MiTudi – ∑ Képletgyűjtemény és kalkulátorok.
  * Adat: data/kepletek.js (STUDIE.KEPLETEK = { cats, list }).
  * Útvonalak: #/kepletek (kereső, kategóriák, kedvencek) · #/kepletek/<id> (képlet + kalkulátor) · #/kepletek/lap (nyomtatható képletlap)
  * A képletek szövegesen vannak megadva ("v = s/t"); ezt egy kis elemző (parse) fa-szerkezetté alakítja,
@@ -688,7 +688,7 @@
     function paint() {
       var fv = favs();
       var chosen = list.filter(function (F) { return (sel.c.indexOf(F.c) >= 0 || sel.c.indexOf(F.c.split('/')[0]) >= 0) && (!sel.fav || fv.indexOf(F.id) >= 0); });
-      var out = '<h2 class="kp-sheet-t">Képletlap <small>– Tudásműhely · ' + chosen.length + ' képlet</small></h2>', last = '';
+      var out = '<h2 class="kp-sheet-t">Képletlap <small>– MiTudi · ' + chosen.length + ' képlet</small></h2>', last = '';
       chosen.forEach(function (F) {
         var cc = catOf(F), g = (cc.cat ? cc.cat.title : '') + (cc.sub ? ' · ' + cc.sub[1] : '');
         if (g !== last) { out += (last ? '</div>' : '') + '<h3>' + esc(g) + '</h3><div class="kp-sheet-g">'; last = g; }

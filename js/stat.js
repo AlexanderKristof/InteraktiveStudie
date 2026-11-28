@@ -1,4 +1,4 @@
-/* Tudásműhely – névtelen látogatásszámlálás (GoatCounter: tudasmuhely.goatcounter.com).
+/* MiTudi – névtelen látogatásszámlálás (GoatCounter: tudasmuhely.goatcounter.com – a régi néven marad, amíg a tulajdonos át nem nevezi a GoatCounter-oldalt).
  * Csak a közzétett weboldalon fut (mitudi.hu, illetve a régi alexanderkristof.github.io cím), a letöltött / offline változat semmit nem küld.
  * Nincs süti, nincs személyes adat; csak az oldal neve (lekérdezési rész NÉLKÜL – pl. a haladás-link adatai
  * soha nem mennek el), a böngésző típusa, a képernyőméret és az ország. A botokat a GoatCounter kiszűri.

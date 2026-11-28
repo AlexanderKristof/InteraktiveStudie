@@ -1,4 +1,4 @@
-/* Tudásműhely – 🌍 Földrajzi térképjáték.
+/* MiTudi – 🌍 Földrajzi térképjáték.
  * Saját, egyszerűsített SVG-térképek valós koordinátákból (Natural Earth, közkincs – data/terkep-geo.js).
  * Térképek: Európa országai, a világ országai (kontinensenként is), Magyarország megyéi, magyar és európai
  * folyók / tavak / hegységek. Játékmódok: Hol van? · Mi ez? · Fővárosok párosítása · Térképes tipp · Időre · Felfedező.

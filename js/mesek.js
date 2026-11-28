@@ -1,4 +1,4 @@
-/* Tudásműhely – 📖 Felfedező mesék (Kicsiknek, 6–10 év).
+/* MiTudi – 📖 Felfedező mesék (Kicsiknek, 6–10 év).
  * Útvonalak: #/mesek (mesepolc + matricaalbum)  ·  #/mesek/<id> (a mese)
  * Adat: data/mesek.js (S.MESEK). Jelenetenként saját SVG-illusztráció: az itt lévő kis „rajzkészlet” elemeiből áll össze
  * ('háttér|elem x y méret változat|…'). Döntések, kedves visszaterelés, 3–5 kis kérdés, a végén „Mit tanultál?” + matrica.
@@ -177,7 +177,7 @@
     var M = S.MESEK || [], st = store(), uni = S.level === 'egyetem';
     var got = M.filter(function (m) { return st[m.id] && st[m.id].n; }).length;
     main.innerHTML = crumbs('Felfedező mesék') +
-      '<div class="mk-page"><section class="mk-hero"><h1>📖 Felfedező mesék</h1><p class="lead">Interaktív történetek, amelyekben <b>te döntesz</b>! Közben sok érdekeset megtudsz a természetről, a testedről, a múltról és arról, hogyan vigyázz magadra.</p>' +
+      '<div class="mk-page"><section class="mk-hero">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('magyaraz', 104) + '</span>' : '') + '<h1>📖 Felfedező mesék</h1><p class="lead">Interaktív történetek, amelyekben <b>te döntesz</b>! Közben sok érdekeset megtudsz a természetről, a testedről, a múltról és arról, hogyan vigyázz magadra.</p>' +
       (ttsOk ? '<label class="kk-tts"><input type="checkbox" id="mk-auto"' + (autoRead() ? ' checked' : '') + '> 🔊 Olvassa fel a meséket magától</label>' : '') + '</section>' +
       '<div class="mk-shelf">' + M.map(function (m) {
         var x = st[m.id] || {}, start = m.scenes[m.start];

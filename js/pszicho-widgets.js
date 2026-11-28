@@ -1,4 +1,4 @@
-/* Tudásműhely – 🧠 Pszichológia és mentális egészség: interaktív elemek.
+/* MiTudi – 🧠 Pszichológia és mentális egészség: interaktív elemek.
  * Leckében:  widget: { type: 'psz-segitseg' }            – „Ha most nehéz” doboz (options.full: bővebb változat)
  *            widget: { type: 'psz-legzes' }              – légzőgyakorlat (doboz-légzés / 4-7-8 / lassú légzés), csökkentett mozgással is
  *            widget: { type: 'psz-hangulat' }            – hangulatnapló (csak helyben, S.store), grafikon, törölhető

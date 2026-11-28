@@ -1,4 +1,4 @@
-/* Tudásműhely – ⚡ Virtuális áramkör-labor (egyenáramú, törpefeszültségű szimuláció).
+/* MiTudi – ⚡ Virtuális áramkör-labor (egyenáramú, törpefeszültségű szimuláció).
  * Widget:  widget: { type: 'aramkor-labor', options: { challenge: 'lampa' | 'soros' | 'oszto' | 'led' | 'amper' | 'biztositek', mode: 'free' } }
  * Önálló oldal: #/aramkor   (#/aramkor/<feladat-id> vagy #/aramkor/szabad)
  *

@@ -1,4 +1,4 @@
-/* Tudásműhely – oldalankénti eszköztár: ⭐ kedvenc, 🔊 felolvasás, 📝 saját jegyzet; „Jegyzeteim” oldal.
+/* MiTudi – oldalankénti eszköztár: ⭐ kedvenc, 🔊 felolvasás, 📝 saját jegyzet; „Jegyzeteim” oldal.
  * Kulcsok: 'lecke:tantárgy/lecke', 'modell:id', 'szakszo:kurzus/fogalom'. Tárolás: 'favs', 'notes' (a fájlmentésbe is bekerül). */
 (function () {
   'use strict';
@@ -90,7 +90,7 @@
         var n = notes[k];
         return '<div class="card pad"><div class="row" style="justify-content:space-between"><a href="' + n.href + '"><b>' + (n.icon || '📝') + ' ' + esc(n.title) + '</b></a><small class="muted">' + esc(n.kind || '') + ' · ' + esc(n.date || '') + '</small></div>' +
           '<div class="note-text">' + esc(n.text).replace(/\n/g, '<br>') + '</div></div>';
-      }).join('') + '</div><p><button type="button" class="btn" id="nt-print">🖨 Jegyzetek nyomtatása</button></p>' : '<p class="muted">Még nincs jegyzeted.</p>');
+      }).join('') + '</div><p><button type="button" class="btn" id="nt-print">🖨 Jegyzetek nyomtatása</button></p>' : (!fk.length && S.kabala ? '<div class="card empty mt-empty">' + S.kabala('magyaraz', 80) + '<p>Még nincs jegyzeted és kedvenced.</p><p class="muted">Nyiss meg egy leckét, és a cím alatti ☆ vagy 📝 gombbal kezdd el!</p></div>' : '<p class="muted">Még nincs jegyzeted.</p>'));
     main.querySelectorAll('[data-unfav]').forEach(function (b) {
       b.addEventListener('click', function () { var f = S.store.get('favs', {}); delete f[b.dataset.unfav]; S.store.set('favs', f); S.pageJegyzetek(main); });
     });

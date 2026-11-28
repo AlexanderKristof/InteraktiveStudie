@@ -1,8 +1,8 @@
-/* Tudásműhely – Haladás: összesítés, napi sorozat, kitűzők, mentés/betöltés fájlba. */
+/* MiTudi – Haladás: összesítés, napi sorozat, kitűzők, mentés/betöltés fájlba. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
-  var PREFIX = 'tudasmuhely.';
+  var PREFIX = 'tudasmuhely.'; /* a régi előtag szándékosan marad (MiTudi-átnevezés): így megmaradnak a mentett adatok; a mentésfájl app-azonosítója is ezért 'tudasmuhely' */
 
   function today(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 
@@ -91,7 +91,7 @@
     var blob = new Blob([JSON.stringify({ app: 'tudasmuhely', version: 1, date: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'tudasmuhely-haladas-' + today() + '.json';
+    a.download = 'mitudi-haladas-' + today() + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
@@ -104,7 +104,7 @@
         if (!confirm('Betöltöd a mentést (' + (j.date || '').slice(0, 10) + ')? A jelenlegi haladásod felülíródik.')) return;
         Object.keys(j.data).forEach(function (k) { S.store.set(k, j.data[k]); });
         done(true);
-      } catch (e) { alert('Ez nem egy Tudásműhely mentésfájl.'); }
+      } catch (e) { alert('Ez nem egy MiTudi mentésfájl.'); }
     };
     r.readAsText(file);
   }
