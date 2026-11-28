@@ -71,6 +71,7 @@ STUDIE.addSubject({
       level: 2, minutes: 16,
       summary: 'DNS, gén, allél, genotípus és fenotípus, Mendel kísérletei, és hogyan jósoljuk meg az utódokat Punnett-táblával.',
       tags: ['genetika', 'öröklődés', 'DNS', 'gén', 'allél', 'domináns', 'recesszív', 'genotípus', 'fenotípus', 'homozigóta', 'heterozigóta', 'Mendel', 'Punnett-tábla', 'kodominancia', 'vércsoport', 'ivari kromoszóma', 'mutáció'],
+      widgets: [{ type: 'biosim-punnett' }],
       sections: [
         {
           title: 'DNS, gén, allél',
@@ -156,6 +157,7 @@ STUDIE.addSubject({
       level: 3, minutes: 16,
       summary: 'Darwin és a természetes szelekció, az evolúció bizonyítékai, táplálékláncok, ökoszisztémák és az anyag körforgása.',
       tags: ['evolúció', 'Darwin', 'természetes szelekció', 'alkalmazkodás', 'mutáció', 'fajképződés', 'antibiotikum-rezisztencia', 'ökológia', 'ökoszisztéma', 'tápláléklánc', 'táplálékhálózat', 'termelő', 'fogyasztó', 'lebontó', 'populáció', 'életközösség', 'szénkörforgás', 'biodiverzitás'],
+      widgets: [{ type: 'biosim-bogarak' }],
       sections: [
         {
           title: 'Darwin és a természetes szelekció',
