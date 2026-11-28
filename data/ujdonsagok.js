@@ -3,6 +3,20 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-28-hullam1', date: '2026-11-28', title: '🎉 Nagy bővítés: kicsiknek, felnőtteknek, szülőknek – 12 új oldal, 4 új tantárgy, 8 képes füzet',
+    plus: [['+12', 'új oldal'], ['+4', 'tantárgy'], ['+40', 'lecke'], ['+142', 'leckekvíz-kérdés'], ['+272', 'tesztkérdés'], ['+29', '„Tudtad?” tény'], ['+8', 'képes füzet'], ['+6', 'interaktív mese']],
+    items: [
+      ['📚 Miért? Hogyan? – 8 lapozható képes füzet (dinoszauruszok, emberi test, űr, lovagok, óceánok, állatok, feltalálások, időjárás), nyomtatható, matricagyűjtéssel', '#/fuzetek'],
+      ['🔢 Számolás játszva (szorzótábla, fejszámolás, óra, pénz, pizzatörtek) és 📖 6 interaktív Felfedező mese', '#/szamolas'],
+      ['👪 Szülői felület (mit gyakorolt a gyerek, célok, heti jelentés) és Szülőknek tantárgy', '#/szulo'],
+      ['🖱️ Digitális készségek tantárgy + mini táblázatkezelő, e-mail-gyakorló, jelszómérő, adathalász-kvíz', '#/digi'],
+      ['💼 Pénzügyi terv és háztartás: költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem, szigetelés', '#/penzterv'],
+      ['💼 Karrier és soft skillek: interjú-szimulátor, helyzetgyakorlatok, Eisenhower-mátrix, prezentáció-időzítő', '#/karrier'],
+      ['🧩 Agytorna (sudoku, mintázat, memória, téri látás, logika, napi feladvány) és ⌨️ gépelés-tanuló magyar billentyűzettel', '#/agytorna'],
+      ['🔍 Kritikus gondolkodás: álhír-felismerő, érvelési hibák, félrevezető grafikonok, reklámtrükkök', '#/kritikus'],
+      ['🎵 Zene (zongora, ritmus, hallás, kotta, hangszerek) és 🎨 Rajz (10 lecke lépésenként, rajzvászon)', '#/zene']
+    ] });
+
   N({ id: '2026-11-28-osztaly', date: '2026-11-28', title: '🏫 Osztályterem – közös tanulás, látható eredmények',
     plus: [['+1', 'online osztályterem'], ['+5', 'nézet (ranglista, tantárgyak, tagok, idővonal, párbaj)']],
     items: [
