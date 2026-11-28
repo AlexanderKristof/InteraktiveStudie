@@ -3064,6 +3064,25 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
   body[data-page="fuzetek"] a { color: #000; text-decoration: none; }
   body[data-page="fuzetek"] .kf-sol { color: #000; }
   body[data-page="fuzetek"] .btn { display: none; }
+  body[data-page="fuzetek"] main { outline: none !important; border: 0 !important; box-shadow: none !important; }
+  body[data-page="fuzetek"] .kf-print .kf-extra { display: none; }
+  body[data-page="fuzetek"] .kf-page { font-size: 9.5pt; padding-bottom: 6mm; }
+  body[data-page="fuzetek"] .kf-page p { font-size: 9.5pt; line-height: 1.35; margin: .35em 0; }
+  body[data-page="fuzetek"] .kf-h { font-size: 13pt; margin-bottom: 4px; }
+  body[data-page="fuzetek"] .kf-art { margin: 6px 0; }
+  body[data-page="fuzetek"] .kf-art svg { max-height: 74mm; }
+  body[data-page="fuzetek"] .kf-art figcaption { font-size: 8pt; margin-top: 2px; }
+  body[data-page="fuzetek"] .kf-tudtad { padding: 5px 8px; margin: 6px 0; font-size: 9pt; }
+  body[data-page="fuzetek"] .kf-fact { padding: 6px 8px; } body[data-page="fuzetek"] .kf-facts { gap: 6px; }
+  body[data-page="fuzetek"] .kf-tl li { padding-bottom: 4px; }
+  body[data-page="fuzetek"] .kf-qz { margin: 5px 0; padding: 4px 8px; }
+  body[data-page="fuzetek"] .kf-qq { margin: 2px 0 4px !important; }
+  body[data-page="fuzetek"] .kf-popts { font-size: 9pt; }
+  body[data-page="fuzetek"] .kf-toc a { padding: 2px; }
+  body[data-page="fuzetek"] .kf-stk svg { width: 80px; height: 80px; }
+  body[data-page="fuzetek"] .kf-t-idovonal .kf-art svg, body[data-page="fuzetek"] .kf-t-tudtad .kf-art svg { max-height: 52mm; }
+  body[data-page="fuzetek"] .kf-tl li { display: block; padding: 1px 0 3px 14px; font-size: 9pt; }
+  body[data-page="fuzetek"] .kf-tl li b { font-size: 9.5pt; margin-right: 6px; }
 }
 
 /* ==== penzterv – pénzügyi terv és fenntartható háztartás ==== */
