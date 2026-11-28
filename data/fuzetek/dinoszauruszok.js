@@ -177,57 +177,39 @@
     lab(268, 212, 250, 180, 'busz: 12 m', 'middle') + t(200, 292, 'Egy kocka a vonalzón 5 méter.', { s: 11 }),
     'Méret-összehasonlítás vonalzóval: óriás növényevő, T. rex, busz és ember');
 
-  /* lábtartás szemből: gyík (vállból oldalra kinyúló, könyökben lefelé hajló lábak, alacsony test) és
-     dinoszaurusz (oszlopszerű lábak a test alatt; a combcsont feje oldalról illik a medence üregébe) */
-  var LZ = '#7fae5c', DN = '#6f9a92';
-  function boneHint(x1, y1, x2, y2, x3, y3) { /* áttetsző csont a végtagban: felső csont gömbfejjel + alsó csont */
-    var d = 'M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2 + (x3 != null ? ' L' + x3 + ' ' + y3 : '');
-    return '<g opacity=".75"><path d="' + d + '" fill="none" stroke="#6b5a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + BONE + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<circle cx="' + x1 + '" cy="' + y1 + '" r="3.6" fill="' + BONE + '" stroke="#6b5a3a" stroke-width="1.2"/></g>';
-  }
-  function lizLeg(m) {
-    var X = function (v) { return (100 + m * v).toFixed(1); };
-    return '<path d="M' + X(30) + ' 210 C' + X(44) + ' 202 ' + X(60) + ' 198 ' + X(72) + ' 201 C' + X(82) + ' 204 ' + X(84) + ' 214 ' + X(82) + ' 224 L' + X(81) + ' 234 L' + X(69) + ' 234 L' + X(70) + ' 220 C' + X(70) + ' 214 ' + X(66) + ' 212 ' + X(60) + ' 213 C' + X(50) + ' 215 ' + X(40) + ' 220 ' + X(30) + ' 226 Z" fill="' + skin(LZ) + '"/>' +
-      '<path d="M' + X(70) + ' 233 l' + (-m * 10) + ' 5 M' + X(73) + ' 235 l' + (-m * 4) + ' 6 M' + X(76) + ' 235 l' + (m * 1) + ' 6 M' + X(79) + ' 235 l' + (m * 6) + ' 5 M' + X(81) + ' 233 l' + (m * 11) + ' 3" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/>' +
-      (m > 0 ? boneHint(X(34), 214, X(72), 207, X(76), 230) : '');
-  }
-  function dinoLeg(m) {
-    var X = function (v) { return (300 + m * v).toFixed(1); };
-    return '<path d="M' + X(16) + ' 150 C' + X(14) + ' 176 ' + X(18) + ' 204 ' + X(16) + ' 228 Q' + X(15) + ' 238 ' + X(24) + ' 238 L' + X(46) + ' 238 Q' + X(54) + ' 238 ' + X(52) + ' 228 C' + X(50) + ' 204 ' + X(54) + ' 176 ' + X(52) + ' 144 Z" fill="' + skin(DN) + '"/>' +
-      '<path d="M' + X(23) + ' 238 v-5 M' + X(34) + ' 238 v-6 M' + X(45) + ' 238 v-5 M' + X(17) + ' 192 q16 5 34 0" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' +
-      (m > 0 ? boneHint(X(24), 140, X(34), 186, X(34), 230) : '');
-  }
-  var LZB = 'M54 218 C54 206 76 200 100 200 C124 200 146 206 146 218 C146 228 124 232 100 232 C76 232 54 228 54 218 Z';
-  var LZH = 'M80 210 C84 200 116 200 120 210 C120 220 112 232 100 233 C88 232 80 220 80 210 Z';
-  var DNB = 'M246 130 C246 100 270 84 300 84 C330 84 354 100 354 130 C354 154 332 166 300 166 C268 166 246 154 246 130 Z';
+  /* lábtartás: fent oldalnézet (gyík / két lábon járó dinoszaurusz), lent egyszerű szemből nézett vázlat */
+  var LZ = '#7fae5c', DN = '#c08a58';
+  var LZS = 'M12 146 C40 142 70 134 92 128 C110 122 140 119 156 123 C162 124 166 121 172 120 C180 119 188 123 193 130 C191 134 184 135 178 134 C170 136 164 138 158 139 C140 143 110 145 92 144 C70 146 40 148 12 146 Z';
+  function stick(d, c, w) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w + 2.6) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function toes(x, y, dir) { return '<path d="M' + x + ' ' + y + ' l' + (dir * 7) + ' 1 M' + x + ' ' + y + ' l' + (dir * 6) + ' 4 M' + x + ' ' + y + ' l' + (dir * 2) + ' 5 M' + x + ' ' + y + ' l' + (-dir * 4) + ' 3" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>'; }
+  function strip(x1, x2) { return '<path d="M' + x1 + ' 150 H' + x2 + '" stroke="#8a7044" stroke-width="2"/><path d="M' + x1 + ' 150 H' + x2 + ' V156 H' + x1 + ' Z" fill="' + K.pat('sand', '#8a7044', { op: 0.6 }) + '"/>'; }
   var legs = K.svg('<rect width="400" height="300" fill="' + PAPER + '"/>' + ground(240) +
     t(100, 30, 'GYÍK', { s: 14, w: 700 }) + t(300, 30, 'DINOSZAURUSZ', { s: 14, w: 700 }) +
     '<line x1="200" y1="45" x2="200" y2="236" stroke="#bbb" stroke-dasharray="5 4"/>' +
-    /* gyík */
-    K.shadow(100, 241, 84, 5, 0.22) +
-    '<g stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round">' +
-    '<path d="M70 206 C80 198 120 198 130 206" fill="none" stroke-width="1"/>' +
-    lizLeg(-1) + lizLeg(1) +
-    '<path d="' + LZB + '" fill="' + skin(LZ) + '"/>' + scl(LZB, LZ, 0.6) +
-    '<path d="' + LZH + '" fill="' + K.ball(LZ, { k: 0.3, cy: 0.2 }) + '"/>' + scl(LZH, LZ, 0.45) +
-    '<ellipse cx="83" cy="211" rx="3.6" ry="3.2" fill="#e8c34a"/><ellipse cx="117" cy="211" rx="3.6" ry="3.2" fill="#e8c34a"/><path d="M83 209 v4 M117 209 v4" stroke-width="1.8"/>' +
-    '<path d="M86 225 Q100 231 114 225" fill="none" stroke-width="1.3"/><circle cx="96" cy="227" r=".9" fill="' + INK + '"/><circle cx="104" cy="227" r=".9" fill="' + INK + '"/></g>' +
-    /* dinoszaurusz (hosszú nyakú növényevő szemből) */
-    K.shadow(300, 240, 70, 5, 0.22) +
-    '<g stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round">' +
-    '<path d="M334 150 C350 170 366 200 384 232 C366 228 346 200 326 160 Z" fill="' + mix(DN, -0.2) + '"/>' +
-    '<path d="M262 112 C268 90 282 76 286 62 L314 62 C318 76 332 90 338 112 Z" fill="' + skin(DN) + '"/>' + scl('M262 112 C268 90 282 76 286 62 L314 62 C318 76 332 90 338 112 Z', DN, 0.6) +
-    '<path d="M282 60 C280 48 288 42 300 42 C312 42 320 48 318 60 C316 72 310 78 300 78 C290 78 284 72 282 60 Z" fill="' + K.ball(DN, { k: 0.3 }) + '"/>' +
-    '<path d="M290 50 Q300 40 310 50" fill="' + mix(DN, -0.15) + '" stroke-width="1.2"/><circle cx="296" cy="50" r="1.2" fill="' + INK + '"/><circle cx="304" cy="50" r="1.2" fill="' + INK + '"/>' +
-    '<ellipse cx="284.5" cy="59" rx="3" ry="3.4" fill="#e8c34a"/><ellipse cx="315.5" cy="59" rx="3" ry="3.4" fill="#e8c34a"/><circle cx="284" cy="59" r="1.4" fill="' + INK + '"/><circle cx="316" cy="59" r="1.4" fill="' + INK + '"/>' +
-    '<path d="M290 71 Q300 75 310 71" fill="none" stroke-width="1.2"/>' +
-    dinoLeg(-1) + dinoLeg(1) +
-    '<path d="' + DNB + '" fill="' + skin(DN) + '"/>' + scl(DNB, DN, 0.8) + '<path d="M266 152 C288 162 312 162 334 152" fill="none" stroke-width="1" opacity=".5"/>' +
-    boneHint(324, 140, 334, 186) + '<path d="M314 134 C316 128 322 126 328 130" fill="none" stroke="#6b5a3a" stroke-width="2" opacity=".8"/></g>' +
-    lab(42, 222, 40, 120, 'a láb oldalra áll,\na test szinte a földön', 'start') +
-    lab(266, 200, 240, 212, 'a láb egyenesen\na test alatt', 'end') + lab(300, 118, 256, 96, 'a test magasan', 'end') +
-    t(100, 265, 'kúszva, tekeregve megy', { s: 12 }) + t(300, 265, 'gyorsan, kitartóan jár', { s: 12 }) + t(200, 288, '(szemből nézve)', { s: 11 }),
-    'Szemből nézve: a gyík lába vállból oldalra áll és könyökben lefelé hajlik, a dinoszauruszé egyenes oszlopként a teste alatt van');
+    strip(8, 194) + strip(206, 392) +
+    /* gyík oldalról: alacsony test, könyökben hajló, oldalra álló lábak, hosszú farok */
+    stick('M140 140 L132 145 L128 150', mix(LZ, -0.3), 4) + stick('M96 141 L88 144 L84 150', mix(LZ, -0.3), 4.5) +
+    '<path d="' + LZS + '" fill="' + skin(LZ) + '" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>' + scl(LZS, LZ, 0.55) +
+    '<path d="M40 141 C80 131 130 122 168 122" fill="none" stroke="' + mix(LZ, -0.35) + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+    '<circle cx="179" cy="125" r="2.8" fill="#f2d35b" stroke="' + INK + '" stroke-width="1"/><circle cx="179.5" cy="125" r="1.2" fill="' + INK + '"/><path d="M191 131 L176 132" stroke="' + INK + '" stroke-width="1.1"/><circle cx="189" cy="127" r=".9" fill="' + INK + '"/>' +
+    stick('M148 138 L158 139 L164 149', LZ, 5) + toes(164, 149, 1) +
+    stick('M104 140 L118 139 L112 149', LZ, 6) + toes(112, 149, 1) +
+    /* két lábon járó dinoszaurusz oldalról: a lábak a test alatt */
+    K.shadow(300, 151, 60, 3) + trex(296, 150, 0.5, DN) +
+    /* szemből nézett vázlatok */
+    t(200, 172, '(szemből nézve)', { s: 11 }) +
+    '<g stroke="' + INK + '" stroke-linejoin="round">' +
+    '<ellipse cx="100" cy="226" rx="24" ry="9" fill="' + skin(LZ) + '" stroke-width="1.8"/>' +
+    stick('M80 224 L60 214 L56 238', LZ, 4) + stick('M120 224 L140 214 L144 238', LZ, 4) +
+    '<circle cx="60" cy="214" r="2.4" fill="#fff" stroke-width="1"/><circle cx="140" cy="214" r="2.4" fill="#fff" stroke-width="1"/>' +
+    '<ellipse cx="300" cy="196" rx="20" ry="13" fill="' + skin(DN) + '" stroke-width="1.8"/>' +
+    stick('M290 205 L290 238', DN, 5) + stick('M310 205 L310 238', DN, 5) +
+    '<circle cx="290" cy="205" r="2.4" fill="#fff" stroke-width="1"/><circle cx="310" cy="205" r="2.4" fill="#fff" stroke-width="1"/>' +
+    '<path d="M330 183 V238" stroke="#a02a1e" stroke-width="1.2" stroke-dasharray="3 2"/></g>' +
+    lab(60, 214, 22, 186, 'a láb oldalra áll,\na test szinte a földön', 'start') +
+    lab(290, 222, 270, 214, 'a láb egyenesen\na test alatt', 'end') + lab(298, 110, 300, 54, 'a test magasan', 'middle') +
+    t(100, 265, 'kúszva, tekeregve megy', { s: 12 }) + t(300, 265, 'gyorsan, kitartóan jár', { s: 12 }),
+    'Fent oldalnézetben: a gyík teste a földhöz közel van, lába könyökben hajlik; a két lábon járó dinoszaurusz lábai a teste alatt vannak. Lent szemből: a gyík lába oldalra áll, a dinoszauruszé egyenesen lefelé.');
 
   var IV = K.grad('l', ['#fffaf0', '#efe2c0', '#d9c79a'], { x1: 0, y1: 0, x2: 1, y2: 0 });
   var teeth = K.svg('<rect width="400" height="300" fill="' + PAPER + '"/>' +
@@ -238,15 +220,21 @@
     '<path d="M166 210 C166 176 172 138 198 112 C224 138 230 176 230 210 Z" fill="' + IV + '" stroke="' + INK + '" stroke-width="2.2"/>' +
     '<path d="M166 210 C166 196 168 186 170 180 L226 180 C228 188 230 198 230 210 Z" fill="#c9a77a" opacity=".55"/>' +
     '<path d="M176 140 l4 -6 l3 5 l4 -8 l4 7 l4 -10 l4 10 l4 -7 l4 8 l3 -5 l4 6" fill="none" stroke="' + INK + '" stroke-width="1.2"/><path d="M180 170 C182 150 190 132 198 122" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>' +
-    /* csőrös (ceratopsia) koponya */
-    '<path d="M262 160 C262 132 286 118 316 120 C338 122 356 132 366 146 L384 164 L362 168 C352 182 330 190 300 188 C278 186 262 178 262 160 Z" fill="' + K.body('#d8c08e') + '" stroke="' + INK + '" stroke-width="2.2"/>' +
-    '<path d="M262 160 C252 142 258 118 276 108 C280 124 282 136 284 150 Z" fill="' + K.body('#c9b07c') + '" stroke="' + INK + '" stroke-width="1.8"/>' +
-    '<circle cx="320" cy="142" r="8" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.8"/><circle cx="321" cy="143" r="3.4" fill="' + INK + '"/>' +
-    '<path d="M360 140 C372 144 380 152 386 164 L366 170 C362 160 360 150 360 140 Z" fill="' + K.body('#6b4a26') + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M356 170 L380 172 L362 182 Z" fill="#6b4a26" stroke="' + INK + '" stroke-width="1.5"/>' +
-    '<path d="M300 168 C318 170 336 168 350 164" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' +
-    lab(98, 80, 140, 52, 'fűrészes él – hús tépéséhez', 'start') + lab(80, 210, 80, 238, 'húsevő foga\n(banán alakú, éles)', 'middle') +
-    lab(214, 128, 232, 80, 'recés szél – levelek\nlecsípéséhez', 'start') + lab(198, 210, 198, 238, 'növényevő foga\n(levél alakú)', 'middle') +
-    lab(378, 160, 386, 112, 'szaruval\nborított csőr', 'end') + lab(320, 184, 320, 240, 'csőrös száj\n(pl. Ajkaceratops)', 'middle'),
+    /* ceratopsia (Ajkaceratops-szerű) fej oldalról: papagájcsőr, kis nyakfodor, pofaszarv */
+    '<path d="M288 156 C262 150 248 124 256 98 C262 84 278 82 290 90 C300 98 306 120 302 146 Z" fill="' + K.body('#b8935e') + '" stroke="' + INK + '" stroke-width="1.8"/>' +
+    '<path d="M262 100 C268 92 280 92 288 100 M268 112 C274 106 282 106 290 112" fill="none" stroke="' + INK + '" stroke-width="1" opacity=".6"/>' +
+    '<path d="M296 154 C312 160 334 162 352 158 L362 154 C368 156 370 162 366 168 C352 174 326 176 310 172 C300 168 296 162 296 154 Z" fill="' + K.body('#d0b482') + '" stroke="' + INK + '" stroke-width="1.8"/>' +
+    '<path d="M350 158 L362 154 C368 156 370 162 366 168 C358 169 352 165 350 158 Z" fill="' + K.body('#5e4024') + '" stroke="' + INK + '" stroke-width="1.4"/>' +
+    '<path d="M290 112 C310 102 338 104 352 114 C362 120 370 128 376 138 C380 146 380 156 374 164 C370 158 366 154 360 153 C350 156 336 160 322 160 C306 162 292 158 286 150 C280 140 282 122 290 112 Z" fill="' + K.body('#d8c08e') + '" stroke="' + INK + '" stroke-width="2.2"/>' +
+    '<path d="M290 112 C310 102 338 104 352 114 C362 120 370 128 376 138 C380 146 380 156 374 164 C370 158 366 154 360 153 C350 156 336 160 322 160 C306 162 292 158 286 150 C280 140 282 122 290 112 Z" fill="' + K.pat('scales', '#6a5030', { s: 0.6, op: 0.3 }) + '"/>' +
+    '<path d="M350 113 C362 120 370 128 376 138 C380 146 380 156 374 164 C370 158 366 154 360 153 C360 140 356 124 350 113 Z" fill="' + K.grad('l', ['#7a5a34', '#3e2814'], { x1: 0, y1: 0, x2: 1, y2: 1 }) + '" stroke="' + INK + '" stroke-width="1.6"/>' +
+    '<path d="M366 132 C370 140 372 148 372 156" fill="none" stroke="#fff" stroke-width="1.2" opacity=".5"/>' +
+    '<path d="M316 148 L306 168 L326 154 Z" fill="' + K.grad('l', ['#fff7e6', '#cdbf9c']) + '" stroke="' + INK + '" stroke-width="1.4"/>' +
+    '<path d="M312 120 Q324 112 336 120" fill="none" stroke="' + INK + '" stroke-width="2.4"/><circle cx="324" cy="128" r="6" fill="#f2d35b" stroke="' + INK + '" stroke-width="1.6"/><circle cx="325" cy="128" r="2.8" fill="' + INK + '"/>' +
+    '<ellipse cx="348" cy="126" rx="3.5" ry="2.4" fill="' + INK + '"/><path d="M322 160 C334 158 346 156 358 154" fill="none" stroke="' + INK + '" stroke-width="1.2"/>' +
+    lab(98, 76, 140, 36, 'fűrészes él – hús tépéséhez', 'start') + lab(80, 210, 80, 238, 'húsevő foga\n(banán alakú, éles)', 'middle') +
+    lab(214, 128, 232, 66, 'recés szél – levelek\nlecsípéséhez', 'start') + lab(198, 210, 198, 238, 'növényevő foga\n(levél alakú)', 'middle') +
+    lab(378, 152, 396, 206, 'szaruval\nborított csőr', 'end') + lab(310, 168, 296, 240, 'csőrös száj\n(pl. Ajkaceratops)', 'middle'),
     'Három fog és száj összehasonlítása: húsevő fog, növényevő fog, csőr');
 
   var map = K.svg(K.sky('#e3f0f7', '#f6f1e2') + K.huMap([
