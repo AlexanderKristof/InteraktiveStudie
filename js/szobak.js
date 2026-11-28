@@ -65,6 +65,16 @@
       });
     });
   }
+  /* Közös Supabase-kapcsolat (a 🏫 Osztályterem – js/osztaly.js – is ezt használja; egy névtelen munkamenet mindkettőhöz). */
+  S.sb = {
+    online: online,
+    ready: loadLib,                                  /* S.sb.ready(function (err) { … }) – err: 'offline' vagy null */
+    client: function () { return sb; },
+    uid: function () { return uid; },
+    getUid: function () { return sb ? getUid() : Promise.resolve(null); },
+    ensureAuth: function () { return ensureAuth(); },
+    errText: function (e) { return errText(e); }
+  };
   function errText(e) {
     var m = String((e && (e.message || e.error_description || e.code)) || e || '');
     if (navigator.onLine === false || /failed to fetch|network|load failed|fetch/i.test(m)) return 'Nem érem el a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra.';
@@ -595,6 +605,7 @@
       if (!logged && mine) { logged = true; if (S.logActivity) S.logActivity('game', 'szoba'); }
       var pod = list.slice(0, 3).map(function (p, i) { var sc = scoreOf(p); return '<div class="szb-pod szb-pod' + (i + 1) + (p === mine ? ' me' : '') + '"><div class="szb-medal">' + medal[i] + '</div><b>' + esc(p.nick) + '</b><span>' + fmtPts(sc.score) + ' pont</span><small>' + sc.correct + '/' + n + ' helyes</small></div>'; }).join('');
       var myRank = mine ? list.indexOf(mine) + 1 : 0, ms = mine ? scoreOf(mine) : null;
+      if (mine && S.classEvent && !S.store.get('szoba.oszt.' + code, 0)) { S.store.set('szoba.oszt.' + code, 1); S.classEvent({ type: 'szoba', room: code, key: topicKey(room), label: '⚔️ Párbajszoba: ' + topicLabel(room), href: '#/szoba/' + code, correct: ms.correct, total: n, rank: myRank, players: list.length, raw: ms.score }); }
       box.innerHTML = head('🏁 vége') + '<div class="card pad szb-res"><h2>🏁 Végeredmény</h2>' +
         (myRank ? '<p class="szb-mine-res">' + (myRank === 1 ? '🏆 Nyertél! ' : 'A helyezésed: <b>' + myRank + '.</b> ') + '<b>' + fmtPts(ms.score) + ' pont</b> · ' + ms.correct + '/' + n + ' helyes</p>' : '') +
         (list.length ? '<div class="szb-podium">' + pod + '</div>' : '<p class="muted">Ebben a szobában senki sem játszott.</p>') +
@@ -621,6 +632,13 @@
     start();
   }
 
+  /* Az Osztályterem „Osztálytermi párbaj” gombja ezzel nyit szobát (ugyanaz a motor). */
+  S.szoba = {
+    topicSelect: topicSelect, cleanNick: cleanNick, labelFor: labelFor,
+    create: function (cfg) {
+      return new Promise(function (ok, no) { loadLib(function (err) { if (err) no({ message: OFFLINE }); else S.need(function () { createRoom(cfg).then(ok, no); }); }); });
+    }
+  };
   S.addRoute('szoba', { title: 'Online párbajszoba', nav: 'teszt', page: function (main, rest) {
     if (cleanup) { try { cleanup(); } catch (e) { /* már lezárva */ } cleanup = null; }
     var code = String((rest && rest[0]) || '').toUpperCase();

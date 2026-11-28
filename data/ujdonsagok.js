@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-28-osztaly', date: '2026-11-28', title: '🏫 Osztályterem – közös tanulás, látható eredmények',
+    plus: [['+1', 'online osztályterem'], ['+5', 'nézet (ranglista, tantárgyak, tagok, idővonal, párbaj)']],
+    items: [
+      ['Hozz létre osztálytermet, és hívd meg a többieket kóddal, linkkel vagy QR-kóddal – bármennyien beléphetnek becenévvel, fiók nélkül', '#/osztaly'],
+      ['A tagok eredményei automatikusan bekerülnek (tesztek, kvízek, leckék, Igaz vagy hamis, feladatmegoldó, párbajok), és mindenki látja: ranglista, tantárgyankénti bontás szinttel, tagprofil, idővonal', '#/osztaly'],
+      ['Osztálytermi párbaj egy gombbal; a létrehozó átnevezhet, lezárhat, új kódot kérhet, tagot távolíthat el', '#/osztaly']
+    ] });
+
   N({ id: '2026-11-28-szobak', date: '2026-11-28', title: '🌐 Online párbajszobák – versenyezz a barátaiddal interneten keresztül!',
     plus: [['+1', 'online játékmód'], ['+1', 'új oldal']],
     items: [

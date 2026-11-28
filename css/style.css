@@ -2823,3 +2823,86 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
 .szb-who .szb-pt { text-align: right; }
 .szb-rules { font-size: .9rem; }
 @media (max-width: 640px) { .szb-who li { grid-template-columns: minmax(0, 1fr) auto auto 3.6em; gap: 8px; } .szb-who li small { font-size: .75rem; } .szb-ps { display: block; margin: 0; } }
+
+/* ==== Osztályterem (js/osztaly.js) ==== */
+.ot-hub, .ot-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 12px 0; }
+.ot-hub h2, .ot-mine h2, .ot-two h3, .ot-admin h2, .ot-dnew h2, .ot-prof h2 { margin-top: 0; }
+.ot-f { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; min-width: 0; }
+.ot-f > span { font-weight: 600; font-size: .92rem; }
+.ot-f input, .ot-f select { width: 100%; max-width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
+.ot-f .sel-find { margin: 0 0 4px; box-sizing: border-box; }
+.ot-codein { font-family: var(--mono); font-size: 1.5rem !important; letter-spacing: .22em; text-transform: uppercase; text-align: center; }
+.ot-mono { font-family: var(--mono); letter-spacing: .08em; }
+.ot-msg { color: var(--bad); font-weight: 600; min-height: 1.2em; margin: 6px 0; } .ot-msg:empty { display: none; }
+.ot-warn { border-left: 4px solid var(--warn); }
+.ot-note { background: var(--warn-soft, rgba(255, 190, 80, .15)); border-radius: 10px; padding: 10px 12px; }
+.ot-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ot-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ot-list li:last-child { border-bottom: 0; } .ot-list a { text-decoration: none; } .ot-st { font-style: normal; font-size: .85rem; color: var(--fg-2); }
+.ot-how ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.ot-join { max-width: 620px; } .ot-join h1 { margin: 0 0 4px; }
+.ot-privacy { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 12px 0; background: var(--surface-2); }
+.ot-privacy ul { margin: 6px 0; padding-left: 20px; }
+.ot-check { display: flex; gap: 8px; align-items: center; font-weight: 600; margin: 8px 0; cursor: pointer; }
+.ot-check input { width: 22px; height: 22px; flex: 0 0 auto; }
+.ot-big { font-size: 1.05rem; padding: 12px 20px; }
+.ot-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.ot-head h1 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.ot-codebox { display: flex; flex-direction: column; align-items: center; padding: 6px 14px; border: 2px dashed var(--accent); border-radius: 12px; }
+.ot-codebox b { font-size: 1.6rem; } .ot-codebox small { color: var(--fg-2); }
+.ot-invite summary, .ot-subj summary { cursor: pointer; font-weight: 600; }
+.ot-inv { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 10px; } .ot-inv > div:first-child { flex: 1 1 260px; min-width: 0; }
+.ot-url { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .9rem; }
+.ot-qr { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 auto; }
+.ot-qr svg { width: 170px; height: 170px; background: #fff; border-radius: 10px; padding: 4px; }
+.ot-duel { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; border-left: 4px solid var(--accent); margin: 10px 0; }
+.ot-duel .btn { margin-left: auto; }
+.ot-bar2 { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
+.ot-tabs button, .ot-per button { min-height: 40px; }
+.ot-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.ot-kpis > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+.ot-kpis b { display: block; font-size: 1.35rem; } .ot-kpis small { color: var(--fg-2); }
+.ot-bar { display: inline-block; width: 90px; height: 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; vertical-align: middle; flex: 0 0 auto; }
+.ot-bar i { display: block; height: 100%; background: var(--accent); }
+.ot-bar.ok i { background: var(--ok); } .ot-bar.mid i { background: var(--warn); } .ot-bar.low i { background: var(--bad); }
+.ot-rank { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ot-rank li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.ot-rank li.me { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; } .ot-rank li.idle { opacity: .6; }
+.ot-pos { font-size: 1.2rem; text-align: center; } .ot-nick { font-weight: 700; text-align: left; overflow-wrap: anywhere; }
+.ot-acc { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; } .ot-acc small { color: var(--fg-2); }
+.ot-pts { white-space: nowrap; }
+.ot-tops, .ot-who, .ot-tline, .ot-mlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.ot-tops li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ot-subj summary { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; } .ot-sn { min-width: 0; overflow-wrap: anywhere; }
+.ot-subj h4 { margin: 14px 0 6px; }
+.ot-who li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(90px, auto); gap: 8px; align-items: center; }
+.ot-who li.me span { font-weight: 700; color: var(--accent); }
+.ot-tw { overflow-x: auto; } .ot-tt { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.ot-tt th, .ot-tt td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ot-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .8rem; margin: 2px 0; background: var(--surface-2); border: 1px solid var(--line); }
+.ot-pill.ok { border-color: var(--ok); } .ot-pill.mid { border-color: var(--warn); } .ot-pill.low { border-color: var(--bad); }
+.ot-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.ot-mcard { display: grid; gap: 6px; text-align: left; padding: 12px 14px; cursor: pointer; font: inherit; color: var(--fg); }
+.ot-mcard:hover, .ot-mcard.me { border-color: var(--accent); } .ot-mcard .ot-bar { width: 100%; }
+.ot-tline li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.ot-ic { text-align: center; } .ot-tl { min-width: 0; overflow-wrap: anywhere; } .ot-res { white-space: nowrap; font-size: .9rem; }
+.ot-days { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; align-items: end; height: 110px; margin: 6px 0 12px; }
+.ot-days span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 2px; }
+.ot-days i { display: block; width: 100%; min-height: 2px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.ot-days small { font-size: .7rem; color: var(--fg-2); }
+.ot-admin { margin-bottom: 12px; }
+.ot-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.btn.ot-danger { border-color: var(--bad); color: var(--bad); } .btn.ot-sm { padding: 4px 10px; font-size: .85rem; }
+.ot-mlist li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); } .ot-mlist li .btn { margin-left: auto; }
+.ot-empty { text-align: center; } .ot-foot { font-size: .85rem; margin-top: 18px; }
+@media (max-width: 640px) {
+  .ot-rank li { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .ot-rank .ot-acc { grid-column: 2 / 4; } .ot-rank .ot-meta { grid-column: 2 / 4; }
+  .ot-rank .ot-pts { grid-column: 3; grid-row: 1; }
+  .ot-tabs { width: 100%; } .ot-tabs button { flex: 1 1 33%; padding: 6px 4px; font-size: .88rem; }
+  .ot-per { width: 100%; } .ot-per button { flex: 1 1 0; }
+  .ot-codebox { width: 100%; box-sizing: border-box; }
+  .ot-who li { grid-template-columns: minmax(0, 1fr) auto; } .ot-who li small { grid-column: 1 / 3; }
+  .ot-tline li { grid-template-columns: 24px minmax(0, 1fr); } .ot-res { grid-column: 2; white-space: normal; }
+  .ot-qr svg { width: 150px; height: 150px; }
+}

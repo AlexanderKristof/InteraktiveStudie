@@ -249,6 +249,7 @@
         var key = sid || 'vegyes', r = S.store.get('igazhamis.rekord', {}), isRec = best > (r[key] || 0);
         if (isRec) { r[key] = best; S.store.set('igazhamis.rekord', r); }
         if (S.logActivity) S.logActivity('game', 'igazhamis');
+        if (S.classEvent) S.classEvent({ type: 'igazhamis', gid: sid || '', label: '⚡ Igaz vagy hamis?', href: '#/tanulas/igazhamis' + (sid ? '?t=' + sid : ''), correct: good, total: good + wrong.length, best: best, ms: 60000 });
         box.innerHTML = '<div class="card pad" style="text-align:center"><div style="font-size:3rem">' + (isRec ? '🏆' : '⚡') + '</div><h2>🔥 ' + best + ' pontos legjobb sorozat</h2><p>Összesen ' + good + ' helyes, ' + wrong.length + ' hibás válasz' + (isRec ? ' · <b>Új rekord!</b>' : '') + '</p>' +
           (wrong.length ? '<details style="text-align:left"><summary>Amit elrontottál (' + wrong.length + ') – nézd át!</summary><ul>' + wrong.slice(0, 15).map(function (w) {
             return '<li>' + S.inline(w.it.q.q) + '<br><small>Te: ' + (w.truth ? '„hamis”' : '„igaz”') + ' · Helyes válasz: <b>' + S.inline(String(w.it.q.options[w.it.q.answer])) + '</b> · <a href="#/lecke/' + w.it.s.id + '/' + w.it.l.id + '">lecke</a></small></li>';
