@@ -75,7 +75,7 @@ STUDIE.addQuestions('klima', {
     { q: 'Melyik forrás életciklus-kibocsátása a legkisebb kWh-nként az alábbiak közül (IPCC mediánok)?', options: ['Szén', 'Földgáz', 'Szélerőmű', 'Olajtüzelés'], answer: 2,
       explain: 'A szél kb. 11, az atom kb. 12, a gáz kb. 490, a szén kb. 820 g CO₂e/kWh.' },
     { q: 'Mikor van általában a magyar villamosenergia-rendszer legnagyobb terhelése?', options: ['Nyári hajnalban, napkelte előtt', 'Téli munkanapok reggelén, illetve estéjén', 'Húsvétkor, ünnepnap délben', 'Minden nap éjfélkor, évszaktól függetlenül'], answer: 1,
-      explain: 'A rekordok téli munkanapokon születtek (2025 januárjában 7663 MW). A nyári csúcsok is egyre nagyobbak.' },
+      explain: 'A rekordok téli munkanapokon születtek (2025 januárjában 7663 MW, 2026 januárjában kb. 8180 MW). A nyári csúcsok is egyre nagyobbak.' },
     { q: 'Mit tesz az akkumulátoros tároló a rendszerben?', options: ['Energiát termel a semmiből', 'Áthelyezi az energiát időben: délben tölt, este ad', 'Csökkenti a hálózati feszültséget', 'Hűti a nagyfeszültségű vezetékeket'], answer: 1,
       explain: 'A tároló nem termel, hanem eltolja az energiát; közben kb. 10–15% elvész.' },
     { q: 'Mi a különbség a kW és a kWh között?', options: ['Nincs különbség', 'A kW teljesítmény, a kWh energia', 'A kWh teljesítmény, a kW energia', 'A kW csak a napelemre vonatkozik'], answer: 1,

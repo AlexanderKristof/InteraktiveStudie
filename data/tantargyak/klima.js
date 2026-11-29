@@ -93,11 +93,11 @@ STUDIE.addSubject({
         },
         {
           title: 'A Keeling-görbe',
-          text: '**Charles David Keeling** 1958-ban kezdte mérni a CO₂-t a hawaii **Mauna Loa** vulkán oldalán, távol a városoktól. Ez a leghosszabb közvetlen CO₂-mérési sor. A görbe:\n\n- minden évben **fűrészfogat** rajzol (a növényzet „lélegzése”),\n- és **folyamatosan emelkedik**: 1958-ban kb. **315 ppm**, ma több mint **420 ppm**.\n\nA növekedés üteme is gyorsult: az 1960-as években évi kb. **0,8 ppm**, 2011–2020 között átlagosan **2,4 ppm**, 2023→2024 között rekord **3,5 ppm** (WMO, 2025).'
+          text: '**Charles David Keeling** 1958-ban kezdte mérni a CO₂-t a hawaii **Mauna Loa** vulkán oldalán, távol a városoktól. Ez a leghosszabb közvetlen CO₂-mérési sor. A görbe:\n\n- minden évben **fűrészfogat** rajzol (a növényzet „lélegzése”),\n- és **folyamatosan emelkedik**: 1958-ban kb. **315 ppm**, 2024-ben (éves átlag) kb. **425 ppm** (NOAA).\n\nA növekedés üteme is gyorsult: az 1960-as években évi kb. **0,8 ppm**, 2011–2020 között átlagosan **2,4 ppm**, 2023→2024 között rekord **3,5 ppm** (WMO, 2025).'
         },
         {
           title: 'Jégmagok: 800 000 év levegője',
-          text: 'Az Antarktisz jégtakarójában a hó évről évre összepréselődik, és apró **légbuborékokat** zár be. A kifúrt **jégmagokból** megmérhető a régi levegő összetétele, a jég **izotóparányaiból** pedig a korabeli hőmérséklet.\n\nA jégmagok kb. **800 000 évre** visszamenőleg mutatják:\n\n- a CO₂ a jégkorszakokban kb. **180 ppm**, a meleg időszakokban kb. **280–300 ppm** volt,\n- a CO₂ és a hőmérséklet **együtt** változott,\n- a mai **420 ppm fölötti** érték messze kívül esik ezen a tartományon.\n\nA régi éghajlatot más **közvetett jelzők** (proxyk) is mutatják: fák évgyűrűi, cseppkövek, tavi üledékek, korallok.',
+          text: 'Az Antarktisz jégtakarójában a hó évről évre összepréselődik, és apró **légbuborékokat** zár be. A kifúrt **jégmagokból** megmérhető a régi levegő összetétele, a jég **izotóparányaiból** pedig a korabeli hőmérséklet.\n\nA jégmagok kb. **800 000 évre** visszamenőleg mutatják:\n\n- a CO₂ a jégkorszakokban kb. **180 ppm**, a meleg időszakokban kb. **280–300 ppm** volt,\n- a CO₂ és a hőmérséklet **együtt** változott,\n- a 2024-es, kb. **424 ppm**-es globális átlag (WMO) messze kívül esik ezen a tartományon.\n\nA régi éghajlatot más **közvetett jelzők** (proxyk) is mutatják: fák évgyűrűi, cseppkövek, tavi üledékek, korallok.',
           tip: 'A jégkorszakok fő ritmusát a Föld pályájának lassú változásai (Milanković-ciklusok) adták, a CO₂ ezt erősítette. Ma fordítva van: a CO₂ az elsődleges ok.'
         },
         {
@@ -106,7 +106,7 @@ STUDIE.addSubject({
         },
         {
           title: 'Tenger, jég, óceánhő',
-          text: '- **Tengerszint:** 1901 és 2018 között kb. **20 cm**-t emelkedett (IPCC AR6). Az emelkedés gyorsul: 1993–2011 között évi kb. **2,7 mm**, 2012–2025 között évi kb. **4,75 mm** (WMO, 2026).\n- **Óceánhő:** a többlethő több mint **90%-a** az óceánba kerül; az óceán hőtartalma 2025-ben a mérések óta a legmagasabb volt.\n- **Gleccserek:** a referencia-gleccserek a 2024/25-ös évben is nagyon sokat vesztettek, kb. **450 milliárd tonna** jeget (WGMS, WMO).\n\nA tengerszint két okból nő: a melegedő víz **kitágul**, és a szárazföldi **jég olvad**. A tengeri jég (pl. az Északi-sarki jégtakaró) olvadása nem emeli a tengerszintet, mert az már úszik.'
+          text: '- **Tengerszint:** 1901 és 2018 között kb. **20 cm**-t emelkedett (IPCC AR6). Az emelkedés gyorsul: 1993–2011 között évi kb. **2,7 mm**, 2012–2025 között évi kb. **4,75 mm** (WMO, 2026).\n- **Óceánhő:** a többlethő több mint **90%-a** az óceánba kerül; az óceán hőtartalma 2025-ben a mérések óta a legmagasabb volt.\n- **Gleccserek:** a világ gleccserei a 2024-es hidrológiai évben kb. **450**, a 2024/25-ösben kb. **410 milliárd tonna** jeget vesztettek (WGMS, WMO).\n\nA tengerszint két okból nő: a melegedő víz **kitágul**, és a szárazföldi **jég olvad**. A tengeri jég (pl. az Északi-sarki jégtakaró) olvadása nem emeli a tengerszintet, mert az már úszik.'
         }
       ],
       quiz: [
@@ -134,7 +134,7 @@ STUDIE.addSubject({
         },
         {
           title: 'A Balaton',
-          text: 'A Balaton **sekély** (átlagosan kb. 3 m mély), ezért gyorsan követi a levegő hőmérsékletét.\n\n- A víz **melegszik**: 2022 nyarán Siófoknál **30,2 °C**-os vízhőmérsékletet mértek.\n- A **párolgás** a forró, aszályos nyarakon nagy; ha kevés a csapadék, a vízszint esik. 2026 júliusában az átlagos vízállás kb. **64 cm** volt (a szabályozási tartomány felső része 110 cm körül van), a történelmi mélypont 2003-ban volt.\n- A meleg víz kedvez az **algásodásnak** és egyes idegenhonos fajoknak, a halak számára pedig csökken az oldott oxigén.\n\nA Balaton nem „szárad ki” egyik napról a másikra, de az alkalmazkodás (vízpótlás, vízgazdálkodás, a part menti élőhelyek védelme) egyre fontosabb.'
+          text: 'A Balaton **sekély** (átlagosan kb. 3 m mély), ezért gyorsan követi a levegő hőmérsékletét.\n\n- A víz **melegszik**: 2022 nyarán Siófoknál **30,2 °C**-os vízhőmérsékletet mértek.\n- A **párolgás** a forró, aszályos nyarakon nagy; ha kevés a csapadék, a vízszint esik. 2026. július közepén az átlagos vízállás kb. **64 cm**, augusztus végén már csak kb. 43 cm volt (a szabályozási tartomány felső része 110 cm körül van), a történelmi mélypont 2003-ban volt.\n- A meleg víz kedvez az **algásodásnak** és egyes idegenhonos fajoknak, a halak számára pedig csökken az oldott oxigén.\n\nA Balaton nem „szárad ki” egyik napról a másikra, de az alkalmazkodás (vízpótlás, vízgazdálkodás, a part menti élőhelyek védelme) egyre fontosabb.'
         },
         {
           title: 'Egészség, mezőgazdaság, gazdaság',
@@ -169,7 +169,7 @@ STUDIE.addSubject({
         },
         {
           title: 'A magyar villamosenergia-rendszer',
-          text: 'Néhány fontos szám (gyorsan változik, ezért évszámmal):\n\n- **Bruttó felhasználás** 2025-ben kb. **44,6 TWh**; ennek kb. **20%-a import** volt (MAVIR, 2026. jan.).\n- **Paksi atomerőmű:** 4 blokk, kb. **2000 MW**, a hazai termelés kb. **40–45%-a**. Éjjel-nappal egyenletesen termel.\n- **Napenergia:** a beépített teljesítmény (háztartásiakkal együtt) a 2025-ös évben **8 GW körül** volt; a hazai termelés kb. **28%-át** adta 2025-ben – ez az **EU-ban a legmagasabb arány** (Ember, 2026).\n- **Földgáz:** rugalmasan szabályozható erőművek, főleg este és télen.\n- **Szél:** kb. **330 MW**, alig változott 2011 óta. **Víz:** kevés, kb. 60 MW.\n- **Csúcsterhelés:** téli munkanapokon (reggel és késő délután–este); 2025 januárjában **7663 MW**, 2026 januárjában (előzetes adat) kb. **7850 MW**. Egyre nagyobbak a **nyári** csúcsok is (légkondik).\n\nA **gond**: a napelem este és éjjel nem termel, télen pedig keveset. 2025-ben kb. **1800 negyedórában** gyakorlatilag nulla volt a nap- és szélenergia együtt; ilyenkor Paks, a gázerőművek és az import tartja a rendszert.',
+          text: 'Néhány fontos szám (gyorsan változik, ezért évszámmal):\n\n- **Bruttó felhasználás** 2025-ben kb. **44,6 TWh**; ennek kb. **20%-a import** volt (MAVIR, 2026. jan.).\n- **Paksi atomerőmű:** 4 blokk, kb. **2000 MW**, a hazai termelés kb. **40–45%-a**. Éjjel-nappal egyenletesen termel.\n- **Napenergia:** a beépített teljesítmény (háztartásiakkal együtt) a 2025-ös évben **8 GW körül** volt; a hazai termelés kb. **28%-át** adta 2025-ben – ez az **EU-ban a legmagasabb arány** (Ember, 2026).\n- **Földgáz:** rugalmasan szabályozható erőművek, főleg este és télen.\n- **Szél:** kb. **330 MW**, alig változott 2011 óta. **Víz:** kevés, kb. 60 MW.\n- **Csúcsterhelés:** téli munkanapokon (reggel és késő délután–este); 2025 januárjában **7663 MW**, 2026 januárjában új rekord, kb. **8180 MW** (MAVIR). Egyre nagyobbak a **nyári** csúcsok is (légkondik).\n\nA **gond**: a napelem este és éjjel nem termel, télen pedig keveset. 2025-ben kb. **1800 negyedórában** gyakorlatilag nulla volt a nap- és szélenergia együtt; ilyenkor Paks, a gázerőművek és az import tartja a rendszert.',
           widget: { type: 'energiamix' }
         },
         {

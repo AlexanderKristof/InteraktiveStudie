@@ -15,7 +15,7 @@ STUDIE.addFacts([
   {
     id: 'klima-jegbuborek', cat: 'fold',
     q: 'az Antarktisz jegébe zárt apró **légbuborékokban** 800 000 éves levegőt lehet megvizsgálni?',
-    why: 'A lehullott hó évről évre összepréselődik, és a mélyben jéggé válik, a pórusaiban lévő levegő pedig bezárul. A kifúrt, több km hosszú **jégmagokból** a régi légkör CO₂- és metántartalma közvetlenül megmérhető. Eszerint 800 000 éven át a CO₂ kb. 180 és 300 ppm között ingadozott – a mai 420 ppm feletti érték messze kívül esik ezen.',
+    why: 'A lehullott hó évről évre összepréselődik, és a mélyben jéggé válik, a pórusaiban lévő levegő pedig bezárul. A kifúrt, több km hosszú **jégmagokból** a régi légkör CO₂- és metántartalma közvetlenül megmérhető. Eszerint 800 000 éven át a CO₂ kb. 180 és 300 ppm között ingadozott – a 2024-es kb. 424 ppm-es globális átlag (WMO) messze kívül esik ezen.',
     links: ['lecke:klima/bizonyitekok']
   },
   {
@@ -39,7 +39,7 @@ STUDIE.addFacts([
   {
     id: 'klima-balaton', cat: 'fold',
     q: 'a Balaton átlagosan csak kb. **3 méter mély**, ezért nyáron gyorsan felmelegszik és sokat párolog?',
-    why: 'A sekély tó vize szorosan követi a levegő hőmérsékletét: 2022 nyarán Siófoknál 30,2 °C-os vizet mértek. Forró, aszályos nyáron a párolgás több vizet visz el, mint amennyit a csapadék és a Zala pótol, ezért esik a vízszint – 2026 júliusában kb. 64 cm volt az átlagos vízállás. A meleg víz kedvez az algásodásnak, és csökkenti az oldott oxigént.',
+    why: 'A sekély tó vize szorosan követi a levegő hőmérsékletét: 2022 nyarán Siófoknál 30,2 °C-os vizet mértek. Forró, aszályos nyáron a párolgás több vizet visz el, mint amennyit a csapadék és a Zala pótol, ezért esik a vízszint – 2026. július közepén kb. 64 cm, augusztus végén már csak kb. 43 cm volt az átlagos vízállás. A meleg víz kedvez az algásodásnak, és csökkenti az oldott oxigént.',
     links: ['lecke:klima/hatasok', 'lecke:foldrajz/vizburok']
   },
   {
