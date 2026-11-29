@@ -13,6 +13,32 @@
   ];
   /* a bővítmények (labor, szimulátorok, pályaorientáció…) maguktól is felkerülnek, ha léteznek */
   var EXTRA = [['labor', '🧪', 'Virtuális labor'], ['aramkor', '🔌', 'Áramkör-labor'], ['feladatok', '🧮', 'Feladatmegoldó'], ['szimulatorok', '💹', 'Szimulátorok'], ['palya', '🧭', 'Pályaorientáció'], ['setup', '🏁', 'Setup-szimulátor'], ['erettsegi', '🎓', 'Érettségi'], ['szoba', '🌐', 'Online szoba'], ['osztaly', '🏫', 'Osztályterem'], ['kodolas', '💻', 'Programozás'], ['szabadulo', '🔐', 'Szabadulószoba'], ['idovonal', '🕰️', 'Idővonal'], ['gyengepontok', '🎯', 'Gyengepontok'], ['magyarazd', '🗣️', 'Magyarázd el!'], ['fuzet', '📓', 'Jegyzetfüzet'], ['kepletek', '📐', 'Képletek'], ['jatekter', '🎱', 'Játéktér'], ['molekula', '⚗️', 'Molekulaépítő'], ['hangos', '🎧', 'Hangos tanulás'], ['penzterv', '💼', 'Pénzügyi terv és háztartás'], ['szulo', '👪', 'Szülői felület'], ['kritikus', '🔍', 'Kritikus gondolkodás'], ['zene', '🎵', 'Zene'], ['rajz', '🎨', 'Rajz'], ['agytorna', '🧩', 'Agytorna'], ['gepeles', '⌨️', 'Gépelés-tanuló'], ['digi', '🖱️', 'Digitális gyakorló'], ['karrier', '💼', 'Karrier-műhely'], ['szamolas', '🔢', 'Számolás játszva'], ['mesek', '📖', 'Felfedező mesék'], ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek'], ['projektek', '🏕️', 'Táborok és projektek'], ['kvizest', '🎉', 'Családi kvízest'], ['biosim', '🧫', 'Biológiai szimulációk'], ['jegyzetkartya', '🪄', 'Jegyzetből kártya'], ['naptar', '🗓️', 'Jeles napok naptára'], ['terkep', '🗺️', 'Térképjáték'], ['irodalom', '📕', 'Irodalmi kalauz'], ['vizsga', '🚗', 'KRESZ és szakmai vizsgák'], ['szakmasim', '🧰', 'Szakmai szimulátorok'], ['szinkron', '🔄', 'Átvitel']];
+  /* a Menü lap csoportjai: fentről lefelé a kicsiktől az egyetemig; ami nincs felsorolva, az „Egyéb” csoportba kerül */
+  var GROUPS = [
+    ['🧒 Kicsiknek', ['#/szamolas', '#/mesek', '#/fuzetek', '#/agytorna', '#/rajz', '#/zene', '#/gepeles']],
+    ['📘 Iskolai tananyag', ['#/', '#/felfedezo', '#/tudtad', '#/nyelvek', '#/irodalom', '#/idovonal', '#/terkep', '#/kepletek', '#/naptar', '#/sport']],
+    ['🧪 Laborok és gyakorlás', ['#/labor', '#/aramkor', '#/molekula', '#/biosim', '#/feladatok', '#/kodolas', '#/szimulatorok', '#/jatekter', '#/szabadulo', '#/digi', '#/kritikus']],
+    ['📝 Teszt, ismétlés, vizsga', ['#/teszt', '#/ismetles', '#/gyengepontok', '#/sajat', '#/jegyzetkartya', '#/tanulas', '#/hangos', '#/magyarazd', '#/felkeszito', '#/erettsegi', '#/utvonalak']],
+    ['🌐 Online és közösen', ['#/szoba', '#/parbaj', '#/osztaly', '#/kvizest']],
+    ['💼 Pálya, szakma, felnőtt élet', ['#/palya', '#/karrier', '#/vizsga', '#/szakmasim', '#/setup', '#/penzterv', '#/projektek']],
+    ['⚙️ Saját és egyéb', ['#/ujdonsagok', '#/haladas', '#/jegyzetek', '#/fuzet', '#/beallitasok', '#/szinkron', '#/tartalom', '#/tanaroknak', '#/edzoknek', '#/szulo']],
+    ['🎓 Egyetem', ['#/egyetem']]
+  ];
+  function groupsHtml() {
+    var T = S.t || function (x) { return x; }, by = {}, used = {};
+    MENU.concat(EXTRA.filter(function (e) { return (S.routes && S.routes[e[0]]) || e[0] === 'setup'; }).map(function (e) { return ['#/' + e[0], e[1], e[2]]; }))
+      .forEach(function (m) { if (!by[m[0]]) by[m[0]] = m; });
+    function item(m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }
+    var html = GROUPS.map(function (g) {
+      var items = g[1].filter(function (h) { return by[h]; }).map(function (h) { used[h] = 1; return item(by[h]); });
+      /* az egyetemi kurzusok egyenként, a lap alján */
+      if (g[1][0] === '#/egyetem') (S.courses || []).forEach(function (c) { items.push(item(['#/egyetem/' + c.id, c.icon || '🎓', c.title])); });
+      return items.length ? '<section class="msheet-sec"><h3>' + T(g[0]) + '</h3><div class="msheet-g">' + items.join('') + '</div></section>' : '';
+    });
+    var rest = Object.keys(by).filter(function (h) { return !used[h]; }).map(function (h) { return item(by[h]); });
+    if (rest.length) html.splice(html.length - 2, 0, '<section class="msheet-sec"><h3>' + T('📂 További oldalak') + '</h3><div class="msheet-g">' + rest.join('') + '</div></section>');
+    return html.join('');
+  }
   function build() {
     if (document.getElementById('mnav')) return;
     var extra = EXTRA.filter(function (e) { return (S.routes && S.routes[e[0]]) || e[0] === 'setup'; }).map(function (e) { return ['#/' + e[0], e[1], e[2]]; });
@@ -24,8 +50,7 @@
     var sheet = document.createElement('div');
     sheet.id = 'msheet'; sheet.className = 'msheet'; sheet.hidden = true;
     sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-modal="true" aria-label="' + S.esc(T('Menü')) + '"><div class="msheet-h"><b>' + T('Minden oldal') + '</b><button type="button" class="btn sm" id="msheet-x" aria-label="' + S.esc(T('Bezárás')) + '">✕</button></div>' +
-      (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-g">' +
-      MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }).join('') + '</div></div>';
+      (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-body">' + groupsHtml() + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
     /* asztali gép: „☰ Menü” gomb a felső menü végén (ugyanazt a lapot nyitja), a ki nem férő fülek elrejtve – a lapon mind megvan */
     var tnav = document.querySelector('.topnav'), tmore = null;
@@ -56,16 +81,14 @@
     }
     /* a lustán betöltődő bővítmények (labor, szoba …) utólag is felkerülnek a lapra */
     if (S.afterLazy) S.afterLazy(function () {
-      var have = {}; sheet.querySelectorAll('.msheet-g a').forEach(function (a) { have[a.getAttribute('href')] = 1; });
-      var add = EXTRA.filter(function (e) { return S.routes && S.routes[e[0]] && !have['#/' + e[0]]; });
-      if (add.length) sheet.querySelector('.msheet-g').insertAdjacentHTML('beforeend', add.map(function (e) { return '<a href="#/' + e[0] + '"><span>' + e[1] + '</span><small>' + T(e[2]) + '</small></a>'; }).join(''));
+      var body = sheet.querySelector('.msheet-body'); if (body) body.innerHTML = groupsHtml();
       fit && tnav && fit();
     });
     var more = nav.querySelector('#mnav-more');
     var opener = null;
     more.setAttribute('aria-controls', 'msheet');
     function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (tmore) tmore.setAttribute('aria-expanded', 'false'); if (back) (opener || more).focus(); opener = null; }
-    function open() { var tb = document.querySelector('.topbar'), si = sheet.querySelector('.msheet-in'); if (tb && si && opener) si.style.top = Math.round(tb.getBoundingClientRect().bottom + 6) + 'px'; else if (si) si.style.top = ''; sheet.hidden = false; (opener || more).setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
+    function open() { var tb = document.querySelector('.topbar'), si = sheet.querySelector('.msheet-in'); if (tb && si && opener) { var top = Math.round(tb.getBoundingClientRect().bottom + 6); si.style.top = top + 'px'; si.style.maxHeight = (window.innerHeight - top - 12) + 'px'; } else if (si) { si.style.top = ''; si.style.maxHeight = ''; } sheet.hidden = false; (opener || more).setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
     more.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
     /* párbeszédablak: Esc bezár (a fókusz visszakerül a Menü gombra), a Tab a lapon belül marad */
     sheet.addEventListener('keydown', function (e) {

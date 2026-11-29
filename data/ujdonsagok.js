@@ -4,10 +4,11 @@
   var N = STUDIE.addNews;
 
   N({ id: '2026-11-30-menu', date: '2026-11-30', title: '☰ Új felső menü: minden fül látszik, és egy kattintással minden oldal elérhető',
-    plus: [['11 / 11', 'menüfül látszik laptopon és nagy képernyőn'], ['+61', 'oldal a ☰ Menü lapon']],
+    plus: [['11 / 11', 'menüfül látszik laptopon és nagy képernyőn'], ['+61', 'oldal a ☰ Menü lapon'], ['8', 'témacsoport címmel']],
     items: [
       ['☰ Asztali gépen is van Menü gomb: kinyitva az összes oldal (labor, szoba, idővonal, képletek …) egy helyen', '#/'],
-      ['📐 Ami kis ablakban nem fér ki, a Menü gomb alá kerül – semmi nem lóg ki és nem tűnik el; a kereső is szélesebb lett', '#/']
+      ['📐 Ami kis ablakban nem fér ki, a Menü gomb alá kerül – semmi nem lóg ki és nem tűnik el; a kereső is szélesebb lett', '#/'],
+      ['🗂️ A Menü lap csoportokban, címekkel: kicsiknek → iskolai tananyag → laborok → teszt és vizsga → online és közösen → pálya és szakma → egyetem (mind a 36 kurzus)', '#/']
     ] });
 
   N({ id: '2026-11-30-szoba-lobbi', date: '2026-11-30', title: '⚔️ Párbajszoba: beállítás a lobbiban, visszavágó ugyanott, szintválasztó; 🎯 új rajzkereső',

@@ -622,9 +622,12 @@ h3.letter { margin: 18px 0 8px; color: var(--muted); font-size: 1rem; border-bot
   .msheet-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
   .msheet-g a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; color: var(--fg); text-decoration: none; }
   .msheet-g a:hover { background: var(--surface-2); }
-  .msheet-g small { font-size: .92rem; }
+  .msheet-g small { font-size: .92rem; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
   .msheet-lang { margin-bottom: 10px; }
+  .msheet-in { width: min(900px, calc(100vw - 32px)); }
 }
+.msheet-sec + .msheet-sec { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.msheet-sec h3 { margin: 0 0 6px; font-size: .82rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--fg-2); }
 /* asztali gépen a fülek külön sort kapnak (a sortörést a ::after csinálja), így a kereső is kényelmes széles */
 @media (min-width: 641px) {
   .topbar { flex-wrap: wrap; row-gap: 4px; }
