@@ -6,8 +6,15 @@
     <atom:link href="https://mitudi.hu/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök – ingyenes, offline is működő interaktív tananyag.</description>
     <language>hu</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
+    <item>
+      <title>⚡ Négyszer gyorsabb indulás, ♿ akadálymentesség, 🇬🇧 angol tesztkérdések</title>
+      <link>https://mitudi.hu/#/</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-11-29-gyors-angol</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;4,5×&lt;/b&gt; gyorsabb kezdőlap telefonon (5,0 s → 1,1 s) · &lt;b&gt;−91%&lt;/b&gt; letöltés az első képernyőig · &lt;b&gt;720 → 0&lt;/b&gt; akadálymentességi hiba · &lt;b&gt;+942&lt;/b&gt; angol tesztkérdés · &lt;b&gt;+5500&lt;/b&gt; angol szövegrész&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/&quot;&gt;⚡ A kezdőlap 4G-n kb. 1 másodperc alatt használható (eddig 5), lassú 3G-n 10 s (eddig 75); a tananyag a háttérben töltődik&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/nevjegy&quot;&gt;📴 Offline: az első látogatás után minden lecke, modell és füzet internet nélkül is megnyílik&lt;/a&gt;&lt;/li&gt;&lt;li&gt;♿ Billentyűzettel és képernyőolvasóval is használható: fókusz, felolvasott visszajelzés, jobb kontraszt, ábraleírások&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/en/&quot;&gt;🇬🇧 942 angol tesztkérdés 16 tantárgyból – angol nézetben a teszt, párbaj, Dühöngő, kártyák, Igaz vagy hamis és a felkészítő csak angol kérdést ad&lt;/a&gt;&lt;/li&gt;&lt;li&gt;🇬🇧 Angolul is: jeles napok, pályaválasztás, könyvvizsgálat, szakmai szimulátorok, szabadulószoba (angol szavas zárakkal) és még sok eszköz&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>🇬🇧 Angolul is, 📚 8 új képes füzet, 🧩 6 új szétszedhető modell</title>
       <link>https://mitudi.hu/#/en/</link>
