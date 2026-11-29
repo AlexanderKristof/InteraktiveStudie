@@ -267,7 +267,7 @@
     quiz: [
       { q: 'Melyik üreg pumpálja a vért a nagy vérkörbe (az egész testbe)?', options: ['A bal kamra', 'A jobb kamra', 'A jobb pitvar', 'A bal pitvar'], answer: 0, explain: 'A bal kamra az aortába pumpál, ezért a legvastagabb a fala.' },
       { q: 'Milyen vér folyik a tüdővénákban?', options: ['Oxigéndús', 'Oxigénszegény', 'Kevert', 'Nem folyik bennük vér'], answer: 0, explain: 'A tüdőből térnek vissza a bal pitvarba. Véna = a szív felé vezető ér, függetlenül az oxigéntartalomtól.' },
-      { q: 'Mi indítja el normálisan a szívverést?', options: ['A szinuszcsomó a jobb pitvarban', 'Az agy minden egyes szívverésnél', 'Az AV-csomó', 'A koszorúerek'], answer: 0, explain: 'A szinuszcsomó sejtjei maguktól hoznak létre ingerületet; az idegrendszer csak gyorsítja vagy lassítja.' },
+      { q: 'Mi indítja el normálisan a szívverést?', options: ['A szinuszcsomó a jobb pitvarban', 'Az agy minden egyes szívverésnél', 'Az AV-csomó a pitvarok és a kamrák határán', 'A koszorúerek'], answer: 0, explain: 'A szinuszcsomó sejtjei maguktól hoznak létre ingerületet; az idegrendszer csak gyorsítja vagy lassítja.' },
       { q: 'Mi okozza az első szívhangot?', options: ['A vitorlás billentyűk záródása', 'A zsebes billentyűk záródása', 'A pitvarok összehúzódása', 'A vér súrlódása az aortában'], answer: 0, explain: 'A kamrai systole elején csapódnak be a vitorlás billentyűk; a második szívhang a zsebes billentyűk záródása.' },
       { q: 'Mit jelez az EKG QRS-komplexusa?', options: ['A kamrák ingerületbe jutását', 'A pitvarok ingerületét', 'A kamrák visszarendeződését', 'A billentyűk nyílását'], answer: 0, explain: 'P = pitvari ingerület, QRS = kamrai ingerület (depolarizáció), T = kamrai repolarizáció.' }
     ]

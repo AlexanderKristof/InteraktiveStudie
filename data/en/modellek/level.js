@@ -96,11 +96,11 @@ STUDIE.addTr('en', 'model', 'level', {
   ],
   uni: { text: 'Energetically, photosynthesis is a **light-driven redox process**: it moves electrons from water (redox potential: O₂/H₂O ≈ +0.82 V) to NADP⁺ (NADP⁺/NADPH ≈ −0.32 V), that is, “uphill”. For two electrons this means an investment of `ΔG = −n·F·ΔE ≈ 2 · 96 485 · 1.14 ≈ +220 kJ/mol`, which is covered by one photon in each of the two photosystems (Z-scheme). The free energy change of the overall reaction 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ is about **+2870 kJ/mol**, exactly the reverse of the combustion (and cellular respiration) of glucose.\n\n**Photon budget:** releasing one O₂ (4 electrons, through two photosystems) needs at least **8 photons**, the measured value being 9–10; so one glucose needs about 48–60 photons. At 680 nm one mole of photons has an energy of about 176 kJ, so 48 moles of photons is about 8450 kJ: about a third of the photon energy ends up in the sugar. Yet the field efficiency (incident solar energy → biomass) is only about **1–2%**, because half of sunlight falls outside the 400–700 nm range, some of the light is reflected, and saturation, respiration and **photorespiration** reduce it further (RuBisCO can also fix O₂ instead of CO₂). C₄ and CAM plants reduce this with CO₂-concentrating mechanisms.\n\nCO₂ is fixed by the **Calvin–Benson cycle**: 3 CO₂ + 9 ATP + 6 NADPH → 1 glyceraldehyde-3-phosphate (+ 8 Pᵢ, 9 ADP, 6 NADP⁺). According to the chemiosmotic principle, ATP is made from the **proton-motive force** built up across the thylakoid membrane (Δp = Δψ − 2.3·(RT/F)·ΔpH).' },
   quiz: [
-    { q: 'Which layer of the leaf has the most chloroplasts?', options: ['The palisade mesophyll', 'The upper epidermis', 'The cuticle', 'The xylem'], explain: 'The palisade mesophyll is the leaf’s main photosynthesising layer; the cells of the epidermis (except the guard cells) usually have no chloroplasts.' },
+    { q: 'Which layer of the leaf has the most chloroplasts?', options: ['The palisade mesophyll', 'The upper epidermis', 'The cuticle', 'The spongy mesophyll'], explain: 'The palisade mesophyll is the leaf’s main photosynthesising layer; the cells of the epidermis (except the guard cells) usually have no chloroplasts.' },
     { q: 'Where does the oxygen released in photosynthesis come from?', options: ['From water', 'From carbon dioxide', 'From glucose', 'From chlorophyll'], explain: 'In the light-dependent reactions water is split (2 H₂O → O₂ + 4 H⁺ + 4 e⁻); this was proved with water labelled with the heavy oxygen isotope (¹⁸O).' },
-    { q: 'What happens when the guard cells take up water?', options: ['They swell, bend, and the pore opens', 'They shrink and the pore closes', 'They start transporting sugar', 'They die and turn into empty tubes'], explain: 'The turgor increases, and because the wall on the pore side is thicker, the guard cells bend and the pore opens.' },
-    { q: 'What carries the sugar made in the leaf to the rest of the plant?', options: ['The sieve tubes of the phloem', 'The vessels of the xylem', 'The stomata', 'The intercellular spaces'], explain: 'Sugar (mainly sucrose) flows in the phloem, in living sieve tubes; the xylem carries water and mineral salts.' },
-    { q: 'Why are most leaves green?', options: ['Because chlorophyll hardly absorbs green light but reflects it', 'Because chlorophyll absorbs green light best', 'Because the cell wall is green', 'Because the vacuole contains a green pigment'], explain: 'Chlorophyll absorbs mainly blue and red light; we see the green light that is reflected and transmitted.' }
+    { q: 'What happens when the guard cells take up water?', options: ['They swell, bend, and the pore opens', 'They shrink, flatten, and the pore closes', 'They start carrying sugar to the phloem', 'They die and turn into empty tubes'], explain: 'The turgor increases, and because the wall on the pore side is thicker, the guard cells bend and the pore opens.' },
+    { q: 'What carries the sugar made in the leaf to the rest of the plant?', options: ['The sieve tubes of the phloem', 'The water vessels of the xylem', 'The stomata', 'The intercellular spaces'], explain: 'Sugar (mainly sucrose) flows in the phloem, in living sieve tubes; the xylem carries water and mineral salts.' },
+    { q: 'Why are most leaves green?', options: ['Because chlorophyll hardly absorbs green – it reflects it', 'Because chlorophyll absorbs green light best of all', 'Because the cell wall is green', 'Because the vacuole contains a green pigment'], explain: 'Chlorophyll absorbs mainly blue and red light; we see the green light that is reflected and transmitted.' }
   ],
   /* rajzfeliratok (backdrop/overlay/parts[].svg) */
   svgText: {
@@ -114,7 +114,7 @@ STUDIE.addTr('en', 'model', 'level', {
     'a fotoszintézis összesített egyenlete': 'overall equation of photosynthesis',
     'fényenergia, klorofill': 'light energy, chlorophyll',
     'szén-dioxid + víz → szőlőcukor + oxigén': 'carbon dioxide + water → glucose + oxygen',
-    'a cukor kémiai energiája = a napfény energiája': 'chemical energy of the sugar = energy of sunlight',
+    'a cukor kémiai energiája = a napfény energiája': 'the sugar’s chemical energy = sunlight’s energy',
     'a levél és a metszet helye': 'the leaf and where it is cut',
     'metszet helye': 'cut here',
     'levéllemez': 'leaf blade',
@@ -139,7 +139,7 @@ STUDIE.addTr('en', 'model', 'level', {
     'DNS': 'DNA',
     'porfirinváz': 'porphyrin ring',
     'fitol „farok”': 'phytol “tail”',
-    '(a hártyába horgonyoz)': '(anchors in the membrane)',
+    '(a hártyába horgonyoz)': '(anchors in membrane)',
     'elnyelés': 'absorption',
     'kék · zöld · vörös': 'blue · green · red',
     'a zöldet alig nyeli el,': 'it barely absorbs green,',

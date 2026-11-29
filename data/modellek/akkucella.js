@@ -176,9 +176,9 @@
     ],
     quiz: [
       { q: 'Merre mozognak a lítiumionok töltés közben?', options: ['A katódból az anódba', 'Az anódból a katódba', 'A pólusfülekből a tasakba', 'Sehova, csak az elektronok mozognak'], answer: 0, explain: 'Töltéskor a töltő az ionokat a grafit anódba „tolja”, kisütéskor maguktól visszavándorolnak a katódba.' },
-      { q: 'Mi a szeparátor feladata?', options: ['Átengedi az ionokat, de megakadályozza, hogy az elektródák összeérjenek', 'Elektromos áramot termel', 'Hűti a cellát', 'Tárolja a lítiumot'], answer: 0, explain: 'Ha az anód és a katód összeérne, rövidzár lenne. A szeparátor likacsos, így az ionok átjutnak rajta.' },
+      { q: 'Mi a szeparátor feladata?', options: ['Átengedi az ionokat, de elválasztja az elektródákat', 'Elektromos áramot termel a két elektróda között', 'Hűti a cellát, és elvezeti a hőt a házhoz', 'Tárolja a lítiumot töltés közben'], answer: 0, explain: 'Ha az anód és a katód összeérne, rövidzár lenne. A szeparátor likacsos, így az ionok átjutnak rajta.' },
       { q: 'Melyik fémfóliára kerül az anód grafitja?', options: ['Rézfóliára', 'Alumíniumfóliára', 'Aranyfóliára', 'Acéllemezre'], answer: 0, explain: 'Az anód a rézfólián, a katód az alufólián van.' },
-      { q: 'Miben különbözik az LFP katód az NMC-től?', options: ['Olcsóbb és tartósabb, de kevesebb energiát tárol egy kilogrammban', 'Csak telefonokban használják', 'Nincs benne lítium', 'Sokkal gyorsabban lemerül'], answer: 0, explain: 'Az LFP-ben vas és foszfát van, nincs benne drága kobalt és nikkel.' }
+      { q: 'Miben különbözik az LFP katód az NMC-től?', options: ['Olcsóbb és tartósabb, de kevesebb energiát tárol egy kilogrammban', 'Drágább és rövidebb életű, de kilogrammonként több energiát tárol', 'Nincs benne lítium, ezért nem gyúlékony', 'Sokkal gyorsabban lemerül, és kevesebbszer tölthető'], answer: 0, explain: 'Az LFP-ben vas és foszfát van, nincs benne drága kobalt és nikkel.' }
     ]
   });
 })();

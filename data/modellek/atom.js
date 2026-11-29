@@ -243,7 +243,7 @@
       { q: 'Hol van az atom tömegének szinte teljes része?', options: ['Az atommagban', 'Az elektronfelhőben', 'Egyenletesen eloszlik', 'Az üres térben'], answer: 0, explain: 'A protonok és neutronok kb. 1836-szor nehezebbek az elektronoknál, és mind a magban vannak.' },
       { q: 'Milyen kvarkokból áll a proton?', options: ['Két u és egy d kvarkból', 'Egy u és két d kvarkból', 'Három elektronból', 'Nem áll semmiből'], answer: 0, explain: '+2/3 +2/3 −1/3 = +1, ez a proton töltése. A neutron udd: 0 töltés.' },
       { q: 'Hány vegyértékelektronja van a szilíciumnak?', options: ['4', '2', '8', '14'], answer: 0, explain: '14 = 2 + 8 + 4. A külső 4 elektronnal köt a kristályban a 4 szomszédjához.' },
-      { q: 'Hol keletkezett a szilícium, amiből a processzorod készült?', options: ['Egy nagy tömegű csillag belsejében', 'Az ősrobbanás első perceiben', 'A Föld magjában', 'Egy gyárban'], answer: 0, explain: 'Az ősrobbanás csak hidrogént, héliumot és kevés lítiumot adott; a szilícium csillagokban jött létre, és szupernóva szórta szét.' }
+      { q: 'Hol keletkezett a szilícium, amiből a processzorod készült?', options: ['Egy nagy tömegű csillag belsejében', 'Az ősrobbanás utáni első percekben', 'A Föld magjában', 'Egy gyárban'], answer: 0, explain: 'Az ősrobbanás csak hidrogént, héliumot és kevés lítiumot adott; a szilícium csillagokban jött létre, és szupernóva szórta szét.' }
     ]
   });
 })();

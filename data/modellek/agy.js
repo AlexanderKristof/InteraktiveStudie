@@ -397,10 +397,10 @@
     ],
     quiz: [
       { q: 'Melyik lebenyben van az elsődleges látókéreg?', options: ['A nyakszirti lebenyben', 'A homloklebenyben', 'A fali lebenyben', 'A halántéklebenyben'], answer: 0, explain: 'A látókéreg a tarkó mögött, a nyakszirti lebenyben van; a hallókéreg a halántéklebenyben, a mozgatókéreg a homloklebenyben.' },
-      { q: 'Mi a kisagy fő feladata?', options: ['A mozgások összehangolása és az egyensúly', 'A beszéd megértése', 'A testhőmérséklet szabályozása', 'Az emlékek hosszú távú tárolása'], answer: 0, explain: 'A kisagy finomhangolja a mozgásokat, felel az egyensúlyért és a begyakorolt mozgások automatizálásáért.' },
-      { q: 'Miért mozgatja a bal agyfélteke a jobb testfelet?', options: ['Mert a mozgatópálya rostjai a nyúltvelőben átkereszteződnek', 'Mert a kérgestest megfordítja a jeleket', 'Mert a jobb félteke csak érzékel', 'Mert a kisagy átirányítja a parancsokat'], answer: 0, explain: 'A piramispálya rostjainak nagy része a nyúltvelő alján a másik oldalra kerül.' },
+      { q: 'Mi a kisagy fő feladata?', options: ['A mozgások összehangolása és az egyensúly', 'A beszéd megértése és a szavak felismerése', 'A testhőmérséklet és az éhség szabályozása', 'Az emlékek hosszú távú tárolása'], answer: 0, explain: 'A kisagy finomhangolja a mozgásokat, felel az egyensúlyért és a begyakorolt mozgások automatizálásáért.' },
+      { q: 'Miért mozgatja a bal agyfélteke a jobb testfelet?', options: ['Mert a mozgatópálya rostjai a nyúltvelőben átkereszteződnek', 'Mert a kérgestest átfordítja a jeleket a másik féltekére', 'Mert a jobb félteke csak érzékel, mozgatni nem tud', 'Mert a kisagy a test másik oldalára irányítja a parancsokat'], answer: 0, explain: 'A piramispálya rostjainak nagy része a nyúltvelő alján a másik oldalra kerül.' },
       { q: 'Melyik agyterület nélkülözhetetlen új emlékek kialakításához?', options: ['A hippokampusz', 'A kisagy', 'A nyúltvelő', 'Az agyalapi mirigy'], answer: 0, explain: 'H. M. hippokampuszának eltávolítása után nem tudott új emlékeket kialakítani, a régiek viszont megmaradtak.' },
-      { q: 'Mi köti össze az idegrendszert a hormonrendszerrel?', options: ['A hipotalamusz és az agyalapi mirigy', 'A kérgestest', 'A talamusz és a kisagy', 'Az agyhártyák'], answer: 0, explain: 'A hipotalamusz hormonjai irányítják a hipofízist, amely a többi belső elválasztású mirigyet vezérli.' }
+      { q: 'Mi köti össze az idegrendszert a hormonrendszerrel?', options: ['A hipotalamusz és az agyalapi mirigy', 'A kérgestest és az amigdala', 'A talamusz és a kisagy féltekéi', 'Az agyhártyák és az agyvíz'], answer: 0, explain: 'A hipotalamusz hormonjai irányítják a hipofízist, amely a többi belső elválasztású mirigyet vezérli.' }
     ]
   });
 })();

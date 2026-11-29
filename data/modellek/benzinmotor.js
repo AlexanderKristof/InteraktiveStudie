@@ -278,8 +278,8 @@
     ],
     quiz: [
       { q: 'Mi a négy ütem helyes sorrendje?', options: ['Szívás, sűrítés, munkaütem, kipufogás', 'Sűrítés, szívás, kipufogás, munkaütem', 'Munkaütem, szívás, sűrítés, kipufogás', 'Szívás, kipufogás, sűrítés, munkaütem'], answer: 0, explain: 'Beszívja, összenyomja, meggyújtja (munkaütem), majd kitolja a gázt.' },
-      { q: 'Mi alakítja a dugattyúk le-fel mozgását forgássá?', options: ['A hajtókar és a főtengely', 'A vezérműszíj', 'A gyújtógyertya', 'Az olajteknő'], answer: 0, explain: 'A hajtókar a főtengely kiálló forgattyúcsapját nyomja, mint a lábad a pedált.' },
-      { q: 'Mit csinál a vezérműtengely?', options: ['Bütykeivel nyitja a szelepeket', 'Szikrát ad', 'Olajat szivattyúz', 'Hűti a motort'], answer: 0, explain: 'A bütykök lenyomják a szelepeket, a rugók pedig visszazárják őket.' },
+      { q: 'Mi alakítja a dugattyúk le-fel mozgását forgássá?', options: ['A hajtókar és a főtengely', 'A vezérműszíj és a vezérműtengely', 'A gyújtógyertya', 'Az olajteknő és az olajszivattyú'], answer: 0, explain: 'A hajtókar a főtengely kiálló forgattyúcsapját nyomja, mint a lábad a pedált.' },
+      { q: 'Mit csinál a vezérműtengely?', options: ['Bütykeivel nyitja a szelepeket', 'Szikrát ad a gyújtáshoz', 'Olajat szivattyúz a hengerekbe', 'Hűti a motor blokkját'], answer: 0, explain: 'A bütykök lenyomják a szelepeket, a rugók pedig visszazárják őket.' },
       { q: 'Kik találták fel a porlasztót?', options: ['Bánki Donát és Csonka János', 'Carl Benz és Gottlieb Daimler', 'Nikolaus Otto és Rudolf Diesel', 'Henry Ford és Thomas Edison'], answer: 0, explain: 'A két magyar mérnök 1893-ban szabadalmaztatta.' }
     ]
   });

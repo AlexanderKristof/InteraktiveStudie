@@ -364,9 +364,9 @@
     ],
     quiz: [
       { q: 'Melyik bázis párosodik a guaninnal (G)?', options: ['Citozin (C)', 'Adenin (A)', 'Timin (T)', 'Uracil (U)'], answer: 0, explain: 'A párosodás szabálya: A–T és G–C. A G és a C között 3 hidrogénkötés van.' },
-      { q: 'Miből áll a DNS „korlátja”, a gerinc?', options: ['Felváltva cukorból és foszfátból', 'Csak bázisokból', 'Hisztonfehérjékből', 'Aminosavakból'], answer: 0, explain: 'A dezoxiribóz cukrokat foszfátcsoportok kötik össze, a bázisok befelé lógnak.' },
+      { q: 'Miből áll a DNS „korlátja”, a gerinc?', options: ['Felváltva cukorból és foszfátból', 'Egymáshoz kötött bázisokból', 'Hisztonfehérjék láncából', 'Aminosavak hosszú láncából'], answer: 0, explain: 'A dezoxiribóz cukrokat foszfátcsoportok kötik össze, a bázisok befelé lógnak.' },
       { q: 'Melyik enzim nyitja szét a két szálat replikációkor?', options: ['Helikáz', 'Ligáz', 'Primáz', 'RNS-polimeráz'], answer: 0, explain: 'A helikáz felszakítja a bázispárok közti hidrogénkötéseket. A ligáz a darabokat köti össze, a primáz indítószakaszt készít.' },
-      { q: 'Mit jelent, hogy a DNS két szála antiparallel?', options: ['Ellentétes irányban futnak (5′→3′ és 3′→5′)', 'Párhuzamosak és azonos irányúak', 'Nem érintkeznek', 'Az egyik DNS, a másik RNS'], answer: 0, explain: 'Emiatt a késlekedő szálon a polimeráz csak darabokban (Okazaki-fragmentumok) tud dolgozni.' },
+      { q: 'Mit jelent, hogy a DNS két szála antiparallel?', options: ['Ellentétes irányban futnak (5′→3′ és 3′→5′)', 'Párhuzamosak és azonos irányban futnak (5′→3′)', 'Nem érintkeznek egymással sehol', 'Az egyik szál DNS, a másik RNS'], answer: 0, explain: 'Emiatt a késlekedő szálon a polimeráz csak darabokban (Okazaki-fragmentumok) tud dolgozni.' },
       { q: 'Mit igazolt a Meselson–Stahl-kísérlet (1958)?', options: ['A replikáció szemikonzervatív', 'A DNS kettős spirál', 'A gének fehérjékből állnak', 'A DNS-ben 4 bázis van'], answer: 0, explain: 'Minden új DNS-molekulában egy régi és egy újonnan készült szál van.' }
     ]
   });

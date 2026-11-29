@@ -104,7 +104,7 @@ STUDIE.addTr('en', 'model', 'fold', {
     { q: 'Which layer inside the Earth is liquid?', options: ['The outer core', 'The inner core', 'The lower mantle', 'The continental crust'], explain: 'The outer core is liquid iron–nickel; the inner core is solid because of the enormous pressure, and the mantle is solid and only flows very slowly.' },
     { q: 'How do we know that the outer core is liquid?', options: ['S-waves do not pass through it', 'People have drilled down to it', 'Volcanoes bring up lava from there', 'Satellites have photographed it'], explain: 'Shear waves (S) do not travel through liquids, so a shadow zone forms on the side opposite the earthquake.' },
     { q: 'What is the Mohorovičić discontinuity?', options: ['The boundary between the crust and the mantle', 'The boundary between the mantle and the core', 'The boundary between the outer and inner core', 'The top of the troposphere'], explain: 'The Moho is at the bottom of the crust: 5–10 km deep under the oceans and 30–70 km under the continents. Here earthquake waves speed up.' },
-    { q: 'At what kind of plate boundary is new oceanic crust formed?', options: ['At a divergent boundary, e.g. a mid-ocean ridge', 'In a subduction zone', 'At a transform fault', 'Where continents collide'], explain: 'Magma rising between plates that are moving apart solidifies and builds new oceanic crust.' },
+    { q: 'At what kind of plate boundary is new oceanic crust formed?', options: ['At a divergent boundary, e.g. a mid-ocean ridge', 'In a subduction zone, where one plate sinks under another', 'At a transform fault, where plates slide past each other', 'Where continents collide, in fold mountains'], explain: 'Magma rising between plates that are moving apart solidifies and builds new oceanic crust.' },
     { q: 'Which Hungarian scientist measured tiny changes in gravity with a torsion balance?', options: ['Loránd Eötvös', 'Ányos Jedlik', 'Albert Szent-Györgyi', 'John von Neumann'], explain: 'The Eötvös balance measures fine changes in the gravitational field; it was used worldwide in geological exploration, e.g. in the search for oil.' }
   ],
   /* rajzfeliratok (backdrop/overlay/parts[].svg) */
@@ -118,7 +118,7 @@ STUDIE.addTr('en', 'model', 'fold', {
     'Szétváló (divergens)': 'Spreading (divergent)',
     'óceánközépi hátság, pl. Izland': 'mid-ocean ridge, e.g. Iceland',
     'Közeledő (alábukás)': 'Convergent (subduction)',
-    'árok és vulkánok, pl. Andok': 'trench and volcanoes, e.g. Andes',
+    'árok és vulkánok, pl. Andok': 'trench, volcanoes, e.g. Andes',
     'Elcsúszó (transzform)': 'Sliding (transform)',
     'felülnézet, pl. Szent András': 'top view, e.g. San Andreas',
     'A légkör rétegei': 'Atmosphere layers',
@@ -132,6 +132,8 @@ STUDIE.addTr('en', 'model', 'fold', {
     '85–600 km · sarki fény, ISS': '85–600 km · aurora, ISS',
     'exoszféra': 'exosphere',
     '600 km felett · ritka gáz': 'above 600 km · thin gas',
-    'mágneses tengely': 'magnetic axis'
+    'mágneses tengely': 'magnetic axis',
+    'É': 'N',
+    'D': 'S'
   }
 });

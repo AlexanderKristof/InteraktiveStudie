@@ -105,7 +105,7 @@ STUDIE.addTr('en', 'model', 'szem', {
     { q: 'Which part provides most of the eye’s refractive power?', options: ['The cornea', 'The lens', 'The vitreous body', 'The pupil'], explain: 'The cornea provides about 43 of the roughly 60 dioptres; the lens provides the smaller part, but it is adjustable.' },
     { q: 'What happens when you look at something close?', options: ['The ciliary muscle contracts and the lens becomes more curved', 'The ciliary muscle relaxes and the lens becomes flatter', 'The pupil widens', 'The retina moves forwards'], explain: 'Contracting ciliary muscle → slackening zonular fibres → the elastic lens becomes more curved and refracts light more strongly.' },
     { q: 'What kind of image forms on the retina?', options: ['An inverted, reduced, real image', 'An upright, magnified image', 'An upright, reduced virtual image', 'No image forms, only patches of light'], explain: 'The converging lens system of the eye projects an inverted real image; the brain interprets it “the right way up”.' },
-    { q: 'Why is there a blind spot in our eye?', options: ['Because where the optic nerve leaves the eye there are no light-sensitive cells', 'Because that is where there are most cones', 'Because the lens is opaque there', 'Because the eye muscles are attached there'], explain: 'At the optic nerve head the fibres leave the eye; there are no cones or rods there.' },
+    { q: 'Why is there a blind spot in our eye?', options: ['Because there are no light-sensitive cells where the optic nerve leaves', 'Because the most cones are there and they soak up too much light', 'Because the lens is cloudy and opaque at that point', 'Because the eye muscles are attached to the eyeball there'], explain: 'At the optic nerve head the fibres leave the eye; there are no cones or rods there.' },
     { q: 'What kind of lens corrects short-sightedness?', options: ['A diverging lens (negative dioptres)', 'A converging lens (positive dioptres)', 'Plain glass', 'A prism'], explain: 'In a short-sighted eye the image forms in front of the retina; the diverging lens moves it back onto the retina.' }
   ],
   /* rajzfeliratok (backdrop/overlay/parts[].svg) */
@@ -120,7 +120,7 @@ STUDIE.addTr('en', 'model', 'szem', {
     'az ideghártya rétegei – nagyítva': 'layers of the retina – magnified',
     'fény': 'light',
     'pigmenthám': 'pigment layer',
-    'dúcsejt': 'ganglion cell',
+    'dúcsejt': 'ganglion',
     'bipoláris': 'bipolar',
     'csap / pálcika': 'cone / rod',
     'vakfolt': 'blind spot',

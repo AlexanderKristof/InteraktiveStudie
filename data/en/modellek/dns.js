@@ -97,9 +97,9 @@ STUDIE.addTr('en', 'model', 'dns', {
   uni: { text: 'Seen at university level, DNA is a **polymer** whose structure is determined by a hierarchy of chemical bonds: the backbone by **covalent phosphodiester bonds**, the pairing of the two strands by **hydrogen bonds**, and the stability of the helix mainly by **base stacking** and the hydrophobic effect. Duplex formation can be written as a free-energy balance: `ΔG = ΔH − T·ΔS`, where the favourable enthalpy (stacking, H-bonds) is offset by the entropy lost when the two strands join; this is why there is a sharp **melting temperature** (Tₘ). **Replication is semiconservative** (Meselson–Stahl); polymerases synthesise only in the 5′→3′ direction, need a primer and proofread with **3′→5′ exonuclease** activity: the error rate is about 10⁻⁵ from polymerase selection, 10⁻⁷ with proofreading, and about 10⁻⁹–10⁻¹⁰ per base together with the mismatch repair system.' },
   quiz: [
     { q: 'Which base pairs with guanine (G)?', options: ['Cytosine (C)', 'Adenine (A)', 'Thymine (T)', 'Uracil (U)'], explain: 'The pairing rule: A–T and G–C. There are 3 hydrogen bonds between G and C.' },
-    { q: 'What is the “rail” of DNA, the backbone, made of?', options: ['Alternating sugar and phosphate', 'Only bases', 'Histone proteins', 'Amino acids'], explain: 'The deoxyribose sugars are linked by phosphate groups, and the bases hang inwards.' },
+    { q: 'What is the “rail” of DNA, the backbone, made of?', options: ['Alternating sugar and phosphate', 'Bases linked one after another', 'A chain of histone proteins', 'A long chain of amino acids'], explain: 'The deoxyribose sugars are linked by phosphate groups, and the bases hang inwards.' },
     { q: 'Which enzyme separates the two strands during replication?', options: ['Helicase', 'Ligase', 'Primase', 'RNA polymerase'], explain: 'Helicase breaks the hydrogen bonds between the base pairs. Ligase joins the pieces together, and primase makes a starter sequence.' },
-    { q: 'What does it mean that the two strands of DNA are antiparallel?', options: ['They run in opposite directions (5′→3′ and 3′→5′)', 'They are parallel and run the same way', 'They do not touch', 'One is DNA, the other RNA'], explain: 'This is why on the lagging strand the polymerase can only work in pieces (Okazaki fragments).' },
+    { q: 'What does it mean that the two strands of DNA are antiparallel?', options: ['They run in opposite directions (5′→3′ and 3′→5′)', 'They are parallel and run the same way (5′→3′)', 'They do not touch each other anywhere', 'One strand is DNA, the other is RNA'], explain: 'This is why on the lagging strand the polymerase can only work in pieces (Okazaki fragments).' },
     { q: 'What did the Meselson–Stahl experiment (1958) prove?', options: ['Replication is semiconservative', 'DNA is a double helix', 'Genes are made of proteins', 'DNA has 4 bases'], explain: 'Every new DNA molecule has one old strand and one newly made strand.' }
   ],
   /* rajzfeliratok (backdrop/overlay/parts[].svg) */
@@ -136,7 +136,8 @@ STUDIE.addTr('en', 'model', 'dns', {
     'nitrogén · foszfor': 'nitrogen · phosphorus',
     'egy menet': 'one turn',
     '3,4 nm': '3.4 nm',
-    'bázispár': 'base pair',
+    'bázispár': 'base pairs',
+    '≈ 10,5': '≈ 10.5',
     'átmérő: 2 nm': 'diameter: 2 nm'
   }
 });

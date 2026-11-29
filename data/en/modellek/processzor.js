@@ -68,9 +68,9 @@ STUDIE.addTr('en', 'model', 'processzor', {
     { year: 'today', text: 'Top-end processors contain **tens of billions** of transistors, and several dies (chiplets) are built into one package.' }
   ],
   quiz: [
-    { q: 'What is a processor die made of?', options: ['Extremely pure silicon', 'Copper', 'Gold', 'Plastic'], explain: 'Silicon is a semiconductor: doping controls how well it conducts.' },
-    { q: 'What is the main job of the heat spreader lid?', options: ['It spreads the die’s heat and passes it to the cooler', 'It stores data', 'It generates electricity', 'It computes'], explain: 'The lid hands the heat over to the cooler across a large area and protects the die.' },
-    { q: 'What is a wafer?', options: ['A thin slice of silicon on which many dies are made at once', 'A kind of thermal paste', 'The processor socket', 'A programming language'], explain: 'A 30 cm wafer holds several hundred dies.' },
-    { q: 'Why does a processor have a cache?', options: ['Because RAM is much slower', 'To cool the cores', 'To use more power', 'For decoration'], explain: 'The cache keeps frequently used data close to the cores.' }
+    { q: 'What is a processor die made of?', options: ['Extremely pure silicon', 'High-purity copper alloy', 'Thin gold sheet', 'Heat-resistant plastic'], explain: 'Silicon is a semiconductor: doping controls how well it conducts.' },
+    { q: 'What is the main job of the heat spreader lid?', options: ['It spreads the die’s heat and passes it to the cooler', 'It stores the data even after the power is switched off', 'It turns the die’s heat into electricity', 'It does calculations like an extra core'], explain: 'The lid hands the heat over to the cooler across a large area and protects the die.' },
+    { q: 'What is a wafer?', options: ['A thin slice of silicon on which many dies are made at once', 'A kind of thermal paste spread between the die and the lid', 'The processor socket on the motherboard', 'A programming language for machine code'], explain: 'A 30 cm wafer holds several hundred dies.' },
+    { q: 'Why does a processor have a cache?', options: ['Because RAM is much slower', 'To cool the cores under heavy load', 'To use more power', 'For decoration on the die'], explain: 'The cache keeps frequently used data close to the cores.' }
   ]
 });

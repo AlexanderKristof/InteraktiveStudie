@@ -105,7 +105,7 @@ STUDIE.addTr('en', 'model', 'csontvaz', {
     { q: 'How many bones does an adult have?', options: ['206', '106', '300', '412'], explain: 'An adult has 206 bones; a newborn about 270–300, because many bones fuse together later.' },
     { q: 'Which is the longest and strongest bone in the body?', options: ['The femur', 'The tibia', 'The humerus', 'The spine'], explain: 'The length of the femur is about a quarter of body height.' },
     { q: 'How many neck (cervical) vertebrae does a human have?', options: ['7', '5', '12', '3'], explain: 'We have 7 cervical, 12 thoracic and 5 lumbar vertebrae; a giraffe also has 7 neck vertebrae.' },
-    { q: 'Where does a child’s long bone grow in length?', options: ['In the growth plate, between the end of the bone and its shaft', 'In the middle of the bone, in the marrow cavity', 'Outside the periosteum', 'In the articular cartilage'], explain: 'In the growth plate the cartilage cells divide, and on the shaft side bone replaces the cartilage.' },
+    { q: 'Where does a child’s long bone grow in length?', options: ['In the growth plate, between the end of the bone and its shaft', 'In the middle of the bone, in the red marrow of the marrow cavity', 'Outside the periosteum, on the surface of the bone', 'In the articular cartilage covering the bone ends'], explain: 'In the growth plate the cartilage cells divide, and on the shaft side bone replaces the cartilage.' },
     { q: 'Which forearm bone is on the thumb side?', options: ['The radius', 'The ulna', 'The humerus', 'The fibula'], explain: 'The radius is on the thumb side and the ulna on the little-finger side; when the palm is turned over, the radius rolls over around the ulna.' }
   ],
   /* rajzfeliratok (backdrop/overlay/parts[].svg) */
@@ -122,7 +122,7 @@ STUDIE.addTr('en', 'model', 'csontvaz', {
     'bordák + szegycsont': 'ribs + sternum',
     'vállöv': 'shoulder girdle',
     'két kar és kéz': 'arms and hands',
-    'két medencecsont': 'two hip bones',
+    'két medencecsont': 'hip bones',
     'két láb és lábfej': 'legs and feet',
     'összesen': 'total',
     'Egy csöves csont belseje': 'Inside a long bone',

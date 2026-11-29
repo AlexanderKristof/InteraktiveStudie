@@ -148,10 +148,10 @@
       { year: 'ma', text: 'A csúcsprocesszorokban **több tízmilliárd** tranzisztor van, és több lapkát (chipletet) is egy tokba építenek.' }
     ],
     quiz: [
-      { q: 'Miből készül a processzor lapkája?', options: ['Rendkívül tiszta szilíciumból', 'Rézből', 'Aranyból', 'Műanyagból'], answer: 0, explain: 'A szilícium félvezető: adalékolással szabályozható, mennyire vezet.' },
-      { q: 'Mi a hőelosztó fedél fő feladata?', options: ['Elosztja és a hűtőhöz vezeti a lapka hőjét', 'Tárolja az adatokat', 'Áramot termel', 'Számol'], answer: 0, explain: 'A fedél nagy felületen adja át a hőt a hűtőnek, és védi a lapkát.' },
-      { q: 'Mi az a wafer?', options: ['Vékony szilíciumszelet, amin egyszerre sok lapka készül', 'Egy fajta hűtőpaszta', 'A processzor foglalata', 'Egy programozási nyelv'], answer: 0, explain: 'Egy 30 cm-es waferen több száz lapka fér el.' },
-      { q: 'Miért van gyorsítótár (cache) a processzorban?', options: ['Mert a RAM sokkal lassabb', 'Hogy hűtse a magokat', 'Hogy több áramot fogyasszon', 'Dísznek'], answer: 0, explain: 'A cache a gyakran használt adatokat tartja közel a magokhoz.' }
+      { q: 'Miből készül a processzor lapkája?', options: ['Rendkívül tiszta szilíciumból', 'Nagy tisztaságú rézötvözetből', 'Vékony aranylemezből', 'Hőálló műanyagból'], answer: 0, explain: 'A szilícium félvezető: adalékolással szabályozható, mennyire vezet.' },
+      { q: 'Mi a hőelosztó fedél fő feladata?', options: ['Elosztja és a hűtőhöz vezeti a lapka hőjét', 'Tárolja az adatokat kikapcsolás után is', 'Áramot termel a lapka hőjéből', 'Számol, mint egy kiegészítő mag'], answer: 0, explain: 'A fedél nagy felületen adja át a hőt a hűtőnek, és védi a lapkát.' },
+      { q: 'Mi az a wafer?', options: ['Vékony szilíciumszelet, amin egyszerre sok lapka készül', 'Egy fajta hűtőpaszta, amelyet a lapka és a fedél közé kennek', 'A processzor foglalata az alaplapon', 'Egy programozási nyelv a gépi kódhoz'], answer: 0, explain: 'Egy 30 cm-es waferen több száz lapka fér el.' },
+      { q: 'Miért van gyorsítótár (cache) a processzorban?', options: ['Mert a RAM sokkal lassabb', 'Hogy hűtse a magokat terhelés alatt', 'Hogy több áramot fogyasszon', 'Dísznek, a lapka szélén'], answer: 0, explain: 'A cache a gyakran használt adatokat tartja közel a magokhoz.' }
     ]
   });
 })();

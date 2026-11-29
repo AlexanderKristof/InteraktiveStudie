@@ -320,10 +320,10 @@
       { year: 'ma', text: 'Terjed az **R290 (propán)** hűtőközeg (GWP ≈ 3), amellyel a levegő–víz gépek 70 °C-os vizet is előállítanak, így régi radiátoros házakban is használhatók. Európában évente milliószám telepítenek hőszivattyút.' }
     ],
     quiz: [
-      { q: 'Mit csinál a hőszivattyú a kinti levegő hőjével?', options: ['Elvonja, és magasabb hőmérsékleten a fűtővíznek adja', 'Elégeti', 'Árammá alakítja', 'Kifújja a házból'], answer: 0, explain: 'A hőszivattyú nem termel hőt, hanem a hidegebb helyről a melegebbre szállítja, ehhez kell a kompresszor munkája.' },
+      { q: 'Mit csinál a hőszivattyú a kinti levegő hőjével?', options: ['Elvonja, és magasabb hőmérsékleten a fűtővíznek adja', 'Elégeti, és a keletkező hővel melegíti a vizet', 'Árammá alakítja, és ezzel fűt a radiátorokban', 'Kifújja a házból, hogy hűvösebb legyen'], answer: 0, explain: 'A hőszivattyú nem termel hőt, hanem a hidegebb helyről a melegebbre szállítja, ehhez kell a kompresszor munkája.' },
       { q: 'Melyik alkatrész forrósítja fel a hűtőközeg-gőzt?', options: ['A kompresszor', 'Az expanziós szelep', 'Az elpárologtató', 'A ventilátor'], answer: 0, explain: 'A gáz összenyomáskor felmelegszik, mint a kerékpárpumpa.' },
-      { q: 'Mi történik a hűtőközeggel az expanziós szelep után?', options: ['A nyomása leesik, és nagyon lehűl', 'Felforrósodik', 'Megszilárdul', 'Kikerül a levegőbe'], answer: 0, explain: 'A fojtás után a folyadék egy része felforr, ettől az egész keverék −10 °C körülire hűl.' },
-      { q: 'Mit jelent, ha egy hőszivattyú COP-ja 4?', options: ['1 kWh áramból 4 kWh hőt ad', 'A hatásfoka 4%', '4 °C-ig működik', '4 kW áramot vesz fel'], answer: 0, explain: 'A COP a leadott hő és a felvett elektromos energia aránya. A „többlet” a kinti levegőből jön.' },
+      { q: 'Mi történik a hűtőközeggel az expanziós szelep után?', options: ['A nyomása leesik, és nagyon lehűl', 'Felforrósodik, és megnő a nyomása', 'Megszilárdul a csőben', 'Kikerül a szabad levegőbe'], answer: 0, explain: 'A fojtás után a folyadék egy része felforr, ettől az egész keverék −10 °C körülire hűl.' },
+      { q: 'Mit jelent, ha egy hőszivattyú COP-ja 4?', options: ['1 kWh áramból 4 kWh hőt ad', 'A hatásfoka mindössze 4%', '−4 °C-ig képes fűteni', '4 kW elektromos áramot vesz fel'], answer: 0, explain: 'A COP a leadott hő és a felvett elektromos energia aránya. A „többlet” a kinti levegőből jön.' },
       { q: 'Melyik alkatrész teszi lehetővé a leolvasztást és a nyári hűtést?', options: ['A négyutú váltószelep', 'A keringtető szivattyú', 'A ház', 'A lemezes hőcserélő szigetelése'], answer: 0, explain: 'A váltószelep megfordítja a hűtőközeg áramlását, így a kinti hőcserélőbe megy a forró gáz.' }
     ]
   });

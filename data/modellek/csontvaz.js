@@ -360,7 +360,7 @@
       { q: 'Hány csontja van egy felnőtt embernek?', options: ['206', '106', '300', '412'], answer: 0, explain: 'Felnőttnek 206 csontja van; az újszülöttnek kb. 270–300, mert sok csont később nő össze.' },
       { q: 'Melyik a test leghosszabb és legerősebb csontja?', options: ['A combcsont', 'A sípcsont', 'A felkarcsont', 'A gerinc'], answer: 0, explain: 'A combcsont hossza a testmagasság kb. negyede.' },
       { q: 'Hány nyakcsigolyája van az embernek?', options: ['7', '5', '12', '3'], answer: 0, explain: '7 nyaki, 12 háti és 5 ágyéki csigolyánk van; a zsiráfnak is 7 nyakcsigolyája van.' },
-      { q: 'Hol hosszabbodik egy gyerek csöves csontja?', options: ['A növekedési porckorongban, a csont vége és a szára között', 'A csont közepén, a velőüregben', 'A csonthártyán kívül', 'Az ízületi porcban'], answer: 0, explain: 'A növekedési porckorongban a porcsejtek osztódnak, a szár felőli oldalon pedig csont váltja fel a porcot.' },
+      { q: 'Hol hosszabbodik egy gyerek csöves csontja?', options: ['A növekedési porckorongban, a csont vége és a szára között', 'A csont közepén, a velőüregben lévő vörös csontvelőben', 'A csonthártyán kívül, a csont felszínén', 'Az ízületi porcban, a csontvégek felszínén'], answer: 0, explain: 'A növekedési porckorongban a porcsejtek osztódnak, a szár felőli oldalon pedig csont váltja fel a porcot.' },
       { q: 'Melyik alkarcsont van a hüvelykujj felőli oldalon?', options: ['Az orsócsont', 'A singcsont', 'A felkarcsont', 'A szárkapocscsont'], answer: 0, explain: 'Az orsócsont (radius) a hüvelykujj, a singcsont (ulna) a kisujj felőli oldalon van; tenyérfordításkor az orsócsont átfordul a singcsont körül.' }
     ]
   });

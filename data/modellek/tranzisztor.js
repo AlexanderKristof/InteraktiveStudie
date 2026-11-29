@@ -151,9 +151,9 @@
     ],
     quiz: [
       { q: 'Mi kapcsolja be az n-csatornás MOSFET-et?', options: ['Pozitív feszültség a kapun', 'Fény', 'Ha áram folyik a kapuba', 'A hőmérséklet emelkedése'], answer: 0, explain: 'A kapu tere elektronokat gyűjt a felszínre, így létrejön a vezető csatorna. A kapuba magába nem folyik áram.' },
-      { q: 'Mire való a kapuszigetelő (gate-oxid)?', options: ['Elválasztja a kaput a csatornától, de a tér átjut rajta', 'Vezeti az áramot a forrástól a nyelőig', 'Hűti a tranzisztort', 'Tárolja az adatot'], answer: 0, explain: 'A szigetelőn nem jutnak át az elektronok, a kapu elektromos tere viszont igen.' },
-      { q: 'Hogyan lesz a szilíciumból n-típusú (forrás, nyelő)?', options: ['Arzén vagy foszfor atomokat juttatnak bele (ionimplantáció)', 'Lefestik kékre', 'Lehűtik', 'Bórt adnak hozzá'], answer: 0, explain: 'Az 5 vegyértékelektronos adalékatom egy szabad elektront ad. A bór (3 elektron) p-típust hoz létre.' },
-      { q: 'Mi a FinFET lényege?', options: ['A kapu több oldalról öleli körbe a csatornát', 'Halak segítségével hűtik', 'Nincs benne szilícium', 'Kétszer nagyobb, mint a síkbeli tranzisztor'], answer: 0, explain: 'A függőleges szilícium „uszonyt” a kapu három oldalról fogja, így jobban tudja vezérelni.' }
+      { q: 'Mire való a kapuszigetelő (gate-oxid)?', options: ['Elválasztja a kaput a csatornától, de a tér átjut rajta', 'Vezeti az áramot a forrástól a nyelőig, ha nyit a kapu', 'Hűti a tranzisztort, és elvezeti a hőt', 'Tárolja az adatot, mint egy kondenzátor'], answer: 0, explain: 'A szigetelőn nem jutnak át az elektronok, a kapu elektromos tere viszont igen.' },
+      { q: 'Hogyan lesz a szilíciumból n-típusú (forrás, nyelő)?', options: ['Arzént vagy foszfort juttatnak bele ionimplantációval', 'Bórt adnak hozzá, amely többletelektronokat hoz', 'Lefestik kékre, ahogy a rajzon látszik', 'Erősen lehűtik, hogy jobban vezessen'], answer: 0, explain: 'Az 5 vegyértékelektronos adalékatom egy szabad elektront ad. A bór (3 elektron) p-típust hoz létre.' },
+      { q: 'Mi a FinFET lényege?', options: ['A kapu több oldalról öleli körbe a csatornát', 'Uszonyszerű hűtőbordák hűtik a csatornát', 'Nincs benne szilícium, csak fém', 'Kétszer akkora, mint a síkbeli tranzisztor'], answer: 0, explain: 'A függőleges szilícium „uszonyt” a kapu három oldalról fogja, így jobban tudja vezérelni.' }
     ]
   });
 })();

@@ -3,6 +3,16 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-30-angol-modellek', date: '2026-11-30', title: '🇬🇧 Mind a 39 modell angolul, +688 angol Tudtad?, pályák és képletek angolul',
+    plus: [['+34', 'teljesen angol modell (összesen 39)'], ['+402', 'angol rajzfelirat'], ['+688', 'angol Tudtad?-tény (összesen 800)'], ['+284', 'angol pálya- és képletleírás'], ['135', 'modellkvíz-kérdés kiegyensúlyozva'], ['13', 'tény pontosítva'], ['+34', 'angol kereshető oldal (összesen 68)']],
+    items: [
+      ['🧩 Mind a 39 „Mi van benne?” modell angolul: bevezető, alkatrészek, lépések, történet, kvíz, egyetemi nézet – és a rajzok feliratai is', '#/en/felfedezo/kerekpar'],
+      ['💡 800 Tudtad?-tény angolul (eddig 112) – a magyar jogról, adózásról szóló 24 tény magyarul marad', '#/en/tudtad'],
+      ['🧭 A 46 pálya teljes leírása és a 238 képlet magyarázata angolul, angol tizedesponttal', '#/en/palya'],
+      ['✅ 135 modellkvíz-kérdésben a rossz válaszok átírva, hogy a helyes ne legyen árulkodóan a leghosszabb', '#/felfedezo/sziv'],
+      ['🔎 Tényellenőrzés: friss klímaadatok (CO₂ 2024-ben kb. 424 ppm, gleccserek, Balaton 2026, áramcsúcs 8180 MW), és javítás a hálózat-, levél-, csontváz-modellben és két sporttényben', '#/tantargy/klima']
+    ] });
+
   N({ id: '2026-11-29-melylink-angol', date: '2026-11-29', title: '⚡ Tízszer gyorsabb közvetlen linkek, 🇬🇧 angol címek és 2142 új angol kérdés',
     plus: [['11×', 'gyorsabban nyílik egy lecke- vagy modell-link lassú 3G-n (147 s → 13 s)'], ['+2142', 'angol tesztkérdés (összesen kb. 3080)'], ['+924', 'angol cím és rövid leírás'], ['+221', 'angol idővonal-esemény'], ['+60', 'angol Tudtad?-tény']],
     items: [

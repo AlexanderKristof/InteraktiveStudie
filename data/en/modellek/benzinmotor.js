@@ -76,8 +76,8 @@ STUDIE.addTr('en', 'model', 'benzinmotor', {
   ],
   quiz: [
     { q: 'What is the correct order of the four strokes?', options: ['Intake, compression, power, exhaust', 'Compression, intake, exhaust, power', 'Power, intake, compression, exhaust', 'Intake, exhaust, compression, power'], explain: 'It draws the mixture in, compresses it, ignites it (power stroke) and then pushes the gas out.' },
-    { q: 'What turns the up-and-down motion of the pistons into rotation?', options: ['The connecting rods and the crankshaft', 'The timing belt', 'The spark plug', 'The oil sump'], explain: 'The connecting rod pushes on the offset crankpin of the crankshaft, like your foot on a pedal.' },
-    { q: 'What does the camshaft do?', options: ['Opens the valves with its cams', 'Produces the spark', 'Pumps oil', 'Cools the engine'], explain: 'The cams push the valves open, and the springs close them again.' },
+    { q: 'What turns the up-and-down motion of the pistons into rotation?', options: ['The connecting rods and the crankshaft', 'The timing belt and the camshafts', 'The spark plug', 'The oil sump and the oil pump'], explain: 'The connecting rod pushes on the offset crankpin of the crankshaft, like your foot on a pedal.' },
+    { q: 'What does the camshaft do?', options: ['Opens the valves with its cams', 'Produces the spark for ignition', 'Pumps oil into the cylinders', 'Cools the engine block'], explain: 'The cams push the valves open, and the springs close them again.' },
     { q: 'Which two Hungarian engineers patented a carburettor in 1893?', options: ['Donát Bánki and János Csonka', 'Carl Benz and Gottlieb Daimler', 'Nikolaus Otto and Rudolf Diesel', 'Henry Ford and Thomas Edison'], explain: 'Bánki and Csonka patented their carburettor in 1893.' }
   ]
 });
