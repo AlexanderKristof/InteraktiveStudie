@@ -1,0 +1,26 @@
+/* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/nyelvek/angol.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
+STUDIE.addLang('en', {
+" év ": " years ",
+"igen": "yes",
+"nem": "no",
+"öt": "five",
+"zöld": "green",
+"sárga": "yellow",
+"fehér": "white",
+"kosárlabda": "basketball",
+"úszik": "swims",
+"rózsaszín": "pink",
+"szám": "number",
+"ország": "country",
+"folyó": "river",
+"radír": "eraser",
+"gyümölcslé": "fruit juice",
+"póló": "T-shirts",
+"fiú": "boy",
+"lány": "girl",
+"kép": "picture",
+"fáradt": "tired",
+"levegő": "air",
+"keres": "looking for",
+"év": "year"
+});

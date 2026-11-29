@@ -19,7 +19,7 @@
     prepared = true;
     var seen = {};
     D().esemenyek.sort(function (a, b) { return a.y - b.y; }).forEach(function (e) {
-      var id = (e.y < 0 ? 'm' + Math.round(-e.y) : String(Math.floor(e.y))) + '-' + S.norm(e.t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
+      var id = (e.y < 0 ? 'm' + Math.round(-e.y) : String(Math.floor(e.y))) + '-' + S.norm(e.tHu || e.t).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
       while (seen[id]) id += 'x';
       seen[id] = 1; e.id = id;
       e._w = Math.min(170, 18 + e.t.length * 6.3);
@@ -35,7 +35,7 @@
   /* ---------- évszámok ---------- */
   function fmtYear(y) {
     if (y <= -10000) { var ago = 2000 - y; return ago >= 1e6 ? S.fmt(ago / 1e6, 1) + S.t(' millió éve') : S.fmt(Math.round(ago / 1000), 0) + S.t(' ezer éve'); }
-    if (y < 0) return 'Kr. e. ' + Math.round(-y);
+    if (y < 0) return S.t('Kr. e. {y}', { y: Math.round(-y) });
     return String(Math.floor(y));
   }
   function evLabel(e) { return e.l || fmtYear(e.y); }
@@ -61,7 +61,7 @@
   }
   function uniBlock(text, title) {
     if (!text) return '';
-    if (uniLevel()) return '<div class="note iv-uni"><b class="t">🎓 ' + esc(title || S.t('Történészi háttér, vitatott kérdések')) + '</b><p>' + S.inline(text) + '</p></div>';
+    if (uniLevel()) return '<div class="note iv-uni"' + (S.lang !== 'hu' ? ' lang="hu"' : '') + '><b class="t">🎓 ' + esc(title || S.t('Történészi háttér, vitatott kérdések')) + '</b><p>' + S.inline(text) + '</p></div>';
     return S.t('<p class="iv-unihint muted">🎓 Ehhez történészi háttér és vitatott kérdések is tartoznak. <button type="button" class="linkish" data-level="egyetem">Váltás egyetemi szintre</button></p>');
   }
 
@@ -201,7 +201,7 @@
       var k = eraById(id), info = root.querySelector('.iv-erainfo');
       if (k) {
         var n = evs.filter(function (e) { return e.y >= k.from && e.y < k.to; }).length;
-        info.innerHTML = '<div class="iv-erabox" style="--ec:' + k.c + '"><b>' + esc(k.t) + '</b> <span class="muted">(' + esc(fmtYear(Math.max(k.from, -3300000))) + ' – ' + (k.to >= 2030 ? 'napjainkig' : esc(fmtYear(k.to))) + ' · ' + n + S.t(' esemény)</span><p>') + S.inline(k.le) + '</p>' +
+        info.innerHTML = '<div class="iv-erabox" style="--ec:' + k.c + '"><b>' + esc(k.t) + '</b> <span class="muted">(' + esc(fmtYear(Math.max(k.from, -3300000))) + ' – ' + (k.to >= 2030 ? S.t('napjainkig') : esc(fmtYear(k.to))) + ' · ' + n + S.t(' esemény)</span><p>') + S.inline(k.le) + '</p>' +
           (uniLevel() && k.uni ? S.t('<p class="iv-erauni"><b>🎓 Korszakhatárok és fogalmak:</b> ') + S.inline(k.uni) + '</p>' : '') +
           (compact ? '' : '<p class="iv-eralinks"><a class="chip" href="#/idovonal/jatek?korszak=' + k.id + '">🧩 Rakd sorba – ' + esc(k.t) + '</a>' +
             D().terkepek.filter(function (m) { return m.korszak === k.id; }).map(function (m) { return '<a class="chip" href="#/idovonal/terkep/' + m.id + '">' + m.ico + ' ' + esc(m.t) + '</a>'; }).join('') + '</p>') + '</div>';
@@ -235,7 +235,7 @@
         '<div class="iv-card-top"><span class="iv-badge">' + lane.ico + ' ' + esc(lane.t) + '</span><span class="iv-erab" style="--ec:' + era.c + '">' + esc(era.t) + '</span>' +
         S.t('<button type="button" class="iv-x" data-close aria-label="Kártya bezárása">✕</button></div>') +
         '<div class="iv-date">' + esc(evLabel(e)) + '</div><h3>' + esc(e.t) + '</h3>' +
-        S.t('<div class="iv-cgrid"><div><h4>📜 Mi történt?</h4><p>') + S.inline(e.mi) + S.t('</p></div><div><h4>💡 Miért fontos?</h4><p>') + S.inline(e.mf) + '</p></div></div>' +
+        (S.lang !== 'hu' && !e._tr ? '<div lang="hu">' : '') + S.t('<div class="iv-cgrid"><div><h4>📜 Mi történt?</h4><p>') + S.inline(e.mi) + S.t('</p></div><div><h4>💡 Miért fontos?</h4><p>') + S.inline(e.mf) + '</p></div></div>' + (S.lang !== 'hu' && !e._tr ? '</div>' : '') +
         uniBlock(e.uni) +
         (links || m ? S.t('<div class="iv-links"><span class="muted">Kapcsolódik:</span> ') + links + (m ? '<a class="chip" href="#/idovonal/terkep/' + m.id + '?ev=' + Math.floor(e.y) + '">' + m.ico + S.t(' Térkép: ') + esc(m.t) + '</a>' : '') + '</div>' : '') +
         S.t('<div class="iv-cardnav"><button type="button" class="btn sm" data-go="-1">← Előző esemény</button><button type="button" class="btn sm" data-go="1">Következő esemény →</button></div></article>');
@@ -411,7 +411,7 @@
 
     var related = D().esemenyek.filter(function (e) { return e.map === m.id; });
     host.innerHTML = '<div class="iv-map">' +
-      (o.compact ? '' : '<p class="iv-mle">' + S.inline(m.le) + '</p>') +
+      (o.compact ? '' : '<p class="iv-mle"' + (S.lang !== 'hu' && !m._tr ? ' lang="hu"' : '') + '>' + S.inline(m.le) + '</p>') +
       (steps.length ? S.t('<div class="iv-steps"><button type="button" class="btn sm iv-play" aria-label="Lejátszás">▶</button>') +
         '<input type="range" min="0" max="' + (steps.length - 1) + '" step="1" value="' + si + S.t('" aria-label="Idő-csúszka">') +
         '<div class="iv-stepyrs">' + steps.map(function (s, i) { return '<button type="button" class="iv-sy" data-si="' + i + '">' + esc(s.l) + '</button>'; }).join('') + '</div></div>' : '') +

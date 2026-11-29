@@ -11,6 +11,9 @@ const root = path.join(__dirname, '..');
 /* ⚡ a kezdőlap gyorsindító indexe (data/kezdolap.js) generált fájl: ha elavult, itt magától frissül */
 try { if (require('./kezdolap.js').update()) console.log('ℹ data/kezdolap.js (gyorsindító index) frissítve.'); }
 catch (e) { console.log('⚠ data/kezdolap.js frissítése nem sikerült: ' + e.message); }
+/* 🌍 a szótár darabjai (lang/en/mag.js + lang/en/<modul>) a lang/en.js-ből generálódnak: ha elavultak, itt frissülnek */
+try { const n = require('./en-split.js').update(); if (n) console.log('ℹ lang/en/ (szótár-darabok) frissítve: ' + n + ' fájl.'); }
+catch (e) { console.log('⚠ lang/en/ szótár-darabolás nem sikerült: ' + e.message); }
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script (?:src|data-lazy="[^"]*" data-src)="([^"]+)"><\/script>/g)].map(m => m[1]);
 const errors = [], warns = [];
@@ -267,6 +270,11 @@ Object.keys(S.tr || {}).forEach(kind => {
       if (t.history && t.history.length !== (m.history || []).length) err(w, 'az idővonal hossza eltér');
       if (t.quiz && t.quiz.length !== (m.quiz || []).length) err(w, 'a kvízkérdések száma eltér');
       (t.quiz || []).forEach((q, i) => { if (m.quiz[i] && q.options.length !== m.quiz[i].options.length) err(w + ' kvíz ' + (i + 1), 'a válaszlehetőségek száma eltér'); });
+    } else if (type === 'titles') {
+      /* csak címek (data/en/cimek.js): ismeretlen azonosító = átnevezett / törölt elem */
+      Object.keys(t.subjects || {}).forEach(sid => { const s = subj[sid]; if (!s) return err(w, 'ismeretlen tantárgy: ' + sid); Object.keys(t.subjects[sid][2] || {}).forEach(lid => { if (!s.lessons.some(l => l.id === lid)) err(w, 'ismeretlen lecke: ' + sid + '/' + lid); }); });
+      Object.keys(t.models || {}).forEach(mid => { const m = S.models[mid]; if (!m) return err(w, 'ismeretlen modell: ' + mid); Object.keys(t.models[mid][2] || {}).forEach(pid => { if (!m.parts.some(p => p.id === pid)) err(w, 'ismeretlen alkatrész: ' + mid + '#' + pid); }); });
+      [['courses', S.courses], ['paths', S.paths], ['fuzetek', S.fuzetek]].forEach(([k, list]) => Object.keys(t[k] || {}).forEach(id => { if (!(list || []).some(x => x.id === id)) err(w, 'ismeretlen ' + k + ': ' + id); }));
     } else if (type === 'facts') {
       const ids = new Set((S.facts || []).map(f => f.id));
       Object.keys(t).forEach(fid => { if (!ids.has(fid)) err(w, 'ismeretlen tény: ' + fid); else { trCount.facts++; markup(w, t[fid].q); markup(w, t[fid].why); } });

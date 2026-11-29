@@ -273,7 +273,9 @@
       var s = 0; p.code.split('').forEach(function (k, i) { var j = x.code.indexOf(k); if (j >= 0) s += (3 - i) * (3 - j); });
       return [x, s];
     }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4).map(function (z) { return z[0]; });
-    function list(arr) { return '<ul>' + arr.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ul>'; }
+    var hu = S.lang !== 'hu' && !p._tr ? ' lang="hu"' : ''; /* a pályaleírás még nincs lefordítva */
+    function huBox(h) { return hu ? '<div' + hu + '>' + h + '</div>' : h; }
+    function list(arr) { return '<ul' + hu + '>' + arr.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ul>'; }
     main.innerHTML = crumbs(p.title) +
       '<header class="pa-head"><span class="pa-hi">' + p.icon + '</span><div><h1>' + esc(p.title) + '</h1><p class="lead" style="margin:0">' + esc(p.short) + '</p>' +
       '<div class="pa-tags">' + codeChips(p.code) + '<span class="badge">' + esc(p.terulet) + '</span><span class="badge">' + esc(SZINT[p.szint] || '') + '</span></div></div></header>' +
@@ -281,12 +283,12 @@
       (m != null ? '<div class="pa-fit card"><b>' + m + S.t('%</b><span>illeszkedés az érdeklődési profilodhoz') + (m >= 70 ? S.t(' – ez nagyon közel áll ahhoz, ami érdekel!') : m >= 50 ? S.t(' – részben illik hozzád.') : S.t(' – most kevésbé illik az érdeklődésedhez, de ez változhat.')) + '</span></div>' :
         S.t('<div class="pa-fit card"><b>?</b><span>Mennyire illik hozzád? <a href="#/palya/kerdoiv">Töltsd ki a kérdőívet</a>, és itt megjelenik.</span></div>')) +
       '<div class="pa-body">' +
-      S.t('<section class="card pad"><h2>🛠️ Mit csinál?</h2>') + S.md(p.mit) + '</section>' +
-      S.t('<section class="card pad"><h2>🕘 Egy napja</h2>') + S.md(p.nap) + '</section>' +
+      S.t('<section class="card pad"><h2>🛠️ Mit csinál?</h2>') + huBox(S.md(p.mit)) + '</section>' +
+      S.t('<section class="card pad"><h2>🕘 Egy napja</h2>') + huBox(S.md(p.nap)) + '</section>' +
       S.t('<section class="card pad"><h2>💪 Milyen tulajdonságok kellenek?</h2>') + list(p.tulajdonsagok) + '</section>' +
-      S.t('<section class="card pad"><h2>🎓 Hogyan lehet azzá válni?</h2><ol class="pa-steps">') + p.ut.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ol></section>' +
-      S.t('<section class="card pad"><h2>📚 Fontos tantárgyak</h2><div class="pa-subj">') + p.tantargyak.map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') + '</div></section>' +
-      S.t('<section class="card pad"><h2>💰 Kereset és kilátások</h2>') + S.md(p.kereset) + (p.kilatas ? S.md(p.kilatas) : '') +
+      S.t('<section class="card pad"><h2>🎓 Hogyan lehet azzá válni?</h2><ol class="pa-steps">').replace('<ol', '<ol' + hu) + p.ut.map(function (t) { return '<li>' + S.inline(t) + '</li>'; }).join('') + '</ol></section>' +
+      S.t('<section class="card pad"><h2>📚 Fontos tantárgyak</h2><div class="pa-subj">').replace('<div class="pa-subj"', '<div class="pa-subj"' + hu) + p.tantargyak.map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') + '</div></section>' +
+      S.t('<section class="card pad"><h2>💰 Kereset és kilátások</h2>') + huBox(S.md(p.kereset) + (p.kilatas ? S.md(p.kilatas) : '')) +
       S.t('<p class="muted pa-small">Konkrét összegeket szándékosan nem írunk: a bérek gyorsan változnak, és függnek a helytől, a tapasztalattól és a munkáltatótól.</p></section>') +
       '</div>' +
       (links.length ? S.t('<div class="section-title"><h2>🔗 Próbáld ki a programban</h2></div><div class="pa-links">') + links.map(function (l) {

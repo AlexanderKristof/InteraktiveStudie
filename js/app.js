@@ -84,6 +84,12 @@
     root.querySelectorAll('[data-widget]').forEach(function (el) {
       var spec = JSON.parse(el.dataset.widget);
       var fn = S.widgets[spec.type];
+      /* ⚡ részbetöltés közben a widget modulja még úton lehet: a betöltés végén illesztjük be */
+      if (!fn && S.lazyReady === false && S.afterLazy) {
+        el.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Tananyag betöltése…') + '</div>';
+        S.afterLazy(function () { if (el.isConnected) { el.innerHTML = ''; mountWidgets({ querySelectorAll: function () { return [el]; } }); } });
+        return;
+      }
       if (!fn) { el.innerHTML = '<p class="muted">' + T('Ismeretlen interaktív elem: {x}', { x: esc(spec.type) }) + '</p>'; return; }
       try { fn(el, spec.options || {}); if (S.a11ySvg) S.a11ySvg(el, '', 'svg.w-svg'); }
       catch (e) { el.innerHTML = '<p class="muted">' + T('Hiba az interaktív elem betöltésekor.') + '</p>'; if (window.console) console.error(e); }
@@ -587,13 +593,44 @@
     if (S.logActivity && seg[0] && seg[0] !== 'haladas') S.logActivity();
     document.body.setAttribute('data-page', seg[0] || 'home');
     closePop();
-    /* ⚡ a kezdőlap azonnal megjelenik; a többi oldal megvárja a háttérben töltődő adatcsomagokat */
+    /* ⚡ a kezdőlap azonnal megjelenik; a többi oldal a saját fájljait várja meg (js/lazy.js: útvonal szerinti terv),
+     * terv nélkül a teljes háttérbetöltést. Részbetöltéskor a teljes betöltés végén az oldal egyszer újrarajzolódik
+     * (kereszthivatkozások: Tudtad?, egyetemi fogalmak, kapcsolódó leckék), ha a látogató addig nem kezdett bele. */
+    var tok = ++routeTok, want = location.hash, partial = false;
     if (seg.length && S.need && !S.lazyReady) {
-      main.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Tananyag betöltése…') + '</div>';
-      var want = location.hash;
-      S.need(function () { if (location.hash === want) route(); });
-      return;
+      var go = function () { if (location.hash === want && tok === routeTok) route(); };
+      if (!(S.lazyRoute ? S.lazyRoute(seg, go) : (S.need(go), false))) {
+        main.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Tananyag betöltése…') + '</div>';
+        return;
+      }
+      partial = !S.lazyReady;
     }
+    if (partial) {
+      try { dispatch(seg, params); } catch (e) {
+        /* részadatokkal nem rajzolható ki: megvárjuk a teljes betöltést */
+        if (window.console) console.warn(e);
+        main.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Tananyag betöltése…') + '</div>';
+        S.need(function () { if (location.hash === want && tok === routeTok) route(); });
+        return;
+      }
+      touched = false;
+      S.afterLazy(function () {
+        if (location.hash !== want || tok !== routeTok || touched) return;
+        var y = window.scrollY, log = S.logActivity;
+        S.logActivity = function () {}; /* ugyanaz az oldal: ne számoljuk kétszer */
+        try { route(); } finally { S.logActivity = log; }
+        window.scrollTo(0, y);
+      });
+    } else dispatch(seg, params);
+    a11yAfterRoute(seg, path !== lastPath, lastPath === null);
+    lastPath = path;
+  }
+  /* részbetöltés után: belekezdett-e a látogató (gépelés, kattintás) – akkor nem rajzoljuk újra az oldalt */
+  var routeTok = 0, touched = false;
+  ['pointerdown', 'keydown', 'input', 'change'].forEach(function (ev) {
+    main.addEventListener(ev, function (e) { if (e.isTrusted !== false) touched = true; }, true);
+  });
+  function dispatch(seg, params) {
     if (!seg.length) pageHome();
     else if (seg[0] === 'tantargy') pageSubject(seg[1]);
     else if (seg[0] === 'lecke') pageLesson(seg[1], seg[2]);
@@ -626,8 +663,6 @@
     else if (seg[0] === 'nevjegy') pageAbout();
     else if (S.routes && S.routes[seg[0]]) { var rt = S.routes[seg[0]]; setNav(rt.nav || ''); title(rt.title ? T(rt.title) : ''); if (rt.page(main, seg.slice(1), params) === false) notFound(); }
     else notFound();
-    a11yAfterRoute(seg, path !== lastPath, lastPath === null);
-    lastPath = path;
   }
   /* „Ugrás a tartalomhoz”: ne írja át a címsor #/… útvonalát (a router #main-t nem ismer), csak vigye a fókuszt a tartalomra */
   var skip = document.querySelector('a.skip');

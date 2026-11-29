@@ -1,0 +1,25 @@
+/* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/osszeallito.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
+STUDIE.addLang('en', {
+"🔎 Keresd a tantárgyat vagy kurzust…": "🔎 Find a subject or course…",
+"🧩 Kérdés-összeállító": "🧩 Question builder",
+"Keress rá bármilyen témára az összes tantárgy, egyetemi kurzus és modell": "Search for any topic among the questions of all subjects, university courses and models",
+"kérdése között, válogasd össze, amire szükséged van, és indíts belőle": ", pick what you need and start a",
+"gyakorló tesztet": "practice test",
+"időre menő vizsgát": "timed exam",
+", vagy nyomtass": ", or print a",
+"dolgozatot megoldókulccsal": "test with an answer key",
+"Keresés: pl. Ohm, fotoszintézis, 1848, deriválás, ÁFA…": "Search: e.g. Ohm, photosynthesis, derivative…",
+"Minden terület": "All areas",
+"Minden tantárgy / kurzus": "All subjects / courses",
+"mutasd a helyes választ is": "show the correct answer too",
+"Csak az első kb. 250 kérdés látszik – szűkítsd a keresést, vagy add hozzá mindet egyszerre.": "Only the first ~250 questions are shown – narrow your search or add them all at once.",
+"🧺 Összeállítás": "🧺 Selection",
+"kérdés kiválasztva": "questions selected",
+"Cím (nyomtatáshoz)": "Title (for printing)",
+"Hány kérdés legyen? (véletlenszerű válogatás)": "How many questions? (random selection)",
+"Időkorlát vizsgánál (perc, 0 = nincs)": "Time limit for the exam (min, 0 = none)",
+"⚡ Gyakorló teszt": "⚡ Practice test",
+"🗑 Kosár ürítése": "🗑 Empty the basket",
+"A kosár megmarad ezen a gépen, a következő alkalommal is folytathatod.": "The basket is kept on this device; you can continue next time.",
+"kérdés": "questions"
+});

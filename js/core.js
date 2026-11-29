@@ -16,6 +16,8 @@
     S.subjects.push(s);
   };
   S.addStubs = function (d) {
+    /* útvonal szerinti részbetöltési terv (js/lazy.js: S.lazyRoute) */
+    if (d.lazy) S.lazyPlans = d.lazy;
     (d.subjects || []).forEach(function (s) {
       if (S.subjects.some(function (x) { return x.id === s.id; })) return;
       s._stub = true;
@@ -35,7 +37,9 @@
       if (S.routes[n]) return;
       /* a router a háttérbetöltés végéig vár (js/app.js), így ez a helyőrző oldal csak végszükség esetén fut */
       S.routes[n] = { _stub: true, title: '', nav: '', page: function (main, rest, params) {
-        if (S.need) S.need(function () { var r = S.routes[n]; if (r && !r._stub && main.isConnected) r.page(main, rest, params); });
+        main.innerHTML = '<div class="lazy-wait" role="status"><span class="spin"></span> ' + (S.t ? S.t('Tananyag betöltése…') : 'Tananyag betöltése…') + '</div>';
+        var at = location.hash;
+        if (S.need) S.need(function () { var r = S.routes[n]; if (r && !r._stub && main.isConnected && location.hash === at) r.page(main, rest, params); });
       } };
     });
   };

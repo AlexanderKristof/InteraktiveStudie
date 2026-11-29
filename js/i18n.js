@@ -67,15 +67,17 @@
   if (S.lang !== 'hu' && doc && doc.readyState === 'loading' && !S.dicts[S.lang] && inlineLangs.indexOf(S.lang) < 0) {
     var cur = doc.currentScript && doc.currentScript.getAttribute('src');
     var base = cur ? cur.replace(/js\/i18n\.js.*$/, '') : '';
-    doc.write('<script src="' + base + 'lang/' + S.lang + '.js"><\/script>');
+    /* ⚡ csak a „mag” szótár (felület, kezdőlap, menü); a modulok darabjai a modullal együtt jönnek (js/lazy.js, tools/en-split.js) */
+    doc.write('<script src="' + base + 'lang/' + S.lang + '/mag.js"><\/script>');
   }
 
   /* ---------- fordítás ---------- */
   var tpls = null; /* {változós} kulcsok a DOM-hálóhoz */
   S.addLang = function (code, map) {
-    var d = S.dicts[code] = S.dicts[code] || {};
-    Object.keys(map).forEach(function (k) { d[k] = map[k]; });
-    tpls = null;
+    var d = S.dicts[code] = S.dicts[code] || {}, fresh = [];
+    Object.keys(map).forEach(function (k) { if (!HAS.call(d, k)) fresh.push(k); d[k] = map[k]; });
+    /* a szótár darabokban érkezik (js/lazy.js): a már felépített mintalistához csak az új kulcsok kerülnek */
+    if (tpls && code === S.lang) addTpls(fresh, d); else if (code === S.lang) tpls = null;
   };
   function fill(s, vars) {
     return !vars ? s : String(s).replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m; });
@@ -205,7 +207,38 @@
         if (!f._tr) S.trStats.facts++;
         f._tr = true;
       });
-    }
+    },
+    /* Csak címek és rövid leírások (data/en/cimek.js): a tartalom magyar marad (nincs _tr, a lang="hu" jelölés és a
+     * „még nincs lefordítva” jelzés megmarad), de a listákban, morzsamenüben, keresőben angol cím látszik (_trt).
+     * { subjects: { id: [cím, leírás, { leckeId: [cím, összefoglaló] }] }, models: { id: [cím, összefoglaló, { alkatrészId: név }] },
+     *   courses: { id: [cím, leírás] }, paths: { id: [cím, leírás, [lépés-megjegyzések], szint] }, fuzetek: { id: [cím, fülszöveg] } } */
+    titles: function (id, d) {
+      function set(o, f, v) { if (o && v && !o._tr) { o[f] = v; o._trt = true; } }
+      function byId(list) { var m = {}; (list || []).forEach(function (x) { m[x.id] = x; }); return m; }
+      var subj = byId(S.subjects), crs = byId(S.courses), pth = byId(S.paths), fz = byId(S.fuzetek);
+      Object.keys(d.subjects || {}).forEach(function (sid) {
+        var s = subj[sid], t = d.subjects[sid];
+        if (!s || !t) return;
+        set(s, 'title', t[0]); set(s, 'description', t[1]);
+        (s.lessons || []).forEach(function (l) { var x = (t[2] || {})[l.id]; if (x) { set(l, 'title', x[0]); set(l, 'summary', x[1]); } });
+      });
+      Object.keys(d.models || {}).forEach(function (mid) {
+        var m = (S.models || {})[mid], t = d.models[mid];
+        if (!m || !t) return;
+        set(m, 'title', t[0]); set(m, 'summary', t[1]);
+        (m.parts || []).forEach(function (p) { if (t[2] && t[2][p.id]) set(p, 'name', t[2][p.id]); });
+      });
+      Object.keys(d.courses || {}).forEach(function (cid) { var c = crs[cid], t = d.courses[cid]; if (c && t) { set(c, 'title', t[0]); set(c, 'description', t[1]); } });
+      Object.keys(d.paths || {}).forEach(function (pid) {
+        var p = pth[pid], t = d.paths[pid];
+        if (!p || !t) return;
+        set(p, 'title', t[0]); set(p, 'description', t[1]); set(p, 'level', t[3]);
+        (p.steps || []).forEach(function (st, i) { if (t[2] && t[2][i] && st.note) st.note = t[2][i]; });
+      });
+      Object.keys(d.fuzetek || {}).forEach(function (fid) { var f = fz[fid], t = d.fuzetek[fid]; if (f && t) { set(f, 'title', t[0]); set(f, 'blurb', t[1]); } });
+    },
+    /* adatfolt (képletgyűjtemény, idővonal, pályák …): a fordítófájl függvénye, csak a választott nyelven fut le */
+    patch: function (id, fn) { if (typeof fn === 'function') fn(S); }
   };
   /* STUDIE.addTr('en', 'subject', 'fizika', { title, description, intro, lessons: { leckeId: { title, summary, sections: [{ title, text, tip, warn }], quiz: [{ q, options, explain }] } } }) */
   S.addTr = function (lang, kind, id, data) {
@@ -287,7 +320,10 @@
   function buildTpls() {
     tpls = [];
     var d = S.dicts[S.lang] || {};
-    Object.keys(d).forEach(function (k) {
+    addTpls(Object.keys(d), d);
+  }
+  function addTpls(keys, d) {
+    keys.forEach(function (k) {
       if (k.indexOf('{') < 0 || typeof d[k] === 'undefined') return;
       var parts = k.split(/\{(\w+)\}/), names = [], re = '^';
       var lits = [];

@@ -1,0 +1,72 @@
+/* 🌍 English translations of the question bank: data/kerdesek/enek-zene.js
+ * Generated keys: STUDIE.qHash(Hungarian question) – see js/i18n.js (addQTr). Option order = Hungarian order (the answer index comes from there).
+ * If the Hungarian question changes, the entry becomes an orphan: node tools/kerdes-forditas.js */
+STUDIE.addQTr('en', "enek-zene", { title: "Music", topics: {
+  "hang-alapjai": { title: "The basics of sound and music", q: {
+    "qng216m": { q: "What is the source of a sound?", o: ["Light", "The vibration of something", "Electric current", "A change in temperature"], e: "Every sound is born from vibration: the vibrating object pushes the air, and a sound wave sets off." },
+    "q141aoba": { q: "What is the unit of frequency?", o: ["decibel (dB)", "metre (m)", "hertz (Hz)", "watt (W)"], e: "The hertz tells you how many times something vibrates per second. The decibel is the unit of loudness." },
+    "qqv9skg": { q: "What is the frequency of the note one octave above the 440 Hz A4?", o: ["880 Hz", "450 Hz", "660 Hz", "220 Hz"], e: "One octave higher, the frequency doubles: 2 · 440 = 880 Hz. 220 Hz is one octave lower." },
+    "q1sgflw9": { q: "What lets us tell apart the same note played on a violin and on a flute?", o: ["The pitch", "The tempo", "The loudness", "The timbre"], e: "Timbre comes from the mix of overtones, which is different for every instrument." },
+    "q1mvs0mj": { q: "What does a metronome show?", o: ["The volume", "The tempo (bpm)", "The pitch", "The key"], e: "A metronome ticks evenly at the set tempo, for example 60 or 120 times a minute." },
+    "q1v6ul4": { q: "Roughly what frequency range can the human ear hear?", o: ["20 Hz – 20,000 Hz", "1 Hz – 100 Hz", "1000 Hz – 1,000,000 Hz", "440 Hz – 880 Hz"], e: "Human hearing ranges from about 20 Hz to 20 kHz. Anything above that is ultrasound." },
+    "qkku2gx": { q: "What does the marking “crescendo” mean?", o: ["sudden silence", "getting faster", "gradually getting louder", "getting slower"], e: "Crescendo is a gradual increase in loudness. Its opposite is decrescendo (getting softer)." },
+    "q11nrsqf": { q: "Which is the slowest tempo marking?", o: ["allegro", "presto", "moderato", "largo"], e: "Largo means broadly, very slowly. Allegro is fast, presto very fast, moderato moderate." },
+    "qk3s8xm": { q: "Why do we see lightning before we hear the thunder?", o: ["Because light is much faster than sound", "Because the sound sets off first", "Because our ears work more slowly", "Because the thunder is produced later"], e: "Light travels at about 300,000 km/s, sound at only about 340 m/s in air." },
+    "qcyycfs": { q: "To which instrument’s A does a symphony orchestra tune?", o: ["The trumpet’s", "The oboe’s", "The bass drum’s", "The harp’s"], e: "Traditionally the oboe gives the tuning A (A4), because its sound is clear and easy to hear." }
+  } },
+  "kottaolvasas": { title: "Reading music", q: {
+    "qoaxjbb": { q: "How many lines make up the staff in music notation?", o: ["4", "6", "5", "3"], e: "There are five lines and four spaces. The lines are counted from the bottom up." },
+    "q1ah2ong": { q: "Which note does the treble clef mark on the second line?", o: ["C4", "F3", "A4", "G4"], e: "The treble clef is a G clef: its curl wraps around the second line, where G4 sits." },
+    "qo4gep3": { q: "What does the sharp sign (♯) do?", o: ["It lowers the note by a semitone", "It cancels an accidental", "It raises the note by an octave", "It raises the note by a semitone"], e: "A sharp raises a note by a semitone: F → F♯." },
+    "q8ebibs": { q: "How many quavers (eighth notes) make up one minim (half note)?", o: ["4", "2", "8", "1"], e: "1 minim = 2 crotchets = 4 quavers." },
+    "q12mah5q": { q: "What does the time signature 2/4 mean?", o: ["Two minims in a bar", "Four crotchets in a bar", "Two crotchets in a bar", "Two bars in total"], e: "The top number (2) is how many beats, the bottom number (4) shows that the beat is a crotchet (quarter note)." },
+    "qqnb1av": { q: "How long is a dotted crotchet (quarter note)?", o: ["one crotchet", "one and a half crotchets (three quavers)", "two crotchets", "half a crotchet"], e: "The dot lengthens the note by half: 1 crotchet + half a crotchet = 3 quavers." },
+    "q1bc2hna": { q: "What is a ledger line for?", o: ["Separating the bars", "Marking the end of the piece", "Marking the loudness", "Writing high or low notes that fall outside the staff"], e: "A ledger line is a short extra line above or below the staff. In the treble clef, middle C (C4) sits on the first ledger line below." },
+    "q1f0r9wc": { q: "Which clef is usually used for cello and double bass parts?", o: ["The bass clef", "The treble clef", "A “do” clef", "No clef is used"], e: "The parts of low instruments are written in the bass clef (F clef)." }
+  } },
+  "szolmizacio": { title: "Solfège and the Kodály method", q: {
+    "qnkm1kf": { q: "What is the correct order of the solfège syllables?", o: ["do, re, mi, so, fa, la, ti", "do, mi, re, fa, so, ti, la", "do, re, mi, fa, so, la, ti", "re, do, mi, fa, la, so, ti"], e: "Do, re, mi, fa, so, la, ti, then do’ again." },
+    "q1n0yi0r": { q: "Who made relative (movable-do) solfège the foundation of Hungarian music education?", o: ["Franz Liszt", "Zoltán Kodály", "Ferenc Erkel", "Joseph Haydn"], e: "Zoltán Kodály and his colleagues developed the music teaching method named after him." },
+    "q18aywje": { q: "If G is do, which note is mi?", o: ["E", "A", "C", "B"], e: "G = do, A = re, B = mi. In relative solfège, do can be any note." },
+    "qy7sy6c": { q: "Which hand sign belongs to do?", o: ["A closed fist", "An index finger pointing up", "A thumb pointing down", "A loosely hanging hand"], e: "Do is a closed fist, ti an index finger pointing up, fa a thumb pointing down, la a hanging hand." },
+    "q1gvka5a": { q: "How many different notes make up the pentatonic scale?", o: ["7", "3", "12", "5"], e: "“Penta” means five in Greek: do, re, mi, so, la." },
+    "q1ys5t6o": { q: "Which is the la-pentatonic scale?", o: ["la, ti, do, re, mi", "la, do, re, mi, so", "do, re, mi, fa, so", "la, so, fa, mi, re"], e: "La-pentatonic: la, do, re, mi, so. It has no fa or ti, so it has no semitone steps." },
+    "qszqn0x": { q: "What is the rhythm name of two quavers (eighth notes)?", o: ["ta", "rest", "ti-ti", "ta-a"], e: "Two quavers: ti-ti. A crotchet is ta, a minim ta-a." },
+    "q7vg2zo": { q: "What is the greatest advantage of relative solfège?", o: ["A melody can be sung the same way at any pitch", "You don’t need a musical ear", "It can only be used on the piano", "C is always do"], e: "The solfège names show how the notes relate to each other, so it makes transposing and sight-singing easy." },
+    "q1hd90va": { q: "Which international organisation recognised the Kodály concept in 2016?", o: ["NATO", "The Red Cross", "FIFA", "UNESCO"], e: "UNESCO added it to its register of good practices for safeguarding intangible cultural heritage." },
+    "qxg6c6": { q: "What does Kodály’s motto “Let music belong to everyone!” mean?", o: ["Concert tickets should be free", "Everyone has the right to musical education, so everyone should be taught", "Everyone should write music", "We should only listen to folk music"], e: "Kodály wanted every child – not just a chosen few – to learn to sing and read music." }
+  } },
+  "hangkozok-skalak": { title: "Intervals, scales, chords", q: {
+    "q1anzup2": { q: "How many semitones make up an octave?", o: ["8", "7", "12", "10"], e: "An octave has 12 semitones: 7 white and 5 black keys." },
+    "qm5aqst": { q: "What interval is C–E?", o: ["A major third", "A minor third", "A fourth", "A second"], e: "C, D, E: three notes, so it is a third. It spans 4 semitones, so it is a major third." },
+    "q1k3v18m": { q: "Between which two adjacent white keys is there a semitone?", o: ["C–D", "G–A", "F–G", "E–F"], e: "There is no black key between E–F or between B–C, so these are semitones." },
+    "q1cfq8da": { q: "How many semitones is a perfect fifth?", o: ["5", "7", "6", "9"], e: "A perfect fifth is 7 semitones (for example C–G). A perfect fourth is 5 semitones." },
+    "q1r6qr1m": { q: "What interval is C–F?", o: ["A perfect fourth", "A perfect fifth", "A major third", "A major sixth"], e: "C, D, E, F: four notes, that is a fourth. It spans 5 semitones, so it is a perfect fourth." },
+    "q1p3j2lr": { q: "What is the step pattern of the natural minor scale?", o: ["tone–tone–semitone–tone–tone–tone–semitone", "semitone–tone–tone–semitone–tone–tone–tone", "tone–semitone–tone–tone–semitone–tone–tone", "tone–tone–tone–semitone–tone–tone–semitone"], e: "In the minor scale the semitones are between degrees 2–3 and 5–6 (for example in A minor: B–C and E–F)." },
+    "qcvf54x": { q: "What kind of triad is A–C–E?", o: ["Major", "Diminished", "Augmented", "Minor"], e: "A minor third at the bottom (A–C, 3 semitones) and a major third on top (C–E, 4 semitones): a minor triad." },
+    "q7d6l0x": { q: "Which notes make up the G major triad?", o: ["G–B–D", "G–B♭–D", "G–A–B", "G–C–E"], e: "A major third above G is B, and a minor third above that is D. (G–B♭–D is the G minor triad.)" },
+    "q1i5riud": { q: "What are relative keys?", o: ["A major and a minor key with the same name, e.g. C major and C minor", "A major and a minor key with the same notes, e.g. C major and A minor", "Two consecutive major keys", "Two major keys an octave apart"], e: "C major and A minor use the same notes, just starting from a different note: they are relative keys." },
+    "q9806cb": { q: "How do we work out the name of an interval (e.g. third, fifth)?", o: ["We count the black keys", "We count only the notes in between", "We measure the centimetres between the keys", "We count both the starting and the ending note"], e: "C–G: C, D, E, F, G = 5 notes, so it is a fifth. Both outer notes are counted." }
+  } },
+  "hangszerek": { title: "Instruments and ensembles", q: {
+    "qba2k30": { q: "What vibrates in wind instruments?", o: ["The string", "The column of air inside the tube", "The metal body of the instrument", "The keys"], e: "In wind instruments the air in the tube vibrates. A shorter air column = a higher note." },
+    "q1ntmimt": { q: "Which is a woodwind instrument even though it is made of metal?", o: ["Trumpet", "Horn", "Flute", "Tuba"], e: "The flute is made of metal today, but because of how the sound is produced it counts as a woodwind. The others are brass." },
+    "q1mdjzev": { q: "Why do the guitar and the violin have a hollow wooden body?", o: ["Because it amplifies the vibration of the string (resonator)", "To make them lighter", "Because it is cheaper", "So that they don’t play out of tune"], e: "The resonating body vibrates together with the string and amplifies the sound. Without it the string would hardly be heard." },
+    "qfguyxj": { q: "Which group of instruments sits at the very back of a symphony orchestra?", o: ["Strings", "Woodwind", "Brass", "Percussion"], e: "Strings at the front, woodwind behind them, then brass, and percussion at the very back." },
+    "qfgex2j": { q: "How does a trombonist change the pitch?", o: ["By moving the slide in and out", "By covering holes", "By pressing down strings", "By pressing keys"], e: "Pulling the slide out makes the air column longer, so the note is lower." },
+    "qzg6y8v": { q: "Which is the lowest-pitched string instrument?", o: ["The viola", "The violin", "The cello", "The double bass"], e: "The strings from high to low: violin, viola, cello, double bass." },
+    "qzj87oa": { q: "How is a piano string made to sound?", o: ["It is plucked", "A felt-covered hammer strikes it", "It is bowed", "Air is blown onto it"], e: "When a key is pressed, a hammer strikes the string, which is why the piano is also a percussion-string instrument." },
+    "q11fd58k": { q: "Which is the high male voice in a choir?", o: ["Bass", "Alto", "Tenor", "Soprano"], e: "Male voices: tenor (high), bass (low). Female voices: soprano (high), alto (low)." },
+    "q186qoia": { q: "What is the conductor’s job?", o: ["Leading the orchestra: showing the tempo, entries and dynamics", "Tuning the instruments", "Printing the sheet music", "Selling the tickets"], e: "With the baton and gestures the conductor directs the orchestra and shapes the interpretation of the work." }
+  } },
+  "zenetortenet": { title: "Music history from Bach to Bartók", q: {
+    "qchijkj": { q: "Which period does Johann Sebastian Bach belong to?", o: ["Classical", "Baroque", "Romantic", "20th century"], e: "Bach (1685–1750) is the greatest master of the Baroque. His death is often taken to mark the end of the Baroque." },
+    "qcd232a": { q: "Who are the Viennese Classical composers?", o: ["Bach, Handel, Vivaldi", "Liszt, Chopin, Wagner", "Haydn, Mozart, Beethoven", "Bartók, Kodály, Erkel"], e: "All three great masters worked in Vienna in the second half of the 18th and the early 19th century." },
+    "q19dblan": { q: "For which aristocratic Hungarian family was Haydn court music director for almost 30 years?", o: ["The Esterházy family", "The Rákóczi family", "The Hunyadi family", "The Széchenyi family"], e: "From 1761 Haydn served the Esterházy princes, for a long time at the palace of Eszterháza (Fertőd)." },
+    "q170uknz": { q: "Which composer began to go deaf when young, but kept on composing?", o: ["Mozart", "Liszt", "Bach", "Beethoven"], e: "Beethoven wrote his Ninth Symphony when he was already completely deaf." },
+    "qqokmuo": { q: "In which city was a music academy founded on Franz Liszt’s initiative in 1875?", o: ["Vienna", "Budapest", "Paris", "Weimar"], e: "The Budapest Academy of Music still bears Franz Liszt’s name today." },
+    "q1xr1mjk": { q: "Which work by Bartók was written specifically for children learning the piano?", o: ["Mikrokosmos", "Concerto", "The Wooden Prince", "Allegro barbaro"], e: "The six books of Mikrokosmos lead the learner from the easiest pieces to difficult ones." },
+    "qyv2355": { q: "Where was jazz born?", o: ["In Vienna", "In London", "In Budapest", "In New Orleans"], e: "Jazz developed in New Orleans in the early 20th century, among African American musicians." },
+    "q1k21384": { q: "What is Vivaldi’s most famous work?", o: ["Messiah", "The Four Seasons", "Eine kleine Nachtmusik", "Hungarian Rhapsodies"], e: "The Four Seasons are four violin concertos. Messiah is by Handel, Eine kleine Nachtmusik by Mozart, the Hungarian Rhapsodies by Liszt." }
+  } }
+} });

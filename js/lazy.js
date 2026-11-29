@@ -4,15 +4,29 @@
  * az egyetemi kurzusok, a kérdésbank, a Tudtad?, a nyelvek – a kezdőlap UTÁN, a háttérben töltődik be.
  * Az index.html-ben így szerepelnek:  <script data-lazy="csoport" data-src="data/…/fajl.js"></script>
  * A fájlok a dokumentumbeli sorrendjükben futnak le (async = false), így a függőségek ugyanúgy teljesülnek, mint régen.
- * A kezdőlapon kívüli oldalak (és a mélylinkek: #/lecke/…, #/felfedezo/…) a js/app.js-ben megvárják a betöltés végét.
+ *
+ * ⚡ Útvonal szerinti részbetöltés: egy mélylink (#/lecke/fizika/newton, #/felfedezo/kerekpar, #/fuzetek/allatok,
+ * #/labor …) csak azt tölti be ELŐSZÖR, ami az oldalhoz kell (a terv a generált data/kezdolap.js „lazy” részében van,
+ * lásd tools/kezdolap.js), az oldal megjelenik, a többi a háttérben jön tovább. A js/app.js a teljes betöltés végén
+ * az oldalt egyszer újrarajzolja (ha a látogató addig nem kezdett bele), így a kereszthivatkozások (Tudtad?, egyetemi
+ * fogalmak, kapcsolódó leckék) is megjelennek. Terv nélküli oldal (#/teszt, #/kereses …) a teljes betöltést várja.
+ * Mivel így egyes fájlok a sorrendjük előtt futnak le, a betöltés végén a regiszterek (S.troubles, S.facts …) kulcsainak
+ * sorrendjét visszaállítjuk a dokumentumbeli sorrendre – a végeredmény ugyanaz, mint a sima, sorrendi betöltésnél.
+ *
+ * 🌍 Angol nyelven a modulok szótárdarabja (lang/en/<fájl>, generálja: tools/en-split.js) közvetlenül a modul előtt
+ * töltődik be; a kezdőlaphoz kellő „mag” szótárat (lang/en/mag.js) a js/i18n.js tölti be.
  * Az egyfájlos változatban (tools/build-single.js) a kód <script type="text/x-lazy"> elemben van beágyazva.
  * S.need(cb): ha minden betöltődött, azonnal hívja cb-t, különben a betöltés végén.
+ * S.lazyRoute(seg, cb): igaz, ha az útvonal oldala már megjeleníthető; különben betölti a tervét (vagy mindent), és utána cb.
  * S.lazyProgress(): [betöltött, összes] – a „Tananyag betöltése…” jelző ezt mutatja százalékban. */
 (function () {
   'use strict';
   var S = window.STUDIE;
   var state = 0, waiting = []; /* 0: nem indult, 1: folyamatban, 2: kész */
   var total = 0, loaded = 0;
+  var list = null, bySrc = {}, next = 0, inflight = 0, inline = false;
+  var MAX = 12; /* egyszerre ennyi háttérkérés: így egy mélylink fájljai nem kerülnek a teljes sor végére */
+  var goal = null; /* a „Tananyag betöltése…” jelző célja: egy terv elemei (vagy null: minden) */
   S.lazyReady = false;
   /* nyelvi csoportok (pl. data-lazy="en"): csak a választott nyelvé töltődik le (js/i18n.js) */
   function items() {
@@ -21,11 +35,30 @@
       return !(S.isLangGroup && S.isLangGroup(g)) || g === S.lang;
     });
   }
+  function chunkSet() {
+    var c = S.lang && S.lang !== 'hu' && S.langChunks && S.langChunks[S.lang], o = {};
+    (c || []).forEach(function (src) { o[src] = 1; });
+    return o;
+  }
+  function build() {
+    if (list) return;
+    var ch = chunkSet();
+    list = items().map(function (el, i) {
+      var src = el.getAttribute('data-src') || '', it = { el: el, src: src, ord: i, st: 0, cbs: [] };
+      if (ch[src]) it.chunk = 'lang/' + S.lang + '/' + src;
+      if (src) bySrc[src] = it;
+      return it;
+    });
+    inline = list.some(function (it) { return it.el.type === 'text/x-lazy'; });
+    total = list.length;
+  }
   S.lazyProgress = function () { return [loaded, total]; };
   /* a „Tananyag betöltése…” jelzőben (js/app.js) százalék */
   var painted = -1;
   function paint() {
-    var pct = total ? Math.floor(loaded / total * 100) : 0;
+    var a = loaded, b = total;
+    if (goal) { a = goal.filter(function (it) { return it.st === 2; }).length; b = goal.length; }
+    var pct = b ? Math.floor(a / b * 100) : 0;
     if (pct === painted) return;
     painted = pct;
     [].forEach.call(document.querySelectorAll('.lazy-wait'), function (w) {
@@ -34,18 +67,70 @@
       el.textContent = pct + '%';
     });
   }
+
+  /* ---------- sorrend-őr: az előre hozott fájlok után a regiszterek kulcsainak dokumentumbeli sorrendje ---------- */
+  var track = null; /* { név: { ref, keys: [], ords: [], bad } } – csak ha volt soron kívüli betöltés */
+  function plain(v) { return v && typeof v === 'object' && (Array.isArray(v) || Object.getPrototypeOf(v) === Object.prototype); }
+  function keysOf(v) { return Array.isArray(v) ? v.slice() : Object.keys(v); }
+  function startTrack() {
+    if (track) return;
+    track = {};
+    Object.keys(S).forEach(function (k) { if (plain(S[k])) track[k] = { ref: S[k], keys: keysOf(S[k]), ords: keysOf(S[k]).map(function () { return -1; }) }; });
+  }
+  function noteRun(ord) {
+    if (!track) return;
+    Object.keys(S).forEach(function (k) {
+      var v = S[k];
+      if (!plain(v)) return;
+      var t = track[k];
+      if (!t) { t = track[k] = { ref: v, keys: [], ords: [] }; }
+      if (t.bad) return;
+      if (t.ref !== v) { t.bad = true; return; } /* lecserélt tároló (pl. rendezett lista): nem nyúlunk hozzá */
+      var now = keysOf(v), n = t.keys.length;
+      if (now.length < n) { t.bad = true; return; }
+      for (var i = 0; i < n; i++) if (now[i] !== t.keys[i]) { t.bad = true; return; } /* nem csak hozzáfűzés történt */
+      for (; n < now.length; n++) { t.keys.push(now[n]); t.ords.push(ord); }
+    });
+  }
+  function restoreOrder() {
+    if (!track) return;
+    Object.keys(track).forEach(function (k) {
+      var t = track[k], v = S[k], i, sorted = true;
+      if (t.bad || v !== t.ref) return;
+      for (i = 1; i < t.ords.length; i++) if (t.ords[i] < t.ords[i - 1]) { sorted = false; break; }
+      if (sorted) return;
+      var idx = t.keys.map(function (x, j) { return j; });
+      idx.sort(function (a, b) { return t.ords[a] - t.ords[b] || a - b; }); /* stabil */
+      try {
+        if (Array.isArray(v)) {
+          var arr = idx.map(function (j) { return t.keys[j]; });
+          for (i = 0; i < arr.length; i++) v[i] = arr[i];
+        } else {
+          var desc = idx.map(function (j) { return [t.keys[j], Object.getOwnPropertyDescriptor(v, t.keys[j])]; });
+          desc.forEach(function (d) { delete v[d[0]]; });
+          desc.forEach(function (d) { if (d[1]) Object.defineProperty(v, d[0], d[1]); });
+        }
+      } catch (e) { /* befagyasztott tároló: marad, ahogy van */ }
+    });
+    track = null;
+  }
+
   function finish() {
-    state = 2; S.lazyReady = true;
+    state = 2; S.lazyReady = true; goal = null;
+    restoreOrder();
     /* a gyorsindító index (data/kezdolap.js) megmaradt helyőrzői (pl. közben törölt tantárgy) eltűnnek */
     if (S.dropStubs) S.dropStubs();
     /* a js/app.js induláskor ezeket a helyőrzőkre futtatta; most a valódi leckékre (mindkettő többször is hívható) */
-    try { if (S.attachTroubles) S.attachTroubles(); if (S.attachKapcsolas) S.attachKapcsolas(); } catch (e) { setTimeout(function () { throw e; }); }
+    attach();
     var w = waiting; waiting = [];
     w.forEach(function (cb) { try { cb(); } catch (e) { setTimeout(function () { throw e; }); } });
     /* ha a fejléc keresője közben nyitva van, a teljes tananyaggal újrarajzoljuk a találatokat */
     var sp = document.getElementById('search-pop'), si = document.getElementById('search');
     if (sp && si && document.activeElement === si && si.value.trim()) si.dispatchEvent(new Event('input'));
     warmOffline();
+  }
+  function attach() {
+    try { if (S.attachTroubles) S.attachTroubles(); if (S.attachKapcsolas) S.attachKapcsolas(); } catch (e) { setTimeout(function () { throw e; }); }
   }
   /* A kezdőlapon elérhető gombok, amelyek a teljes tananyagot igénylik, a betöltés végéig várnak. */
   function guard(name) {
@@ -61,37 +146,57 @@
     };
     S[name]._lz = true;
   }
+
+  /* ---------- egy fájl betöltése ---------- */
+  function done(it) {
+    if (it.st === 2) return;
+    it.st = 2; loaded++;
+    noteRun(it.ord);
+    var cbs = it.cbs; it.cbs = [];
+    cbs.forEach(function (cb) { cb(); });
+    paint();
+  }
+  function insert(src, onload) {
+    var s = document.createElement('script');
+    s.async = false; /* a beszúrás sorrendjében futnak le */
+    s.src = src;
+    s.onload = onload;
+    s.onerror = function () { if (window.console) console.warn('Nem sikerült betölteni: ' + src); onload(); };
+    document.head.appendChild(s);
+  }
+  function runInline(code) { var s = document.createElement('script'); s.textContent = code; document.head.appendChild(s); }
+  function run(it) {
+    if (it.st) return;
+    it.st = 1;
+    if (inline) { runInline(it.el.textContent); done(it); return; }
+    inflight++;
+    /* 🌍 a modul szótárdarabja előtte fut le (a hibás / hiányzó darab sem akasztja meg a betöltést) */
+    if (it.chunk) insert(it.chunk, function () {});
+    insert(it.src, function () { inflight--; done(it); pump(); });
+  }
+  /* háttérbetöltés dokumentumsorrendben, legfeljebb MAX függő kéréssel */
+  function pump() {
+    if (state !== 1) return;
+    if (inline) return;
+    while (inflight < MAX && next < list.length) run(list[next++]);
+    if (loaded === total) finish();
+  }
   function start() {
     if (state) return; state = 1;
     guard('startDaily');
-    var list = items();
-    total = list.length;
+    build();
     if (!list.length) { finish(); return; }
-    var inline = list.filter(function (el) { return el.type === 'text/x-lazy'; });
-    if (inline.length) {
+    if (inline) {
       /* egyfájlos változat: kis adagokban futtatjuk, hogy a lap közben is reagáljon */
-      var i = 0;
       (function step() {
         var t = Date.now();
-        while (i < inline.length && Date.now() - t < 40) {
-          var s = document.createElement('script'); s.textContent = inline[i++].textContent; document.head.appendChild(s);
-          loaded++;
-        }
+        while (next < list.length && Date.now() - t < 40) run(list[next++]);
         paint();
-        if (i < inline.length) setTimeout(step, 0); else finish();
+        if (next < list.length) setTimeout(step, 0); else finish();
       })();
       return;
     }
-    var left = list.length;
-    function done() { loaded++; paint(); if (--left === 0) finish(); }
-    list.forEach(function (el) {
-      var s = document.createElement('script');
-      s.async = false; /* a beszúrás sorrendjében futnak le */
-      s.src = el.getAttribute('data-src');
-      s.onload = done;
-      s.onerror = function () { if (window.console) console.warn('Nem sikerült betölteni: ' + s.src); done(); };
-      document.head.appendChild(s);
-    });
+    pump();
   }
   S.need = function (cb) {
     if (state === 2) { cb(); return; }
@@ -100,6 +205,54 @@
   S.lazyStart = start;
   /* S.afterLazy(cb): mint az S.need, de nem indítja el a betöltést (a fájlok betöltésekor is hívható) */
   S.afterLazy = function (cb) { if (state === 2) cb(); else waiting.push(cb); };
+
+  /* ---------- útvonal szerinti terv ---------- */
+  function planFor(seg) {
+    var P = S.lazyPlans;
+    if (!P || !P.files) return null;
+    var a = seg[0], b = seg[1], ids = null;
+    if ((a === 'lecke' || a === 'tantargy' || a === 'kartyak') && b) ids = P.subject[b];
+    else if (a === 'felfedezo' && b) {
+      ids = [];
+      for (var i = 1; i < seg.length; i++) { var m = P.model[seg[i]]; if (!m) return null; ids = ids.concat(m); }
+    } else if (a === 'nyelv' && b) ids = P.sub['nyelv/' + b];
+    else if (a === 'egyetem' && b) ids = P.sub['egyetem/' + b];
+    else if (b && P.sub[a + '/' + b]) ids = P.sub[a + '/' + b];
+    else if (a === 'nyelvek' || a === 'ujdonsagok' || a === 'nevjegy' || (S.routes && S.routes[a])) ids = P.route[a];
+    if (!ids) return null;
+    build();
+    var out = [];
+    ids.forEach(function (i) { var it = bySrc[P.files[i]]; if (it && out.indexOf(it) < 0) out.push(it); });
+    return out;
+  }
+  /* a terv elemei dokumentumsorrendben, a még nem indultak most (soron kívül) */
+  function needPlan(plan, cb) {
+    var left = plan.filter(function (it) { return it.st !== 2; });
+    if (!left.length) { cb(); return; }
+    var n = left.length;
+    left.forEach(function (it) { it.cbs.push(function () { if (--n === 0) cb(); }); });
+    plan.forEach(function (it) {
+      if (it.st) return;
+      if (it.ord > next) startTrack(); /* soron kívül fut le */
+      run(it);
+    });
+    /* utána indul (vagy folytatódik) a háttérbetöltés */
+    if (!state) start(); else pump();
+  }
+  S.lazyRoute = function (seg, cb) {
+    if (state === 2) return true;
+    var plan = planFor(seg);
+    if (!plan) { goal = null; painted = -1; S.need(cb); return false; }
+    if (plan.every(function (it) { return it.st === 2; })) { start(); return true; }
+    goal = plan; painted = -1;
+    needPlan(plan, function () {
+      goal = null;
+      /* a hibakereső fák és a kapcsolatok a már betöltött leckékre (a végén még egyszer, mindenre) */
+      if (S.lazyPlans) attach();
+      cb();
+    });
+    return false;
+  };
 
   /* 📴 Offline: a service worker (sw.js) telepítéskor csak a kis „magot” tölti le; a teljes betöltés után itt
    * elküldjük neki az összes most használt fájl címét, és ő a háttérben (többnyire a böngésző gyorsítótárából)
@@ -111,7 +264,10 @@
     [].forEach.call(document.querySelectorAll('script[src]'), function (el) { add(el.getAttribute('src')); });
     items().forEach(function (el) { add(el.getAttribute('data-src')); });
     [].forEach.call(document.querySelectorAll('link[rel="stylesheet"]'), function (el) { add(el.getAttribute('href')); });
-    if (S.lang && S.lang !== 'hu') add('lang/' + S.lang + '.js');
+    if (S.lang && S.lang !== 'hu') {
+      add('lang/' + S.lang + '/mag.js');
+      Object.keys(chunkSet()).forEach(function (src) { add('lang/' + S.lang + '/' + src); });
+    }
     urls = urls.filter(function (u) { return !/^(https?:)?\/\//.test(u) || u.indexOf(location.origin) === 0; });
     navigator.serviceWorker.ready.then(function (reg) {
       if (reg.active) reg.active.postMessage({ type: 'warm', urls: urls });

@@ -200,7 +200,7 @@
   /* ================= egy mese ================= */
   function pageStory(main, m) {
     var run = { cur: m.start, hist: [], asked: 0, good: 0, seen: {}, answered: {}, t0: Date.now() };
-    main.innerHTML = crumbs(m.title, true) + '<div class="mk-page" style="--mk:' + m.color + '"><h1 class="mk-title">' + m.icon + ' ' + esc(m.title) + '</h1><div id="mk-root"></div></div>';
+    main.innerHTML = crumbs(m.title, true) + '<div class="mk-page" style="--mk:' + m.color + '"><h1 class="mk-title">' + m.icon + ' ' + esc(m.title) + '</h1><div id="mk-root"' + (S.lang !== 'hu' && !m._tr ? ' lang="hu"' : '') + '></div></div>';
     var root = main.querySelector('#mk-root');
     function alive() { return document.body.contains(root); }
     function count() { return Object.keys(run.seen).length; }
