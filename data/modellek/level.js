@@ -326,7 +326,7 @@
         madeOf: 'Hézag nélkül illeszkedő, színtelen, élő **bőrszöveti sejtekből**, köztük elszórtan a **zárósejtpárokkal**. Felülnézetben a sejtek gyakran hullámos falúak, és kirakós játékként kapcsolódnak egymásba.',
         how: 'A felső bőrszövettel együtt a hajtáscsúcs legkülső sejtrétegéből fejlődik. A zárósejtek egyenletes eloszlását a sejtek egymásnak küldött kémiai jelei biztosítják: két gázcserenyílás szinte sosem kerül közvetlenül egymás mellé. A vízen úszó levelű növényeknél (pl. tavirózsa) fordított a helyzet: ott a gázcserenyílások a **felső** oldalon vannak.',
         uni: 'A bőrszövet feletti **határréteg** (néhány mm vastag, nyugvó levegőréteg) ellenállása a szélsebességgel és a levél méretével változik, és a sztómák mellett a párologtatás másik fő szabályozója: a szőrök és a besüllyesztett sztómák (pl. a leander „sztómakriptái”) ezt a réteget vastagítják, így csökkentik a vízvesztést (xeromorf levelek). A párologtatás hajtóereje a levél belseje (kb. 100% relatív páratartalom) és a külső levegő közötti **vízgőznyomás-különbség** (VPD); a fluxus Fick-törvény szerint E = g · ΔVPD/P alakban írható fel.',
-        fact: 'Ha egy levelet a fonákjával felfelé ragasztunk vazelinnel befestett üveglapra, jóval lassabban hervad el, mint ha a színét kenjük be: a víz főként az alsó oldalon párolog.'
+        fact: 'Ha egy levél fonákját vazelinnel bekenjük, jóval lassabban hervad el, mint ha a színét kennénk be: a víz főként az alsó oldalon, a gázcserenyílásokon át párolog el.'
       },
       {
         id: 'faresz', z: 3, name: 'Levélér: farész (xilém)', svg: faresz, explode: [0, 4], badge: [330, 264], en: 'xylem of the vascular bundle (leaf vein)', latin: 'xylema',
