@@ -633,11 +633,34 @@ h3.letter { margin: 18px 0 8px; color: var(--muted); font-size: 1rem; border-bot
 @media (max-width: 640px) { .leitner { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .leitner div { padding: 4px 6px; } .uni-band { grid-template-columns: 1fr; }
   .tabs.big a { padding: 8px 8px; font-size: .92rem; } .f-eq { font-size: 1.3rem; } }
 
-/* Sok menüpont: közepes szélességen a menü külön sorba kerül, így a keresőnek marad hely */
-@media (max-width: 1480px) {
-  .topbar { flex-wrap: wrap; row-gap: 6px; }
-  .topnav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+/* Felső menü: egy sorban; ami nem fér ki, a „☰ Menü” lapra kerül (js/mobilnav.js – fitTopnav) */
+.topnav { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.topnav a[hidden] { display: none; }
+.search { min-width: 200px; }
+.tnav-more { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--fg-2); font: inherit; cursor: pointer; white-space: nowrap; }
+.tnav-more:hover, .tnav-more[aria-expanded="true"] { background: var(--surface-2); color: var(--fg); }
+.tnav-more.has-more { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 641px) {
+  .msheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.25); }
+  .msheet-in { position: absolute; top: 64px; right: max(16px, calc((100vw - 1440px) / 2)); width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 88px); overflow: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .msheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .msheet-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .msheet-g a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; color: var(--fg); text-decoration: none; }
+  .msheet-g a:hover { background: var(--surface-2); }
+  .msheet-g small { font-size: .92rem; }
+  .msheet-lang { margin-bottom: 10px; }
 }
+/* asztali gépen a fülek külön sort kapnak (a sortörést a ::after csinálja), így a kereső is kényelmes széles */
+@media (min-width: 641px) {
+  .topbar { flex-wrap: wrap; row-gap: 4px; }
+  .topbar::after { content: ''; order: 3; flex-basis: 100%; height: 0; }
+  .topnav { order: 4; flex: 1 1 0; }
+  .tnav-more { order: 5; }
+  .search { flex: 1 1 320px; }
+}
+@media (max-width: 640px) { .tnav-more { display: none; } }
 @media (max-width: 900px) {
   .lesson { grid-template-columns: 1fr; }
   .toc { display: none; }
@@ -19327,7 +19350,8 @@ STUDIE.addLang('en', {
   "Ezt választottad: {x}.": "You chose: {x}.",
   "A helyes: {x}.": "The correct one: {x}.",
   "Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.": "Tap the drawing you think shows the named part (↻ rotates, 🔍 enlarges), then confirm.",
-  "melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0"
+  "melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0",
+  "Még {n} menüpont és minden oldal": "{n} more menu items and all pages"
 });
 /* ==== /2. lépés ==== */
 
@@ -64026,10 +64050,45 @@ STUDIE.addStubs({
       (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-g">' +
       MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }).join('') + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
+    /* asztali gép: „☰ Menü” gomb a felső menü végén (ugyanazt a lapot nyitja), a ki nem férő fülek elrejtve – a lapon mind megvan */
+    var tnav = document.querySelector('.topnav'), tmore = null;
+    if (tnav) {
+      tmore = document.createElement('button');
+      tmore.type = 'button'; tmore.id = 'tnav-more'; tmore.className = 'tnav-more';
+      tmore.setAttribute('aria-expanded', 'false'); tmore.setAttribute('aria-controls', 'msheet');
+      tmore.innerHTML = '☰ <span>' + T('Menü') + '</span>';
+      tnav.parentNode.insertBefore(tmore, tnav.nextSibling);
+      tmore.addEventListener('click', function () { if (sheet.hidden) { opener = tmore; open(); } else close(); });
+      var fitT = 0, fit = function () {
+        var links = Array.prototype.slice.call(tnav.querySelectorAll('a'));
+        links.forEach(function (x) { x.hidden = false; });
+        if (!tnav.offsetParent) return;
+        for (var i = links.length - 1; i >= 0 && tnav.scrollWidth > tnav.clientWidth + 1; i--) {
+          if (links[i].classList.contains('active') && i > 0) { links[i - 1].hidden = true; i--; continue; }
+          links[i].hidden = true;
+        }
+        var hid = links.filter(function (x) { return x.hidden; }).length;
+        tmore.classList.toggle('has-more', hid > 0);
+        tmore.title = hid ? T('Még {n} menüpont és minden oldal', { n: hid }) : T('Minden oldal');
+      };
+      S.fitTopnav = fit;
+      window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 80); });
+      window.addEventListener('hashchange', function () { setTimeout(fit, 0); });
+      setTimeout(fit, 0);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
+    /* a lustán betöltődő bővítmények (labor, szoba …) utólag is felkerülnek a lapra */
+    if (S.afterLazy) S.afterLazy(function () {
+      var have = {}; sheet.querySelectorAll('.msheet-g a').forEach(function (a) { have[a.getAttribute('href')] = 1; });
+      var add = EXTRA.filter(function (e) { return S.routes && S.routes[e[0]] && !have['#/' + e[0]]; });
+      if (add.length) sheet.querySelector('.msheet-g').insertAdjacentHTML('beforeend', add.map(function (e) { return '<a href="#/' + e[0] + '"><span>' + e[1] + '</span><small>' + T(e[2]) + '</small></a>'; }).join(''));
+      fit && tnav && fit();
+    });
     var more = nav.querySelector('#mnav-more');
+    var opener = null;
     more.setAttribute('aria-controls', 'msheet');
-    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (back) more.focus(); }
-    function open() { sheet.hidden = false; more.setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
+    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (tmore) tmore.setAttribute('aria-expanded', 'false'); if (back) (opener || more).focus(); opener = null; }
+    function open() { var tb = document.querySelector('.topbar'), si = sheet.querySelector('.msheet-in'); if (tb && si && opener) si.style.top = Math.round(tb.getBoundingClientRect().bottom + 6) + 'px'; else if (si) si.style.top = ''; sheet.hidden = false; (opener || more).setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
     more.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
     /* párbeszédablak: Esc bezár (a fókusz visszakerül a Menü gombra), a Tab a lapon belül marad */
     sheet.addEventListener('keydown', function (e) {
@@ -126664,6 +126723,13 @@ STUDIE.addLangCourse({
  * STUDIE.addNews({ id, date: 'ÉÉÉÉ-HH-NN', title, plus: [['+840', 'tesztkérdés'], …], items: [['szöveg', '#/link'], …] }) */
 (function () {
   var N = STUDIE.addNews;
+
+  N({ id: '2026-11-30-menu', date: '2026-11-30', title: '☰ Új felső menü: minden fül látszik, és egy kattintással minden oldal elérhető',
+    plus: [['11 / 11', 'menüfül látszik laptopon és nagy képernyőn'], ['+61', 'oldal a ☰ Menü lapon']],
+    items: [
+      ['☰ Asztali gépen is van Menü gomb: kinyitva az összes oldal (labor, szoba, idővonal, képletek …) egy helyen', '#/'],
+      ['📐 Ami kis ablakban nem fér ki, a Menü gomb alá kerül – semmi nem lóg ki és nem tűnik el; a kereső is szélesebb lett', '#/']
+    ] });
 
   N({ id: '2026-11-30-szoba-lobbi', date: '2026-11-30', title: '⚔️ Párbajszoba: beállítás a lobbiban, visszavágó ugyanott, szintválasztó; 🎯 új rajzkereső',
     plus: [['+3', 'szint: általános iskola, középiskola, egyetem'], ['+1', 'kattintás a visszavágóhoz – mindenki marad a szobában'], ['3 / 4 / 6', 'rajzkártya szint szerint'], ['322', 'kirakható alkatrész-rajz']],
