@@ -5159,6 +5159,22 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .szt-tree { max-height: 280px; }
 }
 
+/* ==== Párbajszoba: kör-eredmény sáv a kérdés alatt (szb-rb-) ==== */
+.szb-rb { margin: 8px 0 12px; display: grid; gap: 8px; }
+.szb-rb-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: 12px; font-size: 1.15rem; font-weight: 700; }
+.szb-rb-me.ok { background: var(--ok-soft); color: var(--ok); }
+.szb-rb-me.part { background: var(--accent-soft); color: var(--accent); }
+.szb-rb-me.bad { background: var(--bad-soft); color: var(--bad); }
+.szb-rb-ico { font-size: 1.5rem; line-height: 1; }
+.szb-rb-pt { margin-left: auto; font-size: 1.5rem; }
+.szb-rb-best { font-size: .9rem; font-weight: 600; flex-basis: 100%; }
+.szb-rb-others { display: flex; flex-wrap: wrap; gap: 6px; }
+.szb-rb-p { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); font-size: .95rem; }
+.szb-rb-p.ok { border-color: var(--ok); } .szb-rb-p.bad { opacity: .85; } .szb-rb-p.part { border-color: var(--accent); }
+@media (max-width: 640px) { .szb-rb-me { font-size: 1.02rem; padding: 10px 12px; } .szb-rb-pt { font-size: 1.25rem; } }
+.szb-main { scroll-margin-top: 130px; }
+@media (max-width: 640px) { .szb-main { scroll-margin-top: 96px; } }
+
 </style>
 </head>
 <body>
@@ -31115,7 +31131,7 @@ STUDIE.addStubs({
   var SB_KEY = 'sb_publishable_HJ2RCgin6oJ3UaISCRIYNA_Loc9Tlss'; /* nyilvános (publishable) kulcs – a jogosultságot az RLS adja */
   var LIB = 'js/vendor/supabase.js', HOME = 'https://mitudi.hu/';
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* nincs 0/O és 1/I */
-  var REVEAL = 3000, LEAD = 3000, MAXP = 50, POLL = 3000, EXPIRE = 24 * 3600 * 1000;
+  var REVEAL = 5000, LEAD = 3000, MAXP = 50, POLL = 3000, EXPIRE = 24 * 3600 * 1000;
   var OFFLINE = S.t('Az online szobákhoz internet kell – nyisd meg a https://mitudi.hu oldalon.');
   var sb = null, libState = 0, libWait = [], uid = null, cleanup = null;
   var skew = +S.store.get('szoba.skew', 0) || 0;
@@ -32012,6 +32028,20 @@ STUDIE.addStubs({
       if (y === 'part') return '<i class="szbd-dot ' + colorOf(r.p) + '"></i>' + S.rajzkereso.ans(x, g);
       return '';
     }
+    /* a kör eredménye jól láthatóan, a kérdés alatt: a saját pontod nagyban + mindenki egy sorban (✅ / 🟡 / ❌, pont) */
+    function roundBanner(x) {
+      var sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id];
+      function st(s) { return s && s.g && s.g.ok ? 'ok' : s && s.p > 0 ? 'part' : 'bad'; }
+      var cls = my ? st(my) : 'bad', ico = { ok: '✅', part: '🟡', bad: '❌' };
+      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + ico[cls] + '</span><span class="szb-rb-txt">' +
+        (cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine || !myV ? S.t('Nem érkezett válaszod.') : S.t('Nem talált.')) +
+        '</span><b class="szb-rb-pt">+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont') + '</b>' + (my && my.best ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + '</div>';
+      var others = TL.elig.filter(function (p) { return p !== mine; }).map(function (p) {
+        var s2 = TL.valid[p.id] && sc[p.id], c = s2 ? st(s2) : 'bad';
+        return '<span class="szb-rb-p ' + c + '">' + ico[c] + ' ' + esc(p.nick) + ' <b>+' + fmtPts(s2 ? s2.p : 0) + '</b></span>';
+      });
+      return '<div class="szb-rb" role="status">' + big + (others.length ? '<div class="szb-rb-others">' + others.join('') + '</div>' : '') + '</div>';
+    }
     function revealHtml(x, v, mySub) {
       var y = qy(x), sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id], fb = '';
       var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? S.t(' ⭐ a kör legjobbja') : '') : '';
@@ -32063,13 +32093,15 @@ STUDIE.addStubs({
       var tag = D && D.TYPES[y] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[y].ico + ' ' + esc(D.TYPES[y].t) + '</span>' : '';
       box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
         '<div class="szb-qhead"><b>' + (v.qi + 1) + ' / ' + n + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
-        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p><p class="szb-q">' + S.inline(x.q) + '</p>' +
+        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p><p class="szb-q">' + S.inline(x.q) + '</p>' + (rev ? roundBanner(x) : '') +
         '<div id="szbd-body">' + bodyHtml(x, chosen, locked, rev) + '</div>' +
         (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[y] || HINT.mc) + '</small></p>') +
         '<div aria-live="polite">' + fb + '</div></div>' + side() + '</div>';
       paintLive();
       if (y === 'map') mountMap(x, chosen, rev);
       if (y === 'part') mountPart(x, chosen, rev);
+      /* eredménynél a kártya teteje (kérdés + eredménysáv) legyen látható – ne kelljen görgetni */
+      if (rev) { var mc = box.querySelector('.szb-main'); if (mc && mc.getBoundingClientRect().top < 0 && mc.scrollIntoView) mc.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       if (locked) return;
       bindBody(x); setFinal();
       box.querySelector('#szb-final').addEventListener('click', submit);
@@ -113353,6 +113385,13 @@ STUDIE.addLangCourse({
  * STUDIE.addNews({ id, date: 'ÉÉÉÉ-HH-NN', title, plus: [['+840', 'tesztkérdés'], …], items: [['szöveg', '#/link'], …] }) */
 (function () {
   var N = STUDIE.addNews;
+
+  N({ id: '2026-11-30-szoba-eredmeny', date: '2026-11-30', title: '⚔️ Párbajszoba: a kör eredménye jól látható helyen, több idő az eredményre',
+    plus: [['+2 mp', 'eredményidő minden kör után (3 → 5 mp)'], ['0', 'görgetés a kapott pontokhoz']],
+    items: [
+      ['🏅 Minden kör után a kérdés alatt nagyban: eltaláltad-e és hány pontot kaptál, mellette minden ellenfél ✅/❌ jellel és pontszámmal', '#/szoba'],
+      ['⏱️ Az eredmény 5 másodpercig látszik a következő kérdés előtt (eddig 3)', '#/szoba']
+    ] });
 
   N({ id: '2026-11-30-menu', date: '2026-11-30', title: '☰ Új felső menü: minden fül látszik, és egy kattintással minden oldal elérhető',
     plus: [['11 / 11', 'menüfül látszik laptopon és nagy képernyőn'], ['+61', 'oldal a ☰ Menü lapon'], ['8', 'témacsoport címmel']],
