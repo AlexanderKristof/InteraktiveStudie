@@ -291,7 +291,7 @@
         how: 'A DHCP négy üzenettel működik: az új eszköz körbekiált („van itt DHCP-szerver?”), a router ajánl egy szabad címet, az eszköz elkéri, a router visszaigazolja. A cím **bérlet**: egy idő után meg kell hosszabbítani. A routerben beállítható, hogy egy eszköz mindig ugyanazt a címet kapja.',
         uni: 'A DHCP üzenetváltása **DORA**: Discover (üzenetszórás, UDP 67/68) → Offer → Request → Acknowledge. A kiosztott adatok: IP-cím, **alhálózati maszk** (pl. /24 = 255.255.255.0: az első 24 bit a hálózat, a maradék 8 az eszköz), alapértelmezett átjáró, DNS-szerver, bérletidő. Az RFC 1918 magáncím-tartományai: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. A NAT a magáncímeket a nyilvánosra fordítja (cím + port leképezés), a szolgáltatónál sokszor még egy NAT-réteg is van (CGNAT). IPv6-nál a címet az eszköz gyakran maga képezi (SLAAC).',
         lesson: 'rendszeruzem/halozatok',
-        fact: 'A rajzon szereplő 203.0.113.x és a pelda.hu jellegű címek a dokumentációs példáknak fenntartott címtartományból valók: valódi gép nem kaphatja meg őket.'
+        fact: 'A rajzon szereplő 203.0.113.x címek a dokumentációs példáknak fenntartott címtartományból valók: valódi gép nem kaphatja meg őket. A pelda.hu csak mintanév (a példáknak fenntartott domainek az example.com, example.org, example.net).'
       },
       {
         id: 'dns', z: 9, name: 'DNS-szerver (névfeloldás)', svg: dnsS, explode: [26, -46], badge: B(193, -57, 12), en: 'DNS resolver (Domain Name System)',
