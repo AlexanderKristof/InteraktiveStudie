@@ -5836,6 +5836,9 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
     try { if (S.attachTroubles) S.attachTroubles(); if (S.attachKapcsolas) S.attachKapcsolas(); } catch (e) { setTimeout(function () { throw e; }); }
     var w = waiting; waiting = [];
     w.forEach(function (cb) { try { cb(); } catch (e) { setTimeout(function () { throw e; }); } });
+    /* ha a fejléc keresője közben nyitva van, a teljes tananyaggal újrarajzoljuk a találatokat */
+    var sp = document.getElementById('search-pop'), si = document.getElementById('search');
+    if (sp && si && document.activeElement === si && si.value.trim()) si.dispatchEvent(new Event('input'));
     warmOffline();
   }
   /* A kezdőlapon elérhető gombok, amelyek a teljes tananyagot igénylik, a betöltés végéig várnak. */
@@ -7650,7 +7653,7 @@ STUDIE.addStubs({
         if (!/\s/.test(c) && /^[a-záéíóöőúüű]/.test(c) && (/(an|en|ban|ben|ból|ből|ra|re|va|ve|bb|ként|kor)$/.test(c) || c.length < 5)) continue;
         seen[k] = 1; list.push(c);
       }
-      out.push({ title: sec.title || ('Szakasz ' + (si + 1)), items: list });
+      out.push({ title: sec.title || (S.t('Szakasz ') + (si + 1)), items: list });
     });
     return out;
   }
@@ -7707,7 +7710,7 @@ STUDIE.addStubs({
       '<a class="card learn-tile" href="#/felkeszito"><span class="ico">📅</span><b>' + S.t('Vizsgafelkészítő') + '</b><small>' + S.t('Napokra bontott terv, felkészültségi mérő és próbavizsga a dolgozatod napjáig.') + '</small></a>' +
       '</div>' +
       '<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">' + S.t('🔬 Mi működik a tanulásban? – röviden') + '</h2>' + S.md(S.t(
-        '1. **Aktív felidézés (önteszt).** Ha előhívod az információt (kvíz, „írd le fejből”), sokkal jobban megmarad, mint újraolvasáskor. Már az erőfeszítés is erősíti az emléket.\n' +
+        S.t('1. **Aktív felidézés (önteszt).** Ha előhívod az információt (kvíz, „írd le fejből”), sokkal jobban megmarad, mint újraolvasáskor. Már az erőfeszítés is erősíti az emléket.\n') +
         S.t('2. **Elosztott ismétlés.** Ugyanannyi idő többször, kisebb adagokban (pl. ma, holnap, 3 nap múlva, egy hét múlva) jobban rögzül, mint egyetlen hosszú „bemagolás”.\n') +
         S.t('3. **Keverés.** Ha különböző típusú feladatokat keverve gyakorolsz, az agy megtanulja eldönteni, **melyik** módszer kell – ez a dolgozatban számít.\n') +
         S.t('4. **Magyarázd el egyszerűen (Feynman-módszer).** Ha el tudod magyarázni egy kisebb testvérnek, érted. Ahol elakadsz, ott van a hiány.\n') +
@@ -7749,7 +7752,7 @@ STUDIE.addStubs({
       var pct = Math.round(hit / all.length * 100);
       var best = S.store.get('felidezes.best', {}); if (!best[L.key] || pct > best[L.key]) { best[L.key] = pct; S.store.set('felidezes.best', best); }
       if (S.logActivity) S.logActivity('recall', L.key);
-      box.querySelector('#fl-res').innerHTML = '<div class="fl-score"><b>' + pct + '%</b><span>' + hit + ' / ' + all.length + S.t(' kulcsfogalom szerepelt a szövegedben') + (best[L.key] > pct ? ' (rekordod: ' + best[L.key] + '%)' : '') + '</span></div>' +
+      box.querySelector('#fl-res').innerHTML = '<div class="fl-score"><b>' + pct + '%</b><span>' + hit + ' / ' + all.length + S.t(' kulcsfogalom szerepelt a szövegedben') + (best[L.key] > pct ? S.t(' (rekordod: ') + best[L.key] + '%)' : '') + '</span></div>' +
         '<p class="muted">' + (pct >= 80 ? S.t('🏆 Nagyon jó! Holnap vagy pár nap múlva próbáld újra – az elosztott ismétlés rögzíti igazán.') : pct >= 50 ? S.t('👍 Jó alap. Nézd át a pirosakat a leckében, aztán holnap írd le újra.') : S.t('💪 Semmi gond – pont ezért érdemes csinálni! Olvasd át a leckét, és pár óra múlva próbáld újra.')) +
         S.t(' A gép csak a szavakat keresi; hogy jól magyaráztad-e el, azt te döntöd el.</p>') + html +
         '<p><a class="btn" href="#/lecke/' + L.key + '">' + S.t('📘 Vissza a leckéhez') + '</a> <a class="btn" href="#/tanulas/terkep?l=' + L.key + '">' + S.t('🗺️ Gondolattérkép') + '</a></p>';
@@ -7905,7 +7908,7 @@ STUDIE.addStubs({
     var cid = params && params.k || (S.courses[0] && S.courses[0].id);
     var c = S.courseById && S.courseById(cid);
     main.innerHTML = crumbs(S.t('Fogalomkitaláló')) + '<h1>' + S.t('🔤 Fogalomkitaláló') + '</h1><p class="lead">' + S.t('Elolvasod a meghatározást, és beírod, melyik fogalomról van szó. Ha elakadsz, kérj segítséget (az első betű, aztán a betűk száma).') + '</p>' +
-      '<label class="pw-f" style="max-width:520px"><span>Kurzus</span><select id="fg-k">' + S.courses.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cid ? ' selected' : '') + '>' + esc(x.icon + ' ' + x.title) + '</option>'; }).join('') + '</select></label><div id="fg-box"></div>';
+      S.t('<label class="pw-f" style="max-width:520px"><span>Kurzus</span><select id="fg-k">') + S.courses.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cid ? ' selected' : '') + '>' + esc(x.icon + ' ' + x.title) + '</option>'; }).join('') + '</select></label><div id="fg-box"></div>';
     main.querySelector('#fg-k').addEventListener('change', function (e) { location.hash = '#/tanulas/fogalom?k=' + e.target.value; });
     S.searchableSelect(main.querySelector('#fg-k'), S.t('🔎 Keresd a kurzust (pl. IFRS, gépi tanulás, anatómia)…'));
     if (!c) return true;
@@ -7919,13 +7922,13 @@ STUDIE.addStubs({
     function show() {
       if (i >= deck.length) { box.innerHTML = S.t('<div class="card pad"><h2>Kész! ') + score + ' / ' + deck.length + '</h2><p><button class="btn primary" id="fg-re">' + S.t('🔁 Újrakezdés') + '</button></p></div>'; box.querySelector('#fg-re').addEventListener('click', function () { deck = S.shuffle(c.terms.slice()); i = 0; score = 0; show(); }); return; }
       var t = deck[i], hint = 0;
-      box.innerHTML = '<div class="card pad" style="margin-top:12px"><div class="row" style="justify-content:space-between"><small class="muted">' + (i + 1) + ' / ' + deck.length + ' · ' + esc(t.topic || '') + '</small><small>Pont: <b>' + score + '</b></small></div>' +
+      box.innerHTML = '<div class="card pad" style="margin-top:12px"><div class="row" style="justify-content:space-between"><small class="muted">' + (i + 1) + ' / ' + deck.length + ' · ' + esc(t.topic || '') + S.t('</small><small>Pont: <b>') + score + '</b></small></div>' +
         '<p class="fg-clue">' + S.inline(clue(t)) + '</p><p class="muted" id="fg-hint"></p>' +
         '<div class="row" style="gap:8px;flex-wrap:wrap"><input id="fg-in" type="text" autocomplete="off" style="flex:1;min-width:200px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit" placeholder="' + S.esc(S.t('Melyik fogalom?')) + '">' +
-        '<button type="button" class="btn primary" id="fg-ok">' + S.t('Ellenőrzés') + '</button><button type="button" class="btn" id="fg-h">' + S.t('💡 Segítség') + '</button><button type="button" class="btn" id="fg-skip">Nem tudom</button></div><div id="fg-res"></div></div>';
+        '<button type="button" class="btn primary" id="fg-ok">' + S.t('Ellenőrzés') + '</button><button type="button" class="btn" id="fg-h">' + S.t('💡 Segítség') + S.t('</button><button type="button" class="btn" id="fg-skip">Nem tudom</button></div><div id="fg-res"></div></div>');
       var inp = box.querySelector('#fg-in'); inp.focus();
       function reveal(ok) {
-        box.querySelector('#fg-res').innerHTML = '<p class="' + (ok ? 'fl-ok' : 'fl-miss') + ' fg-res">' + (ok ? '✓ Igen: ' : S.t('A megoldás: ')) + '<b>' + esc(t.term) + '</b>' + (t.en ? ' · 🇬🇧 ' + esc(t.en) : '') +
+        box.querySelector('#fg-res').innerHTML = '<p class="' + (ok ? 'fl-ok' : 'fl-miss') + ' fg-res">' + (ok ? S.t('✓ Igen: ') : S.t('A megoldás: ')) + '<b>' + esc(t.term) + '</b>' + (t.en ? ' · 🇬🇧 ' + esc(t.en) : '') +
           ' <a href="#/egyetem/' + c.id + '/fogalom/' + t.id + '">' + S.t('részletek') + '</a></p><button type="button" class="btn primary" id="fg-next">' + S.t('Tovább →') + '</button>';
         box.querySelector('#fg-next').addEventListener('click', function () { i++; show(); });
         box.querySelector('#fg-next').focus();
@@ -7941,7 +7944,7 @@ STUDIE.addStubs({
       box.querySelector('#fg-h').addEventListener('click', function () {
         hint++;
         var tt = t.term.replace(/\(.*?\)/g, '').trim();
-        box.querySelector('#fg-hint').textContent = hint === 1 ? S.t('Kezdőbetű: „') + tt.charAt(0) + '…”' : 'Minta: ' + tt.split('').map(function (ch, k) { return k === 0 || ch === ' ' || ch === '-' ? ch : '_'; }).join(' ');
+        box.querySelector('#fg-hint').textContent = hint === 1 ? S.t('Kezdőbetű: „') + tt.charAt(0) + '…”' : S.t('Minta: ') + tt.split('').map(function (ch, k) { return k === 0 || ch === ' ' || ch === '-' ? ch : '_'; }).join(' ');
       });
       box.querySelector('#fg-skip').addEventListener('click', function () { reveal(false); });
     }
@@ -8368,7 +8371,7 @@ STUDIE.addStubs({
     /* épületek, sport, kultúra */
     { q: S.t('Hány méter magas a dubaji Burdzs Kalifa, a világ legmagasabb épülete?'), a: 828, u: 'm', i: S.t('A Burdzs Kalifa 828 m magas (2010-ben adták át).') },
     { q: S.t('Hány méter magas a budapesti Országház (a kupola csúcsáig)?'), a: 96, u: 'm', i: S.t('96 m – ugyanolyan magas, mint a Szent István-bazilika; a szám a honfoglalás 896-os ezredévére utal.') },
-    { q: S.t('Hány méter hosszú a maratoni futás távja?'), a: 42195, u: 'm', i: '42,195 km = 42 195 m.' },
+    { q: S.t('Hány méter hosszú a maratoni futás távja?'), a: 42195, u: 'm', i: S.t('42,195 km = 42 195 m.') },
     { q: S.t('Hány játékos van egy labdarúgócsapatból egyszerre a pályán (kapussal)?'), a: 11, u: S.t('fő'), i: S.t('Tizenegy, közülük egy a kapus.') },
     { q: S.t('Hány mező van egy sakktáblán?'), a: 64, u: 'db', i: S.t('8 × 8 = 64 mező.') },
     { q: S.t('Hány billentyűje van egy szabványos zongorának?'), a: 88, u: 'db', i: S.t('88 billentyű: 52 fehér és 36 fekete.') },
@@ -8386,14 +8389,14 @@ STUDIE.addStubs({
     { q: S.t('Hány Celsius-fok az abszolút nulla fok (egészre kerekítve)?'), a: -273, u: '°C', i: S.t('0 K = −273,15 °C, kerekítve −273 °C.') },
     { q: S.t('Hány méter per másodperc a hang sebessége 20 °C-os levegőben (kb.)?'), a: 343, u: 'm/s', i: S.t('Kb. 343 m/s – ezért kb. 3 másodperc alatt tesz meg 1 km-t.') },
     { q: S.t('Hány kilogramm 1 köbméter tiszta víz (4 °C-on, kb.)?'), a: 1000, u: 'kg', i: S.t('Kb. 1000 kg, mert a víz sűrűsége kb. 1000 kg/m³.') },
-    { q: S.t('Hány köbcentiméter egy liter?'), a: 1000, u: 'cm³', i: '1 l = 1 dm³ = 1000 cm³.' },
+    { q: S.t('Hány köbcentiméter egy liter?'), a: 1000, u: 'cm³', i: S.t('1 l = 1 dm³ = 1000 cm³.') },
     { q: S.t('Hány másodpercből áll egy nap?'), a: 86400, u: 's', i: S.t('24 × 60 × 60 = 86 400 másodperc.') },
     { q: S.t('Hány órából áll egy nem szökőév?'), a: 8760, u: S.t('óra'), i: S.t('365 × 24 = 8760 óra.') },
     { q: S.t('Mennyi 2 a tizedik hatványon (2¹⁰)?'), a: 1024, u: '', i: S.t('2¹⁰ = 1024 – ezért volt régen 1 kilobájt 1024 bájt.') },
     { q: S.t('Hány prímszám van 1 és 100 között?'), a: 25, u: 'db', i: S.t('25 prímszám: 2, 3, 5, 7, 11, … 89, 97.') },
     { q: S.t('Hány fok egy háromszög belső szögeinek összege (síkban)?'), a: 180, u: '°', i: S.t('Bármely síkháromszög belső szögeinek összege 180°.') },
     { q: S.t('Mennyi 25 négyzete (25²)?'), a: 625, u: '', i: '25 × 25 = 625.' },
-    { q: S.t('Hány perc van egy hétben?'), a: 10080, u: 'perc', i: '7 × 24 × 60 = 10 080 perc.' },
+    { q: S.t('Hány perc van egy hétben?'), a: 10080, u: 'perc', i: S.t('7 × 24 × 60 = 10 080 perc.') },
     /* történelem – évszámok */
     { q: S.t('Melyik évben volt a mohácsi csata?'), a: 1526, ev: 1, i: S.t('1526. augusztus 29-én.') },
     { q: S.t('Melyik évben volt a tatárjárás idején a muhi csata?'), a: 1241, ev: 1, i: S.t('1241 áprilisában, a Sajó mellett.') },
@@ -8428,28 +8431,28 @@ STUDIE.addStubs({
 
   /* ---------------------------------------------------------------- sorba rendezés – válogatott sorok (helyes sorrendben) */
   var ORD_SETS = [
-    { q: S.t('Rendezd a bolygókat a Naptól mért távolságuk szerint – a legközelebbitől!'), o: [S.t('Merkúr'), S.t('Vénusz'), S.t('Föld'), 'Mars', 'Jupiter', 'Szaturnusz', S.t('Uránusz'), 'Neptunusz'] },
-    { q: S.t('Rendezd a bolygókat méret (átmérő) szerint – a legnagyobbtól!'), o: ['Jupiter', 'Szaturnusz', S.t('Uránusz'), 'Neptunusz', S.t('Föld'), S.t('Vénusz'), 'Mars', S.t('Merkúr')] },
-    { q: S.t('Rendezd a kontinenseket terület szerint – a legnagyobbtól!'), o: [S.t('Ázsia'), 'Afrika', S.t('Észak-Amerika'), S.t('Dél-Amerika'), 'Antarktisz', S.t('Európa'), S.t('Ausztrália')] },
+    { q: S.t('Rendezd a bolygókat a Naptól mért távolságuk szerint – a legközelebbitől!'), o: [S.t('Merkúr'), S.t('Vénusz'), S.t('Föld'), 'Mars', 'Jupiter', S.t('Szaturnusz'), S.t('Uránusz'), S.t('Neptunusz')] },
+    { q: S.t('Rendezd a bolygókat méret (átmérő) szerint – a legnagyobbtól!'), o: ['Jupiter', S.t('Szaturnusz'), S.t('Uránusz'), S.t('Neptunusz'), S.t('Föld'), S.t('Vénusz'), 'Mars', S.t('Merkúr')] },
+    { q: S.t('Rendezd a kontinenseket terület szerint – a legnagyobbtól!'), o: [S.t('Ázsia'), S.t('Afrika'), S.t('Észak-Amerika'), S.t('Dél-Amerika'), S.t('Antarktisz'), S.t('Európa'), S.t('Ausztrália')] },
     { q: S.t('Rendezd az óceánokat terület szerint – a legnagyobbtól!'), o: [S.t('Csendes-óceán'), S.t('Atlanti-óceán'), S.t('Indiai-óceán'), S.t('Déli-óceán'), S.t('Északi-sarki-óceán')] },
     { q: S.t('Rendezd a hosszúság-mértékegységeket – a legkisebbtől!'), o: [S.t('milliméter'), S.t('centiméter'), S.t('deciméter'), S.t('méter'), S.t('kilométer')] },
     { q: S.t('Rendezd a mértékegység-előtagokat nagyság szerint – a legkisebbtől!'), o: ['mikro (µ)', 'milli (m)', 'kilo (k)', 'mega (M)', 'giga (G)'] },
-    { q: S.t('Rendezd a hegyeket magasság szerint – a legmagasabbtól!'), o: ['Mount Everest', S.t('Kilimandzsáró'), 'Elbrusz', S.t('Kékes')] },
-    { q: S.t('Rendezd az épületeket magasság szerint – a legmagasabbtól!'), o: ['Burdzs Kalifa', 'Eiffel-torony', S.t('Országház (Budapest)')] },
+    { q: S.t('Rendezd a hegyeket magasság szerint – a legmagasabbtól!'), o: ['Mount Everest', S.t('Kilimandzsáró'), S.t('Elbrusz'), S.t('Kékes')] },
+    { q: S.t('Rendezd az épületeket magasság szerint – a legmagasabbtól!'), o: [S.t('Burdzs Kalifa'), 'Eiffel-torony', S.t('Országház (Budapest)')] },
     { q: S.t('Rendezd a földtörténeti időket – a legrégebbitől!'), o: [S.t('Ősidő (prekambrium)'), S.t('Óidő (paleozoikum)'), S.t('Középidő (mezozoikum)'), S.t('Újidő (kainozoikum)')] }
   ];
 
   /* ---------------------------------------------------------------- párosítás – saját sorok */
   var ELEM = [[S.t('Hidrogén'), 'H'], [S.t('Hélium'), 'He'], [S.t('Szén'), 'C'], [S.t('Nitrogén'), 'N'], [S.t('Oxigén'), 'O'], [S.t('Nátrium'), 'Na'], [S.t('Magnézium'), 'Mg'], [S.t('Alumínium'), 'Al'],
-    [S.t('Szilícium'), 'Si'], ['Foszfor', 'P'], [S.t('Kén'), 'S'], [S.t('Klór'), 'Cl'], [S.t('Kálium'), 'K'], ['Kalcium', 'Ca'], ['Vas', 'Fe'], [S.t('Réz'), 'Cu'], ['Cink', 'Zn'],
-    [S.t('Ezüst'), 'Ag'], [S.t('Ón'), 'Sn'], ['Arany', 'Au'], ['Higany', 'Hg'], [S.t('Ólom'), 'Pb'], [S.t('Urán'), 'U'], ['Neon', 'Ne']];
-  var SI = [['newton (N)', S.t('erő')], ['joule (J)', 'energia, munka'], ['watt (W)', S.t('teljesítmény')], ['pascal (Pa)', S.t('nyomás')], ['volt (V)', S.t('feszültség')],
+    [S.t('Szilícium'), 'Si'], [S.t('Foszfor'), 'P'], [S.t('Kén'), 'S'], [S.t('Klór'), 'Cl'], [S.t('Kálium'), 'K'], [S.t('Kalcium'), 'Ca'], [S.t('Vas'), 'Fe'], [S.t('Réz'), 'Cu'], [S.t('Cink'), 'Zn'],
+    [S.t('Ezüst'), 'Ag'], [S.t('Ón'), 'Sn'], [S.t('Arany'), 'Au'], [S.t('Higany'), 'Hg'], [S.t('Ólom'), 'Pb'], [S.t('Urán'), 'U'], ['Neon', 'Ne']];
+  var SI = [['newton (N)', S.t('erő')], ['joule (J)', S.t('energia, munka')], ['watt (W)', S.t('teljesítmény')], ['pascal (Pa)', S.t('nyomás')], ['volt (V)', S.t('feszültség')],
     ['amper (A)', S.t('áramerősség')], ['ohm (Ω)', S.t('ellenállás')], ['hertz (Hz)', 'frekvencia'], ['kelvin (K)', S.t('hőmérséklet')], ['coulomb (C)', S.t('elektromos töltés')]];
 
   /* ---------------------------------------------------------------- segédek */
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuf(a) { return S.shuffle ? S.shuffle(a.slice()) : a.slice().sort(function () { return Math.random() - 0.5; }); }
-  function yearTxt(y) { y = Math.floor(y); return y < 0 ? 'Kr. e. ' + (-y) : String(y); }
+  function yearTxt(y) { y = Math.floor(y); return y < 0 ? S.t('Kr. e. {y}', { y: -y }) : String(y); }
   function fmtN(n) { var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (n < 0 ? '−' : '') + s; }
 
   function mkOrd(o, q, det) { /* o: helyes sorrendben; véletlen megjelenítési sorrend */
@@ -8490,7 +8493,7 @@ STUDIE.addStubs({
   }
   function makeOrd() {
     var n = 3 + rnd(3), r = Math.random(), x = null; /* 3–5 elem */
-    if (r < 0.5) x = ordTimeline(n);
+    if (r < 0.5 && S.lang === 'hu') x = ordTimeline(n); /* az idővonal eseményei csak magyarul vannak meg */
     if (!x && r < 0.8) x = ordSet(n);
     if (!x) x = ordFrac(Math.min(n, 4));
     return x;
@@ -8588,7 +8591,8 @@ STUDIE.addStubs({
     return dot > 60 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…';
   }
   function makePart(used) {
-    var ids = shuf(Object.keys(S.models || {}));
+    /* más nyelven csak a lefordított modellek (az alkatrésznév a kérdés) */
+    var ids = shuf(Object.keys(S.models || {}).filter(function (k) { return S.isTr(S.models[k]); }));
     for (var t = 0; t < ids.length && t < 8; t++) {
       var m = S.models[ids[t]]; if (!m || !m.parts || m.parts.length < 4 || used[m.id]) continue;
       var vis = visibleParts(m); if (!vis) return null;
@@ -49910,7 +49914,7 @@ STUDIE.addStubs({
     }
     gs.addEventListener('change', function () {
       var g = groups.filter(function (x) { return x.id === gs.value; })[0];
-      if (g) ks.value = g.kind === 'Egyetem' ? 'zh' : g.kind === S.t('Szakmák') ? 'sz' : 'tz';
+      if (g) ks.value = g.kind === 'Egyetem' ? 'zh' : g.kind === 'Szakmák' ? 'sz' : 'tz';
       refresh();
     });
     ks.addEventListener('change', refresh);
@@ -128383,7 +128387,7 @@ STUDIE.addKresz({
     cur = search(q).slice(0, 8);
     pop.innerHTML = cur.length ? cur.map(function (it, i) { return resultRow(it, q, i === hi); }).join('') +
       '<a class="sr" href="#/kereses?q=' + encodeURIComponent(q) + '"><span class="ico">🔎</span><span class="t"><b>' + T('Összes találat') + '</b></span></a>'
-      : '<div class="empty" style="padding:14px">' + T('Nincs találat erre: „{q}”', { q: esc(q) }) + '</div>';
+      : '<div class="empty" style="padding:14px">' + (S.lazyReady === false ? T('Tananyag betöltése…') : T('Nincs találat erre: „{q}”', { q: esc(q) })) + '</div>';
     pop.hidden = false;
   }
   input.addEventListener('input', function () { hi = -1; paintPop(); });

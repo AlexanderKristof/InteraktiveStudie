@@ -29,7 +29,7 @@
         if (!/\s/.test(c) && /^[a-záéíóöőúüű]/.test(c) && (/(an|en|ban|ben|ból|ből|ra|re|va|ve|bb|ként|kor)$/.test(c) || c.length < 5)) continue;
         seen[k] = 1; list.push(c);
       }
-      out.push({ title: sec.title || ('Szakasz ' + (si + 1)), items: list });
+      out.push({ title: sec.title || (S.t('Szakasz ') + (si + 1)), items: list });
     });
     return out;
   }
@@ -86,7 +86,7 @@
       '<a class="card learn-tile" href="#/felkeszito"><span class="ico">📅</span><b>' + S.t('Vizsgafelkészítő') + '</b><small>' + S.t('Napokra bontott terv, felkészültségi mérő és próbavizsga a dolgozatod napjáig.') + '</small></a>' +
       '</div>' +
       '<section class="card pad" style="margin-top:18px"><h2 style="margin-top:0">' + S.t('🔬 Mi működik a tanulásban? – röviden') + '</h2>' + S.md(S.t(
-        '1. **Aktív felidézés (önteszt).** Ha előhívod az információt (kvíz, „írd le fejből”), sokkal jobban megmarad, mint újraolvasáskor. Már az erőfeszítés is erősíti az emléket.\n' +
+        S.t('1. **Aktív felidézés (önteszt).** Ha előhívod az információt (kvíz, „írd le fejből”), sokkal jobban megmarad, mint újraolvasáskor. Már az erőfeszítés is erősíti az emléket.\n') +
         S.t('2. **Elosztott ismétlés.** Ugyanannyi idő többször, kisebb adagokban (pl. ma, holnap, 3 nap múlva, egy hét múlva) jobban rögzül, mint egyetlen hosszú „bemagolás”.\n') +
         S.t('3. **Keverés.** Ha különböző típusú feladatokat keverve gyakorolsz, az agy megtanulja eldönteni, **melyik** módszer kell – ez a dolgozatban számít.\n') +
         S.t('4. **Magyarázd el egyszerűen (Feynman-módszer).** Ha el tudod magyarázni egy kisebb testvérnek, érted. Ahol elakadsz, ott van a hiány.\n') +
@@ -128,7 +128,7 @@
       var pct = Math.round(hit / all.length * 100);
       var best = S.store.get('felidezes.best', {}); if (!best[L.key] || pct > best[L.key]) { best[L.key] = pct; S.store.set('felidezes.best', best); }
       if (S.logActivity) S.logActivity('recall', L.key);
-      box.querySelector('#fl-res').innerHTML = '<div class="fl-score"><b>' + pct + '%</b><span>' + hit + ' / ' + all.length + S.t(' kulcsfogalom szerepelt a szövegedben') + (best[L.key] > pct ? ' (rekordod: ' + best[L.key] + '%)' : '') + '</span></div>' +
+      box.querySelector('#fl-res').innerHTML = '<div class="fl-score"><b>' + pct + '%</b><span>' + hit + ' / ' + all.length + S.t(' kulcsfogalom szerepelt a szövegedben') + (best[L.key] > pct ? S.t(' (rekordod: ') + best[L.key] + '%)' : '') + '</span></div>' +
         '<p class="muted">' + (pct >= 80 ? S.t('🏆 Nagyon jó! Holnap vagy pár nap múlva próbáld újra – az elosztott ismétlés rögzíti igazán.') : pct >= 50 ? S.t('👍 Jó alap. Nézd át a pirosakat a leckében, aztán holnap írd le újra.') : S.t('💪 Semmi gond – pont ezért érdemes csinálni! Olvasd át a leckét, és pár óra múlva próbáld újra.')) +
         S.t(' A gép csak a szavakat keresi; hogy jól magyaráztad-e el, azt te döntöd el.</p>') + html +
         '<p><a class="btn" href="#/lecke/' + L.key + '">' + S.t('📘 Vissza a leckéhez') + '</a> <a class="btn" href="#/tanulas/terkep?l=' + L.key + '">' + S.t('🗺️ Gondolattérkép') + '</a></p>';
@@ -284,7 +284,7 @@
     var cid = params && params.k || (S.courses[0] && S.courses[0].id);
     var c = S.courseById && S.courseById(cid);
     main.innerHTML = crumbs(S.t('Fogalomkitaláló')) + '<h1>' + S.t('🔤 Fogalomkitaláló') + '</h1><p class="lead">' + S.t('Elolvasod a meghatározást, és beírod, melyik fogalomról van szó. Ha elakadsz, kérj segítséget (az első betű, aztán a betűk száma).') + '</p>' +
-      '<label class="pw-f" style="max-width:520px"><span>Kurzus</span><select id="fg-k">' + S.courses.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cid ? ' selected' : '') + '>' + esc(x.icon + ' ' + x.title) + '</option>'; }).join('') + '</select></label><div id="fg-box"></div>';
+      S.t('<label class="pw-f" style="max-width:520px"><span>Kurzus</span><select id="fg-k">') + S.courses.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cid ? ' selected' : '') + '>' + esc(x.icon + ' ' + x.title) + '</option>'; }).join('') + '</select></label><div id="fg-box"></div>';
     main.querySelector('#fg-k').addEventListener('change', function (e) { location.hash = '#/tanulas/fogalom?k=' + e.target.value; });
     S.searchableSelect(main.querySelector('#fg-k'), S.t('🔎 Keresd a kurzust (pl. IFRS, gépi tanulás, anatómia)…'));
     if (!c) return true;
@@ -298,13 +298,13 @@
     function show() {
       if (i >= deck.length) { box.innerHTML = S.t('<div class="card pad"><h2>Kész! ') + score + ' / ' + deck.length + '</h2><p><button class="btn primary" id="fg-re">' + S.t('🔁 Újrakezdés') + '</button></p></div>'; box.querySelector('#fg-re').addEventListener('click', function () { deck = S.shuffle(c.terms.slice()); i = 0; score = 0; show(); }); return; }
       var t = deck[i], hint = 0;
-      box.innerHTML = '<div class="card pad" style="margin-top:12px"><div class="row" style="justify-content:space-between"><small class="muted">' + (i + 1) + ' / ' + deck.length + ' · ' + esc(t.topic || '') + '</small><small>Pont: <b>' + score + '</b></small></div>' +
+      box.innerHTML = '<div class="card pad" style="margin-top:12px"><div class="row" style="justify-content:space-between"><small class="muted">' + (i + 1) + ' / ' + deck.length + ' · ' + esc(t.topic || '') + S.t('</small><small>Pont: <b>') + score + '</b></small></div>' +
         '<p class="fg-clue">' + S.inline(clue(t)) + '</p><p class="muted" id="fg-hint"></p>' +
         '<div class="row" style="gap:8px;flex-wrap:wrap"><input id="fg-in" type="text" autocomplete="off" style="flex:1;min-width:200px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit" placeholder="' + S.esc(S.t('Melyik fogalom?')) + '">' +
-        '<button type="button" class="btn primary" id="fg-ok">' + S.t('Ellenőrzés') + '</button><button type="button" class="btn" id="fg-h">' + S.t('💡 Segítség') + '</button><button type="button" class="btn" id="fg-skip">Nem tudom</button></div><div id="fg-res"></div></div>';
+        '<button type="button" class="btn primary" id="fg-ok">' + S.t('Ellenőrzés') + '</button><button type="button" class="btn" id="fg-h">' + S.t('💡 Segítség') + S.t('</button><button type="button" class="btn" id="fg-skip">Nem tudom</button></div><div id="fg-res"></div></div>');
       var inp = box.querySelector('#fg-in'); inp.focus();
       function reveal(ok) {
-        box.querySelector('#fg-res').innerHTML = '<p class="' + (ok ? 'fl-ok' : 'fl-miss') + ' fg-res">' + (ok ? '✓ Igen: ' : S.t('A megoldás: ')) + '<b>' + esc(t.term) + '</b>' + (t.en ? ' · 🇬🇧 ' + esc(t.en) : '') +
+        box.querySelector('#fg-res').innerHTML = '<p class="' + (ok ? 'fl-ok' : 'fl-miss') + ' fg-res">' + (ok ? S.t('✓ Igen: ') : S.t('A megoldás: ')) + '<b>' + esc(t.term) + '</b>' + (t.en ? ' · 🇬🇧 ' + esc(t.en) : '') +
           ' <a href="#/egyetem/' + c.id + '/fogalom/' + t.id + '">' + S.t('részletek') + '</a></p><button type="button" class="btn primary" id="fg-next">' + S.t('Tovább →') + '</button>';
         box.querySelector('#fg-next').addEventListener('click', function () { i++; show(); });
         box.querySelector('#fg-next').focus();
@@ -320,7 +320,7 @@
       box.querySelector('#fg-h').addEventListener('click', function () {
         hint++;
         var tt = t.term.replace(/\(.*?\)/g, '').trim();
-        box.querySelector('#fg-hint').textContent = hint === 1 ? S.t('Kezdőbetű: „') + tt.charAt(0) + '…”' : 'Minta: ' + tt.split('').map(function (ch, k) { return k === 0 || ch === ' ' || ch === '-' ? ch : '_'; }).join(' ');
+        box.querySelector('#fg-hint').textContent = hint === 1 ? S.t('Kezdőbetű: „') + tt.charAt(0) + '…”' : S.t('Minta: ') + tt.split('').map(function (ch, k) { return k === 0 || ch === ' ' || ch === '-' ? ch : '_'; }).join(' ');
       });
       box.querySelector('#fg-skip').addEventListener('click', function () { reveal(false); });
     }

@@ -42,6 +42,9 @@
     try { if (S.attachTroubles) S.attachTroubles(); if (S.attachKapcsolas) S.attachKapcsolas(); } catch (e) { setTimeout(function () { throw e; }); }
     var w = waiting; waiting = [];
     w.forEach(function (cb) { try { cb(); } catch (e) { setTimeout(function () { throw e; }); } });
+    /* ha a fejléc keresője közben nyitva van, a teljes tananyaggal újrarajzoljuk a találatokat */
+    var sp = document.getElementById('search-pop'), si = document.getElementById('search');
+    if (sp && si && document.activeElement === si && si.value.trim()) si.dispatchEvent(new Event('input'));
     warmOffline();
   }
   /* A kezdőlapon elérhető gombok, amelyek a teljes tananyagot igénylik, a betöltés végéig várnak. */

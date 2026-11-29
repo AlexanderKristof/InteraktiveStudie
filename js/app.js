@@ -669,7 +669,7 @@
     cur = search(q).slice(0, 8);
     pop.innerHTML = cur.length ? cur.map(function (it, i) { return resultRow(it, q, i === hi); }).join('') +
       '<a class="sr" href="#/kereses?q=' + encodeURIComponent(q) + '"><span class="ico">🔎</span><span class="t"><b>' + T('Összes találat') + '</b></span></a>'
-      : '<div class="empty" style="padding:14px">' + T('Nincs találat erre: „{q}”', { q: esc(q) }) + '</div>';
+      : '<div class="empty" style="padding:14px">' + (S.lazyReady === false ? T('Tananyag betöltése…') : T('Nincs találat erre: „{q}”', { q: esc(q) })) + '</div>';
     pop.hidden = false;
   }
   input.addEventListener('input', function () { hi = -1; paintPop(); });

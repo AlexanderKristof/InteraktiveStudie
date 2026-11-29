@@ -62,7 +62,7 @@
     /* épületek, sport, kultúra */
     { q: S.t('Hány méter magas a dubaji Burdzs Kalifa, a világ legmagasabb épülete?'), a: 828, u: 'm', i: S.t('A Burdzs Kalifa 828 m magas (2010-ben adták át).') },
     { q: S.t('Hány méter magas a budapesti Országház (a kupola csúcsáig)?'), a: 96, u: 'm', i: S.t('96 m – ugyanolyan magas, mint a Szent István-bazilika; a szám a honfoglalás 896-os ezredévére utal.') },
-    { q: S.t('Hány méter hosszú a maratoni futás távja?'), a: 42195, u: 'm', i: '42,195 km = 42 195 m.' },
+    { q: S.t('Hány méter hosszú a maratoni futás távja?'), a: 42195, u: 'm', i: S.t('42,195 km = 42 195 m.') },
     { q: S.t('Hány játékos van egy labdarúgócsapatból egyszerre a pályán (kapussal)?'), a: 11, u: S.t('fő'), i: S.t('Tizenegy, közülük egy a kapus.') },
     { q: S.t('Hány mező van egy sakktáblán?'), a: 64, u: 'db', i: S.t('8 × 8 = 64 mező.') },
     { q: S.t('Hány billentyűje van egy szabványos zongorának?'), a: 88, u: 'db', i: S.t('88 billentyű: 52 fehér és 36 fekete.') },
@@ -80,14 +80,14 @@
     { q: S.t('Hány Celsius-fok az abszolút nulla fok (egészre kerekítve)?'), a: -273, u: '°C', i: S.t('0 K = −273,15 °C, kerekítve −273 °C.') },
     { q: S.t('Hány méter per másodperc a hang sebessége 20 °C-os levegőben (kb.)?'), a: 343, u: 'm/s', i: S.t('Kb. 343 m/s – ezért kb. 3 másodperc alatt tesz meg 1 km-t.') },
     { q: S.t('Hány kilogramm 1 köbméter tiszta víz (4 °C-on, kb.)?'), a: 1000, u: 'kg', i: S.t('Kb. 1000 kg, mert a víz sűrűsége kb. 1000 kg/m³.') },
-    { q: S.t('Hány köbcentiméter egy liter?'), a: 1000, u: 'cm³', i: '1 l = 1 dm³ = 1000 cm³.' },
+    { q: S.t('Hány köbcentiméter egy liter?'), a: 1000, u: 'cm³', i: S.t('1 l = 1 dm³ = 1000 cm³.') },
     { q: S.t('Hány másodpercből áll egy nap?'), a: 86400, u: 's', i: S.t('24 × 60 × 60 = 86 400 másodperc.') },
     { q: S.t('Hány órából áll egy nem szökőév?'), a: 8760, u: S.t('óra'), i: S.t('365 × 24 = 8760 óra.') },
     { q: S.t('Mennyi 2 a tizedik hatványon (2¹⁰)?'), a: 1024, u: '', i: S.t('2¹⁰ = 1024 – ezért volt régen 1 kilobájt 1024 bájt.') },
     { q: S.t('Hány prímszám van 1 és 100 között?'), a: 25, u: 'db', i: S.t('25 prímszám: 2, 3, 5, 7, 11, … 89, 97.') },
     { q: S.t('Hány fok egy háromszög belső szögeinek összege (síkban)?'), a: 180, u: '°', i: S.t('Bármely síkháromszög belső szögeinek összege 180°.') },
     { q: S.t('Mennyi 25 négyzete (25²)?'), a: 625, u: '', i: '25 × 25 = 625.' },
-    { q: S.t('Hány perc van egy hétben?'), a: 10080, u: 'perc', i: '7 × 24 × 60 = 10 080 perc.' },
+    { q: S.t('Hány perc van egy hétben?'), a: 10080, u: 'perc', i: S.t('7 × 24 × 60 = 10 080 perc.') },
     /* történelem – évszámok */
     { q: S.t('Melyik évben volt a mohácsi csata?'), a: 1526, ev: 1, i: S.t('1526. augusztus 29-én.') },
     { q: S.t('Melyik évben volt a tatárjárás idején a muhi csata?'), a: 1241, ev: 1, i: S.t('1241 áprilisában, a Sajó mellett.') },
@@ -122,28 +122,28 @@
 
   /* ---------------------------------------------------------------- sorba rendezés – válogatott sorok (helyes sorrendben) */
   var ORD_SETS = [
-    { q: S.t('Rendezd a bolygókat a Naptól mért távolságuk szerint – a legközelebbitől!'), o: [S.t('Merkúr'), S.t('Vénusz'), S.t('Föld'), 'Mars', 'Jupiter', 'Szaturnusz', S.t('Uránusz'), 'Neptunusz'] },
-    { q: S.t('Rendezd a bolygókat méret (átmérő) szerint – a legnagyobbtól!'), o: ['Jupiter', 'Szaturnusz', S.t('Uránusz'), 'Neptunusz', S.t('Föld'), S.t('Vénusz'), 'Mars', S.t('Merkúr')] },
-    { q: S.t('Rendezd a kontinenseket terület szerint – a legnagyobbtól!'), o: [S.t('Ázsia'), 'Afrika', S.t('Észak-Amerika'), S.t('Dél-Amerika'), 'Antarktisz', S.t('Európa'), S.t('Ausztrália')] },
+    { q: S.t('Rendezd a bolygókat a Naptól mért távolságuk szerint – a legközelebbitől!'), o: [S.t('Merkúr'), S.t('Vénusz'), S.t('Föld'), 'Mars', 'Jupiter', S.t('Szaturnusz'), S.t('Uránusz'), S.t('Neptunusz')] },
+    { q: S.t('Rendezd a bolygókat méret (átmérő) szerint – a legnagyobbtól!'), o: ['Jupiter', S.t('Szaturnusz'), S.t('Uránusz'), S.t('Neptunusz'), S.t('Föld'), S.t('Vénusz'), 'Mars', S.t('Merkúr')] },
+    { q: S.t('Rendezd a kontinenseket terület szerint – a legnagyobbtól!'), o: [S.t('Ázsia'), S.t('Afrika'), S.t('Észak-Amerika'), S.t('Dél-Amerika'), S.t('Antarktisz'), S.t('Európa'), S.t('Ausztrália')] },
     { q: S.t('Rendezd az óceánokat terület szerint – a legnagyobbtól!'), o: [S.t('Csendes-óceán'), S.t('Atlanti-óceán'), S.t('Indiai-óceán'), S.t('Déli-óceán'), S.t('Északi-sarki-óceán')] },
     { q: S.t('Rendezd a hosszúság-mértékegységeket – a legkisebbtől!'), o: [S.t('milliméter'), S.t('centiméter'), S.t('deciméter'), S.t('méter'), S.t('kilométer')] },
     { q: S.t('Rendezd a mértékegység-előtagokat nagyság szerint – a legkisebbtől!'), o: ['mikro (µ)', 'milli (m)', 'kilo (k)', 'mega (M)', 'giga (G)'] },
-    { q: S.t('Rendezd a hegyeket magasság szerint – a legmagasabbtól!'), o: ['Mount Everest', S.t('Kilimandzsáró'), 'Elbrusz', S.t('Kékes')] },
-    { q: S.t('Rendezd az épületeket magasság szerint – a legmagasabbtól!'), o: ['Burdzs Kalifa', 'Eiffel-torony', S.t('Országház (Budapest)')] },
+    { q: S.t('Rendezd a hegyeket magasság szerint – a legmagasabbtól!'), o: ['Mount Everest', S.t('Kilimandzsáró'), S.t('Elbrusz'), S.t('Kékes')] },
+    { q: S.t('Rendezd az épületeket magasság szerint – a legmagasabbtól!'), o: [S.t('Burdzs Kalifa'), 'Eiffel-torony', S.t('Országház (Budapest)')] },
     { q: S.t('Rendezd a földtörténeti időket – a legrégebbitől!'), o: [S.t('Ősidő (prekambrium)'), S.t('Óidő (paleozoikum)'), S.t('Középidő (mezozoikum)'), S.t('Újidő (kainozoikum)')] }
   ];
 
   /* ---------------------------------------------------------------- párosítás – saját sorok */
   var ELEM = [[S.t('Hidrogén'), 'H'], [S.t('Hélium'), 'He'], [S.t('Szén'), 'C'], [S.t('Nitrogén'), 'N'], [S.t('Oxigén'), 'O'], [S.t('Nátrium'), 'Na'], [S.t('Magnézium'), 'Mg'], [S.t('Alumínium'), 'Al'],
-    [S.t('Szilícium'), 'Si'], ['Foszfor', 'P'], [S.t('Kén'), 'S'], [S.t('Klór'), 'Cl'], [S.t('Kálium'), 'K'], ['Kalcium', 'Ca'], ['Vas', 'Fe'], [S.t('Réz'), 'Cu'], ['Cink', 'Zn'],
-    [S.t('Ezüst'), 'Ag'], [S.t('Ón'), 'Sn'], ['Arany', 'Au'], ['Higany', 'Hg'], [S.t('Ólom'), 'Pb'], [S.t('Urán'), 'U'], ['Neon', 'Ne']];
-  var SI = [['newton (N)', S.t('erő')], ['joule (J)', 'energia, munka'], ['watt (W)', S.t('teljesítmény')], ['pascal (Pa)', S.t('nyomás')], ['volt (V)', S.t('feszültség')],
+    [S.t('Szilícium'), 'Si'], [S.t('Foszfor'), 'P'], [S.t('Kén'), 'S'], [S.t('Klór'), 'Cl'], [S.t('Kálium'), 'K'], [S.t('Kalcium'), 'Ca'], [S.t('Vas'), 'Fe'], [S.t('Réz'), 'Cu'], [S.t('Cink'), 'Zn'],
+    [S.t('Ezüst'), 'Ag'], [S.t('Ón'), 'Sn'], [S.t('Arany'), 'Au'], [S.t('Higany'), 'Hg'], [S.t('Ólom'), 'Pb'], [S.t('Urán'), 'U'], ['Neon', 'Ne']];
+  var SI = [['newton (N)', S.t('erő')], ['joule (J)', S.t('energia, munka')], ['watt (W)', S.t('teljesítmény')], ['pascal (Pa)', S.t('nyomás')], ['volt (V)', S.t('feszültség')],
     ['amper (A)', S.t('áramerősség')], ['ohm (Ω)', S.t('ellenállás')], ['hertz (Hz)', 'frekvencia'], ['kelvin (K)', S.t('hőmérséklet')], ['coulomb (C)', S.t('elektromos töltés')]];
 
   /* ---------------------------------------------------------------- segédek */
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuf(a) { return S.shuffle ? S.shuffle(a.slice()) : a.slice().sort(function () { return Math.random() - 0.5; }); }
-  function yearTxt(y) { y = Math.floor(y); return y < 0 ? 'Kr. e. ' + (-y) : String(y); }
+  function yearTxt(y) { y = Math.floor(y); return y < 0 ? S.t('Kr. e. {y}', { y: -y }) : String(y); }
   function fmtN(n) { var s = String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); return (n < 0 ? '−' : '') + s; }
 
   function mkOrd(o, q, det) { /* o: helyes sorrendben; véletlen megjelenítési sorrend */
