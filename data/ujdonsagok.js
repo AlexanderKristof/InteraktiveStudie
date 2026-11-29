@@ -3,6 +3,13 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-30-szoba-eredmeny', date: '2026-11-30', title: '⚔️ Párbajszoba: a kör eredménye jól látható helyen, több idő az eredményre',
+    plus: [['+2 mp', 'eredményidő minden kör után (3 → 5 mp)'], ['0', 'görgetés a kapott pontokhoz']],
+    items: [
+      ['🏅 Minden kör után a kérdés alatt nagyban: eltaláltad-e és hány pontot kaptál, mellette minden ellenfél ✅/❌ jellel és pontszámmal', '#/szoba'],
+      ['⏱️ Az eredmény 5 másodpercig látszik a következő kérdés előtt (eddig 3)', '#/szoba']
+    ] });
+
   N({ id: '2026-11-30-menu', date: '2026-11-30', title: '☰ Új felső menü: minden fül látszik, és egy kattintással minden oldal elérhető',
     plus: [['11 / 11', 'menüfül látszik laptopon és nagy képernyőn'], ['+61', 'oldal a ☰ Menü lapon'], ['8', 'témacsoport címmel']],
     items: [

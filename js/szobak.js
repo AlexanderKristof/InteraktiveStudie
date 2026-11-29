@@ -26,7 +26,7 @@
   var SB_KEY = 'sb_publishable_HJ2RCgin6oJ3UaISCRIYNA_Loc9Tlss'; /* nyilvános (publishable) kulcs – a jogosultságot az RLS adja */
   var LIB = 'js/vendor/supabase.js', HOME = 'https://mitudi.hu/';
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; /* nincs 0/O és 1/I */
-  var REVEAL = 3000, LEAD = 3000, MAXP = 50, POLL = 3000, EXPIRE = 24 * 3600 * 1000;
+  var REVEAL = 5000, LEAD = 3000, MAXP = 50, POLL = 3000, EXPIRE = 24 * 3600 * 1000;
   var OFFLINE = S.t('Az online szobákhoz internet kell – nyisd meg a https://mitudi.hu oldalon.');
   var sb = null, libState = 0, libWait = [], uid = null, cleanup = null;
   var skew = +S.store.get('szoba.skew', 0) || 0;
@@ -923,6 +923,20 @@
       if (y === 'part') return '<i class="szbd-dot ' + colorOf(r.p) + '"></i>' + S.rajzkereso.ans(x, g);
       return '';
     }
+    /* a kör eredménye jól láthatóan, a kérdés alatt: a saját pontod nagyban + mindenki egy sorban (✅ / 🟡 / ❌, pont) */
+    function roundBanner(x) {
+      var sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id];
+      function st(s) { return s && s.g && s.g.ok ? 'ok' : s && s.p > 0 ? 'part' : 'bad'; }
+      var cls = my ? st(my) : 'bad', ico = { ok: '✅', part: '🟡', bad: '❌' };
+      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + ico[cls] + '</span><span class="szb-rb-txt">' +
+        (cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine || !myV ? S.t('Nem érkezett válaszod.') : S.t('Nem talált.')) +
+        '</span><b class="szb-rb-pt">+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont') + '</b>' + (my && my.best ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + '</div>';
+      var others = TL.elig.filter(function (p) { return p !== mine; }).map(function (p) {
+        var s2 = TL.valid[p.id] && sc[p.id], c = s2 ? st(s2) : 'bad';
+        return '<span class="szb-rb-p ' + c + '">' + ico[c] + ' ' + esc(p.nick) + ' <b>+' + fmtPts(s2 ? s2.p : 0) + '</b></span>';
+      });
+      return '<div class="szb-rb" role="status">' + big + (others.length ? '<div class="szb-rb-others">' + others.join('') + '</div>' : '') + '</div>';
+    }
     function revealHtml(x, v, mySub) {
       var y = qy(x), sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id], fb = '';
       var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? S.t(' ⭐ a kör legjobbja') : '') : '';
@@ -974,13 +988,15 @@
       var tag = D && D.TYPES[y] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[y].ico + ' ' + esc(D.TYPES[y].t) + '</span>' : '';
       box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
         '<div class="szb-qhead"><b>' + (v.qi + 1) + ' / ' + n + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
-        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p><p class="szb-q">' + S.inline(x.q) + '</p>' +
+        '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p><p class="szb-q">' + S.inline(x.q) + '</p>' + (rev ? roundBanner(x) : '') +
         '<div id="szbd-body">' + bodyHtml(x, chosen, locked, rev) + '</div>' +
         (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[y] || HINT.mc) + '</small></p>') +
         '<div aria-live="polite">' + fb + '</div></div>' + side() + '</div>';
       paintLive();
       if (y === 'map') mountMap(x, chosen, rev);
       if (y === 'part') mountPart(x, chosen, rev);
+      /* eredménynél a kártya teteje (kérdés + eredménysáv) legyen látható – ne kelljen görgetni */
+      if (rev) { var mc = box.querySelector('.szb-main'); if (mc && mc.getBoundingClientRect().top < 0 && mc.scrollIntoView) mc.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       if (locked) return;
       bindBody(x); setFinal();
       box.querySelector('#szb-final').addEventListener('click', submit);

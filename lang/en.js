@@ -13396,6 +13396,10 @@ STUDIE.addLang('en', {
   "💼 Pálya, szakma, felnőtt élet": "💼 Careers, trades, adult life",
   "🎓 Egyetem": "🎓 University",
   "⚙️ Saját és egyéb": "⚙️ My stuff and more",
-  "📂 További oldalak": "📂 More pages"
+  "📂 További oldalak": "📂 More pages",
+  "Eltaláltad!": "You got it!",
+  "Részben jó!": "Partly right!",
+  "Nem érkezett válaszod.": "No answer from you.",
+  "Nem talált.": "Missed."
 });
 /* ==== /2. lépés ==== */

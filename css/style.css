@@ -5131,3 +5131,19 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .szt-ts { grid-template-columns: 1fr; padding-left: 18px; }
   .szt-tree { max-height: 280px; }
 }
+
+/* ==== Párbajszoba: kör-eredmény sáv a kérdés alatt (szb-rb-) ==== */
+.szb-rb { margin: 8px 0 12px; display: grid; gap: 8px; }
+.szb-rb-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 16px; border-radius: 12px; font-size: 1.15rem; font-weight: 700; }
+.szb-rb-me.ok { background: var(--ok-soft); color: var(--ok); }
+.szb-rb-me.part { background: var(--accent-soft); color: var(--accent); }
+.szb-rb-me.bad { background: var(--bad-soft); color: var(--bad); }
+.szb-rb-ico { font-size: 1.5rem; line-height: 1; }
+.szb-rb-pt { margin-left: auto; font-size: 1.5rem; }
+.szb-rb-best { font-size: .9rem; font-weight: 600; flex-basis: 100%; }
+.szb-rb-others { display: flex; flex-wrap: wrap; gap: 6px; }
+.szb-rb-p { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); font-size: .95rem; }
+.szb-rb-p.ok { border-color: var(--ok); } .szb-rb-p.bad { opacity: .85; } .szb-rb-p.part { border-color: var(--accent); }
+@media (max-width: 640px) { .szb-rb-me { font-size: 1.02rem; padding: 10px 12px; } .szb-rb-pt { font-size: 1.25rem; } }
+.szb-main { scroll-margin-top: 130px; }
+@media (max-width: 640px) { .szb-main { scroll-margin-top: 96px; } }

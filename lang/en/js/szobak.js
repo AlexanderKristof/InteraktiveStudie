@@ -193,5 +193,9 @@ STUDIE.addLang('en', {
 "⏳ Vissza a lobbiba…": "⏳ Back to the lobby…",
 "Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.": "As soon as someone locks in, the others have at most <b>{n} s</b> left.",
 "Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.": "Tap the drawing you think shows the named part (↻ rotates, 🔍 enlarges), then confirm.",
-"melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0"
+"melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0",
+"Eltaláltad!": "You got it!",
+"Részben jó!": "Partly right!",
+"Nem érkezett válaszod.": "No answer from you.",
+"Nem talált.": "Missed."
 });
