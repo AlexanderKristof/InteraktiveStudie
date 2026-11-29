@@ -313,17 +313,17 @@
     analizis: 'termtud', 'linearis-algebra': 'termtud', valszam: 'termtud', 'fizika-bsc': 'termtud', 'kemia-bsc': 'termtud', 'szerves-kemia': 'termtud',
     anatomia: 'elet', kozgazdasagtan: 'gazd' };
   S.pageUniList = function (main) {
-    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>Egyetem</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Egyetem') + '</span></nav>' +
       '<h1>' + S.t('Egyetemi szakszótár és vizuális jegyzet') + '</h1><p class="lead">' + S.t('Szakszavak érthetően, ábrákkal és angol megfelelővel. Kattintható képletek, fogalomtérkép, ami megmutatja, mi mivel függ össze, és tanulókártyák a vizsgára készüléshez.') + '</p>' +
       ['bsc', 'msc'].map(function (deg) {
         var all = S.courses.filter(function (c) { return (c.degree || 'bsc') === deg; });
         if (!all.length) return '';
-        return '<h2 class="deg-title">' + (deg === 'msc' ? '🎓 MSc – mesterképzés <small class="muted">' + S.t('a BSc-re épülő, haladó kurzusok') + '</small>' : '📘 BSc – alapképzés') + '</h2>' +
+        return '<h2 class="deg-title">' + (deg === 'msc' ? S.t('🎓 MSc – mesterképzés') + ' <small class="muted">' + S.t('a BSc-re épülő, haladó kurzusok') + '</small>' : S.t('📘 BSc – alapképzés')) + '</h2>' +
           FIELDS.map(function (f) {
             var list = all.filter(function (c) { return (c.field || FIELD_OF[c.id] || 'egyeb') === f[0]; });
-            return list.length ? '<div class="section-title"><h3>' + f[1] + '</h3><span class="muted">' + list.length + ' kurzus</span></div><div class="grid">' + list.map(function (c) {
+            return list.length ? '<div class="section-title"><h3>' + S.t(f[1]) + '</h3><span class="muted">' + S.t('{n} kurzus', { n: list.length }) + '</span></div><div class="grid">' + list.map(function (c) {
               return '<a class="card tile" style="--tile:' + c.color + '" href="#/egyetem/' + c.id + '"><span class="ico">' + c.icon + '</span><h3>' + esc(c.title) + (deg === 'msc' ? ' <span class="badge msc">MSc</span>' : '') + '</h3><p>' + esc(c.description) + '</p>' +
-                '<span class="meta">' + esc(c.level || '') + ' · ' + c.terms.length + ' szakszó · ' + (c.formulas || []).length + ' képlet</span></a>';
+                '<span class="meta">' + esc(c.level || '') + ' · ' + S.t('{n} szakszó', { n: c.terms.length }) + ' · ' + S.t('{n} képlet', { n: (c.formulas || []).length }) + '</span></a>';
             }).join('') + '</div>' : '';
           }).join('');
       }).join('');

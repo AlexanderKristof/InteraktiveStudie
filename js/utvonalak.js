@@ -41,7 +41,7 @@
   function card(p) {
     var x = stats(p);
     return '<a class="card tile" style="--tile:' + p.color + '" href="#/utvonal/' + p.id + '"><span class="ico">' + p.icon + '</span><h3>' + esc(p.title) + '</h3>' +
-      '<p>' + esc(p.description) + '</p><span class="meta">' + esc(p.level || '') + ' · ' + x.steps.length + ' lépés · ' + x.done + ' kész</span><span class="bar"><i style="width:' + x.pct + '%"></i></span></a>';
+      '<p>' + esc(p.description) + '</p><span class="meta">' + esc(p.level || '') + ' · ' + S.t('{n} lépés', { n: x.steps.length }) + ' · ' + S.t('{n} kész', { n: x.done }) + '</span><span class="bar"><i style="width:' + x.pct + '%"></i></span></a>';
   }
   S.pathCards = function (n) { return S.paths.slice(0, n || S.paths.length).map(card).join(''); };
 

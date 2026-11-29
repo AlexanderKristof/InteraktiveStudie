@@ -83,7 +83,7 @@
     var laneH = STRIP + R * ROWH + 6;
 
     host.innerHTML = '<div class="iv-tl' + (compact ? ' iv-compact' : '') + '">' +
-      '<div class="iv-tools"><div class="iv-erabtns" role="group" aria-label="Korszakok"><button type="button" class="chip" data-era="">🔭 Mind</button>' +
+      '<div class="iv-tools"><div class="iv-erabtns" role="group" aria-label="Korszakok"><button type="button" class="chip" data-era="">' + S.t('🔭 Mind') + '</button>' +
       eras.map(function (k) { return '<button type="button" class="chip" data-era="' + k.id + '" style="--ec:' + k.c + '"><span class="iv-dot"></span>' + esc(k.t) + '</button>'; }).join('') + '</div>' +
       S.t('<div class="iv-zoom"><button type="button" class="btn sm" data-z="0.6" aria-label="Kicsinyítés">−</button><button type="button" class="btn sm" data-z="1.6" aria-label="Nagyítás">+</button><button type="button" class="btn sm" data-z="fit" title="Az egész idővonal">⤢</button></div></div>') +
       S.t('<div class="iv-lanesel" role="group" aria-label="Sávok">') + lanes.map(function (l) {

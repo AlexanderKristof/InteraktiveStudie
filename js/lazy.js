@@ -175,9 +175,11 @@
     insert(it.src, function () { inflight--; done(it); pump(); });
   }
   /* háttérbetöltés dokumentumsorrendben, legfeljebb MAX függő kéréssel */
+  var pending = 0; /* függő tervek: amíg egy mélylink fájljai úton vannak, a háttérsor nem kap új kérést (sávszélesség) */
   function pump() {
     if (state !== 1) return;
     if (inline) return;
+    if (pending && loaded < total) return;
     while (inflight < MAX && next < list.length) run(list[next++]);
     if (loaded === total) finish();
   }
@@ -230,13 +232,14 @@
     var left = plan.filter(function (it) { return it.st !== 2; });
     if (!left.length) { cb(); return; }
     var n = left.length;
-    left.forEach(function (it) { it.cbs.push(function () { if (--n === 0) cb(); }); });
+    pending++;
+    left.forEach(function (it) { it.cbs.push(function () { if (--n === 0) { pending--; cb(); if (state === 1) pump(); } }); });
     plan.forEach(function (it) {
       if (it.st) return;
       if (it.ord > next) startTrack(); /* soron kívül fut le */
       run(it);
     });
-    /* utána indul (vagy folytatódik) a háttérbetöltés */
+    /* utána indul (vagy folytatódik) a háttérbetöltés – a terv fájljai után */
     if (!state) start(); else pump();
   }
   S.lazyRoute = function (seg, cb) {
@@ -245,13 +248,15 @@
     if (!plan) { goal = null; painted = -1; S.need(cb); return false; }
     if (plan.every(function (it) { return it.st === 2; })) { start(); return true; }
     goal = plan; painted = -1;
+    var sync = true, now = false;
     needPlan(plan, function () {
       goal = null;
-      /* a hibakereső fák és a kapcsolatok a már betöltött leckékre (a végén még egyszer, mindenre) */
-      if (S.lazyPlans) attach();
-      cb();
+      /* a hibakereső fák a már betöltött leckékre (a végén még egyszer, mindenre) */
+      attach();
+      if (sync) now = true; else cb();
     });
-    return false;
+    sync = false;
+    return now; /* az egyfájlos változatban a terv azonnal lefut: rögtön rajzolható */
   };
 
   /* 📴 Offline: a service worker (sw.js) telepítéskor csak a kis „magot” tölti le; a teljes betöltés után itt

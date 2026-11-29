@@ -791,7 +791,6 @@ STUDIE.addLang('en', {
 "kék": "blue",
 "Helyes!": "Correct!",
 "Róma": "Rome",
-"lépés ·": "moves ·",
 "alkatrész)": "components)",
 "Soros és párhuzamos kapcsolás": "Series and parallel circuits",
 "között.": "between them.",

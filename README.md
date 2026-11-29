@@ -137,6 +137,20 @@ Minden tartalom egy-egy egyszerű JavaScript fájl, nincs szükség fordításra
   szerint töltődnek be (`js/lazy.js`); a kezdőlapon kívüli oldalak megvárják őket. Sima `<script src>` csak a kezdőlaphoz
   szükséges kis „mag” fájl legyen. A kezdőlap csempéit addig a generált `data/kezdolap.js` gyorsindító index adja
   (`node tools/kezdolap.js`; a `tools/check.js` és a `tools/build-single.js` magától frissíti – kézzel ne szerkeszd).
+  ⚡ **Mélylinkek:** ugyanez az index útvonalanként megadja, mely lusta fájlok kellenek egy oldalhoz (lecke → a tantárgy fájlja,
+  kérdésbankja, egyetemi rétege és a leckék widgetjeinek moduljai; `#/felfedezo/x` → a modell; `#/fuzetek/x` → a füzet + a
+  motor; `#/labor` és a többi oldal-modul → a modul és amit feltétel nélkül használ). Ezek töltődnek be először, az oldal
+  megjelenik, a többi a háttérben jön, a végén az oldal egyszer frissül. A térkép magától áll elő, ha betartod:
+  oldal = `S.addRoute('név', …)` szó szerint a modulban; widget = `S.addWidget('típus', …)` a modulban és `widget: { type }` a leckében;
+  egy modul által használt adat = `S.X = …` (vagy `STUDIE.X = …`) értékadás a data-fájlban, a modulban pedig `S.X` (a feltételes
+  `if (S.X)` / `S.X &&` használat nem függőség). Ha egy modul a teljes kérdésbankot / kurzuslistát / Tudtad?-t használja
+  (`S.testGroups`, `S.courses`, `S.facts` …), az oldala a teljes betöltést várja. Adatfájl, amely betöltéskor MÁS fájlok adatát
+  módosítja (pl. `data/kapcsolatok.js` a leckéket), a sorrendje helyén fut – ilyet csak a többi után tegyél az index.html-be.
+- 🌍 **Angol szótár:** a forrás a `lang/en.js` (ide kerül minden új kulcs). Ebből a `tools/en-split.js` (a `tools/check.js` magától
+  futtatja) generálja a `lang/en/mag.js` „mag” szótárat (a nem lusta fájlok kulcsai – ezt tölti be a `js/i18n.js`) és a
+  `lang/en/<fájl>` modul-darabokat (egy lusta fájl csak általa használt kulcsai – a `js/lazy.js` a fájl előtt tölti be).
+  A `lang/en/` mappát kézzel ne szerkeszd. A kulcs a kódban szó szerint (szövegliterálként vagy `'a' + 'b'` összefűzésként)
+  szerepeljen abban a fájlban, amelyik kiírja – különben a mag szótárba kerül (az is működik, csak nagyobb).
 - Szövegjelölés: `**félkövér**`, `` `képlet` ``, `- ` felsorolás, `1. ` számozott lista, üres sor új bekezdés,
   `[[processzor|link a felfedezőbe]]`.
 - Interaktív elemek (`js/widgets.js`): `ohm`, `soros-parhuzamos`, `feszultsegeses`, `negyutemu`, `attetel`,
@@ -202,8 +216,9 @@ icons/                logó (logo-vilagos/sotet.svg), ikonok, favicon, megosztá
 css/seo.css           a kereshető statikus oldalak stílusa
 l/ m/ e/ o/           kereshető statikus oldalak (generált: tools/seo.js)
 tools/build-single.js egyfájlos változat készítése
-tools/kezdolap.js     data/kezdolap.js: a kezdőlap gyorsindító indexe (generált)
-js/lazy.js            háttérbetöltés (data-lazy sorok), S.need(cb)
+tools/kezdolap.js     data/kezdolap.js: a kezdőlap gyorsindító indexe és a mélylinkek részbetöltési terve (generált)
+tools/en-split.js     lang/en/: az angol szótár „mag” része és modul-darabjai a lang/en.js-ből (generált)
+js/lazy.js            háttérbetöltés (data-lazy sorok), útvonal szerinti részbetöltés, S.need(cb), S.lazyRoute(seg, cb)
 tools/seo.js          kereshető oldalak, sitemap.xml, robots.txt
 tools/rss.js          feed.xml
 tools/arculat.js      PNG-ikonok, megosztási kép, képernyőképek

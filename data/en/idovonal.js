@@ -211,4 +211,4 @@ STUDIE.addTr('en', 'patch', 'idovonal', function (S) {
     if (t[1] && t[2]) { e.mi = t[1]; e.mf = t[2]; e._tr = true; }
   });
 });
-STUDIE.addLang('en', { 'napjainkig': 'present' });
+STUDIE.addLang('en', { 'napjainkig': 'present', '🔭 Mind': '🔭 All', 'Korszakok': 'Periods' });

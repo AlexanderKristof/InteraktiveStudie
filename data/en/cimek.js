@@ -565,3 +565,104 @@ STUDIE.addTr('en', 'patch', 'hibakeresok', function (S) {
   };
   Object.keys(T).forEach(function (id) { var x = (S.troubles || {})[id]; if (x && !x._tr) { x.title = T[id]; x._trt = true; } });
 });
+/* university course levels (semester and degree programmes) */
+STUDIE.addTr('en', 'titles', 'egyetem-szint', { courses: {
+  'digitalis-technika': [null, null, 'BSc semesters 1–3 (computer engineering, electrical engineering)'],
+  villamosmernoki: [null, null, 'BSc semesters 1–4 (electrical engineering, mechatronics)'],
+  'e-mobilitas': [null, null, 'BSc semesters 3–7 (vehicle engineering, electrical engineering, mechatronics)'],
+  analizis: [null, null, 'BSc semesters 1–2 (engineering, computer science, natural sciences)'],
+  'fizika-bsc': [null, null, 'BSc semesters 1–3 (engineering, physics, computer science)'],
+  'linearis-algebra': [null, null, 'BSc semesters 1–2 (engineering, computer science, mathematics)'],
+  valszam: [null, null, 'BSc semesters 2–3'],
+  algoritmusok: [null, null, 'BSc semesters 1–3 (computer science, computer engineering)'],
+  'kemia-bsc': [null, null, 'BSc semester 1 (chemistry, chemical engineering, biology, materials engineering)'],
+  mechanika: [null, null, 'BSc semesters 1–3 (mechanical, civil, mechatronics engineering)'],
+  programozas: [null, null, 'BSc semesters 1–2'],
+  elektronika: [null, null, 'BSc semesters 2–4 (electrical engineering, mechatronics)'],
+  anatomia: [null, null, 'BSc semesters 1–2 (medicine, health sciences, biology, sports science)'],
+  kozgazdasagtan: [null, null, 'BSc semesters 1–2 (economics and business, engineering, computer science)'],
+  'szerves-kemia': [null, null, 'BSc semesters 1–3 (chemistry, pharmacy, biology, chemical engineering)'],
+  szabalyozas: [null, null, 'BSc semesters 3–5 (electrical engineering, mechanical engineering, mechatronics)'],
+  adatbazis: [null, null, 'BSc semesters 2–4 (computer science, computer engineering, business informatics)'],
+  szamvitel: [null, null, 'BSc semesters 1–3 (finance and accounting, business programmes) · foundation for the accountancy qualification'],
+  konyvvizsgalat: [null, null, 'BSc semesters 5–6 / MSc (finance and accounting, accounting master’s) · foundation for auditing'],
+  isa: [null, null, 'BSc semester 6 / MSc (accounting, finance) · foundation for the Hungarian auditor exam'],
+  'vallalati-penzugy': [null, null, 'BSc semesters 2–4 (business and management, finance and accounting)'],
+  adozas: [null, null, 'BSc semesters 2–4 (finance and accounting, business, law foundation)'],
+  'msc-gepi-tanulas': [null, null, 'MSc semesters 1–2 (computer engineering, computer science, data science)'],
+  'msc-beagyazott': [null, null, 'MSc semesters 1–3 (electrical engineering, mechatronics, computer engineering)'],
+  'msc-elosztott': [null, null, 'MSc semesters 1–2 (computer engineering, computer science)'],
+  'msc-teljesitmenyelektronika': [null, null, 'MSc semesters 1–3 (electrical engineering, mechatronics and vehicle engineering)'],
+  'msc-sztochasztika': [null, null, 'MSc semesters 1–3 (applied mathematics, data science, engineering, economics and physics master’s)'],
+  'msc-numerikus': [null, null, 'MSc semesters 1–2 (applied mathematics, engineering, physics, computer science)'],
+  'msc-optimalizalas': [null, null, 'MSc semesters 1–2 (applied mathematics, computer engineering, business informatics)'],
+  'msc-ifrs': [null, null, 'MSc semesters 1–2 (accounting, finance, controlling, audit preparation)'],
+  'msc-kontrolling': [null, null, 'MSc semesters 1–2 (accounting, finance, management, controlling specialisation)'],
+  'msc-halado-penzugy': [null, null, 'MSc semesters 1–3 (finance, business administration, economics and investment master’s; CFA-level foundations)'],
+  'msc-molbio-farma': [null, null, 'MSc semesters 1–2 (biology, pharmacy, bioengineering, chemistry and biomedical master’s)']
+} });
+/* interface texts used by the lists above (university fields, learning-path meta, model categories) */
+STUDIE.addLang('en', {
+  '⚙️ Mérnöki tudományok': '⚙️ Engineering', '💻 Informatika': '💻 Computer science', '🔬 Matematika és természettudomány': '🔬 Mathematics and natural sciences',
+  '🧬 Orvos- és élettudomány': '🧬 Medicine and life sciences', '📊 Gazdaság- és társadalomtudomány': '📊 Economics and social sciences', '📚 Egyéb': '📚 Other',
+  '📘 BSc – alapképzés': '📘 BSc – bachelor’s level', '🎓 MSc – mesterképzés': '🎓 MSc – master’s level',
+  '{n} szakszó': { one: '{n} term', other: '{n} terms' }, '{n} képlet': { one: '{n} formula', other: '{n} formulas' },
+  '{n} lépés': { one: '{n} step', other: '{n} steps' }, '{n} kész': '{n} done', 'Közlekedés': 'Transport'
+});
+/* lessons of the Hungary-specific subjects (region: 'HU'): names only – they keep the 🇭🇺 “Hungary-specific” mark */
+STUDIE.addTr('en', 'titles', 'tantargyak-hu', { subjects: {
+  tortenelem: [null, null, {
+    okor: ['Prehistory and antiquity', 'From the first tools to the fall of the Roman Empire: writing, city-states, democracy and Pannonia.'],
+    honfoglalas: ['The Hungarian conquest and the founding of the state', 'How the Hungarians arrived in the Carpathian Basin, and how it became a Christian kingdom under Saint Stephen.'],
+    kozepkor: ['The medieval Kingdom of Hungary', 'The Golden Bull, the Mongol invasion, the Angevins, the Hunyadis: the flowering and the trials of the medieval Hungarian state.'],
+    'torok-kor': ['Mohács and the Ottoman era', 'From the defeat at Mohács to the recapture of Buda: the country split into three, the border fortresses and Rákóczi’s War of Independence.'],
+    'forradalom-1848': ['The 1848–49 Revolution and War of Independence', 'From the Reform Era through 15 March and the war of independence to the Martyrs of Arad and the Compromise.'],
+    'huszadik-szazad': ['The 20th century: from the world wars to the change of regime', 'Two world wars, Trianon, the Holocaust, 1956 and the change of regime – and the technology that changed the world in the meantime.']
+  }],
+  magyar: [null, null, {
+    hangok: ['Sounds and letters, sound laws', 'Vowels and consonants, vowel harmony and consonant assimilation in Hungarian.'],
+    szofajok: ['Parts of speech', 'The main parts of speech (verb, noun, adjective, numeral, pronoun, adverb, participles and infinitive), function words and interjections.'],
+    mondat: ['Parts of the sentence and sentence types', 'Subject, predicate, object, adverbials and attributes; types of sentence by the speaker’s intention and by structure.'],
+    helyesiras: ['Hungarian spelling: j or ly, compounds, proper nouns', 'The four basic principles of Hungarian spelling, j and ly, writing compounds and proper nouns (AkH 12).'],
+    'irodalom-alapok': ['Literary modes, genres and figures of speech', 'Lyric, epic, drama; the main genres; simile, metaphor, personification and other poetic devices, rhymes.'],
+    'petofi-arany': ['Sándor Petőfi and János Arany', 'The lives and friendship of two great Hungarian poets, and the stories, characters and features of János vitéz and Toldi.']
+  }],
+  penzugy: [null, null, { 'ber-ado': ['Work, pay and tax', 'Gross and net pay, contributions, personal income tax, and what to watch out for in your first job (Hungarian rules).'] }],
+  allampolgari: [null, null, {
+    'allam-demokracia': ['The basics of the state and democracy', 'What the state is, what makes a country democratic, and what the separation of powers and the rule of law are.'],
+    intezmenyek: ['Hungary’s constitutional institutions', 'The roles of the Fundamental Law, the National Assembly, the President of the Republic, the Government, the Constitutional Court, the courts and local governments.'],
+    valasztasok: ['Elections and participation', 'The principles of the right to vote, the parliamentary electoral system, the rules of referendums and forms of civic participation.'],
+    jogok: ['Rights and duties', 'Fundamental rights and their limits, citizens’ duties, children’s rights, data protection and consumer protection.'],
+    'europai-unio': ['The European Union', 'The history of the EU, its institutions, the four freedoms, Schengen, the euro and Hungary’s membership.'],
+    mediatudatossag: ['Media literacy', 'Recognising fake news and disinformation, evaluating sources, social media algorithms and your digital footprint.']
+  }],
+  'tori-alap': [null, null, {
+    'oskor-civilizaciok': ['Prehistory and the first civilisations', 'Stone tools, fire and cave paintings, then farming, writing and the pyramids: Mesopotamia and Egypt.'],
+    'gorogok-romaiak': ['Ancient Greece and Rome', 'Olympia, democracy and philosophers in Greece; legions, roads and gladiators in Rome, and Pannonia, Roman Transdanubia.'],
+    kozepkor: ['Life in the Middle Ages', 'Lords and serfs, knights and castles, monasteries and monks, towns and guilds: how people lived a thousand years ago.'],
+    felfedezesek: ['Voyages of discovery and the Reformation', 'The voyages of Columbus, Vasco da Gama and Magellan, Gutenberg’s printing press and Martin Luther: a widening world.'],
+    'magyar-alakok': ['Great figures of Hungarian history', 'Short stories of Árpád, Saint Stephen, Béla IV, Matthias Corvinus, Francis II Rákóczi, István Széchenyi, Lajos Kossuth and Sándor Petőfi.'],
+    'huszadik-szazad': ['The 20th century in brief', 'Two world wars, Trianon, the Holocaust, the communist dictatorship, the 1956 revolution and the 1989 change of regime.']
+  }],
+  'felnott-elet': [null, null, {
+    okmanyok: ['Documents: ID card, address card, passport, health insurance card, tax number', 'Which documents you have, what they are for, when you get them, how long they are valid, and what to do if you lose one (Hungary).'],
+    'ugyintezes-online': ['Online administration: Ügyfélkapu+, DÁP, magyarorszag.hu', 'How to identify yourself online to the Hungarian authorities, what you can arrange from home (tax, health, documents), and how to protect your account.'],
+    egeszsegugy: ['Healthcare admin: GP, out-of-hours care, e-prescriptions', 'How to choose a GP, when to call 1830 and when 112, how referrals and e-prescriptions work, and what you need abroad.'],
+    allaskereses: ['Job hunting: CV, cover letter, interview', 'Where to look for work, how to write a good CV and cover letter, how to prepare for an interview, and what you should ask.'],
+    munkaszerzodes: ['Employment contracts and the basics of labour law', 'The key rules of the Hungarian Labour Code (Act I of 2012): contract, probation, working hours, leave, sickness, notice, severance pay, protection of young workers.'],
+    'vallalkozas-indul': ['Starting a business: sole trader or limited company?', 'Comparing a sole proprietorship and a Kft. (limited company), flat-rate tax and KATA in 2026, VAT exemption for small businesses, invoicing, accountants, chamber fees.'],
+    szerzodesek: ['Contracts in everyday life', 'The basics of the Hungarian Civil Code: how a contract is formed, what to check before signing, general terms and conditions, minimum terms, contracts of minors and the dangers of acting as guarantor.'],
+    kozlekedes: ['Transport: driving licence, insurance, passes, fines', 'Licence categories and age limits, the tests and their costs, compulsory insurance, passes and student discounts, the principles of fines (2026).']
+  }],
+  'penz-mindennap': [null, null, {
+    'afa-szamla': ['VAT, receipts and invoices', 'What VAT is, its rates, how to calculate gross from net and back, the difference between a receipt and an invoice, and why it is worth keeping the receipt.'],
+    'szja-bevallas': ['The personal income tax return step by step', 'Who files a tax return, what the e-SZJA draft is, the 20 May deadline, when to amend it, how to assign your 1+1%, and what happens if you do nothing.'],
+    berpapir: ['The payslip: from gross to net', 'How gross pay becomes net pay in 2026: personal income tax, social security contribution, the employer’s costs, the under-25 allowance and its cap, family and other allowances – with worked examples.'],
+    diakmunka: ['Student jobs and your first job', 'School cooperatives, summer jobs, the rules for under-16s, tax ID and health insurance number, and how much of your earnings you keep in 2026.'],
+    'szamlak-kartyak': ['Bank accounts, cards, fintech', 'How to choose a bank account, what it costs per year, the difference between debit and credit cards, how instant transfers work, what Revolut-type fintech is, what the deposit guarantee covers, and how to spot fraudsters.'],
+    'megtakaritas-ongondoskodas': ['Saving and providing for yourself', 'Emergency fund, compound interest in numbers, inflation, government bonds, long-term investment accounts, voluntary pension funds with a 20% tax credit – why it pays to start early (2026 rules).'],
+    biztositasok: ['Insurance', 'Compulsory motor liability insurance, comprehensive cover, home insurance (for tenants too), travel insurance and the European Health Insurance Card, excess and no-claims bonus – who pays what and when.'],
+    'lakhatas-rezsi': ['Renting, utility bills, your first home', 'What a rented flat costs per month, what the deposit is, what to watch out for in the tenancy agreement, how utility bills and meters work, what the common charges are, and what support exists for a first home in 2026.'],
+    fogyasztovedelem: ['Your consumer rights', 'The difference between guarantee and warranty, how long the guarantee lasts in 2026, the 14-day withdrawal right for online purchases, the steps of a guarantee claim, conciliation boards, scams and small print.']
+  }]
+} });

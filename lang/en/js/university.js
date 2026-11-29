@@ -29,6 +29,5 @@ STUDIE.addLang('en', {
 "A kérdések minden alkalommal a szakszótárból generálódnak újra.": "The questions are generated afresh from the glossary every time.",
 "🎒 Iskolai szinten vagy": "🎒 You are at school level",
 "🎓 Szakmai magyarázat (egyetemi szint, szakszavakkal) – kattints a lenyitáshoz": "🎓 Technical explanation (university level, with terms) – click to expand",
-"Vissza a szótárhoz": "Back to the glossary",
-"képlet": "formulas"
+"Vissza a szótárhoz": "Back to the glossary"
 });

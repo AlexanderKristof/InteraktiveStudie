@@ -187,6 +187,7 @@ STUDIE.addLang('en', {
 "Kártya": "Card",
 "Memória:": "Memory:",
 "pár megvan!": "pairs found!",
+"lépés ·": "moves ·",
 "Hurrá! Megtaláltad az összes párt!": "Hooray! You found all the pairs!",
 "Életek:": "Lives:",
 "Jegyezd meg a számokat, és": "Remember the numbers and type them",

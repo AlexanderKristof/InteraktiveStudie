@@ -211,7 +211,7 @@
     /* Csak címek és rövid leírások (data/en/cimek.js): a tartalom magyar marad (nincs _tr, a lang="hu" jelölés és a
      * „még nincs lefordítva” jelzés megmarad), de a listákban, morzsamenüben, keresőben angol cím látszik (_trt).
      * { subjects: { id: [cím, leírás, { leckeId: [cím, összefoglaló] }] }, models: { id: [cím, összefoglaló, { alkatrészId: név }] },
-     *   courses: { id: [cím, leírás] }, paths: { id: [cím, leírás, [lépés-megjegyzések], szint] }, fuzetek: { id: [cím, fülszöveg] } } */
+     *   courses: { id: [cím, leírás, szint] }, paths: { id: [cím, leírás, [lépés-megjegyzések], szint] }, fuzetek: { id: [cím, fülszöveg] } } */
     titles: function (id, d) {
       function set(o, f, v) { if (o && v && !o._tr) { o[f] = v; o._trt = true; } }
       function byId(list) { var m = {}; (list || []).forEach(function (x) { m[x.id] = x; }); return m; }
@@ -228,7 +228,7 @@
         set(m, 'title', t[0]); set(m, 'summary', t[1]);
         (m.parts || []).forEach(function (p) { if (t[2] && t[2][p.id]) set(p, 'name', t[2][p.id]); });
       });
-      Object.keys(d.courses || {}).forEach(function (cid) { var c = crs[cid], t = d.courses[cid]; if (c && t) { set(c, 'title', t[0]); set(c, 'description', t[1]); } });
+      Object.keys(d.courses || {}).forEach(function (cid) { var c = crs[cid], t = d.courses[cid]; if (c && t) { set(c, 'title', t[0]); set(c, 'description', t[1]); set(c, 'level', t[2]); } });
       Object.keys(d.paths || {}).forEach(function (pid) {
         var p = pth[pid], t = d.paths[pid];
         if (!p || !t) return;
