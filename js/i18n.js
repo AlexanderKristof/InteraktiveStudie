@@ -192,6 +192,14 @@
       mergeList(m.steps, d.steps, ['title', 'text', 'when']);
       mergeList(m.history, d.history, ['year', 'text']);
       if (d.uni && m.uni && d.uni.text) { m.uni.text = d.uni.text; m.uni._tr = true; }
+      /* rajzfeliratok: svgText = { 'magyar felirat': 'English label' } – a <text>/<tspan> szövegcsomópontokra (többször futtatható) */
+      if (d.svgText) {
+        var tx = function (str) {
+          return typeof str !== 'string' ? str : str.replace(/>([^<>]+)</g, function (all, t) { var k = t.trim(), v = d.svgText[k]; return v ? '>' + t.replace(k, v) + '<' : all; });
+        };
+        m.backdrop = tx(m.backdrop); m.overlay = tx(m.overlay);
+        (m.parts || []).forEach(function (p) { p.svg = tx(p.svg); });
+      }
       quizMerge(m.quiz, d.quiz);
       m._tr = true; S.trStats.models++;
     },
