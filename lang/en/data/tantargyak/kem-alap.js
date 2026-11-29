@@ -6,6 +6,7 @@ STUDIE.addLang('en', {
 "semleges atom": "neutral atom",
 "pozitív ion": "positive ion",
 "negatív ion": "negative ion",
+"üres hely": "empty space",
 "Nitrogén": "Nitrogen",
 "Oxigén": "Oxygen",
 "Nátrium": "Sodium",

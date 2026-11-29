@@ -165,19 +165,6 @@ STUDIE.addLang('en', {
 "A kód 4–8 betűből vagy számból áll.": "A code consists of 4–8 letters or digits.",
 "⚙️ Beállítások": "⚙️ Settings",
 "A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.": "The rounds mix the selected types in random order – every match is different. Map, drawing, ordering and matching rounds get at least 30 seconds.",
-"bökj a rajzon a megnevezett alkatrészre: talált <b>500 + 250</b>, mellé, de közel legfeljebb <b>200</b>": "tap the named part in the drawing: a hit is <b>500 + 250</b>, a near miss up to <b>200</b>",
-"Ez a rajz ezen a gépen nem érhető el – frissítsd az oldalt.": "This drawing isn’t available on this device – refresh the page.",
-"Nagyítva húzással mozgathatod a rajzot.": "When zoomed in, drag to move the drawing.",
-"Nagyíts rá, ha apró a rész – nagyítva húzással mozgathatod a rajzot.": "Zoom in if the part is small – when zoomed in, drag to move the drawing.",
-"🎯 talált": "🎯 hit",
-"üres hely": "empty space",
-"(közel)": "(close)",
-"🎯 Eltaláltad!": "🎯 You hit it!",
-"📍 Majdnem! Közel böktél.": "📍 Almost! You tapped close by.",
-"❌ Mellé.": "❌ Missed.",
-"Ahova böktél: <b>{x}</b>.": "Where you tapped: <b>{x}</b>.",
-"zölddel kiemelve: {x} · a színes pontok a játékosok bökései": "highlighted in green: {x} · coloured dots: the players’ taps",
-"Bökj a rajzon a megnevezett alkatrészre – a jelölőt áthelyezheted –, majd véglegesítsd. Apró résznél nagyíts a ＋ gombbal.": "Tap the named part in the drawing – you can move the marker – then lock it in. For small parts, zoom in with the ＋ button.",
 "-ban/-ben": "(year)",
 "Igaz": "True",
 "Hamis": "False",
@@ -204,5 +191,7 @@ STUDIE.addLang('en', {
 "A visszavágó ugyanebben a szobában indul: mindenki automatikusan visszakerül a lobbiba, a pontok nullázódnak, a beállításokat indítás előtt módosíthatod.": "The rematch starts in this same room: everyone returns to the lobby automatically, scores are reset, and you can change the settings before starting.",
 "⏳ Ha a gazda visszavágót indít, automatikusan visszakerülsz a lobbiba.": "⏳ If the host starts a rematch, you’ll be taken back to the lobby automatically.",
 "⏳ Vissza a lobbiba…": "⏳ Back to the lobby…",
-"Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.": "As soon as someone locks in, the others have at most <b>{n} s</b> left."
+"Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.": "As soon as someone locks in, the others have at most <b>{n} s</b> left.",
+"Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.": "Tap the drawing you think shows the named part (↻ rotates, 🔍 enlarges), then confirm.",
+"melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0"
 });

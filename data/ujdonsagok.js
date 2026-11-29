@@ -3,6 +3,15 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-30-szoba-lobbi', date: '2026-11-30', title: '⚔️ Párbajszoba: beállítás a lobbiban, visszavágó ugyanott, szintválasztó; 🎯 új rajzkereső',
+    plus: [['+3', 'szint: általános iskola, középiskola, egyetem'], ['+1', 'kattintás a visszavágóhoz – mindenki marad a szobában'], ['3 / 4 / 6', 'rajzkártya szint szerint'], ['322', 'kirakható alkatrész-rajz']],
+    items: [
+      ['⚙️ A szobában Indítás előtt is átállítható a játékmód, a témák, a Dühöngő-fajták, a körök és az idő – a többiek élőben látják', '#/szoba'],
+      ['🔁 Visszavágó ugyanabban a szobában: mindenki automatikusan visszakerül a lobbiba, nem kell újra belépni', '#/szoba'],
+      ['🎓 Szint szerinti válogatás: általános iskola, középiskola (minden tantárgyból vegyesen), egyetem (témánként) – a párbajban is', '#/parbaj'],
+      ['🎯 Keresd meg a rajzon! – most külön kártyákon jelenik meg 3–6 alkatrész, ki kell választani a megnevezettet; forgatható, nagyítható', '#/szoba']
+    ] });
+
   N({ id: '2026-11-30-angol-modellek', date: '2026-11-30', title: '🇬🇧 Mind a 39 modell angolul, +688 angol Tudtad?, pályák és képletek angolul',
     plus: [['+34', 'teljesen angol modell (összesen 39)'], ['+402', 'angol rajzfelirat'], ['+688', 'angol Tudtad?-tény (összesen 800)'], ['+284', 'angol pálya- és képletleírás'], ['135', 'modellkvíz-kérdés kiegyensúlyozva'], ['13', 'tény pontosítva'], ['+34', 'angol kereshető oldal (összesen 68)']],
     items: [

@@ -363,9 +363,7 @@
    *   feleletválasztós, igaz/hamis: helyes = 500 + legfeljebb 250 gyorsasági bónusz
    *   sorba rendezés, párosítás: hibátlan = 500 + legfeljebb 250 bónusz; részben jó: legfeljebb 400 (sorrend: a jó sorrendű párok aránya, párosítás: a jó párok aránya)
    *   térkép, számtipp: közelség × 700 (tízesre kerekítve) + 50 a kör legjobbjának (holtversenyben a korábbi beküldés)
-   *   keresd meg a rajzon: eltalált alkatrész = 500 + legfeljebb 250 bónusz; mellé, de a rajz átlójának 8%-án belül:
-   *     legfeljebb 200 (lineárisan csökken a távolsággal) – kis alkatrésznél (pl. AV-csomó) telefonon a hajszálnyi
-   *     tévedés se nullázzon, de a találat mindig sokkal többet érjen; messzebbre bökni 0 pont */
+   *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 500 + legfeljebb 250 bónusz, rossz rajz 0 pont */
   function roundScores(x, valid, s, T) {
     var y = (x && x.y) || 'mc', out = {}, D = S.duhongo, best = null;
     Object.keys(valid).forEach(function (id) {

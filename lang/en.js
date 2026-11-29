@@ -13372,6 +13372,20 @@ STUDIE.addLang('en', {
   "⏳ Ha a gazda visszavágót indít, automatikusan visszakerülsz a lobbiba.": "⏳ If the host starts a rematch, you’ll be taken back to the lobby automatically.",
   "⏳ Vissza a lobbiba…": "⏳ Back to the lobby…",
   "Tantárgy vagy kurzus": "Subject or course",
-  "Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.": "As soon as someone locks in, the others have at most <b>{n} s</b> left."
+  "Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.": "As soon as someone locks in, the others have at most <b>{n} s</b> left.",
+  /* ---- js/rajzkereso.js (Keresd meg a rajzon!) ---- */
+  "{m} – melyik {a} **{x}**?": "{m} – which one is the **{x}**?",
+  "(latinul: {x})": "(Latin: {x})",
+  "{l} rajz": "Drawing {l}",
+  "Forgatás 90°-kal": "Rotate by 90°",
+  "{l} rajz forgatása": "Rotate drawing {l}",
+  "Nagy előnézet": "Large preview",
+  "{l} rajz nagyítása": "Enlarge drawing {l}",
+  "✓ Ezt jelölöm ki": "✓ Select this one",
+  "❌ Nem ez az.": "❌ Not this one.",
+  "Ezt választottad: {x}.": "You chose: {x}.",
+  "A helyes: {x}.": "The correct one: {x}.",
+  "Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.": "Tap the drawing you think shows the named part (↻ rotates, 🔍 enlarges), then confirm.",
+  "melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0"
 });
 /* ==== /2. lépés ==== */

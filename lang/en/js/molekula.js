@@ -19,6 +19,7 @@ STUDIE.addLang('en', {
 "kálium": "potassium",
 "kalcium": "calcium",
 "bróm": "bromine",
+"üres hely": "empty space",
 "Hogyan használd?": "How to use it?",
 "könnyű": "easy",
 "nehéz": "hard",

@@ -5,6 +5,7 @@ STUDIE.addLang('en', {
 "⏸ Szünet": "⏸ Pause",
 "Mars": "Mars",
 "vas": "iron",
+"üres hely": "empty space",
 "🗑️ Törlés": "🗑️ Delete",
 "test": "body",
 "Fizikai szimuláció": "Physics simulation",
