@@ -43,7 +43,8 @@
     }
     if (k === 'szakszo') {
       var r = S.resolveTerm && S.resolveTerm(v);
-      return r ? { icon: r.c.icon, label: r.t.term, href: r.href } : null;
+      /* angolul a szakszó angol megfelelője (t.en), ha van; különben a magyar név, lang="hu" jelöléssel */
+      return r ? (S.lang !== 'hu' && r.t.en ? { icon: r.c.icon, label: r.t.en, href: r.href } : { icon: r.c.icon, label: r.t.term, href: r.href, hu: S.lang !== 'hu' }) : null;
     }
     return null;
   }
@@ -67,7 +68,7 @@
     return '<details class="fact-card" data-fact="' + esc(f.id) + '"' + (o.open ? ' open' : '') + S.huAttr(f) + '>' +
       '<summary><span class="fc-cat">' + esc(f.cat === 'sport' && f.sport && S.sportLabel ? S.sportLabel(f.sport) : catTitle(f.cat)) + (f.athletes && f.athletes.length ? ' · ⭐ ' + esc(f.athletes.join(', ')) : '') + '</span><b>' + (f._tr ? S.t('💡 Tudtad, hogy') : '💡 Tudtad, hogy') + ' ' + S.inline(f.q) + '</b><span class="fc-why">' + S.t('Miért? ▾') + '</span></summary>' +
       '<div class="fc-body">' + S.md(f.why) +
-      (links.length ? '<div class="fc-links">' + links.map(function (x) { return '<a class="chip" href="' + x.href + '">' + x.icon + ' ' + esc(x.label) + '</a>'; }).join('') + '</div>' : '') +
+      (links.length ? '<div class="fc-links">' + links.map(function (x) { return '<a class="chip" href="' + x.href + '"' + (x.hu ? ' lang="hu"' : '') + '>' + x.icon + ' ' + esc(x.label) + '</a>'; }).join('') + '</div>' : '') +
       '</div></details>';
   };
   S.bindFacts = function (root) {
