@@ -13386,6 +13386,7 @@ STUDIE.addLang('en', {
   "Ezt választottad: {x}.": "You chose: {x}.",
   "A helyes: {x}.": "The correct one: {x}.",
   "Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.": "Tap the drawing you think shows the named part (↻ rotates, 🔍 enlarges), then confirm.",
-  "melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0"
+  "melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0": "which drawing is the named part? Correct: <b>500 + 250</b>, wrong: 0",
+  "Még {n} menüpont és minden oldal": "{n} more menu items and all pages"
 });
 /* ==== /2. lépés ==== */

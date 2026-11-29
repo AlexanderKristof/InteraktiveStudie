@@ -27,10 +27,45 @@
       (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-g">' +
       MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }).join('') + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
+    /* asztali gép: „☰ Menü” gomb a felső menü végén (ugyanazt a lapot nyitja), a ki nem férő fülek elrejtve – a lapon mind megvan */
+    var tnav = document.querySelector('.topnav'), tmore = null;
+    if (tnav) {
+      tmore = document.createElement('button');
+      tmore.type = 'button'; tmore.id = 'tnav-more'; tmore.className = 'tnav-more';
+      tmore.setAttribute('aria-expanded', 'false'); tmore.setAttribute('aria-controls', 'msheet');
+      tmore.innerHTML = '☰ <span>' + T('Menü') + '</span>';
+      tnav.parentNode.insertBefore(tmore, tnav.nextSibling);
+      tmore.addEventListener('click', function () { if (sheet.hidden) { opener = tmore; open(); } else close(); });
+      var fitT = 0, fit = function () {
+        var links = Array.prototype.slice.call(tnav.querySelectorAll('a'));
+        links.forEach(function (x) { x.hidden = false; });
+        if (!tnav.offsetParent) return;
+        for (var i = links.length - 1; i >= 0 && tnav.scrollWidth > tnav.clientWidth + 1; i--) {
+          if (links[i].classList.contains('active') && i > 0) { links[i - 1].hidden = true; i--; continue; }
+          links[i].hidden = true;
+        }
+        var hid = links.filter(function (x) { return x.hidden; }).length;
+        tmore.classList.toggle('has-more', hid > 0);
+        tmore.title = hid ? T('Még {n} menüpont és minden oldal', { n: hid }) : T('Minden oldal');
+      };
+      S.fitTopnav = fit;
+      window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 80); });
+      window.addEventListener('hashchange', function () { setTimeout(fit, 0); });
+      setTimeout(fit, 0);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
+    /* a lustán betöltődő bővítmények (labor, szoba …) utólag is felkerülnek a lapra */
+    if (S.afterLazy) S.afterLazy(function () {
+      var have = {}; sheet.querySelectorAll('.msheet-g a').forEach(function (a) { have[a.getAttribute('href')] = 1; });
+      var add = EXTRA.filter(function (e) { return S.routes && S.routes[e[0]] && !have['#/' + e[0]]; });
+      if (add.length) sheet.querySelector('.msheet-g').insertAdjacentHTML('beforeend', add.map(function (e) { return '<a href="#/' + e[0] + '"><span>' + e[1] + '</span><small>' + T(e[2]) + '</small></a>'; }).join(''));
+      fit && tnav && fit();
+    });
     var more = nav.querySelector('#mnav-more');
+    var opener = null;
     more.setAttribute('aria-controls', 'msheet');
-    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (back) more.focus(); }
-    function open() { sheet.hidden = false; more.setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
+    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (tmore) tmore.setAttribute('aria-expanded', 'false'); if (back) (opener || more).focus(); opener = null; }
+    function open() { var tb = document.querySelector('.topbar'), si = sheet.querySelector('.msheet-in'); if (tb && si && opener) si.style.top = Math.round(tb.getBoundingClientRect().bottom + 6) + 'px'; else if (si) si.style.top = ''; sheet.hidden = false; (opener || more).setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
     more.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
     /* párbeszédablak: Esc bezár (a fókusz visszakerül a Menü gombra), a Tab a lapon belül marad */
     sheet.addEventListener('keydown', function (e) {

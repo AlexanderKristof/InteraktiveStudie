@@ -2065,6 +2065,7 @@ STUDIE.addLang('en', {
 "Sporttudomány": "Sports science",
 "{n} érdekesség": {"one":"{n} fact","other":"{n} facts"},
 "Szakmák": "Trades",
+"Még {n} menüpont és minden oldal": "{n} more menu items and all pages",
 "🎓 MSc – mesterképzés": "🎓 MSc – master’s level",
 "{n} lépés": {"one":"{n} step","other":"{n} steps"},
 "{n} kész": "{n} done",

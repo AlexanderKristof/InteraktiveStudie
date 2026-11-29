@@ -606,11 +606,34 @@ h3.letter { margin: 18px 0 8px; color: var(--muted); font-size: 1rem; border-bot
 @media (max-width: 640px) { .leitner { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; } .leitner div { padding: 4px 6px; } .uni-band { grid-template-columns: 1fr; }
   .tabs.big a { padding: 8px 8px; font-size: .92rem; } .f-eq { font-size: 1.3rem; } }
 
-/* Sok menüpont: közepes szélességen a menü külön sorba kerül, így a keresőnek marad hely */
-@media (max-width: 1480px) {
-  .topbar { flex-wrap: wrap; row-gap: 6px; }
-  .topnav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+/* Felső menü: egy sorban; ami nem fér ki, a „☰ Menü” lapra kerül (js/mobilnav.js – fitTopnav) */
+.topnav { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.topnav a[hidden] { display: none; }
+.search { min-width: 200px; }
+.tnav-more { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--fg-2); font: inherit; cursor: pointer; white-space: nowrap; }
+.tnav-more:hover, .tnav-more[aria-expanded="true"] { background: var(--surface-2); color: var(--fg); }
+.tnav-more.has-more { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 641px) {
+  .msheet:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,.25); }
+  .msheet-in { position: absolute; top: 64px; right: max(16px, calc((100vw - 1440px) / 2)); width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 88px); overflow: auto;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .msheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .msheet-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .msheet-g a { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; color: var(--fg); text-decoration: none; }
+  .msheet-g a:hover { background: var(--surface-2); }
+  .msheet-g small { font-size: .92rem; }
+  .msheet-lang { margin-bottom: 10px; }
 }
+/* asztali gépen a fülek külön sort kapnak (a sortörést a ::after csinálja), így a kereső is kényelmes széles */
+@media (min-width: 641px) {
+  .topbar { flex-wrap: wrap; row-gap: 4px; }
+  .topbar::after { content: ''; order: 3; flex-basis: 100%; height: 0; }
+  .topnav { order: 4; flex: 1 1 0; }
+  .tnav-more { order: 5; }
+  .search { flex: 1 1 320px; }
+}
+@media (max-width: 640px) { .tnav-more { display: none; } }
 @media (max-width: 900px) {
   .lesson { grid-template-columns: 1fr; }
   .toc { display: none; }
