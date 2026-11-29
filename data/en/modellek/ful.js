@@ -108,5 +108,20 @@ STUDIE.addTr('en', 'model', 'ful', {
     { q: 'What is the main job of the Eustachian tube?', options: ['It equalises the air pressure in the middle ear with the outside air pressure', 'It carries sound to the cochlea', 'It produces earwax', 'It senses rotation of the head'], explain: 'The Eustachian tube opens when you swallow or yawn and lets air into or out of the middle ear through the throat – that is why your ears “pop”.' },
     { q: 'In which part of the cochlea do we sense the highest sounds?', options: ['At its base, near the oval window', 'At its tip', 'In the semicircular canals', 'On the eardrum'], explain: 'The basilar membrane is narrow and stiff at the base, so high sounds make it vibrate most there, while low sounds do so at the tip, where it is wide and floppy.' },
     { q: 'Which part of the inner ear senses turning (rotation) of the head?', options: ['The semicircular canals', 'The cochlea', 'The eardrum', 'The pinna'], explain: 'In the three perpendicular canals the fluid lags behind because of its inertia and bends the hair cells of the ampullae. Tilting of the head and linear acceleration are sensed by the utricle and the saccule.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Az emberi fül – homlokmetszet': 'The human ear – coronal section',
+    'jobb fül elölről · a középfül és a belső fül nagyítva': 'right ear from the front · middle and inner ear enlarged',
+    'külső fül': 'outer ear',
+    'középfül': 'middle ear',
+    'belső fül': 'inner ear',
+    'levegő rezgése → dobhártya → hallócsontok → folyadék a csigában → szőrsejtek → idegjel': 'air vibration → eardrum → ossicles → fluid in the cochlea → hair cells → nerve signal',
+    'agytörzs felé →': 'to brainstem →',
+    'orrgarat felé ↘': 'to the throat ↘',
+    'Csiga: alap → magas hang (≈ 20 kHz)': 'Cochlea: base → high pitch (≈ 20 kHz)',
+    'csúcs → mély hang (≈ 20 Hz)': 'apex → low pitch (≈ 20 Hz)',
+    'porc': 'cartilage',
+    'csont': 'bone'
+  }
 });

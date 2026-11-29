@@ -83,5 +83,9 @@ STUDIE.addTr('en', 'model', 'napelempanel', {
     { q: 'What is the bypass diode in the junction box for?', options: ['It gives the current a detour when cells are shaded and prevents overheating', 'It turns direct current into alternating current', 'It stores energy for the night', 'It measures the strength of the sunlight'], explain: 'Without it, shaded cells would be loaded in reverse and get very hot (hot spot). Converting between direct and alternating current is the inverter’s job.' },
     { q: 'What happens to the EVA film during lamination?', options: ['It melts, cross-links, becomes transparent and bonds the layers together', 'It evaporates', 'It turns black to absorb the light', 'It starts to conduct electricity'], explain: 'At about 145–150 °C EVA melts and cross-links: it becomes a durable, waterproof, transparent adhesive layer.' },
     { q: 'Roughly what is the efficiency of the silicon solar panels you can buy in shops today?', options: ['20–23%', '1–2%', '50–60%', '95–99%'], explain: 'They turn about a fifth of the incoming sunlight into electricity. The theoretical limit for silicon is about 29%.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'napfény': 'sunlight'
+  }
 });

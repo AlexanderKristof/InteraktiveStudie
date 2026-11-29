@@ -153,7 +153,7 @@ STUDIE.addFacts([
   {
     id: 'sp-szoboszlai-izland', cat: 'sport', sport: 'foci', athletes: ['Szoboszlai Dominik'],
     q: 'Szoboszlai Dominik **a 92. percben, 20 évesen lőtt góllal** juttatta ki Magyarországot az Európa-bajnokságra?',
-    why: '2020. november 12-én Budapesten Magyarország Izlanddal játszott az Eb-pótselejtező döntőjében. Az izlandiak vezettek, Nagy Loic a 88. percben egyenlített, majd a **92. percben** Szoboszlai Dominik kb. 25 méterről a kapu sarkába lőtt: 2:1.\n\nA távoli lövés titka a **jó testtartás és a rengeteg gyakorlás**: a támasztóláb a labda mellett, a felsőtest a labda fölött, a rúgóláb pedig egyenesen „átmegy” a labdán – így laposan és erősen száll.',
+    why: '2020. november 12-én Budapesten Magyarország Izlanddal játszott az Eb-pótselejtező döntőjében. Az izlandiak vezettek, Loïc Négo a 88. percben egyenlített, majd a **92. percben** Szoboszlai Dominik kb. 25 méterről a kapu sarkába lőtt: 2:1.\n\nA távoli lövés titka a **jó testtartás és a rengeteg gyakorlás**: a támasztóláb a labda mellett, a felsőtest a labda fölött, a rúgóláb pedig egyenesen „átmegy” a labdán – így laposan és erősen száll.',
     links: ['lecke:sport/foci-fizika', 'lecke:sport/sportpszichologia', 'lecke:fizika/newton']
   },
   {

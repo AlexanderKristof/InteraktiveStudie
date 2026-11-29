@@ -107,5 +107,10 @@ STUDIE.addTr('en', 'model', 'nyomtato3d', {
     { q: 'Which of the three materials has the lowest glass transition temperature?', options: ['PLA (about 55–60 °C)', 'PETG (about 80 °C)', 'ABS (about 100–105 °C)', 'All three are the same'], explain: 'PLA already softens at around 55–60 °C, so it is easy to print, but it can deform in a car in summer. ABS withstands heat best.' },
     { q: 'What happens if a stepper motor “loses steps”?', options: ['The layers of the print shift, because the controller does not know that the head is not where it thinks it is', 'The motor automatically steps back', 'The printer stops immediately and reports an error', 'Nothing – the belt makes up for it'], explain: 'The stepper motors of hobby printers work in open loop: there is no position feedback, so lost steps cause shifted layers (layer shift).' },
     { q: 'Why does the bridge of the print head not slide down when you switch the machine off?', options: ['Because the lead screw is self-locking: the friction of the thread holds the load', 'Because the belt holds it', 'Because the limit switch catches it', 'Because the power supply keeps working'], explain: 'The lead angle of the trapezoidal thread is smaller than the friction angle, so the load cannot turn the screw back.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'FDM 3D nyomtató': 'FDM 3D printer',
+    'a tálca előre-hátra (Y), a fej jobbra-balra (X), a híd fel-le (Z) mozog': 'bed moves back–forth (Y), head left–right (X), gantry up–down (Z)'
+  }
 });

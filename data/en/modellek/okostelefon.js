@@ -96,5 +96,9 @@ STUDIE.addTr('en', 'model', 'okostelefon', {
     { q: 'Which component needs most of the cobalt?', options: ['The battery’s cathode', 'The cover glass', 'The metal frame', 'The antennas'], explain: 'The cathode of phone batteries is usually lithium cobalt oxide.' },
     { q: 'What happens during SMT placement?', options: ['Robots place the components on the solder paste, then they are soldered in an oven', 'The glass is strengthened in a potassium nitrate bath', 'The phone is tested for water resistance', 'The silicon is grown as a crystal'], explain: 'SMT = surface-mount technology: paste, placement, reflow oven.' },
     { q: 'What is the best way to get rid of an old phone?', options: ['Take it to an electronic waste collection point, or pass it on or have it repaired', 'Throw it in the household rubbish', 'Burn it', 'Bury it in the garden'], explain: 'A phone contains valuable metals, and a damaged battery can start a fire in the rubbish lorry.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    '19,4 Wh': '19.4 Wh'
+  }
 });

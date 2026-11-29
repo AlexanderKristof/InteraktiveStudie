@@ -13317,6 +13317,24 @@ STUDIE.addLang('en', {
   "Audio learning": "Audio learning",
   "Ha ": "If ",
   "Realista": "Realistic",
-  "Is-is": "Somewhat"
+  "Is-is": "Somewhat",
+  "Labdarúgás": "Football",
+  "Forma–1": "Formula 1",
+  "Kosárlabda": "Basketball",
+  "Tenisz": "Tennis",
+  "Úszás": "Swimming",
+  "Atlétika": "Athletics",
+  "Kézilabda": "Handball",
+  "Vízilabda": "Water polo",
+  "Kerékpár": "Cycling",
+  "Vívás": "Fencing",
+  "Kajak-kenu": "Canoe-kayak",
+  "Jégkorong": "Ice hockey",
+  "Torna": "Gymnastics",
+  "Küzdősportok": "Combat sports",
+  "Téli sportok": "Winter sports",
+  "Sakk": "Chess",
+  "Sporttudomány": "Sports science",
+  "{n} érdekesség": { "one": "{n} fact", "other": "{n} facts" }
 });
 /* ==== /2. lépés ==== */

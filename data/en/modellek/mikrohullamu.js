@@ -96,5 +96,18 @@ STUDIE.addTr('en', 'model', 'mikrohullamu', {
     { q: 'Why is it dangerous to take apart an unplugged microwave oven?', options: ['The high-voltage capacitor can store a lethal charge even after switching off', 'Because the magnetron is radioactive', 'Because the turntable motor might start suddenly', 'Because microwaves stay trapped in the cavity'], explain: 'The capacitor can keep a charge of several thousand volts, and its bleeder resistor can also fail. So never take a microwave apart – have it repaired by a professional!' },
     { q: 'What is the job of the turntable?', options: ['To carry the food through the hot and cold spots of the standing wave so that it heats more evenly', 'It produces the microwaves', 'It cools the magnetron', 'It locks the door'], explain: 'The reflected waves form a standing wave with places of stronger and weaker field; turning averages out the heating.' },
     { q: 'What happens if you open the door of a working microwave oven?', options: ['The safety switches stop the magnetron at once', 'Microwaves pour into the kitchen until the time runs out', 'The door cannot be opened until the time runs out', 'Only the turntable stops; the magnetron keeps working'], explain: 'The latch hooks of the door operate safety microswitches; if any of them opens, the power to the magnetron is cut.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Mikrohullámú sütő – burkolat nélkül': 'Microwave oven – cover removed',
+    'a burkolat teteje és jobb oldala levéve (szaggatott vonal) · az ajtó nyitva': 'top and right side of the cover removed (dashed line) · door open',
+    'Életveszély! Soha ne szedd szét!': 'Danger to life! Never open it!',
+    'A nagyfeszültségű kondenzátor kihúzott': 'The high-voltage capacitor can store',
+    'állapotban is halálos töltést tárolhat.': 'a deadly charge even when unplugged.',
+    'Javítani csak szakember javíthatja.': 'Repairs by a specialist only.',
+    'Mikrohullám: 2,45 GHz': 'Microwaves: 2.45 GHz',
+    'hullámhossz λ = c / f ≈ 12,2 cm': 'wavelength λ = c / f ≈ 12.2 cm',
+    'a vízmolekulák másodpercenként': 'water molecules would flip over',
+    '2,45 milliárdszor fordulnának át': '2.45 billion times a second'
+  }
 });

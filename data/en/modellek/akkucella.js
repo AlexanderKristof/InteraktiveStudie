@@ -82,5 +82,9 @@ STUDIE.addTr('en', 'model', 'akkucella', {
     { q: 'What is the separator’s job?', options: ['It lets ions through but stops the electrodes from touching', 'It generates electric current', 'It cools the cell', 'It stores the lithium'], explain: 'If the anode and the cathode touched, there would be a short circuit. The separator is porous, so the ions can get through it.' },
     { q: 'Which metal foil is the anode’s graphite coated onto?', options: ['Copper foil', 'Aluminium foil', 'Gold foil', 'Steel sheet'], explain: 'The anode is on the copper foil, the cathode on the aluminium foil.' },
     { q: 'How does an LFP cathode differ from NMC?', options: ['It is cheaper and longer-lasting, but stores less energy per kilogram', 'It is used only in phones', 'It contains no lithium', 'It runs down much faster'], explain: 'LFP contains iron and phosphate, with no expensive cobalt and nickel.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Li-ion 3,7 V': 'Li-ion 3.7 V'
+  }
 });

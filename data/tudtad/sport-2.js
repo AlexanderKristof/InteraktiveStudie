@@ -548,8 +548,8 @@ STUDIE.addFacts([
   },
   {
     id: 'sporttud-alvas-kosar', cat: 'sport', sport: 'altalanos', theme: 'edzes',
-    q: 'egy stanfordi kísérletben a kosarasok **büntetődobás-pontossága kb. 9%-kal javult**, miután hetekig többet aludtak?',
-    why: 'Cheri Mah és munkatársai (2011) a Stanford Egyetem férfi kosárlabdacsapatának 11 játékosát kérték meg, hogy 5–7 héten át éjszakánként **legalább 10 órát töltsenek ágyban**. Átlagosan közel 2 órával többet aludtak, mint korábban.\n\nAz eredmény: a büntetődobás és a hárompontos dobás pontossága **kb. 9%-kal** javult, a sprintidő kb. 0,7 másodperccel csökkent, a reakcióidő is javult. A kísérlet kicsi volt, kontrollcsoport nélkül, de jól illeszkedik ahhoz, amit tudunk: alvás közben **rögzülnek a tanult mozdulatok**, és regenerálódnak az izmok.',
+    q: 'egy stanfordi kísérletben a kosarasok **büntetődobás-pontossága kb. 9 százalékponttal javult**, miután hetekig többet aludtak?',
+    why: 'Cheri Mah és munkatársai (2011) a Stanford Egyetem férfi kosárlabdacsapatának 11 játékosát kérték meg, hogy 5–7 héten át éjszakánként **legalább 10 órát töltsenek ágyban**. Átlagosan közel 2 órával többet aludtak, mint korábban.\n\nAz eredmény: a büntetődobás és a hárompontos dobás pontossága **kb. 9 százalékponttal** javult, a sprintidő kb. 0,7 másodperccel csökkent, a reakcióidő is javult. A kísérlet kicsi volt, kontrollcsoport nélkül, de jól illeszkedik ahhoz, amit tudunk: alvás közben **rögzülnek a tanult mozdulatok**, és regenerálódnak az izmok.',
     links: ['lecke:sport/edzeselmelet', 'lecke:sport/kosarlabda', 'modell:agy#hipofizis', 'lecke:bio-alap/emberi-test-2']
   },
   {

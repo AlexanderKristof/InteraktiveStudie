@@ -101,5 +101,13 @@ STUDIE.addTr('en', 'model', 'novenyisejt', {
     { q: 'Is it true that plant cells have no mitochondria because the chloroplast replaces them?', options: ['Not true: plant cells have mitochondria too, and they respire day and night', 'True: the chloroplast replaces the mitochondrion', 'Only root cells have mitochondria, never leaf cells', 'Mitochondria form only at night'], explain: 'The chloroplast binds the energy of light into sugar, and the mitochondrion releases energy (ATP) from this sugar. The two complement each other, and leaf cells have both.' },
     { q: 'What is the job of the plasmodesmata?', options: ['Passing through the cell wall, they connect the cytoplasm of neighbouring cells', 'They absorb light for photosynthesis', 'They store the cell sap', 'They fix the nucleus to the cell wall'], explain: 'Plasmodesmata are channels lined with cell membrane that run through the wall. Water, sugars, ions and certain proteins pass through them into the neighbouring cell.' },
     { q: 'What is the plant cell wall mainly made of?', options: ['Cellulose', 'Starch', 'Chitin', 'Protein'], explain: 'The framework of the plant cell wall is cellulose: bundles of long, straight glucose chains glued together by hemicellulose and pectin. Chitin is found in the cell walls of fungi and the skeletons of insects, and starch is a stored nutrient.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Növényi sejt – metszet': 'Plant cell – section',
+    'sematikus rajz, nem méretarányos (kb. 10–100 µm)': 'schematic drawing, not to scale (about 10–100 µm)',
+    'cellulóz sejtfal': 'cellulose cell wall',
+    'citoszol': 'cytosol',
+    'sejtnedv': 'cell sap'
+  }
 });

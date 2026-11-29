@@ -107,5 +107,14 @@ STUDIE.addTr('en', 'model', 'szelturbina', {
     { q: 'What is the job of the gearbox (speed increaser)?', options: ['It turns the slow rotation of the rotor into the fast rotation the generator needs', 'It turns the nacelle into the wind', 'It raises the voltage', 'It stops the rotor in a storm'], explain: 'It speeds up from about 10–15 rpm to about 1000–1800 rpm. The voltage is raised by the transformer.' },
     { q: 'How does a turbine mainly stop its rotor in a storm?', options: ['It turns the blades edge-on to the wind (feathering)', 'Only with the disc brake', 'It turns the nacelle away from the wind', 'It switches off the transformer'], explain: 'The pitch system brakes aerodynamically; the mechanical brake only locks the almost stationary rotor.' },
     { q: 'Why are turbines built on such tall towers?', options: ['Because the wind is stronger and steadier up high', 'So that they can be seen from far away', 'So that birds cannot reach them', 'Because that makes the blades lighter'], explain: 'Near the ground the roughness of the surface slows the wind; because of v³, even a small increase in speed means a lot of extra energy.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Vízszintes tengelyű szélturbina': 'Horizontal-axis wind turbine',
+    'oldalnézet · a gondola metszetben, nagyítva': 'side view · nacelle in section, enlarged',
+    'talaj': 'ground',
+    'szél  v': 'wind  v',
+    'agymagasság 100–170 m': 'hub height 100–170 m',
+    'hálózat →': 'grid →'
+  }
 });

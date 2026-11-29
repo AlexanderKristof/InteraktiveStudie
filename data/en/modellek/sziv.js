@@ -99,5 +99,15 @@ STUDIE.addTr('en', 'model', 'sziv', {
     { q: 'What normally starts the heartbeat?', options: ['The sinoatrial node in the right atrium', 'The brain, for every single beat', 'The AV node', 'The coronary arteries'], explain: 'The cells of the sinoatrial node generate impulses by themselves; the nervous system only speeds them up or slows them down.' },
     { q: 'What causes the first heart sound?', options: ['The closing of the atrioventricular valves', 'The closing of the semilunar valves', 'The contraction of the atria', 'Blood rubbing against the aorta'], explain: 'The atrioventricular valves slam shut at the start of ventricular systole; the second heart sound is the closing of the semilunar valves.' },
     { q: 'What does the QRS complex on an ECG show?', options: ['The excitation of the ventricles', 'The excitation of the atria', 'The recovery of the ventricles', 'The opening of the valves'], explain: 'P = atrial excitation, QRS = ventricular excitation (depolarisation), T = ventricular repolarisation.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Az emberi szív – elölnézet, metszet': 'The human heart – front view, section',
+    'oxigéndús vér': 'oxygen-rich blood',
+    'oxigénszegény vér': 'oxygen-poor blood',
+    'a test jobb oldala = a rajz bal oldala': 'body’s right = left side of drawing',
+    'EKG: egy szívverés': 'ECG: one heartbeat',
+    'felső': 'upper',
+    'alsó': 'lower'
+  }
 });

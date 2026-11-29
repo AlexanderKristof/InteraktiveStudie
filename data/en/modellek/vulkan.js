@@ -102,5 +102,19 @@ STUDIE.addTr('en', 'model', 'vulkan', {
     { q: 'Where do most of the Earth’s volcanoes form?', options: ['At the boundaries of tectonic plates (e.g. along the Pacific Ring of Fire)', 'At random in the middle of continents', 'Only in the polar regions', 'In deserts'], explain: 'Along subduction zones and mid-ocean ridges; the exceptions are volcanoes above hot spots (e.g. Hawaii).' },
     { q: 'On the VEI (Volcanic Explosivity Index) scale, roughly how many times more material does a value one step higher mean?', options: ['Ten times more', 'Twice as much', 'The same amount', 'A hundred times less'], explain: 'The scale is logarithmic: from VEI 2 on, each step is ten times the tephra volume.' },
     { q: 'Why is a stratovolcano called a “stratovolcano” (layered volcano)?', options: ['Because its cone is built up from alternating layers of lava and ash', 'Because it has several vents', 'Because it is covered by layers of ice', 'Because it is always in the sea'], explain: 'The alternating layers of lava and tephra from many eruptions build up the steep cone (e.g. Mount Fuji, Vesuvius).' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Rétegvulkán alábukási zóna fölött': 'Stratovolcano above a subduction zone',
+    'nem méretarányos: a valóságban a magmakamra': 'not to scale: in reality the magma chamber is',
+    'több km, az olvadási zóna kb. 100 km mélyen van': 'several km deep, the melting zone about 100 km',
+    'óceán': 'ocean',
+    'kontinentális kéreg': 'continental crust',
+    'köpeny (asztenoszféra)': 'mantle (asthenosphere)',
+    'kéreg alja (Moho)': 'base of crust (Moho)',
+    'óceáni lemez': 'oceanic plate',
+    'mélytengeri árok': 'ocean trench',
+    'alábukás (szubdukció)': 'subduction',
+    'olvadási zóna': 'melting zone'
+  }
 });

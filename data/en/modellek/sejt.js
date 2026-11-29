@@ -99,5 +99,12 @@ STUDIE.addTr('en', 'model', 'sejt', {
     { q: 'What is the correct order on the path of a secreted protein?', options: ['DNA → mRNA → ribosome (rough ER) → Golgi → vesicle → cell membrane', 'Golgi → DNA → mitochondrion → cell membrane', 'Ribosome → nucleus → lysosome → DNA', 'Cell membrane → Golgi → ER → nucleus'], explain: 'Transcription in the nucleus, translation on an ER-bound ribosome, modification in the Golgi, and finally exocytosis.' },
     { q: 'What molecules mainly form the basis of the cell membrane?', options: ['A phospholipid bilayer', 'Cellulose', 'DNA', 'Starch'], explain: 'The water-loving heads of the phospholipids face outwards and the water-repelling tails inwards. Cellulose is the material of the plant cell wall, which animal cells lack.' },
     { q: 'What supports the idea that mitochondria were once independent bacteria?', options: ['They have their own DNA and a double membrane, and they reproduce by dividing', 'They are green', 'They are inside the nucleus', 'They are bigger than the cell'], explain: 'This is the endosymbiotic theory. Mitochondrial DNA is circular like that of bacteria, and their ribosomes are bacteria-like too.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Állati sejt – metszet': 'Animal cell – section',
+    'sematikus rajz, nem méretarányos': 'schematic drawing, not to scale',
+    'egy emberi sejt átmérője kb. 10–30 µm (0,01–0,03 mm)': 'a human cell is about 10–30 µm across (0.01–0.03 mm)',
+    'citoszol': 'cytosol'
+  }
 });

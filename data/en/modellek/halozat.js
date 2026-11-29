@@ -102,5 +102,23 @@ STUDIE.addTr('en', 'model', 'halozat', {
     { q: 'Why is a single public IP address enough for a whole home?', options: ['Because the router uses NAT to translate the private addresses into the public one', 'Because only one device can use the internet at a time', 'Because the switch sends every packet to everyone', 'Because Wi-Fi doesn’t use IP addresses'], explain: 'NAT uses the port numbers to keep track of which connection belongs to which device inside.' },
     { q: 'Which Wi-Fi band reaches further and gets through walls better?', options: ['The 2.4 GHz band', 'The 5 GHz band', 'The 6 GHz band', 'They are all the same'], explain: 'Walls absorb lower-frequency waves less, but the 2.4 GHz band is narrower, so it is slower and more crowded.' },
     { q: 'What does it mean that the internet is packet-switched?', options: ['Data is split into small packets that reach their destination independently, from router to router', 'A separate wire is connected up for every call', 'The data is sent by post', 'Only one packet can be on its way at a time'], explain: 'Thanks to packet switching many users can share the lines, and if something fails the packets can still reach their destination by a detour.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Otthoni hálózat és az internet': 'Home network and the internet',
+    'a lakástól az optikai kábelen át az adatközpontig': 'from the home over fibre to the data centre',
+    'Otthon (lakás)': 'Home (flat)',
+    'helyi hálózat · 192.168.1.x': 'local network · 192.168.1.x',
+    'Internetszolgáltató': 'Internet provider',
+    'OLT · DNS-szerver': 'OLT · DNS server',
+    'Adatközpont': 'Data centre',
+    'pl. a weboldal szervere': 'e.g. the website’s server',
+    'internet gerinchálózat': 'internet backbone',
+    'router · DHCP-szerver': 'router · DHCP server',
+    'nyilvános cím (NAT)': 'public address (NAT)',
+    'telefon': 'phone',
+    'tévé': 'TV',
+    'pelda.hu → 203.0.113.10': 'example.org → 203.0.113.10',
+    'név → IP-cím „telefonkönyv”': 'name → IP “phone book”'
+  }
 });

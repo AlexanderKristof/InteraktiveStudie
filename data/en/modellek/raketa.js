@@ -120,5 +120,28 @@ STUDIE.addTr('en', 'model', 'raketa', {
     { q: 'What are the grid fins for?', options: ['For steering the returning first stage through the atmosphere', 'For jettisoning the fairing', 'For unfolding the satellite’s solar panels', 'For cooling the engines'], explain: 'On the way back they open, and by turning they guide the stage towards the landing site.' },
     { q: 'Why is the nozzle of the second-stage engine longer?', options: ['Because in vacuum the gas can expand further, giving more thrust', 'To make it louder', 'Because it uses more propellant', 'To make the stage look nicer'], explain: 'In empty space there is no outside pressure, so it is worth expanding the gas more; on the ground this would cause flow separation.' },
     { q: 'According to the Tsiolkovsky equation, what does a rocket’s change in velocity depend on?', options: ['The exhaust velocity and the ratio of initial to final mass', 'Only the number of engines', 'The colour and shape of the rocket', 'Only the latitude of the launch site'], explain: 'Δv = v_e · ln(m₀/m₁).' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Kétlépcsős hordozórakéta – felvágva': 'Two-stage launch vehicle – cutaway',
+    'kerozin + folyékony oxigén, visszatérő első lépcső (kb. Falcon 9 felépítés)': 'kerosene + liquid oxygen, returning first stage (roughly a Falcon 9 layout)',
+    'kb. 70 m magas, 3,7 m átmérőjű · a vastagság kb. kétszeresére nagyítva': 'about 70 m tall, 3.7 m in diameter · width exaggerated about 2×',
+    'Egy repülés útvonala (nem méretarányos)': 'Flight path (not to scale)',
+    'indítás': 'launch',
+    'lépcsőelválás': 'stage separation',
+    'kb. 2,5 perc': 'about 2.5 min',
+    'pályára állás': 'orbit insertion',
+    'az első lépcső': 'the first stage',
+    'visszatér és': 'returns and',
+    'leszáll (uszály)': 'lands (barge)',
+    '2. lépcső': '2nd stage',
+    '1. lépcső': '1st stage',
+    '(visszatér)': '(returns)',
+    'MŰHOLD': 'SATELLITE',
+    'BURKOLAT': 'FAIRING',
+    'lépcsőközi gyűrű': 'interstage',
+    'folyékony O₂': 'liquid O₂',
+    'ELSŐ LÉPCSŐ': 'FIRST STAGE',
+    'kerozin': 'kerosene'
+  }
 });

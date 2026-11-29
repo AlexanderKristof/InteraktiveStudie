@@ -107,5 +107,25 @@ STUDIE.addTr('en', 'model', 'atomeromu', {
     { q: 'Why is the steam that drives the turbine not radioactive?', options: ['Because in the steam generator the water of the primary and secondary circuits does not mix', 'Because the steam is too hot for radiation', 'Because the turbine absorbs the radiation', 'Because the steam comes from the cooling tower'], explain: 'The primary water passes on its heat only through the tube wall of the steam generator; the secondary circuit is a separate, closed circuit.' },
     { q: 'What is the white “smoke” rising from a cooling tower?', options: ['Condensed water vapour (mist)', 'Radioactive gas', 'Carbon dioxide', 'Combustion products'], explain: 'In the cooling tower a small part of the warm water evaporates; in the cold, tiny water droplets condense out of the rising humid air, and that is what we see.' },
     { q: 'What do the control rods do when they are lowered deeper into the core?', options: ['They absorb more neutrons and the chain reaction slows down', 'They speed up the chain reaction', 'They heat the water', 'They bring fuel into the core'], explain: 'The rods are made of a neutron-absorbing material (e.g. boron carbide); in an emergency shutdown they drop in completely and stop the chain reaction.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Nyomottvizes atomerőmű – sematikus metszet': 'PWR nuclear power plant – schematic section',
+    'három külön vízkör: a radioaktív primer kör sosem keveredik a turbina gőzével és a hűtővízzel': 'three separate loops: radioactive primary water never mixes with turbine steam or cooling water',
+    'gépház': 'turbine hall',
+    'forró primer víz (~300 °C)': 'hot primary water (~300 °C)',
+    'visszatérő primer víz': 'returning primary water',
+    'gőz': 'steam',
+    'tápvíz (szekunder kör)': 'feedwater (secondary)',
+    'felmelegedett hűtővíz': 'warmed cooling water',
+    'lehűlt hűtővíz': 'cooled water',
+    'védőépület': 'containment',
+    'cseppleválasztó': 'moisture separator',
+    'NNY': 'HP',
+    'KNY': 'LP',
+    'vákuum ~0,05 bar': 'vacuum ~0.05 bar',
+    'hűtőtorony': 'cooling tower',
+    'vagy folyóvíz (Paks: Duna)': 'or river water (Paks: Danube)',
+    'országos hálózat →': 'national grid →'
+  }
 });

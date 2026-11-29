@@ -120,5 +120,10 @@ STUDIE.addTr('en', 'model', 'mosogep', {
     { q: 'Why does the machine shake more at the start of spinning than at full speed?', options: ['Because during the run-up the speed passes through the natural frequency of the suspension (resonance)', 'Because the motor is weakest then', 'Because there is most water in the drum then', 'Because that is when the door lock releases'], explain: 'The natural frequency of the spring suspension is a few Hz; when the rotation frequency of the drum matches it, the displacement grows. At higher speeds the system is above resonance and calmer.' },
     { q: 'What do the surfactants in detergent do?', options: ['They bind to water with one end and to fat with the other, enclosing greasy dirt in micelles that float in the water', 'They heat the water', 'They dye the clothes white', 'They bind the metal in the drum'], explain: 'A surfactant molecule has a double nature: its polar head is water-loving, its non-polar carbon chain fat-loving. It reduces surface tension and encloses fat in micelles.' },
     { q: 'What is the job of the solenoid valve?', options: ['It opens and closes the water inlet on an electrical signal', 'It pumps out the dirty water', 'It locks the door', 'It measures the water temperature'], explain: 'The current through the coil moves the iron core and the valve opens; without current it is closed, so no water flows in even during a power cut.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Elöltöltős mosógép': 'Front-loading washer',
+    '„röntgenkép”: a ház és a műanyag üst áttetsző': '“X-ray”: housing and plastic tub see-through'
+  }
 });

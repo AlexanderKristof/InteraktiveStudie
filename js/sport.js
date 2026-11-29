@@ -4,11 +4,11 @@
   'use strict';
   var S = window.STUDIE, esc = S.esc;
   S.SPORTS = [
-    ['foci', '⚽', 'Labdarúgás'], ['f1', '🏎️', 'Forma–1'], ['kosar', '🏀', 'Kosárlabda'], ['tenisz', '🎾', 'Tenisz'],
-    ['uszas', '🏊', 'Úszás'], ['atletika', '🏃', 'Atlétika'], ['kezilabda', '🤾', 'Kézilabda'], ['vizilabda', '🤽', 'Vízilabda'],
-    ['kerekpar', '🚴', 'Kerékpár'], ['vivas', '🤺', 'Vívás'], ['kajak', '🛶', 'Kajak-kenu'], ['jegkorong', '🏒', 'Jégkorong'],
-    ['torna', '🤸', 'Torna'], ['kuzdo', '🥊', 'Küzdősportok'], ['teli', '⛷️', 'Téli sportok'], ['sakk', '♟️', 'Sakk'],
-    ['altalanos', '💪', 'Sporttudomány']
+    ['foci', '⚽', S.t('Labdarúgás')], ['f1', '🏎️', S.t('Forma–1')], ['kosar', '🏀', S.t('Kosárlabda')], ['tenisz', '🎾', S.t('Tenisz')],
+    ['uszas', '🏊', S.t('Úszás')], ['atletika', '🏃', S.t('Atlétika')], ['kezilabda', '🤾', S.t('Kézilabda')], ['vizilabda', '🤽', S.t('Vízilabda')],
+    ['kerekpar', '🚴', S.t('Kerékpár')], ['vivas', '🤺', S.t('Vívás')], ['kajak', '🛶', S.t('Kajak-kenu')], ['jegkorong', '🏒', S.t('Jégkorong')],
+    ['torna', '🤸', S.t('Torna')], ['kuzdo', '🥊', S.t('Küzdősportok')], ['teli', '⛷️', S.t('Téli sportok')], ['sakk', '♟️', S.t('Sakk')],
+    ['altalanos', '💪', S.t('Sporttudomány')]
   ];
   S.sportLabel = function (id) { var x = S.SPORTS.filter(function (s) { return s[0] === id; })[0]; return x ? x[1] + ' ' + x[2] : ''; };
 
@@ -32,7 +32,7 @@
       '<section class="sport-hero"><h1>' + S.t('⚽ Sport és tudomány') + '</h1><p class="lead">Miért kanyarodik a szabadrúgás? Hány g-t bír ki egy F1-pilóta? Hogyan edzenek a világ legjobbjai? ' +
       'Tudomány, rekordok és igaz történetek kitartásról és fejlődésről. Pletyka nélkül.</p></section>' +
       '<div class="sport-grid" id="sp-grid">' + S.SPORTS.filter(function (s) { return counts[s[0]]; }).map(function (s) {
-        return '<button type="button" class="sport-tile" data-sp="' + s[0] + '"><span class="ico">' + s[1] + '</span><b>' + s[2] + '</b><small>' + counts[s[0]] + ' érdekesség</small></button>';
+        return '<button type="button" class="sport-tile" data-sp="' + s[0] + '"><span class="ico">' + s[1] + '</span><b>' + s[2] + '</b><small>' + S.t('{n} érdekesség', { n: counts[s[0]] }) + '</small></button>';
       }).join('') + '</div>' +
       (all.some(function (f) { return f.theme === 'edzes'; }) ? '<button type="button" class="card train-band" id="sp-train"><span class="ico">🏋️</span><span><b>' + S.t('Így edzenek a legjobbak') + '</b>' +
         '<small>Agyedzés, vizualizáció, alvás, regeneráció, technika: ' + all.filter(function (f) { return f.theme === 'edzes'; }).length + ' tudományos edzéstitok sportolóktól</small></span><span class="btn primary">' + S.t('Mutasd →') + '</span></button>' : '') +

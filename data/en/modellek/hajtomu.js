@@ -101,5 +101,20 @@ STUDIE.addTr('en', 'model', 'hajtomu', {
     { q: 'Why is a high-bypass engine more economical?', options: ['Because it accelerates a lot of air a little, so less energy is lost in the jet', 'Because its fan is smaller', 'Because it has no combustion chamber', 'Because the exhaust gas is faster'], explain: 'Thrust is ṁ·Δv, and the energy lost in the jet is ½·ṁ·Δv². With a large ṁ and a small Δv, the same thrust comes from less energy.' },
     { q: 'Why are high-pressure turbine blades made from a single crystal?', options: ['Because without grain boundaries they creep (stretch) much less at high temperature', 'Because it is cheaper', 'Because it is transparent', 'Because it is easier to balance'], explain: 'Creep starts mainly along grain boundaries. With cooling holes and a ceramic coating, a single-crystal blade can withstand gas above 1500 °C.' },
     { q: 'Who built the world’s first working turboprop engine in 1940?', options: ['György Jendrassik', 'Frank Whittle', 'Donát Bánki', 'Hans von Ohain'], explain: 'György Jendrassik’s Cs-1 engine was made at the Ganz works in Budapest and ran on the test bed in 1940.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Kétáramú sugárhajtómű (turbofan) – hosszmetszet': 'Turbofan jet engine – longitudinal section',
+    'balról jön a levegő · a felső és az alsó fél tükörképe egymásnak · a színek a hőmérsékletet jelzik': 'air enters from the left · the upper and lower halves are mirror images · colours show temperature',
+    '1. szívás': '1. intake',
+    '2. sűrítés': '2. compress',
+    '3. égés': '3. burn',
+    '4. tágulás': '4. expand',
+    'kiáramlás': 'exhaust',
+    'hideg (megkerülő) áram': 'cold (bypass) stream',
+    '≈ 90% a levegőnek': '≈ 90% of the air',
+    'meleg áram': 'hot stream',
+    'kb. 500 °C': 'about 500 °C',
+    'hideg sugár': 'cold jet'
+  }
 });

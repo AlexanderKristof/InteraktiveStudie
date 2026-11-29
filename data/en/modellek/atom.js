@@ -84,5 +84,15 @@ STUDIE.addTr('en', 'model', 'atom', {
     { q: 'Which quarks make up a proton?', options: ['Two u quarks and one d quark', 'One u quark and two d quarks', 'Three electrons', 'It is not made of anything'], explain: '+2/3 +2/3 −1/3 = +1, the charge of the proton. The neutron is udd: 0 charge.' },
     { q: 'How many valence electrons does silicon have?', options: ['4', '2', '8', '14'], explain: '14 = 2 + 8 + 4. With its 4 outer electrons it bonds to its 4 neighbours in the crystal.' },
     { q: 'Where was the silicon your processor is made of formed?', options: ['Inside a massive star', 'In the first minutes after the Big Bang', 'In the Earth’s core', 'In a factory'], explain: 'The Big Bang produced only hydrogen, helium and a little lithium; silicon formed in stars and was scattered by a supernova.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Szilícium (Si)': 'Silicon (Si)',
+    '14 proton · 14 neutron · 14 elektron': '14 protons · 14 neutrons · 14 electrons',
+    '(nem méretarányos)': '(not to scale)',
+    'proton nagyítva': 'proton, magnified',
+    'neutron nagyítva': 'neutron, magnified',
+    'ha a mag egy borsó (•)…': 'if the nucleus is a pea (•)…',
+    '…az atom egy stadion': '…the atom is a stadium'
+  }
 });

@@ -118,5 +118,10 @@ STUDIE.addTr('en', 'model', 'robotporszivo', {
     { q: 'How does a robot vacuum turn?', options: ['Its left and right wheels turn at different speeds', 'It steers its front wheel, like a car', 'It turns with the side brush', 'The LiDAR turns it'], explain: 'This is differential drive: if one wheel is faster, the robot turns towards the slower one; if they turn in opposite directions, it turns on the spot.' },
     { q: 'What does SLAM mean?', options: ['It makes a map and works out its own position on it at the same time', 'A type of suction motor', 'The charging method', 'The filter standard'], explain: 'Simultaneous Localization and Mapping: locating itself and mapping at the same time.' },
     { q: 'What is the job of the HEPA filter?', options: ['It holds back even very tiny dust particles before the air gets out', 'It measures the amount of dust', 'It cools the suction motor', 'It removes smells from the home'], explain: 'The dense, accordion-folded filter catches almost all particles below a micrometre, which is why it is good for people with allergies.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Robotporszívó dokkolóval': 'Robot vacuum with dock',
+    'átlátszó fedéllel, mögötte a töltő dokkoló': 'see-through lid, charging dock behind'
+  }
 });

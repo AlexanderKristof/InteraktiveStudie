@@ -78,5 +78,15 @@ STUDIE.addTr('en', 'model', 'tranzisztor', {
     { q: 'What is the gate insulator (gate oxide) for?', options: ['It separates the gate from the channel, but the field passes through it', 'It conducts current from the source to the drain', 'It cools the transistor', 'It stores the data'], explain: 'Electrons cannot get through the insulator, but the gate’s electric field can.' },
     { q: 'How does silicon become n-type (source, drain)?', options: ['Arsenic or phosphorus atoms are put into it (ion implantation)', 'It is painted blue', 'It is cooled down', 'Boron is added to it'], explain: 'A dopant atom with 5 valence electrons gives one free electron. Boron (3 electrons) creates p-type silicon.' },
     { q: 'What is the key idea of the FinFET?', options: ['The gate wraps around the channel on several sides', 'It is cooled with the help of fish', 'It contains no silicon', 'It is twice as big as a planar transistor'], explain: 'The gate grips the vertical silicon “fin” on three sides, so it can control it better.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Kapu (G)': 'Gate (G)',
+    'fém / poliszilícium': 'metal / polysilicon',
+    'HfO₂ / SiO₂ – pár atomnyi': 'HfO₂ / SiO₂ – a few atoms',
+    'Forrás (S)': 'Source (S)',
+    'Nyelő (D)': 'Drain (D)',
+    'p-típusú szilícium (szubsztrát)': 'p-type silicon (substrate)',
+    'kevés bór atom → sok „lyuk” (+)': 'few boron atoms → many “holes” (+)'
+  }
 });

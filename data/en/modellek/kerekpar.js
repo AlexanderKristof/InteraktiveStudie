@@ -114,5 +114,15 @@ STUDIE.addTr('en', 'model', 'kerekpar', {
     { q: 'What does the freewheel in the rear hub do?', options: ['If you stop pedalling, the wheel can keep turning while the pedals stay still', 'It brakes the rear wheel', 'It chooses the right gear ratio', 'It pumps up the tyre while riding'], explain: 'The freewheel is a one-way clutch: it drives the wheel forwards, but while coasting the wheel “clicks away” from the drive.' },
     { q: 'Why is the classic bicycle frame made of triangles?', options: ['Because a triangle is a rigid shape: its sides fix its angles, so it does not distort under load', 'Because it makes painting cheaper', 'Because the triangle is the heaviest shape', 'Because it needs less welding than a straight bar'], explain: 'A quadrilateral can shift at its corners (it distorts into a parallelogram), a triangle cannot; that is why the diamond frame is light and stiff.' },
     { q: 'Under the Hungarian Highway Code (KRESZ), which brake set-up is compulsory on a bicycle used on public roads?', options: ['Two independent brakes: one for the front wheel and one for the rear', 'A single brake on either wheel is enough', 'Only a coaster brake on the rear wheel', 'Disc brakes on both wheels'], explain: 'The KRESZ requires two independently operated brakes that work in both dry and wet weather, one acting on the front wheel and the other on the rear. Whether they are rim or disc brakes does not matter.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Kerékpár – oldalnézet a hajtásoldalról': 'Bicycle – side view from the drive side',
+    'országúti kerékpár dobókormánnyal és peremfékkel · a menetirány jobbra': 'road bike with drop handlebars and rim brakes · riding to the right',
+    'Áttétel – mennyit gurulsz egy tekeréssel?': 'Gearing – how far per pedal turn?',
+    'elöl 50 fog, hátul 20 fog → 50 : 20 = 2,5': '50 teeth front, 20 teeth rear → 50 : 20 = 2.5',
+    '1 hajtókar-fordulat = 2,5 kerékfordulat': '1 crank turn = 2.5 wheel turns',
+    'a kerék kerülete kb. 2,1 m': 'wheel circumference ≈ 2.1 m',
+    '→ kb. 5,3 m egyetlen tekeréssel': '→ about 5.3 m per pedal turn'
+  }
 });

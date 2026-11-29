@@ -101,5 +101,17 @@ STUDIE.addTr('en', 'model', 'villanymotor', {
     { q: 'Why is the iron core of the stator and rotor made of thin, insulated sheets?', options: ['To keep eddy-current losses small', 'To make it easier to bolt together', 'So that the water cools better', 'So that the magnet can’t touch it'], explain: 'The changing magnetic field would also induce currents in the iron; the insulated sheets interrupt the path of these circulating currents.' },
     { q: 'What is the job of the resolver?', options: ['Measuring the exact angular position of the rotor', 'Cooling the motor', 'Raising the voltage', 'Lubricating the shaft'], explain: 'The inverter can only switch the current at the right moment if it knows where the magnets are.' },
     { q: 'What happens during regeneration?', options: ['The motor works as a generator, producing current and charging the battery', 'The motor turns faster', 'The magnets become demagnetised', 'The battery cools down'], explain: 'The wheels turn the rotor, the magnets induce a voltage in the windings, and the inverter turns it into direct current.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Villanyautó-hajtómotor – állandó mágneses szinkronmotor': 'EV drive motor – permanent magnet synchronous motor',
+    'negyedkivágásos rajz · a forgórész mágnesei: piros = északi, kék = déli pólus': 'quarter cutaway · rotor magnets: red = north pole, blue = south pole',
+    'réz tekercselés': 'copper winding',
+    'elektrotechnikai acéllemez': 'electrical steel sheets',
+    'hűtőfolyadék': 'coolant',
+    'nagyfeszültség (400–800 V)': 'high voltage (400–800 V)',
+    'hűtőfolyadék be': 'coolant in',
+    'ki (melegebb)': 'out (warmer)',
+    'sin / cos jel': 'sin / cos signal'
+  }
 });

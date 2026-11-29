@@ -102,5 +102,11 @@ STUDIE.addTr('en', 'model', 'dron', {
     { q: 'What does the gyroscope on the flight controller measure?', options: ['The drone’s angular velocity, i.e. how fast it is turning about its axes', 'The air pressure', 'The drone’s geographical position', 'The battery’s state of charge'], explain: 'The MEMS gyroscope measures the rate of rotation about the three axes; from this and the accelerometer the controller calculates the tilt angle.' },
     { q: 'In theory, how much current can a 1500 mAh, 100C LiPo battery deliver?', options: ['150 A', '15 A', '1.5 A', '1500 A'], explain: 'I_max = C · Q = 100 · 1.5 Ah = 150 A. In reality the internal resistance and heating allow a smaller continuous current.' },
     { q: 'Under EU rules, when does a drone operator in the open category have to register?', options: ['If the drone weighs at least 250 g, or if it has a camera (except drones that count as toys)', 'Never, if they only fly as a hobby', 'Only if the drone is heavier than 25 kg', 'Only if they fly at night'], explain: 'Under Regulation (EU) 2019/947, operators of drones weighing 250 g or more, or capable of capturing personal data (e.g. with a camera), must register with the national authority.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Kvadkopter (négyrotoros drón)': 'Quadcopter (four-rotor drone)',
+    'a felső fedlap átlátszó; elöl (jobbra lent) a kamera': 'top cover transparent; camera at front (bottom right)',
+    'LiPo 4S · 14,8 V': 'LiPo 4S · 14.8 V'
+  }
 });

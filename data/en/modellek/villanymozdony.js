@@ -114,5 +114,15 @@ STUDIE.addTr('en', 'model', 'villanymozdony', {
     { q: 'Why does an electric locomotive need to weigh about 85–90 tonnes?', options: ['Because the tractive force depends on the grip between wheel and rail, which is proportional to the mass', 'Because the overhead line only allows heavy vehicles', 'Because the transformer alone weighs 80 tonnes', 'Because this way it uses less energy'], explain: 'The maximum tractive force is F ≤ μ·m·g. For a steel wheel on a steel rail μ is only about 0.3, so a large mass is needed so that the wheels do not spin when starting.' },
     { q: 'What happens during electric (regenerative) braking?', options: ['The traction motors work as generators and feed the energy back into the overhead line', 'The brake discs produce electricity', 'The transformer switches off and the train coasts freely', 'The pantograph lowers and brakes against the wire'], explain: 'When braking, the motors turn the train’s kinetic energy into electrical energy. The converter and the transformer return this to the grid, where, for example, another train that is accelerating uses it.' },
     { q: 'What is the job of the ETCS antenna mounted under the locomotive?', options: ['It reads the messages of the balises built into the track so that the on-board system knows the permitted speed and the movement authority', 'It measures the temperature of the rail', 'It takes current from the rail', 'It receives radio music for the driver'], explain: 'Balises pass location-specific information (position, speed limit, movement authority) to the passing locomotive. The on-board unit calculates the braking curve from this and applies the brakes if necessary.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Villamos mozdony (Bo’Bo’, 25 kV 50 Hz)': 'Electric locomotive (Bo’Bo’, 25 kV 50 Hz)',
+    'oldalnézet, a géptér oldalfala „átlátszó”; kb. 19 m hosszú, 85–90 t': 'side view, machine-room wall “see-through”; about 19 m long, 85–90 t',
+    'munkavezeték 25 kV': 'contact wire 25 kV',
+    '25 kV → ~1,5 kV': '25 kV → ~1.5 kV',
+    'géptér': 'machine room',
+    'kompr.': 'compr.',
+    'baliz': 'balise'
+  }
 });

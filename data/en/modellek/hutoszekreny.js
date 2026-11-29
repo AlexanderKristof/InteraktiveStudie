@@ -119,5 +119,17 @@ STUDIE.addTr('en', 'model', 'hutoszekreny', {
     { q: 'Which refrigerant is used in most household fridges in Europe today?', options: ['Isobutane (R600a)', 'Ammonia', 'Freon (CFC-12)', 'Carbon dioxide'], explain: 'Isobutane is a natural gas, it does not damage the ozone layer and its GWP is about 3; a fridge contains only a few dozen grams.' },
     { q: 'Why is there a magnet in the door seal?', options: ['So that it seals airtight but can still be opened easily, even from inside', 'So that the refrigerant does not leak out', 'So that it cools the door', 'So that it switches the lamp'], explain: 'The magnet pulls the seal tightly to the edge, yet little force is needed to open it. This is why it replaced the old latch closures.' },
     { q: 'What does the defrost heater do in a no-frost fridge?', options: ['From time to time it melts the frost frozen onto the evaporator', 'It warms the crisper drawer', 'It heats the compressor before starting', 'It stops the freezer cooling below −18 °C'], explain: 'The moisture in the air freezes out on the cold evaporator. The heating element melts this regularly, and the water evaporates in the tray on the compressor.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Hűtőszekrény – felül fagyasztós, no-frost kombi': 'Fridge-freezer – freezer on top, no-frost',
+    'kinyitott ajtókkal, átlátszó oldalfallal': 'doors open, side wall see-through',
+    'forró gáz (50–70 °C)': 'hot gas (50–70 °C)',
+    'meleg folyadék': 'warm liquid',
+    'hideg, forrásban (−25 °C)': 'cold, boiling (−25 °C)',
+    'hideg gőz (szívóoldal)': 'cold vapour (suction side)',
+    'PUR hab · 5 cm': 'PUR foam · 5 cm',
+    'FAGYI': 'ICE CREAM',
+    'TEJ': 'MILK'
+  }
 });

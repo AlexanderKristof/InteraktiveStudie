@@ -101,5 +101,42 @@ STUDIE.addTr('en', 'model', 'dns', {
     { q: 'Which enzyme separates the two strands during replication?', options: ['Helicase', 'Ligase', 'Primase', 'RNA polymerase'], explain: 'Helicase breaks the hydrogen bonds between the base pairs. Ligase joins the pieces together, and primase makes a starter sequence.' },
     { q: 'What does it mean that the two strands of DNA are antiparallel?', options: ['They run in opposite directions (5′→3′ and 3′→5′)', 'They are parallel and run the same way', 'They do not touch', 'One is DNA, the other RNA'], explain: 'This is why on the lagging strand the polymerase can only work in pieces (Okazaki fragments).' },
     { q: 'What did the Meselson–Stahl experiment (1958) prove?', options: ['Replication is semiconservative', 'DNA is a double helix', 'Genes are made of proteins', 'DNA has 4 bases'], explain: 'Every new DNA molecule has one old strand and one newly made strand.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'A DNS kettős spirálja': 'The DNA double helix',
+    'stilizált rajz, nem méretarányos': 'stylised drawing, not to scale',
+    'Nitrogénbázisok': 'Nitrogenous bases',
+    'adenin': 'adenine',
+    'timin': 'thymine',
+    'guanin': 'guanine',
+    'citozin': 'cytosine',
+    'pár': 'pair',
+    'Bázispárok: hidrogénkötések': 'Base pairs: hydrogen bonds',
+    'A = T · 2 hidrogénkötés': 'A = T · 2 hydrogen bonds',
+    'G ≡ C · 3 hidrogénkötés': 'G ≡ C · 3 hydrogen bonds',
+    'nagy árok': 'major groove',
+    'kb. 2,2 nm': '≈ 2.2 nm',
+    'kis árok': 'minor groove',
+    'kb. 1,2 nm': '≈ 1.2 nm',
+    'Egy nukleotid: foszfát + cukor + bázis': 'A nucleotide: phosphate + sugar + base',
+    'foszfát': 'phosphate',
+    'dezoxiribóz': 'deoxyribose',
+    'bázis (adenin)': 'base (adenine)',
+    'gén': 'gene',
+    'egy fehérje': 'a protein’s',
+    '„receptje”': '“recipe”',
+    'leolvasás': 'reading',
+    'Csomagolás: kromoszóma, hisztonok': 'Packaging: chromosome, histones',
+    'kromoszóma': 'chromosome',
+    'nukleoszómák: DNS hiszton-': 'nucleosomes: DNA wound',
+    'fehérjék köré tekerve': 'around histone proteins',
+    'Atomok: C, H, O, N, P': 'Atoms: C, H, O, N, P',
+    'szén · hidrogén · oxigén': 'carbon · hydrogen · oxygen',
+    'nitrogén · foszfor': 'nitrogen · phosphorus',
+    'egy menet': 'one turn',
+    '3,4 nm': '3.4 nm',
+    'bázispár': 'base pair',
+    'átmérő: 2 nm': 'diameter: 2 nm'
+  }
 });

@@ -107,5 +107,32 @@ STUDIE.addTr('en', 'model', 'csontvaz', {
     { q: 'How many neck (cervical) vertebrae does a human have?', options: ['7', '5', '12', '3'], explain: 'We have 7 cervical, 12 thoracic and 5 lumbar vertebrae; a giraffe also has 7 neck vertebrae.' },
     { q: 'Where does a child’s long bone grow in length?', options: ['In the growth plate, between the end of the bone and its shaft', 'In the middle of the bone, in the marrow cavity', 'Outside the periosteum', 'In the articular cartilage'], explain: 'In the growth plate the cartilage cells divide, and on the shaft side bone replaces the cartilage.' },
     { q: 'Which forearm bone is on the thumb side?', options: ['The radius', 'The ulna', 'The humerus', 'The fibula'], explain: 'The radius is on the thumb side and the ulna on the little-finger side; when the palm is turned over, the radius rolls over around the ulna.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Az emberi csontváz – elölnézet': 'The human skeleton – front view',
+    'a test bal oldala a rajz jobb oldala': 'body’s left = right side of drawing',
+    'csont': 'bone',
+    'porc': 'cartilage',
+    'Hány csontunk van?': 'How many bones?',
+    'koponya': 'skull',
+    'hallócsontocskák': 'ear ossicles',
+    'nyelvcsont': 'hyoid bone',
+    'gerinc (felnőtt)': 'spine (adult)',
+    'bordák + szegycsont': 'ribs + sternum',
+    'vállöv': 'shoulder girdle',
+    'két kar és kéz': 'arms and hands',
+    'két medencecsont': 'two hip bones',
+    'két láb és lábfej': 'legs and feet',
+    'összesen': 'total',
+    'Egy csöves csont belseje': 'Inside a long bone',
+    'szivacsos állomány a végeken': 'spongy bone at the ends',
+    'növekedési': 'growth',
+    'porckorong': 'plate',
+    'tömör': 'compact',
+    'kéreg': 'bone',
+    'velőüreg': 'marrow cavity',
+    '(sárga': '(yellow',
+    'csontvelő)': 'marrow)'
+  }
 });

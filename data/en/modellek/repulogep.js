@@ -118,5 +118,17 @@ STUDIE.addTr('en', 'model', 'repulogep', {
     { q: 'Where does an airliner store most of its fuel?', options: ['In the wings', 'In the tail', 'Under the cockpit', 'In the engines'], explain: 'The inside of the wing box is sealed and is the tank; in addition there is a centre tank under the fuselage.' },
     { q: 'If an aircraft’s speed doubles (everything else unchanged), by what factor does the lift increase?', options: ['Four times', 'Two times', 'Eight times', 'It does not change'], explain: 'L = ½·ρ·v²·S·C_L: lift is proportional to the square of the speed.' },
     { q: 'What is the most important job of the vertical stabiliser?', options: ['Directional stability: like a weather vane, it turns the aircraft into its direction of travel', 'It produces lift', 'It stores fuel', 'It brakes the aircraft when landing'], explain: 'If the nose turns sideways, the air coming from the side pushes the stabiliser back.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Utasszállító repülőgép – a törzs és a szárny felvágva': 'Airliner – fuselage and wing cut open',
+    'keskeny törzsű gép, kb. Airbus A320 / Boeing 737 méret · a közeli szárny áttetsző': 'narrow-body aircraft, about Airbus A320 / Boeing 737 size · near wing see-through',
+    'túloldali szárny': 'far wing',
+    'A repülés négy ereje': 'The four forces of flight',
+    'felhajtóerő': 'lift',
+    'súly': 'weight',
+    'tolóerő': 'thrust',
+    'ellenállás': 'drag',
+    'kerozin': 'kerosene'
+  }
 });

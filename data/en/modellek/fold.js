@@ -106,5 +106,32 @@ STUDIE.addTr('en', 'model', 'fold', {
     { q: 'What is the Mohorovičić discontinuity?', options: ['The boundary between the crust and the mantle', 'The boundary between the mantle and the core', 'The boundary between the outer and inner core', 'The top of the troposphere'], explain: 'The Moho is at the bottom of the crust: 5–10 km deep under the oceans and 30–70 km under the continents. Here earthquake waves speed up.' },
     { q: 'At what kind of plate boundary is new oceanic crust formed?', options: ['At a divergent boundary, e.g. a mid-ocean ridge', 'In a subduction zone', 'At a transform fault', 'Where continents collide'], explain: 'Magma rising between plates that are moving apart solidifies and builds new oceanic crust.' },
     { q: 'Which Hungarian scientist measured tiny changes in gravity with a torsion balance?', options: ['Loránd Eötvös', 'Ányos Jedlik', 'Albert Szent-Györgyi', 'John von Neumann'], explain: 'The Eötvös balance measures fine changes in the gravitational field; it was used worldwide in geological exploration, e.g. in the search for oil.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'A Föld szerkezete – kivágott gömb': 'The structure of the Earth – cutaway',
+    'a vékony külső rétegeket vastagabbra rajzoltuk · a valódi arányok lent': 'thin outer layers drawn thicker · true proportions below',
+    'Valódi arányok a felszíntől a középpontig (mélység)': 'True proportions from surface to centre (depth)',
+    'alsó köpeny': 'lower mantle',
+    'külső mag': 'outer core',
+    'folyékony vas': 'liquid iron',
+    'Szétváló (divergens)': 'Spreading (divergent)',
+    'óceánközépi hátság, pl. Izland': 'mid-ocean ridge, e.g. Iceland',
+    'Közeledő (alábukás)': 'Convergent (subduction)',
+    'árok és vulkánok, pl. Andok': 'trench and volcanoes, e.g. Andes',
+    'Elcsúszó (transzform)': 'Sliding (transform)',
+    'felülnézet, pl. Szent András': 'top view, e.g. San Andreas',
+    'A légkör rétegei': 'Atmosphere layers',
+    'troposzféra': 'troposphere',
+    '0–12 km · időjárás, felhők': '0–12 km · weather, clouds',
+    'sztratoszféra': 'stratosphere',
+    '12–50 km · ózonréteg': '12–50 km · ozone layer',
+    'mezoszféra': 'mesosphere',
+    '50–85 km · meteorok': '50–85 km · meteors',
+    'termoszféra': 'thermosphere',
+    '85–600 km · sarki fény, ISS': '85–600 km · aurora, ISS',
+    'exoszféra': 'exosphere',
+    '600 km felett · ritka gáz': 'above 600 km · thin gas',
+    'mágneses tengely': 'magnetic axis'
+  }
 });

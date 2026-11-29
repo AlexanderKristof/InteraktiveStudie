@@ -100,5 +100,18 @@ STUDIE.addTr('en', 'model', 'hoszivattyu', {
     { q: 'What happens to the refrigerant after the expansion valve?', options: ['Its pressure drops and it becomes very cold', 'It becomes very hot', 'It solidifies', 'It escapes into the air'], explain: 'After throttling, part of the liquid boils, and this cools the whole mixture to around −10 °C.' },
     { q: 'What does it mean if a heat pump has a COP of 4?', options: ['It gives 4 kWh of heat from 1 kWh of electricity', 'Its efficiency is 4%', 'It works down to 4 °C', 'It draws 4 kW of electricity'], explain: 'COP is the ratio of the heat given off to the electrical energy taken in. The “extra” comes from the outside air.' },
     { q: 'Which component makes defrosting and summer cooling possible?', options: ['The four-way reversing valve', 'The circulation pump', 'The casing', 'The insulation of the plate heat exchanger'], explain: 'The reversing valve reverses the flow of the refrigerant, so the hot gas goes into the outdoor heat exchanger.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Levegő–víz hőszivattyú – monoblokk kültéri egység': 'Air-to-water heat pump – monobloc outdoor unit',
+    'átlátszó házzal, fűtési üzemben · a csövek színe a hűtőközeg hőmérsékletét jelzi': 'see-through casing, heating mode · pipe colours show the refrigerant temperature',
+    'forró gáz (60–90 °C)': 'hot gas (60–90 °C)',
+    'meleg folyadék': 'warm liquid',
+    'hideg keverék (−10…0 °C)': 'cold mixture (−10…0 °C)',
+    'hideg gáz (szívóoldal)': 'cold gas (suction side)',
+    'előremenő víz': 'flow water',
+    '35 °C → a házba': '35 °C → indoors',
+    'visszatérő víz': 'return water',
+    '30 °C ← a házból': '30 °C ← from indoors'
+  }
 });

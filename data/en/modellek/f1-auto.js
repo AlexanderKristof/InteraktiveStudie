@@ -128,5 +128,12 @@ STUDIE.addTr('en', 'model', 'f1-auto', {
     { q: 'Which component has been dropped from the 2026 power units?', options: ['The MGU-H', 'The MGU-K', 'The turbocharger', 'The battery'], explain: 'The MGU-H on the turbo shaft recovered energy from the exhaust gas; it was dropped from 2026, while the MGU-K became much more powerful.' },
     { q: 'What is the halo for?', options: ['It protects the driver’s head from flying objects and in collisions', 'It increases downforce', 'It holds the radio antenna', 'It cools the driver'], explain: 'It has been compulsory since 2018 and has protected drivers in several serious accidents.' },
     { q: 'Why do F1 brakes glow?', options: ['Because most of the kinetic energy turns into heat in the carbon–carbon discs', 'Because they are heated electrically', 'Because they are coated with paint', 'Because the heat of the engine flows there'], explain: 'In a hard braking event several megajoules of energy turn into heat within a few seconds, and the discs can heat up to over 1000 °C at their peak.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Forma–1-es autó oldalnézetben': 'Formula 1 car, side view',
+    '2022–2025-ös szabályok · a burkolat áttetsző, alatta a hibrid erőforrás és a hajtáslánc': '2022–2025 regulations · bodywork see-through, showing the hybrid power unit and drivetrain',
+    'menetszél': 'airflow',
+    '← menetirány': '← direction of travel'
+  }
 });

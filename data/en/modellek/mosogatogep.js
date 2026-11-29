@@ -106,5 +106,15 @@ STUDIE.addTr('en', 'model', 'mosogatogep', {
     { q: 'Why must you not put washing-up liquid in a dishwasher?', options: ['Because it foams a lot; the foam gets air into the circulation pump and can even spill out of the machine', 'Because it is too acidic and eats away the tub', 'Because it doesn’t dissolve in water', 'Because it blocks the salt container'], explain: 'Dishwasher detergent is deliberately low-foaming. Because of the foam from washing-up liquid, the pump sucks air and cannot build up pressure, and the foam can even leak out at the door.' },
     { q: 'What is the job of the float sitting in the drip tray at the bottom of the machine?', options: ['When there is a leak it rises and shuts off the water inlet', 'It measures the amount of detergent', 'It turns the lower spray arm', 'It filters out food remains'], explain: 'If water leaks from the machine, it runs into the tray, and the float rises and operates a switch: the controller shuts off the water (even independently of the software) and switches on the drain pump.' },
     { q: 'Why does the ECO programme often take 3–4 hours?', options: ['Because at a lower temperature, with longer soaking and enzymes, it achieves the same cleanliness with less energy', 'Because the machine completely changes the water several times', 'Because the spray arms turn more slowly to reduce wear', 'Because the water softener always regenerates then'], explain: 'Cleaning is the combination of chemistry, temperature, time and mechanical action. If the machine heats less (heating is the biggest energy consumer), it has to give the chemicals more time, so the programme is longer.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Mosogatógép': 'Dishwasher',
+    'elölnézet, levett ajtóval („röntgenkép”); jobbra az ajtó belső oldala': 'front view, door removed (“X-ray”); inner side of the door on the right',
+    'az ajtó belső oldala (lehajtva ez néz felfelé)': 'inner side of the door (faces up when lowered)',
+    'magas ív': 'high loop',
+    'mosogatószer': 'detergent',
+    'öblítőszer': 'rinse aid',
+    'vezérlőpanel (mikrovezérlő)': 'control panel (microcontroller)'
+  }
 });

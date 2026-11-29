@@ -95,5 +95,16 @@ STUDIE.addTr('en', 'model', 'elosztoszekreny', {
     { q: 'When does a 30 mA RCD trip?', options: ['If the difference between the current going in and the current coming back is more than 30 mA', 'If the home uses more than 30 A', 'If it has not been used for 30 minutes', 'Automatically every evening'], explain: 'A difference means that part of the current is flowing away somewhere else (e.g. through a person).' },
     { q: 'What colour is the protective conductor?', options: ['Green-yellow', 'Blue', 'Brown', 'Black'], explain: 'The green-yellow colour belongs exclusively to the protective conductor. Blue is the neutral; brown, black and grey are line conductors.' },
     { q: 'Who may work inside a consumer unit?', options: ['Only a qualified electrician', 'Anyone, once they have switched off the circuit breaker', 'Anyone over 18', 'Anyone wearing rubber gloves'], explain: '230 V can kill. You may switch a tripped circuit breaker back on, but only a professional may carry out installation work.' }
-  ]
+  ],
+  /* rajzfeliratok (backdrop/overlay/parts[].svg) */
+  svgText: {
+    'Világítás': 'Lighting',
+    'Szobák': 'Rooms',
+    'Konyha': 'Kitchen',
+    'Fürdő': 'Bathroom',
+    'Mosógép': 'Washer',
+    'FŐKAPCSOLÓ': 'MAIN SWITCH',
+    'FI  40 A': 'RCD  40 A',
+    'betáp a mérőóra felől': 'supply from the meter'
+  }
 });
