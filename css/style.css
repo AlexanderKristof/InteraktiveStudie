@@ -5015,3 +5015,93 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 @media (max-width: 640px) {
   input[type="range"] { min-height: 28px; } /* csúszkák: könnyebb eltalálni ujjal */
 }
+
+/* ==== Rajzkereső – Dühöngő „🎯 Keresd meg a rajzon!” (rk-) ==== */
+.rk { margin: 6px 0; }
+.rk-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rk-grid.rk-n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rk-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; transition: border-color .15s, box-shadow .15s, opacity .2s; }
+.rk-card:hover { border-color: var(--accent); }
+.rk-card.sel { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+.rk-card.sel .rk-l { background: var(--accent); color: var(--accent-fg); }
+.rk-card.ok { border-color: var(--ok); box-shadow: 0 0 0 3px var(--ok); }
+.rk-card.ok .rk-l { background: var(--ok); color: var(--surface); }
+.rk-card.bad { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad); }
+.rk-card.bad .rk-l { background: var(--bad); color: var(--surface); }
+.rk-card.dim { opacity: .6; }
+.rk-pick { position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: var(--stage); cursor: pointer; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
+.rk-pick[aria-disabled="true"] { cursor: default; }
+.rk-pick:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.rk-l { position: absolute; left: 6px; top: 6px; z-index: 1; box-shadow: 0 0 0 2px var(--surface); }
+.rk-svg { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.rk-pick .rk-svg { padding: 8%; box-sizing: border-box; }
+.rk-cb { display: flex; justify-content: flex-end; gap: 4px; padding: 4px; border-top: 1px solid var(--line); background: var(--surface); }
+.rk-cb button { min-width: 40px; min-height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--fg); font: inherit; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.rk-cb button:hover { border-color: var(--accent); }
+.rk-nm { padding: 6px 8px 2px; font-weight: 700; font-size: .9rem; line-height: 1.25; overflow-wrap: anywhere; }
+.rk-card.ok .rk-nm { color: var(--ok); }
+.rk-who { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 8px 6px; font-size: .8rem; }
+.rk-who:empty { display: none; }
+.rk-nick { display: inline-flex; align-items: center; gap: 4px; overflow-wrap: anywhere; }
+.rk-zm { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(8, 12, 22, .62); }
+.rk-zbox { width: min(92vw, 640px); max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow: auto; }
+.rk-ztools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rk-ztools .rk-l { position: static; box-shadow: none; }
+.rk-ztools .btn { min-width: 44px; min-height: 40px; padding: 4px 10px; font-size: 1.1rem; line-height: 1; }
+.rk-ztools .rk-x { margin-left: auto; }
+.rk-zstage { background: var(--stage); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.rk-zsvg { width: 100%; max-height: calc(100vh - 190px); touch-action: none; cursor: default; transition: none; }
+.rk-zsvg.zoomed { cursor: grab; }
+.rk-zfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+@media (max-width: 900px) {
+  .rk-grid.rk-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .rk-grid { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-grid.rk-n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rk-grid.rk-n3 .rk-cb button { min-width: 34px; }
+  .rk-cb { justify-content: space-between; }
+  .rk-zbox { width: 100%; padding: 8px; }
+}
+/* ==== Szobabeállítások a lobbiban + szintválasztó (js/szobak.js, js/szintek.js) ==== */
+.szs-det { border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; margin: 8px 0; background: var(--surface-2); min-width: 0; }
+.szs-det > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.szs-det[open] { background: transparent; }
+.szs-line { font-size: .9rem; overflow-wrap: anywhere; }
+.szs-box { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 6px; min-width: 0; }
+.szs-box .szs { max-width: 760px; }
+.szs-note { font-size: .88rem; }
+.szs-ro { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 4px; border-radius: 10px; }
+.szs-ro li { display: grid; grid-template-columns: minmax(8em, 13em) minmax(0, 1fr); gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); overflow-wrap: anywhere; }
+.szs-ro li span { color: var(--muted); font-size: .9rem; }
+.szs-flash { animation: szs-flash 1.2s ease-out; }
+@keyframes szs-flash { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.szb-pl.off { opacity: .55; border-style: dashed; }
+.szt-pick { min-width: 0; }
+.szt-lv { display: flex; flex-wrap: wrap; gap: 6px; }
+.szt-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .92rem; cursor: pointer; text-align: left; max-width: 100%; }
+.szt-chip:hover { border-color: var(--accent); }
+.szt-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.szt-sum { margin: 6px 0; font-size: .9rem; overflow-wrap: anywhere; }
+.szt-more { margin: 4px 0; min-width: 0; }
+.szt-more > summary { cursor: pointer; font-weight: 600; font-size: .92rem; padding: 4px 0; }
+.szt-q { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; margin: 4px 0 6px; }
+.szt-tree { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 4px; background: var(--surface); overscroll-behavior: contain; }
+.szt-g { border-radius: 8px; }
+.szt-g + .szt-g { border-top: 1px solid var(--line); }
+.szt-g > summary { display: flex; align-items: center; gap: 6px; padding: 6px; cursor: pointer; flex-wrap: wrap; }
+.szt-g > summary label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+.szt-g > summary small { margin-left: auto; }
+.szt-ts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 10px; padding: 0 6px 8px 30px; }
+.szt-t { display: flex; gap: 6px; align-items: flex-start; font-size: .9rem; padding: 3px 0; cursor: pointer; overflow-wrap: anywhere; min-width: 0; }
+.szt-t[hidden], .szt-g[hidden] { display: none; }
+.szt-t small, .szt-g > summary small { white-space: nowrap; }
+.szt-pick input[type=checkbox] { width: auto; max-width: none; padding: 0; margin: 3px 0 0; flex: none; border-radius: 3px; }
+.szt-pick.ro .szt-chip { cursor: default; }
+.pb-setup .szt-pick { margin: 8px 0; }
+@media (max-width: 640px) {
+  .szs-ro li { grid-template-columns: 1fr; gap: 2px; }
+  .szt-chip { font-size: .86rem; padding: 6px 10px; }
+  .szt-ts { grid-template-columns: 1fr; padding-left: 18px; }
+  .szt-tree { max-height: 280px; }
+}

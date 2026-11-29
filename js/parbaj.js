@@ -8,10 +8,11 @@
   var S = window.STUDIE, esc = S.esc;
   function rng(seed) { var x = seed >>> 0 || 1; return function () { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; }; }
   function shuf(a, r) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* gid: tantárgy / kurzus azonosítója, vagy „L:alt” stb. – egy szint összes tantárgya vegyesen (js/szintek.js) */
   function pool(gid, stable) {
-    var out = [];
+    var out = [], lv = /^L:/.test(gid || '') ? gid.slice(2) : null;
     S.testGroups().forEach(function (g) {
-      if (gid && g.id !== gid) return;
+      if (lv ? !S.szintek.inLevel(g, lv) : gid && g.id !== gid) return;
       g.topics.forEach(function (t) { t.questions.forEach(function (q) { if (q.options && q.options.length === 4 && !(stable && /^g-/.test(String(q.id)))) out.push({ q: q, g: g, t: t }); }); });
     });
     out.sort(function (a, b) { return String(a.q.id || a.q.q) < String(b.q.id || b.q.q) ? -1 : 1; }); /* stabil sorrend a seedhez */
@@ -21,8 +22,8 @@
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, ''); }
   function dec(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
   function groupSelect(cur) {
-    return '<select id="pb-g"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.testGroups().map(function (g) {
-      return '<option value="' + g.id + '"' + (g.id === cur ? ' selected' : '') + '>' + esc(g.icon + ' ' + g.title) + '</option>'; }).join('') + '</select>';
+    return '<select id="pb-g"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.szintek.levelOptions(cur) + '<optgroup label="' + S.esc(S.t('Tantárgy vagy kurzus')) + '">' + S.testGroups().map(function (g) {
+      return '<option value="' + g.id + '"' + (g.id === cur ? ' selected' : '') + '>' + esc(g.icon + ' ' + g.title) + '</option>'; }).join('') + '</optgroup></select>';
   }
 
   S.addRoute('parbaj', { title: S.t('Párbaj'), nav: 'teszt', page: function (main, rest, params) {
@@ -114,7 +115,7 @@
     var qs = pick(c.g, c.n, c.s, true), i = 0, ok = 0, t0 = 0, name = S.store.get('parbaj.beall', {}).a || '';
     var g = c.g && S.testGroups().filter(function (x) { return x.id === c.g; })[0];
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/parbaj">' + S.t('Párbaj') + '</a><span>›</span><span>' + S.t('Kihívás') + '</span></nav>' +
-      '<h1>' + S.t('🔗 Párbaj-kihívás') + '</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + S.t(' kérdés</b> · ') + esc(g ? g.icon + ' ' + g.title : S.t('vegyes téma')) + S.t('. Mindenki ugyanazt a kérdéssort kapja. Számít a pontszám, egyenlőségnél az idő.</p>') +
+      '<h1>' + S.t('🔗 Párbaj-kihívás') + '</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + S.t(' kérdés</b> · ') + esc(g ? g.icon + ' ' + g.title : /^L:/.test(c.g || '') ? S.szintek.label(c.g) : S.t('vegyes téma')) + S.t('. Mindenki ugyanazt a kérdéssort kapja. Számít a pontszám, egyenlőségnél az idő.</p>') +
       '<label class="pw-f"><span>A neved</span><input id="ch-name" value="' + esc(name) + '"></label><p><button type="button" class="btn primary" id="ch-go">' + S.t('▶ Indulás') + '</button></p></div>';
     main.querySelector('#ch-go').addEventListener('click', function () { name = main.querySelector('#ch-name').value || S.t('Játékos'); t0 = Date.now(); show(); });
     function show() {

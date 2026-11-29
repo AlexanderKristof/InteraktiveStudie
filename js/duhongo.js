@@ -6,15 +6,14 @@
  *   num  – számtipp / becslés (saját, ellenőrzött számválaszok, NUM lent)
  *   ord  – sorba rendezés (idővonal-események – data/idovonal.js –, válogatott sorok, törtek)
  *   pair – párosítás (ország–főváros, megye–székhely a térképadatból; elem–vegyjel; mértékegység–mennyiség)
- *   part – „Keresd meg a rajzon!”: a „Mi miből áll?” modellek (S.models, data/modellek/) rajzán bökj a megnevezett alkatrészre
+ *   part – „Keresd meg a rajzon!”: „Melyik a(z) …?” – a „Mi miből áll?” modellek (S.models) külön kirajzolt alkatrészei
+ *          közül a megnevezett (3/4/6 kártya a szinttől függően; motor: js/rajzkereso.js, S.rajzkereso)
  *
  * A válasz a players.answers [{q, k, t}] elemének „k” mezőjébe EGÉSZ SZÁMKÉNT kerül (a supabase/szobak-2.sql
  * őr-triggere a k-t int-re alakítja, így adatbázis-módosítás nélkül működik):
  *   mc/tf: opcióindex · num: a tipp (egész) · map: round((szél+90)·100)·36001 + round((hossz+180)·100)
  *   ord: „1” + a választott sorrend számjegyei (pl. [2,0,1] → 1201) · pair: „1” + bal elemenként a jobb oldali index
- *   part: ((eltalált alkatrész indexe + 1) · 64 + d) · 250000 + u · 500 + v – u, v: a bökés helye a modell teljes
- *         viewBoxán 0–499-es rácson; d: a célalkatrésztől mért távolság a rajz átlójának 0,2%-os egységeiben (0–40,
- *         40 = „messze”). A találatot és a távolságot a bökő gépe méri, így mindenki gépén ugyanaz a pont jön ki.
+ *   part: a választott kártya indexe (0–5); a kártyák (modell, alkatrész, kivágás) a kérdésobjektumban vannak
  *
  * S.duhongo = { TYPES, ORDER, make(cfg), grade(x, k), encode(x, sel), decode(x, k), secs(x, base), NUM, part: {…} } */
 (function () {
@@ -209,94 +208,10 @@
 
 
   /* ---------------------------------------------------------------- keresd meg a rajzon (part)
-   * A modell rajza feliratok nélkül (a <text> elemek elárulnák a választ), számjelölők és tooltipek nélkül.
-   * Célnak csak olyan alkatrész jöhet, amelyből alapnézetben legalább kb. 0,5%-nyi rész látszik és bökhető
-   * (rejtett mintavétel a valódi rajzon: elementsFromPoint rácson). */
-  var PG = 500, PD = 40, PU = 0.002; /* rács · „messze” határ · távolság-egység (az átló 0,2%-a → 40 egység = 8%) */
-  function vbOf(m) { var v = String((m && m.viewBox) || '0 0 600 420').split(/[\s,]+/).map(Number); return { x: v[0] || 0, y: v[1] || 0, w: v[2] || 600, h: v[3] || 420 }; }
-  function noText(s) { return String(s || '').replace(/<text\b[\s\S]*?<\/text>/g, '').replace(/<title\b[\s\S]*?<\/title>/g, ''); }
-  function partSvgHtml(m, cls) {
-    var order = m.parts.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return ((a.p.z || 0) - (b.p.z || 0)) || (a.i - b.i); });
-    return '<svg class="ex-svg szbp-svg' + (cls ? ' ' + cls : '') + '" viewBox="' + esc(m.viewBox || '0 0 600 420') + '" role="img" aria-label="' + esc(m.title || '') + '">' + noText(m.backdrop) +
-      order.map(function (o) { return '<g class="szbp-part" data-i="' + o.i + '">' + noText(o.p.svg) + '</g>'; }).join('') + noText(m.overlay) + '<g class="szbp-mk" pointer-events="none"></g></svg>';
-  }
-  function esc(s) { return S.esc ? S.esc(s) : String(s); }
-  /* a (clientX, clientY) ponton legfelül látszó alkatrész indexe az adott svg-ben, vagy −1 */
-  function hitAt(svg, cx, cy) {
-    var els = document.elementsFromPoint ? document.elementsFromPoint(cx, cy) : [document.elementFromPoint(cx, cy)];
-    for (var i = 0; i < els.length; i++) {
-      var e = els[i]; if (!e || !svg.contains(e)) continue;
-      var g = e.closest ? e.closest('.szbp-part') : null; if (g) return +g.getAttribute('data-i');
-    }
-    return -1;
-  }
-  function toVB(svg, cx, cy) { var P = svg.createSVGPoint(); P.x = cx; P.y = cy; P = P.matrixTransform(svg.getScreenCTM().inverse()); return { x: P.x, y: P.y }; }
-  /* távolság (viewBox-egységben) a pt ponttól az i. alkatrész rajzáig (kitöltésen belül 0) */
-  function distTo(svg, i, pt) {
-    var g = svg.querySelector('.szbp-part[data-i="' + i + '"]'), best = Infinity; if (!g) return best;
-    var inv = svg.getScreenCTM().inverse();
-    [].forEach.call(g.querySelectorAll('path,circle,ellipse,rect,line,polyline,polygon'), function (el) {
-      if (!el.getTotalLength || best === 0) return;
-      var M; try { M = inv.multiply(el.getScreenCTM()); } catch (e) { return; }
-      try {
-        var lp = svg.createSVGPoint(); lp.x = pt.x; lp.y = pt.y; lp = lp.matrixTransform(M.inverse());
-        var cs = getComputedStyle(el);
-        if (cs.fill !== 'none' && el.isPointInFill && el.isPointInFill(lp)) { best = 0; return; }
-        if (el.isPointInStroke && el.isPointInStroke(lp)) { best = 0; return; }
-      } catch (e2) { /* régi böngésző: csak a kontúr számít */ }
-      var L = 0; try { L = el.getTotalLength(); } catch (e3) { return; }
-      var n = Math.max(8, Math.min(240, Math.ceil(L / 2)));
-      for (var k = 0; k <= n; k++) {
-        var q = el.getPointAtLength(L * k / n).matrixTransform(M), dd = Math.sqrt((q.x - pt.x) * (q.x - pt.x) + (q.y - pt.y) * (q.y - pt.y));
-        if (dd < best) best = dd;
-      }
-    });
-    return best;
-  }
-  /* bökés → kijelölés {h, u, v, d} (target: a kör célalkatrésze) */
-  function pickAt(svg, m, target, cx, cy) {
-    var b = vbOf(m), pt = toVB(svg, cx, cy), h = hitAt(svg, cx, cy);
-    var u = Math.max(0, Math.min(PG - 1, Math.round((pt.x - b.x) / b.w * (PG - 1)))), v = Math.max(0, Math.min(PG - 1, Math.round((pt.y - b.y) / b.h * (PG - 1))));
-    var d = h === target ? 0 : Math.min(PD, Math.round(distTo(svg, target, pt) / (Math.sqrt(b.w * b.w + b.h * b.h) * PU)));
-    return { h: h, u: u, v: v, d: isFinite(d) ? d : PD };
-  }
-  function uvToVB(m, s) { var b = vbOf(m); return { x: b.x + s.u / (PG - 1) * b.w, y: b.y + s.v / (PG - 1) * b.h }; }
-  /* mintavétel: mely alkatrészek látszanak (és bökhetők) alapnézetben – a rajz egy pillanatra, láthatatlanul (opacity 0) a képernyőre kerül */
-  function visibleParts(m) {
-    if (typeof document === 'undefined' || !document.body || !document.elementsFromPoint) return null;
-    var b = vbOf(m), W = 420, H = Math.round(W * b.h / b.w), host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:0;top:0;width:' + W + 'px;height:' + H + 'px;opacity:0;z-index:2147483647;overflow:hidden';
-    host.innerHTML = partSvgHtml(m, '');
-    var svg = host.firstChild; svg.style.cssText = 'width:' + W + 'px;height:' + H + 'px;border:0;border-radius:0';
-    document.body.appendChild(host);
-    var cnt = m.parts.map(function () { return 0; }), tot = 0, N = 48, M2 = Math.max(12, Math.round(N * H / W));
-    try {
-      for (var a = 0; a < N; a++) for (var c = 0; c < M2; c++) { tot++; var h = hitAt(svg, (a + 0.5) * W / N, (c + 0.5) * H / M2); if (h >= 0) cnt[h]++; }
-    } finally { document.body.removeChild(host); }
-    return cnt.map(function (n) { return n / tot; });
-  }
-  function plain(s) { return String(s || '').replace(/\[\[[^|\]]+\|(.+?)\]\]/g, '$1').replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim(); }
-  function firstSentences(s, max) {
-    s = plain(s); if (s.length <= max) return s;
-    var cut = s.slice(0, max), dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
-    return dot > 60 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…';
-  }
-  function makePart(used) {
-    /* más nyelven csak a lefordított modellek (az alkatrésznév a kérdés) */
-    var ids = shuf(Object.keys(S.models || {}).filter(function (k) { return S.isTr(S.models[k]); }));
-    for (var t = 0; t < ids.length && t < 8; t++) {
-      var m = S.models[ids[t]]; if (!m || !m.parts || m.parts.length < 4 || used[m.id]) continue;
-      var vis = visibleParts(m); if (!vis) return null;
-      var names = {}; m.parts.forEach(function (p) { var k = plain(p.name).toLowerCase(); names[k] = (names[k] || 0) + 1; });
-      var ok = m.parts.map(function (p, i) { return i; }).filter(function (i) { return vis[i] >= 0.005 && names[plain(m.parts[i].name).toLowerCase()] === 1; });
-      if (ok.length < 3) continue;
-      var i = ok[rnd(ok.length)], p = m.parts[i];
-      used[m.id] = 1;
-      return { y: 'part', m: m.id, p: i, n: plain(p.name), q: S.t('{m}: hol van a rajzon? Bökj rá: **{x}**', { m: (m.icon ? m.icon + ' ' : '') + plain(m.title), x: plain(p.name) }),
-        i: firstSentences(p.what, 280), s: '🎯 ' + plain(m.title) };
-    }
-    return null;
-  }
+   * „Melyik a(z) <alkatrész>?” – több külön alkatrész-rajz kártyán, egy helyes (nagyítás, forgatás).
+   * A motor a js/rajzkereso.js (S.rajzkereso): generálás (szint: cfg.szint / a kérdésforrás szintje),
+   * kirajzolás (body / mount), kódolás (k = a választott kártya indexe) és értékelés. */
+  function makePart(used, cfg) { return S.rajzkereso.make(used, cfg); }
 
   /* cfg: { pool: [{q, g, t}] (a szoba bankkérdései), n, types: ['mc', …], mcq: function (it) → mc-kérdés, seconds } */
   function make(cfg) {
@@ -336,7 +251,7 @@
         if (u.ev) { x.ev = 1; x.w = u.a >= 1700 ? 60 : 150; x.u = ''; }
       } else if (t === 'ord') { x = makeOrd(); if (x) x.s = S.t('↕️ Sorba rendezés'); }
       else if (t === 'pair') { x = makePair(); x.s = S.t('🔗 Párosítás'); }
-      else if (t === 'part') { x = makePart(usedM); if (!x) { usedM = {}; x = makePart(usedM); } }
+      else if (t === 'part') { x = makePart(usedM, cfg); if (!x) { usedM = {}; x = makePart(usedM, cfg); } }
       if (!x) { var u2 = nums.pop() || NUM[rnd(NUM.length)]; x = { y: 'num', q: u2.q, a: u2.a, u: u2.ev ? '' : (u2.u || ''), i: u2.i || '', s: S.t('🔢 Számtipp') }; if (u2.ev) { x.ev = 1; x.w = u2.a >= 1700 ? 60 : 150; } }
       x.sec = secs(x, cfg.seconds);
       return x;
@@ -353,7 +268,7 @@
     if (y === 'map') { var la = Math.round((Math.max(-90, Math.min(90, sel[1])) + 90) * 100), lo = Math.round((((sel[0] + 180) % 360 + 360) % 360) * 100); return la * 36001 + lo; }
     if (y === 'num') return Math.max(-2e9, Math.min(2e9, Math.round(+sel)));
     if (y === 'ord' || y === 'pair') return digits(sel);
-    if (y === 'part') return ((Math.max(-1, sel.h | 0) + 1) * 64 + Math.max(0, Math.min(PD, sel.d | 0))) * 250000 + Math.max(0, Math.min(PG - 1, sel.u | 0)) * PG + Math.max(0, Math.min(PG - 1, sel.v | 0));
+    if (y === 'part') return S.rajzkereso.encode(x, sel);
     return +sel;
   }
   function decode(x, k) {
@@ -361,7 +276,7 @@
     if (y === 'map') { var la = Math.floor(k / 36001), lo = k - la * 36001; return [lo / 100 - 180, la / 100 - 90]; }
     if (y === 'ord') return undigits(k, x.o.length);
     if (y === 'pair') return undigits(k, x.l.length);
-    if (y === 'part') { if (!isFinite(k) || k < 0) return null; var hi = Math.floor(k / 250000), lo2 = k - hi * 250000; return { h: Math.floor(hi / 64) - 1, d: hi % 64, u: Math.floor(lo2 / PG), v: lo2 % PG }; }
+    if (y === 'part') return S.rajzkereso.decode(x, k);
     return k;
   }
   /* Egy beküldés értékelése: { c: 0–1 közelség, ok: „talált”, km / diff / pos } */
@@ -390,14 +305,11 @@
       n = x.l.length; var m = 0; for (i = 0; i < n; i++) if (v[i] === x.a[i]) m++;
       return { c: m / n, ok: m === n, m: m, arr: v };
     }
-    if (y === 'part') {
-      if (!v) return { c: 0, ok: false, h: -1, d: PD };
-      var hit = v.h === x.p;
-      return { c: hit ? 1 : Math.max(0, 1 - Math.min(PD, v.d) / PD), ok: hit, h: v.h, d: hit ? 0 : v.d, uv: v };
-    }
+    if (y === 'part') return S.rajzkereso.grade(x, k);
     var ok = +k === x.a; return { c: ok ? 1 : 0, ok: ok };
   }
 
-  var PART_API = { svg: partSvgHtml, pick: pickAt, uvToVB: uvToVB, vb: vbOf, visible: visibleParts, make: makePart, G: PG, D: PD };
-  S.duhongo = { part: PART_API, TYPES: TYPES, ORDER: ORDER, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
+  S.duhongo = { TYPES: TYPES, ORDER: ORDER, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
+  /* a „part” fajta kirajzolása / kezelése: S.duhongo.part = S.rajzkereso (body, mount, ready, ans, fb, HINT, RULE) */
+  Object.defineProperty(S.duhongo, 'part', { enumerable: true, get: function () { return S.rajzkereso; } });
 })();

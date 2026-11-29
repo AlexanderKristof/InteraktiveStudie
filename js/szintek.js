@@ -1,0 +1,172 @@
+/* MiTudi – 🎚️ Kérdések forrása szint szerint (párbajszoba, Dühöngő, ⚔️ Párbaj, Osztályterem).
+ *
+ * Szintek – a besorolás a tantárgy saját metaadatából jön, nem kézi listából:
+ *   alt    🎒 Általános iskola  – S.subjects, ahol stage = 'altalanos' (data/tantargyak/*: mat-alap, magyar, termeszet, …)
+ *   koz    🏫 Középiskola       – stage = 'kozep' (matematika, fizika, történelem, földrajz, MI, csillagászat, …)
+ *   uni    🎓 Egyetem           – S.courses (data/egyetem/*, a tesztközpontban kind: 'Egyetem'), kurzusonként / témánként
+ *   szakma 🛠️ Szakmák           – stage = 'szakma'
+ *   elet   🧭 Felnőtt élet és sport – stage = 'elet' vagy 'sport'
+ * A „🔍 Mi miből áll?” (felfedezo) csoport egyik szintbe sem kerül, csak a pontos választással érhető el.
+ * (A leckék „level” mezője 1–3 a tantárgyon BELÜLI nehézség, nem évfolyam, ezért szintbesorolásra nem használjuk.)
+ *
+ * A választás egy rövid szöveg („spec”), vesszővel elválasztott elemekkel:
+ *   ''            – minden kérdés (🎲 Vegyes)
+ *   'L:alt'       – egy szint összes tantárgya vegyesen (L:alt, L:koz, L:uni, L:szakma, L:elet; L:x = pontos választás)
+ *   'g:ID'        – egy tantárgy / kurzus minden témája
+ *   't:ID/TEMA'   – egy téma
+ * Ha van g:/t: elem, a kérdések ezek uniójából jönnek (az L: elem csak a felület állapota); különben az L: szintből.
+ * A régi kulcsok ('', 'g:…', 't:…') változatlanul érvényesek.
+ *
+ * S.szintek = { LEVELS, levelOf(g), parse(spec), pool(spec) → [{q, g, t}], label(spec), short(spec),
+ *               picker(spec, opts) → HTML, bind(root, onChange), read(root) → spec, levelOptions(cur) → <option>-ök } */
+(function () {
+  'use strict';
+  var S = window.STUDIE, esc = S.esc;
+  var LEVELS = [
+    { id: 'alt', ico: '🎒', t: S.t('Általános iskola (1–8. osztály)') },
+    { id: 'koz', ico: '🏫', t: S.t('Középiskola (9–12. osztály)') },
+    { id: 'uni', ico: '🎓', t: S.t('Egyetem') },
+    { id: 'szakma', ico: '🛠️', t: S.t('Szakmák') },
+    { id: 'elet', ico: '🧭', t: S.t('Felnőtt élet és sport') }
+  ];
+  var STAGE = { altalanos: 'alt', kozep: 'koz', szakma: 'szakma', elet: 'elet', sport: 'elet' };
+  var stageOf = null;
+  function stages() {
+    if (stageOf) return stageOf;
+    var o = {};
+    (S.subjects || []).forEach(function (s) { o[s.id] = STAGE[s.stage || 'kozep'] || ''; });
+    (S.courses || []).forEach(function (c) { o[c.id] = 'uni'; });
+    if ((S.subjects || []).length) stageOf = o; /* a lusta betöltés végéig ne rögzítsük */
+    return o;
+  }
+  function levelOf(g) { var id = typeof g === 'string' ? g : g && g.id; return stages()[id] || (g && g.kind === 'Egyetem' ? 'uni' : ''); }
+  function lv(id) { return LEVELS.filter(function (l) { return l.id === id; })[0] || null; }
+  function groups() { return S.testGroups ? S.testGroups() : []; }
+
+  function parse(spec) {
+    var o = { lv: '', g: {}, t: {}, any: false };
+    String(spec || '').split(',').forEach(function (k) {
+      k = k.trim(); if (!k) return;
+      if (k.indexOf('L:') === 0) o.lv = k.slice(2);
+      else if (k.indexOf('g:') === 0) { o.g[k.slice(2)] = 1; o.any = true; }
+      else if (k.indexOf('t:') === 0) { o.t[k.slice(2)] = 1; o.any = true; }
+    });
+    if (!o.lv && o.any) o.lv = 'x';
+    return o;
+  }
+  function inLevel(g, l) { return !l || l === 'x' || levelOf(g) === l; }
+  function pool(spec) {
+    var p = parse(spec), out = [], G = groups();
+    G.forEach(function (g) {
+      if (p.any) { if (!p.g[g.id] && !g.topics.some(function (t) { return p.t[g.id + '/' + t.id]; })) return; }
+      else if (!inLevel(g, p.lv)) return;
+      g.topics.forEach(function (t) {
+        if (p.any && !p.g[g.id] && !p.t[g.id + '/' + t.id]) return;
+        t.questions.forEach(function (q) { out.push({ q: q, g: g, t: t }); });
+      });
+    });
+    return out;
+  }
+  function gLabel(g) { return (g.icon ? g.icon + ' ' : '') + g.title; }
+  /* rövid, emberi leírás: „🎒 Általános iskola (1–8. osztály) – vegyesen” · „📜 Történelem – Az ókor, A középkor” */
+  function label(spec) {
+    var p = parse(spec), G = groups(), L0 = lv(p.lv);
+    if (!p.any) return L0 ? L0.ico + ' ' + L0.t + ' – ' + S.t('vegyesen') : S.t('🎲 Vegyes – az egész tananyagból');
+    var parts = [];
+    G.forEach(function (g) {
+      if (p.g[g.id]) { parts.push(gLabel(g)); return; }
+      var ts = g.topics.filter(function (t) { return p.t[g.id + '/' + t.id]; });
+      if (ts.length) parts.push(gLabel(g) + ' – ' + ts.map(function (t) { return t.title; }).join(', '));
+    });
+    if (!parts.length) return S.t('🎲 Vegyes – az egész tananyagból');
+    return parts.length > 3 ? parts.slice(0, 3).join(' · ') + ' ' + S.t('és még {n}', { n: parts.length - 3 }) : parts.join(' · ');
+  }
+
+  /* ---------- választó (picker) ---------- */
+  var CHIPS = [{ id: '', ico: '🎲', t: S.t('Mindenből') }].concat(LEVELS, [{ id: 'x', ico: '🎯', t: S.t('Pontos választás') }]);
+  function picker(spec, opts) {
+    opts = opts || {};
+    var p = parse(spec), cur = p.lv;
+    return '<div class="szt-pick" data-lv="' + esc(cur) + '"><div class="szt-lv" role="radiogroup" aria-label="' + S.esc(S.t('Szint')) + '">' + CHIPS.map(function (c) {
+      return '<button type="button" class="szt-chip' + (c.id === cur ? ' on' : '') + '" role="radio" aria-checked="' + (c.id === cur) + '" data-lv="' + c.id + '">' + c.ico + ' ' + esc(c.t) + '</button>';
+    }).join('') + '</div><p class="szt-sum muted" aria-live="polite"></p>' +
+      '<details class="szt-more"' + (cur === 'x' || cur === 'uni' || p.any ? ' open' : '') + '><summary></summary>' +
+      '<input type="search" class="szt-q" placeholder="' + S.esc(S.t('🔎 Keresd a tantárgyat vagy a témát (pl. tört, Ohm, IFRS)…')) + '" aria-label="' + S.esc(S.t('Keresés a tantárgyak között')) + '">' +
+      '<div class="szt-tree" data-sel="' + esc(Object.keys(p.g).map(function (k) { return 'g:' + k; }).concat(Object.keys(p.t).map(function (k) { return 't:' + k; })).join(',')) + '"></div></details></div>';
+  }
+  function tree(root) {
+    var l = root.getAttribute('data-lv'), box = root.querySelector('.szt-tree'), p = parse(box.getAttribute('data-sel') || '');
+    var G = groups().filter(function (g) { return l === '' || l === 'x' ? true : levelOf(g) === l; });
+    box.innerHTML = G.map(function (g) {
+      var all = !!p.g[g.id], some = g.topics.some(function (t) { return p.t[g.id + '/' + t.id]; }), nq = g.topics.reduce(function (a, t) { return a + t.questions.length; }, 0);
+      return '<details class="szt-g" data-s="' + esc(S.norm(g.title + ' ' + g.topics.map(function (t) { return t.title; }).join(' '))) + '"' + (some ? ' open' : '') + '><summary><label><input type="checkbox" data-g="' + esc(g.id) + '"' + (all ? ' checked' : '') + '> ' + esc(gLabel(g)) + '</label> <small class="muted">' + S.t('{n} kérdés', { n: nq }) + '</small></summary>' +
+        '<div class="szt-ts">' + g.topics.map(function (t) {
+          var k = g.id + '/' + t.id;
+          return '<label class="szt-t" data-s="' + esc(S.norm(t.title)) + '"><input type="checkbox" data-t="' + esc(k) + '"' + (all || p.t[k] ? ' checked' : '') + '> ' + esc(t.title) + ' <small class="muted">' + t.questions.length + '</small></label>';
+        }).join('') + '</div></details>';
+    }).join('') || '<p class="muted">' + S.t('Ezen a szinten most nincs kérdés.') + '</p>';
+    box.querySelectorAll('input[data-g]').forEach(function (i) {
+      var d = i.closest('details'), ts = d.querySelectorAll('input[data-t]'), on = [].filter.call(ts, function (x) { return x.checked; }).length;
+      i.indeterminate = on > 0 && on < ts.length;
+    });
+  }
+  function read(root) {
+    var l = root.getAttribute('data-lv') || '', out = l ? ['L:' + l] : [];
+    root.querySelectorAll('.szt-tree details.szt-g').forEach(function (d) {
+      var gi = d.querySelector('input[data-g]'), ts = d.querySelectorAll('input[data-t]'), on = [].filter.call(ts, function (x) { return x.checked; });
+      if (gi.checked || (ts.length && on.length === ts.length)) out.push('g:' + gi.getAttribute('data-g'));
+      else on.forEach(function (x) { out.push('t:' + x.getAttribute('data-t')); });
+    });
+    if (!root.querySelector('.szt-tree details')) { /* még nem rajzolt fa: a mentett kijelölés marad */
+      var sel = root.querySelector('.szt-tree').getAttribute('data-sel'); if (sel) out = out.concat(sel.split(','));
+    }
+    return out.join(',');
+  }
+  function sum(root) {
+    var spec = read(root), n = pool(spec).length, el = root.querySelector('.szt-sum'), sm = root.querySelector('.szt-more > summary'), l = root.getAttribute('data-lv');
+    if (el) el.innerHTML = esc(label(spec)) + ' · ' + S.t('<b>{n}</b> kérdés', { n: S.fmt ? S.fmt(n, 0) : n });
+    if (sm) sm.textContent = l === 'x' ? S.t('Tantárgyak és altémák') : l === 'uni' ? S.t('Kurzusok és témák (ha egyet sem jelölsz, mind vegyesen)') : S.t('Szűkítés tantárgyra vagy témára (nem kötelező)');
+  }
+  function bind(root, onChange) {
+    if (!root) return;
+    function changed() { sum(root); if (onChange) onChange(read(root)); }
+    root.querySelectorAll('.szt-chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (root.classList.contains('ro')) return;
+        var l = b.getAttribute('data-lv');
+        if (l === root.getAttribute('data-lv')) return;
+        root.setAttribute('data-lv', l); root.querySelector('.szt-tree').setAttribute('data-sel', '');
+        root.querySelectorAll('.szt-chip').forEach(function (c) { var on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-checked', String(on)); });
+        var d = root.querySelector('.szt-more'); d.open = l === 'x' || l === 'uni';
+        tree(root); changed();
+      });
+    });
+    var box = root.querySelector('.szt-tree');
+    box.addEventListener('change', function (e) {
+      var i = e.target; if (!i || i.type !== 'checkbox') return;
+      var d = i.closest('details.szt-g');
+      if (i.hasAttribute('data-g')) d.querySelectorAll('input[data-t]').forEach(function (x) { x.checked = i.checked; });
+      else { var ts = d.querySelectorAll('input[data-t]'), on = [].filter.call(ts, function (x) { return x.checked; }).length, gi = d.querySelector('input[data-g]'); gi.checked = on === ts.length; gi.indeterminate = on > 0 && on < ts.length; }
+      changed();
+    });
+    /* a kis négyzetre kattintás ne nyissa/csukja a <details>-t */
+    box.addEventListener('click', function (e) { if (e.target && e.target.matches && e.target.matches('summary input')) e.stopPropagation(); }, true);
+    var q = root.querySelector('.szt-q');
+    q.addEventListener('input', function () {
+      var w = S.norm(q.value.trim());
+      box.querySelectorAll('details.szt-g').forEach(function (d) {
+        var hitG = !w || d.getAttribute('data-s').indexOf(w) >= 0, any = false;
+        d.querySelectorAll('.szt-t').forEach(function (t) { var h = !w || t.getAttribute('data-s').indexOf(w) >= 0 || S.norm(d.querySelector('summary label').textContent).indexOf(w) >= 0; t.hidden = !h; if (h) any = true; });
+        d.hidden = !hitG && !any; if (w && any) d.open = true;
+      });
+    });
+    tree(root); sum(root);
+  }
+  /* <option>-ök egy hagyományos <select>-hez (⚔️ Párbaj, Osztályterem) */
+  function levelOptions(cur, prefix) {
+    return '<optgroup label="' + S.esc(S.t('Szint szerint – vegyesen az összes tantárgyból')) + '">' + LEVELS.map(function (l) {
+      var v = (prefix || '') + 'L:' + l.id; return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + l.ico + ' ' + esc(l.t) + '</option>';
+    }).join('') + '</optgroup>';
+  }
+  S.szintek = { LEVELS: LEVELS, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel };
+})();

@@ -43,5 +43,6 @@ STUDIE.addLang('en', {
 "Küldd el az eredményed a kihívónak (vagy írd be a csoportba):": "Send your result to the challenger (or post it in your group):",
 "⚔️ Saját kihívás": "⚔️ My own challenge",
 "kérdés": "questions",
-"Helyes:": "Correct:"
+"Helyes:": "Correct:",
+"Tantárgy vagy kurzus": "Subject or course"
 });

@@ -11,7 +11,6 @@ STUDIE.addLang('en', {
 "Föld": "Earth",
 "Mars": "Mars",
 "Jupiter": "Jupiter",
-"{m}: hol van a rajzon? Bökj rá: **{x}**": "{m}: where is it in the drawing? Tap: **{x}**",
 "Keresd meg a rajzon!": "Find it in the drawing!",
 "Hidrogén": "Hydrogen",
 "Hélium": "Helium",

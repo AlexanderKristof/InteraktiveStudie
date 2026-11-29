@@ -173,5 +173,6 @@ STUDIE.addLang('en', {
 "⚔️ Párbaj: ": "⚔️ Duel: ",
 "<div class=\"card pad ot-warn\"><p><b>Ez nem osztályterem-kód: „": "<div class=\"card pad ot-warn\"><p><b>This is not a classroom code: “",
 "A kód 5–8 betűből vagy számból áll.": "The code consists of 5–8 letters or digits.",
-"pont ·": "points ·"
+"pont ·": "points ·",
+"Adj meg egy becenevet (legfeljebb 20 karakter).": "Enter a nickname (up to 20 characters)."
 });
