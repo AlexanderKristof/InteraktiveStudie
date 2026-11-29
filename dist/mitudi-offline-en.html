@@ -5611,6 +5611,8 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   };
   /* lang="hu" jelölés a lefordítatlan tartalomhoz (felolvasás, keresők, és a DOM-háló kihagyja) */
   S.huAttr = function (obj) { return S.lang !== 'hu' && obj && !obj._tr ? ' lang="hu"' : ''; };
+  /* cím / rövid leírás: a data/en/cimek.js-ből lefordított (_trt) cím már nem magyar */
+  S.huTitleAttr = function (obj) { return obj && obj._trt ? '' : S.huAttr(obj); };
   S.isTr = function (obj) { return S.lang === 'hu' || !!(obj && obj._tr); };
 
   /* ---------- a kérdésbank fordítása (data/en/kerdesek/<fájl>.js, data-lazy="en") ----------
@@ -125853,6 +125855,17 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-29-melylink-angol', date: '2026-11-29', title: '⚡ Tízszer gyorsabb közvetlen linkek, 🇬🇧 angol címek és 2142 új angol kérdés',
+    plus: [['11×', 'gyorsabban nyílik egy lecke- vagy modell-link lassú 3G-n (147 s → 13 s)'], ['+2142', 'angol tesztkérdés (összesen kb. 3080)'], ['+924', 'angol cím és rövid leírás'], ['+221', 'angol idővonal-esemény'], ['+60', 'angol Tudtad?-tény']],
+    items: [
+      ['⚡ Egy megosztott lecke-, modell- vagy füzetlink most csak a saját részét tölti le először: 4G-n kb. 1 s alatt megnyílik (eddig 9 s)', '#/lecke/fizika/newton'],
+      ['⚡ Az angol kezdőlap lassú 3G-n 23 s helyett 14 s alatt jelenik meg', '#/en/'],
+      ['🇬🇧 934 szakmai és 1208 általános angol tesztkérdés – angolul most már szinte minden témakörből van teszt', '#/en/teszt'],
+      ['🇬🇧 Angolul a tantárgyak, leckék, modellek és alkatrészeik, kurzusok, útvonalak, füzetek és hibakeresők címei is', '#/en/'],
+      ['🇬🇧 Angol idővonal (142 világtörténeti esemény teljes szöveggel), 238 képlet neve, 46 pálya leírása, 60 új Tudtad?-tény', '#/en/idovonal'],
+      ['🔊 A felolvasó a lefordított címeket angol kiejtéssel olvassa', '']
+    ] });
+
   N({ id: '2026-11-29-gyors-angol', date: '2026-11-29', title: '⚡ Négyszer gyorsabb indulás, ♿ akadálymentesség, 🇬🇧 angol tesztkérdések',
     plus: [['4,5×', 'gyorsabb kezdőlap telefonon (5,0 s → 1,1 s)'], ['−91%', 'letöltés az első képernyőig'], ['720 → 0', 'akadálymentességi hiba'], ['+942', 'angol tesztkérdés'], ['+5500', 'angol szövegrész']],
     items: [
@@ -147509,7 +147522,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
 
     root.innerHTML =
       '<nav class="crumbs">' + crumbs + '</nav>' +
-      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">' + S.t('🎓 Egyetemi nézet') + '</span>' : '') + S.trBadge(m) + '</h1><p class="lead"' + S.huAttr(m) + '>' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
+      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">' + S.t('🎓 Egyetemi nézet') + '</span>' : '') + S.trBadge(m) + '</h1><p class="lead"' + S.huTitleAttr(m) + '>' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
       '<div class="ex-layout">' +
       '<div class="ex-stage card"><div class="ex-toolbar">' +
       '<button type="button" class="btn primary" id="ex-explode">' + S.t('⇱ Szétszedés') + '</button>' +
@@ -147519,8 +147532,8 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
       (m.scale ? '<span class="scale">' + S.t('Valódi méret:') + ' ' + esc(m.scale) + '</span>' : '') + '</div>' +
       '<svg class="ex-svg" id="ex-svg" viewBox="' + vb + '" role="group" aria-label="' + esc(S.t('{x} alkatrészei', { x: m.title })) + '">' +
       (m.backdrop || '') + partsSvg + '<g id="ex-parts-end"></g>' + (m.overlay || '') + '<g id="ex-badges-layer"></g></svg>' +
-      '<div class="part-chips" id="ex-chips"' + S.huAttr(m) + '>' + m.parts.map(function (p, i) {
-        return '<button type="button" data-id="' + p.id + '"><i>' + (i + 1) + '</i>' + (uniMode && sci(p) ? '<span class="chip-sci">' + esc(sci(p)) + '</span><small>' + esc(p.name) + '</small>' : esc(p.name)) + '</button>';
+      '<div class="part-chips" id="ex-chips">' + m.parts.map(function (p, i) {
+        return '<button type="button" data-id="' + p.id + '"' + S.huTitleAttr(p._trt ? p : m) + '><i>' + (i + 1) + '</i>' + (uniMode && sci(p) ? '<span class="chip-sci">' + esc(sci(p)) + '</span><small>' + esc(p.name) + '</small>' : esc(p.name)) + '</button>';
       }).join('') + '</div></div>' +
       '<aside class="ex-info card" id="ex-info" aria-live="polite"></aside></div>' +
       (m.steps && m.steps.length ? '<h2>' + S.t('Hogyan készül? – lépésről lépésre') + '</h2><div class="steps card" id="ex-steps"' + S.huAttr(m) + '></div>' : '') +
@@ -148001,7 +148014,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
           '<div class="grid">' + list.map(function (s) {
             var st = subjectStats(s);
             return '<a class="card tile" style="--tile:' + s.color + '" href="#/tantargy/' + s.id + '">' +
-              '<span class="ico">' + s.icon + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huAttr(s) + '>' + esc(s.description) + '</p>' +
+              '<span class="ico">' + s.icon + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p>' +
               '<span class="meta">' + T('{n} lecke · {d} kész', { n: st.total, d: st.done }) + '</span><span class="bar"><i style="width:' + st.pct + '%"></i></span></a>';
           }).join('') + '</div>';
       }).join('') +
@@ -148045,7 +148058,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
 
   function modelTile(m) {
     return '<a class="card tile" style="--tile:' + (m.color || '#2357d9') + '" href="#/felfedezo/' + m.id + '">' +
-      '<span class="ico">' + m.icon + '</span><h3>' + esc(m.title) + S.trBadge(m) + '</h3><p' + S.huAttr(m) + '>' + esc(m.summary) + '</p>' +
+      '<span class="ico">' + m.icon + '</span><h3>' + esc(m.title) + S.trBadge(m) + '</h3><p' + S.huTitleAttr(m) + '>' + esc(m.summary) + '</p>' +
       '<span class="meta">' + T('{n} alkatrész', { n: m.parts.length }) + (m.steps ? ' · ' + T('{n} gyártási lépés', { n: m.steps.length }) : '') + '</span></a>';
   }
 
@@ -148057,7 +148070,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
     main.innerHTML =
       '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + '</span><span>›</span><span>' + esc(s.title) + '</span></nav>' +
       '<div class="subject-head" style="--tile:' + s.color + '"><span class="ico">' + s.icon + '</span><div><h1>' + esc(s.title) + S.trBadge(s) + '</h1>' +
-      '<p class="lead" style="margin:0"' + S.huAttr(s) + '>' + esc(s.description) + '</p></div></div>' +
+      '<p class="lead" style="margin:0"' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p></div></div>' +
       (s.intro ? '<div class="lesson-body"' + S.huAttr(s) + '>' + md(s.intro) + '</div>' : '') +
       '<div class="row" style="--tile:' + s.color + ';margin-top:10px"><span class="muted">' + T('{d} / {n} lecke kész', { d: st.done, n: st.total }) + '</span><span class="bar" style="flex:1;max-width:260px"><i style="width:' + st.pct + '%"></i></span></div>' +
       '<div class="row" style="margin-top:14px"><a class="btn primary" href="#/teszt?targy=' + s.id + '">' + T('📝 Teszt ebből a tantárgyból') + '</a><a class="btn" href="#/kartyak/' + s.id + '">' + T('🃏 Tanulókártyák') + '</a><a class="btn" href="#/osszeallito?g=' + s.id + '">' + T('🧩 Vizsgakérdések összeállítása') + '</a><a class="btn" href="#/felkeszito">' + T('📅 Felkészülés dolgozatra') + '</a><button type="button" class="btn" id="syllabus">' + T('🖨 Tanmenet') + '</button><a class="btn" href="#/fuzet/' + s.id + '">' + T('📓 Jegyzetfüzet') + '</a></div>' +
@@ -148065,7 +148078,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
         var d = isDone(s.id, l.id), lv = LEVELS[l.level || 1];
         var p = progress[lessonKey(s.id, l.id)];
         return '<li><a class="card" href="#/lecke/' + s.id + '/' + l.id + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? '✓' : i + 1) + '</span>' +
-          '<span class="txt"' + S.huAttr(l) + '><b>' + esc(l.title) + '</b><span>' + esc(l.summary) + '</span></span>' +
+          '<span class="txt"' + S.huTitleAttr(l) + '><b>' + esc(l.title) + '</b><span>' + esc(l.summary) + '</span></span>' +
           '<span class="row" style="flex:none;gap:6px">' + (S.lang !== 'hu' && ((!l._tr && s._tr) || l.region === 'HU') ? S.trBadge(l) : '') + '<span class="badge ' + lv[1] + '">' + lv[0] + '</span>' +
           (p && p.quizBest != null ? '<span class="badge">' + T('kvíz {p}%', { p: p.quizBest }) + '</span>' : '') + '</span></a></li>';
       }).join('') + '</ol>';
@@ -148113,7 +148126,7 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
       '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + T('{n}. lecke', { n: idx + 1 }) + '</span></nav>' +
       '<div class="lesson"><article class="lesson-body">' +
       '<div class="row" style="gap:8px;margin-bottom:6px"><span class="badge ' + lv[1] + '">' + lv[0] + '</span>' + (l.minutes ? '<span class="badge">' + T('⏱ kb. {n} perc', { n: l.minutes }) + '</span>' : '') + S.trBadge(l._tr ? l : (s.region === 'HU' || l.region === 'HU' ? { region: 'HU' } : l)) + '</div>' +
-      '<div' + S.huAttr(l) + '><h1>' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p></div>' + (S.toolsHtml ? S.toolsHtml('lecke:' + key) : '') +
+      '<div' + S.huTitleAttr(l) + '><h1>' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p></div>' + (S.toolsHtml ? S.toolsHtml('lecke:' + key) : '') +
       (S.routes && S.routes.hangos ? '<p class="hg-listen"><a class="btn sm" href="#/hangos/' + s.id + '/' + l.id + '">' + T('🎧 Hallgasd meg') + '</a></p>' : '') +
       uniTop + '<div class="i18n-content"' + S.huAttr(l) + '>' + body + '</div>' + widgets +
       (models.length ? '<h2>' + T('Nézz bele!') + '</h2><p class="muted">' + T('Ehhez a leckéhez kapcsolódó szétszedhető modellek:') + '</p><div class="related">' + models.map(function (m) {
