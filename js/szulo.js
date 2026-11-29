@@ -137,6 +137,7 @@
     }, 15000);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrapLater); else setTimeout(wrapLater, 0);
     window.addEventListener('load', wrapLater);
+    if (S.afterLazy) S.afterLazy(wrapLater); /* ⚡ a becsomagolandó modulok a háttérben töltődnek (js/lazy.js) */
   }
 
   /* ---------- összesítés ---------- */

@@ -131,7 +131,12 @@ Minden tartalom egy-egy egyszerű JavaScript fájl, nincs szükség fordításra
 - Egyetemi kurzusok: `data/egyetem/*.js`. A minta a `digitalis-technika.js`.
 - Kérdésbank: `data/kerdesek/*.js` – `STUDIE.addQuestions('tantárgy', { leckeId: [ { q, options: [4 db], answer, explain } ] })`.
 - Egyetemi kapcsolatok: alkatrésznél és leckénél `terms: ['kurzus/fogalom']`, szakszónál `prereq: ['lecke:tantárgy/lecke', 'modell:id']`, modellnél `uni: { text, widgets, terms }`.
-- Új fájlt az `index.html`-ben kell felvenni egy `<script>` sorral.
+- Új fájlt az `index.html`-ben kell felvenni egy `<script>` sorral. ⚡ Tananyag- és nagy oldalfájl (tantárgy, modell, füzet,
+  új oldal-modul) **lusta** sorként: `<script data-lazy="tantargyak" data-src="data/tantargyak/x.js"></script>` (a csoportnév
+  csak címke: `tantargyak`, `modellek`, `fuzetek`, `modulok`, `adatok`, …). Ezek a kezdőlap után, a háttérben, a sorrendjük
+  szerint töltődnek be (`js/lazy.js`); a kezdőlapon kívüli oldalak megvárják őket. Sima `<script src>` csak a kezdőlaphoz
+  szükséges kis „mag” fájl legyen. A kezdőlap csempéit addig a generált `data/kezdolap.js` gyorsindító index adja
+  (`node tools/kezdolap.js`; a `tools/check.js` és a `tools/build-single.js` magától frissíti – kézzel ne szerkeszd).
 - Szövegjelölés: `**félkövér**`, `` `képlet` ``, `- ` felsorolás, `1. ` számozott lista, üres sor új bekezdés,
   `[[processzor|link a felfedezőbe]]`.
 - Interaktív elemek (`js/widgets.js`): `ohm`, `soros-parhuzamos`, `feszultsegeses`, `negyutemu`, `attetel`,
@@ -197,6 +202,8 @@ icons/                logó (logo-vilagos/sotet.svg), ikonok, favicon, megosztá
 css/seo.css           a kereshető statikus oldalak stílusa
 l/ m/ e/ o/           kereshető statikus oldalak (generált: tools/seo.js)
 tools/build-single.js egyfájlos változat készítése
+tools/kezdolap.js     data/kezdolap.js: a kezdőlap gyorsindító indexe (generált)
+js/lazy.js            háttérbetöltés (data-lazy sorok), S.need(cb)
 tools/seo.js          kereshető oldalak, sitemap.xml, robots.txt
 tools/rss.js          feed.xml
 tools/arculat.js      PNG-ikonok, megosztási kép, képernyőképek

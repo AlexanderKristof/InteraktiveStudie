@@ -223,6 +223,47 @@
   S.huAttr = function (obj) { return S.lang !== 'hu' && obj && !obj._tr ? ' lang="hu"' : ''; };
   S.isTr = function (obj) { return S.lang === 'hu' || !!(obj && obj._tr); };
 
+  /* ---------- a kérdésbank fordítása (data/en/kerdesek/<fájl>.js, data-lazy="en") ----------
+   * STUDIE.addQTr('en', 'matematika', { title: 'Maths (basics)', topics: { tortek: { title: 'Fractions', q: {
+   *   '<S.qHash(magyar kérdés)>': { q: 'What is 2/3 + 1/4?', o: ['3/7', '11/12', '3/12', '2/12'], e: 'magyarázat' } } } } })
+   * A kérdéseknek nincs saját azonosítójuk, ezért a kulcs a magyar kérdésszöveg + a válaszlehetőségek (sorrendben) hash-e.
+   * Ha a magyar kérdés vagy egy opciója megváltozik, a fordítás „árva” lesz: angolul a kérdés nem jelenik meg, és a
+   * tools/kerdes-forditas.js jelzi. A helyes válasz indexe a magyar kérdésből jön, így az angol opciók sorrendje a magyaré.
+   * A title / topics.*.title csak a nem lefordított tantárgyakhoz / leckékhez kell (a Tesztközpont témaválasztójához).
+   * Angolul a Tesztközpont (és minden, ami S.testGroups()-ból válogat: párbaj, szobák, Dühöngő, vizsgafelkészítő)
+   * CSAK a lefordított kérdéseket kínálja (js/teszt.js buildGroups). */
+  S.qtr = {};
+  S.qHash = function (q) {
+    var s = String(q.q) + '\u0001' + (q.options || []).join('\u0001'), h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0; }
+    return 'q' + h.toString(36);
+  };
+  S.addQTr = function (lang, group, data) {
+    var L = S.qtr[lang] = S.qtr[lang] || {}, g = L[group] = L[group] || { topics: {} };
+    if (data.title) g.title = data.title;
+    Object.keys(data.topics || {}).forEach(function (tid) {
+      var src = data.topics[tid], t = g.topics[tid] = g.topics[tid] || { q: {} };
+      if (src.title) t.title = src.title;
+      Object.keys(src.q || {}).forEach(function (h) { t.q[h] = src.q[h]; });
+    });
+  };
+  S.qTrTitle = function (group, topic) {
+    var g = (S.qtr[S.lang] || {})[group];
+    return !g ? null : topic == null ? g.title || null : (g.topics[topic] && g.topics[topic].title) || null;
+  };
+  /* a kérdés lefordított másolata (az answer és a többi mező a magyarból), vagy null, ha nincs (illeszkedő) fordítás */
+  S.qTr = function (group, topic, q) {
+    if (!q || S.lang === 'hu') return q;
+    var g = (S.qtr[S.lang] || {})[group], t = g && g.topics[topic];
+    if (!t) return null;
+    var x = t.q[q._qh || (q._qh = S.qHash(q))];
+    if (!x || !x.q || !x.o || x.o.length !== q.options.length) return null;
+    var out = {};
+    Object.keys(q).forEach(function (k) { if (k !== '_qh') out[k] = q[k]; });
+    out.q = x.q; out.options = x.o.slice(); out.explain = x.e || ''; out._tr = true;
+    return out;
+  };
+
   if (!doc) return;
 
   /* ---------- DOM-háló: pontosan egyező felületi szövegek fordítása ---------- */
@@ -307,14 +348,14 @@
         : '<a class="i18n-online" href="https://mitudi.hu/#/' + l[0] + '/" lang="' + l[0] + '" title="' + (l[0] === 'en' ? 'The English version is available online' : '') + '">' + l[2] + ' ' + l[1] + ' ↗</a>';
     }).join('') + '</div>';
   };
-  function closeMenu() { var m = doc.getElementById('i18n-menu'); if (m) m.remove(); var b = doc.getElementById('i18n-btn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  function closeMenu(back) { var m = doc.getElementById('i18n-menu'); if (m) m.remove(); var b = doc.getElementById('i18n-btn'); if (b) { b.setAttribute('aria-expanded', 'false'); if (m && back) b.focus(); } }
   function headerButton() {
     if (doc.getElementById('i18n-btn')) return;
     var anchor = doc.getElementById('level') || doc.getElementById('theme');
     if (!anchor) return;
     var b = doc.createElement('button');
     b.type = 'button'; b.id = 'i18n-btn'; b.className = 'level-btn i18n-btn'; b.setAttribute('aria-haspopup', 'true'); b.setAttribute('aria-expanded', 'false');
-    b.setAttribute('aria-label', 'Language / Nyelv'); b.title = 'Language / Nyelv';
+    b.setAttribute('aria-label', 'Language / Nyelv: ' + S.lang.toUpperCase()); b.title = 'Language / Nyelv'; /* a látható „HU/EN” is legyen a névben */
     b.setAttribute('data-no-tr', '');
     b.innerHTML = '🌐 <b>' + S.lang.toUpperCase() + '</b>';
     anchor.parentNode.insertBefore(b, anchor);
@@ -330,6 +371,7 @@
       m.style.left = Math.max(8, Math.min(window.innerWidth - 268, r.left + window.scrollX - 80)) + 'px';
       doc.body.appendChild(m);
       b.setAttribute('aria-expanded', 'true');
+      var f0 = m.querySelector('button, a'); if (f0) f0.focus(); /* billentyűzettel azonnal választható; Esc visszavisz */
     });
   }
   doc.addEventListener('click', function (e) {
@@ -337,7 +379,7 @@
     if (x) { e.preventDefault(); S.setLang(x.getAttribute('data-setlang')); return; }
     if (!(e.target.closest && e.target.closest('#i18n-menu'))) closeMenu();
   });
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(true); });
 
   function autoNotice() {
     if (!S.langAuto || S.lang === 'hu' || S.store.get('langNoticeSeen', false)) return;

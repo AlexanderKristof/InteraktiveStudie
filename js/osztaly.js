@@ -325,6 +325,8 @@
     window.addEventListener('hashchange', function () { setTimeout(flushBuffers, 0); });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wrapLater); else setTimeout(wrapLater, 0);
     window.addEventListener('load', function () { wrapLater(); if (queue().length) schedule(4000); });
+    /* ⚡ a fájl a háttérben töltődik (js/lazy.js): ha a „load” már lezajlott, most pótoljuk */
+    if (document.readyState === 'complete') setTimeout(function () { if (queue().length) schedule(4000); }, 0);
   }
 
   /* ================= hub ================= */

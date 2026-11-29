@@ -44,26 +44,41 @@
   function buildGroups() {
     var groups = [];
     var en = S.lang !== 'hu';
+    /* más nyelven CSAK a lefordított kérdések: a leckekvíz a lefordított leckéké, a kérdésbankból a data/en/kerdesek/
+     * fordítások (S.qTr, js/i18n.js); a magyar-specifikus (region: 'HU') rész és az egyetemi szakszó-kérdések kimaradnak */
+    function trq(gid, tid, q) { return S.qTr ? S.qTr(gid, tid, q) : null; }
     S.subjects.forEach(function (s) {
       var extra = S.bank[s.id] || {};
-      /* más nyelven: a lefordított leckéknél csak a lefordított leckekvíz (a kérdésbank még magyar) */
-      if (en && s._tr) extra = {};
-      groups.push({ id: s.id, title: s.title, icon: s.icon, color: s.color, kind: S.stageTitle(s.stage).replace(/^\S+\s/, ''),
+      var gt = en && !s._tr && S.qTrTitle ? S.qTrTitle(s.id) : null;
+      groups.push({ id: s.id, title: gt || s.title, icon: s.icon, color: s.color, kind: S.stageTitle(s.stage).replace(/^\S+\s/, ''),
         topics: s.lessons.map(function (l) {
-          var qs = (l.quiz || []).concat(extra[l.id] || []).map(function (q, i) { return Object.assign({ id: s.id + '/' + l.id + '/' + i }, q); });
-          return { id: l.id, title: l.title, href: '#/lecke/' + s.id + '/' + l.id, questions: qs, _tr: l._tr, hu: en && !l._tr };
-        }).filter(function (t) { return t.questions.length; }), _tr: s._tr, region: s.region });
+          var nq = (l.quiz || []).length, hu = en && (s.region === 'HU' || l.region === 'HU');
+          var qs = hu ? [] : (l.quiz || []).concat(extra[l.id] || []).map(function (q, i) {
+            if (en) q = i < nq ? (l._tr ? q : null) : trq(s.id, l.id, q);
+            return q && Object.assign({ id: s.id + '/' + l.id + '/' + i }, q);
+          }).filter(Boolean);
+          var tt = en && !l._tr && S.qTrTitle ? S.qTrTitle(s.id, l.id) : null;
+          return { id: l.id, title: tt || l.title, href: '#/lecke/' + s.id + '/' + l.id, questions: qs, _tr: l._tr || !!tt, hu: en && !l._tr && !tt };
+        }).filter(function (t) { return t.questions.length; }), _tr: s._tr || !!gt, region: s.region });
     });
     var models = Object.keys(S.models).map(function (k) { return S.models[k]; }).filter(function (m) { return m.quiz && m.quiz.length; });
     if (models.length) groups.push({ id: 'felfedezo', title: S.t('Mi miből áll?'), icon: '🔍', color: '#0e9aa7', kind: S.t('Felfedező'), _tr: true,
       topics: models.map(function (m) {
-        return { id: m.id, title: m.title, href: '#/felfedezo/' + m.id, hu: en && !m._tr, questions: m.quiz.concat(en && m._tr ? [] : (S.bank.felfedezo || {})[m.id] || []).map(function (q, i) { return Object.assign({ id: 'model/' + m.id + '/' + i }, q); }) };
-      }) });
+        var nq = m.quiz.length;
+        return { id: m.id, title: m.title, href: '#/felfedezo/' + m.id, hu: en && !m._tr, questions: m.quiz.concat((S.bank.felfedezo || {})[m.id] || []).map(function (q, i) {
+          if (en) q = i < nq ? (m._tr ? q : null) : trq('felfedezo', m.id, q);
+          return q && Object.assign({ id: 'model/' + m.id + '/' + i }, q);
+        }).filter(Boolean) };
+      }).filter(function (t) { return t.questions.length; }) });
     (S.courses || []).forEach(function (c) {
       var extra = S.bank[c.id] || {};
-      groups.push({ id: c.id, title: c.title, icon: c.icon, color: c.color, kind: 'Egyetem',
+      groups.push({ id: c.id, title: (en && S.qTrTitle && S.qTrTitle(c.id)) || c.title, icon: c.icon, color: c.color, kind: 'Egyetem', _tr: en && !!(S.qTrTitle && S.qTrTitle(c.id)),
         topics: (c.topics || []).map(function (t) {
-          return { id: t.id, title: t.title, href: '#/egyetem/' + c.id, questions: genTermQuestions(c, t.id).concat((extra[t.id] || []).map(function (q, i) { return Object.assign({ id: c.id + '/' + t.id + '/x' + i }, q); })) };
+          var tt = en && S.qTrTitle ? S.qTrTitle(c.id, t.id) : null;
+          return { id: t.id, title: tt || t.title, href: '#/egyetem/' + c.id, hu: en && !tt, questions: (en ? [] : genTermQuestions(c, t.id)).concat((extra[t.id] || []).map(function (q, i) {
+            if (en) q = trq(c.id, t.id, q);
+            return q && Object.assign({ id: c.id + '/' + t.id + '/x' + i }, q);
+          }).filter(Boolean)) };
         }).filter(function (t) { return t.questions.length; }) });
     });
     return groups.filter(function (g) { return g.topics.length; });
@@ -151,12 +166,13 @@
 
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Tesztközpont') + '</span></nav>' +
       '<h1>' + S.t('Tesztközpont') + '</h1><p class="lead">' + S.t('Válassz témákat, állítsd be a kérdések számát és a módot. A kérdésbankban jelenleg') + ' <b>' + total + '</b> ' + S.t('kérdés van, mindegyik 4 válaszlehetőséggel.') + '</p>' +
+      (S.lang !== 'hu' ? '<p class="muted">' + S.t('Angol nézetben csak a már lefordított kérdések szerepelnek; a többi témát a magyar nézetben éred el.') + '</p>' : '') +
       '<div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0"><a class="btn" href="#/parbaj">' + S.t('⚔️ Párbaj egymás ellen') + '</a><a class="btn" href="#/sajat">' + S.t('✏️ Saját kérdéseim') + '</a><a class="btn" href="#/ismetles">' + S.t('🔁 Mai ismétlés') + (S.srsDue && S.srsDue().length ? ' (' + S.srsDue().length + ')' : '') + '</a></div>' +
       '<a class="card osz-promo" href="#/osszeallito"><span class="ico">🧩</span><span><b>' + S.t('Kérdés-összeállító') + '</b><small>' + S.t('Keress kulcsszóra az összes kérdés között, válogasd ki, ami kell, és készíts belőle vizsgát vagy nyomtatható dolgozatot.') + '</small></span><span class="btn primary">' + S.t('Megnyitás →') + '</span></a>' +
       (weak.length ? '<div class="note warn"><b class="t">' + S.t('Gyenge pontjaid: ezeket érdemes gyakorolni') + '</b><div class="chips" style="margin-top:6px">' + weak.slice(0, 6).map(function (w) {
         return '<button type="button" class="chip" data-weak="' + w.g.id + '/' + w.t.id + '">' + w.g.icon + ' ' + esc(w.t.title) + ' · ' + w.p + '%</button>';
       }).join('') + '</div></div>' : '') +
-      '<div class="ts-find card pad"><input type="search" id="ts-find" placeholder="' + S.esc(S.t('🔎 Keresés tantárgyra, kurzusra vagy témára… (pl. fizika, Ohm, IFRS, sejt, 1848)')) + '" autocomplete="off">' +
+      '<div class="ts-find card pad"><input type="search" id="ts-find" aria-label="' + S.esc(S.t('Keresés tantárgyra, kurzusra vagy témára')) + '" placeholder="' + S.esc(S.t('🔎 Keresés tantárgyra, kurzusra vagy témára… (pl. fizika, Ohm, IFRS, sejt, 1848)')) + '" autocomplete="off">' +
       '<span class="muted" id="ts-find-n"></span><a class="btn sm" id="ts-find-q" href="#/osszeallito">' + S.t('🧩 Keresés a kérdések szövegében is') + '</a></div>' +
       '<div class="ts-layout"><div class="ts-topics">' + SECTIONS.map(function (sec) {
         var gs = groups.filter(function (g) { return secOf(g) === sec[0]; });
@@ -375,11 +391,11 @@
     }
 
     function palette() {
-      return '<div class="ts-pal" aria-label="' + S.esc(S.t('Kérdések')) + '">' + qs.map(function (x, k) {
-        var cls = k === i ? 'cur' : '';
-        if (mode === 'azonnali' && x.locked) cls += x.opts[x.pick].ok ? ' ok' : ' bad';
-        else if (x.pick != null) cls += ' done';
-        return '<button type="button" data-go="' + k + '" class="' + cls + '">' + (k + 1) + '</button>';
+      return '<div class="ts-pal" role="group" aria-label="' + S.esc(S.t('Kérdések')) + '">' + qs.map(function (x, k) {
+        var cls = k === i ? 'cur' : '', st = '';
+        if (mode === 'azonnali' && x.locked) { cls += x.opts[x.pick].ok ? ' ok' : ' bad'; st = x.opts[x.pick].ok ? S.t('helyes') : S.t('hibás'); }
+        else if (x.pick != null) { cls += ' done'; st = S.t('megválaszolva'); }
+        return '<button type="button" data-go="' + k + '" class="' + cls + '" aria-label="' + S.esc(S.t('{n}. kérdés', { n: k + 1 }) + (st ? ' – ' + st : '')) + '"' + (k === i ? ' aria-current="step"' : '') + '>' + (k + 1) + '</button>';
       }).join('') + prevExplain() + '</div>';
     }
     /* azonnali módban a számok alatt az előző kérdés részletes megoldása marad kint */
@@ -418,24 +434,26 @@
     function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' '); }
     function score() { return qs.filter(function (x) { return x.pick != null && x.opts[x.pick].ok; }).length; }
 
-    function show() {
+    function show(focusTo) {
       var x = qs[i], answered = qs.filter(function (y) { return y.pick != null; }).length;
       var reveal = mode === 'azonnali' && x.locked;
       main.innerHTML = '<nav class="crumbs"><a href="' + (ropts.backHref || '#/teszt') + '">' + esc(ropts.backLabel || S.t('Tesztközpont')) + '</a><span>›</span><span>' + (ropts.label ? esc(ropts.label) : mode === 'vizsga' ? S.t('📝 Vizsga mód') : S.t('⚡ Azonnali visszajelzés')) + '</span></nav>' +
+        '<h1 class="sr-only">' + (ropts.label ? esc(ropts.label) : S.t('Tesztközpont')) + '</h1>' +
         '<div class="ts-run"><div class="ts-top"><span class="badge" style="background:color-mix(in srgb,' + x.g.color + ' 18%,transparent)">' + x.g.icon + ' ' + esc(x.g.title) + ' › ' + esc(x.t.title) + '</span>' +
         (ropts.minutes ? '<span class="ts-timer" id="ts-timer">⏱</span>' : '') +
         '<span class="muted">' + (mode === 'azonnali' ? S.t('Pontszám:') + ' <b>' + score() + '</b> / ' + qs.filter(function (y) { return y.locked; }).length : S.t('Megválaszolva:') + ' <b>' + answered + '</b> / ' + qs.length) + '</span></div>' +
         '<div class="bar" style="margin:10px 0 16px"><i style="width:' + Math.round((i + 1) / qs.length * 100) + '%"></i></div>' +
-        '<div class="card quiz ts-q"' + (S.lang !== 'hu' && x.t && x.t.hu ? ' lang="hu"' : '') + '><div class="progress">' + S.t('{i}. kérdés / {n}', { i: i + 1, n: qs.length }) + '</div><div class="q">' + S.inline(x.q.q) + '</div><div class="opts">' +
+        '<div class="card quiz ts-q"' + (S.lang !== 'hu' && x.t && x.t.hu ? ' lang="hu"' : '') + '><div class="progress">' + S.t('{i}. kérdés / {n}', { i: i + 1, n: qs.length }) + '</div><div class="q" id="ts-qq" tabindex="-1">' + S.inline(x.q.q) + '</div><div class="opts" role="group" aria-labelledby="ts-qq">' +
         x.opts.map(function (o, k) {
           var cls = 'opt';
           if (reveal) { if (o.ok) cls += ' right'; else if (k === x.pick) cls += ' wrong'; }
           else if (k === x.pick) cls += ' picked';
-          return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (reveal ? ' disabled' : '') + '><span class="ltr">' + LETTERS[k] + '</span>' + S.inline(o.t) + '</button>';
+          var sr = reveal ? (o.ok ? ' – ' + S.t('helyes válasz') : k === x.pick ? ' – ' + S.t('a te válaszod, hibás') : '') : k === x.pick ? ' – ' + S.t('kiválasztva') : '';
+          return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (reveal ? ' disabled' : '') + '><span class="ltr">' + LETTERS[k] + '</span>' + S.inline(o.t) + (sr ? '<span class="sr-only">' + sr + '</span>' : '') + '</button>';
         }).join('') + '</div>' +
-        (reveal ? '<div class="explain"><b>' + (x.opts[x.pick].ok ? S.t('✔ Helyes!') : S.t('✘ Nem jó. A helyes válasz:') + ' ' + LETTERS[x.opts.findIndex(function (o) { return o.ok; })]) + '</b> ' + S.inline(x.q.explain || '') + '</div>' : '') +
+        (reveal ? '<div class="explain" id="ts-explain"><b>' + (x.opts[x.pick].ok ? S.t('✔ Helyes!') : S.t('✘ Nem jó. A helyes válasz:') + ' ' + LETTERS[x.opts.findIndex(function (o) { return o.ok; })]) + '</b> ' + S.inline(x.q.explain || '') + '</div>' : '') +
         '<div class="row ts-nav"><button type="button" class="btn" id="ts-prev"' + (i ? '' : ' disabled') + '>' + S.t('← Előző') + '</button>' +
-        (i < qs.length - 1 ? '<button type="button" class="btn primary" id="ts-next"' + (mode === 'azonnali' && !x.locked ? ' disabled' : '') + '>' + S.t('Következő →') + '</button>' : '') +
+        (i < qs.length - 1 ? '<button type="button" class="btn primary" id="ts-next"' + (mode === 'azonnali' && !x.locked ? ' disabled' : '') + (reveal ? ' aria-describedby="ts-explain"' : '') + '>' + S.t('Következő →') + '</button>' : '') +
         (mode === 'vizsga' || i === qs.length - 1 ? '<button type="button" class="btn ' + (i === qs.length - 1 ? 'primary' : '') + '" id="ts-submit"' + (mode === 'azonnali' && !x.locked ? ' disabled' : '') + '>' + (mode === 'vizsga' ? S.t('Beadás és értékelés') : S.t('Eredmény')) + '</button>' : '') +
         '</div><p class="muted ts-keys">' + S.t('Billentyűk: 1–4 vagy A–D a válaszhoz, Enter a továbblépéshez.') + '</p></div>' + palette() + '</div>';
 
@@ -443,18 +461,21 @@
         b.addEventListener('click', function () { choose(+b.dataset.k); });
       });
       var nx = main.querySelector('#ts-next'), pv = main.querySelector('#ts-prev'), sb = main.querySelector('#ts-submit');
-      if (nx) nx.addEventListener('click', function () { i++; show(); });
-      pv.addEventListener('click', function () { i--; show(); });
+      if (nx) nx.addEventListener('click', function () { i++; show('q'); });
+      pv.addEventListener('click', function () { i--; show('q'); });
       if (sb) sb.addEventListener('click', submit);
-      main.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { i = +b.dataset.go; show(); }); });
-      if (reveal && nx) nx.focus();
+      main.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { i = +b.dataset.go; show('q'); }); });
+      /* a teljes újrarajzolás után a fókusz ne vesszen el: azonnali módban a Tovább gombra (leírása a magyarázat), lapozáskor a kérdésre */
+      if (reveal && (nx || sb)) { if (sb && !nx) sb.setAttribute('aria-describedby', 'ts-explain'); (nx || sb).focus(); }
+      else if (focusTo === 'q') { var qq = main.querySelector('#ts-qq'); if (qq) qq.focus({ preventScroll: true }); }
+      else if (typeof focusTo === 'number') { var ob = main.querySelector('.opt[data-k="' + focusTo + '"]'); if (ob) ob.focus(); }
     }
     function choose(k) {
       var x = qs[i];
       if (x.locked) return;
       x.pick = k;
       if (mode === 'azonnali') x.locked = true;
-      show();
+      show(k);
     }
     function submit() {
       var open = qs.filter(function (x) { return x.pick == null; }).length;
@@ -468,8 +489,8 @@
       var k = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
       if (k != null && k < qs[i].opts.length) { choose(k); e.preventDefault(); }
       else if (e.key === 'Enter' || e.key === 'ArrowRight') {
-        if (i < qs.length - 1 && (mode === 'vizsga' || qs[i].locked)) { i++; show(); e.preventDefault(); }
-      } else if (e.key === 'ArrowLeft' && i > 0) { i--; show(); }
+        if (i < qs.length - 1 && (mode === 'vizsga' || qs[i].locked)) { i++; show('q'); e.preventDefault(); }
+      } else if (e.key === 'ArrowLeft' && i > 0) { i--; show('q'); }
     }
     document.addEventListener('keydown', onKey);
 
@@ -527,6 +548,7 @@
       if (ag) ag.addEventListener('click', function () { S.pageTeszt(main, {}); main.querySelector('#ts-start').click(); });
       paintReview();
       window.scrollTo(0, 0);
+      var rh = main.querySelector('.ts-result h1'); if (rh) { rh.setAttribute('tabindex', '-1'); rh.focus({ preventScroll: true }); } /* képernyőolvasó: az eredmény címe hangzik el */
     }
     show();
   }

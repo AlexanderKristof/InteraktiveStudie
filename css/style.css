@@ -4980,3 +4980,38 @@ h1 .i18n-badge, h3 .i18n-badge { margin-left: 4px; }
   .szbp-svg { max-height: 62vh; }
   .szbp-tools small { flex-basis: 100%; }
 }
+
+/* ==== Akadálymentesség (WCAG 2.1 AA) – közös javítások ==== */
+/* csak képernyőolvasónak szóló szöveg (S.announce élő régiója, rejtett címek, gombállapotok) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* programozottan fókuszált, nem kezelhető elemek (oldalcím, kérdés, visszajelzés) ne kapjanak keretet */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus, .q[tabindex="-1"]:focus, .kf-exp[tabindex="-1"]:focus, .score[tabindex="-1"]:focus { outline: none; }
+/* „Ugrás a tartalomhoz”: jól látható, a fejléc fölött */
+.skip { border-radius: 0 0 10px 10px; font-weight: 700; text-decoration: none; z-index: 1000; }
+.skip:focus { top: 0; left: 8px; outline: 3px solid var(--fg); outline-offset: 2px; }
+/* űrlapmezők kerete legalább 3:1 kontrasztú (1.4.11 nem szöveges kontraszt) */
+:root { --field-line: #7f889e; }
+:root[data-theme="dark"] { --field-line: #717c96; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --field-line: #717c96; } }
+:root.hc, :root.hc:not([data-theme="light"]) { --field-line: var(--line); }
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea { border-color: var(--field-line); }
+/* szövegszínek: a fix (#16a34a, #dc2626, #ef4444) árnyalatok helyett a téma ok/bad/warn színei – világosban és sötétben is ≥ 4,5:1 */
+.pomo-mode.focus, .badt, .tl-bad, .ts-prevx-you, .ts-prevx.bad .ts-prevx-h span, .ih-a.ih-wasTrue, .ih-real.bad, .nw-new { color: var(--bad); }
+.pomo-mode.rest, .osz-ans, .good, .tl-ok, .ts-prevx-right, .ts-prevx.ok .ts-prevx-h span, .ih-a.ih-wasTrueOk, .ih-real.ok, .nw-plus b { color: var(--ok); }
+.tl-warn { color: var(--warn); }
+.ss-lap .good { color: #4ade80; } .ss-lap .badt { color: #f87171; }
+.topnav .nb, .mnav .mnb { background: #dc2626; } /* fehér számláló: 4,8:1 */
+.ih-btns .btn.ih-fill-ok { background: #15803d; border-color: #15803d; } /* fehér szöveg: 5,0:1 */
+.quiz .opt.right .ltr, .quiz .opt.wrong .ltr { color: var(--accent-fg); } /* sötét módban a világos zöld/piros körön sötét betű */
+/* felfedező: az információs panel címe h2 (helyes címsorrend), a régi h3-mal azonos kinézettel */
+.ex-info h2.ex-ih { font-size: 1.1rem; margin: 0 0 .5em; display: flex; gap: 10px; align-items: center; }
+.ex-info h2.ex-ih .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-size: .85rem; display: grid; place-items: center; }
+/* kis pöttyös lapozók: a látható pötty marad, de a kattintható/koppintható terület ≥ 24×24 px (2.5.8) */
+.steps .dots { gap: 12px; padding: 6px; }
+.kf-dots { gap: 10px; }
+.steps .dots button, .kf-dots button { position: relative; }
+.steps .dots button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+.kf-dots button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+@media (max-width: 640px) {
+  input[type="range"] { min-height: 28px; } /* csúszkák: könnyebb eltalálni ujjal */
+}

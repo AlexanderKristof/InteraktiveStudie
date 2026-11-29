@@ -97,10 +97,10 @@
     function paintInfo() {
       if (!selId) {
         if (uniMode && m.uni && m.uni.text) {
-          info.innerHTML = '<h3>' + S.t('🎓 Egyetemi áttekintés') + '</h3><div' + S.huAttr(m.uni) + '>' + md(m.uni.text) + '</div>' +
+          info.innerHTML = '<h2 class="ex-ih">' + S.t('🎓 Egyetemi áttekintés') + '</h2><div' + S.huAttr(m.uni) + '>' + md(m.uni.text) + '</div>' +
             '<p class="muted">' + S.t('Kattints egy alkatrészre: a szakmai (latin/angol) nevét és egyetemi szintű leírását látod. Az iskolai magyarázat a „Mi ez? (alapok)” fülön marad elérhető.') + '</p>';
         } else {
-          info.innerHTML = '<h3>' + S.t('Fedezd fel!') + '</h3><div' + S.huAttr(m) + '>' + md(m.intro || '') + '</div>' +
+          info.innerHTML = '<h2 class="ex-ih">' + S.t('Fedezd fel!') + '</h2><div' + S.huAttr(m) + '>' + md(m.intro || '') + '</div>' +
             (uniMode ? '<p class="note" style="font-size:.9rem">' + S.t('🎓 Ehhez a modellhez még nincs külön egyetemi áttekintés; az alkatrészeknél a szakmai leírást látod, ahol van.') + '</p>' : '') +
             '<p class="muted">' + S.t('Kattints egy alkatrészre a rajzon vagy a listában. A') + ' <b>' + S.t('Szétszedés') + '</b> ' + S.t('gombbal szétnyithatod a darabokat.') + '</p>';
         }
@@ -117,7 +117,7 @@
       if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0] ? tabs[0][0] : 'what';
       var cur = tabs.filter(function (t) { return t[0] === tab; })[0];
       var link = p.link && S.models[p.link];
-      info.innerHTML = '<h3><span class="n">' + e.n + '</span>' + (uni && sci(p) ? '<span><span class="sci-name">' + esc(sci(p)) + '</span><small class="muted sci-sub">' + esc(p.name) + (p.latin && p.en ? ' · 🇬🇧 ' + esc(p.en) : '') + '</small></span>' : esc(p.name)) + '</h3>' +
+      info.innerHTML = '<h2 class="ex-ih"><span class="n">' + e.n + '</span>' + (uni && sci(p) ? '<span><span class="sci-name">' + esc(sci(p)) + '</span><small class="muted sci-sub">' + esc(p.name) + (p.latin && p.en ? ' · 🇬🇧 ' + esc(p.en) : '') + '</small></span>' : esc(p.name)) + '</h2>' +
         '<div class="tabs" role="tablist">' + tabs.map(function (t) {
           return '<button type="button" role="tab" aria-selected="' + (t[0] === tab) + '" class="' + (t[0] === tab ? 'on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
         }).join('') + '</div>' +
@@ -316,20 +316,25 @@
 
     /* Gyártási lépések */
     var stepsBox = root.querySelector('#ex-steps');
-    function paintStep() {
+    function paintStep(fx) {
       var st = m.steps[step];
       stepsBox.innerHTML = '<div class="step-head"><div class="dots">' + m.steps.map(function (_, i) {
-        return '<button type="button" aria-label="' + S.esc(S.t('{n}. lépés', { n: i + 1 })) + '" class="' + (i === step ? 'on' : i < step ? 'past' : '') + '" data-i="' + i + '"></button>';
+        return '<button type="button" aria-label="' + S.esc(S.t('{n}. lépés', { n: i + 1 })) + '"' + (i === step ? ' aria-current="step"' : '') + ' class="' + (i === step ? 'on' : i < step ? 'past' : '') + '" data-i="' + i + '"></button>';
       }).join('') + '</div><span class="muted">' + (step + 1) + ' / ' + m.steps.length + '</span></div>' +
         '<div class="step-body"><h3>' + (st.icon ? st.icon + ' ' : '') + esc(st.title) + (st.when ? ' <small>' + esc(st.when) + '</small>' : '') + '</h3>' + md(st.text) + '</div>' +
         '<div class="row"><button type="button" class="btn" id="st-prev"' + (step ? '' : ' disabled') + '>' + S.t('← Előző') + '</button>' +
         '<button type="button" class="btn primary" id="st-next"' + (step < m.steps.length - 1 ? '' : ' disabled') + '>' + S.t('Következő lépés →') + '</button>' +
         (st.parts ? '<button type="button" class="btn" id="st-show">' + S.t('Mutasd a rajzon') + '</button>' : '') + '</div>';
       stepsBox.querySelectorAll('.dots button').forEach(function (b) {
-        b.addEventListener('click', function () { step = +b.dataset.i; paintStep(); });
+        b.addEventListener('click', function () { step = +b.dataset.i; paintStep('.dots [data-i="' + step + '"]'); });
       });
-      stepsBox.querySelector('#st-prev').addEventListener('click', function () { step--; paintStep(); });
-      stepsBox.querySelector('#st-next').addEventListener('click', function () { step++; paintStep(); });
+      stepsBox.querySelector('#st-prev').addEventListener('click', function () { step--; paintStep('#st-prev'); });
+      stepsBox.querySelector('#st-next').addEventListener('click', function () { step++; paintStep('#st-next'); });
+      /* újrarajzolás után a fókusz ne vesszen el (billentyűzet, képernyőolvasó): ugyanarra a gombra, vagy ha az letiltott, a lépés címére */
+      if (fx) {
+        var fe = stepsBox.querySelector(fx), h = stepsBox.querySelector('.step-body h3');
+        if (fe && !fe.disabled) fe.focus(); else if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
+      }
       var sh = stepsBox.querySelector('#st-show');
       if (sh) sh.addEventListener('click', function () {
         if (st.parts.length === 1) select(st.parts[0]);

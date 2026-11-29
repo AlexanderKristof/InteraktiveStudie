@@ -7,6 +7,8 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
+/* ⚡ a kezdőlap gyorsindító indexe (data/kezdolap.js, tools/kezdolap.js) legyen naprakész, mielőtt beágyazzuk */
+if (require('./kezdolap.js').update()) console.log('Frissítve: data/kezdolap.js (gyorsindító index)');
 function build(lang) {
 let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 

@@ -335,11 +335,19 @@
     var key = f.id + ':' + kind;
     if (st().stickers[key]) return false;
     save(function (d) { d.stickers[key] = today(); });
-    var ov = document.createElement('div'); ov.className = 'kf-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Új matrica');
+    var ov = document.createElement('div'); ov.className = 'kf-pop'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Új matrica');
     ov.innerHTML = '<div class="kf-popin"><div class="kf-popt">🎉 Új matrica!</div>' + sticker(f, kind, true, true) + '<p>' + (kind === 'read' ? 'Végigolvastad a füzetet!' : 'Szuper kvízeredmény!') + '</p>' +
       '<div class="kf-poprow"><a class="btn" href="#/fuzetek/matricak">🗂️ Album</a><button type="button" class="btn primary">Szuper! 👍</button></div></div>';
     document.body.appendChild(ov);
-    function close() { ov.remove(); }
+    var back = document.activeElement;
+    function close() { ov.remove(); document.removeEventListener('keydown', esc1, true); if (back && document.body.contains(back)) back.focus(); }
+    /* billentyűzet: a fókusz a gombra kerül, Esc bezár, a Tab a két gomb között marad */
+    function esc1(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Tab') { var fs = ov.querySelectorAll('a, button'), a0 = fs[0], a1 = fs[fs.length - 1]; if (e.shiftKey && document.activeElement === a0) { e.preventDefault(); a1.focus(); } else if (!e.shiftKey && document.activeElement === a1) { e.preventDefault(); a0.focus(); } else if (!ov.contains(document.activeElement)) { e.preventDefault(); a1.focus(); } }
+    }
+    document.addEventListener('keydown', esc1, true);
+    setTimeout(function () { var pb = ov.querySelector('button'); if (pb) pb.focus(); }, 30);
     ov.querySelector('button').addEventListener('click', close);
     ov.querySelector('a').addEventListener('click', close);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
@@ -418,7 +426,7 @@
     function dual() { return window.innerWidth >= 900; }
     function spreadStart(i) { return dual() ? i - (i % 2) : i; }
     cur = spreadStart(cur);
-    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/fuzetek">Képes füzetek</a><span>›</span><span>' + esc(f.title) + '</span></nav>' +
+    main.innerHTML = '<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/fuzetek">Képes füzetek</a><span>›</span><span>' + esc(f.title) + '</span></nav><h1 class="sr-only">' + esc(f.title) + '</h1>' +
       '<div class="kf-bar-top"><button type="button" class="btn kf-bigbtn" id="kf-read">🔊 Felolvasás</button>' +
       '<button type="button" class="btn" id="kf-tocbtn">📑 Tartalom</button><a class="btn" href="#/fuzetek/' + f.id + '/nyomtat">🖨️ Nyomtatás</a><a class="btn" href="#/fuzetek/matricak">🗂️ Matricák</a></div>' +
       '<div class="kf-stage" tabindex="-1"><button type="button" class="kf-arrow kf-prev" aria-label="Előző oldal">‹</button><div class="kf-spread" aria-live="polite"></div><button type="button" class="kf-arrow kf-next" aria-label="Következő oldal">›</button></div>' +
@@ -433,15 +441,20 @@
       if ((d.seen[f.id] || []).length >= pages.length) award(f, 'read');
     }
     function render() {
-      var v = visible();
+      var v = visible(), ae = document.activeElement, keep = ae && main.contains(ae) ? (ae.dataset && ae.dataset.go != null && dots.contains(ae) ? '.kf-dots [data-go="' + ae.dataset.go + '"]' : ae.classList.contains('kf-next') || ae.classList.contains('kf-prev') ? ae : null) : null;
       spread.className = 'kf-spread' + (v.length > 1 ? ' two' : ' one') + (dual() && v.length === 1 ? ' last' : '');
       spread.innerHTML = v.map(function (i) { return pageHtml(f, pages, i, ctx); }).join('');
       pnum.textContent = v.map(function (i) { return i + 1; }).join('–') + ' / ' + pages.length;
       var seen = st().seen[f.id] || [];
-      dots.innerHTML = pages.map(function (x, k) { return '<button type="button" data-go="' + k + '" class="' + (v.indexOf(k) >= 0 ? 'cur' : '') + (seen.indexOf(k) >= 0 ? ' seen' : '') + '" aria-label="' + (k + 1) + '. oldal"></button>'; }).join('');
+      dots.innerHTML = pages.map(function (x, k) { return '<button type="button" data-go="' + k + '" class="' + (v.indexOf(k) >= 0 ? 'cur' : '') + (seen.indexOf(k) >= 0 ? ' seen' : '') + '" aria-label="' + (k + 1) + '. oldal"' + (v[0] === k ? ' aria-current="page"' : '') + '></button>'; }).join('');
       main.querySelectorAll('.kf-prev').forEach(function (b) { b.disabled = cur <= 0; });
       main.querySelectorAll('.kf-next').forEach(function (b) { b.disabled = cur + v.length >= pages.length; });
       bindPage();
+      if (keep) {
+        var ke = typeof keep === 'string' ? main.querySelector(keep) : keep;
+        if (ke && ke.disabled) ke = ke.parentNode.querySelector(ke.classList.contains('kf-next') ? '.kf-prev' : '.kf-next');
+        if (ke && !ke.disabled) ke.focus();
+      }
     }
     function bindPage() {
       spread.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(+a.dataset.go); }); });
@@ -455,6 +468,8 @@
       var sc = spread.querySelector('.kf-k-quiz .kf-in'), top = sc ? sc.scrollTop : 0;
       render();
       var sc2 = spread.querySelector('.kf-k-quiz .kf-in'); if (sc2) sc2.scrollTop = top;
+      var qz = spread.querySelectorAll('.kf-qz')[k], ex = qz && qz.querySelector('.kf-exp');
+      if (ex) { ex.setAttribute('tabindex', '-1'); ex.focus({ preventScroll: true }); } /* a letiltott gombok helyett a visszajelzésre kerül a fókusz */
       if (all) {
         var good = 0; ctx.ans.forEach(function (a, j) { if (a === q[j].answer) good++; });
         save(function (x) { x.quiz[f.id] = Math.max(x.quiz[f.id] || 0, good); });

@@ -33,6 +33,7 @@ for (const src of scripts) {
   catch (e) { console.warn('Betöltési hiba (kihagyva): ' + src + ': ' + e.message); }
 }
 const S = ctx.STUDIE;
+if (S.dropStubs) S.dropStubs(); /* ⚡ a gyorsindító index (data/kezdolap.js) elavult helyőrzői ne legyenek oldalak */
 
 /* 🌍 angol környezet: ugyanaz a betöltés angol nyelvvel + a szótár (lang/en.js); a data/en/… fordítások így rákerülnek a tartalomra */
 function loadEn() {
@@ -47,6 +48,7 @@ function loadEn() {
     try { vm.runInContext(fs.readFileSync(file, 'utf8'), c, { filename: src }); } catch (e) { /* a magyar betöltés már jelezte */ }
     if (src === 'js/i18n.js') vm.runInContext(fs.readFileSync(path.join(root, 'lang/en.js'), 'utf8'), c, { filename: 'lang/en.js' });
   }
+  if (c.STUDIE.dropStubs) c.STUDIE.dropStubs();
   return c.STUDIE;
 }
 const SE = loadEn();

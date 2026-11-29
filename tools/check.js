@@ -8,6 +8,9 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
+/* ⚡ a kezdőlap gyorsindító indexe (data/kezdolap.js) generált fájl: ha elavult, itt magától frissül */
+try { if (require('./kezdolap.js').update()) console.log('ℹ data/kezdolap.js (gyorsindító index) frissítve.'); }
+catch (e) { console.log('⚠ data/kezdolap.js frissítése nem sikerült: ' + e.message); }
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script (?:src|data-lazy="[^"]*" data-src)="([^"]+)"><\/script>/g)].map(m => m[1]);
 const errors = [], warns = [];
@@ -26,6 +29,14 @@ for (const src of scripts) {
 }
 const S = ctx.STUDIE;
 if (!S) { console.error('A STUDIE regiszter nem jött létre.'); process.exit(1); }
+/* a gyorsindító helyőrzők a valódi adatokra cserélődtek; ami megmaradt, az elavult index (a böngészőben is törlődik) */
+if (S.dropStubs) S.dropStubs();
+/* ⚡ a tananyagfájlok a kezdőlap után töltődnek (js/lazy.js): sima <script src> sorként lassítják az első betöltést,
+ * a képes füzetek pedig el sem indulnak (a js/kepesfuzet.js motor is lusta, és csak utánuk fut le) */
+for (const src of [...html.matchAll(/<script src="(data\/(?:tantargyak|modellek|fuzetek)\/[^"]+)"><\/script>/g)].map(m => m[1])) {
+  const fix = 'legyen lusta sor: <script data-lazy="' + src.split('/')[1] + '" data-src="' + src + '"></script>';
+  if (/^data\/fuzetek\//.test(src)) err('index.html', src + ' – ' + fix); else warn('index.html', src + ' – ' + fix);
+}
 
 const subj = Object.fromEntries(S.subjects.map(s => [s.id, s]));
 const lessonExists = ref => { const [s, l] = String(ref).split('/'); return !!(subj[s] && subj[s].lessons.some(x => x.id === l)); };

@@ -67,91 +67,93 @@
   <script src="js/core.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/lazy.js"></script>
-  <script src="js/university.js"></script>
+  <!-- ⚡ gyorsindító index a kezdőlaphoz (generált: tools/kezdolap.js); a data-lazy sorok a kezdőlap után, a háttérben töltődnek (js/lazy.js) -->
+  <script src="data/kezdolap.js"></script>
+  <script data-lazy="modulok" data-src="js/university.js"></script>
   <script src="js/hibakereses.js"></script>
   <script src="js/kapcsolas.js"></script>
   <script src="js/haladas.js"></script>
   <script src="js/utvonalak.js"></script>
   <script src="js/tudtad.js"></script>
   <script src="js/sport.js"></script>
-  <script src="js/nyelvek.js"></script>
-  <script src="js/tanulas.js"></script>
-  <script src="js/osszeallito.js"></script>
+  <script data-lazy="modulok" data-src="js/nyelvek.js"></script>
+  <script data-lazy="modulok" data-src="js/tanulas.js"></script>
+  <script data-lazy="modulok" data-src="js/osszeallito.js"></script>
   <script src="js/szerepek.js"></script>
   <script src="js/kabala.js"></script>
-  <script src="js/duhongo.js"></script>
-  <script src="js/vizsgafelk.js"></script>
-  <script src="js/szakmasim.js"></script>
-  <script src="js/irodalom.js"></script>
-  <script src="js/jegyzetkartya.js"></script>
+  <script data-lazy="modulok" data-src="js/duhongo.js"></script>
+  <script data-lazy="modulok" data-src="js/vizsgafelk.js"></script>
+  <script data-lazy="modulok" data-src="js/szakmasim.js"></script>
+  <script data-lazy="modulok" data-src="js/irodalom.js"></script>
+  <script data-lazy="modulok" data-src="js/jegyzetkartya.js"></script>
   <script src="js/szezonalis.js"></script>
-  <script src="js/biosim.js"></script>
-  <script src="js/terkepjatek.js"></script>
-  <script src="data/projektek.js"></script>
-  <script src="js/projektek.js"></script>
-  <script src="js/kvizest.js"></script>
-  <script src="js/karrier-widgets.js"></script>
-  <script src="js/digi-widgets.js"></script>
-  <script src="js/kritikus-widgets.js"></script>
-  <script src="js/agytorna.js"></script>
-  <script src="js/gepeles.js"></script>
-  <script src="js/szamolas.js"></script>
-  <script src="data/mesek.js"></script>
-  <script src="js/mesek.js"></script>
-  <script src="js/zene.js"></script>
-  <script src="js/rajz.js"></script>
-  <script src="js/penzterv.js"></script>
-  <script src="js/kepesfuzet.js"></script>
-  <script src="data/fuzetek/dinoszauruszok.js"></script>
-  <script src="data/fuzetek/emberi-test.js"></script>
-  <script src="data/fuzetek/ur-bolygok.js"></script>
-  <script src="data/fuzetek/lovagok-varak.js"></script>
-  <script src="data/fuzetek/oceanok.js"></script>
-  <script src="data/fuzetek/allatok.js"></script>
-  <script src="data/fuzetek/feltalalasok.js"></script>
-  <script src="data/fuzetek/idojaras.js"></script>
-  <script src="data/fuzetek/vulkanok.js"></script>
-  <script src="data/fuzetek/rovarok.js"></script>
-  <script src="data/fuzetek/okori-egyiptom.js"></script>
-  <script src="data/fuzetek/novenyek.js"></script>
-  <script src="data/fuzetek/vonatok-autok-repulok.js"></script>
-  <script src="data/fuzetek/szamok-meres.js"></script>
-  <script src="data/fuzetek/hangok-zene.js"></script>
-  <script src="data/fuzetek/sport-test.js"></script>
+  <script data-lazy="modulok" data-src="js/biosim.js"></script>
+  <script data-lazy="modulok" data-src="js/terkepjatek.js"></script>
+  <script data-lazy="adatok" data-src="data/projektek.js"></script>
+  <script data-lazy="modulok" data-src="js/projektek.js"></script>
+  <script data-lazy="modulok" data-src="js/kvizest.js"></script>
+  <script data-lazy="modulok" data-src="js/karrier-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/digi-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/kritikus-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/agytorna.js"></script>
+  <script data-lazy="modulok" data-src="js/gepeles.js"></script>
+  <script data-lazy="modulok" data-src="js/szamolas.js"></script>
+  <script data-lazy="adatok" data-src="data/mesek.js"></script>
+  <script data-lazy="modulok" data-src="js/mesek.js"></script>
+  <script data-lazy="modulok" data-src="js/zene.js"></script>
+  <script data-lazy="modulok" data-src="js/rajz.js"></script>
+  <script data-lazy="modulok" data-src="js/penzterv.js"></script>
+  <script data-lazy="modulok" data-src="js/kepesfuzet.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/dinoszauruszok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/emberi-test.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/ur-bolygok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/lovagok-varak.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/oceanok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/allatok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/feltalalasok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/idojaras.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/vulkanok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/rovarok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/okori-egyiptom.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/novenyek.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/vonatok-autok-repulok.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/szamok-meres.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/hangok-zene.js"></script>
+  <script data-lazy="fuzetek" data-src="data/fuzetek/sport-test.js"></script>
   <script src="js/szulo.js"></script>
-  <script src="js/osztaly.js"></script>
-  <script src="js/szobak.js"></script>
-  <script src="js/audit-widgets.js"></script>
-  <script src="js/molekula.js"></script>
-  <script src="js/jatekter.js"></script>
-  <script src="js/ur-widgets.js"></script>
-  <script src="data/kepletek.js"></script>
-  <script src="js/kepletek.js"></script>
-  <script src="js/klima-widgets.js"></script>
-  <script src="js/mi-widgets.js"></script>
-  <script src="js/hangos.js"></script>
-  <script src="js/pszicho-widgets.js"></script>
-  <script src="js/szinkron.js"></script>
+  <script data-lazy="modulok" data-src="js/osztaly.js"></script>
+  <script data-lazy="modulok" data-src="js/szobak.js"></script>
+  <script data-lazy="modulok" data-src="js/audit-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/molekula.js"></script>
+  <script data-lazy="modulok" data-src="js/jatekter.js"></script>
+  <script data-lazy="modulok" data-src="js/ur-widgets.js"></script>
+  <script data-lazy="adatok" data-src="data/kepletek.js"></script>
+  <script data-lazy="modulok" data-src="js/kepletek.js"></script>
+  <script data-lazy="modulok" data-src="js/klima-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/mi-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/hangos.js"></script>
+  <script data-lazy="modulok" data-src="js/pszicho-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/szinkron.js"></script>
   <script src="js/stat.js"></script>
   <script src="js/hibajelzes.js"></script>
-  <script src="js/idovonal.js"></script>
-  <script src="data/idovonal.js"></script>
-  <script src="js/szakma-gyakorlo.js"></script>
-  <script src="js/kodolas.js"></script>
-  <script src="js/erettsegi.js"></script>
-  <script src="js/szabadulo.js"></script>
-  <script src="js/gyengepont.js"></script>
-  <script src="js/magyarazd.js"></script>
-  <script src="js/fuzet.js"></script>
+  <script data-lazy="modulok" data-src="js/idovonal.js"></script>
+  <script data-lazy="adatok" data-src="data/idovonal.js"></script>
+  <script data-lazy="modulok" data-src="js/szakma-gyakorlo.js"></script>
+  <script data-lazy="modulok" data-src="js/kodolas.js"></script>
+  <script data-lazy="modulok" data-src="js/erettsegi.js"></script>
+  <script data-lazy="modulok" data-src="js/szabadulo.js"></script>
+  <script data-lazy="modulok" data-src="js/gyengepont.js"></script>
+  <script data-lazy="modulok" data-src="js/magyarazd.js"></script>
+  <script data-lazy="modulok" data-src="js/fuzet.js"></script>
   <script src="js/megjelenes.js"></script>
-  <script src="js/lepesek.js"></script>
-  <script src="js/labor.js"></script>
-  <script src="js/palya.js"></script>
-  <script src="js/gazdsim.js"></script>
-  <script src="js/aramkor-labor.js"></script>
+  <script data-lazy="modulok" data-src="js/lepesek.js"></script>
+  <script data-lazy="modulok" data-src="js/labor.js"></script>
+  <script data-lazy="modulok" data-src="js/palya.js"></script>
+  <script data-lazy="modulok" data-src="js/gazdsim.js"></script>
+  <script data-lazy="modulok" data-src="js/aramkor-labor.js"></script>
   <script src="js/ismetles.js"></script>
-  <script src="js/parbaj.js"></script>
-  <script src="js/sajat.js"></script>
+  <script data-lazy="modulok" data-src="js/parbaj.js"></script>
+  <script data-lazy="modulok" data-src="js/sajat.js"></script>
   <script src="js/mobilnav.js"></script>
   <script src="js/ujdonsagok.js"></script>
   <script src="js/felkeszito.js"></script>
@@ -159,98 +161,98 @@
   <script src="js/tartalom.js"></script>
   <script src="js/kartyak.js"></script>
   <!-- tantárgyak -->
-  <script src="data/tantargyak/villanyszereles.js"></script>
-  <script src="data/tantargyak/autoszereles.js"></script>
-  <script src="data/tantargyak/elektromos-auto.js"></script>
-  <script src="data/tantargyak/matematika.js"></script>
-  <script src="data/tantargyak/fizika.js"></script>
-  <script src="data/tantargyak/tortenelem.js"></script>
-  <script src="data/tantargyak/mat-alap.js"></script>
-  <script src="data/tantargyak/magyar.js"></script>
-  <script src="data/tantargyak/termeszet.js"></script>
-  <script src="data/tantargyak/foldrajz.js"></script>
-  <script src="data/tantargyak/kemia.js"></script>
-  <script src="data/tantargyak/biologia.js"></script>
-  <script src="data/tantargyak/informatika.js"></script>
-  <script src="data/tantargyak/napelem.js"></script>
-  <script src="data/tantargyak/hoszivattyu.js"></script>
-  <script src="data/tantargyak/vizszereles.js"></script>
-  <script src="data/tantargyak/penzugy.js"></script>
-  <script src="data/tantargyak/angol.js"></script>
-  <script src="data/tantargyak/fiz-alap.js"></script>
-  <script src="data/tantargyak/kem-alap.js"></script>
-  <script src="data/tantargyak/allampolgari.js"></script>
-  <script src="data/tantargyak/asztalos.js"></script>
-  <script src="data/tantargyak/hegesztes.js"></script>
-  <script src="data/tantargyak/rendszeruzem.js"></script>
-  <script src="data/tantargyak/tori-alap.js"></script>
-  <script src="data/tantargyak/bio-alap.js"></script>
-  <script src="data/tantargyak/szakacs.js"></script>
-  <script src="data/tantargyak/epitoipar.js"></script>
-  <script src="data/tantargyak/enek-zene.js"></script>
-  <script src="data/tantargyak/vizualis.js"></script>
-  <script src="data/tantargyak/sport.js"></script>
-  <script src="data/tantargyak/haztartas.js"></script>
-  <script src="data/tantargyak/felnott-elet.js"></script>
-  <script src="data/tantargyak/penz-mindennap.js"></script>
-  <script src="data/tantargyak/edzo.js"></script>
-  <script src="data/tantargyak/motorsport.js"></script>
-  <script src="data/tantargyak/tanari.js"></script>
-  <script src="data/tantargyak/fodrasz.js"></script>
-  <script src="data/tantargyak/apolas.js"></script>
-  <script src="data/tantargyak/logisztika.js"></script>
-  <script src="data/tantargyak/pek.js"></script>
-  <script src="data/tantargyak/tulelotudas.js"></script>
-  <script src="data/tantargyak/klima.js"></script>
-  <script src="data/tantargyak/mi.js"></script>
-  <script src="data/tantargyak/digitalis.js"></script>
-  <script src="data/tantargyak/pszichologia.js"></script>
-  <script src="data/tantargyak/karrier.js"></script>
-  <script src="data/tantargyak/kritikus.js"></script>
-  <script src="data/tantargyak/szuloknek.js"></script>
-  <script src="data/tantargyak/csillagaszat.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/villanyszereles.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/autoszereles.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/elektromos-auto.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/matematika.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/fizika.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/tortenelem.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/mat-alap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/magyar.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/termeszet.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/foldrajz.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/kemia.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/biologia.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/informatika.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/napelem.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/hoszivattyu.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/vizszereles.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/penzugy.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/angol.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/fiz-alap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/kem-alap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/allampolgari.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/asztalos.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/hegesztes.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/rendszeruzem.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/tori-alap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/bio-alap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/szakacs.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/epitoipar.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/enek-zene.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/vizualis.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/sport.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/haztartas.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/felnott-elet.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/penz-mindennap.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/edzo.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/motorsport.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/tanari.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/fodrasz.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/apolas.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/logisztika.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/pek.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/tulelotudas.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/klima.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/mi.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/digitalis.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/pszichologia.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/karrier.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/kritikus.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/szuloknek.js"></script>
+  <script data-lazy="tantargyak" data-src="data/tantargyak/csillagaszat.js"></script>
   <!-- „Mi miből áll?” modellek -->
-  <script src="data/modellek/alaplap.js"></script>
-  <script src="data/modellek/processzor.js"></script>
-  <script src="data/modellek/tranzisztor.js"></script>
-  <script src="data/modellek/atom.js"></script>
-  <script src="data/modellek/elektromos-auto.js"></script>
-  <script src="data/modellek/akkucella.js"></script>
-  <script src="data/modellek/benzinmotor.js"></script>
-  <script src="data/modellek/elosztoszekreny.js"></script>
-  <script src="data/modellek/sejt.js"></script>
-  <script src="data/modellek/sziv.js"></script>
-  <script src="data/modellek/napelempanel.js"></script>
-  <script src="data/modellek/okostelefon.js"></script>
-  <script src="data/modellek/hoszivattyu.js"></script>
-  <script src="data/modellek/dns.js"></script>
-  <script src="data/modellek/szelturbina.js"></script>
-  <script src="data/modellek/szem.js"></script>
-  <script src="data/modellek/hajtomu.js"></script>
-  <script src="data/modellek/fold.js"></script>
-  <script src="data/modellek/atomeromu.js"></script>
-  <script src="data/modellek/villanymotor.js"></script>
-  <script src="data/modellek/agy.js"></script>
-  <script src="data/modellek/level.js"></script>
-  <script src="data/modellek/f1-auto.js"></script>
-  <script src="data/modellek/hutoszekreny.js"></script>
-  <script src="data/modellek/robotporszivo.js"></script>
-  <script src="data/modellek/halozat.js"></script>
-  <script src="data/modellek/repulogep.js"></script>
-  <script src="data/modellek/csontvaz.js"></script>
-  <script src="data/modellek/vulkan.js"></script>
-  <script src="data/modellek/mosogep.js"></script>
-  <script src="data/modellek/dron.js"></script>
-  <script src="data/modellek/nyomtato3d.js"></script>
-  <script src="data/modellek/raketa.js"></script>
-  <script src="data/modellek/novenyisejt.js"></script>
-  <script src="data/modellek/villanymozdony.js"></script>
-  <script src="data/modellek/mosogatogep.js"></script>
-  <script src="data/modellek/kerekpar.js"></script>
-  <script src="data/modellek/mikrohullamu.js"></script>
-  <script src="data/modellek/ful.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/alaplap.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/processzor.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/tranzisztor.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/atom.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/elektromos-auto.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/akkucella.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/benzinmotor.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/elosztoszekreny.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/sejt.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/sziv.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/napelempanel.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/okostelefon.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/hoszivattyu.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/dns.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/szelturbina.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/szem.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/hajtomu.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/fold.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/atomeromu.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/villanymotor.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/agy.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/level.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/f1-auto.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/hutoszekreny.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/robotporszivo.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/halozat.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/repulogep.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/csontvaz.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/vulkan.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/mosogep.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/dron.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/nyomtato3d.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/raketa.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/novenyisejt.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/villanymozdony.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/mosogatogep.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/kerekpar.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/mikrohullamu.js"></script>
+  <script data-lazy="modellek" data-src="data/modellek/ful.js"></script>
   <!-- Hibakereső döntési fák -->
-  <script src="data/hibakereses.js"></script>
+  <script data-lazy="adatok" data-src="data/hibakereses.js"></script>
   <!-- Egyetem: szakszótárak -->
   <script data-lazy="egyetem" data-src="data/egyetem/digitalis-technika.js"></script>
   <script data-lazy="egyetem" data-src="data/egyetem/villamosmernoki.js"></script>
@@ -325,7 +327,7 @@
   <script data-lazy="egyszeru" data-src="data/egyszeru/msc-elettan.js"></script>
   <script data-lazy="egyszeru" data-src="data/egyszeru/msc-molbio-farma.js"></script>
   <!-- Tudásgráf: leckék ↔ egyetemi szakszavak -->
-  <script src="data/kapcsolatok.js"></script>
+  <script data-lazy="adatok" data-src="data/kapcsolatok.js"></script>
   <script data-lazy="szakmai" data-src="data/szakmai/autoszereles.js"></script>
   <script data-lazy="szakmai" data-src="data/szakmai/elektromos-auto.js"></script>
   <script data-lazy="szakmai" data-src="data/szakmai/napelem.js"></script>
@@ -381,7 +383,7 @@
   <script data-lazy="nyelvek" data-src="data/nyelvek/sved.js"></script>
   <script data-lazy="nyelvek" data-src="data/nyelvek/torok.js"></script>
   <script data-lazy="nyelvek" data-src="data/nyelvek/gorog.js"></script>
-  <script src="data/palyak.js"></script>
+  <script data-lazy="adatok" data-src="data/palyak.js"></script>
   <script src="data/utvonalak.js"></script>
   <script src="data/ujdonsagok.js"></script>
   <script data-lazy="terkep" data-src="data/terkep-geo.js"></script>
@@ -491,9 +493,9 @@
   <script data-lazy="en" data-src="data/en/modellek/benzinmotor.js"></script>
   <script data-lazy="en" data-src="data/en/tudtad/valogatas.js"></script>
   <!-- interaktív elemek és az alkalmazás -->
-  <script src="js/widgets.js"></script>
-  <script src="js/penz-widgets.js"></script>
-  <script src="js/setup-szim.js"></script>
+  <script data-lazy="modulok" data-src="js/widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/penz-widgets.js"></script>
+  <script data-lazy="modulok" data-src="js/setup-szim.js"></script>
   <script src="js/explorer.js"></script>
   <script src="js/app.js"></script>
 </body>

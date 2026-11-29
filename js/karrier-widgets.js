@@ -80,7 +80,7 @@
         { l: S.t('eredmény'), k: ['sikerult', 'vegul', 'eredmeny', 'idoben', 'elegedett', 'megoldod', 'lett'] }],
       o: [[S.t('Karácsony előtt egyedül maradtam a pultnál, hosszú sorral. Először a fizetőket szolgáltam ki, közben szóltam a raktárban lévő kollégának, hogy jöjjön segíteni. Negyedóra alatt eltűnt a sor, és senki sem panaszkodott.'), 1000, S.t('Helyzet, sorrend, cselekvés és eredmény – kerek STAR-történet.')],
         [S.t('Ilyenkor nagyon stresszes vagyok, de túlélem.'), 300, S.t('Őszinte, de nincs benne konkrét példa és megoldás.')],
-        ['Nekem sosem szokott sok dolgom lenni.', 100, S.t('Ez inkább azt sugallja, hogy nem bírod a terhelést, vagy kitérsz a kérdés elől.')]],
+        [S.t('Nekem sosem szokott sok dolgom lenni.'), 100, S.t('Ez inkább azt sugallja, hogy nem bírod a terhelést, vagy kitérsz a kérdés elől.')]],
       m: S.t('„Egy szombaton két kolléga is beteg lett, és ketten maradtunk a boltban (helyzet). Megbeszéltük, hogy én viszem a kasszát, ő a polcfeltöltést és a kérdéseket (feladat, cselekvés). Óránként cseréltünk, hogy egyikünk se fáradjon el. Zárásra minden kész lett, és a vezetőnk megköszönte (eredmény).”') },
     e3: { q: S.t('Hogyan ajánlana terméket egy bizonytalan vásárlónak?'), c: S.t('értékesítés, kommunikáció'), why: S.t('Azt nézi, **kérdezel-e** a vásárló igényeiről, mielőtt ajánlasz, és **nem erőlteted-e** a vásárlást.'),
       kw: [{ l: S.t('kérdezel az igényről'), k: ['kerdez', 'mire', 'igeny', 'mit keres', 'mire hasznal', 'kinek', 'mennyit szanna'] },
@@ -208,7 +208,7 @@
         { l: S.t('eredmény'), k: ['elegedett', 'ugyfel', 'mukod', 'hatarido', 'dicseret', 'lett', 'sikerult'] }],
       o: [[S.t('A gyakorlaton egy régi családi ház elektromos hálózatának felújításában vettem részt. Én kötöttem be a konyhai áramköröket, a végén mértünk, és minden érték rendben volt. A tulajdonos azóta is minket ajánl.'), 1000, S.t('Konkrét feladat, saját szerep, ellenőrzés és elégedett ügyfél.')],
         [S.t('Mindent jól csinálok, amit rám bíznak.'), 300, S.t('Állítás példa nélkül; egy jó történet sokkal meggyőzőbb.')],
-        ['Nem nagyon szoktam ilyeneken gondolkodni.', 100, S.t('Ezzel elszalasztod a lehetőséget, hogy megmutasd a tudásod.')]],
+        [S.t('Nem nagyon szoktam ilyeneken gondolkodni.'), 100, S.t('Ezzel elszalasztod a lehetőséget, hogy megmutasd a tudásod.')]],
       m: S.t('„A szakmai vizsgamunkámként egy tömörfa éjjeliszekrényt készítettem (helyzet, feladat). Én terveztem a csapolásokat, és minden lépés után méréssel ellenőriztem a derékszöget (cselekvés). A vizsgabizottság kiemelte a pontos illesztéseket, és azóta a tanműhelyben mintadarabként használják (eredmény).”') },
     m3: { q: S.t('Hogyan beszél az ügyféllel, ha a javítás drágább lesz a vártnál?'), c: S.t('ügyfélkommunikáció, korrektség'), why: S.t('A **korrektségedet** teszteli: **előre szólsz-e**, el tudod-e **magyarázni**, és hagysz-e **döntést** az ügyfélnek.'),
       kw: [{ l: S.t('előre szólsz'), k: ['elore', 'mielott', 'azonnal', 'rogton', 'szolok', 'jelzem'] },
@@ -281,17 +281,17 @@
 
   var POS = [
     { id: 'elado', icon: '🛒', title: S.t('Bolti eladó'), qs: ['bemutatkozas', 'miertmi', 'e1', 'e2', 'e3', 'e4', 'e5', 'erosseg', 'hiba', 'kerdes'] },
-    { id: 'iroda', icon: '🗂️', title: 'Irodai asszisztens', qs: ['bemutatkozas', 'miertmi', 'i1', 'i2', 'i3', 'i4', 'i5', 'erosseg', 'hiba', 'kerdes'] },
+    { id: 'iroda', icon: '🗂️', title: S.t('Irodai asszisztens'), qs: ['bemutatkozas', 'miertmi', 'i1', 'i2', 'i3', 'i4', 'i5', 'erosseg', 'hiba', 'kerdes'] },
     { id: 'it', icon: '💻', title: S.t('Informatikus (pályakezdő)'), qs: ['bemutatkozas', 'miertmi', 't1', 't2', 't3', 't4', 't5', 'erosseg', 'hiba', 'kerdes'] },
     { id: 'szakma', icon: '🔧', title: S.t('Szakmunkás (pl. villanyszerelő, asztalos)'), qs: ['bemutatkozas', 'miertmi', 'm1', 'm2', 'm3', 'm4', 'm5', 'erosseg', 'hiba', 'kerdes'] },
-    { id: 'gyak', icon: '🎓', title: 'Gyakornok', qs: ['bemutatkozas', 'g1', 'g2', 'g3', 'g4', 'g5', 'erosseg', 'hiba', 'miertmi', 'kerdes'] }
+    { id: 'gyak', icon: '🎓', title: S.t('Gyakornok'), qs: ['bemutatkozas', 'g1', 'g2', 'g3', 'g4', 'g5', 'erosseg', 'hiba', 'miertmi', 'kerdes'] }
   ];
   S.karrierInterview = { questions: Q, positions: POS };
 
   /* STAR-elemek felismerése (ékezet nélküli szövegben) */
   var STAR = [
-    ['S', 'Helyzet', ['amikor', 'egyszer', 'alkalommal', 'tavaly', 'nyaron', 'elozo munkahely', 'iskolaban', 'egyetemen', 'projekt', 'helyzet', 'gyakorlaton', 'versenyen', S.t('egy napon')]],
-    ['T', 'Feladat', ['feladatom', 'feladat', 'az volt a cel', 'celunk', 'kellett', 'felelos', 'az en dolgom', 'megbiztak', 'vallaltam', 'szerepem']],
+    ['S', S.t('Helyzet'), ['amikor', 'egyszer', 'alkalommal', 'tavaly', 'nyaron', 'elozo munkahely', 'iskolaban', 'egyetemen', 'projekt', 'helyzet', 'gyakorlaton', 'versenyen', S.t('egy napon')]],
+    ['T', S.t('Feladat'), ['feladatom', 'feladat', 'az volt a cel', 'celunk', 'kellett', 'felelos', 'az en dolgom', 'megbiztak', 'vallaltam', 'szerepem']],
     ['A', S.t('Cselekvés'), ['megoldottam', 'szoltam', 'elkeszitettem', 'megbeszeltem', 'javitottam', 'atneztem', 'osszeallitottam', 'kertem', 'felhivtam', 'csinaltam', 'dontottem', 'javasoltam']],
     ['R', S.t('Eredmény'), ['eredmeny', 'vegul', 'sikerult', 'azota', 'lett', 'megoldodott', 'elegedett', 'dicser', 'tanultam', 'tanulsag', 'idoben', 'kaptunk', 'kaptam', '%']]
   ];
@@ -324,13 +324,13 @@
   S.addWidget('kar-interju', function (el, o) {
     o = o || {};
     var best = S.store.get('karrier.interju', {});
-    var st = { pos: o.pos || null, mode: S.store.get('karrier.interju.mod', 'szoveg'), i: 0, res: [], order: [] };
+    var st = { pos: o.pos || null, mode: S.store.get('karrier.interju.mod', S.lang === 'hu' ? 'szoveg' : 'valaszt'), /* a szöveges értékelés magyar kulcsszavakkal dolgozik */ i: 0, res: [], order: [] };
 
     function setup() {
       el.innerHTML = head(S.t('🎤 Interjú-szimulátor'), S.t('Válassz pozíciót és módot. **10 tipikus kérdést** kapsz sorban; mindegyikre legfeljebb **1000 pont** jár. Szöveges módban a válaszod **kulcsszavak** és (helyzetes kérdésnél) a **STAR-szerkezet** alapján értékeljük – ez gépi becslés, nem ítélet. Minden kérdés után mintaválaszt is látsz.')) +
         S.t('<div class="kar-lbl">1. Pozíció</div><div class="kar-pos">') + POS.map(function (p) {
           return '<button type="button" class="kar-posbtn' + (st.pos === p.id ? ' on' : '') + '" data-p="' + p.id + '"><span class="kar-pi">' + p.icon + '</span><span>' + esc(p.title) + '</span>' +
-            (best[p.id] != null ? '<small>Legjobb: ' + pts(best[p.id]) + S.t(' pont</small>') : '') + '</button>';
+            (best[p.id] != null ? S.t('<small>Legjobb: ') + pts(best[p.id]) + S.t(' pont</small>') : '') + '</button>';
         }).join('') + '</div>' +
         S.t('<div class="kar-lbl">2. Válaszadás módja</div><div class="seg" id="ki-mode"><button type="button" data-m="szoveg"') + (st.mode === 'szoveg' ? ' class="on"' : '') + S.t('>✍️ Saját szöveg</button><button type="button" data-m="valaszt"') + (st.mode === 'valaszt' ? ' class="on"' : '') + S.t('>☑️ Választás 3 lehetőségből</button></div>') +
         '<p class="kar-row"><button type="button" class="btn primary" id="ki-go"' + (st.pos ? '' : ' disabled') + S.t('>▶ Interjú indítása</button></p>');
@@ -353,7 +353,7 @@
         (uni() ? S.t('<p class="kar-small">Mért kompetencia: <b>') + esc(qq.c) + '</b>' + (qq.star ? S.t(' · viselkedéses kérdés (múltbeli példát vár)') : '') + '</p>' : (qq.star ? S.t('<p class="kar-small">⭐ Ez <b>helyzetes</b> kérdés: mesélj egy valódi esetet a STAR-szerkezettel!</p>') : '')) +
         S.t('<details class="kar-hint"><summary>💡 Mit akar megtudni a kérdező?</summary><p>') + S.inline(qq.why) + '</p>' +
         (qq.star ? S.t('<p><b>STAR:</b> <b>S</b> – helyzet (mikor, hol?), <b>T</b> – feladat (mi volt a dolgod?), <b>A</b> – cselekvés (mit tettél TE?), <b>R</b> – eredmény (mi lett, mit tanultál?)</p>') : '') +
-        '<p>Szempontok: ' + qq.kw.map(function (g) { return '<span class="kar-tag">' + esc(g.l) + '</span>'; }).join(' ') + '</p></details>' +
+        S.t('<p>Szempontok: ') + qq.kw.map(function (g) { return '<span class="kar-tag">' + esc(g.l) + '</span>'; }).join(' ') + '</p></details>' +
         (st.mode === 'szoveg'
           ? S.t('<label class="kar-lbl" for="ki-txt">A te válaszod</label><textarea id="ki-txt" class="kar-ta" rows="6" placeholder="Írd le úgy, ahogy elmondanád… (kb. 3–8 mondat)"></textarea>') +
             S.t('<div class="kar-small" id="ki-wc">0 szó</div><p class="kar-row"><button type="button" class="btn primary" id="ki-ok">Értékeld</button><button type="button" class="btn" id="ki-skip">Kihagyom (0 pont)</button></p>')
@@ -386,8 +386,8 @@
       var r = rateText(qq, raw);
       el.querySelector('#ki-txt').disabled = true; el.querySelector('#ki-ok').remove(); el.querySelector('#ki-skip').remove();
       var h = '<p class="kar-verdict ' + (r.score >= 700 ? 'kar-v-ok' : r.score >= 400 ? 'kar-v-mid' : 'kar-v-bad') + '">' + (r.score >= 700 ? S.t('✅ Erős válasz') : r.score >= 400 ? S.t('🟡 Jó irány, de hiányos') : S.t('❌ Ezen még dolgozz')) + ' · +' + pts(r.score) + S.t(' pont</p>') +
-        '<div class="kar-lbl">Tartalmi szempontok</div><ul class="kar-check">' + qq.kw.map(function (g, i) { return '<li class="' + (r.hit[i] ? 'ok' : 'no') + '">' + (r.hit[i] ? '✔ ' : '✗ ') + esc(g.l) + '</li>'; }).join('') + '</ul>';
-      if (r.star) h += '<div class="kar-lbl">STAR-szerkezet</div><div class="kar-star">' + STAR.map(function (s, i) { return '<span class="' + (r.star[i] ? 'ok' : 'no') + '" title="' + esc(s[1]) + '"><b>' + s[0] + '</b> ' + esc(s[1]) + '</span>'; }).join('') + '</div>';
+        S.t('<div class="kar-lbl">Tartalmi szempontok</div><ul class="kar-check">') + qq.kw.map(function (g, i) { return '<li class="' + (r.hit[i] ? 'ok' : 'no') + '">' + (r.hit[i] ? '✔ ' : '✗ ') + esc(g.l) + '</li>'; }).join('') + '</ul>';
+      if (r.star) h += S.t('<div class="kar-lbl">STAR-szerkezet</div><div class="kar-star">') + STAR.map(function (s, i) { return '<span class="' + (r.star[i] ? 'ok' : 'no') + '" title="' + esc(s[1]) + '"><b>' + s[0] + '</b> ' + esc(s[1]) + '</span>'; }).join('') + '</div>';
       var tips = [];
       if (r.words < 20) tips.push(S.t('Nagyon rövid (') + r.words + S.t(' szó). Egy interjúválasz általában 3–8 mondat.'));
       if (r.words > 220) tips.push(S.t('Elég hosszú (') + r.words + S.t(' szó). Szóban ez 1,5 percnél is több lehet – próbáld tömöríteni.'));
@@ -396,7 +396,7 @@
       if (r.star && !r.star[3]) tips.push(S.t('Zárd eredménnyel vagy tanulsággal – ha lehet, számmal („negyedóra alatt”, „30 diák”).'));
       if (r.flags.length) tips.push(S.t('Kerüld ezeket: „') + r.flags.join('”, „') + S.t('” – negatív vagy bizonytalan benyomást keltenek.'));
       if (!tips.length) tips.push(S.t('Szép! Szóban is próbáld el hangosan, kb. 1 perc alatt.'));
-      h += '<div class="kar-lbl">Tippek</div><ul class="kar-tips">' + tips.map(function (x) { return '<li>' + S.inline(x) + '</li>'; }).join('') + '</ul>' +
+      h += S.t('<div class="kar-lbl">Tippek</div><ul class="kar-tips">') + tips.map(function (x) { return '<li>' + S.inline(x) + '</li>'; }).join('') + '</ul>' +
         S.t('<p class="kar-small">A gépi értékelés csak kulcsszavakat és szerkezetet néz; egy valódi kérdező a hangnemet és a hitelességet is figyeli.</p>');
       done(qq, r.score, h);
     }
@@ -434,7 +434,7 @@
    * 2) HELYZETGYAKORLATOK – elágazó történetek
    * { id, cat, icon, title, text, ch: [ { t, s: pont, out: következmény, why: magyarázat, u?: egyetemi kiegészítés, next?: { text, ch } } ] }
    * ===================================================================== */
-  var CATS = [['kollega', S.t('🤝 Kollégák, konfliktus')], ['fonok', S.t('👔 Főnök, visszajelzés')], ['ugyfel', S.t('🧾 Ügyfelek, panasz')], ['ber', S.t('💰 Bér és ajánlat')], ['csapat', '👥 Csapatmunka'], ['vezetes', S.t('🧭 Vezetés')], ['ido', S.t('⏱️ Idő és határidők')], ['kommunikacio', S.t('💬 Kommunikáció')]];
+  var CATS = [['kollega', S.t('🤝 Kollégák, konfliktus')], ['fonok', S.t('👔 Főnök, visszajelzés')], ['ugyfel', S.t('🧾 Ügyfelek, panasz')], ['ber', S.t('💰 Bér és ajánlat')], ['csapat', S.t('👥 Csapatmunka')], ['vezetes', S.t('🧭 Vezetés')], ['ido', S.t('⏱️ Idő és határidők')], ['kommunikacio', S.t('💬 Kommunikáció')]];
   var SC = [
     { id: 'otlet', cat: 'kollega', icon: '💡', title: S.t('Az „ellopott” ötlet'), text: S.t('A csapatmegbeszélésen Márk úgy mutatja be az ötletedet, mintha az övé lenne. A főnök megdicséri. Mit teszel?'),
       ch: [{ t: S.t('Ott helyben, mindenki előtt rászólsz: „Ez az én ötletem volt, te csak lenyúltad!”'), s: 100, out: S.t('Kínos csend. A főnök azt látja, hogy vitatkoztok, és Márk megsértődik. Az ötlet érdeme elsikkad.'), why: S.t('A nyilvános vádaskodás **védekezést** vált ki. Lehet, hogy igazad van, de rossz a módszer: a többiek a jelenetre emlékeznek, nem a tartalomra.') },
@@ -497,11 +497,11 @@
       ch: [{ t: S.t('Azonnal elfogadod, nehogy visszavonják.'), s: 300, out: S.t('Megkapod az állást, de később megtudod, hogy az új kollégák többet kaptak, mert alkudtak.'), why: S.t('Egy udvarias ellenajánlat miatt ritkán vonják vissza az ajánlatot. Az induló bér a későbbi emelések alapja is.') },
         { t: S.t('Megköszönöd, kérsz egy-két nap gondolkodási időt, majd udvariasan, piaci adattal és érvekkel ellenajánlatot teszel.'), s: 1000, out: S.t('A cég a kért és az ajánlott összeg közé emeli az ajánlatot, és egy fél év utáni bérfelülvizsgálatot is beleír.'), why: S.t('Megköszönés → idő → **érvelt ellenajánlat**. Ha a bér nem mozdul, más elemekről is lehet tárgyalni (cafeteria, home office, képzés, kezdési dátum).') },
         { t: S.t('Sértődötten visszautasítod: „Ennyiért nem dolgozom.”'), s: 100, out: S.t('A cég megköszöni, és a következő jelöltnek ajánlja fel az állást.'), why: S.t('Az érzelmi reakció lezárja a tárgyalást, mielőtt elkezdődne.') }] },
-    { id: 'elsoszam', cat: 'ber', icon: '🔢', title: '„Mennyit szeretne keresni?”', text: S.t('Az interjún megkérdezik a bérigényedet. Mit válaszolsz?'),
+    { id: 'elsoszam', cat: 'ber', icon: '🔢', title: S.t('„Mennyit szeretne keresni?”'), text: S.t('Az interjún megkérdezik a bérigényedet. Mit válaszolsz?'),
       ch: [{ t: S.t('„Mindegy, bármennyi jó.”'), s: 100, out: S.t('A cég a sáv legalját ajánlja.'), why: S.t('Ezzel feladod a tárgyalási pozíciódat, és felkészületlennek is tűnhetsz.') },
         { t: S.t('Előzetes utánajárás alapján egy sávot mondasz bruttó havi összegben, a sáv felső részéhez közelebb, rövid indoklással.'), s: 1000, out: S.t('A kérdező bólint: „Ez belefér a keretünkbe.” A végső ajánlat a sávod közepe körül lesz.'), why: S.t('A jól megalapozott első szám **horgonyként** hat a tárgyalásra. Mindig tisztázd, hogy **bruttó** vagy **nettó** összegről beszéltek!') },
         { t: S.t('Utánajárás nélkül a piaci bér duplájat mondod.'), s: 300, out: S.t('A kérdező meglepődik, és megkérdezi, mire alapozod. Nem tudsz válaszolni.'), why: S.t('A túl magas, indokolatlan szám hiteltelenné tesz. A horgony csak akkor működik, ha hihető.') }] },
-    { id: 'csendes', cat: 'csapat', icon: '🤫', title: 'A csendes csapattag', text: S.t('A heti megbeszéléseken Bence soha nem szól hozzá, pedig tudod, hogy jó ötletei vannak. Te vezeted a megbeszélést. Mit teszel?'),
+    { id: 'csendes', cat: 'csapat', icon: '🤫', title: S.t('A csendes csapattag'), text: S.t('A heti megbeszéléseken Bence soha nem szól hozzá, pedig tudod, hogy jó ötletei vannak. Te vezeted a megbeszélést. Mit teszel?'),
       ch: [{ t: S.t('Nem foglalkozol vele, ő tudja, ha mondani akar valamit.'), s: 300, out: S.t('Bence ötletei továbbra is kimaradnak.'), why: S.t('A csendesebb emberek sokszor nem szólnak közbe egy hangos csoportban – nem az ötletek hiánya miatt.') },
         { t: S.t('Előre elküldöd a témákat, és a megbeszélésen név szerint, barátságosan megkérdezed a véleményét.'), s: 1000, out: S.t('Bence felkészülten érkezik, és az egyik javaslatát el is fogadja a csapat.'), why: S.t('A **pszichológiai biztonság** és a bevonás kulcs: előre küldött kérdés, kedves meghívás, nem kényszerítés.') },
         { t: S.t('Mindenki előtt megjegyzed: „Bence, te sosem mondasz semmit.”'), s: 100, out: S.t('Bence elpirul, és még kevésbé mer megszólalni.'), why: S.t('A nyilvános megszégyenítés pont a pszichológiai biztonságot rombolja.') }] },
@@ -544,9 +544,9 @@
       var sv = saved(), shown = list.filter(function (s) { return !filter || s.cat === filter; });
       var total = list.reduce(function (a, s) { return a + (sv[s.id] || 0); }, 0), max = list.reduce(function (a, s) { return a + maxPts(s.ch); }, 0);
       var usedCats = CATS.filter(function (c) { return list.some(function (s) { return s.cat === c[0]; }); });
-      el.innerHTML = head('🎭 Helyzetgyakorlatok', S.t('Valós munkahelyi helyzetek. Válassz, nézd meg a **következményt** és a **magyarázatot** – néhány történet a döntésed után tovább is ágazik. A legjobb döntés **1000 pontot** ér.')) +
-        '<div class="kar-prog"><span>' + list.length + ' helyzet</span><span class="kar-score">' + pts(total) + ' / ' + pts(max) + S.t(' pont</span></div>') +
-        (usedCats.length > 1 ? '<div class="chips kar-cats"><button type="button" class="chip' + (filter ? '' : ' on') + '" data-c="">Mind</button>' + usedCats.map(function (c) { return '<button type="button" class="chip' + (filter === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' : '') +
+      el.innerHTML = head(S.t('🎭 Helyzetgyakorlatok'), S.t('Valós munkahelyi helyzetek. Válassz, nézd meg a **következményt** és a **magyarázatot** – néhány történet a döntésed után tovább is ágazik. A legjobb döntés **1000 pontot** ér.')) +
+        '<div class="kar-prog"><span>' + list.length + S.t(' helyzet</span><span class="kar-score">') + pts(total) + ' / ' + pts(max) + S.t(' pont</span></div>') +
+        (usedCats.length > 1 ? '<div class="chips kar-cats"><button type="button" class="chip' + (filter ? '' : ' on') + S.t('" data-c="">Mind</button>') + usedCats.map(function (c) { return '<button type="button" class="chip' + (filter === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + esc(c[1]) + '</button>'; }).join('') + '</div>' : '') +
         '<div class="kar-sclist">' + shown.map(function (s) {
           var got = sv[s.id], mx = maxPts(s.ch);
           return '<button type="button" class="kar-scbtn" data-id="' + s.id + '"><span class="kar-pi">' + s.icon + '</span><span class="kar-sct"><b>' + esc(s.title) + '</b><small>' + esc((CATS.filter(function (c) { return c[0] === s.cat; })[0] || ['', ''])[1]) + (s.ch.some(function (c) { return c.next; }) ? S.t(' · elágazó') : '') + '</small></span>' +
@@ -560,7 +560,7 @@
       function node(n, first) {
         var box = document.createElement('div');
         box.className = 'kar-node';
-        box.innerHTML = '<div class="kar-bubble"><span class="kar-who">' + (first ? sc.icon + ' Helyzet' : S.t('↪ Folytatás')) + '</span><p>' + esc(n.text) + '</p></div>' +
+        box.innerHTML = '<div class="kar-bubble"><span class="kar-who">' + (first ? sc.icon + S.t(' Helyzet') : S.t('↪ Folytatás')) + '</span><p>' + esc(n.text) + '</p></div>' +
           '<div class="kar-opts">' + shuffle(n.ch.map(function (c, k) { return k; })).map(function (k) { return '<button type="button" class="kar-opt" data-k="' + k + '">' + esc(n.ch[k].t) + '</button>'; }).join('') + '</div><div class="kar-out" aria-live="polite"></div>';
         el.querySelector('.kar-story').appendChild(box);
         box.querySelectorAll('.kar-opt').forEach(function (b) {
@@ -599,9 +599,9 @@
    * ===================================================================== */
   var QUAD = [
     { k: '1', t: S.t('Sürgős és fontos'), a: S.t('🔥 Csináld most'), d: S.t('Válság, közeli határidő.') },
-    { k: '2', t: S.t('Fontos, de nem sürgős'), a: '📅 Tervezd be', d: S.t('Fejlődés, egészség, megelőzés – ide kell a legtöbb idő!') },
+    { k: '2', t: S.t('Fontos, de nem sürgős'), a: S.t('📅 Tervezd be'), d: S.t('Fejlődés, egészség, megelőzés – ide kell a legtöbb idő!') },
     { k: '3', t: S.t('Sürgős, de nem fontos'), a: S.t('↪ Add át vagy intézd röviden'), d: S.t('Mások sürgetése, megszakítások.') },
-    { k: '4', t: S.t('Se nem sürgős, se nem fontos'), a: '🗑️ Hagyd el', d: S.t('Időrablók.') }
+    { k: '4', t: S.t('Se nem sürgős, se nem fontos'), a: S.t('🗑️ Hagyd el'), d: S.t('Időrablók.') }
   ];
   var ESETS = {
     diak: { title: S.t('🎒 Diák'), tasks: [
@@ -613,8 +613,8 @@
       [S.t('Gyors válasz a csoportchatben, hogy kinek mi jó péntekre'), '3', S.t('Valaki sürgeti, de két perc alatt elintézhető, vagy ráér később – ne szakítsa meg a tanulást.')],
       [S.t('Egy ismerős kér, hogy most azonnal nézd meg a videóját'), '3', S.t('Másnak sürgős, neked nem fontos: később is megnézheted.')],
       [S.t('Céltalan görgetés a közösségi médiában'), '4', S.t('Klasszikus időrabló – nem sürgős, nem fontos.')],
-      [S.t('Egy reklámlevél végigolvasása'), '4', 'Nyugodtan hagyd el.']] },
-    munka: { title: '💼 Munkahely', tasks: [
+      [S.t('Egy reklámlevél végigolvasása'), '4', S.t('Nyugodtan hagyd el.')]] },
+    munka: { title: S.t('💼 Munkahely'), tasks: [
       [S.t('Leállt az ügyfelek által használt webes rendszer'), '1', S.t('Azonnali beavatkozás kell, nagy a kár: sürgős és fontos.')],
       [S.t('Holnap reggel lejáró árajánlat elkészítése'), '1', S.t('Közeli határidő, fontos ügyfél.')],
       [S.t('A következő negyedév tervének elkészítése'), '2', S.t('Fontos, de van rá idő – ha nem tervezed be, a végén sürgős lesz.')],
@@ -645,8 +645,8 @@
         (set === 'sajat' ? S.t('<form class="kar-add"><input id="ke-new" maxlength="80" placeholder="Új feladat (pl. „Fogorvosi időpont foglalása”)" aria-label="Új feladat"><button class="btn primary" type="submit">+ Hozzáad</button>') + (T.length ? S.t('<button class="btn" type="button" id="ke-clear">Lista törlése</button>') : '') + '</form>' : '') +
         S.t('<div class="kar-pool" data-q="0" aria-label="Még be nem sorolt feladatok"><div class="kar-ql">📥 Besorolandó (') + pool.length + ')</div>' + pool.map(chip).join('') + (pool.length ? '' : S.t('<span class="kar-small">Minden feladat a helyén.</span>')) + '</div>' +
         S.t('<div class="kar-axis"><span></span><span>⚡ Sürgős</span><span>🐢 Nem sürgős</span></div>') +
-        '<div class="kar-matrix"><div class="kar-ax-side">⭐ Fontos</div>' + [QUAD[0], QUAD[1]].map(qbox).join('') + '<div class="kar-ax-side">◌ Nem fontos</div>' + [QUAD[2], QUAD[3]].map(qbox).join('') + '</div>' +
-        (set !== 'sajat' ? '<p class="kar-row"><button type="button" class="btn primary" id="ke-check"' + (placed ? '' : ' disabled') + S.t('>Ellenőrzés</button><button type="button" class="btn" id="ke-reset">↻ Újrakezdés</button></p>') : '<p class="kar-row"><button type="button" class="btn" id="ke-reset">↻ Mind vissza</button></p>') +
+        S.t('<div class="kar-matrix"><div class="kar-ax-side">⭐ Fontos</div>') + [QUAD[0], QUAD[1]].map(qbox).join('') + S.t('<div class="kar-ax-side">◌ Nem fontos</div>') + [QUAD[2], QUAD[3]].map(qbox).join('') + '</div>' +
+        (set !== 'sajat' ? '<p class="kar-row"><button type="button" class="btn primary" id="ke-check"' + (placed ? '' : ' disabled') + S.t('>Ellenőrzés</button><button type="button" class="btn" id="ke-reset">↻ Újrakezdés</button></p>') : S.t('<p class="kar-row"><button type="button" class="btn" id="ke-reset">↻ Mind vissza</button></p>')) +
         '<div id="ke-res" aria-live="polite"></div>' +
         (uni() ? S.t('<p class="kar-small">🎓 A mátrixot Eisenhower amerikai elnök egy 1954-es beszédére hivatkozva Stephen Covey tette népszerűvé (1989). Korlátja, hogy a „fontos” szubjektív, és a feladatok megítélése idővel változik – a negyedeket ezért hetente érdemes újranézni.</p>') : '');
       function chip(x) {
@@ -757,17 +757,17 @@
             '<label class="kar-sec"><input type="number" class="kar-ss" data-i="' + i + '" min="5" max="1800" step="5" value="' + s.s + '" aria-label="' + (i + 1) + S.t('. dia ideje másodpercben"><span>mp</span></label>') +
             '<button type="button" class="kar-x" data-i="' + i + '" aria-label="' + (i + 1) + S.t('. dia törlése"') + (plan.slides.length < 2 ? ' disabled' : '') + '>✕</button></div>';
         }).join('') + '</div>' +
-        '<p class="kar-plan ' + (Math.abs(diff) <= 10 ? 'ok' : diff > 0 ? 'over' : 'under') + S.t('">Tervezett összesen: <b>') + mmss(sp) + '</b> / ' + mmss(tot) + (Math.abs(diff) <= 10 ? ' ✔ rendben' : diff > 0 ? ' – ' + mmss(diff) + S.t('-cel túl hosszú!') : S.t(' – még ') + mmss(-diff) + S.t(' tartalék')) + '</p>' +
+        '<p class="kar-plan ' + (Math.abs(diff) <= 10 ? 'ok' : diff > 0 ? 'over' : 'under') + S.t('">Tervezett összesen: <b>') + mmss(sp) + '</b> / ' + mmss(tot) + (Math.abs(diff) <= 10 ? S.t(' ✔ rendben') : diff > 0 ? ' – ' + mmss(diff) + S.t('-cel túl hosszú!') : S.t(' – még ') + mmss(-diff) + S.t(' tartalék')) + '</p>' +
         S.t('<details class="kar-hint"><summary>🗣️ Beszédidő-becslő</summary><p>Írd vagy másold be a szövegedet: nagyjából <b>130 szó/perc</b> nyugodt beszédtempóval számolunk (ez személyenként és nyelvenként változik – mérd le magad!).</p><textarea id="kp-txt" class="kar-ta" rows="4" placeholder="A beszéded szövege…"></textarea><p id="kp-est" class="kar-small">0 szó ≈ 0:00</p></details>') +
         S.t('<p class="kar-row"><button type="button" class="btn primary" id="kp-go">▶ Gyakorlás indítása</button></p>') +
-        '<div class="note tip"><b class="t">Tipp</b><p id="kp-tip">' + S.inline(TIPS[tipI]) + S.t('</p><button type="button" class="linkish" id="kp-nexttip">Másik tipp →</button></div>') +
+        S.t('<div class="note tip"><b class="t">Tipp</b><p id="kp-tip">') + S.inline(TIPS[tipI]) + S.t('</p><button type="button" class="linkish" id="kp-nexttip">Másik tipp →</button></div>') +
         (uni() ? S.t('<p class="kar-small">🎓 Egy ismert ökölszabály (Guy Kawasaki „10/20/30”): legfeljebb 10 dia, 20 perc, 30 pontos betűméret. Nem törvény, de jól mutatja: a kevesebb dia és a nagyobb betű szinte mindig jobb.</p>') : '');
       el.querySelector('#kp-total').addEventListener('change', function () { var v = Math.max(1, Math.min(120, +this.value || 5)); plan.total = v; save(); editor(); });
       el.querySelector('#kp-even').addEventListener('click', function () {
         var n = plan.slides.length, each = Math.max(5, Math.floor(plan.total * 60 / n / 5) * 5);
         plan.slides.forEach(function (s) { s.s = each; }); save(); editor();
       });
-      el.querySelector('#kp-add').addEventListener('click', function () { if (plan.slides.length >= 40) return; plan.slides.push({ t: (plan.slides.length + 1) + '. dia', s: 60 }); save(); editor(); });
+      el.querySelector('#kp-add').addEventListener('click', function () { if (plan.slides.length >= 40) return; plan.slides.push({ t: S.t('{n}. dia', { n: plan.slides.length + 1 }), s: 60 }); save(); editor(); });
       el.querySelectorAll('.kar-st').forEach(function (inp) { inp.addEventListener('input', function () { plan.slides[+inp.dataset.i].t = inp.value; save(); }); });
       el.querySelectorAll('.kar-ss').forEach(function (inp) { inp.addEventListener('change', function () { plan.slides[+inp.dataset.i].s = Math.max(5, Math.min(1800, +inp.value || 30)); save(); editor(); }); });
       el.querySelectorAll('.kar-x').forEach(function (b) { b.addEventListener('click', function () { if (plan.slides.length < 2) return; plan.slides.splice(+b.dataset.i, 1); save(); editor(); }); });
@@ -788,7 +788,7 @@
       function tick() {
         if (!alive(el)) { clearInterval(run.timer); document.removeEventListener('keydown', key); return; }
         var s = plan.slides[run.i], el1 = (now() - run.s0) / 1000, tot = (now() - run.t0) / 1000, r = el1 / s.s;
-        el.querySelector('#kp-n').textContent = (run.i + 1) + '. dia / ' + plan.slides.length;
+        el.querySelector('#kp-n').textContent = S.t('{n}. dia / {m}', { n: run.i + 1, m: plan.slides.length });
         el.querySelector('#kp-title').textContent = s.t;
         var c = el.querySelector('#kp-clock'); c.textContent = mmss(el1); c.className = 'kar-clock ' + (r < 0.8 ? 'ok' : r <= 1 ? 'mid' : 'bad');
         var bar = el.querySelector('#kp-bar'); bar.style.width = Math.min(100, r * 100) + '%'; bar.className = r < 0.8 ? 'ok' : r <= 1 ? 'mid' : 'bad';
@@ -842,7 +842,7 @@
    * ===================================================================== */
   var TOOLS = [
     ['interju', '🎤', S.t('Interjú-szimulátor'), S.t('5 pozíció, 10–10 kérdés, saját szöveges vagy választós válasz, visszajelzés és mintaválasz.'), 'kar-interju'],
-    ['helyzetek', '🎭', 'Helyzetgyakorlatok', SC.length + S.t(' elágazó munkahelyi helyzet: kolléga, főnök, ügyfél, bértárgyalás, vezetés.'), 'kar-helyzet'],
+    ['helyzetek', '🎭', S.t('Helyzetgyakorlatok'), SC.length + S.t(' elágazó munkahelyi helyzet: kolléga, főnök, ügyfél, bértárgyalás, vezetés.'), 'kar-helyzet'],
     ['eisenhower', '🗂️', S.t('Eisenhower-mátrix'), S.t('Húzd a feladatokat a sürgős–fontos negyedekbe – mintalistával vagy a saját feladataiddal.'), 'kar-eisenhower'],
     ['prezentacio', '⏱️', S.t('Prezentáció-időzítő'), S.t('Diánkénti időterv, gyakorló stopper, eltérés-táblázat és előadói tippek.'), 'kar-prezi']
   ];

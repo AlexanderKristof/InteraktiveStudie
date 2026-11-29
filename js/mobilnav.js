@@ -23,14 +23,25 @@
       '<button type="button" id="mnav-more" aria-expanded="false"><span>☰</span><small>' + T('Menü') + '</small></button>';
     var sheet = document.createElement('div');
     sheet.id = 'msheet'; sheet.className = 'msheet'; sheet.hidden = true;
-    sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-label="' + S.esc(T('Menü')) + '"><div class="msheet-h"><b>' + T('Minden oldal') + '</b><button type="button" class="btn sm" id="msheet-x" aria-label="' + S.esc(T('Bezárás')) + '">✕</button></div>' +
+    sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-modal="true" aria-label="' + S.esc(T('Menü')) + '"><div class="msheet-h"><b>' + T('Minden oldal') + '</b><button type="button" class="btn sm" id="msheet-x" aria-label="' + S.esc(T('Bezárás')) + '">✕</button></div>' +
       (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-g">' +
       MENU.concat(extra).map(function (m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }).join('') + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
     var more = nav.querySelector('#mnav-more');
-    function close() { sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); }
-    more.addEventListener('click', function () { sheet.hidden = !sheet.hidden; more.setAttribute('aria-expanded', String(!sheet.hidden)); });
-    sheet.addEventListener('click', function (e) { if (e.target === sheet || (e.target.closest('a') && !e.target.closest('.i18n-online')) || e.target.id === 'msheet-x') close(); });
+    more.setAttribute('aria-controls', 'msheet');
+    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (back) more.focus(); }
+    function open() { sheet.hidden = false; more.setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
+    more.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
+    /* párbeszédablak: Esc bezár (a fókusz visszakerül a Menü gombra), a Tab a lapon belül marad */
+    sheet.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(sheet.querySelectorAll('a[href], button:not([disabled])'), function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet || (e.target.closest('a') && !e.target.closest('.i18n-online')) || e.target.id === 'msheet-x') close(e.target.id === 'msheet-x'); });
     window.addEventListener('hashchange', function () { close(); mark(); });
     mark();
   }

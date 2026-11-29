@@ -9,7 +9,42 @@
   S.models = {};
   S.widgets = {};
 
-  S.addSubject = function (s) { S.subjects.push(s); };
+  /* ⚡ Gyorsindító helyőrzők (data/kezdolap.js, generálja: tools/kezdolap.js): a kezdőlaphoz kellő nevek és számok,
+   * amíg a teljes tananyag a háttérben betöltődik (js/lazy.js). A valódi tantárgy/modell/oldal a helyőrzőt a helyén cseréli le. */
+  S.addSubject = function (s) {
+    for (var i = 0; i < S.subjects.length; i++) if (S.subjects[i].id === s.id && S.subjects[i]._stub) { S.subjects[i] = s; return; }
+    S.subjects.push(s);
+  };
+  S.addStubs = function (d) {
+    (d.subjects || []).forEach(function (s) {
+      if (S.subjects.some(function (x) { return x.id === s.id; })) return;
+      s._stub = true;
+      s.lessons = s.lessons.map(function (l) { return { id: l[0], title: l[1], summary: '', sections: [], quiz: [], _stub: true }; });
+      S.subjects.push(s);
+    });
+    (d.models || []).forEach(function (m) {
+      if (S.models[m.id]) return;
+      m._stub = true;
+      var i, a = [], b = [];
+      for (i = 0; i < m.parts; i++) a.push({ id: '', name: '', what: '' });
+      for (i = 0; i < m.steps; i++) b.push({ title: '', text: '' });
+      m.parts = a; m.steps = b.length ? b : null;
+      S.models[m.id] = m;
+    });
+    (d.routes || []).forEach(function (n) {
+      if (S.routes[n]) return;
+      /* a router a háttérbetöltés végéig vár (js/app.js), így ez a helyőrző oldal csak végszükség esetén fut */
+      S.routes[n] = { _stub: true, title: '', nav: '', page: function (main, rest, params) {
+        if (S.need) S.need(function () { var r = S.routes[n]; if (r && !r._stub && main.isConnected) r.page(main, rest, params); });
+      } };
+    });
+  };
+  /* a betöltés végén (js/lazy.js) a meg nem valósult helyőrzők törlése */
+  S.dropStubs = function () {
+    for (var i = S.subjects.length - 1; i >= 0; i--) if (S.subjects[i]._stub) S.subjects.splice(i, 1);
+    Object.keys(S.models).forEach(function (k) { if (S.models[k]._stub) delete S.models[k]; });
+    Object.keys(S.routes).forEach(function (k) { if (S.routes[k]._stub) delete S.routes[k]; });
+  };
   /* Leckék egyetemi/szakmai rétege: STUDIE.addLessonUni('tantárgy', { leckeId: { text, glossary: [{ hu, en, latin, def }] } }) */
   S.lessonUni = {};
   S.addLessonUni = function (sid, map) { Object.keys(map).forEach(function (k) { S.lessonUni[sid + '/' + k] = map[k]; }); };
@@ -161,6 +196,57 @@
       };
     }
   };
+
+  /* ---------- akadálymentesség ----------
+   * S.announce('szöveg') – képernyőolvasónak felolvasott rövid üzenet (rejtett, állandó élő régió).
+   *   Az oldalváltást a router jelenti be; kvízeknél, játékoknál a visszajelzéshez használd.
+   * S.a11ySvg(gyökér, tartalékNév, szelektor) – a díszítő/szemléltető SVG-k, amelyeknek nincs szerepük vagy nevük, role="img"-t és
+   *   a legközelebbi címből (h2/h3/legend) képzett nevet kapnak; az interaktív (fókuszálható részeket tartalmazó)
+   *   SVG-k role="group"-ot. Már megjelölt SVG-hez nem nyúl. */
+  S.announce = function (msg, assertive) {
+    if (typeof document === 'undefined' || !document.body) return;
+    var id = assertive ? 'sr-alert' : 'sr-status', el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('div'); el.id = id; el.className = 'sr-only';
+      el.setAttribute(assertive ? 'role' : 'aria-live', assertive ? 'alert' : 'polite');
+      if (!assertive) el.setAttribute('aria-atomic', 'true');
+      document.body.appendChild(el);
+    }
+    var txt = String(msg || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    el.textContent = '';
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.textContent = txt; }, 60);
+  };
+  S.a11ySvg = function (root, fallback, sel) {
+    if (!root || !root.querySelectorAll) return;
+    Array.prototype.forEach.call(root.querySelectorAll(sel || 'svg'), function (s) {
+      if (s.hasAttribute('role') || s.hasAttribute('aria-hidden') || s.hasAttribute('aria-label') || s.hasAttribute('aria-labelledby')) return;
+      if (s.parentNode && s.parentNode.closest && s.parentNode.closest('svg, [aria-hidden="true"], button, a')) return;
+      if (s.querySelector('[tabindex], a, foreignObject')) { s.setAttribute('role', 'group'); return; }
+      var t = s.querySelector(':scope > title'), name = t ? t.textContent : '';
+      if (!name) {
+        var box = s.closest('.widget, .card, figure, section'), h = box && box.querySelector('h2, h3, h4, legend, figcaption, b');
+        name = (h ? h.textContent : '') || fallback || '';
+      }
+      name = name.replace(/\s+/g, ' ').trim();
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', name ? (S.t ? S.t('Ábra: {x}', { x: name }) : 'Ábra: ' + name) : (S.t ? S.t('Ábra') : 'Ábra'));
+    });
+  };
+
+  /* „Kevesebb mozgás” rendszerbeállítás: a programok sima (smooth) görgetése azonnali ugrás legyen.
+   * A CSS-animációkat a style.css prefers-reduced-motion szabálya kapcsolja ki; ez a JS-ből indított görgetésekre vonatkozik. */
+  (function () {
+    if (typeof window === 'undefined' || !window.matchMedia || !window.Element) return;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function calm(o) { if (o && typeof o === 'object' && o.behavior === 'smooth' && mq.matches) { var c = {}; for (var k in o) c[k] = o[k]; c.behavior = 'auto'; return c; } return o; }
+    function wrap(obj, name) {
+      var orig = obj && obj[name]; if (typeof orig !== 'function') return;
+      obj[name] = function (a) { if (arguments.length === 1) return orig.call(this, calm(a)); return orig.apply(this, arguments); };
+    }
+    wrap(Element.prototype, 'scrollIntoView'); wrap(Element.prototype, 'scrollTo'); wrap(Element.prototype, 'scrollBy');
+    wrap(window, 'scrollTo'); wrap(window, 'scrollBy');
+  })();
 
   S.shuffle = function (arr) {
     var a = arr.slice();

@@ -205,9 +205,12 @@
         var shownIdx = truth ? q.answer : wrongOpts[Math.floor(Math.random() * wrongOpts.length)];
         cur = { it: it, truth: truth, shown: q.options[shownIdx] };
         box.innerHTML = '<div class="ih-card card pad"><div class="ih-top"><span>⏱ <b id="ih-left">' + left + '</b> ' + S.t('mp') + '</span><span>Pont: <b>' + score + '</b> <small class="muted">· legjobb sorozat: ' + best + ' · helyes: ' + good + '</small></span>' + (streak >= 3 ? '<span class="combo">🔥 ' + streak + '</span>' : '') + '</div>' +
-          '<small class="muted">' + esc(it.s.icon + ' ' + it.s.title + ' · ' + it.l.title) + '</small><p class="ih-q">' + S.inline(q.q) + '</p><p class="ih-a">→ ' + S.inline(String(cur.shown)) + '</p>' +
-          '<div class="ih-btns"><button type="button" class="btn ih-no" data-v="0">' + S.t('✗ Hamis') + '</button><button type="button" class="btn ih-yes" data-v="1">' + S.t('✓ Igaz') + '</button></div></div>';
+          '<small class="muted">' + esc(it.s.icon + ' ' + it.s.title + ' · ' + it.l.title) + '</small><p class="ih-q" id="ih-q">' + S.inline(q.q) + '</p><p class="ih-a" id="ih-a">→ ' + S.inline(String(cur.shown)) + '</p>' +
+          '<div class="ih-btns"><button type="button" class="btn ih-no" data-v="0" aria-describedby="ih-q ih-a">' + S.t('✗ Hamis') + '</button><button type="button" class="btn ih-yes" data-v="1" aria-describedby="ih-q ih-a">' + S.t('✓ Igaz') + '</button></div></div>';
         box.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { answer(b.dataset.v === '1'); }); });
+        /* billentyűzet / képernyőolvasó: az új kérdésnél a fókusz a válaszgombra kerül (a gomb leírása maga az állítás) */
+        var ae = document.activeElement;
+        if (!ae || ae === document.body || box.contains(ae) || ae.id === 'ih-go' || !document.body.contains(ae)) { var b0 = box.querySelector('.ih-no'); if (b0) b0.focus({ preventScroll: true }); }
       }
       var locked = false, paused = false, contT = null;
       function answer(v) {
@@ -233,6 +236,8 @@
         card.querySelector('.ih-top').insertAdjacentHTML('afterend', ok
           ? '<div class="ih-fb ok" role="status"><span class="ih-big">✓</span> Helyes! +1 pont' + (streak >= 3 ? ' · 🔥 ' + streak + ' egymás után' : '') + '</div>'
           : S.t('<div class="ih-fb bad" role="status"><span class="ih-big">✗</span> Hibás! ') + (lost ? 'Elveszett a sorozatod (' + lost + ' pont), a pont nullázódott.' : S.t('A pont nullázódott.')) + '</div>');
+        var fbEl = card.querySelector('.ih-fb'), rl = card.querySelector('.ih-real');
+        if (fbEl && S.announce) { fbEl.removeAttribute('role'); S.announce(fbEl.textContent + (rl ? ' ' + rl.textContent : '')); } /* egyszer, megbízhatóan felolvasva */
         var pt = card.querySelector('.ih-top b + small'); if (pt) pt.previousElementSibling.textContent = score;
         flash(ok);
         function go() { if (!locked) return; clearTimeout(contT); locked = paused = false; card.removeEventListener('click', go); if (left > 0) next(); }
@@ -255,6 +260,7 @@
             return '<li>' + S.inline(w.it.q.q) + '<br><small>Te: ' + (w.truth ? '„hamis”' : '„igaz”') + S.t(' · Helyes válasz: <b>') + S.inline(String(w.it.q.options[w.it.q.answer])) + '</b> · <a href="#/lecke/' + w.it.s.id + '/' + w.it.l.id + '">' + S.t('lecke') + '</a></small></li>';
           }).join('') + '</ul></details>' : '') + '<p><button type="button" class="btn primary" id="ih-again">' + S.t('🔁 Újra') + '</button></p></div>';
         box.querySelector('#ih-again').addEventListener('click', start);
+        var eh = box.querySelector('h2'); if (eh) { eh.setAttribute('tabindex', '-1'); eh.focus({ preventScroll: true }); }
       }
       keyH = function (e) { if (e.key === 'ArrowRight') answer(true); if (e.key === 'ArrowLeft') answer(false); };
       document.addEventListener('keydown', keyH);

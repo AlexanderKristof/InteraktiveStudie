@@ -96,7 +96,7 @@
   S.addWidget('audit-allitas', function (el) {
     var order = [], i = 0, ok = 0, done = 0, answered = false;
     function reset() { order = S.shuffle(HELYZETEK.map(function (x, k) { return k; })); i = 0; ok = 0; done = 0; }
-    el.innerHTML = head(S.t('Melyik állítás? – ') + HELYZETEK.length + ' helyzet', S.t('Olvasd el a könyvvizsgálói eljárást, és válaszd ki, **melyik állításra** (ISA 315, 2019) ad elsősorban bizonyítékot. Tipp: figyeld a vizsgálat **irányát** – könyvből indul vagy forrásból?')) +
+    el.innerHTML = head(S.t('Melyik állítás? – ') + HELYZETEK.length + S.t(' helyzet'), S.t('Olvasd el a könyvvizsgálói eljárást, és válaszd ki, **melyik állításra** (ISA 315, 2019) ad elsősorban bizonyítékot. Tipp: figyeld a vizsgálat **irányát** – könyvből indul vagy forrásból?')) +
       '<div class="aw-quiz"><div class="aw-prog"></div><p class="aw-q"></p><div class="aw-opts">' + Object.keys(AS).map(function (k) {
         return '<button type="button" class="btn aw-opt" data-a="' + k + '">' + esc(AS[k]) + '</button>';
       }).join('') + S.t('</div><div class="aw-fb" aria-live="polite"></div><div class="row aw-nav"><button type="button" class="btn primary aw-next" hidden>Következő →</button><button type="button" class="btn aw-restart">Újrakezdés</button></div></div>');
@@ -110,7 +110,7 @@
         prog.textContent = ''; return;
       }
       var h = HELYZETEK[order[i]];
-      prog.textContent = (i + 1) + '. / ' + order.length + ' helyzet · eddig ' + ok + ' helyes';
+      prog.textContent = S.t('{i}. / {n} helyzet · eddig {ok} helyes', { i: i + 1, n: order.length, ok: ok });
       q.textContent = h[0];
     }
     el.querySelector('.aw-opts').addEventListener('click', function (e) {
@@ -122,7 +122,7 @@
       if (!good) b.classList.add('bad');
       fb.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! ') : S.t('✘ A helyes válasz: <b>') + esc(AS[h[1]]) + '</b>. ') + S.inline(h[2]) + '</div>';
       next.hidden = false; next.focus();
-      prog.textContent = (i + 1) + '. / ' + order.length + ' helyzet · eddig ' + ok + ' helyes';
+      prog.textContent = S.t('{i}. / {n} helyzet · eddig {ok} helyes', { i: i + 1, n: order.length, ok: ok });
     });
     next.addEventListener('click', function () { i++; show(); });
     el.querySelector('.aw-restart').addEventListener('click', function () { reset(); show(); });
@@ -164,8 +164,8 @@
     function show() {
       answered = false; next.hidden = true; fb.innerHTML = '';
       el.querySelectorAll('.aw-opt').forEach(function (b) { b.disabled = i >= order.length; b.classList.remove('ok', 'bad'); });
-      if (i >= order.length) { q.innerHTML = S.t('<b>Kész!</b> ') + ok + ' / ' + order.length + ' helyes.'; prog.textContent = ''; return; }
-      prog.textContent = (i + 1) + '. / ' + order.length + ' · eddig ' + ok + ' helyes';
+      if (i >= order.length) { q.innerHTML = S.t('<b>Kész!</b> ') + ok + ' / ' + order.length + S.t(' helyes.'); prog.textContent = ''; return; }
+      prog.textContent = S.t('{i}. / {n} · eddig {ok} helyes', { i: i + 1, n: order.length, ok: ok });
       q.textContent = IRANYOK[order[i]][0];
     }
     el.querySelector('.aw-opts').addEventListener('click', function (e) {
@@ -175,7 +175,7 @@
       if (good) ok++;
       el.querySelectorAll('.aw-opt').forEach(function (x) { x.disabled = true; if (x.dataset.a === h[1]) x.classList.add('ok'); });
       if (!good) b.classList.add('bad');
-      fb.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! ') : '✘ Ez ' + (h[1] === 'V' ? 'vouching' : 'tracing') + '. ') + S.inline(h[2]) + '</div>';
+      fb.innerHTML = '<div class="w-msg ' + (good ? 'ok' : 'bad') + '">' + (good ? S.t('✔ Helyes! ') : S.t('✘ Ez ') + (h[1] === 'V' ? 'vouching' : 'tracing') + '. ') + S.inline(h[2]) + '</div>';
       next.hidden = false; next.focus();
     });
     next.addEventListener('click', function () { i++; show(); });
@@ -272,10 +272,10 @@
   S.addWidget('audit-lenyegesseg', function (el) {
     var base = 'aee', risk = 'kozepes';
     el.innerHTML = head(S.t('Lényegesség-kalkulátor (ISA 320)'), S.t('Add meg a viszonyítási alapokat, válassz bázist és százalékot. A sávok **a gyakorlatban szokásos, tájékoztató** értékek – az ISA 320 nem ír elő számokat, a végső összeg mindig szakmai megítélés.')) +
-      '<div class="pw-grid">' + BASES.map(function (b) { return field(b[0], b[1], b[2], 'Ft'); }).join('') + '</div>' +
+      '<div class="pw-grid">' + BASES.map(function (b) { return field(b[0], b[1], b[2], S.t('Ft')); }).join('') + '</div>' +
       S.t('<p class="aw-lbl">Viszonyítási alap</p>') + seg('base', BASES.map(function (b) { return [b[0], b[1].replace(/ \(.*\)/, '')]; }), base) +
       S.t('<div class="w-ctrl aw-ctrl"><label><span class="lv"><span>Százalék</span><b><span class="aw-pv">5</span> %</b></span><input type="range" data-f="pct" min="0.1" max="10" step="0.1" value="5"></label></div>') +
-      S.t('<p class="aw-lbl">A lényeges hibás állítás felmért kockázata (teljesítési lényegességhez)</p>') + seg('risk', [['alacsony', 'Alacsony'], ['kozepes', S.t('Közepes')], ['magas', 'Magas']], risk) +
+      S.t('<p class="aw-lbl">A lényeges hibás állítás felmért kockázata (teljesítési lényegességhez)</p>') + seg('risk', [['alacsony', S.t('Alacsony')], ['kozepes', S.t('Közepes')], ['magas', S.t('Magas (kockázat)').replace(/ \(kockázat\)$/, '')]] /* a „Magas” kulcs máshol 'Tall' jelentésű */, risk) +
       '<div class="pw-grid">' + field('ctt', S.t('Egyértelműen jelentéktelen határ (a lényegesség %-a)'), 5, '%') + '</div>' +
       S.t('<label class="pw-chk"><input type="checkbox" data-f="volatil"> Az eredmény veszteséges, nulla közeli vagy nagyon ingadozó</label>') +
       '<div class="aw-out"></div>';
@@ -288,14 +288,14 @@
       var inBand = p >= b[3] - 1e-9 && p <= b[4] + 1e-9;
       var volatil = el.querySelector('[data-f="volatil"]').checked;
       el.querySelector('.aw-out').innerHTML =
-        S.t('<div class="w-res"><div><small>Lényegesség (M)</small><b>') + nf(M) + S.t(' Ft</b></div><div><small>Teljesítési lényegesség (') + pmPct + '%)</small><b>' + nf(PM) + S.t(' Ft</b></div><div><small>Egyértelműen jelentéktelen</small><b>') + nf(CTT) + ' Ft</b></div></div>' +
+        S.t('<div class="w-res"><div><small>Lényegesség (M)</small><b>') + nf(M) + S.t(' Ft</b></div><div><small>Teljesítési lényegesség (') + pmPct + '%)</small><b>' + nf(PM) + S.t(' Ft</b></div><div><small>Egyértelműen jelentéktelen</small><b>') + nf(CTT) + S.t(' Ft</b></div></div>') +
         '<div class="w-msg ' + (inBand ? 'ok' : 'warn') + '" style="margin-top:8px">' + esc(b[1]) + S.t(': gyakorlatban szokásos, tájékoztató sáv <b>') + S.fmt(b[3], 1) + '–' + S.fmt(b[4], 1) + '%</b>' +
         (inBand ? S.t(' – a választott ') + S.fmt(p, 1) + S.t('% a sávon belül van.') : S.t(' – a választott ') + S.fmt(p, 1) + S.t('% a sávon kívül esik: ezt külön indokolni és dokumentálni kell.')) + '</div>' +
         (volatil && base === 'aee' ? S.t('<div class="w-msg warn" style="margin-top:8px">Veszteséges vagy ingadozó eredménynél az adózás előtti eredmény torz bázis: használj normalizált (több évre átlagolt) eredményt, vagy válts árbevételre, ráfordításra, mérlegfőösszegre.</div>') : '') +
         S.t('<p class="aw-lbl" style="margin-top:12px">Összehasonlítás: mekkora lenne a lényegesség más bázissal?</p>') +
         table([S.t('Bázis'), S.t('Összeg'), S.t('Tájékoztató sáv'), S.t('Lényegesség a sávban')], BASES.map(function (x) {
           var v = val(el, x[0]);
-          return { cells: [esc(x[1]), nf(v) + ' Ft', S.fmt(x[3], 1) + '–' + S.fmt(x[4], 1) + '%', nf(v * x[3] / 100) + ' – ' + nf(v * x[4] / 100) + ' Ft'], cls: x[0] === base ? 'aw-key' : '' };
+          return { cells: [esc(x[1]), nf(v) + S.t(' Ft'), S.fmt(x[3], 1) + '–' + S.fmt(x[4], 1) + '%', nf(v * x[3] / 100) + ' – ' + nf(v * x[4] / 100) + S.t(' Ft')], cls: x[0] === base ? 'aw-key' : '' };
         })) +
         S.t('<p class="w-help" style="margin-top:8px">Teljesítési lényegesség: alacsony kockázatnál a lényegesség kb. 75%-a, magasnál kb. 50%-a (tájékoztató). Kisebb, specifikus lényegesség is kellhet egyes tételekre (pl. vezetői javadalmazás, kapcsolt felek).</p>');
     }
@@ -314,19 +314,19 @@
     vissza: [S.t('A vélemény nyilvánításának visszautasítása'), 'bad', S.t('ISA 705: lényeges és átható lehetséges hatású bizonyítékhiány – a könyvvizsgáló nem tud véleményt alkotni.')]
   };
   var TREE = {
-    bizonyitek: { q: S.t('Sikerült elegendő és megfelelő könyvvizsgálati bizonyítékot szerezni?'), a: [['Igen', 'hiba'], [S.t('Nem (terjedelemkorlátozás)'), 'korl']] },
+    bizonyitek: { q: S.t('Sikerült elegendő és megfelelő könyvvizsgálati bizonyítékot szerezni?'), a: [[S.t('Igen'), 'hiba'], [S.t('Nem (terjedelemkorlátozás)'), 'korl']] },
     korl: { q: S.t('A fel nem tárt hibák lehetséges hatása lényeges lehet?'), a: [[S.t('Nem lényeges'), 'hiba'], [S.t('Lényeges lehet'), 'korl2']] },
     korl2: { q: S.t('A lehetséges hatás átható is lehet (sok tételt érint, vagy a beszámoló jelentős részét)?'), a: [[S.t('Nem átható'), 'hiba', 'minositett', S.t('bizonyítékhiány (ISA 705): minősített vélemény „az esetleges hatásától eltekintve”')], [S.t('Átható'), 'om', 'vissza', S.t('átható bizonyítékhiány (ISA 705): a vélemény visszautasítása')]] },
-    hiba: { q: S.t('Maradt a beszámolóban lényeges hibás állítás, amelyet a vezetés nem javított ki (ISA 450)?'), a: [['Nem', 'gc'], ['Igen', 'hiba2']] },
+    hiba: { q: S.t('Maradt a beszámolóban lényeges hibás állítás, amelyet a vezetés nem javított ki (ISA 450)?'), a: [[S.t('Nem'), 'gc'], [S.t('Igen'), 'hiba2']] },
     hiba2: { q: S.t('A hibás állítás hatása átható?'), a: [[S.t('Nem átható'), 'gc', 'minositett', S.t('lényeges, de nem átható hibás állítás: minősített vélemény')], [S.t('Átható'), 'gc', 'ellen', S.t('lényeges és átható hibás állítás: ellenvélemény')]] },
     gc: { q: S.t('Mit állapított meg a könyvvizsgáló a vállalkozás folytatásáról (ISA 570)?'), a: [
       [S.t('Az elv megfelelő, nincs lényeges bizonytalanság'), 'eom', null, null, 'gc0'],
       [S.t('Lényeges bizonytalanság van, a melléklet megfelelően bemutatja'), 'eom', null, null, 'gcmu'],
       [S.t('Lényeges bizonytalanság van, de a közzététel hiányos'), 'eom', 'minositett', S.t('a lényeges bizonytalanság közzététele hiányos: minősített vélemény (vagy, ha átható, ellenvélemény)')],
       [S.t('A vállalkozás folytatásának elve nem megfelelő, mégis erre épül a beszámoló'), 'eom', 'ellen', S.t('nem megfelelő going concern alap: ellenvélemény')]] },
-    eom: { q: S.t('Van olyan, a beszámolóban megfelelően bemutatott kérdés, amely a felhasználók számára a megértéshez alapvető (pl. nagy per, katasztrófa, újbóli kiadás)?'), a: [['Nincs', 'om'], ['Van', 'om', null, null, 'eom']] },
-    om: { q: S.t('Van a beszámolóban nem szereplő, de a könyvvizsgálat vagy a jelentés megértéséhez releváns kérdés (pl. az előző évet más vizsgálta, felhasználási korlátozás)?'), a: [['Nincs', 'kam'], ['Van', 'kam', null, null, 'om']] },
-    kam: { q: S.t('Tőzsdén jegyzett (nyilvánosan kereskedett) a gazdálkodó, vagy jogszabály, illetve önkéntes döntés alapján kulcsfontosságú könyvvizsgálati kérdéseket közöl a könyvvizsgáló?'), a: [['Nem', 'end'], ['Igen', 'end', null, null, 'kam']] }
+    eom: { q: S.t('Van olyan, a beszámolóban megfelelően bemutatott kérdés, amely a felhasználók számára a megértéshez alapvető (pl. nagy per, katasztrófa, újbóli kiadás)?'), a: [[S.t('Nincs'), 'om'], [S.t('Van'), 'om', null, null, 'eom']] },
+    om: { q: S.t('Van a beszámolóban nem szereplő, de a könyvvizsgálat vagy a jelentés megértéséhez releváns kérdés (pl. az előző évet más vizsgálta, felhasználási korlátozás)?'), a: [[S.t('Nincs'), 'kam'], [S.t('Van'), 'kam', null, null, 'om']] },
+    kam: { q: S.t('Tőzsdén jegyzett (nyilvánosan kereskedett) a gazdálkodó, vagy jogszabály, illetve önkéntes döntés alapján kulcsfontosságú könyvvizsgálati kérdéseket közöl a könyvvizsgáló?'), a: [[S.t('Nem'), 'end'], [S.t('Igen'), 'end', null, null, 'kam']] }
   };
   var RANK = { tiszta: 0, minositett: 1, ellen: 2, vissza: 3 };
   S.addWidget('audit-jelentes', function (el) {
@@ -357,7 +357,7 @@
       var o = OPIN[st.op], f = st.flags, vissza = st.op === 'vissza';
       var parts = [];
       parts.push('<b>' + (st.op === 'tiszta' ? S.t('Vélemény') : o[0]) + S.t('</b> – kötelezően az első szakasz'));
-      parts.push('<b>' + (st.op === 'tiszta' ? S.t('A vélemény alapja') : o[0] + ' alapja') + S.t('</b> – ISA-k, függetlenség') + (st.op !== 'tiszta' ? S.t(', a probléma leírása és (ha lehet) számszerűsítése') : ''));
+      parts.push('<b>' + (st.op === 'tiszta' ? S.t('A vélemény alapja') : S.t('{x} alapja', { x: o[0] })) + S.t('</b> – ISA-k, függetlenség') + (st.op !== 'tiszta' ? S.t(', a probléma leírása és (ha lehet) számszerűsítése') : ''));
       if (!vissza) parts.push(f.gcmu ? S.t('<b>Lényeges bizonytalanság a vállalkozás folytatásával kapcsolatban</b> – külön szakasz (ISA 570), nem figyelemfelhívás') : S.t('<b>A vállalkozás folytatása</b> – következtetés az elv megfelelőségéről (az átdolgozott ISA 570 szerint minden jelentésben)'));
       if (f.eom && !vissza) parts.push(S.t('<b>Figyelemfelhívás</b> (ISA 706) – utalás a mellékletre, „véleményünk e tekintetben nem minősített”'));
       if (f.kam && !vissza) parts.push(S.t('<b>Kulcsfontosságú könyvvizsgálati kérdések</b> (ISA 701) – miért és hogyan; a minősítés alapját nem ismétli KAM-ként'));
@@ -367,7 +367,7 @@
       parts.push(S.t('<b>A könyvvizsgáló felelőssége</b>') + (vissza ? S.t(' – rövidített változat') : ''));
       parts.push(S.t('Aláírás, a könyvvizsgáló címe, a jelentés dátuma'));
       box.innerHTML = '<div class="w-msg ' + o[1] + ' aw-verdict"><b>' + esc(o[0]) + '</b><br>' + esc(o[2]) + '</div>' +
-        (st.why.length ? '<p class="w-help" style="margin-top:8px">Indok: ' + st.why.map(esc).join('; ') + '.</p>' : '') +
+        (st.why.length ? S.t('<p class="w-help" style="margin-top:8px">Indok: ') + st.why.map(esc).join('; ') + '.</p>' : '') +
         S.t('<p class="aw-lbl" style="margin-top:10px">A jelentés szakaszai ebben a sorrendben:</p><ol class="aw-report">') + parts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' +
         (vissza ? S.t('<p class="w-help">Visszautasításnál nincs kulcsfontosságú kérdések és egyéb információ szakasz, mert ezek a vélemény hitelességét sugallnák.</p>') : '') +
         (st.op === 'tiszta' && f.gcmu ? S.t('<p class="w-help">Figyeld meg: a lényeges bizonytalanság megfelelő közzététel mellett nem minősítés!</p>') : '');
@@ -403,7 +403,7 @@
       }
       el.querySelector('.aw-out').innerHTML =
         S.t('<div class="w-res"><div><small>Lízingkötelezettség (L₀)</small><b>') + nf(L0, 1) + S.t('</b></div><div><small>Használatijog-eszköz</small><b>') + nf(ROU, 1) + S.t('</b></div><div><small>Összes kamat</small><b>') + nf(totI, 1) + S.t('</b></div><div><small>Éves értékcsökkenés</small><b>') + nf(dep, 1) + '</b></div></div>' +
-        table([S.t('Év'), S.t('Nyitó kötelezettség'), S.t('Díj'), 'Kamat', S.t('Záró kötelezettség'), S.t('Értékcsökkenés'), S.t('Ráfordítás összesen')], rowsArr) +
+        table([S.t('Év'), S.t('Nyitó kötelezettség'), S.t('Díj'), S.t('Kamat'), S.t('Záró kötelezettség'), S.t('Értékcsökkenés'), S.t('Ráfordítás összesen')], rowsArr) +
         S.t('<p class="w-help" style="margin-top:8px">Ellenőrzés: összes ráfordítás = díjak (') + nf(P * n, 1) + S.t(') + kezdeti közvetlen költség + helyreállítás − ösztönző = ') + nf(P * n + val(el, 'idc') + val(el, 'rest') - val(el, 'inc'), 1) + '. ' +
         (adv ? S.t('Előre fizetésnél az első díj azonnal csökkenti a kötelezettséget, ezért a kamat kisebb.') : S.t('A cash-flow kimutatásban a díj tőkerésze finanszírozási, a kamatrész a számviteli politika szerint (az IFRS 18 után jellemzően finanszírozási) tétel.')) + '</p>';
     }
@@ -422,8 +422,8 @@
       S.t('<div class="aw-m-matrix"><div class="aw-scroll"><table class="aw-table aw-inputs"><thead><tr><th>Késedelem</th><th>Bruttó követelés</th><th>Veszteségráta, %</th><th>ECL</th></tr></thead><tbody>') +
       BK.map(function (b, i) { return '<tr><td>' + b[0] + '</td><td><input data-f="b' + i + '" type="number" inputmode="decimal" value="' + b[1] + '"></td><td><input data-f="r' + i + '" type="number" inputmode="decimal" step="0.1" value="' + b[2] + '"></td><td class="aw-e' + i + '"></td></tr>'; }).join('') +
       '</tbody></table></div><div class="pw-grid">' + field('fwd', S.t('Előretekintő korrekció a rátákra (pl. recesszió-előrejelzés)'), 0, '%') + '</div></div>' +
-      '<div class="aw-m-alt" hidden><div class="pw-grid">' + field('ead', S.t('Kitettség nemteljesítéskor (EAD)'), 1000000, S.t('pénzegység')) + field('pd12', '12 havi PD', 2, '%') + field('pdl', S.t('Teljes élettartamra szóló PD'), 9, '%') + field('lgd', S.t('Nemteljesítéskori veszteségráta (LGD)'), 45, '%') + '</div>' +
-      '<p class="aw-lbl">Szakasz</p>' + seg('stage', [['1', '1. szakasz'], ['2', '2. szakasz (SICR)'], ['3', S.t('3. szakasz (hitelértékvesztett)')]], stage) + '</div><div class="aw-out"></div>';
+      '<div class="aw-m-alt" hidden><div class="pw-grid">' + field('ead', S.t('Kitettség nemteljesítéskor (EAD)'), 1000000, S.t('pénzegység')) + field('pd12', S.t('12 havi PD'), 2, '%') + field('pdl', S.t('Teljes élettartamra szóló PD'), 9, '%') + field('lgd', S.t('Nemteljesítéskori veszteségráta (LGD)'), 45, '%') + '</div>' +
+      S.t('<p class="aw-lbl">Szakasz</p>') + seg('stage', [['1', S.t('1. szakasz')], ['2', S.t('2. szakasz (SICR)')], ['3', S.t('3. szakasz (hitelértékvesztett)')]], stage) + '</div><div class="aw-out"></div>';
     function calc() {
       el.querySelector('.aw-m-matrix').hidden = mode !== 'matrix';
       el.querySelector('.aw-m-alt').hidden = mode === 'matrix';
@@ -436,7 +436,7 @@
       } else {
         var ead = val(el, 'ead'), lgd = val(el, 'lgd') / 100, e12 = ead * val(el, 'pd12') / 100 * lgd, el_ = ead * val(el, 'pdl') / 100 * lgd, e3 = ead * lgd;
         var cur = stage === '1' ? e12 : stage === '2' ? el_ : e3;
-        out.innerHTML = '<div class="w-res"><div><small>12 havi ECL</small><b>' + nf(e12) + S.t('</b></div><div><small>Teljes élettartamra várható ECL</small><b>') + nf(el_) + S.t('</b></div><div><small>Elszámolandó (') + stage + '. szakasz)</small><b>' + nf(cur) + '</b></div></div>' +
+        out.innerHTML = S.t('<div class="w-res"><div><small>12 havi ECL</small><b>') + nf(e12) + S.t('</b></div><div><small>Teljes élettartamra várható ECL</small><b>') + nf(el_) + S.t('</b></div><div><small>Elszámolandó (') + S.t('{s}. szakasz)</small><b', { s: stage }) + '>' + nf(cur) + '</b></div></div>' +
           '<p class="w-help" style="margin-top:8px">' + (stage === '1' ? S.t('Nincs jelentős hitelkockázat-növekedés: csak a 12 hónapon belüli nemteljesítésből eredő veszteség. Kamatbevétel a bruttó értékre.') :
             stage === '2' ? S.t('Jelentős hitelkockázat-növekedés (SICR, pl. 30 napon túli késedelem vélelme): teljes élettartamra várható veszteség. Kamatbevétel még a bruttó értékre. A 2. szakaszba lépés az értékvesztést „ugrásszerűen” növeli: ') + nf(el_ - e12) + '.' :
             S.t('Hitelértékvesztett (pl. 90 napon túli késedelem vélelme, csőd): az egyszerűsítés itt PD = 100%-kal számol. Kamatbevétel a nettó (amortizált) értékre.')) + '</p>';
@@ -451,7 +451,7 @@
    * 8. IFRS 15 – az ügyleti ár felosztása és a bevétel ütemezése
    * ====================================================================== */
   S.addWidget('ifrs-felosztas', function (el) {
-    var IT = [['Szoftverlicenc', 700, 'pont', 0], [S.t('Telepítés'), 100, 'pont', 0], [S.t('Támogatás'), 300, 'ido', 24]];
+    var IT = [[S.t('Szoftverlicenc'), 700, 'pont', 0], [S.t('Telepítés'), 100, 'pont', 0], [S.t('Támogatás'), 300, 'ido', 24]];
     el.innerHTML = head(S.t('IFRS 15: az ügyleti ár felosztása (4. lépés) és elszámolása (5. lépés)'), S.t('A szerződéses árat (az ügyleti árat) az **önálló eladási árak** arányában kell felosztani a teljesítési kötelmek között; a kedvezmény így arányosan jut minden kötelemre. Az időpontban teljesített kötelem bevétele átadáskor, az időszak alatt teljesítetté a teljesítés előrehaladtával számolható el.')) +
       '<div class="pw-grid">' + field('tp', S.t('Ügyleti ár (a szerződés teljes ellenértéke)'), 1000, S.t('pénzegység')) + field('ho', S.t('Az első üzleti évből eltelt hónapok a szerződés kezdete óta'), 6, S.t('hó'), ' min="0" max="12"') + '</div>' +
       S.t('<div class="aw-scroll"><table class="aw-table aw-inputs"><thead><tr><th>Teljesítési kötelem</th><th>Önálló eladási ár</th><th>Teljesítés</th><th>Időtartam (hó)</th></tr></thead><tbody>') +
@@ -534,7 +534,7 @@
       S.t('<p class="aw-lbl" style="margin-top:12px">2. Állandó termelési általános költség felosztása</p><div class="pw-grid">') + field('fo', S.t('Állandó termelési általános költség'), 1200000, S.t('pénzegység')) + field('nk', S.t('Normál kapacitás'), 10000, 'db') + field('tk', S.t('Tényleges termelés'), 8000, 'db') + '</div><div class="aw-o2"></div>';
     function calc() {
       var q = val(el, 'q'), c = val(el, 'c'), nrv = val(el, 's') - val(el, 'b') - val(el, 'e'), unit = Math.min(c, nrv), wd = Math.max(0, c - nrv) * q;
-      el.querySelector('.aw-o1').innerHTML = '<div class="w-res"><div><small>NRV / db</small><b>' + nf(nrv, 1) + S.t('</b></div><div><small>Mérlegérték / db</small><b>') + nf(unit, 1) + S.t('</b></div><div><small>Mérlegérték összesen</small><b>') + nf(unit * q) + S.t('</b></div><div><small>Leértékelés</small><b>') + nf(wd) + '</b></div></div>' +
+      el.querySelector('.aw-o1').innerHTML = S.t('<div class="w-res"><div><small>NRV / db</small><b>') + nf(nrv, 1) + S.t('</b></div><div><small>Mérlegérték / db</small><b>') + nf(unit, 1) + S.t('</b></div><div><small>Mérlegérték összesen</small><b>') + nf(unit * q) + S.t('</b></div><div><small>Leértékelés</small><b>') + nf(wd) + '</b></div></div>' +
         '<p class="w-help" style="margin-top:6px">' + (wd > 0 ? S.t('Az NRV a bekerülési érték alá esik: ') + nf(wd) + S.t(' leértékelés az eredmény terhére. Ha később az ok megszűnik, legfeljebb ennyi írható vissza.') : S.t('Az NRV nem kisebb a bekerülési értéknél: nincs leértékelés (felértékelés sincs!).')) + '</p>';
       var fo = val(el, 'fo'), nk = Math.max(1, val(el, 'nk')), tk = val(el, 'tk'), rate = fo / Math.max(nk, tk), abs = rate * tk, unabs = fo - abs;
       el.querySelector('.aw-o2').innerHTML = S.t('<div class="w-res"><div><small>Felosztási kulcs / db</small><b>') + nf(rate, 1) + S.t('</b></div><div><small>Készletbe kerül</small><b>') + nf(abs) + S.t('</b></div><div><small>Az időszak ráfordítása</small><b>') + nf(Math.max(0, unabs)) + '</b></div></div>' +

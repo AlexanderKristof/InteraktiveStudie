@@ -8,15 +8,18 @@
   'use strict';
   var S = window.STUDIE;
   var AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  /* betűzáras megoldások nyelvenként: magyarul magyar szó, más nyelven angol szó (a rejtvényadat is ehhez igazodik) */
+  var HU = S.lang === 'hu';
+  function LA(hu, en) { return HU ? hu : en; }
 
   /* ---------- közös segédadatok ---------- */
   var ELEM = [['H', S.t('hidrogén'), 1], ['He', S.t('hélium'), 2], ['Li', S.t('lítium'), 3], ['C', S.t('szén'), 6], ['N', S.t('nitrogén'), 7], ['O', S.t('oxigén'), 8],
-    ['F', 'fluor', 9], ['Ne', 'neon', 10], ['Na', S.t('nátrium'), 11], ['Mg', S.t('magnézium'), 12], ['Al', S.t('alumínium'), 13], ['Si', S.t('szilícium'), 14],
-    ['P', 'foszfor', 15], ['S', S.t('kén'), 16], ['Cl', S.t('klór'), 17], ['K', S.t('kálium'), 19], ['Ca', 'kalcium', 20], ['Fe', 'vas', 26],
-    ['Cu', S.t('réz'), 29], ['Zn', 'cink', 30], ['Br', S.t('bróm'), 35], ['Ag', S.t('ezüst'), 47], ['Au', 'arany', 79], ['Pb', S.t('ólom'), 82]];
-  var COLORS = [['fekete', '#111'], ['barna', '#7a4a1e'], ['piros', '#d62828'], ['narancs', '#f77f00'], [S.t('sárga'), '#f6c90e'],
-    [S.t('zöld'), '#2a9d3f'], [S.t('kék'), '#1f5fd1'], ['ibolya', '#7b3fb5'], [S.t('szürke'), '#888'], [S.t('fehér'), '#f4f4f4']];
-  function colorHex(n) { for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === n) return COLORS[i][1]; return n === 'arany' ? '#c9a227' : '#999'; }
+    ['F', S.t('fluor'), 9], ['Ne', 'neon', 10], ['Na', S.t('nátrium'), 11], ['Mg', S.t('magnézium'), 12], ['Al', S.t('alumínium'), 13], ['Si', S.t('szilícium'), 14],
+    ['P', S.t('foszfor'), 15], ['S', S.t('kén'), 16], ['Cl', S.t('klór'), 17], ['K', S.t('kálium'), 19], ['Ca', S.t('kalcium'), 20], ['Fe', S.t('vas'), 26],
+    ['Cu', S.t('réz'), 29], ['Zn', S.t('cink'), 30], ['Br', S.t('bróm'), 35], ['Ag', S.t('ezüst'), 47], ['Au', S.t('arany'), 79], ['Pb', S.t('ólom'), 82]];
+  var COLORS = [[S.t('fekete'), '#111'], [S.t('barna'), '#7a4a1e'], [S.t('piros'), '#d62828'], [S.t('narancs'), '#f77f00'], [S.t('sárga'), '#f6c90e'],
+    [S.t('zöld'), '#2a9d3f'], [S.t('kék'), '#1f5fd1'], [S.t('ibolya'), '#7b3fb5'], [S.t('szürke'), '#888'], [S.t('fehér'), '#f4f4f4']];
+  function colorHex(n) { for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === n) return COLORS[i][1]; return n === S.t('arany') ? '#c9a227' : '#999'; }
 
   function elemTable() {
     return '<div class="sz-pt">' + ELEM.map(function (e) {
@@ -103,11 +106,11 @@
         { id: 'tabla', name: S.t('Tábla'), icon: '📋', info: { i: S.t('<p>A táblán Kvark professzor jegyzetei:</p><p class="sz-formula">U = R · I &nbsp;(feszültség = ellenállás · áramerősség)</p><p><b>Ellenállás-színkód:</b> az első két csík két számjegy, a harmadik megmondja, hány nullát kell utánuk írni.</p>') + colorTable(),
           e: S.t('<p>A táblán Kvark professzor jegyzetei:</p><p class="sz-formula">U = R · I &nbsp;·&nbsp; P = U · I = U²/R &nbsp;·&nbsp; τ = R · C</p><p><b>Ellenállás-színkód</b> (4 csíkos): két számjegy, szorzó (10<sup>n</sup>), tűrés.</p>') + colorTable() } },
         { id: 'poszter', name: S.t('Periódusos rendszer'), icon: '🧫', info: { i: S.t('<p>Egy kifakult poszter. A legfontosabb elemek <b>rendszámmal</b> (a rendszám = a protonok száma):</p>'), e: S.t('<p>Periódusos rendszer (részlet) – rendszám, vegyjel, név:</p>') }, extra: elemTable },
-        { id: 'fiok', name: S.t('Fiók'), icon: '🗄️' }, { id: 'panel', name: S.t('Vezérlőpult'), icon: '🖥️' }, { id: 'polc', name: 'Polc', icon: '🧴' },
+        { id: 'fiok', name: S.t('Fiók'), icon: '🗄️' }, { id: 'panel', name: S.t('Vezérlőpult'), icon: '🖥️' }, { id: 'polc', name: S.t('Polc'), icon: '🧴' },
         { id: 'szef', name: S.t('Széf'), icon: '🔒' }, { id: 'kemcso', name: S.t('Kémcsőtartó'), icon: '🧪' }, { id: 'ajto', name: S.t('Biztonsági ajtó'), icon: '🚪' }
       ],
       items: {
-        ellenallas: { icon: '〰️', name: S.t('Ellenállás'), desc: { i: S.t('Egy kis alkatrész színes csíkokkal: <b>sárga – ibolya – piros</b>.'), e: S.t('Csíkjai: <b>sárga – ibolya – piros – arany</b>.') }, pic: function (lv) { return resistorSvg(lv === 'egyetem' ? [S.t('sárga'), 'ibolya', 'piros', 'arany'] : [S.t('sárga'), 'ibolya', 'piros']); } },
+        ellenallas: { icon: '〰️', name: S.t('Ellenállás'), desc: { i: S.t('Egy kis alkatrész színes csíkokkal: <b>sárga – ibolya – piros</b>.'), e: S.t('Csíkjai: <b>sárga – ibolya – piros – arany</b>.') }, pic: function (lv) { return resistorSvg(lv === 'egyetem' ? [S.t('sárga'), S.t('ibolya'), S.t('piros'), S.t('arany')] : [S.t('sárga'), S.t('ibolya'), S.t('piros')]); } },
         kondenzator: { icon: '🔋', name: S.t('Kondenzátor'), desc: { i: S.t('Kis henger, a felirata: <b>100 µF</b>. A drótjai pont illenének valamihez…'), e: S.t('Elektrolitkondenzátor, felirata: <b>100 µF, 25 V</b>.') } },
         rctag: { icon: '🔌', name: 'RC-tag', desc: S.t('Az ellenállás és a kondenzátor összeforrasztva – bedugható csatlakozóval. Hová lehetne bedugni?') },
         kocka: { icon: '🧊', name: S.t('Fémkocka'), desc: { i: S.t('Nehéz <b>vaskocka</b>. Az alján karcolás: »Széf → periódusos rendszer!«'), e: S.t('<b>Aranykocka</b> (ρ ≈ 19,3 g/cm³). Az alján: »Széf → periódusos rendszer!«') } },
@@ -124,30 +127,30 @@
               explain: 'R = U : I = 6 V : 0,25 A = 24 Ω.' },
             e: { lock: 'num', answer: '575', data: { kind: 'power-r', U: 230, P: 92 },
               clue: S.t('Cetli a zár mellett: <b>»Egy 230 V-os hálózatra kapcsolt fűtőszál teljesítménye 92 W. A kód: a fűtőszál ellenállása ohmban.«</b>'),
-              hints: [S.t('P = U · I és U = R · I – ebből a kettőből kifejezhető R.'), 'R = U² / P.', '230² = 52 900 – ezt oszd el 92-vel.'],
+              hints: [S.t('P = U · I és U = R · I – ebből a kettőből kifejezhető R.'), 'R = U² / P.', S.t('230² = 52 900 – ezt oszd el 92-vel.')],
               explain: S.t('P = U²/R, így R = U²/P = 52 900 V² / 92 W = 575 Ω.') } } },
         { id: 'l2', obj: 'panel', need: ['rctag'], locked: S.t('A vezérlőpult sötét. Az alján egy üres foglalat: <i>»RC-tag helye«</i>. Talán a hátizsákodban lévő alkatrészekből össze tudsz rakni egyet?'),
           msg: S.t('Bzzz… visszajött az áram! A polc fölött kigyullad a lámpa.'),
           v: {
-            i: { lock: 'num', answer: '4700', data: { kind: 'colorcode', bands: [S.t('sárga'), 'ibolya', 'piros'] },
+            i: { lock: 'num', answer: '4700', data: { kind: 'colorcode', bands: [S.t('sárga'), S.t('ibolya'), S.t('piros')] },
               clue: S.t('Bedugod az RC-tagot. A kijelző: <b>»ÁRAMKÖR-ELLENŐRZÉS: írd be az ellenállás értékét ohmban!«</b> A csíkok jelentését a táblán találod (és a hátizsákban megnézheted az ellenállást).'),
               hints: [S.t('Nézd meg a hátizsákban az ellenállást: sárga – ibolya – piros.'), S.t('Az első két csík két számjegy (sárga = 4, ibolya = 7), a harmadik a szorzó: ennyi nullát írj utána (piros = 2).'), S.t('47 után két nulla…')],
               explain: S.t('sárga (4), ibolya (7), piros (×100) → 47 · 100 = 4700 Ω = 4,7 kΩ.') },
-            e: { lock: 'num', answer: '470', data: { kind: 'rc', bands: [S.t('sárga'), 'ibolya', 'piros'], C: 100 },
+            e: { lock: 'num', answer: '470', data: { kind: 'rc', bands: [S.t('sárga'), S.t('ibolya'), S.t('piros')], C: 100 },
               clue: S.t('Bedugod az RC-tagot. A kijelző: <b>»IDŐZÍTŐ-KALIBRÁLÁS: add meg a beépített RC-tag időállandóját (τ) milliszekundumban!«</b> (Az alkatrészek adatai a hátizsákban, a színkód a táblán.)'),
               hints: [S.t('Az időállandó τ = R · C.'), S.t('R a színkódból: sárga–ibolya–piros = 4,7 kΩ; C = 100 µF = 10⁻⁴ F.'), S.t('4700 Ω · 0,0001 F = 0,47 s – ezt váltsd ms-ba.')],
               explain: S.t('τ = R·C = 4700 Ω · 100·10⁻⁶ F = 0,47 s = 470 ms. Ennyi idő alatt töltődik fel a kondenzátor kb. 63%-ra.') } } },
         { id: 'l3', obj: 'polc', after: 'l2', give: ['kocka'], locked: S.t('Túl sötét van, nem látod, mi van a polcon. Előbb vissza kellene hozni az áramot…'),
           msg: S.t('A ládika kinyílik. Leveszed a fémkockát – meglepően nehéz!'),
           v: {
-            i: { lock: 'abc', answer: 'VAS', data: { kind: 'density', m: 790, V: 100, table: { 'ALUMINIUM': 2.7, 'VAS': 7.9, 'REZ': 8.9, 'OLOM': 11.3, 'ARANY': 19.3 } },
+            i: { lock: 'abc', answer: LA('VAS', 'IRON'), data: { kind: 'density', m: 790, V: 100, table: HU ? { 'ALUMINIUM': 2.7, 'VAS': 7.9, 'REZ': 8.9, 'OLOM': 11.3, 'ARANY': 19.3 } : { 'ALUMINIUM': 2.7, 'IRON': 7.9, 'COPPER': 8.9, 'LEAD': 11.3, 'GOLD': 19.3 } },
               clue: S.t('A polcon egy fémkocka és egy betűzáras ládika. A kocka tömege <b>790 g</b>, térfogata <b>100 cm³</b>. A ládika a fém nevét kéri (ékezet nélkül).<br>Sűrűségtáblázat: alumínium 2,7 · vas 7,9 · réz 8,9 · ólom 11,3 · arany 19,3 g/cm³'),
-              hints: [S.t('Sűrűség = tömeg : térfogat.'), '790 g : 100 cm³ = 7,9 g/cm³.', S.t('Keresd meg a táblázatban a 7,9 g/cm³-t!')],
-              explain: 'ρ = m / V = 790 g / 100 cm³ = 7,9 g/cm³ → ez a vas.' },
-            e: { lock: 'abc', answer: 'ARANY', data: { kind: 'density-cube', a: 2, m: 154.4, table: { 'ALUMINIUM': 2.7, 'TITAN': 4.51, 'VAS': 7.87, 'REZ': 8.96, 'OLOM': 11.34, 'ARANY': 19.32 } },
+              hints: [S.t('Sűrűség = tömeg : térfogat.'), S.t('790 g : 100 cm³ = 7,9 g/cm³.'), S.t('Keresd meg a táblázatban a 7,9 g/cm³-t!')],
+              explain: S.t('ρ = m / V = 790 g / 100 cm³ = 7,9 g/cm³ → ez a vas.') },
+            e: { lock: 'abc', answer: LA('ARANY', 'GOLD'), data: { kind: 'density-cube', a: 2, m: 154.4, table: HU ? { 'ALUMINIUM': 2.7, 'TITAN': 4.51, 'VAS': 7.87, 'REZ': 8.96, 'OLOM': 11.34, 'ARANY': 19.32 } : { 'ALUMINIUM': 2.7, 'TITANIUM': 4.51, 'IRON': 7.87, 'COPPER': 8.96, 'LEAD': 11.34, 'GOLD': 19.32 } },
               clue: S.t('Egy kocka alakú fémminta: élhossza <b>2 cm</b>, tömege <b>154,4 g</b>. A ládika betűzára a fém nevét kéri (ékezet nélkül).<br>Sűrűségek (g/cm³): alumínium 2,70 · titán 4,51 · vas 7,87 · réz 8,96 · ólom 11,34 · arany 19,32'),
               hints: [S.t('Először a térfogat: V = a³.'), S.t('V = 8 cm³, így ρ = 154,4 g / 8 cm³.'), S.t('ρ ≈ 19,3 g/cm³ – melyik fém ez?')],
-              explain: 'V = (2 cm)³ = 8 cm³, ρ = 154,4 g / 8 cm³ = 19,3 g/cm³ → arany.' } } },
+              explain: S.t('V = (2 cm)³ = 8 cm³, ρ = 154,4 g / 8 cm³ = 19,3 g/cm³ → arany.') } } },
         { id: 'l4', obj: 'szef', need: ['kocka'], give: ['indikator'], locked: S.t('Egy nehéz széf. A számzár mellett kocka alakú mélyedés – mintha valamit bele kellene tenni.'),
           msg: S.t('A széf ajtaja kitárul. Benne egy doboz indikátorpapír.'),
           v: {
@@ -168,8 +171,8 @@
               explain: S.t('citromlé (pH ≈ 2) → desztillált víz (pH 7) → szappanos víz (pH ≈ 10) → lefolyótisztító (pH ≈ 13): B, C, A, D.') },
             e: { lock: 'num', answer: '2114', data: { kind: 'ph', list: [['sav', 0.01], ['bazis', 0.001], ['sav', 0.0001]] },
               clue: S.t('A kémcsövek címkéje (25 °C): <b>A</b> – 0,01 mol/dm³ HCl, <b>B</b> – 0,001 mol/dm³ NaOH, <b>C</b> – 0,0001 mol/dm³ HCl. A zár kódja: <b>a három pH-érték egymás után (A, B, C)</b>.'),
-              hints: [S.t('Erős savnál pH = −lg[H⁺]; erős bázisnál pOH = −lg[OH⁻] és pH = 14 − pOH.'), 'A: −lg 0,01 = 2; C: −lg 0,0001 = 4.', S.t('B: pOH = 3, tehát pH = 11.')],
-              explain: 'A: pH = 2 · B: pOH = 3 → pH = 11 · C: pH = 4 → 2 11 4.' } } },
+              hints: [S.t('Erős savnál pH = −lg[H⁺]; erős bázisnál pOH = −lg[OH⁻] és pH = 14 − pOH.'), S.t('A: −lg 0,01 = 2; C: −lg 0,0001 = 4.'), S.t('B: pOH = 3, tehát pH = 11.')],
+              explain: S.t('A: pH = 2 · B: pOH = 3 → pH = 11 · C: pH = 4 → 2 11 4.') } } },
         { id: 'l6', obj: 'ajto', need: ['kartya'], final: true, locked: S.t('A biztonsági ajtó zárva. A kártyaolvasó pirosan villog – kellene egy belépőkártya.'),
           msg: S.t('Szisszenve kinyílik az ajtó – szabad vagy!'),
           v: {
@@ -225,7 +228,7 @@
         csavarhuzo: { icon: '🪛', name: S.t('Csavarhúzó'), desc: S.t('Egy kis csillagcsavarhúzó. Valamit biztosan le lehet vele csavarozni.') },
         terkep2: { icon: '📄', name: S.t('Térkép (jobb fele)'), desc: S.t('A térkép jobb fele, frissen kinyomtatva. Ha a bal felével összeillesztenéd…') },
         terkep: { icon: '🗺️', name: S.t('Teljes térkép'), desc: S.t('A két fél összeragasztva: egy koordináta-rendszer számozott bójákkal.'), pic: function () { return coordSvg(BUOYS); } },
-        kar: { icon: '🔧', name: 'Szelepkar', desc: S.t('Egy hosszú fémkar. Pont illik egy szelepkerékhez.') }
+        kar: { icon: '🔧', name: S.t('Szelepkar'), desc: S.t('Egy hosszú fémkar. Pont illik egy szelepkerékhez.') }
       },
       combos: [{ a: 'terkep1', b: 'terkep2', make: 'terkep', msg: S.t('Összeilleszted a két térképfelet – most már látod az összes bóját!') }],
       steps: [
@@ -287,11 +290,11 @@
         { id: 't6', obj: 'zsilip', after: 't5', final: true, locked: S.t('A zsilipajtó nem mozdul: amíg a szelep zárva van, a nyomás nem egyenlítődik ki.'),
           msg: S.t('Sziszegés… a zsilip kinyílik!'),
           v: {
-            i: { lock: 'abc', answer: 'TONHAL', data: { kind: 'fact', q: 'hal' },
+            i: { lock: 'abc', answer: LA('TONHAL', 'TUNA'), data: { kind: 'fact', q: 'hal' },
               clue: S.t('A zsilip biztonsági kérdése: <b>»Melyik közülük hal? delfin, bálna, tonhal, fóka«</b> (ékezet nélkül írd be).'),
               hints: [S.t('A halak kopoltyúval lélegeznek, egész életükben a vízben.'), S.t('A delfin, a bálna és a fóka emlős: levegőt vesznek, és a kicsinyeiket szoptatják.'), S.t('Csak egy maradt…')],
               explain: S.t('A tonhal hal (kopoltyúval lélegzik); a delfin, a bálna és a fóka emlős.') },
-            e: { lock: 'abc', answer: 'TINTAHAL', data: { kind: 'fact', q: 'gerinctelen' },
+            e: { lock: 'abc', answer: LA('TINTAHAL', 'CUTTLEFISH'), data: { kind: 'fact', q: 'gerinctelen' },
               clue: S.t('<b>»Melyik NEM gerinces? makréla, cápa, tintahal, fóka«</b> (ékezet nélkül).'),
               hints: [S.t('A gerincesek: halak, kétéltűek, hüllők, madarak, emlősök.'), S.t('A cápa porcos hal, a makréla csontos hal, a fóka emlős.'), S.t('A neve ellenére nem hal…')],
               explain: S.t('A tintahal puhatestű (lábasfejű) – gerinctelen; a makréla és a cápa hal, a fóka emlős.') } } }
@@ -334,10 +337,10 @@
       ],
       items: {
         fogaskerek: { icon: '⚙️', name: S.t('Fogaskerék'), desc: S.t('Egy fényes fogaskerék, a közepén lyuk – tengely nélkül nem forog.') },
-        tengely: { icon: '📏', name: 'Tengely', desc: S.t('Egy rövid acéltengely. Valamit rá lehetne húzni…') },
+        tengely: { icon: '📏', name: S.t('Tengely'), desc: S.t('Egy rövid acéltengely. Valamit rá lehetne húzni…') },
         szerkezet: { icon: '🕰️', name: S.t('Óraszerkezet'), desc: S.t('A fogaskerék a tengelyen: kész óraszerkezet. Egy álló órába pont beleillene.') },
-        kulcs: { icon: '🗝️', name: 'Kis kulcs', desc: S.t('Egy apró kulcs, rajta villám jel ⚡.') },
-        cella: { icon: '🔋', name: 'Energiacella', desc: S.t('Feltöltött energiacella az időgéphez.') },
+        kulcs: { icon: '🗝️', name: S.t('Kis kulcs'), desc: S.t('Egy apró kulcs, rajta villám jel ⚡.') },
+        cella: { icon: '🔋', name: S.t('Energiacella'), desc: S.t('Feltöltött energiacella az időgéphez.') },
         chip: { icon: '💾', name: S.t('Célévszám-chip'), desc: S.t('Memóriachip, a felirata: »ÚTI CÉL«.') }
       },
       combos: [{ a: 'fogaskerek', b: 'tengely', make: 'szerkezet', msg: S.t('Ráhúzod a fogaskereket a tengelyre: kész az óraszerkezet!') }],
@@ -350,14 +353,14 @@
               explain: S.t('honfoglalás (895 körül) → István koronázása (1000/1001) → mohácsi csata (1526) → forradalom (1848): B, D, A, C.') },
             e: { lock: 'abc', alpha: 'ABCDE', answer: 'DBECA', data: { kind: 'history', events: { A: 1867, B: 1241, C: 1703, D: 1222, E: 1458 } },
               clue: S.t('<b>Állítsd időrendbe, a legkorábbitól!</b><br>A – a kiegyezés<br>B – a muhi csata (tatárjárás)<br>C – a Rákóczi-szabadságharc kitörése<br>D – az Aranybulla kiadása<br>E – Mátyás királlyá választása'),
-              hints: [S.t('Árpád-kor → Hunyadiak kora → Habsburg-kor: ebben a sorrendben gondolkodj.'), 'Aranybulla: 1222, muhi csata: 1241.', S.t('Mátyás: 1458, Rákóczi: 1703, kiegyezés: 1867.')],
+              hints: [S.t('Árpád-kor → Hunyadiak kora → Habsburg-kor: ebben a sorrendben gondolkodj.'), S.t('Aranybulla: 1222, muhi csata: 1241.'), S.t('Mátyás: 1458, Rákóczi: 1703, kiegyezés: 1867.')],
               explain: S.t('1222 Aranybulla → 1241 muhi csata → 1458 Mátyás → 1703 Rákóczi → 1867 kiegyezés: D, B, E, C, A.') } } },
         { id: 'i2', obj: 'szerszamlada', give: ['tengely'], msg: S.t('A szerszámláda kinyílik: benne egy tengely.'),
           v: {
             i: { lock: 'num', answer: '28', data: { kind: 'gear', z1: 60, n1: 7, z2: 15 },
               clue: S.t('A láda zárján két fogaskerék rajza: a nagynak <b>60</b> foga van, a kicsinek <b>15</b>. <b>Ha a nagy kerék 7-et fordul, hányat fordul a kicsi?</b> Ez a kód.'),
               hints: [S.t('Amennyi fog elhalad az egyik keréken, ugyanannyi a másikon.'), S.t('A nagy kerék egy fordulata 60 fog = 4 fordulat a kicsin.'), '7 · 4 = ?'],
-              explain: '7 · 60 = 420 fog → 420 : 15 = 28 fordulat.' },
+              explain: S.t('7 · 60 = 420 fog → 420 : 15 = 28 fordulat.') },
             e: { lock: 'num', answer: '20', data: { kind: 'gear3', zA: 48, nA: 5, zB: 16, zC: 12 },
               clue: S.t('Három fogaskerék egy sorban: <b>A (48 fog) → B (16 fog) → C (12 fog)</b>. Az A kerék <b>5-öt</b> fordul. <b>Hányat fordul a C?</b>'),
               hints: [S.t('A középső (B) kerék csak közvetítő: a fogszáma nem számít.'), 'n_A · z_A = n_C · z_C.', '5 · 48 = 240; 240 : 12 = ?'],
@@ -400,7 +403,7 @@
           v: {
             i: { lock: 'num', answer: '2000', data: { kind: 'linear', a: 2, b: -1848, c: 2152 },
               clue: S.t('Bedugod a cellát és a chipet. A kijelző: <b>»Add meg a kalibrációs évet! Év = x, ahol 2x − 1848 = 2152.«</b> (Tódor ebben az évben építette a gépet – innen ugrik vissza a jelenbe.)'),
-              hints: [S.t('Add hozzá mindkét oldalhoz az 1848-at.'), '2x = 4000.', 'Oszd el 2-vel.'],
+              hints: [S.t('Add hozzá mindkét oldalhoz az 1848-at.'), '2x = 4000.', S.t('Oszd el 2-vel.')],
               explain: '2x − 1848 = 2152 → 2x = 4000 → x = 2000.' },
             e: { lock: 'num', answer: '2000', data: { kind: 'binary', bits: '11111010000' },
               clue: S.t('<b>»Kalibrációs év (kettes számrendszerben): 11111010000.«</b> Írd be tízes számrendszerben!'),
@@ -434,17 +437,17 @@
         return s;
       },
       objects: [
-        { id: 'lexikon', name: 'Nyitott lexikon', icon: '📖', info: { i: S.t('<p>A lexikon a <b>periódusos rendszernél</b> van nyitva (rendszám, vegyjel, név):</p>'), e: S.t('<p>Lexikon – periódusos rendszer (részlet):</p>') }, extra: elemTable },
+        { id: 'lexikon', name: S.t('Nyitott lexikon'), icon: '📖', info: { i: S.t('<p>A lexikon a <b>periódusos rendszernél</b> van nyitva (rendszám, vegyjel, név):</p>'), e: S.t('<p>Lexikon – periódusos rendszer (részlet):</p>') }, extra: elemTable },
         { id: 'festmeny', name: S.t('Festmény'), icon: '🖼️' }, { id: 'lada', name: S.t('Kis láda'), icon: '📦' }, { id: 'polc', name: S.t('Könyvespolc'), icon: '📚' },
-        { id: 'fal', name: S.t('Falrészlet'), icon: '🧱' }, { id: 'foldgomb', name: S.t('Földgömb'), icon: '🌍' }, { id: 'ajto', name: 'Sarokpolc', icon: '🚪' }
+        { id: 'fal', name: S.t('Falrészlet'), icon: '🧱' }, { id: 'foldgomb', name: S.t('Földgömb'), icon: '🌍' }, { id: 'ajto', name: S.t('Sarokpolc'), icon: '🚪' }
       ],
       items: {
-        konyvjelzo: { icon: '🔖', name: S.t('Könyvjelző'), desc: { i: S.t('Rajta számok: <b class="sz-mono">11 – 1 – 18 – 4</b>. Alul apró betűkkel: »A = 1, B = 2, …«'), e: 'Rajta: <b class="sz-mono">01011 – 00001 – 10010 – 00100</b>. Alul: »A = 1«' } },
+        konyvjelzo: { icon: '🔖', name: S.t('Könyvjelző'), desc: { i: S.t('Rajta számok: <b class="sz-mono">11 – 1 – 18 – 4</b>. Alul apró betűkkel: »A = 1, B = 2, …«'), e: S.t('Rajta: <b class="sz-mono">01011 – 00001 – 10010 – 00100</b>. Alul: »A = 1«') } },
         lampa: { icon: '🔦', name: S.t('UV-lámpa (elem nélkül)'), desc: S.t('Ultraibolya fényű lámpa. Az elemtartója üres.') },
-        elem: { icon: '🔋', name: 'Elem', desc: 'Egy ceruzaelem. Vajon mibe kellene?' },
+        elem: { icon: '🔋', name: S.t('Elem (ceruzaelem)').replace(/ \(ceruzaelem\)$/, ''), /* az „Elem” kulcs máshol 'Element' */ desc: S.t('Egy ceruzaelem. Vajon mibe kellene?') },
         uvlampa: { icon: '🔦', name: S.t('Működő UV-lámpa'), desc: S.t('Az UV-fényben láthatóvá válnak a láthatatlan tintával írt jelek.') },
         kulcs: { icon: '🗝️', name: S.t('Rézkulcs'), desc: S.t('Régi rézkulcs, a fején egy kis földgömb-minta.') },
-        kar: { icon: '🦯', name: 'Rejtett kar', desc: S.t('Faragott fakar, a végén fogazás. Valamilyen nyílásba illik.') }
+        kar: { icon: '🦯', name: S.t('Rejtett kar'), desc: S.t('Faragott fakar, a végén fogazás. Valamilyen nyílásba illik.') }
       },
       combos: [{ a: 'lampa', b: 'elem', make: 'uvlampa', msg: S.t('Beteszed az elemet: a lámpa lilás fénnyel felvillan!') }],
       steps: [
@@ -461,25 +464,25 @@
         { id: 'k2', obj: 'lada', need: ['konyvjelzo'], give: ['lampa'], locked: S.t('Egy kis faláda négybetűs zárral. A jelszó valahol el van rejtve – talán egy könyvjelzőn?'),
           msg: S.t('A ládában egy UV-lámpa – de nincs benne elem.'),
           v: {
-            i: { lock: 'abc', answer: 'KARD', data: { kind: 'a1z26', nums: [11, 1, 18, 4] },
+            i: { lock: 'abc', answer: LA('KARD', 'SWORD'), data: { kind: 'a1z26', nums: HU ? [11, 1, 18, 4] : [19, 23, 15, 18, 4] },
               clue: S.t('A könyvjelző számai: <b class="sz-mono">11 – 1 – 18 – 4</b>. Minden szám az angol ábécé egy betűje (A = 1, B = 2, …).'),
-              hints: [S.t('Számold végig az ábécét: A = 1, B = 2, C = 3…'), '11 = K, 1 = A.', '18 = R, 4 = D.'],
-              explain: '11 → K, 1 → A, 18 → R, 4 → D: KARD.' },
-            e: { lock: 'abc', answer: 'KARD', data: { kind: 'a1z26-bin', bins: ['01011', '00001', '10010', '00100'] },
+              hints: [S.t('Számold végig az ábécét: A = 1, B = 2, C = 3…'), LA('11 = K, 1 = A.', '19 = S, 23 = W.'), LA('18 = R, 4 = D.', '15 = O, 18 = R, 4 = D.')],
+              explain: LA('11 → K, 1 → A, 18 → R, 4 → D: KARD.', '19 → S, 23 → W, 15 → O, 18 → R, 4 → D: SWORD.') },
+            e: { lock: 'abc', answer: LA('KARD', 'SWORD'), data: { kind: 'a1z26-bin', bins: HU ? ['01011', '00001', '10010', '00100'] : ['10011', '10111', '01111', '10010', '00100'] },
               clue: S.t('A könyvjelzőn: <b class="sz-mono">01011 – 00001 – 10010 – 00100</b> (kettes számrendszer, A = 1).'),
-              hints: [S.t('Először váltsd át a bináris számokat tízes számrendszerbe.'), '01011 = 11, 00001 = 1, 10010 = 18, 00100 = 4.', 'Most A = 1, B = 2…: 11 = K.'],
-              explain: '01011₂ = 11 → K, 1 → A, 10010₂ = 18 → R, 00100₂ = 4 → D: KARD.' } } },
+              hints: [S.t('Először váltsd át a bináris számokat tízes számrendszerbe.'), LA('01011 = 11, 00001 = 1, 10010 = 18, 00100 = 4.', '10011 = 19, 10111 = 23, 01111 = 15, 10010 = 18, 00100 = 4.'), LA('Most A = 1, B = 2…: 11 = K.', 'Now A = 1, B = 2…: 19 = S.')],
+              explain: LA('01011₂ = 11 → K, 1 → A, 10010₂ = 18 → R, 00100₂ = 4 → D: KARD.', '10011₂ = 19 → S, 10111₂ = 23 → W, 01111₂ = 15 → O, 10010₂ = 18 → R, 00100₂ = 4 → D: SWORD.') } } },
         { id: 'k3', obj: 'polc', after: 'k1', give: ['elem'], locked: S.t('Rengeteg könyv… de amíg nincs semmi nyomod, hiába keresgélsz. Talán a festmény elárul valamit.'),
           msg: S.t('A polc egyik könyve mögött rejtett fiók: benne egy elem.'),
           v: {
             i: { lock: 'num', answer: '60', data: { kind: 'percent', base: 240, p: 25 },
               clue: S.t('Egy könyv lapjai közül cetli esik ki: <b>»A könyvtárban 240 könyv van, ezek 25%-a mesekönyv. A rejtett fiók kódja: a mesekönyvek száma.«</b>'),
-              hints: [S.t('25% = egynegyed rész.'), 'Oszd el a 240-et 4-gyel.', '240 : 4 = ?'],
+              hints: [S.t('25% = egynegyed rész.'), S.t('Oszd el a 240-et 4-gyel.'), '240 : 4 = ?'],
               explain: '240 · 0,25 = 60.' },
             e: { lock: 'num', answer: '5000', data: { kind: 'percent-rev', up: 20, down: 20, final: 4800 },
               clue: S.t('Cetli egy könyvben: <b>»Egy ritka kötet árát 20%-kal emelték, majd 20%-kal csökkentették; így most 4800 Ft. A kód: az eredeti ár forintban.«</b>'),
               hints: [S.t('Az emelés ×1,2; a csökkentés ×0,8 – a kettő nem oltja ki egymást!'), 'x · 1,2 · 0,8 = 0,96x = 4800.', 'x = 4800 : 0,96'],
-              explain: '0,96x = 4800 → x = 5000 Ft.' } } },
+              explain: S.t('0,96x = 4800 → x = 5000 Ft.') } } },
         { id: 'k4', obj: 'fal', need: ['uvlampa'], give: ['kulcs'], locked: S.t('A fal itt gyanúsan üres. Talán láthatatlan tintával írtak rá valamit? Kellene egy működő UV-lámpa.'),
           msg: S.t('Az egyik tégla kiugrik a falból: mögötte egy régi rézkulcs.'),
           v: {
@@ -496,7 +499,7 @@
           v: {
             i: { lock: 'num', answer: '11', data: { kind: 'linear2', eq: [5, -7, 3, 15] },
               clue: S.t('Elfordítod a kulcsot, és a földgömbön felirat jelenik meg: <b>»5x − 7 = 3x + 15. A kód: x.«</b>'),
-              hints: [S.t('Gyűjtsd az x-eket az egyik oldalra: vonj ki 3x-et.'), S.t('2x − 7 = 15, tehát 2x = 22.'), 'Oszd el 2-vel.'],
+              hints: [S.t('Gyűjtsd az x-eket az egyik oldalra: vonj ki 3x-et.'), S.t('2x − 7 = 15, tehát 2x = 22.'), S.t('Oszd el 2-vel.')],
               explain: '5x − 7 = 3x + 15 → 2x = 22 → x = 11.' },
             e: { lock: 'num', answer: '37', data: { kind: 'quad', a: 1, b: -10, c: 21 },
               clue: S.t('<b>»x² − 10x + 21 = 0. A kód: a két megoldás, növekvő sorrendben.«</b>'),
@@ -505,13 +508,13 @@
         { id: 'k6', obj: 'ajto', need: ['kar'], final: true, locked: S.t('A sarokpolc mögül huzat jön… de nem mozdul. Az oldalán egy fogazott nyílás – valami kar kellene bele.'),
           msg: S.t('A könyvespolc halkan elfordul – mögötte a kijárat!'),
           v: {
-            i: { lock: 'abc', answer: 'KIJARAT', data: { kind: 'caesar', enc: 'LJKBSBU', shift: 1 },
+            i: { lock: 'abc', answer: LA('KIJARAT', 'EXIT'), data: { kind: 'caesar', enc: LA('LJKBSBU', 'FYJU'), shift: 1 },
               clue: S.t('Beilleszted a kart a nyílásba. A polcon betűzár és egy cetli: <b class="sz-mono">LJKBSBU</b> – <b>»minden betű 1-gyel el van tolva előre az ábécében.«</b>'),
-              hints: [S.t('Minden betűt 1-gyel vissza kell tolni: B → A, C → B…'), 'L → K, J → I, K → J.', 'B → A, S → R, B → A, U → T.'],
+              hints: [S.t('Minden betűt 1-gyel vissza kell tolni: B → A, C → B…'), LA('L → K, J → I, K → J.', 'F → E, Y → X.'), LA('B → A, S → R, B → A, U → T.', 'J → I, U → T.')],
               explain: S.t('Minden betűt 1-gyel visszatolva: LJKBSBU → KIJARAT.') },
-            e: { lock: 'abc', answer: 'KIJARAT', data: { kind: 'vigenere', enc: 'UIADBAK', key: 'KARD' },
+            e: { lock: 'abc', answer: LA('KIJARAT', 'EXIT'), data: { kind: 'vigenere', enc: LA('UIADBAK', 'WTWK'), key: LA('KARD', 'SWORD') },
               clue: S.t('Beilleszted a kart. Cetli: <b class="sz-mono">UIADBAK</b> – <b>»Vigenère-rejtjel. A kulcsszó: az a szó, amely a kis ládát nyitotta.«</b>'),
-              hints: [S.t('Vigenère: a kulcsszó betűi (A = 0, B = 1, …) mondják meg, mennyivel kell visszatolni az egyes betűket. A kulcs ismétlődik: KARDKAR.'), 'U − K(10) = K; I − A(0) = I; A − R(17) = J (mod 26).', 'D − D = A, B − K = R, A − A = A, K − R = T.'],
+              hints: [S.t('Vigenère: a kulcsszó betűi (A = 0, B = 1, …) mondják meg, mennyivel kell visszatolni az egyes betűket. A kulcs ismétlődik: KARDKAR.'), LA('U − K(10) = K; I − A(0) = I; A − R(17) = J (mod 26).', 'W − S(18) = E; T − W(22) = X (mod 26).'), LA('D − D = A, B − K = R, A − A = A, K − R = T.', 'W − O(14) = I, K − R(17) = T (mod 26).')],
               explain: S.t('Kulcs KARDKAR, visszatolás mod 26: U−K=K, I−A=I, A−R=J, D−D=A, B−K=R, A−A=A, K−R=T → KIJARAT.') } } }
       ] }
   ];
@@ -559,8 +562,8 @@
       '<div class="sz-hub">' + ROOMS.map(function (r) {
         var b = getBest(r, level), run = runs[r.id + '|' + level];
         return '<a class="card sz-room" href="#/szabadulo/' + r.id + '"><div class="sz-thumb"><svg viewBox="0 0 800 480" aria-hidden="true">' + r.scene() + '</svg></div>' +
-          '<div class="sz-rbody"><b>' + r.icon + ' ' + r.title + '</b><small class="muted">' + r.teaser + '</small><small class="sz-tags">' + r.tags + ' · ' + r.steps.length + ' lakat</small>' +
-          '<span class="sz-best">' + (b ? '🏆 Legjobb: <b>' + fmt(b.t) + '</b> · ' + '★★★'.slice(0, b.stars) + '<span class="sz-dim">' + '★★★'.slice(b.stars) + '</span>' : (run && run.started && !run.done ? '⏸ Folyamatban…' : S.t('Még nem jutottál ki'))) + '</span></div></a>';
+          '<div class="sz-rbody"><b>' + r.icon + ' ' + r.title + '</b><small class="muted">' + r.teaser + '</small><small class="sz-tags">' + r.tags + ' · ' + r.steps.length + S.t(' lakat</small>') +
+          '<span class="sz-best">' + (b ? S.t('🏆 Legjobb: <b>') + fmt(b.t) + '</b> · ' + '★★★'.slice(0, b.stars) + '<span class="sz-dim">' + '★★★'.slice(b.stars) + '</span>' : (run && run.started && !run.done ? S.t('⏸ Folyamatban…') : S.t('Még nem jutottál ki'))) + '</span></div></a>';
       }).join('') + '</div>' +
       S.t('<div class="card pad sz-how"><h2>Hogyan játssz?</h2><ul><li>Kattints (koppints) a szoba tárgyaira – a rejtvény a jobb oldalon / alatta jelenik meg.</li><li>A <b>számzár</b> és a <b>betűzár</b> kerekeit a ▲ ▼ gombokkal forgathatod, vagy be is gépelheted a kódot.</li>') +
       S.t('<li>A megtalált tárgyak a <b>hátizsákba</b> kerülnek. Néhányat <b>össze kell kombinálnod</b>: válaszd ki az egyiket, majd a „Kombinálás” gombot.</li><li>Elakadtál? Kérj <b>tippet</b> – rejtvényenként 3 szint, egyre többet elárulnak (de csillagba kerülnek).</li>') +
@@ -631,13 +634,13 @@
       if (!st) { h += L(o.info) + (o.extra ? o.extra() : ''); p.innerHTML = h; return; }
       var v = V(st, run.level);
       if (run.solved[st.id]) {
-        h += '<p class="sz-ok">✔ Kinyitva! ' + st.msg + S.t('</p><p><b>Megoldás:</b> <span class="sz-mono">') + v.answer + '</span></p><p class="muted">' + v.explain + '</p>';
+        h += S.t('<p class="sz-ok">✔ Kinyitva! ') + st.msg + S.t('</p><p><b>Megoldás:</b> <span class="sz-mono">') + v.answer + '</span></p><p class="muted">' + v.explain + '</p>';
       } else if (!available(room, run, st)) {
         h += '<p>' + st.locked + S.t('</p><p class="muted sz-lockedtag">🔒 Ezt még nem tudod kinyitni.</p>');
       } else {
         var used = run.hints[st.id] || 0;
         h += '<div class="sz-clue">' + v.clue + '</div>' + (st.extra ? st.extra() : '') + lockHtml(st, v) +
-          '<div class="sz-hints">' + v.hints.slice(0, used).map(function (t, k) { return '<div class="sz-hint"><b>💡 ' + (k + 1) + '. tipp:</b> ' + t + '</div>'; }).join('') +
+          '<div class="sz-hints">' + v.hints.slice(0, used).map(function (t, k) { return '<div class="sz-hint"><b>💡 ' + (k + 1) + S.t('. tipp:</b> ') + t + '</div>'; }).join('') +
           (used < 3 ? S.t('<button type="button" class="btn sm sz-hintbtn">💡 Tipp kérése (') + (used + 1) + '/3)</button>' : '') + '</div>';
       }
       p.innerHTML = h;

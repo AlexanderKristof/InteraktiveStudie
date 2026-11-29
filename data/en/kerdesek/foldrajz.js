@@ -1,0 +1,55 @@
+/* 🌍 English translations of the question bank: data/kerdesek/foldrajz.js
+ * Generated keys: STUDIE.qHash(Hungarian question) – see js/i18n.js (addQTr). Option order = Hungarian order (the answer index comes from there).
+ * If the Hungarian question changes, the entry becomes an orphan: node tools/kerdes-forditas.js */
+STUDIE.addQTr('en', "foldrajz", { title: "Geography", topics: {
+  "terkep": { title: "Map skills and time zones", q: {
+    "q9i393k": { q: "On a map with a scale of 1 : 25,000, how many metres does 1 cm represent?", o: ["25 m", "250 m", "2500 m", "25 km"], e: "25,000 cm = 250 m. (Drop two zeros to get metres.)" },
+    "q1e9lf7y": { q: "A real distance is 10 km. How many cm is that on a 1 : 200,000 map?", o: ["2 cm", "20 cm", "5 cm", "0.5 cm"], e: "10 km = 1,000,000 cm, and 1,000,000 / 200,000 = 5 cm." },
+    "qlkmevn": { q: "What is the latitude of the North Pole?", o: ["90° N", "0° N", "180° N", "66.5° N"], e: "Latitude increases from 0° at the equator to 90° at the poles. 66.5° is the Arctic Circle." },
+    "q125wf2k": { q: "Where does the prime meridian (0°) pass through?", o: ["Budapest, Hungary", "Paris, France", "New York, USA", "Greenwich, London"], e: "Since an international agreement in 1884, the meridian through the Greenwich observatory has been 0°." },
+    "q1032clj": { q: "It is 15:00 in Budapest (UTC+1). What time is it in London (UTC+0) at the same moment?", o: ["16:00", "15:00", "14:00", "13:00"], e: "London is one time zone further west, so the clocks there are one hour behind." },
+    "qia1ahv": { q: "The longitudes of two cities differ by 30°. What is the difference between their local times?", o: ["2 hours", "30 hours", "3 hours", "1 hour"], e: "15° = 1 hour, so 30° / 15° = 2 hours." },
+    "q1yfqbri": { q: "What do contour lines show on a map?", o: ["National borders", "Points at the same height above sea level", "Roads", "Points with the same temperature"], e: "Where the contour lines are close together, the slope is steep." },
+    "q1kuc7o6": { q: "What colour does a relief map use for lowlands?", o: ["Brown", "Blue", "White", "Green"], e: "Green shows low plains, shades of yellow and brown show hills and mountains, and blue shows water." },
+    "qx6zxr3": { q: "What happens if you cross the International Date Line from west to east?", o: ["You go back one day in the calendar", "You go forward one day", "You set your watch back one hour", "Nothing"], e: "Travelling east, you have to put your clock forward in each time zone; going back one day at the date line balances this out." }
+  } },
+  "fold-szerkezete": { title: "The structure of the Earth and plate tectonics", q: {
+    "qcr3w7y": { q: "Roughly what is the radius of the Earth?", o: ["637 km", "6370 km", "63,700 km", "12,000,000 km"], e: "The Earth’s radius is about 6370 km, and its diameter is twice that, about 12,740 km." },
+    "q1gjixnp": { q: "Where is the Earth’s crust thinnest?", o: ["Under high mountain ranges", "In the interior of the continents", "Under the oceans", "At the poles"], e: "Oceanic crust is only 5–10 km thick, while continental crust is 30–40 km thick on average." },
+    "qgco84x": { q: "What creates the Earth’s magnetic field?", o: ["Currents in the liquid outer core", "Iron ores in the crust", "The Moon’s pull", "The atmosphere"], e: "The movement of molten iron and nickel in the outer core works like a giant “dynamo”." },
+    "q9jtmiv": { q: "What kind of plate boundary does Iceland lie on?", o: ["Transform (sliding)", "Convergent (colliding)", "Subduction", "Divergent (spreading)"], e: "Iceland lies on the ridge running down the middle of the Atlantic, where the Eurasian and North American plates are moving apart." },
+    "q1bqsl6q": { q: "Roughly how fast do tectonic plates move?", o: ["A few cm a year", "A few metres a day", "A few km a year", "They do not move at all"], e: "A few centimetres a year, roughly the speed at which fingernails grow. Over millions of years this adds up to thousands of kilometres." },
+    "q11scpau": { q: "What is lava?", o: ["Rock that has solidified", "Magma that reaches the surface", "Fine volcanic ash", "Hot steam from a vent"], e: "Molten rock is called magma underground and lava once it reaches the surface." },
+    "qpkhojy": { q: "Which is a metamorphic rock?", o: ["Basalt", "Limestone", "Marble", "Sandstone"], e: "Marble formed from limestone under high pressure and temperature. Basalt is igneous; limestone and sandstone are sedimentary." },
+    "q1ftqayt": { q: "Roughly how old is the Earth?", o: ["4.6 billion years", "4.6 million years", "6000 years", "13.8 billion years"], e: "The Earth is about 4.6 billion years old. 13.8 billion years is the estimated age of the universe." },
+    "q1xpe8ts": { q: "Where do volcanoes and earthquakes occur most often?", o: ["In the middle of the continents", "Along the boundaries of tectonic plates", "In the polar regions", "Evenly everywhere"], e: "Along plate boundaries the stress, and the chance of magma breaking through, are greatest (e.g. the Ring of Fire)." }
+  } },
+  "legkor": { title: "Atmosphere, weather and climate", q: {
+    "q8dnlju": { q: "In which layer is the ozone layer found?", o: ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], e: "The ozone layer is in the stratosphere and absorbs most of the harmful UV radiation." },
+    "q1ubn71o": { q: "It is 18 °C at the foot of a mountain. Roughly what is the temperature 2000 m higher up?", o: ["30 °C", "16 °C", "6 °C", "−2 °C"], e: "In the troposphere the air cools by about 6 °C per kilometre: 18 − 2 · 6 = 6 °C." },
+    "q1hs2ebw": { q: "What weather is usually associated with high air pressure?", o: ["Clear, dry weather", "Thunderstorms", "Prolonged rain", "Blizzards"], e: "Under high pressure the air sinks and warms up, so the clouds break up." },
+    "q1pyvmtm": { q: "Which way does the wind blow?", o: ["Always from north to south", "From low pressure towards high pressure", "Only from the sea towards the land", "From high pressure towards low pressure"], e: "Air flows from where the pressure is higher to where it is lower; this is the wind." },
+    "qrbsxb7": { q: "Which climate does the taiga belong to?", o: ["Cold temperate", "Equatorial", "Mediterranean", "Desert"], e: "The vast conifer forests of the taiga stretch across the cold temperate zone (Siberia, Canada)." },
+    "qhvmrwl": { q: "What is a monsoon?", o: ["A desert sandstorm", "A seasonal wind that brings a rainy season", "The constant calm along the equator", "A cold wind from the polar regions"], e: "In South and East Asia, the summer monsoon blowing in from the sea brings the heavy rains." },
+    "q1j857": { q: "Data from how many years are usually used to describe the climate of a place?", o: ["1 year", "5 years", "30 years", "1000 years"], e: "Meteorologists describe climate using averages over at least 30 years." },
+    "q1s9f343": { q: "What would the Earth’s average temperature be without the natural greenhouse effect?", o: ["About +15 °C", "About +30 °C", "About 0 °C", "About −18 °C"], e: "Without the natural greenhouse effect the average would be a freezing −18 °C or so; with it, it is about +15 °C." },
+    "q2zmaip": { q: "What is typical of the equatorial climate?", o: ["Hot and wet all year round", "Cold winters and hot summers", "It almost never rains", "It is permanently covered in ice"], e: "Along the equator the Sun is high in the sky all year and there are thunderstorms almost every day: this is where rainforests grow." }
+  } },
+  "vizburok": { title: "The hydrosphere: oceans, rivers and lakes", q: {
+    "qx53mii": { q: "Roughly what percentage of the Earth’s surface is covered by water?", o: ["29%", "50%", "71%", "97%"], e: "About 71% of the surface is water. (97% is the share of salt water within all the water.)" },
+    "q18y3j1": { q: "Which is the largest ocean?", o: ["The Atlantic Ocean", "The Pacific Ocean", "The Indian Ocean", "The Arctic Ocean"], e: "The Pacific Ocean is larger than all the land masses put together." },
+    "qbkr1ik": { q: "Where does the Danube rise?", o: ["In the Black Forest (Germany)", "In the Alps (Switzerland)", "In the Carpathians", "In Lake Balaton"], e: "The Danube rises in Germany’s Black Forest and flows into the Black Sea." },
+    "qcja6y8": { q: "What is a delta?", o: ["A small lake high in the mountains", "A deep, narrow gorge", "The source of a river", "A branching river mouth built of sediment"], e: "A slow-flowing river drops its sediment at its mouth and, splitting into branches, builds new land." },
+    "q1s66ouo": { q: "What makes the climate of Western Europe milder?", o: ["The warm wind from the Sahara", "The Gulf Stream and its continuation", "The Mediterranean Sea", "The Alps"], e: "A warm ocean current from the Gulf of Mexico warms the coasts of Western Europe." }
+  } },
+  "nepesseg-gazdasag": { title: "Population, cities, economy and sustainability", q: {
+    "q1t3m4j": { q: "Roughly how many people live on Earth today?", o: ["About 800 million", "About 2 billion", "More than 8 billion", "About 80 billion"], e: "The world’s population passed 8 billion in 2022." },
+    "q1isuub5": { q: "300,000 people live in a county of 2000 km². What is the population density?", o: ["150 people/km²", "600 people/km²", "15 people/km²", "1500 people/km²"], e: "300,000 / 2000 = 150 people per km²." },
+    "q10u554n": { q: "Which activity belongs to the primary sector?", o: ["Banking", "Car manufacturing", "Teaching", "Forestry"], e: "The primary sector takes goods directly from nature: farming, forestry, fishing, mining." },
+    "q1yknkkm": { q: "What does GDP measure?", o: ["The number of people living in the country", "The total value of goods and services produced in a year", "The area of the country", "The weight of goods exported"], e: "GDP (gross domestic product) is the most widely used measure of economic output." },
+    "q6oshg0": { q: "What does sustainable development mean?", o: ["Meeting today’s needs without harming those of future generations", "The fastest possible economic growth", "Stopping development completely", "Only protecting forests"], e: "The point is not to use up the resources our grandchildren will need." },
+    "q12tphdf": { q: "What is the correct order for dealing with waste?", o: ["Recycle → reduce → reuse", "Incinerate → landfill → collect", "Reduce → reuse → recycle", "Landfill → recycle → reduce"], e: "The best waste is the waste that is never created. Only then come reuse and, after that, recycling." },
+    "q13mmrwv": { q: "Why is the population of many European countries, such as Hungary, ageing?", o: ["Few children are born and life expectancy is rising", "Many young people are moving in", "A great many children are born", "Life expectancy is falling"], e: "Because of the low birth rate and longer lives, the proportion of older people is growing." },
+    "qw0i8t7": { q: "65% of a country’s 4 million workers are employed in services. How many people is that?", o: ["650,000", "2,600,000", "1,400,000", "3,500,000"], e: "4,000,000 · 0.65 = 2,600,000 people." }
+  } }
+} });
