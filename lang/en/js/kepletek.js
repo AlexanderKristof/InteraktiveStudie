@@ -87,5 +87,6 @@ STUDIE.addLang('en', {
 "év": "year",
 "\" data-c=\"\">Mind": "\" data-c=\"\">All",
 "Hgmm": "mmHg",
-"Ft/kWh": "HUF/kWh"
+"Ft/kWh": "HUF/kWh",
+"Ha ": "If "
 });

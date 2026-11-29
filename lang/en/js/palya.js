@@ -117,5 +117,7 @@ STUDIE.addLang('en', {
 "Egyetemi kurzus": "University course",
 "🛠️ Szakma": "🛠️ Vocational",
 "🎓 Diploma": "🎓 Degree",
-"🕘 Egy napja": "🕘 A day in the job"
+"🕘 Egy napja": "🕘 A day in the job",
+"Realista": "Realistic",
+"Is-is": "Somewhat"
 });

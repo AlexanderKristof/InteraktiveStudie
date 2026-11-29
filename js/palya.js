@@ -13,7 +13,7 @@
 
   /* A hat érdeklődési típus. */
   var DIMS = [
-    { k: 'R', name: 'Realista', ico: '🔧', color: '#ea580c', short: S.t('gyakorlatias, kézzelfogható munka'),
+    { k: 'R', name: S.t('Realista'), ico: '🔧', color: '#ea580c', short: S.t('gyakorlatias, kézzelfogható munka'),
       txt: S.t('Szeretsz kézzel, szerszámokkal, gépekkel dolgozni, és látni a munkád kézzelfogható eredményét. Gyakran a szabadban vagy műhelyben érzed jól magad.') },
     { k: 'I', name: S.t('Vizsgálódó'), ico: '🔬', color: '#2563eb', short: S.t('kíváncsi, elemző, kutató'),
       txt: S.t('Érdekel, mi miért történik. Szívesen gondolkodsz, kísérletezel, elemzel adatokat, és elmélyülsz egy nehéz problémában.') },
@@ -57,7 +57,7 @@
     ['C', S.t('Szeretem előre megtervezni a napomat és a feladataimat.')]
   ];
   S.PALYA_KERDESEK = Q;
-  var SCALE = [[1, S.t('Egyáltalán nem jellemző rám')], [2, S.t('Inkább nem jellemző')], [3, 'Is-is'], [4, S.t('Inkább jellemző')], [5, S.t('Nagyon jellemző rám')]];
+  var SCALE = [[1, S.t('Egyáltalán nem jellemző rám')], [2, S.t('Inkább nem jellemző')], [3, S.t('Is-is')], [4, S.t('Inkább jellemző')], [5, S.t('Nagyon jellemző rám')]];
   var SZINT = { szakma: S.t('🛠️ Szakképzés, technikum'), diploma: S.t('🎓 Felsőfokú végzettség'), vegyes: S.t('🛠️🎓 Szakma vagy diploma') };
 
   /* ---------- állapot ---------- */

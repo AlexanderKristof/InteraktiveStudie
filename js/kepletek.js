@@ -209,7 +209,7 @@
     if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
     var neg = s.charAt(0) === '-'; if (neg) s = s.slice(1);
     var parts = s.split('.');
-    return (neg ? '−' : '') + group(parts[0]) + (parts[1] ? ',' + parts[1] : '');
+    return (neg ? '−' : '') + group(parts[0]) + (parts[1] ? S.decSep + parts[1] : '');
   }
   K.fmtNum = fmtNum;
   /* Beírt szám értelmezése: tizedesvessző, szóköz, 1,5·10^-3, sőt egyszerű kifejezés (2*pi, 1/3, sqrt(2)) is. */
@@ -524,14 +524,14 @@
   function varTable(F) {
     return S.t('<table class="kp-vars"><thead><tr><th>Jel</th><th>Jelentés</th><th>Mértékegység</th></tr></thead><tbody>') + F.vars.map(function (v) {
       var units = dimUnits(v.dim).map(function (u) { return u[0]; }).filter(Boolean);
-      return '<tr><td><var>' + v.s + '</var></td><td>' + esc(v.name) + (v.c ? S.t(' <small class="muted">(állandó: ') + fmtNum(v.ex, 6) + unitLabel(v.unit) + ')</small>' : '') + '</td><td>' + (units.length ? esc(units[0]) + (units.length > 1 ? ' <small class="muted">(' + esc(units.slice(1, 5).join(', ')) + ')</small>' : '') : S.t('mértékegység nélküli')) + '</td></tr>';
+      return '<tr><td><var>' + v.s + '</var></td><td>' + esc(v.name) + (v.c ? S.t(' <small class="muted">(állandó: ') + fmtNum(v.ex, 6) + unitLabel(v.unit) + ')</small>' : '') + '</td><td>' + (units.length ? esc(units[0]) + (units.length > 1 ? ' <small class="muted">(' + esc(units.slice(1, 5).map(function (u) { return u.replace(/^\((.*)\)$/, '$1'); }).join(', ')) + ')</small>' : '') : S.t('mértékegység nélküli')) + '</td></tr>';
     }).join('') + '</tbody></table>';
   }
   function exampleText(F) {
     if (F.list) return F.p ? S.inline(F.p) : '';
     var v = K.exampleSI(F), y = F.byK[F.y];
     var given = F.vars.filter(function (x) { return x.k !== F.y && !x.c; }).map(function (x) { return '<var>' + x.s + '</var> = ' + fmtNum(x.ex, 6) + unitLabel(x.unit); });
-    return (F.p ? S.inline(F.p) + ' ' : '') + 'Ha ' + given.join(', ') + S.t(', akkor <b><var>') + y.s + '</var> ≈ ' + fmtNum(K.fromSI(v[F.y], y.dim, y.unit)) + unitLabel(y.unit) + '</b>.';
+    return (F.p ? S.inline(F.p) + ' ' : '') + S.t('Ha ') + given.join(', ') + S.t(', akkor <b><var>') + y.s + '</var> ≈ ' + fmtNum(K.fromSI(v[F.y], y.dim, y.unit)) + unitLabel(y.unit) + '</b>.';
   }
   function rearranged(F) {
     var keys = Object.keys(F.invA || {});

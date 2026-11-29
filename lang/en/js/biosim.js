@@ -390,5 +390,6 @@ STUDIE.addLang('en', {
 "nincs (R0 ≤ 1)": "none (R0 ≤ 1)",
 "🏜️ Homok": "🏜️ Sand",
 "Elveszett (A = 0%)": "Lost (A = 0%)",
-"📚 A tananyag:": "📚 The course material:"
+"📚 A tananyag:": "📚 The course material:",
+"Ha ": "If "
 });

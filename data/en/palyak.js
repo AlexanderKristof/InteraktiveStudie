@@ -1,11 +1,35 @@
-/* English career guidance (data/palyak.js, js/palya.js): career names, one-line descriptions and fields.
- * The full career descriptions are not yet translated (they are Hungarian-specific in part: school types, training).
- * Applied only when English is selected (js/i18n.js: STUDIE.addTr(lang, 'patch', …)). */
+/* English career guidance (data/palyak.js, js/palya.js): names, one-line descriptions, fields, school subjects and the full
+ * career descriptions (what they do, a typical day, qualities, how to get there, pay and outlook).
+ * The training routes describe the Hungarian education system (vocational school, technikum, érettségi …) and are marked
+ * “In Hungary”. Applied only when English is selected (js/i18n.js: STUDIE.addTr(lang, 'patch', …)); it overwrites by id,
+ * so running it again changes nothing. */
 STUDIE.addTr('en', 'patch', 'palyak', function (S) {
   var FIELDS = {
     'Műszaki szakma': 'Technical trade', 'Vendéglátás': 'Hospitality', 'Építőipar': 'Construction', 'Informatika': 'IT', 'Mérnöki pálya': 'Engineering', 'Egészségügy': 'Healthcare',
     'Tudomány': 'Science', 'Oktatás': 'Education', 'Sport': 'Sport', 'Közszolgálat': 'Public service', 'Gazdaság': 'Business and finance', 'Jog': 'Law', 'Média': 'Media',
     'Művészet': 'Arts', 'Nyelvek': 'Languages', 'Közlekedés': 'Transport', 'Agrár': 'Agriculture'
+  };
+  /* school subjects (Hungarian curriculum names) */
+  var SUBJ = {
+    'fizika (elektromosság)': 'physics (electricity)', 'matematika': 'mathematics', 'műszaki rajz': 'technical drawing', 'informatika': 'IT / computing', 'fizika': 'physics',
+    'műszaki ismeretek': 'technology', 'angol (szervizanyagokhoz)': 'English (for service manuals)', 'kémia (akkumulátorok)': 'chemistry (batteries)', 'angol': 'English',
+    'fizika (mechanika)': 'physics (mechanics)', 'angol (nemzetközi csapatok)': 'English (international teams)', 'fizika (elektromosság, fény)': 'physics (electricity, light)',
+    'földrajz (napsugárzás)': 'geography (solar radiation)', 'fizika (hőtan)': 'physics (heat)', 'kémia': 'chemistry', 'fizika (nyomás, hőtan)': 'physics (pressure, heat)',
+    'kémia (égés)': 'chemistry (combustion)', 'matematika (geometria)': 'mathematics (geometry)', 'vizuális kultúra': 'art and design', 'kémia (fémek)': 'chemistry (metals)',
+    'kémia és biológia (élelmiszer)': 'chemistry and biology (food)', 'matematika (kalkuláció)': 'mathematics (costing)', 'idegen nyelvek': 'foreign languages',
+    'vizuális kultúra (tálalás)': 'art and design (presentation)', 'matematika (geometria, mennyiségszámítás)': 'mathematics (geometry, quantity calculations)',
+    'kémia (kötőanyagok)': 'chemistry (binders)', 'angol (szinte minden leírás angolul van)': 'English (almost all documentation is in English)', 'gazdasági ismeretek': 'economics and business',
+    'állampolgári ismeretek (jog)': 'citizenship (law)', 'rajz és vizuális kultúra': 'drawing and art', 'történelem (építészettörténet)': 'history (history of architecture)',
+    'biológia': 'biology', 'latin és angol': 'Latin and English', 'matematika (adagszámítás)': 'mathematics (dosage calculation)', 'idegen nyelv': 'a foreign language',
+    'pszichológia jellegű ismeretek': 'psychology-related knowledge', 'földrajz': 'geography', 'a választott két tantárgy': 'the two subjects you choose to teach',
+    'magyar (kommunikáció)': 'Hungarian language (communication)', 'magyar (mese, beszéd)': 'Hungarian language (stories, speech)', 'ének-zene': 'music', 'testnevelés': 'PE',
+    'biológia (fejlődés)': 'biology (development)', 'biológia (élettan)': 'biology (physiology)', 'kémia (táplálkozás)': 'chemistry (nutrition)', 'matematika (statisztika)': 'mathematics (statistics)',
+    'magyar': 'Hungarian language and literature', 'történelem és társadalomismeret': 'history and social studies', 'társadalomismeret és állampolgári ismeretek': 'social studies and citizenship',
+    'informatika (táblázatkezelés)': 'IT (spreadsheets)', 'magyar (szövegértés, jog)': 'Hungarian language (reading comprehension, law)', 'földrajz (világgazdaság)': 'geography (world economy)',
+    'történelem': 'history', 'állampolgári ismeretek': 'citizenship', 'latin': 'Latin', 'állampolgári ismeretek (médiatudatosság)': 'citizenship (media literacy)',
+    'vizuális kultúra (rajz)': 'art and design (drawing)', 'művészettörténet': 'art history', 'matematika (ritmus, akusztika)': 'mathematics (rhythm, acoustics)', 'fizika (hang)': 'physics (sound)',
+    'történelem és kultúra': 'history and culture', 'a választott szakterület tárgyai': 'subjects of your chosen specialist field', 'földrajz (meteorológia, navigáció)': 'geography (meteorology, navigation)',
+    'biológia (elsősegély)': 'biology (first aid)', 'gazdasági és pénzügyi ismeretek': 'economics and financial literacy'
   };
   var P = {
     villanyszerelo: ['Electrician', 'Brings power into homes: runs cables, connects things up, finds faults – safely.'],
@@ -55,10 +79,339 @@ STUDIE.addTr('en', 'patch', 'palyak', function (S) {
     logisztikus: ['Logistics specialist', 'Organises for products to arrive at the right place, on time and cheaply.'],
     vallalkozo: ['Entrepreneur', 'Builds their own company from their own idea – and takes the risk.']
   };
+  /* full descriptions: [what they do, a typical day, [qualities], [how to get there], pay, outlook] */
+  var D = {
+    villanyszerelo: [
+      'Installs and repairs the electrical wiring in homes, offices and factories: lays cables, connects sockets, switches, lights and the consumer unit (distribution board), and fits protective devices (miniature circuit breakers, RCDs). Finds the fault when something “trips”, and carries out test measurements. More and more often works with smart homes, solar panels and charging points too.',
+      'In the morning they pick up the day’s jobs and load materials into the van. Before lunch they cut channels in a wall and pull in cables in a flat being renovated; in the afternoon they work out at a customer’s home why the RCD keeps tripping. At the end of the day they take measurements, write up the work and explain to the customer what was repaired.',
+      ['**Safety awareness** – electricity does not forgive', 'Good hands and good spatial awareness', 'Logical fault-finding', 'Precision, patience', 'Good communication with customers'],
+      ['In Hungary: after year 8, a **vocational school** (electrician, 3 years) or a **technikum** (electrical specialism, 5 years, including the school-leaving exam, the érettségi)', 'Practice at a company, learning from a master – in dual training already during school', 'Later, follow-on courses: e.g. inspector of electrical protection and standards compliance, solar PV system installer, electrical design', 'Further study is also possible: a BSc in electrical engineering'],
+      'A well-paid trade in high demand; customers wait weeks for experienced, reliable electricians. As a self-employed contractor, earnings can rise considerably.',
+      'Because of the energy transition (solar panels, heat pumps, electric car charging), demand is expected to keep growing.'],
+    autoszerelo: [
+      'Services and repairs cars and vans: oil changes, brake repairs, suspension, engine and gearbox faults. Modern cars are full of electronics, so a growing share of the work is **diagnostics**: reading fault codes with a computer, taking measurements and logically ruling out the possible causes.',
+      'They start the morning with a service (oil, filters, checks), then a car that “sometimes judders”: they read the fault codes, take measurements and go on a test drive. In the afternoon they replace brake pads and discs, then tell the customer what to watch out for. In between, they look up the service data for new car models.',
+      ['Technical sense, curiosity about how machines work', 'Good hands, strength and stamina', 'Systematic, logical fault-finding', 'Sense of responsibility (brakes cannot be “almost right”)', 'Continuous learning about new technology'],
+      ['In Hungary: a **vocational school** (car mechanic, 3 years) or a **technikum** (vehicle mechatronics, with the school-leaving exam)', 'Practice at a dealership workshop or an independent garage', 'Manufacturer and diagnostics courses; later the master craftsman exam', 'Further study: a BSc in vehicle engineering'],
+      'Average starting pay; experience and diagnostic skills raise it a lot. A good diagnostician is in great demand.',
+      'The trade is changing: alongside combustion engines there are more and more hybrid and electric cars – those who keep learning will always have a place.'],
+    'ev-szerelo': [
+      'Services electric and hybrid vehicles: checks the battery, the charging system, the inverter and the electric motor, as well as the conventional parts (brakes, suspension, air conditioning). They may only work on the high-voltage system (several hundred volts) after **isolating it (making it dead)**, following strict rules and wearing protective equipment.',
+      'In the morning a car is reported to charge slowly: they read the data from the battery management system (BMS) and check the condition of the cells. Before lunch they isolate and check the HV system of a car that has been in an accident. In the afternoon they install a software update and test a charger.',
+      ['Strict rule-following and safety awareness', 'Interest in electrical and technical things', 'A feel for diagnostics and IT', 'Precision', 'Openness to new technologies'],
+      ['Starting point (in Hungary): the **car mechanic** or **electrician** trade (vocational school or technikum)', 'Training that qualifies you to service high-voltage (HV) vehicles, manufacturer training', 'Practice at a dealership workshop', 'Further study: a BSc in vehicle engineering with an e-mobility focus'],
+      'Because of the special knowledge, pay is typically above that of an average car mechanic, and demand is growing quickly.',
+      'One of the fastest-growing technical fields – there are still few trained specialists.'],
+    'motorsport-szerelo': [
+      'Works for a racing team: assembles and sets up the racing car and repairs it quickly between races. Adjusts the suspension, changes tyres and checks every bolt. Together with the race engineers, they change the settings (the setup) based on telemetry and the driver’s feedback.',
+      'On a race weekend they start at dawn: inspect the car and set up the suspension as the engineer requests. After practice they look at the data and change a spring. During the race they change wheels in the pit lane in seconds. In the evening: dismantling and packing – the next day, travel to the next circuit.',
+      ['Excellent hands and precision', 'Coping with stress, working fast under pressure', 'Team player attitude', 'Willingness to travel a lot and work weekends', 'A passion for technology and sport'],
+      ['Starting point (in Hungary): **car mechanic** or vehicle mechatronics technician training', 'Experience in amateur and junior racing series, often starting as a volunteer', 'Specialisation: engines, suspension, gearboxes, composites', 'You can become a race engineer after a BSc/MSc in vehicle or mechanical engineering'],
+      'Very variable: in smaller national series it is often a second job, while at the top international level it is well paid – but hard work.',
+      'A small, very competitive field; contacts and experience count for a lot.'],
+    'napelemes-szerelo': [
+      'Surveys the roof, fits the mounting frame and the panels, then professionally connects the inverter and the protective devices. Commissions, checks and maintains the system. Often installs battery storage and smart controls as well.',
+      'In the morning they go to a family house with the team. Secured against falls, they fix the rails and panels on the roof, then connect the inverter downstairs. In the afternoon they take measurements, set up the app and show the owner how to see the electricity produced.',
+      ['Not afraid of working at height (with fall protection)', 'Physical stamina, enjoys working outdoors', 'Basic electrical knowledge, precision', 'Teamwork', 'Environmental awareness'],
+      ['Starting point (in Hungary): the **electrician** trade (vocational school or technikum)', 'Solar PV system installer training in adult education, manufacturer training', 'Safety training for working at height', 'Further training: design, electrical engineering'],
+      'Good earning potential, especially with experience and in your own business; demand rises and falls with energy prices and subsidies.',
+      'As renewable energy spreads, they will be needed in the long term too, for maintenance and extensions as well.'],
+    klimaszerelo: [
+      'Installs, fills with refrigerant and maintains air conditioners, heat pumps, and commercial and industrial refrigeration. This requires understanding how the refrigeration cycle works (compressor, condenser, expansion valve, evaporator), because fault-finding is based on pressure and temperature measurements.',
+      'In the morning they install a new air conditioner in a flat: drilling, piping, vacuuming the system, then commissioning it. In the afternoon a shop’s chiller cabinet is not cooling: they measure, look for leaks, and it turns out the fan is faulty. There is lots of work in summer; in winter the heat pumps keep them busy.',
+      ['Interest in technology and physics (heat)', 'Precise, clean work', 'Fault-finding mindset', 'Environmental awareness (refrigerants)', 'Customer-focused attitude'],
+      ['In Hungary: a **vocational school** (refrigeration, air-conditioning and heat pump installer) or a building services **technikum**', 'An **F-gas qualification** is compulsory for handling fluorinated refrigerants', 'Manufacturer courses, basic electrical knowledge', 'Further study: a BSc in building services or energy engineering'],
+      'A well-paid trade with lots of work in the season; heat pump skills are especially valuable.',
+      'Because of hotter summers and the electrification of heating, the trade is in high demand.'],
+    vizgazfutes: [
+      'Installs and repairs the water, drainage, heating and gas systems of buildings: connects pipes and fits radiators, boilers, water heaters and sanitary ware. Deals with burst pipes, blockages and heating faults. They may only work on gas appliances with the right qualification, because a fault there can be life-threatening.',
+      'In the morning, a burst pipe: they turn off the water, open up the wall and replace the faulty section. Before lunch they do the pipework for a bathroom renovation; in the afternoon a boiler will not start – they find out why. There are many urgent call-outs, especially in winter.',
+      ['Good hands, physical fitness', 'Practical problem-solving', 'Responsibility and rule-following (gas!)', 'Reliability, good time management', 'Patience with customers'],
+      ['In Hungary: a **vocational school** (e.g. water, sewer and utility systems installer; gas appliance and pipework installer) or a building services **technikum**', 'Gas work requires a separate qualification and registration', 'Manufacturer courses on boilers and heat pumps', 'Further study: a BSc in building services engineering'],
+      'A well-paid trade; a reliable plumber is a rare treasure – many work in their own business.',
+      'They will always be needed; modernisation (heat pumps, underfloor heating) brings new tasks.'],
+    asztalos: [
+      'Designs and makes furniture, fitted wardrobes, kitchens, doors and stairs from wood and wood-based boards. Takes measurements, draws up a cutting list, machines the parts, assembles them, finishes the surfaces and fits the pieces on site. In modern workshops, CNC machines and design software help too.',
+      'In the morning they cut the parts of a kitchen on the panel saw, edge-band and drill them. At midday they measure up for a walk-in wardrobe at a customer’s home and discuss the colours. In the afternoon they assemble a chest of drawers and prepare it for varnishing.',
+      ['Good hands and spatial awareness', 'A sense of design', 'Precision (millimetre-accurate work)', 'Using machines safely', 'Patience and perseverance'],
+      ['In Hungary: a **vocational school** (joiner, 3 years) or a woodworking **technikum**', 'Practice in a workshop; master craftsman exam', 'Learning design software and CNC skills', 'Further study: a BSc in wood engineering or product design'],
+      'Starting pay may be modest, but joiners doing high-quality bespoke work earn well, and many open their own workshop.',
+      'Because of bespoke furniture and renovations, good joiners are always in demand.'],
+    hegeszto: [
+      'Welds structures made of steel, stainless steel and aluminium: pipelines, tanks, steel structures, vehicle parts. Works from drawings, chooses the process (e.g. stick (MMA), TIG, MIG/MAG) and the settings. The welds are often checked with non-destructive testing.',
+      'In the morning they study the drawing, then prepare and fit up the pieces. All day they work in protective gear: tacking, welding, grinding. In the afternoon the quality inspector checks the welds, and they repair a faulty section.',
+      ['A very steady hand, good hand–eye coordination', 'Patience and concentration', 'Strict health and safety', 'Reading drawings', 'Stamina (heat, noise, awkward positions)'],
+      ['In Hungary: a **vocational school** (welder) or a mechanical engineering **technikum**', '**Welder qualification tests** for each process, which have to be renewed regularly', 'With experience, special work: pipelines, underwater welding, robot programming', 'Further study: welding engineer (after a BSc in mechanical engineering)'],
+      'Certified welders who know several processes earn well, and they are especially sought after abroad.',
+      'A shortage occupation: industry, energy and construction are constantly looking for good welders.'],
+    szakacs: [
+      'Prepares food in restaurants, hotels and catering: preps, cooks, bakes and plates up. Knows the ingredients, the techniques, the temperature and hygiene rules and the allergens. With more experience, they plan menus, order supplies, work out costs and lead a team.',
+      'In the morning: deliveries and prep – vegetables, meat, the bases of sauces. At lunchtime and in the evening, peak time: orders pour in, and everything has to go out exactly right and looking good. After closing: cleaning, checking the fridges and ordering for the next day.',
+      ['Creativity and a good sense of taste', 'Speed, coping with stress', 'Hygiene and precision', 'Teamwork', 'Stamina (lots of standing, weekend work)'],
+      ['In Hungary: a **vocational school** (cook, 3 years) or a hospitality **technikum**', 'Practice in a kitchen, in different positions', 'Later: chef, head chef, your own restaurant; pastry chef or another specialisation', 'Further study: a BA in tourism and hospitality'],
+      'Modest at first, but there is competition for good cooks; head chefs and restaurant owners can earn well. Tips and the location matter a lot.',
+      'Demand is constant, in Hungary and abroad.'],
+    komuves: [
+      'Builds the structure of buildings: lays bricks and blocks, pours concrete, builds formwork, plasters, insulates, repairs and renovates. Works from plans, sets out the walls and keeps them level and plumb. Their work stands for decades, even centuries.',
+      'An early start on the building site: unloading materials, mixing mortar, then laying bricks according to the plan. At midday the reinforcement is checked before the concrete is poured. In the afternoon: insulation and preparing for the next day. The work depends on the weather.',
+      ['Physical fitness, can handle outdoor work', 'Precision (level, plumb)', 'Reading plans, spatial awareness', 'Teamwork', 'Health and safety when working at height'],
+      ['In Hungary: a **vocational school** (bricklayer, 3 years) or a construction **technikum**', 'Practice on building sites; master craftsman exam', 'Later: gang leader, site manager, your own business', 'Further study: a BSc in civil engineering'],
+      'A trade in demand; experienced bricklayers and contractors earn well, but construction is cyclical.',
+      'A shortage occupation: there are few young tradespeople, and renovations and energy upgrades provide a lot of work.'],
+    rendszergazda: [
+      'Runs the IT system of a company or institution: sets up and maintains computers, printers, network devices, servers and cloud services. Manages user accounts, checks backups, installs updates, and when something does not work, they are the “help”. Security is their job too.',
+      'In the morning they go through the alerts of the monitoring system and the backup logs. Before lunch they set up a computer and access rights for a new colleague, and meanwhile solve a “the printer isn’t working” problem. In the afternoon they plan a server update for the evening so that it disturbs no one.',
+      ['Systematic, logical thinking', 'Patience with users', 'Precision, documentation', 'Continuous self-study', 'Trustworthiness (they often have access to confidential data)'],
+      ['In Hungary: an IT **technikum** (system and application operations)', 'Vendor and professional certifications (networking, operating systems, cloud)', 'Higher education option: a BSc in computer engineering', 'Career progression: network engineer, cloud engineer, IT security specialist'],
+      'Good pay; certifications and cloud and security skills raise it a lot.',
+      'Every organisation needs them; the work is shifting more and more towards the cloud and automation.'],
+    programozo: [
+      'Designs, writes, tests and fixes software: mobile apps, websites, banking systems, games, car control units. Breaks the task into smaller steps, chooses algorithms, and works in a team with version control. Most of the work is thinking, debugging and understanding other people’s code.',
+      'In the morning, a short team meeting (who is working on what, where they got stuck). After that they develop a new feature and write tests for it. In the afternoon they review a colleague’s code and fix a bug reported by users. In many places you can partly work from home.',
+      ['Logical, abstract thinking', 'Persistence in debugging', 'Precision', 'Teamwork, communication', 'Constant learning (technology changes fast)'],
+      ['In Hungary: an IT **technikum** (software developer and tester), or university after grammar school (gimnázium)', 'Higher education: a **BSc** in computer science or computer engineering, then an MSc', 'Your own projects, competitions, open source – a portfolio counts for a lot', 'Career progression: senior developer, software architect, team lead'],
+      'One of the above-average-paying careers; experienced developers earn particularly well.',
+      'Still in demand, but artificial intelligence is changing the work: instead of simple coding, problem-solving and systems thinking are becoming more and more important.'],
+    adatelemzo: [
+      'Collects, cleans and analyses large data sets to answer questions in business, healthcare or science: why sales fell, which treatment works better, how much electricity will be needed tomorrow. Uses statistics, databases, programming and machine learning, and presents the results in clear charts.',
+      'In the morning they get a request: “why are more people cancelling their subscription?”. They query the data from a database, filter out the faulty records and look for connections. In the afternoon they build a model for the forecast, then explain what they found to the managers with a simple chart.',
+      ['A feel for mathematics and statistics', 'Curiosity, knowing what to ask', 'Programming skills', 'Critical thinking (correlation ≠ causation)', 'Clear communication with non-specialists too'],
+      ['In Hungary: a grammar school (gimnázium) or technikum with strong mathematics', '**BSc**: e.g. mathematics, applied mathematics, business informatics, computer science, economics', 'An **MSc** in data science, statistics or machine learning', 'Practice: your own analysis projects, competitions'],
+      'A well-paid field, especially at financial and technology companies.',
+      'The amount of data is growing, so analysts are in high demand; those who can use artificial intelligence tools have an advantage.'],
+    kiberbiztonsag: [
+      'Protects the IT systems of companies, banks and hospitals: assesses weak points, watches for suspicious events and reacts quickly in the event of an attack. As an ethical hacker, **commissioned and with permission**, they carry out penetration tests to find the flaws before real attackers do. They also train users, because many attacks start with one wrong click.',
+      'In the morning they analyse the alerts of the security monitoring system: an odd login from abroad. They investigate and block the account. In the afternoon they test a new web application for vulnerabilities and write a report for the developers on how to fix them.',
+      ['Curiosity, a “how could this be tricked?” mindset', 'Strong ethics and confidentiality', 'Deep IT knowledge (networks, operating systems, programming)', 'Staying calm in an emergency', 'Continuous learning'],
+      ['IT basics (in Hungary: technikum or grammar school)', '**BSc**: computer engineering or computer science; then an **MSc** in cybersecurity', 'Internationally recognised security certifications', 'Practising on legal ground: CTF competitions, practice labs'],
+      'One of the better-paid areas even within IT.',
+      'There is a shortage of specialists worldwide; the number of attacks is growing, so the field looks secure in the long term.'],
+    villamosmernok: [
+      'Designs and develops electronic devices, circuits, electrical networks, motor drives, embedded systems and automation. Can work at a power station, a grid company, in the car industry, in telecommunications or on medical instruments. Runs simulations, builds prototypes, takes measurements and documents everything according to standards.',
+      'Before lunch they simulate the power electronics of an electric car charger, then measure the prototype with an oscilloscope in the lab. At midday, a meeting with the mechanical engineers and the software team. In the afternoon they look for a replacement for a component, because the original is not available.',
+      ['Strong mathematics and physics', 'Abstract thinking, modelling', 'Precision, discipline in measurement', 'Teamwork with other engineers', 'Technical English'],
+      ['In Hungary: a grammar school or electrical **technikum**; an advanced-level school-leaving exam (érettségi) in mathematics and physics is recommended', '**BSc in electrical engineering** (about 3.5 years), specialising e.g. in power engineering, electronics, automation', 'An **MSc** for development and research work', 'Design licences require experience and registration with the professional chamber'],
+      'One of the well-paid engineering careers, especially in industrial development.',
+      'Particularly in demand because of the energy transition, electric mobility and automation.'],
+    gepeszmernok: [
+      'Designs and develops machines, vehicle parts, production lines and building services systems. Models in 3D design software, carries out strength and fluid-flow calculations, chooses materials and works together with production. Can work in the car industry, energy, aerospace or maintenance.',
+      'In the morning they work on the 3D model of a part, then check with a simulation whether it can withstand the load. In the afternoon they go to the factory floor to see why a part is cracking in the trial production run, and look for a fix together with the process engineer.',
+      ['Spatial awareness and technical sense', 'Interest in mathematics and physics', 'Practical problem-solving', 'Teamwork', 'Sense of responsibility (safe machines)'],
+      ['In Hungary: a grammar school or mechanical engineering **technikum**', '**BSc in mechanical engineering** (about 3.5 years), or a BSc in vehicle engineering or mechatronics', 'An **MSc** for design and development work', 'Practice at an industrial company, knowledge of design software and standards'],
+      'A well-paid engineering career, especially in development and in management roles.',
+      'Industry is always looking for them; digital design and automation skills are becoming more and more important.'],
+    epiteszmernok: [
+      'Designs homes, schools and public buildings, from the sketch to the construction drawings. Balances the client’s wishes, the features of the site, the regulations, the budget and the needs of the other disciplines (structural, mechanical, electrical). Can also supervise construction to make sure everything is built according to the plans.',
+      'In the morning they go over the sketches of a family house with the client, then change the floor plan in the design software. In the afternoon they consult the structural engineer, then go out to a building site where a decision has to be made on a detail.',
+      ['A sense of design and creativity', 'Excellent spatial awareness', 'Technical and legal precision', 'Communication, negotiating skills', 'Willingness to work long hours before deadlines'],
+      ['In Hungary: grammar school; drawing and mathematics are important (many universities have a drawing aptitude test)', '**Architecture** degree at university (BSc + MSc, or an integrated programme, about 5 years in total)', 'Practice in a design office', 'Independent design requires a **chamber licence**, obtained with a professional exam'],
+      'Average as a newcomer; experienced architects running their own office can earn well. The market depends on the construction industry.',
+      'Because of sustainable, energy-efficient building and renovations, the expertise is in demand.'],
+    orvos: [
+      'Examines patients, asks them about their symptoms, orders tests (lab tests, X-rays, ultrasound), makes the diagnosis and recommends treatment. Depending on the specialty, they hold surgeries, operate, work on-call shifts, work in an ambulance or do research. A GP (family doctor) follows families over many years; a specialist goes deep into one field.',
+      'A hospital internist starts the morning with ward rounds: visits their patients, looks at the results and adjusts the treatment. Before lunch they admit new patients; in the afternoon they consult other specialists and talk to relatives. Sometimes a night shift follows.',
+      ['A very good ability to learn, perseverance (long training)', 'Sense of responsibility, decisiveness', 'Empathy and good communication', 'Coping with stress, resilience', 'Lifelong learning'],
+      ['In Hungary: grammar school, with **advanced-level biology and chemistry** in the school-leaving exam', 'An integrated university degree in **general medicine** (6 years)', '**Specialist training** (as a resident, about 4–6 years) in the chosen specialty', 'Regular compulsory further training throughout the career'],
+      'Moderate during the long training; good or outstanding pay as a specialist, depending on the specialty and the workplace.',
+      'There is a big shortage of doctors in Hungary and abroad; the work is secure – but demanding.'],
+    apolo: [
+      'Cares for patients in hospitals, clinics and home care: gives medicines, sets up drips, dresses wounds, measures vital signs and watches whether their condition is getting worse or better. Helps with everyday tasks and gives emotional support to the patient and their family. The doctor often hears from them first when something is wrong.',
+      'The morning shift starts with the handover: how each patient’s night went. Then medicine rounds, taking blood, measuring vital signs, changing dressings. At midday they admit a new patient; in the afternoon they teach a patient who is going home how to inject insulin. There may be a three-shift rota.',
+      ['Empathy and patience', 'Precision (medication!)', 'Quickly recognising a situation', 'Physical and emotional resilience', 'Teamwork'],
+      ['In Hungary: a healthcare **technikum** (practical nurse), then nursing training after the school-leaving exam', 'Or a university **BSc in nursing and patient care** (about 4 years)', 'Specialisation: intensive care, theatre, ambulance, paediatric nursing, etc.', 'Further study: MSc, management roles, teaching'],
+      'Moderate at first; qualifications, the specialty, shift allowances and experience raise it.',
+      'There is a big shortage in Hungary and abroad, so the work is secure.'],
+    gyogyszeresz: [
+      'In a pharmacy, they dispense medicines, check that the prescribed drugs do not interact with each other, and advise on taking them correctly. They can also work in a hospital pharmacy, at a pharmaceutical company (development, quality control, manufacturing), at a regulatory authority or in research.',
+      'In a pharmacy, in the morning they receive the deliveries and check the expiry dates. At the counter they fill prescriptions all day and explain what to take before meals and what after. In the afternoon they make an ointment to an individual prescription and write out the daily medication schedule for an elderly customer.',
+      ['Interest in chemistry and biology', 'Precision, responsibility', 'Good communication, patience', 'Reliability', 'Continuous learning (new medicines)'],
+      ['In Hungary: grammar school, **advanced-level chemistry and biology**', 'An integrated university degree in **pharmacy** (5 years)', 'Specialist pharmacist training (e.g. hospital, industrial)', 'Compulsory further training'],
+      'Good, stable pay; higher in industry and in management.',
+      'A secure career; the pharmaceutical industry also employs many pharmacists.'],
+    biologus: [
+      'Studies living things and life processes: in the lab they examine cells, genes and proteins, or in the field they observe animals, plants and habitats. Can work at a university, a research institute, in the pharmaceutical industry, in nature conservation, in laboratory diagnostics or in environmental protection.',
+      'A molecular biologist checks a cell culture in the morning, then prepares DNA samples for testing. In the afternoon they analyse the results on the computer and discuss the next experiment with the group. Meanwhile, a field biologist is counting birds in a reed bed at dawn.',
+      ['Curiosity and patience (experiments often fail the first time)', 'Careful observation and record-keeping', 'Analytical thinking, statistics', 'English (scientific literature)', 'Good physical fitness for fieldwork'],
+      ['In Hungary: grammar school, **advanced-level biology and chemistry**', '**BSc in biology** (3 years), then an **MSc in biology** (2 years)', 'A research career requires a **PhD** (doctoral training)', 'Practice in a research group already during university'],
+      'More modest in academic research, better in industry (pharmaceuticals, biotechnology).',
+      'Biotechnology and medical research are expanding; competition for research posts is strong.'],
+    vegyesz: [
+      'Develops new materials, active pharmaceutical ingredients, plastics and battery materials, or analyses the composition of existing materials. Synthesises compounds in the lab, takes measurements with analytical instruments and supervises production processes. Can work in the pharmaceutical, chemical and food industries, in environmental protection or in a government lab.',
+      'In the morning they start a multi-step synthesis, and meanwhile measure the purity of an earlier sample with an instrument. At midday they handle waste according to the safety rules. In the afternoon they evaluate the results and write a lab report.',
+      ['A passion for chemistry', 'Precise, safe lab practice', 'Patience and perseverance', 'Analytical thinking', 'English'],
+      ['In Hungary: grammar school, **advanced-level chemistry**; a chemical industry technikum is also a good basis', '**BSc in chemistry**, then an **MSc in chemistry**', 'A research career requires a PhD', 'A related option: a chemical engineering degree'],
+      'Good pay in industry, more modest in academic research.',
+      'The pharmaceutical, battery and materials industries are constantly looking for chemists.'],
+    fizikus: [
+      'Uses experiments and theoretical models to study the laws of matter, energy, light, stars and particles. Many physicists do not only do research: they work in medical physics (radiotherapy), energy, the semiconductor industry, data analysis and software development, because their problem-solving skills are useful in many places.',
+      'An experimental physicist works on setting up a laser measurement system in the morning; in the afternoon they analyse the measured data with a program and compare it with the theory. Meanwhile, a medical physicist is checking a radiotherapy plan in a hospital.',
+      ['Strong mathematics', 'Abstract thinking and creativity', 'Persistence with hard problems', 'Programming skills', 'English'],
+      ['In Hungary: grammar school, **advanced-level mathematics and physics**', '**BSc in physics**, then an **MSc in physics** (or medical physics, astronomy, materials science)', 'A research career requires a **PhD**', 'In industry: electronics, energy, data analysis'],
+      'More modest in academic research; good or outstanding in industry and at technology companies.',
+      'A very versatile degree; competition for research posts is strong.'],
+    matematikus: [
+      'Proves new mathematical theorems, or applies mathematics: in cryptography, finance (risk analysis, insurance), logistics, weather forecasting and artificial intelligence. Most of the work is thinking, on paper and on the computer.',
+      'An applied mathematician at an insurance company analyses data in the morning and models how much risk a new product carries. In the afternoon they write a program for the simulation, then discuss the results with colleagues. Meanwhile, a university researcher has been pondering a single step of a proof for days.',
+      ['Outstanding logical and abstract thinking', 'Patience, persistence', 'Precision', 'Creativity in problem-solving', 'Programming skills (in applied fields)'],
+      ['In Hungary: grammar school, **advanced-level mathematics**, competitions, maths clubs', '**BSc in mathematics**, then an **MSc in mathematics** or applied mathematics', 'A research career requires a **PhD**', 'Related careers: actuary, cryptographer, data scientist'],
+      'Can be outstanding in applied fields (finance, IT); more modest in teaching and research.',
+      'Mathematicians’ skills are in demand in almost every data-driven industry.'],
+    tanar: [
+      'Teaches one or two subjects in a primary or secondary school: plans lessons, explains, does experiments, sets practice, marks tests and assesses. As a form tutor, they also deal with students’ issues and with parents. At best, they pass on not only the curriculum but also a way of thinking and a love of learning.',
+      'In the morning they teach 4–5 lessons in different classes: in one they demonstrate an experiment, in another they run group work. During breaks they are on duty and answer questions. In the afternoon they mark tests, talk to a parent and prepare for the next day’s lessons.',
+      ['Patience and empathy', 'Good at explaining, communication', 'Organisational skills, consistency', 'Interest in their subject', 'Humour and flexibility'],
+      ['In Hungary: grammar school, with good school-leaving exam results in the subjects you want to teach', '**Integrated teacher training** in two subjects (about 5–6 years, with school placements)', 'Or, after a BSc/MSc in a subject, a **master’s in teaching**', 'Vocational subjects (e.g. electrical engineering) can also be taught as an engineer-teacher or vocational teacher'],
+      'In Hungary, pay follows a public-sector pay scale, raised by grades and allowances; it has improved in recent years.',
+      'There is a teacher shortage in many subjects (especially science, mathematics and IT), so the work is secure.'],
+    ovodapedagogus: [
+      'Leads a nursery group: runs playful activities (stories, singing, drawing, movement, learning about the world around us), and watches and supports the children’s physical development, speech, independence and social relationships. Helps them get ready for school, and keeps in close contact with parents.',
+      'In the morning they welcome the children and comfort the ones who are crying. Before lunch they tell stories, sing, do crafts and go out into the garden. After lunch and a rest, the afternoon is free play and individual support. Meanwhile, they note down observations and talk to parents.',
+      ['Loves children, patience', 'Creativity (stories, music, crafts)', 'Stamina and good humour', 'Observation skills', 'Communication with parents'],
+      ['In Hungary: the school-leaving exam (érettségi)', '**BA in nursery education** (3 years, with a lot of practice in nurseries)', 'Further training: special needs support teacher, special education, management roles', 'At secondary level, there is also training for teaching assistants and nursery assistants'],
+      'In Hungary, pay follows a public-sector pay scale; not the highest, but secure.',
+      'Demand is constant, and many places are short of nursery teachers.'],
+    edzo: [
+      'Coaches children, amateurs or elite athletes in a sport, or, as a personal trainer, helps people reach individual goals (losing weight, getting stronger). Writes training plans, monitors workload and recovery, teaches technique, builds tactics and motivates. Is also responsible for the athletes’ safety.',
+      'Before lunch they write the training plan for the week and analyse a video of last week’s match. In the afternoon they coach two groups: with the little ones, play is what matters; with the competitors, intensity. At weekends they go with the team to competitions.',
+      ['A passion for sport', 'Leadership and motivating skills', 'Patience, especially with children', 'A scientific approach (training theory)', 'Sense of responsibility, safety'],
+      ['In Hungary: after the school-leaving exam, **vocational sports coach training** (depending on the sport)', 'Or a university **BSc in coaching / physical education**, then an MSc', 'Coaching licences from the sports federations (e.g. in football)', 'Personal trainers need separate training'],
+      'Very variable: many start part-time; in elite sport, and as a personal trainer with a good client base, you can earn well.',
+      'Interest in a healthy lifestyle is increasing demand, but there is a lot of competition.'],
+    sportpszichologus: [
+      'Works with athletes and teams on mental performance: concentration, competition anxiety, motivation, goal-setting, returning after injury, team atmosphere. Teaches techniques (breathing, visualisation, routines) and supports coaches in their communication.',
+      'Before lunch they work with a young tennis player on handling pre-match nerves. In the afternoon they watch the team’s training session, then talk through with the coach how to give feedback. In the evening they have an online session with an injured athlete.',
+      ['Empathy, good listening', 'Knowledge of sport', 'Confidentiality', 'A scientific approach', 'Patience (change takes time)'],
+      ['In Hungary: grammar school; biology and good writing skills are an advantage', '**BA in psychology**, then an **MA in psychology** (about 5 years in total)', 'Specialist further training in sport psychology, supervision', 'A related route: a sport science degree + mental coach training (but only a psychologist can work as a psychologist)'],
+      'Depends strongly on the client base; it can be good in elite sport and in private practice.',
+      'Mental preparation is more and more accepted, and the field is growing.'],
+    pszichologus: [
+      'Studies and helps human thinking, feelings and behaviour. Can work as a clinical psychologist (diagnosis, therapy), school psychologist, workplace (HR) psychologist, researcher or counsellor. Talks with people, gives tests and helps with evidence-based methods.',
+      'A school psychologist runs a class session on managing stress in the morning. Before lunch: one-to-one conversations with students; at midday they consult a form tutor and the parents. In the afternoon they write up counselling notes and take part in a professional case discussion.',
+      ['Empathy and good listening', 'Emotional stability, keeping boundaries', 'Confidentiality', 'Scientific, critical thinking', 'Communication'],
+      ['In Hungary: grammar school (biology and mathematics are an advantage)', '**BA in psychology** (3 years), then an **MA in psychology** (2 years)', 'Clinical work requires **specialist psychologist training** (several years)', 'Further training and supervision for therapeutic methods'],
+      'Moderate in the public sector, better in private practice and at companies.',
+      'The need for mental health support is growing, and there are long waiting lists for specialist psychologists.'],
+    'szocialis-munkas': [
+      'Works in family support services, child protection, care homes for the elderly, services for homeless people and hospitals. Assesses who needs what kind of help, deals with official matters, helps people access benefits, supports families and coordinates the work of doctors, schools and authorities.',
+      'In the morning, a home visit: a mother cannot pay the utility bills, and together they look at what support she is entitled to. At midday a case discussion with colleagues; in the afternoon they consult a school about a child who misses a lot of lessons, then do paperwork.',
+      ['Empathy, but keeping emotional boundaries', 'Problem-solving, perseverance', 'Good communication, conflict management', 'Knowledge of laws and official procedures', 'Emotional resilience'],
+      ['In Hungary: the school-leaving exam (érettségi)', '**BA in social work** (about 3.5 years, with a lot of fieldwork)', 'MA: social policy, social work', 'At secondary level there are also training courses for social care workers and childcare workers'],
+      'Modest, following public-sector pay scales; meaningful, helping work is the main motivation.',
+      'Constant and growing need (an ageing society), and the profession is short of people.'],
+    konyvelo: [
+      'Records the financial transactions of companies and self-employed people: books invoices, bank accounts and wages, prepares tax returns and draws up the annual accounts. Keeps track of deadlines and changing tax rules, and advises clients. Today almost everything is done with software, and automation is taking over more and more routine work.',
+      'In the morning they process a client’s invoices and reconcile them with the bank statement. At midday they check the monthly payroll. In the afternoon they explain to a sole trader when it is worth registering for VAT, then submit the tax return.',
+      ['Precision, accuracy', 'Loves numbers', 'Systematic thinking', 'Trustworthiness, confidentiality', 'Meeting deadlines'],
+      ['In Hungary: a business **technikum** (finance and accounting) with the school-leaving exam', 'After the school-leaving exam, the chartered accountant qualification (mérlegképes könyvelő)', 'Or a university **BA in finance and accounting**', 'Independent bookkeeping requires professional registration and compulsory further training'],
+      'Secure, and can be above average; the accountant qualification and your own client base raise it a lot.',
+      'Routine work is being automated, but accountants who can give advice will still be needed.'],
+    konyvvizsgalo: [
+      'As an independent expert, examines companies’ annual financial statements and gives an opinion on whether they give a true picture of the company’s position. Takes samples, reconciles figures, assesses risks and tests internal controls. The trust of investors, banks and the state depends on their work.',
+      'With an audit firm’s team they work at the client’s premises: they take part in a stocktake, then compare contracts and invoices with the books. In the afternoon they clear up a discrepancy with the finance director and document their findings.',
+      ['Critical, “professional scepticism”', 'Precision', 'Independence, ethical behaviour', 'Communication and assertiveness', 'Resilience (seasonal peaks)'],
+      ['A **BA/BSc** in economics or finance (e.g. finance and accounting), often an MSc too', 'Several years of professional experience at an audit firm', 'After strict **professional exams**, a **registered auditor** as a member of the chamber (in Hungary)', 'Compulsory annual further training'],
+      'Good for newcomers; it can be outstanding as a registered auditor and as a partner.',
+      'There are few registered auditors and new ones are needed; data analysis tools are changing the work.'],
+    'penzugyi-elemzo': [
+      'Analyses the financial position of companies, investment opportunities and market trends. Builds models in spreadsheets, forecasts revenues, values companies and projects, and writes recommendations for decision-makers. Can work at a bank, an investment fund, in a company’s finance department or at a consultancy.',
+      'In the morning they go through the market news and exchange rates. Before lunch they calculate the return on an investment (cash flows, interest rate, risk). In the afternoon they prepare a presentation for the management that sums up, briefly and clearly, whether it is worth it.',
+      ['Mathematical and analytical thinking', 'Precision, spreadsheet skills', 'Interest in the economy, following the news', 'Clear presentation', 'Coping with stress (deadlines)'],
+      ['In Hungary: grammar school; advanced-level mathematics is recommended', '**BA/BSc**: finance and accounting, business administration, economics', '**MSc**: finance, investment analysis', 'International professional qualifications (e.g. for investment analysts)'],
+      'One of the well-paid careers, especially in the investment sector.',
+      'In demand; analysts increasingly use programming and data analysis too.'],
+    kozgazdasz: [
+      'Analyses economic processes: inflation, unemployment, prices, trade, and the decisions of people and companies. Draws conclusions from data and models, makes forecasts and gives recommendations to government bodies, the central bank, companies or international organisations.',
+      'At a research institute, in the morning they process the latest inflation figures, then estimate the coming months with a statistical model. In the afternoon they work on a study of how raising the minimum wage affects employment, and give an interview to a journalist.',
+      ['Analytical, modelling mindset', 'Mathematics and statistics', 'Interest in society', 'Good writing and debating skills', 'English'],
+      ['In Hungary: grammar school, advanced-level mathematics', '**BA/BSc in economics** (e.g. applied economics, economic analysis)', '**MSc** in economics or economic analysis; a PhD for a research career', 'Practice at a research institute, a bank or a ministry'],
+      'Good; it can be outstanding in the financial sector and at international organisations.',
+      'A versatile degree, in demand for analyst careers.'],
+    jogasz: [
+      'Interprets and applies the law. As an attorney, they represent clients, draft contracts and argue in court. As a judge, they decide disputes and criminal cases; as a prosecutor, they bring charges. As an in-house lawyer, they handle a company’s contracts and risks. They read, write and negotiate a lot.',
+      'An attorney drafts a sales contract in the morning and explains the risks to the client at midday. In the afternoon they represent a client at a court hearing in an employment dispute, and in the evening they prepare for the next day’s case.',
+      ['Excellent reading comprehension and writing', 'Logical reasoning, debating skills', 'Precision (a single word can matter)', 'Ethical conduct, confidentiality', 'Confident manner'],
+      ['In Hungary: grammar school, good results in Hungarian and history; languages are an advantage', 'An integrated university degree in **law** (5 years)', 'Legal practice (e.g. as a trainee attorney or a court clerk), then the **bar exam (jogi szakvizsga)**', 'Membership of the bar, or appointment as a judge or prosecutor'],
+      'Average for newcomers; it can be outstanding as an experienced attorney, at a large firm or as an in-house lawyer.',
+      'Lawyers will always be needed; artificial intelligence is speeding up routine work (searching documents).'],
+    ujsagiro: [
+      'Produces news, reports, interviews and analyses for print, online, radio or television media. Looks for sources and **checks** them, asks questions, takes notes, then produces a clear, accurate text or video. A good journalist separates facts from opinion and resists manipulation.',
+      'In the morning, the editorial meeting: who is working on what. Before lunch they make phone calls, look for data and interview an expert. In the afternoon they write the article, rewrite it following the editor’s suggestions and check every number. When big news breaks, everything is turned upside down.',
+      ['Curiosity, courage to ask questions', 'Excellent writing skills', 'Critical thinking, fact-checking', 'Speed, deadlines', 'An ethical approach'],
+      ['In Hungary: grammar school, good Hungarian and language skills', 'University: a **BA in communication and media studies**, or any specialist field (e.g. economics, law) + journalism training', 'Practice: school newspaper, blog, internship at a newsroom', 'Specialist knowledge (e.g. science, economics) is a big advantage'],
+      'Variable and often modest; better as a well-known writer, at a large media outlet or in communications.',
+      'The media is changing (online, video, podcasts); the value of credible, checked information is growing, but secure jobs are rarer.'],
+    grafikus: [
+      'Designs visual messages: brand identity (logo, colours, typefaces), posters, packaging, books, websites, app interfaces and social media content. Starts from the client’s goal, makes sketches, then works them out with software and prepares them for print or the web.',
+      'In the morning they make three sketches for a café’s new logo. At midday, a meeting with the client, who chooses the second direction, but “a bit more cheerful”. In the afternoon they rearrange the screens of an app to make it easier to use.',
+      ['Creativity and a good visual sense', 'Drawing skills, software knowledge', 'Accepting criticism, flexibility', 'Meeting deadlines', 'Communication with clients'],
+      ['In Hungary: an arts secondary school or a creative **technikum** (graphic design)', 'University: a BA in **graphic design** or media design, then an MA', 'The most important thing: a **strong portfolio** of your own work', 'Keeping up with software and trends all the time'],
+      'A wide range: unstable for newcomers and freelancers; good as an experienced interface designer or art director.',
+      'Designing digital interfaces (UX/UI) is in demand; artificial intelligence is taking over simple tasks, while the value of ideas and taste is growing.'],
+    zenesz: [
+      'Plays an instrument or sings in an orchestra, choir, band or solo; works on recordings in the studio, composes or arranges music. Many musicians have several sources of income: they teach, work as sound engineers, or write film or advertising music.',
+      'Before lunch they practise at home (several hours a day of scales and pieces). In the afternoon they teach at a music school; in the evening, a rehearsal or a concert. At weekends, gigs, and in between, social media and organising.',
+      ['Musical talent and a great deal of practice', 'Perseverance, self-discipline', 'Handling stage fright, enjoying performing', 'Working together with other musicians', 'An entrepreneurial mindset (organising gigs)'],
+      ['Start as early as possible: in Hungary, a **basic-level music school**', 'A specialist secondary school of music', 'A university **BA/MA in music** (performer, composer, music teacher)', 'In popular music, skill, practice and contacts are often more important than certificates'],
+      'Very variable: most live from several sources (concerts, teaching, studio work); few become famous.',
+      'Strong competition, but teaching and music services offer more stable opportunities.'],
+    fordito: [
+      'A **translator** transfers written texts from one language to another: contracts, user manuals, novels, film subtitles, websites. An **interpreter** works with the spoken word: at a conference, simultaneously from a booth, or consecutively in a negotiation or at a doctor’s. Both need deep knowledge of two languages and two cultures.',
+      'A freelance translator translates technical documentation before lunch, using specialist dictionaries and translation memory software. In the afternoon they check and correct the output of machine translation (post-editing). Meanwhile, an interpreter takes turns with a colleague every 20–30 minutes at a conference.',
+      ['Excellent language skills and high standards in their mother tongue', 'Precision, cultural sensitivity', 'Concentration (for interpreters, lightning-fast reactions)', 'Working independently, deadlines', 'Specialist knowledge (law, medicine, technology)'],
+      ['In Hungary: grammar school, a high level of two foreign languages', 'University: a **BA** in a language or another field (e.g. English studies, German studies, engineering, law)', 'An **MA in translation and interpreting**, or specialist translator training', 'Official translations require separate authorisation'],
+      'Variable: as a freelancer it depends on the commissions; specialist translators and conference interpreters can earn well.',
+      'Machine translation is taking over many routine tasks, but quality control, interpreting and creative, high-responsibility texts need human experts.'],
+    pilota: [
+      'Flies passenger, cargo, air ambulance, agricultural or military aircraft (or helicopters). Before the flight they check the weather, the aircraft, the route and the fuel; during the flight they operate the aircraft and its systems together with the co-pilot, and communicate with air traffic control. Much of the work is following rules and checklists.',
+      'They report to the airport at dawn: briefing, weather, fuel calculation. They walk round the aircraft, then go through the checklist in the cockpit. In one day they may fly two or three flights, and the passengers’ safety always comes first.',
+      ['Calmness, quick decisions in an emergency', 'Rule-following, discipline', 'Good spatial sense, coordination', 'Teamwork, communication in English', 'Excellent health'],
+      ['In Hungary: the school-leaving exam, good mathematics, physics and **English**', 'A strict **aviation medical** examination', 'Theory and practical training at a flight school up to the professional (commercial or airline transport) pilot licence', 'Airline cadet programme, or military pilot training; a technical university also offers aviation within transport engineering'],
+      'Outstanding as an airline captain; because the training is expensive, the start of the career can be financially difficult.',
+      'Air travel is growing in the longer term, and pilots are needed, but demand rises and falls.'],
+    rendor: [
+      'Patrols, directs traffic and takes action when people are in trouble, and in accidents and crimes. As a detective they solve crimes; in other specialisms they deal with traffic policing, cybercrime or crime prevention. Knowing the law precisely and dealing calmly with people are both part of the job.',
+      'A patrol officer attends a briefing in the morning, then walks the beat with a partner. Before lunch they deal with a minor accident, and at midday they take a lost elderly man home. In the afternoon they write a report. They also work at weekends and at night.',
+      ['Calmness, decisiveness', 'Sense of justice, ethical behaviour', 'Good physical condition', 'Communication, conflict management', 'Teamwork and rule-following'],
+      ['In Hungary: a law enforcement **technikum**, or **police NCO training** after the school-leaving exam', 'An officer career requires a **law enforcement university degree** (BA)', 'Medical, psychological and physical fitness tests', 'Specialisms: detective, traffic, forensics, cybercrime'],
+      'Stable, following the law enforcement pay system; it rises with allowances and ranks.',
+      'A secure job with a constant need for new recruits.'],
+    tuzolto: [
+      'Puts out fires, but just as often carries out **technical rescue**: cuts people free from wreckage after accidents, removes fallen trees, helps in floods and storms, and deals with hazardous materials. When there are no call-outs, they train, maintain the equipment and may take part in fire prevention inspections.',
+      'The 24-hour shift starts in the morning with the changeover: taking over the vehicles, checking the equipment. Before lunch: drills (ladders, breathing apparatus) and sport. In the afternoon, a call-out: a road accident, and an injured person has to be freed. At night, a chimney fire. Then several days off follow.',
+      ['Excellent fitness and courage', 'Calmness in danger', 'Teamwork, discipline', 'Technical sense', 'Willingness to help'],
+      ['In Hungary: the school-leaving exam (or a trade), good physical condition', 'A **firefighter qualification** (disaster management vocational training)', 'Strict medical, physical and psychological fitness requirements', 'An officer career requires a university degree in disaster management; you can try it out young as a volunteer firefighter'],
+      'Stable public-service pay with allowances; not the highest, but secure.',
+      'Because of extreme weather, the number of technical rescues is growing; there is a constant need for new recruits.'],
+    mezogazdasz: [
+      'Works in crop production, livestock farming, horticulture or viticulture on their own farm or a larger farm business. Analyses the soil, plans crop rotation, irrigates, protects crops from pests and diseases and operates machinery. On a modern farm, drones, GPS-guided machines, sensors and data help with decisions (precision farming).',
+      'In spring they go out to the fields at dawn and check the state of the crops and the soil moisture. Before lunch they set up the tractor’s GPS-guided seed drill; in the afternoon they check the feeding and health of the animals. In the evening come the farm records and subsidy paperwork. The weather sets the rules.',
+      ['Loves nature and outdoor work', 'Practical, technical sense', 'Responsibility for animals and the environment', 'Entrepreneurial mindset, planning', 'Perseverance (weather, seasons)'],
+      ['In Hungary: an agricultural **vocational school** (e.g. farmer) or an agricultural **technikum**', 'University: a **BSc in agricultural engineering** (or horticultural engineering, animal husbandry), then an MSc', 'Practice on a family farm or a larger farm', 'Precision technologies, farm management knowledge'],
+      'Depends strongly on the size of the farm, the weather and market prices; a well-run farm can provide a good income.',
+      'There are few young farmers; technology and climate change call for new knowledge.'],
+    logisztikus: [
+      'Organises the journey of goods from the manufacturer to the customer: plans warehouse stock, schedules transport, optimises routes, and liaises with hauliers and customs. Works in a warehouse, at a freight forwarder, an online shop or a factory. Works with a lot of data and software, and has to find a quick solution when something gets stuck.',
+      'In the morning they check where each lorry is, and it turns out that a shipment is delayed at the border. They reschedule and inform the customer. At midday they plan the Christmas peak with the warehouse manager; in the afternoon they calculate in a spreadsheet which haulier is the cheapest.',
+      ['Organisational skills, keeping the overview', 'Problem-solving under pressure', 'Handling numbers and spreadsheets', 'Negotiating skills, languages', 'Flexibility'],
+      ['In Hungary: a transport and logistics **technikum** (logistics technician) with the school-leaving exam', 'Or a university **BSc** in logistics engineering, transport engineering or business administration', 'Practice in a warehouse or in freight forwarding', 'Career progression: logistics manager, supply chain analyst'],
+      'Average starting pay; good in management and analyst roles.',
+      'In demand because of online shopping and manufacturing; automated warehouses call for new skills.'],
+    vallalkozo: [
+      'Starts and runs their own business: this could be a self-employed electrician, a café, an online shop or a tech start-up. Looks for an idea, checks whether there are customers for it, calculates the costs, handles the paperwork, sells, hires people and is responsible for everything. Many entrepreneurs start out from a trade.',
+      'In the morning they meet a client; before lunch they work in their trade themselves. At midday they talk to the accountant about taxes; in the afternoon, a job interview with a new employee. In the evening they plan next month’s marketing – the working day is often long.',
+      ['Initiative, independence', 'Risk-taking and coping with failure', 'Organisation and financial awareness', 'Communication, sales', 'Perseverance'],
+      ['There is no compulsory route: any **trade** or **degree** is a good starting point', 'Useful: a BA in business administration and management, business development courses, mentoring programmes', 'The basics: taxation, bookkeeping, contracts, marketing', 'Start small: a student business, a side job, a trial project'],
+      'The widest range: it can be uncertain and low, but with a successful business it can be far above average.',
+      'Some businesses close in their first years – preparation, savings and a good professional background make a big difference.']
+  };
   (S.palyak || []).forEach(function (p) {
-    var t = P[p.id];
+    var t = P[p.id], d = D[p.id];
     if (FIELDS[p.terulet]) p.terulet = FIELDS[p.terulet];
-    if (!t) return;
-    p.title = t[0]; p.short = t[1]; p._trt = true;
+    if (p.tantargyak) p.tantargyak = p.tantargyak.map(function (x) { return SUBJ[x] || x; });
+    if (t) { p.title = t[0]; p.short = t[1]; p._trt = true; }
+    if (d) {
+      p.mit = d[0]; p.nap = d[1]; p.tulajdonsagok = d[2].slice(); p.ut = d[3].slice(); p.kereset = d[4]; p.kilatas = d[5];
+      p._tr = true;
+    }
   });
 });

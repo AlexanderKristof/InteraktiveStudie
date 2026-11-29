@@ -696,5 +696,6 @@ STUDIE.addLang('en', {
 "Közepes": "Medium",
 "ÁFA": "VAT",
 "Tipp": "Tip",
-"arany": "gold"
+"arany": "gold",
+"Ha ": "If "
 });
