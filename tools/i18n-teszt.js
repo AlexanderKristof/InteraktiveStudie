@@ -10,6 +10,13 @@ const OUT = (process.env.OUT || path.join(os.tmpdir(), 'mitudi-i18n')) + '/';
 const ROOT = 'file://' + path.join(__dirname, '..', 'index.html');
 fs.mkdirSync(OUT + 'shots', { recursive: true });
 let bad = 0;
+/* a kérdésbank-fordítások (data/en/kerdesek/) ellenőrzése: árva fordítás = a magyar kérdés megváltozott */
+{
+  const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'kerdes-forditas.js')], { encoding: 'utf8' });
+  const out = (r.stdout || '') + (r.stderr || '');
+  console.log(out.split('\n').filter(l => /^(✘|✔|Lefordított)/.test(l)).join('\n'));
+  if (r.status !== 0) bad++;
+}
 (async () => {
   const lang = process.argv[2] || 'en'; const routes = process.argv.length > 3 ? process.argv.slice(3) : ['', 'tantargy/fizika', 'lecke/fizika/elektromossag', 'lecke/villanyszereles/alapfogalmak', 'teszt', 'kereses?q=atom', 'beallitasok', 'szoba', 'osztaly', 'felfedezo/sejt', 'tudtad', 'haladas', 'tanulas'];
   const shots = process.env.SHOTS; // "desk,phone,dark"

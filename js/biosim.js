@@ -456,7 +456,7 @@
       S.t('<button type="button" class="btn" data-bs="reset">↺ Alapértékek</button>') +
       '</div><div class="bs-out">' +
       S.t('<div class="bs-row"><button type="button" class="btn primary" data-bs="play"></button><label class="bs-scrub"><span>Időpont</span><input type="range" min="0" max="1000" value="1000" data-bs="tt" aria-label="Időpont a szimulációban"></label><b class="bs-mono" data-bs="ttv"></b></div>') +
-      '<div data-bs="ts"></div>' + legend([[C.rab, '🐇 nyulak'], [C.fox, S.t('🦊 rókák')]]) +
+      '<div data-bs="ts"></div>' + legend([[C.rab, S.t('🐇 nyulak')], [C.fox, S.t('🦊 rókák')]]) +
       S.t('<div class="bs-two"><div><div class="bs-cap">🌀 Fázisdiagram: rókák a nyulak függvényében</div><div data-bs="ph"></div></div><div data-bs="res"></div></div>') +
       '<div class="bs-msg" data-bs="msg"></div></div></div>' + motionNote() +
       learn([
@@ -486,7 +486,7 @@
         series: [{ pts: px, c: C.rab, w: 2.2 }, { pts: py, c: C.fox, w: 2.2 }],
         dots: [{ x: sim.t[i], y: sim.x[i], c: C.rab, r: 5, id: 'm1' }, { x: sim.t[i], y: sim.y[i], c: C.fox, r: 5, id: 'm2' }] });
       q(el, 'ts').innerHTML = tsC.html;
-      phC = chart({ w: 300, h: 240, x1: maxX * 1.08, y1: maxY * 1.12, xl: '🐇 nyulak', yl: S.t('🦊 rókák'), xn: 4, label: S.t('Fázisdiagram'),
+      phC = chart({ w: 300, h: 240, x1: maxX * 1.08, y1: maxY * 1.12, xl: S.t('🐇 nyulak'), yl: S.t('🦊 rókák'), xn: 4, label: S.t('Fázisdiagram'),
         series: [{ pts: pp, c: 'var(--accent)', w: 2 }],
         vl: [{ x: eq.x, c: 'var(--muted)' }], hl: P.K > 0 ? [] : [{ y: eq.y, c: 'var(--muted)' }],
         dots: [{ x: sim.x[0], y: sim.y[0], c: 'var(--muted)', r: 4 }, { x: eq.x, y: eq.y, c: 'var(--fg-2)', r: 3.5 }, { x: sim.x[i], y: sim.y[i], c: C.fox, r: 5, id: 'm3' }] });
@@ -605,7 +605,7 @@
       });
     }
     function info() {
-      q(el, 'res').innerHTML = res([[S.t('Lépés'), String(w.t)], ['🐇 Nyulak', String(w.R.length)], [S.t('🦊 Rókák'), String(w.F.length)], [S.t('🌱 Fű a mezőn'), fmt(S.biosim.abm.grassShare(w) * 100, 0) + ' %']]);
+      q(el, 'res').innerHTML = res([[S.t('Lépés'), String(w.t)], [S.t('🐇 Nyulak'), String(w.R.length)], [S.t('🦊 Rókák'), String(w.F.length)], [S.t('🌱 Fű a mezőn'), fmt(S.biosim.abm.grassShare(w) * 100, 0) + ' %']]);
       q(el, 'msg').innerHTML = !w.R.length ? S.t('💀 Kihaltak a nyulak – és velük a rókák is. Indíts új mezőt!') :
         !w.F.length ? S.t('🦊 A rókák kihaltak. Most már csak a fű szab határt a nyulaknak. (A Lotka–Volterra-modellben ez nem fordulhat elő!)') : '';
     }
@@ -656,11 +656,11 @@
     var mode = (opt && opt.mode) || S.store.get('biosim.gmode', 'dom'), mom, dad, kids, hist, track, cr;
     if (!GEN_DEF[mode]) mode = 'dom';
     el.innerHTML = host(head(S.t('🧬 Punnett-tábla és véletlen utódok'), S.t('Válaszd ki az öröklődés módját és a két szülő **genotípusát**! A tábla megmutatja, milyen utódok születhetnek és milyen eséllyel. Utána „dobd ki a gyerekeket”: a véletlen hogyan közelít az elméleti arányhoz?')) +
-      '<div class="bs-row">' + seg('mode', [['dom', S.t('Domináns–recesszív')], ['int', 'Intermedier'], ['abo', S.t('Vércsoport')], ['x', S.t('Ivarhoz kötött')], ['di', 'Dihibrid']], mode, S.t('Öröklődés módja')) + '</div>' +
+      '<div class="bs-row">' + seg('mode', [['dom', S.t('Domináns–recesszív')], ['int', S.t('Intermedier')], ['abo', S.t('Vércsoport')], ['x', S.t('Ivarhoz kötött')], ['di', S.t('Dihibrid')]], mode, S.t('Öröklődés módja')) + '</div>' +
       '<p class="bs-small" data-bs="mhelp"></p>' +
-      '<div class="bs-par"><label class="bs-f"><span>♀ Anya</span><select data-bs="mom"></select></label><label class="bs-f"><span>♂ Apa</span><select data-bs="dad"></select></label></div>' +
+      S.t('<div class="bs-par"><label class="bs-f"><span>♀ Anya</span><select data-bs="mom"></select></label><label class="bs-f"><span>♂ Apa</span><select data-bs="dad"></select></label></div>') +
       '<div class="bs-pgrid"><div class="bs-tablewrap" data-bs="tab"></div><div data-bs="sum"></div></div>' +
-      '<h3 class="bs-h3">🎲 Dobd ki a gyerekeket!</h3>' +
+      S.t('<h3 class="bs-h3">🎲 Dobd ki a gyerekeket!</h3>') +
       S.t('<div class="bs-row"><button type="button" class="btn primary" data-n="1">+1</button><button type="button" class="btn primary" data-n="10">+10</button><button type="button" class="btn primary" data-n="100">+100</button><button type="button" class="btn primary" data-n="1000">+1000</button><button type="button" class="btn" data-bs="clr">↺ Nullázás</button>') +
       S.t('<label class="bs-f bs-f-in"><span>Figyelt tulajdonság</span><select data-bs="trk"></select></label></div>') +
       '<div class="bs-kids" data-bs="kids" aria-live="polite"></div><div data-bs="bars"></div><div data-bs="conv"></div>' +
@@ -683,7 +683,7 @@
       q(el, 'mhelp').innerHTML = S.inline(GEN_HELP[mode]);
       selM.innerHTML = M.mom.map(function (g) { return '<option value="' + g + '"' + (g === GEN_DEF[mode][0] ? ' selected' : '') + '>' + esc(genoLabel(mode, g)) + '</option>'; }).join('');
       selD.innerHTML = M.dad.map(function (g) { return '<option value="' + g + '"' + (g === GEN_DEF[mode][1] ? ' selected' : '') + '>' + esc(genoLabel(mode, g)) + '</option>'; }).join('');
-      selT.innerHTML = S.biosim.gen.phenoList(mode).map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+      selT.innerHTML = S.biosim.gen.phenoList(mode).map(function (p) { return '<option value="' + esc(p) + '">' + esc(S.t(p)) + '</option>'; }).join('');
       selT.value = { dom: 'zöld', int: 'rózsaszín', abo: '0', x: 'színvak fiú', di: 'zöld, ráncos' }[mode];
       update();
     }
@@ -694,7 +694,7 @@
       var rows = cr.rows.map(function (rg, i) {
         return '<tr><th>' + esc(supG(rg.join(''))) + '</th>' + cr.cells[i].map(function (k) {
           var ph = S.biosim.gen.pheno(mode, k);
-          return '<td title="' + esc(ph) + '"><span class="bs-gt">' + (PH_I[ph] || '') + esc(supG(k)) + '</span>' + dot(ph) + (mode === 'di' ? '' : '<small>' + esc(ph.replace('ép látású (hordozó) lány', S.t('hordozó lány'))) + '</small>') + '</td>';
+          return '<td title="' + esc(S.t(ph)) + '"><span class="bs-gt">' + (PH_I[ph] || '') + esc(supG(k)) + '</span>' + dot(ph) + (mode === 'di' ? '' : '<small>' + esc(ph === 'ép látású (hordozó) lány' ? S.t('hordozó lány') : S.t(ph)) + '</small>') + '</td>';
         }).join('') + '</tr>';
       }).join('');
       q(el, 'tab').innerHTML = '<table class="bs-punnett' + (mode === 'di' ? ' bs-di' : '') + S.t('"><caption>Punnett-tábla: ') + esc(supG(mom)) + ' × ' + esc(supG(dad)) + '</caption>' + th + rows + '</table>';
@@ -702,7 +702,7 @@
         return '<li><span class="bs-gt">' + esc(supG(k)) + '</span> ' + frac(cr.counts[k], T) + ' = ' + fmt(cr.counts[k] / T * 100, 1) + '%</li>';
       }).join('') + S.t('</ul><p class="bs-small">Arány: ') + ratio(cr.order.map(function (k) { return cr.counts[k]; })) + '</p>' +
         S.t('<b>Fenotípusok (megjelenés)</b><ul>') + cr.porder.map(function (p) {
-          return '<li>' + dot(p) + esc(p) + ': <b>' + frac(cr.pheno[p], T) + '</b> = ' + fmt(cr.pheno[p] / T * 100, 1) + '%</li>';
+          return '<li>' + dot(p) + esc(S.t(p)) + ': <b>' + frac(cr.pheno[p], T) + '</b> = ' + fmt(cr.pheno[p] / T * 100, 1) + '%</li>';
         }).join('') + S.t('</ul><p class="bs-small">Arány: ') + ratio(cr.porder.map(function (p) { return cr.pheno[p]; })) + '</p>';
       if (mode === 'x') {
         var son = 0, sonCB = 0, dau = 0, dauCB = 0;
@@ -728,13 +728,13 @@
     }
     function draw() {
       var n = hist.length, tp = selT.value;
-      q(el, 'kids').innerHTML = n ? S.t('<span class="bs-small">Az utolsó ') + kids.length + ' gyerek: </span>' + kids.map(function (k) { return '<span class="bs-kid" title="' + esc(k[1]) + '">' + dot(k[1]) + esc(supG(k[0])) + '</span>'; }).join('') :
+      q(el, 'kids').innerHTML = n ? S.t('<span class="bs-small">Az utolsó ') + kids.length + S.t(' gyerek: </span>') + kids.map(function (k) { return '<span class="bs-kid" title="' + esc(S.t(k[1])) + '">' + dot(k[1]) + esc(supG(k[0])) + '</span>'; }).join('') :
         S.t('<span class="bs-small">Még nem született gyerek. Nyomd meg a +1, +10, +100 vagy +1000 gombot!</span>');
       var T = cr.total;
       q(el, 'bars').innerHTML = '<div class="bs-bars">' + cr.porder.map(function (p) {
         var exp = cr.pheno[p] / T, obs = n ? (track[p] || 0) / n : 0;
-        return '<div class="bs-bar"><span class="bs-bl">' + dot(p) + esc(p) + '</span><span class="bs-bt"><i style="width:' + (obs * 100).toFixed(1) + '%;background:' + (PH_C[p] || '#999') + '"></i><em style="left:' + (exp * 100).toFixed(1) + S.t('%" title="várt arány"></em></span>') +
-          '<span class="bs-bv">' + (track[p] || 0) + ' db · ' + fmt(obs * 100, 1) + S.t('% <small>(várt ') + fmt(exp * 100, 1) + '%)</small></span></div>';
+        return '<div class="bs-bar"><span class="bs-bl">' + dot(p) + esc(S.t(p)) + '</span><span class="bs-bt"><i style="width:' + (obs * 100).toFixed(1) + '%;background:' + (PH_C[p] || '#999') + '"></i><em style="left:' + (exp * 100).toFixed(1) + S.t('%" title="várt arány"></em></span>') +
+          '<span class="bs-bv">' + (track[p] || 0) + S.t(' db · ') + fmt(obs * 100, 1) + S.t('% <small>(várt ') + fmt(exp * 100, 1) + '%)</small></span></div>';
       }).join('') + S.t('</div><p class="bs-small">Összesen <b>') + n.toLocaleString(S.locale || 'hu-HU') + S.t('</b> utód. A függőleges vonás a várt (elméleti) arányt jelzi.</p>');
       var expT = 0; cr.cells.forEach(function (row) { row.forEach(function (k) { if (S.biosim.gen.pheno(mode, k) === tp) expT++; }); }); expT /= T;
       if (n < 2) { q(el, 'conv').innerHTML = ''; return; }
@@ -745,10 +745,10 @@
       }
       var xt = [[0, '1']]; [1, 2, 3, 4].forEach(function (e) { if (e <= lmax + 1e-9) xt.push([e, String(Math.pow(10, e)).replace(/(\d)(?=(\d{3})+$)/g, '$1 ')]); });
       var sd = Math.sqrt(expT * (1 - expT) / n);
-      q(el, 'conv').innerHTML = '<div class="bs-cap">📉 „' + esc(tp) + S.t('” relatív gyakorisága a gyerekek számának függvényében (logaritmikus skála)</div>') +
+      q(el, 'conv').innerHTML = '<div class="bs-cap">📉 „' + esc(S.t(tp)) + S.t('” relatív gyakorisága a gyerekek számának függvényében (logaritmikus skála)</div>') +
         chart({ w: 520, h: 210, x0: 0, x1: Math.max(1, lmax), y0: 0, y1: 1, xt: xt, xl: S.t('gyerekek száma'), yl: S.t('gyakoriság'), yf: function (v) { return fmt(v * 100, 0) + '%'; }, label: S.t('Relatív gyakoriság'),
           series: [{ pts: pts, c: PH_C[tp] && tp !== 'fehér' ? PH_C[tp] : 'var(--accent)', w: 2.2 }], hl: [{ y: expT, c: 'var(--fg-2)', t: S.t('várt: ') + fmt(expT * 100, 1) + '%' }] }).html +
-        (isUni() ? '<p class="bs-small">🎓 Most: p̂ = ' + fmt(hist[n - 1] * 100, 2) + S.t('%, a várt szórás √(p(1−p)/n) = ') + fmt(sd * 100, 2) + S.t(' százalékpont; az eltérés ') + fmt(sd > 0 ? (hist[n - 1] - expT) / sd : 0, 2) + S.t(' szórásnyi.</p>') : '');
+        (isUni() ? S.t('<p class="bs-small">🎓 Most: p̂ = ') + fmt(hist[n - 1] * 100, 2) + S.t('%, a várt szórás √(p(1−p)/n) = ') + fmt(sd * 100, 2) + S.t(' százalékpont; az eltérés ') + fmt(sd > 0 ? (hist[n - 1] - expT) / sd : 0, 2) + S.t(' szórásnyi.</p>') : '');
     }
     onSeg(el, 'mode', function (v) { mode = v; S.store.set('biosim.gmode', v); fill(); });
     selM.addEventListener('change', update); selD.addEventListener('change', update);
@@ -818,13 +818,13 @@
   S.addWidget('biosim-csaladfa', function (el) {
     var st = S.store.get('biosim.ped', {}) || {}, cur = 0, tries = {};
     if (!st.done) st.done = {};
-    el.innerHTML = host(head(S.t('🌳 Családfa-elemzés – ') + PED.length + ' feladat', S.t('Olvasd le a családfáról, hogyan öröklődik a jelleg! **Jelmagyarázat:** ▢ férfi, ◯ nő, **sötét** jel = érintett (beteg/színvak), **?** = még meg nem született gyerek, a vízszintes vonal a szülőpár, alatta a gyerekeik. A **kiemelt** keretes személyről szól a kérdés. ') +
+    el.innerHTML = host(head(S.t('🌳 Családfa-elemzés – ') + PED.length + S.t(' feladat'), S.t('Olvasd le a családfáról, hogyan öröklődik a jelleg! **Jelmagyarázat:** ▢ férfi, ◯ nő, **sötét** jel = érintett (beteg/színvak), **?** = még meg nem született gyerek, a vízszintes vonal a szülőpár, alatta a gyerekeik. A **kiemelt** keretes személyről szól a kérdés. ') +
       S.t('Feltevések: a jelleg minden hordozó genotípusnál megjelenik (teljes penetrancia), és nincs új mutáció.')) +
       S.t('<div class="bs-row bs-pnav"><button type="button" class="btn" data-bs="prev">← Előző</button><div class="bs-pdots" data-bs="dots"></div><button type="button" class="btn" data-bs="next">Következő →</button></div>') +
       '<div class="bs-score" data-bs="score"></div><div data-bs="task"></div>');
     function score() {
       var n = 0, p = 0; Object.keys(st.done).forEach(function (k) { n++; p += st.done[k]; });
-      q(el, 'score').innerHTML = '✅ Megoldva: <b>' + n + ' / ' + PED.length + '</b> · 🏆 <b>' + p.toLocaleString(S.locale || 'hu-HU') + '</b> / ' + (PED.length * 1000).toLocaleString(S.locale || 'hu-HU') + S.t(' pont <span class="bs-small">(elsőre 1000, másodikra 500 pont)</span>');
+      q(el, 'score').innerHTML = S.t('✅ Megoldva: <b>') + n + ' / ' + PED.length + '</b> · 🏆 <b>' + p.toLocaleString(S.locale || 'hu-HU') + '</b> / ' + (PED.length * 1000).toLocaleString(S.locale || 'hu-HU') + S.t(' pont <span class="bs-small">(elsőre 1000, másodikra 500 pont)</span>');
       q(el, 'dots').innerHTML = PED.map(function (t, i) { return '<button type="button" class="bs-pd' + (i === cur ? ' on' : '') + (st.done[i] != null ? ' ok' : '') + '" data-i="' + i + '" aria-label="' + (i + 1) + '. feladat">' + (i + 1) + '</button>'; }).join('');
       Array.prototype.forEach.call(q(el, 'dots').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { cur = +b.dataset.i; show(); }); });
     }
@@ -866,7 +866,7 @@
   S.addWidget('biosim-sir', function (el) {
     var model = 'sir', P;
     el.innerHTML = host(head(S.t('🦠 Járványmodell – SIR és SEIR'), S.t('Egy 10 000 fős, elzárt közösségben 10 ember fertőzött. Mindenki lehet **fogékony** (S), **lappangó** (E, csak SEIR-ben), **fertőző** (I) vagy **gyógyult/védett** (R). Az **R0** azt mondja meg, hány embert fertőz meg átlagosan egy beteg, ha körülötte mindenki fogékony.')) +
-      '<div class="bs-row">' + seg('m', [['sir', 'SIR'], ['seir', S.t('SEIR (lappangással)')]], model, 'Modell') + '</div>' +
+      '<div class="bs-row">' + seg('m', [['sir', 'SIR'], ['seir', S.t('SEIR (lappangással)')]], model, S.t('Modell')) + '</div>' +
       '<div class="bs-grid"><div class="w-ctrl" data-bs="ctrl">' +
       rngC('R0', S.t('Alapszaporodási szám (R0)'), 0.5, 8, 0.1, 2.5, '', 1) +
       rngC('D', S.t('Átlagos fertőző időszak (D)'), 2, 21, 1, 7, 'nap', 0) +
@@ -903,8 +903,8 @@
       q(el, 'ch').innerHTML = chart({ w: 520, h: 250, x1: P.days, y1: N, xl: S.t('idő (nap)'), yl: S.t('emberek száma'), L: 52, label: S.t('A járvány lefolyása a modellben'), series: series, hl: hl,
         vl: s.peakDay > 0 && s.peakDay < P.days ? [{ x: s.peakDay, c: C.I, t: S.t('csúcs') }] : [] }).html;
       var total = s.everInfected, ended = s.final[2] + s.final[1] < 1;
-      var items = [[S.t('Kezdeti R (oltottság után)'), fmt(Reff, 2), Reff < 1 ? 'bs-good' : 'bs-bad'], [S.t('Nyájimmunitás küszöbe'), P.R0 > 1 ? fmt(thr * 100, 1) + ' %' : 'nincs (R0 ≤ 1)'],
-        [S.t('Csúcs: egyszerre fertőző'), fmt(s.peak, 0) + S.t(' fő (') + fmt(s.peak / N * 100, 1) + '%)'], [S.t('A csúcs napja'), s.peakDay ? s.peakDay + S.t('. nap') : S.t('rögtön az elején')],
+      var items = [[S.t('Kezdeti R (oltottság után)'), fmt(Reff, 2), Reff < 1 ? 'bs-good' : 'bs-bad'], [S.t('Nyájimmunitás küszöbe'), P.R0 > 1 ? fmt(thr * 100, 1) + ' %' : S.t('nincs (R0 ≤ 1)')],
+        [S.t('Csúcs: egyszerre fertőző'), fmt(s.peak, 0) + S.t(' fő (') + fmt(s.peak / N * 100, 1) + '%)'], [S.t('A csúcs napja'), s.peakDay ? S.t('{n}. nap', { n: s.peakDay }) : S.t('rögtön az elején')],
         [S.t('Összesen megfertőződött'), fmt(total, 0) + S.t(' fő (') + fmt(total / N * 100, 1) + '%)'], [S.t('Soha meg nem fertőződött fogékony'), fmt(sFin, 0) + S.t(' fő')]];
       if (isUni()) {
         var z = S.biosim.sir.finalSize(P.R0, 1 - vacc - 10 / N);
@@ -1023,7 +1023,7 @@
   }
   function rgb(c, k) { var v = colAt(c); k = k || 1; return 'rgb(' + Math.round(v[0] * k) + ',' + Math.round(v[1] * k) + ',' + Math.round(v[2] * k) + ')'; }
   function colName(c) { return c < 0.3 ? S.t('homokszínű') : c < 0.7 ? 'zöld' : 'barna'; }
-  var BGS = { homok: [0.06, '🏜️ Homok'], fu: [0.5, S.t('🌿 Fű')], kereg: [0.94, S.t('🌳 Sötét fakéreg')] };
+  var BGS = { homok: [0.06, S.t('🏜️ Homok')], fu: [0.5, S.t('🌿 Fű')], kereg: [0.94, S.t('🌳 Sötét fakéreg')] };
   S.addWidget('biosim-bogarak', function (el) {
     var W = 480, H = 320, bgKey = 'fu', mode = 'auto', P, pop = [], pos = [], alive = [], gen = 0, hist = [], cx, bgCv, eaten = 0, acc = 0, flash = null, r = S.biosim.rng((Date.now() % 9973) + 3);
     el.innerHTML = host(head(S.t('🪲 Természetes szelekció – bogarak és a madár'), S.t('A bogarak színe öröklődik, de az utódoknál kicsit **változhat** (mutáció). A madár azokat a bogarakat veszi észre könnyebben, amelyek **elütnek a háttértől**. Minden nemzedékben a bogarak felét megeszi, a túlélők szaporodnak. Hogyan változik a színük?')) +
@@ -1185,7 +1185,7 @@
         series.push({ pts: pts, c: LINE_C[k], w: 1.6 });
       }
       q(el, 'ch').innerHTML = chart({ w: 520, h: 260, x1: P.G, y0: 0, y1: 1, xl: S.t('nemzedék'), yl: S.t('az A allél gyakorisága'), yf: function (v) { return fmt(v * 100, 0) + '%'; }, label: S.t('Allélgyakoriság 12 populációban'), series: series, hl: [{ y: P.p0, c: 'var(--muted)' }] }).html;
-      var items = [[S.t('Rögzült (A = 100%)'), fix + ' / 12', 'bs-good'], ['Elveszett (A = 0%)', lost + ' / 12', 'bs-bad'], [S.t('Még változó'), (12 - fix - lost) + ' / 12']];
+      var items = [[S.t('Rögzült (A = 100%)'), fix + ' / 12', 'bs-good'], [S.t('Elveszett (A = 0%)'), lost + ' / 12', 'bs-bad'], [S.t('Még változó'), (12 - fix - lost) + ' / 12']];
       if (isUni()) items.push([S.t('Rögzülés esélye (Kimura)'), fmt(S.biosim.evo.fixProb(P.p0, N, P.s) * 100, 1) + ' %'], ['4Ns', fmt(4 * N * P.s, 1)], [S.t('t̄ (semleges, elméleti)'), fmt(S.biosim.evo.meanAbsorb(P.p0, N), 0) + S.t(' nemzedék')]);
       q(el, 'res').innerHTML = res(items);
     }
@@ -1229,7 +1229,7 @@
       '<div class="bs-cards">' + SIMS.map(function (s) {
         return '<a class="card bs-card" href="#/biosim/' + s[0] + '"><span class="bs-ico" aria-hidden="true">' + s[1] + '</span><b>' + esc(s[2]) + '</b><small>' + esc(s[3]) + '</small>' + (sn[s[0]] ? S.t('<span class="bs-seen" title="Már kipróbáltad">✓</span>') : '') + '</a>';
       }).join('') + '</div>' +
-      '<div class="bs-rel"><b>📚 A tananyag:</b> ' + ['biologia', 'bio-alap'].filter(function (id) { return (S.subjects || []).some(function (s) { return s.id === id; }); }).map(function (id) {
+      S.t('<div class="bs-rel"><b>📚 A tananyag:</b> ') + ['biologia', 'bio-alap'].filter(function (id) { return (S.subjects || []).some(function (s) { return s.id === id; }); }).map(function (id) {
         return '<a class="chip" href="#/tantargy/' + id + '">' + esc(subjTitle(id)) + '</a>';
       }).join(' ') + (S.routes && S.routes.labor ? S.t(' <a class="chip" href="#/labor">🧪 Virtuális labor</a>') : '') + '</div>' +
       S.t('<p class="bs-small">💡 A szimulációk leckébe is beilleszthetők interaktív elemként (pl. <code>widget: { type: \'biosim-punnett\' }</code>).</p>');

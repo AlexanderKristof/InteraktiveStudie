@@ -367,6 +367,14 @@
   /* =====================================================================
    * 2. TÁBLÁZAT-GYAKORLÓ
    * ===================================================================== */
+  /* nem magyar felületen angol függvénynevek és vessző a megjelenített megoldásban, angol szöveg a HA-feladatban */
+  var HUL = S.lang === 'hu', PASS = HUL ? 'megfelelt' : 'pass', FAIL = HUL ? 'nem felelt meg' : 'fail';
+  var EN_FN = { SZUM: 'SUM', 'ÁTLAG': 'AVERAGE', HA: 'IF', DARAB: 'COUNT', DARAB2: 'COUNTA', DARABTELI: 'COUNTIF', SZUMHA: 'SUMIF', 'KEREKÍTÉS': 'ROUND', 'ÉS': 'AND', VAGY: 'OR' };
+  function haT(r) { return '=HA(B' + r + '>=50;"' + PASS + '";"' + FAIL + '")'; }
+  function showF(f) {
+    if (HUL) return f;
+    return String(f).replace(/[A-ZÁÉÍÓÖŐÚÜŰ][A-ZÁÉÍÓÖŐÚÜŰ0-9]*(?=\()/g, function (n) { return EN_FN[n] || n; }).replace(/;/g, ',');
+  }
   var TASKS = [
     { id: 'osszeadas', set: 'alap', title: S.t('Összeadás képlettel'), cols: 3, rows: 7,
       text: S.t('A bevásárlólistán három tétel van. Írd a **B5** cellába azt a képletet, amely összeadja a három árat!\n\nKattints a B5 cellára, és írd be: `=B2+B3+B4`, majd nyomj **Entert**.'),
@@ -407,7 +415,7 @@
       text: S.t('Egy tanfolyam záróvizsgáján **legalább 50 pont** kell a sikerhez. Írd a **C** oszlopba a HA függvénnyel: ha a pont legalább 50, akkor „megfelelt”, különben „nem felelt meg”.\n\nC2-be: `=HA(B2>=50;"megfelelt";"nem felelt meg")`, majd töltsd ki lefelé C6-ig.'),
       hint: S.t('A HA három része pontosvesszővel elválasztva: feltétel; mi legyen, ha igaz; mi legyen, ha hamis. A szöveget idézőjelbe kell tenni. A „legalább” jele: >='),
       data: { A1: S.t('Név'), B1: 'Pont', C1: S.t('Eredmény'), A2: 'Kati', B2: '72', A3: 'Laci', B3: '49', A4: 'Marika', B4: '50', A5: S.t('Nándor'), B5: '31', A6: 'Olga', B6: '88' },
-      targets: { C2: '=HA(B2>=50;"megfelelt";"nem felelt meg")', C3: '=HA(B3>=50;"megfelelt";"nem felelt meg")', C4: '=HA(B4>=50;"megfelelt";"nem felelt meg")', C5: '=HA(B5>=50;"megfelelt";"nem felelt meg")', C6: '=HA(B6>=50;"megfelelt";"nem felelt meg")' }, must: 'HA' },
+      targets: { C2: haT(2), C3: haT(3), C4: haT(4), C5: haT(5), C6: haT(6) }, must: 'HA' },
     { id: 'ha-szallitas', set: 'halado', title: S.t('HA számokkal: szállítási díj'), cols: 3, rows: 7,
       text: S.t('Egy webshop **15 000 Ft-tól ingyen** szállít, alatta **1 490 Ft** a szállítás. Írd a **C** oszlopba a szállítási díjat a HA függvénnyel (C2-től C5-ig)!\n\nSegítség: `=HA(B2>=15000;0;1490)`'),
       hint: S.t('Ha a feltétel teljesül (a kosár legalább 15 000 Ft), a díj 0; különben 1490. Számot nem kell idézőjelbe tenni.'),
@@ -465,12 +473,13 @@
     });
     for (id in task.targets) if (!res.cells[id]) res.ok = false;
     if (task.must) {
-      var used = Object.keys(task.targets).some(function (t) { return S.norm(user[t] || '').toUpperCase().indexOf(S.norm(task.must).toUpperCase()) >= 0; });
+      var names = [task.must].concat(Object.keys(ALIAS).filter(function (k) { return ALIAS[k] === task.must; }));
+      var used = Object.keys(task.targets).some(function (t) { return names.some(function (nm) { return S.norm(user[t] || '').toUpperCase().indexOf(S.norm(nm).toUpperCase()) >= 0; }); });
       if (!used) mustMissing = true;
     }
     if (anyMissing) res.msgs.push(S.t('Van olyan kért cella, amelyikben nincs **képlet**. A képlet mindig **=** jellel kezdődik.'));
     if (anyHard) res.msgs.push(S.t('Úgy tűnik, valahol számot írtál be a cellahivatkozás helyett. Ha a táblázat adatai változnak, a képletnek is helyes eredményt kell adnia – hivatkozz a cellákra (például B2)!'));
-    if (res.ok && mustMissing) res.msgs.push(S.t('Jó az eredmény! Próbáld meg a feladatban kért **') + task.must + S.t('** függvénnyel is – sok adatnál az sokkal rövidebb.'));
+    if (res.ok && mustMissing) res.msgs.push(S.t('Jó az eredmény! Próbáld meg a feladatban kért **') + showF(task.must + '(').slice(0, -1) + S.t('** függvénnyel is – sok adatnál az sokkal rövidebb.'));
     return res;
   }
   S.digiCheckTask = checkTask;
@@ -606,7 +615,7 @@
       else if (a === 'chartclose') chartEl.hidden = true;
       else if (a === 'hint') { var h = el.querySelector('.dg-hint'); h.hidden = !h.hidden; }
       else if (a === 'sol') {
-        fbEl.innerHTML = S.t('<div class="note tip"><b class="t">Egy lehetséges megoldás</b><ul>') + Object.keys(cur.targets).map(function (id) { return '<li><b>' + id + '</b>: <code>' + esc(cur.targets[id]) + '</code></li>'; }).join('') + S.t('</ul><p>Írd be magad, és nyomd meg az Ellenőrzést!</p></div>');
+        fbEl.innerHTML = S.t('<div class="note tip"><b class="t">Egy lehetséges megoldás</b><ul>') + Object.keys(cur.targets).map(function (id) { return '<li><b>' + id + '</b>: <code>' + esc(showF(cur.targets[id])) + '</code></li>'; }).join('') + S.t('</ul><p>Írd be magad, és nyomd meg az Ellenőrzést!</p></div>');
       } else if (a === 'check') {
         var user = {}; for (var k in sheet.raw) user[k] = sheet.raw[k];
         var r = checkTask(cur, user);
@@ -640,11 +649,11 @@
       files: ['leletek-2026.pdf', 'nyaralas-fotok.zip'] },
     { id: 'szomszedok', title: S.t('Meghívó sok embernek (titkos másolat)'), formal: false,
       task: S.t('Hívd meg a lépcsőház lakóit egy **udvartakarításra szombat reggel 9 órára**. Három címre küldöd: lakas1@pelda.hu, lakas2@pelda.hu, lakas3@pelda.hu. A lakók **ne lássák egymás e-mail-címét**, ezért mindhármat a **Titkos másolat (Bcc)** mezőbe írd! A **Címzett** mezőbe a **saját** címed kerüljön: en@pelda.hu.'),
-      to: ['en@pelda.hu'], cc: [], bcc: ['lakas1@pelda.hu', 'lakas2@pelda.hu', 'lakas3@pelda.hu'], attach: '', subj: [S.t('takarít'), S.t('meghív'), 'udvar', 'szombat'], must: [[/9|kilenc/, S.t('az időpont (9 óra)')], [/szombat/i, S.t('a nap (szombat)')]],
+      to: ['en@pelda.hu'], cc: [], bcc: ['lakas1@pelda.hu', 'lakas2@pelda.hu', 'lakas3@pelda.hu'], attach: '', subj: [S.t('takarít'), S.t('meghív'), 'udvar', 'szombat'], must: [[/9|kilenc|nine/i, S.t('az időpont (9 óra)')], [/szombat|saturday/i, S.t('a nap (szombat)')]],
       files: ['udvar-terkep.jpg'] },
     { id: 'reklamacio', title: S.t('Panasz egy webshopnak'), formal: true,
       task: S.t('A webshopból (ugyfelszolgalat@webshop-pelda.hu) rendelt **vízforraló hibásan** érkezett. Írj udvarias, de határozott **panaszlevelet**: írd bele a **rendelésszámot (12345)**, hogy mi a hiba, és mit kérsz (**csere vagy pénz-visszafizetés**). **Csatold a fényképet** a hibáról!'),
-      to: ['ugyfelszolgalat@webshop-pelda.hu'], cc: [], bcc: [], attach: 'hibas-vizforralo.jpg', subj: ['12345', 'rendel', 'panasz', S.t('reklamáció'), 'reklamacio', S.t('hibás'), 'hibas'], must: [['12345', S.t('a rendelésszám (12345)')], [/csere|cserél|visszafizet|visszautal|visszatérít/i, S.t('hogy mit kérsz (csere vagy visszafizetés)')]],
+      to: ['ugyfelszolgalat@webshop-pelda.hu'], cc: [], bcc: [], attach: 'hibas-vizforralo.jpg', subj: ['12345', 'rendel', 'panasz', S.t('reklamáció'), 'reklamacio', S.t('hibás'), 'hibas'], must: [['12345', S.t('a rendelésszám (12345)')], [/csere|cserél|visszafizet|visszautal|visszatérít|replace|exchange|refund|money back/i, S.t('hogy mit kérsz (csere vagy visszafizetés)')]],
       files: ['hibas-vizforralo.jpg', 'szamla-12345.pdf', 'nyaralas-fotok.zip'] }
   ];
   S.addWidget('digi-email', function (el) {
@@ -687,9 +696,9 @@
       add(sameSet(bcc, sc.bcc), sc.bcc.length ? S.t('A Titkos másolat (Bcc) mező jó: a lakók nem látják egymás címét.') : S.t('A Titkos másolat mezőt jól hagytad üresen.'), sc.bcc.length ? S.t('A **Titkos másolat** mezőbe ezek kellenek: ') + sc.bcc.join(', ') + S.t('. Ha a Címzett vagy a Másolat mezőbe írod őket, mindenki látja mindenki címét.') : S.t('Ebben a feladatban nem kell titkos másolat.'));
       add(subj.length >= 4 && sc.subj.some(function (w) { return S.norm(subj).indexOf(S.norm(w)) >= 0; }), S.t('A tárgy rövid és lényegre törő.'), subj ? S.t('A **tárgy** legyen beszédesebb: a címzett már a levél megnyitása előtt értse, miről szól (például: „') + sc.subj[0] + '…”).' : S.t('Hiányzik a **tárgy**. Tárgy nélküli levelet sokan elsiklanak, vagy a levelezőprogram kéretlennek gondolja.'));
       var first = lines[0] || '';
-      var greet = sc.formal ? /^(tisztelt|kedves|jó napot|jo napot|üdvözlöm|udvozlom)/i : /^(kedves|szia|sziasztok|drága|draga|tisztelt|jó napot|jo napot|hello|helló|szervusz|kedveseim)/i;
+      var greet = sc.formal ? /^(tisztelt|kedves|jó napot|jo napot|üdvözlöm|udvozlom|dear|good morning|good afternoon|hello)/i : /^(kedves|szia|sziasztok|drága|draga|tisztelt|jó napot|jo napot|hello|helló|szervusz|kedveseim|dear|hi\b|hey)/i; /* angol megszólítás is jó */
       add(greet.test(first), S.t('Van megszólítás.'), sc.formal ? S.t('Kezdd **megszólítással**: hivatalos levélben például „Tisztelt Doktor Úr/Asszony!” vagy „Jó napot kívánok!”') : S.t('Kezdd **megszólítással**, például „Kedves Anna!” vagy „Kedves Szomszédok!”'));
-      var closeRe = /(üdvözlettel|udvozlettel|tisztelettel|köszönettel|koszonettel|köszönöm|koszonom|szeretettel|ölel|olel|puszi|szép napot|szep napot|üdv|udv)/i;
+      var closeRe = /(üdvözlettel|udvozlettel|tisztelettel|köszönettel|koszonettel|köszönöm|koszonom|szeretettel|ölel|olel|puszi|szép napot|szep napot|üdv|udv|regards|sincerely|best wishes|thank you|thanks|love|yours|cheers)/i;
       var tail = lines.slice(-3).join(' ');
       add(closeRe.test(tail), S.t('Van elköszönés.'), S.t('A végén **köszönj el**: például „Üdvözlettel:”, „Köszönettel:” vagy „Szeretettel:”.'));
       var last = lines[lines.length - 1] || '';
