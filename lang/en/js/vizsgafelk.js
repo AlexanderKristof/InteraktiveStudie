@@ -4,6 +4,7 @@ STUDIE.addLang('en', {
 "helyes válasz ·": "correct answers ·",
 "kérdés": "questions",
 "(ebből": "(of which",
+"Indítás": "Start",
 ">Ellenőrzés": ">Check",
 "Helyes:": "Correct:",
 "\">🛠️ Hibakereső:": "\">🛠️ Troubleshooter:",

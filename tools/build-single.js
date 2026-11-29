@@ -34,7 +34,7 @@ html = html.replace(/\s*<script data-lazy="([^"]*)" data-src="[^"]+"><\/script>/
 html = html.replace(/<script data-lazy="([^"]*)" data-src="([^"]+)"><\/script>/g, (_, g, src) => {
   if (!fs.existsSync(path.join(root, src))) { console.warn('Hiányzó fájl, kihagyva: ' + src); return ''; }
   const code = fs.readFileSync(path.join(root, src), 'utf8').replace(/<\/script/gi, '<\\/script');
-  return '<script type="text/x-lazy" data-lazy="' + g + '">/* ' + src + ' */\n' + code + '\n</script>';
+  return '<script type="text/x-lazy" data-lazy="' + g + '" data-src="' + src + '">/* ' + src + ' */\n' + code + '\n</script>';
 });
 // Egyfájlos módban nincs manifest és service worker; az ikon beágyazva.
 html = html.replace(/\s*<link rel="manifest"[^>]*>/, '');

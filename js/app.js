@@ -178,7 +178,7 @@
           '<div class="grid">' + list.map(function (s) {
             var st = subjectStats(s);
             return '<a class="card tile" style="--tile:' + s.color + '" href="#/tantargy/' + s.id + '">' +
-              '<span class="ico">' + s.icon + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huAttr(s) + '>' + esc(s.description) + '</p>' +
+              '<span class="ico">' + s.icon + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p>' +
               '<span class="meta">' + T('{n} lecke · {d} kész', { n: st.total, d: st.done }) + '</span><span class="bar"><i style="width:' + st.pct + '%"></i></span></a>';
           }).join('') + '</div>';
       }).join('') +
@@ -222,7 +222,7 @@
 
   function modelTile(m) {
     return '<a class="card tile" style="--tile:' + (m.color || '#2357d9') + '" href="#/felfedezo/' + m.id + '">' +
-      '<span class="ico">' + m.icon + '</span><h3>' + esc(m.title) + S.trBadge(m) + '</h3><p' + S.huAttr(m) + '>' + esc(m.summary) + '</p>' +
+      '<span class="ico">' + m.icon + '</span><h3>' + esc(m.title) + S.trBadge(m) + '</h3><p' + S.huTitleAttr(m) + '>' + esc(m.summary) + '</p>' +
       '<span class="meta">' + T('{n} alkatrész', { n: m.parts.length }) + (m.steps ? ' · ' + T('{n} gyártási lépés', { n: m.steps.length }) : '') + '</span></a>';
   }
 
@@ -234,7 +234,7 @@
     main.innerHTML =
       '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + '</span><span>›</span><span>' + esc(s.title) + '</span></nav>' +
       '<div class="subject-head" style="--tile:' + s.color + '"><span class="ico">' + s.icon + '</span><div><h1>' + esc(s.title) + S.trBadge(s) + '</h1>' +
-      '<p class="lead" style="margin:0"' + S.huAttr(s) + '>' + esc(s.description) + '</p></div></div>' +
+      '<p class="lead" style="margin:0"' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p></div></div>' +
       (s.intro ? '<div class="lesson-body"' + S.huAttr(s) + '>' + md(s.intro) + '</div>' : '') +
       '<div class="row" style="--tile:' + s.color + ';margin-top:10px"><span class="muted">' + T('{d} / {n} lecke kész', { d: st.done, n: st.total }) + '</span><span class="bar" style="flex:1;max-width:260px"><i style="width:' + st.pct + '%"></i></span></div>' +
       '<div class="row" style="margin-top:14px"><a class="btn primary" href="#/teszt?targy=' + s.id + '">' + T('📝 Teszt ebből a tantárgyból') + '</a><a class="btn" href="#/kartyak/' + s.id + '">' + T('🃏 Tanulókártyák') + '</a><a class="btn" href="#/osszeallito?g=' + s.id + '">' + T('🧩 Vizsgakérdések összeállítása') + '</a><a class="btn" href="#/felkeszito">' + T('📅 Felkészülés dolgozatra') + '</a><button type="button" class="btn" id="syllabus">' + T('🖨 Tanmenet') + '</button><a class="btn" href="#/fuzet/' + s.id + '">' + T('📓 Jegyzetfüzet') + '</a></div>' +
@@ -242,7 +242,7 @@
         var d = isDone(s.id, l.id), lv = LEVELS[l.level || 1];
         var p = progress[lessonKey(s.id, l.id)];
         return '<li><a class="card" href="#/lecke/' + s.id + '/' + l.id + '"><span class="num' + (d ? ' done' : '') + '">' + (d ? '✓' : i + 1) + '</span>' +
-          '<span class="txt"' + S.huAttr(l) + '><b>' + esc(l.title) + '</b><span>' + esc(l.summary) + '</span></span>' +
+          '<span class="txt"' + S.huTitleAttr(l) + '><b>' + esc(l.title) + '</b><span>' + esc(l.summary) + '</span></span>' +
           '<span class="row" style="flex:none;gap:6px">' + (S.lang !== 'hu' && ((!l._tr && s._tr) || l.region === 'HU') ? S.trBadge(l) : '') + '<span class="badge ' + lv[1] + '">' + lv[0] + '</span>' +
           (p && p.quizBest != null ? '<span class="badge">' + T('kvíz {p}%', { p: p.quizBest }) + '</span>' : '') + '</span></a></li>';
       }).join('') + '</ol>';
@@ -290,7 +290,7 @@
       '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + T('{n}. lecke', { n: idx + 1 }) + '</span></nav>' +
       '<div class="lesson"><article class="lesson-body">' +
       '<div class="row" style="gap:8px;margin-bottom:6px"><span class="badge ' + lv[1] + '">' + lv[0] + '</span>' + (l.minutes ? '<span class="badge">' + T('⏱ kb. {n} perc', { n: l.minutes }) + '</span>' : '') + S.trBadge(l._tr ? l : (s.region === 'HU' || l.region === 'HU' ? { region: 'HU' } : l)) + '</div>' +
-      '<div' + S.huAttr(l) + '><h1>' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p></div>' + (S.toolsHtml ? S.toolsHtml('lecke:' + key) : '') +
+      '<div' + S.huTitleAttr(l) + '><h1>' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p></div>' + (S.toolsHtml ? S.toolsHtml('lecke:' + key) : '') +
       (S.routes && S.routes.hangos ? '<p class="hg-listen"><a class="btn sm" href="#/hangos/' + s.id + '/' + l.id + '">' + T('🎧 Hallgasd meg') + '</a></p>' : '') +
       uniTop + '<div class="i18n-content"' + S.huAttr(l) + '>' + body + '</div>' + widgets +
       (models.length ? '<h2>' + T('Nézz bele!') + '</h2><p class="muted">' + T('Ehhez a leckéhez kapcsolódó szétszedhető modellek:') + '</p><div class="related">' + models.map(function (m) {
@@ -614,7 +614,9 @@
         return;
       }
       touched = false;
-      S.afterLazy(function () {
+      /* csak a tananyag-oldalak hivatkoznak sok más fájlra; az oldal-modulok (füzet, labor …) és az Újdonságok saját
+       * állapotot is írnak az első megjelenéskor (pl. „láttam”), ezért azokat nem rajzoljuk újra */
+      if (/^(lecke|tantargy|kartyak|felfedezo|egyetem|nyelv|nyelvek|fuzet)$/.test(seg[0])) S.afterLazy(function () {
         if (location.hash !== want || tok !== routeTok || touched) return;
         var y = window.scrollY, log = S.logActivity;
         S.logActivity = function () {}; /* ugyanaz az oldal: ne számoljuk kétszer */

@@ -29,5 +29,14 @@ STUDIE.addLang('en', {
 "A kérdések minden alkalommal a szakszótárból generálódnak újra.": "The questions are generated afresh from the glossary every time.",
 "🎒 Iskolai szinten vagy": "🎒 You are at school level",
 "🎓 Szakmai magyarázat (egyetemi szint, szakszavakkal) – kattints a lenyitáshoz": "🎓 Technical explanation (university level, with terms) – click to expand",
-"Vissza a szótárhoz": "Back to the glossary"
+"Vissza a szótárhoz": "Back to the glossary",
+"⚙️ Mérnöki tudományok": "⚙️ Engineering",
+"💻 Informatika": "💻 Computer science",
+"🔬 Matematika és természettudomány": "🔬 Mathematics and natural sciences",
+"🧬 Orvos- és élettudomány": "🧬 Medicine and life sciences",
+"📊 Gazdaság- és társadalomtudomány": "📊 Economics and social sciences",
+"📚 Egyéb": "📚 Other",
+"📘 BSc – alapképzés": "📘 BSc – bachelor’s level",
+"{n} szakszó": {"one":"{n} term","other":"{n} terms"},
+"{n} képlet": {"one":"{n} formula","other":"{n} formulas"}
 });

@@ -3,6 +3,17 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-11-29-melylink-angol', date: '2026-11-29', title: '⚡ Tízszer gyorsabb közvetlen linkek, 🇬🇧 angol címek és 2142 új angol kérdés',
+    plus: [['11×', 'gyorsabban nyílik egy lecke- vagy modell-link lassú 3G-n (147 s → 13 s)'], ['+2142', 'angol tesztkérdés (összesen kb. 3080)'], ['+924', 'angol cím és rövid leírás'], ['+221', 'angol idővonal-esemény'], ['+60', 'angol Tudtad?-tény']],
+    items: [
+      ['⚡ Egy megosztott lecke-, modell- vagy füzetlink most csak a saját részét tölti le először: 4G-n kb. 1 s alatt megnyílik (eddig 9 s)', '#/lecke/fizika/newton'],
+      ['⚡ Az angol kezdőlap lassú 3G-n 23 s helyett 14 s alatt jelenik meg', '#/en/'],
+      ['🇬🇧 934 szakmai és 1208 általános angol tesztkérdés – angolul most már szinte minden témakörből van teszt', '#/en/teszt'],
+      ['🇬🇧 Angolul a tantárgyak, leckék, modellek és alkatrészeik, kurzusok, útvonalak, füzetek és hibakeresők címei is', '#/en/'],
+      ['🇬🇧 Angol idővonal (142 világtörténeti esemény teljes szöveggel), 238 képlet neve, 46 pálya leírása, 60 új Tudtad?-tény', '#/en/idovonal'],
+      ['🔊 A felolvasó a lefordított címeket angol kiejtéssel olvassa', '']
+    ] });
+
   N({ id: '2026-11-29-gyors-angol', date: '2026-11-29', title: '⚡ Négyszer gyorsabb indulás, ♿ akadálymentesség, 🇬🇧 angol tesztkérdések',
     plus: [['4,5×', 'gyorsabb kezdőlap telefonon (5,0 s → 1,1 s)'], ['−91%', 'letöltés az első képernyőig'], ['720 → 0', 'akadálymentességi hiba'], ['+942', 'angol tesztkérdés'], ['+5500', 'angol szövegrész']],
     items: [

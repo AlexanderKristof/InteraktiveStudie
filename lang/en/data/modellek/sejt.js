@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "Állati sejt – metszet": "Animal cell – cross-section",
 "sematikus rajz, nem méretarányos": "schematic drawing, not to scale",
-"egy emberi sejt átmérője kb. 10–30 µm (0,01–0,03 mm)": "a human cell is about 10–30 µm across (0.01–0.03 mm)"
+"egy emberi sejt átmérője kb. 10–30 µm (0,01–0,03 mm)": "a human cell is about 10–30 µm across (0.01–0.03 mm)",
+"citoszol": "cytosol"
 });

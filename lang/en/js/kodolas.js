@@ -391,6 +391,7 @@ STUDIE.addLang('en', {
 "teszt nem megy át – nézd meg a táblázatot lent!": "tests fail – see the table below!",
 "Biztosan megnézed a mintamegoldást? Próbáld meg előbb egyedül – a tipp is segíthet!": "Do you really want to see the model solution? Try it on your own first – the hint may help too!",
 "Lecseréled a saját kódodat a mintamegoldásra?": "Replace your own code with the model solution?",
+"Következő:": "Next:",
 "\">Következő:": "\">Next:",
 ". sorban nyitott „": ". line, an open “",
 "elem)]": "elements)]",

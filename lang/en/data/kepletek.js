@@ -26,5 +26,11 @@ STUDIE.addLang('en', {
 "hőmérséklet": "temperature",
 "Statisztika": "Statistics",
 "Kamatos kamat": "Compound interest",
-"Összeg": "Amount"
+"Összeg": "Amount",
+"(α radiánban)": "(α in radians)",
+"(T = állandó)": "(T = constant)",
+"(p = állandó)": "(p = constant)",
+"(V = állandó)": "(V = constant)",
+"(termékek) − Σ Δ": "(products) − Σ Δ",
+"(kiindulási anyagok)": "(reactants)"
 });

@@ -18,15 +18,21 @@
   S.addStubs = function (d) {
     /* útvonal szerinti részbetöltési terv (js/lazy.js: S.lazyRoute) */
     if (d.lazy) S.lazyPlans = d.lazy;
+    /* 🌍 a lefordított tantárgyak / modellek neve a helyőrzőkön is (a valódi fájl és a fordítása később érkezik) */
+    var tr = d.tr && S.lang && S.lang !== 'hu' && S.dicts && S.dicts[S.lang] && d.tr[S.lang];
     (d.subjects || []).forEach(function (s) {
       if (S.subjects.some(function (x) { return x.id === s.id; })) return;
       s._stub = true;
-      s.lessons = s.lessons.map(function (l) { return { id: l[0], title: l[1], summary: '', sections: [], quiz: [], _stub: true }; });
+      var ts = tr && tr.subjects && tr.subjects[s.id];
+      if (ts) { if (ts[0]) s.title = ts[0]; if (ts[1]) s.description = ts[1]; s._tr = true; }
+      s.lessons = s.lessons.map(function (l) { var t = ts && ts[2] && ts[2][l[0]]; return { id: l[0], title: t || l[1], summary: '', sections: [], quiz: [], _stub: true, _tr: !!t }; });
       S.subjects.push(s);
     });
     (d.models || []).forEach(function (m) {
       if (S.models[m.id]) return;
       m._stub = true;
+      var tm = tr && tr.models && tr.models[m.id];
+      if (tm) { if (tm[0]) m.title = tm[0]; if (tm[1]) m.summary = tm[1]; m._tr = true; }
       var i, a = [], b = [];
       for (i = 0; i < m.parts; i++) a.push({ id: '', name: '', what: '' });
       for (i = 0; i < m.steps; i++) b.push({ title: '', text: '' });

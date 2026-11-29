@@ -43,7 +43,7 @@
 
     root.innerHTML =
       '<nav class="crumbs">' + crumbs + '</nav>' +
-      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">' + S.t('🎓 Egyetemi nézet') + '</span>' : '') + S.trBadge(m) + '</h1><p class="lead"' + S.huAttr(m) + '>' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
+      '<h1>' + m.icon + ' ' + esc(m.title) + (uniMode ? ' <span class="lvl-badge">' + S.t('🎓 Egyetemi nézet') + '</span>' : '') + S.trBadge(m) + '</h1><p class="lead"' + S.huTitleAttr(m) + '>' + esc(m.summary) + '</p>' + (S.toolsHtml ? S.toolsHtml('modell:' + m.id) : '') +
       '<div class="ex-layout">' +
       '<div class="ex-stage card"><div class="ex-toolbar">' +
       '<button type="button" class="btn primary" id="ex-explode">' + S.t('⇱ Szétszedés') + '</button>' +
@@ -53,8 +53,8 @@
       (m.scale ? '<span class="scale">' + S.t('Valódi méret:') + ' ' + esc(m.scale) + '</span>' : '') + '</div>' +
       '<svg class="ex-svg" id="ex-svg" viewBox="' + vb + '" role="group" aria-label="' + esc(S.t('{x} alkatrészei', { x: m.title })) + '">' +
       (m.backdrop || '') + partsSvg + '<g id="ex-parts-end"></g>' + (m.overlay || '') + '<g id="ex-badges-layer"></g></svg>' +
-      '<div class="part-chips" id="ex-chips"' + S.huAttr(m) + '>' + m.parts.map(function (p, i) {
-        return '<button type="button" data-id="' + p.id + '"><i>' + (i + 1) + '</i>' + (uniMode && sci(p) ? '<span class="chip-sci">' + esc(sci(p)) + '</span><small>' + esc(p.name) + '</small>' : esc(p.name)) + '</button>';
+      '<div class="part-chips" id="ex-chips">' + m.parts.map(function (p, i) {
+        return '<button type="button" data-id="' + p.id + '"' + S.huTitleAttr(p._trt ? p : m) + '><i>' + (i + 1) + '</i>' + (uniMode && sci(p) ? '<span class="chip-sci">' + esc(sci(p)) + '</span><small>' + esc(p.name) + '</small>' : esc(p.name)) + '</button>';
       }).join('') + '</div></div>' +
       '<aside class="ex-info card" id="ex-info" aria-live="polite"></aside></div>' +
       (m.steps && m.steps.length ? '<h2>' + S.t('Hogyan készül? – lépésről lépésre') + '</h2><div class="steps card" id="ex-steps"' + S.huAttr(m) + '></div>' : '') +

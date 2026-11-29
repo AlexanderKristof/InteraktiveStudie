@@ -25,7 +25,7 @@
   var state = 0, waiting = []; /* 0: nem indult, 1: folyamatban, 2: kész */
   var total = 0, loaded = 0;
   var list = null, bySrc = {}, next = 0, inflight = 0, inline = false;
-  var MAX = 12; /* egyszerre ennyi háttérkérés: így egy mélylink fájljai nem kerülnek a teljes sor végére */
+  var MAX = 24; /* egyszerre ennyi háttérkérés: így egy mélylink fájljai nem kerülnek a teljes sor végére */
   var goal = null; /* a „Tananyag betöltése…” jelző célja: egy terv elemei (vagy null: minden) */
   S.lazyReady = false;
   /* nyelvi csoportok (pl. data-lazy="en"): csak a választott nyelvé töltődik le (js/i18n.js) */
@@ -118,6 +118,7 @@
   function finish() {
     state = 2; S.lazyReady = true; goal = null;
     restoreOrder();
+    reapply();
     /* a gyorsindító index (data/kezdolap.js) megmaradt helyőrzői (pl. közben törölt tantárgy) eltűnnek */
     if (S.dropStubs) S.dropStubs();
     /* a js/app.js induláskor ezeket a helyőrzőkre futtatta; most a valódi leckékre (mindkettő többször is hívható) */
@@ -128,6 +129,20 @@
     var sp = document.getElementById('search-pop'), si = document.getElementById('search');
     if (sp && si && document.activeElement === si && si.value.trim()) si.dispatchEvent(new Event('input'));
     warmOffline();
+  }
+  /* 🌍 a soron kívül (mélylinknél előre) lefutott címfordítás (data/en/cimek.js: 'titles' és 'patch') a közben betöltött
+   * tartalomra is rákerül: a tárolt fordítást még egyszer alkalmazzuk (ezek a fordítások többször is futtathatók) */
+  function reapply() {
+    var P = S.lazyPlans, R = P && P.reapply;
+    if (!R || !S.addTr || !S.tr) return;
+    Object.keys(R).forEach(function (i) {
+      var it = bySrc[P.files[i]];
+      if (!it || !it.early) return;
+      R[i].forEach(function (x) {
+        var store = S.tr[S.lang + ':' + x[0]];
+        if (store && store[x[1]] != null) try { S.addTr(S.lang, x[0], x[1], store[x[1]]); } catch (e) { setTimeout(function () { throw e; }); }
+      });
+    });
   }
   function attach() {
     try { if (S.attachTroubles) S.attachTroubles(); if (S.attachKapcsolas) S.attachKapcsolas(); } catch (e) { setTimeout(function () { throw e; }); }
@@ -224,8 +239,13 @@
     if (!ids) return null;
     build();
     var out = [];
-    ids.forEach(function (i) { var it = bySrc[P.files[i]]; if (it && out.indexOf(it) < 0) out.push(it); });
-    return out;
+    var miss = false;
+    ids.forEach(function (i) {
+      var f = P.files[i], it = bySrc[f];
+      if (it) { if (out.indexOf(it) < 0) out.push(it); }
+      else if (!/^data\/[a-z]{2}\//.test(f)) miss = true; /* a más nyelvű csomag hiánya rendben van, más nem: akkor a teljes betöltést várjuk */
+    });
+    return miss ? null : out;
   }
   /* a terv elemei dokumentumsorrendben, a még nem indultak most (soron kívül) */
   function needPlan(plan, cb) {
@@ -236,7 +256,7 @@
     left.forEach(function (it) { it.cbs.push(function () { if (--n === 0) { pending--; cb(); if (state === 1) pump(); } }); });
     plan.forEach(function (it) {
       if (it.st) return;
-      if (it.ord > next) startTrack(); /* soron kívül fut le */
+      if (it.ord > next) { startTrack(); it.early = true; } /* soron kívül fut le */
       run(it);
     });
     /* utána indul (vagy folytatódik) a háttérbetöltés – a terv fájljai után */

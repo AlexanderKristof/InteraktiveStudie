@@ -11,6 +11,7 @@ STUDIE.addLang('en', {
 "és": "and",
 "mm": "mm",
 "fel": "up",
+"▶ Folytatás": "▶ Resume",
 "fél": "half",
 "\">▶ Folytatás:": "\">▶ Continue:",
 "az": "next to the",

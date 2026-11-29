@@ -119,6 +119,21 @@ function generate() {
   /* a nyelvi tartalomcsomagok (data/en/…) csak a térképhez: magyar nyelvű vm-ben a fordítás nem kerül rá a tartalomra */
   entries.filter(e => e.lazy && isLang(e.src)).forEach(e => run(e.src));
   const lazy = buildPlans(entries.filter(e => e.lazy), regBy, S);
+  /* 🌍 a teljesen lefordított tantárgyak / modellek angol neve a helyőrzőkre is (mélylinknél a többi oldal listáiban) */
+  const trs = {};
+  Object.keys(S.tr || {}).forEach(k => {
+    const m = /^([a-z]{2}):(subject|model)$/.exec(k);
+    if (!m) return;
+    const L = trs[m[1]] = trs[m[1]] || { subjects: {}, models: {} };
+    Object.keys(S.tr[k]).forEach(id => {
+      const t = S.tr[k][id] || {};
+      if (m[2] === 'subject') {
+        const ls = {};
+        Object.keys(t.lessons || {}).forEach(lid => { if (t.lessons[lid] && t.lessons[lid].title) ls[lid] = t.lessons[lid].title; });
+        L.subjects[id] = [t.title || null, t.description || null, ls];
+      } else L.models[id] = [t.title || null, t.summary || null];
+    });
+  });
 
   const line = x => '  ' + JSON.stringify(x);
   return '/* ⚡ GENERÁLT FÁJL – ne szerkeszd kézzel! Forrás: data/tantargyak/, data/modellek/, js/… – készíti: node tools/kezdolap.js\n' +
@@ -126,7 +141,7 @@ function generate() {
     ' * modellek és oldalak neve, amíg a teljes tananyag a háttérben betöltődik (js/lazy.js), és a mélylinkek részbetöltési\n' +
     ' * terve (lazy: útvonal → az ELŐSZÖR betöltendő fájlok sorszáma a files listában). Lásd: tools/kezdolap.js. */\n' +
     'STUDIE.addStubs({\n subjects: [\n' + subjects.map(line).join(',\n') + '\n ],\n models: [\n' + models.map(line).join(',\n') +
-    '\n ],\n routes: ' + JSON.stringify([...routes].sort()) + ',\n lazy: {\n' +
+    '\n ],\n routes: ' + JSON.stringify([...routes].sort()) + ',\n tr: ' + JSON.stringify(trs) + ',\n lazy: {\n' +
     Object.keys(lazy).map(k => '  ' + k + ': ' + JSON.stringify(lazy[k])).join(',\n') + '\n }\n});\n';
 }
 
@@ -161,8 +176,9 @@ function buildPlans(lazyEntries, regBy, S) {
   const guarded = (c, p) => new RegExp('(?:if\\s*\\(\\s*!?\\s*|&&\\s*|\\|\\|\\s*|typeof\\s+|!\\s*)(?:window\\.)?(?:S|STUDIE)\\.' + p + '\\b(?!\\s*[.(\\[])|(?:S|STUDIE)\\.' + p + '\\s*(?:&&|\\?|\\|\\||\\)\\s*\\{|\\)\\s*return|\\)\\s*[A-Za-z])').test(c);
   /* „S.xxx || []” / „S.xxx || {}” alapértelmezés: adat, tehát függőség (nem feltételes használat) */
   const hardUses = src => {
-    const c = code.get(src).replace(/((?:S|STUDIE)\.\w+)\s*\|\|\s*(?=[\[{'"])/g, '$1 ;'), own = provides.get(src), out = new Set();
-    for (const m of c.matchAll(USE)) { const p = m[1]; if (!own.has(p) && !guarded(c, p)) out.add(p); }
+    const raw = code.get(src), own = provides.get(src), out = new Set();
+    const dflt = new Set([...raw.matchAll(/\b(?:S|STUDIE)\.(\w+)\s*\|\|\s*[\[{'"]/g)].map(m => m[1]));
+    for (const m of raw.matchAll(USE)) { const p = m[1]; if (!own.has(p) && (dflt.has(p) || !guarded(raw, p))) out.add(p); }
     return out;
   };
   const rawUses = src => new Set([...code.get(src).matchAll(USE)].map(m => m[1]));
@@ -203,11 +219,25 @@ function buildPlans(lazyEntries, regBy, S) {
     const list = [...set].filter(f => idx.has(f)).sort((a, b) => idx.get(a) - idx.get(b));
     return list.map(f => { if (!fileIdx.has(f)) { fileIdx.set(f, files.length); files.push(f); } return fileIdx.get(f); });
   };
-  const finalize = start => {
+  /* a csak címeket fordító csomag (data/en/cimek.js: addTr(…, 'titles')) minden tervbe: a listákban, morzsamenüben angol cím
+   * (soron kívül futva a js/lazy.js a teljes betöltés végén még egyszer ráilleszti: „reapply”) */
+  const titleFiles = Object.keys(who).filter(r => /^tr:[a-z]{2}:titles$/.test(r)).flatMap(r => regAll(r));
+  /* a fordítófolt csak a teljes célja mellett jöhet előre (pl. data/en/mesek-projektek.js → data/mesek.js ÉS data/projektek.js) */
+  const withLang = (set, strict, noTitles) => {
+    for (const f of langPatches(set)) {
+      if (set.has(f)) continue;
+      const s2 = closure([...set, f]);
+      if (strict && needsAll(s2)) continue;
+      s2.forEach(x => set.add(x));
+    }
+    if (!noTitles) titleFiles.forEach(f => set.add(f));
+    return set;
+  };
+  /* noTitles: a cél saját, teljes fordítással bír (pl. data/en/tantargyak/fizika.js) – a ~45 KB-os címcsomag ráér */
+  const finalize = (start, noTitles) => {
     const set = closure(start);
     if (needsAll(set)) return null;
-    langPatches(set).forEach(f => set.add(f));
-    return set;
+    return withLang(set, true, noTitles);
   };
   const out = { subject: {}, model: {}, route: {}, sub: {} };
   /* tantárgy: lecke, tantárgyoldal, kártyák */
@@ -217,11 +247,11 @@ function buildPlans(lazyEntries, regBy, S) {
     const types = widgetTypes(s);
     Object.keys(S.lessonUni || {}).filter(k => k.indexOf(s.id + '/') === 0).forEach(k => widgetTypes(S.lessonUni[k], types));
     const set = finalize([...reg('subjects', s.id), ...regPrefix('lessonUni', s.id + '/'), ...reg('bank', s.id),
-      ...reg('tr:en:subject', s.id), ...reg('qtr:en', s.id), ...SMALL, ...widgetFiles(types)]);
+      ...reg('tr:en:subject', s.id), ...reg('qtr:en', s.id), ...SMALL, ...widgetFiles(types)], reg('tr:en:subject', s.id).length > 0);
     if (set) out.subject[s.id] = pack(set);
   });
   Object.keys(S.models).map(k => S.models[k]).filter(m => !m._stub).forEach(m => {
-    const set = finalize([...reg('models', m.id), ...reg('tr:en:model', m.id), ...reg('bank', 'felfedezo'), ...widgetFiles(widgetTypes(m))]);
+    const set = finalize([...reg('models', m.id), ...reg('tr:en:model', m.id), ...reg('bank', 'felfedezo'), ...widgetFiles(widgetTypes(m))], reg('tr:en:model', m.id).length > 0);
     if (set) out.model[m.id] = pack(set);
   });
   /* oldal-modulok (S.addRoute) */
@@ -248,7 +278,12 @@ function buildPlans(lazyEntries, regBy, S) {
       });
       return;
     }
-    const set = finalize(base);
+    /* a modul által név szerint használt, MÁS fájlban regisztrált widgetek (pl. a labor: 'ohm' a js/widgets.js-ből) */
+    const wnames = new Set();
+    base.forEach(f => { for (const m of code.get(f).matchAll(/'([a-z][\w-]*)'/g)) if (who.widgets && who.widgets[m[1]] && !who.widgets[m[1]].includes(f)) wnames.add(m[1]); });
+    /* hibakereső-hivatkozások (S.troubles): a kis data/hibakereses.js is jöjjön (az oldal-modulokat nem rajzoljuk újra) */
+    const tr = base.some(f => rawUses(f).has('troubles')) ? SMALL : [];
+    const set = finalize(base.concat(widgetFiles(wnames), tr));
     if (set) out.route[r] = pack(set);
   });
   /* a mag (nem lusta) modulok oldalai (pl. #/naptar, #/szulo): azonnal megjelenhetnek, ha nem a teljes tananyagra épülnek */
@@ -272,11 +307,18 @@ function buildPlans(lazyEntries, regBy, S) {
   }
   const uni = modOf('pageCourse');
   if (uni.length) (S.courses || []).forEach(c => {
-    const set = closure([...uni, ...reg('courses', c.id), ...reg('simple', c.id), ...widgetFiles(widgetTypes(c))]);
-    langPatches(set).forEach(f => set.add(f));
+    const set = withLang(closure([...uni, ...reg('courses', c.id), ...reg('simple', c.id), ...widgetFiles(widgetTypes(c))]), false);
     out.sub['egyetem/' + c.id] = pack(set);
   });
-  return Object.assign({ files }, out);
+  /* a címcsomag (és a benne levő foltok) a teljes betöltés végén újra ráillesztendő, ha soron kívül futott le (js/lazy.js) */
+  const reapply = {};
+  titleFiles.forEach(f => {
+    if (!fileIdx.has(f)) return;
+    const d = regBy[f] || {}, list = [];
+    Object.keys(d).forEach(r => { const m = /^tr:([a-z]{2}):(titles|patch)$/.exec(r); if (m) d[r].forEach(id => list.push([m[2], id])); });
+    if (list.length) reapply[fileIdx.get(f)] = list;
+  });
+  return Object.assign({ files }, out, { reapply });
 }
 
 function update() {

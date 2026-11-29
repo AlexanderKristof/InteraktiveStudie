@@ -78,5 +78,8 @@ STUDIE.addLang('en', {
 "Rakd sorba!": "Put them in order!",
 "\" href=\"#/idovonal/jatek\">🧩 Rakd sorba!": "\" href=\"#/idovonal/jatek\">🧩 Put them in order!",
 "Lejátszás": "Play",
-"Kr. e. {y}": "{y} BC"
+"Kr. e. {y}": "{y} BC",
+"napjainkig": "present",
+"🔭 Mind": "🔭 All",
+"Korszakok": "Periods"
 });

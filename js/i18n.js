@@ -254,6 +254,8 @@
   };
   /* lang="hu" jelölés a lefordítatlan tartalomhoz (felolvasás, keresők, és a DOM-háló kihagyja) */
   S.huAttr = function (obj) { return S.lang !== 'hu' && obj && !obj._tr ? ' lang="hu"' : ''; };
+  /* cím / rövid leírás: a data/en/cimek.js-ből lefordított (_trt) cím már nem magyar */
+  S.huTitleAttr = function (obj) { return obj && obj._trt ? '' : S.huAttr(obj); };
   S.isTr = function (obj) { return S.lang === 'hu' || !!(obj && obj._tr); };
 
   /* ---------- a kérdésbank fordítása (data/en/kerdesek/<fájl>.js, data-lazy="en") ----------

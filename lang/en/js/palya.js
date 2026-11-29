@@ -1,5 +1,7 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/palya.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+"Tovább →": "Next →",
+"← Vissza": "← Back",
 "gyakorlatias, kézzelfogható munka": "practical, hands-on work",
 "Szeretsz kézzel, szerszámokkal, gépekkel dolgozni, és látni a munkád kézzelfogható eredményét. Gyakran a szabadban vagy műhelyben érzed jól magad.": "You like working with your hands, tools and machines, and seeing the tangible result of your work. You often feel at home outdoors or in a workshop.",
 "Vizsgálódó": "Investigative",

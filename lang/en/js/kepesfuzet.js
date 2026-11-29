@@ -4,5 +4,6 @@ STUDIE.addLang('en', {
 "Automatikus": "Automatic",
 "Tovább ▶": "Next ▶",
 "Ez a böngésző nem tud felolvasni. Próbáld Chrome-, Edge- vagy Safari-böngészőben.": "This browser can’t read aloud. Try Chrome, Edge or Safari.",
+"🖨️ Nyomtatás": "🖨️ Print",
 "Megoldás:": "Solution:"
 });

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* 🌍 ⚡ Szótár-darabolás: lang/<nyelv>.js → lang/<nyelv>/mag.js + lang/<nyelv>/<fájl útvonala> (GENERÁLT fájlok – kézzel ne szerkeszd).
  *
- * Az egyetlen forrás továbbra is a lang/en.js (azt szerkesztjük, abba kerül minden új kulcs). A teljes szótár ~1,4 MB,
+ * Az egyetlen forrás továbbra is a lang/en.js (azt szerkesztjük, abba kerül minden új kulcs); ha egy tartalomcsomag
+ * (data/en/…) is felvesz felületi kulcsot (STUDIE.addLang), az is bekerül ide. A teljes szótár ~1,4 MB,
  * ezért a böngésző nem azt tölti be, hanem:
  *   - lang/en/mag.js: a „mag” – azok a kulcsok, amelyek a nem lusta fájlokban (index.html, js/app.js, js/core.js,
  *     data/kezdolap.js … – minden sima <script src> sor) szerepelnek, plusz amit sehol nem találunk (biztonsági háló).
@@ -75,7 +76,11 @@ function addPieces(set, v) {
   set.add(v); set.add(v.trim());
   v.replace(/(<[^>]*>?)|([^<]+)/g, (m, tag, txt) => {
     if (tag) tag.replace(/(placeholder|title|aria-label|alt)="([^"]*)"/g, (m2, a, x) => { set.add(x.trim()); return m2; });
-    else set.add(txt.trim());
+    else {
+      set.add(txt.trim());
+      /* egy címke vége az előző literálban volt (pl. '…/nyomtat">🖨️ Nyomtatás'): a '>' utáni rész is darab */
+      if (txt.indexOf('>') >= 0) txt.split('>').forEach(x => set.add(x.trim()));
+    }
     return m;
   });
 }
@@ -86,11 +91,20 @@ function htmlPieces(html) {
   return set;
 }
 
-function readDict(lang) {
+/* a szótár: lang/<nyelv>.js, plusz a tartalomcsomagokban (data/<nyelv>/…) esetleg felvett felületi kulcsok (S.addLang) –
+ * azok különben csak a csomaggal, lustán érkeznének (pl. a kezdőlapon vagy egy mélylinken magyar villanás) */
+function readDict(lang, html) {
   const d = {};
-  const ctx = { STUDIE: { addLang: (c, m) => { if (c === lang) Object.keys(m).forEach(k => { d[k] = m[k]; }); } } };
+  const addLang = (c, m) => { if (c === lang && m && typeof m === 'object') Object.keys(m).forEach(k => { d[k] = m[k]; }); };
+  const ctx = { STUDIE: { addLang } };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(root, 'lang', lang + '.js'), 'utf8'), ctx, { filename: 'lang/' + lang + '.js' });
+  const noop = function () {};
+  const S = new Proxy({ addLang }, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
+  entriesOf(html).map(e => e.src).filter(src => src.indexOf('data/' + lang + '/') === 0 && fs.existsSync(path.join(root, src))).forEach(src => {
+    const c2 = { STUDIE: S, console: { log: noop, warn: noop, error: noop } }; c2.window = c2;
+    try { vm.runInNewContext(fs.readFileSync(path.join(root, src), 'utf8'), c2, { filename: src }); } catch (e) { /* a tools/check.js jelzi */ }
+  });
   return d;
 }
 function dictJs(lang, map) {
@@ -106,7 +120,7 @@ function generate(lang) {
     return { src: e.src, lazy: e.lazy, set, text: src };
   });
   files.unshift({ src: 'index.html', lazy: false, set: htmlPieces(html), text: html });
-  const d = readDict(lang);
+  const d = readDict(lang, html);
   const core = {}, chunks = {};
   Object.keys(d).forEach(k => {
     const t = k.trim();
