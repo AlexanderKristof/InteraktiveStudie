@@ -13,7 +13,7 @@
    * 1. KÉPLETÉRTELMEZŐ – a magyar Excel szabályai szerint:
    *    pontosvessző az argumentumok között, tizedesvessző, magyar függvénynevek.
    * ===================================================================== */
-  var ERR = { ref: '#HIV!', div: '#ZÉRÓOSZTÓ!', val: '#ÉRTÉK!', name: '#NÉV?', na: S.t('#HIÁNYZIK'), cyc: '#KÖR!' };
+  var ERR = { ref: S.t('#HIV!'), div: S.t('#ZÉRÓOSZTÓ!'), val: S.t('#ÉRTÉK!'), name: S.t('#NÉV?'), na: S.t('#HIÁNYZIK'), cyc: S.t('#KÖR!') };
   function E(code) { return { err: code }; }
   function isErr(v) { return v != null && typeof v === 'object' && !!v.err; }
   var LETTER = /[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű_]/, WORD = /[A-Za-zÁÉÍÓÖŐÚÜŰáéíóöőúüű_0-9.]/;
@@ -379,32 +379,32 @@
     { id: 'osszeadas', set: 'alap', title: S.t('Összeadás képlettel'), cols: 3, rows: 7,
       text: S.t('A bevásárlólistán három tétel van. Írd a **B5** cellába azt a képletet, amely összeadja a három árat!\n\nKattints a B5 cellára, és írd be: `=B2+B3+B4`, majd nyomj **Entert**.'),
       hint: S.t('Minden képlet egyenlőségjellel (=) kezdődik. A cellákra a nevükkel hivatkozol: oszlop betűje + sor száma.'),
-      data: { A1: S.t('Tétel'), B1: S.t('Ár (Ft)'), A2: S.t('Kenyér'), B2: '890', A3: 'Tej', B3: '420', A4: 'Alma', B4: '1350', A5: S.t('Összesen') },
+      data: { A1: S.t('Tétel'), B1: S.t('Ár (Ft)'), A2: S.t('Kenyér'), B2: '890', A3: S.t('Tej'), B3: '420', A4: S.t('Alma'), B4: '1350', A5: S.t('Összesen') },
       targets: { B5: '=B2+B3+B4' } },
     { id: 'szum', set: 'alap', title: S.t('SZUM: sok szám összege'), cols: 3, rows: 9,
       text: S.t('Egy hónap kiadásai a B2:B7 cellákban vannak. Írd a **B8** cellába a **SZUM** függvénnyel az összeget!\n\nA `B2:B7` jelentése: B2-től B7-ig minden cella (ez egy **tartomány**).'),
-      hint: '=SZUM(B2:B7) – a kettőspont a tartomány két végét köti össze.',
-      data: { A1: S.t('Kiadás'), B1: S.t('Összeg (Ft)'), A2: S.t('Lakbér'), B2: '120000', A3: 'Rezsi', B3: '38500', A4: S.t('Élelmiszer'), B4: '72000', A5: S.t('Gyógyszer'), B5: '9800', A6: 'Telefon', B6: '5990', A7: S.t('Bérlet'), B7: '3780', A8: S.t('Összesen') },
+      hint: S.t('=SZUM(B2:B7) – a kettőspont a tartomány két végét köti össze.'),
+      data: { A1: S.t('Kiadás'), B1: S.t('Összeg (Ft)'), A2: S.t('Lakbér'), B2: '120000', A3: S.t('Rezsi'), B3: '38500', A4: S.t('Élelmiszer'), B4: '72000', A5: S.t('Gyógyszer'), B5: '9800', A6: S.t('Telefon'), B6: '5990', A7: S.t('Bérlet'), B7: '3780', A8: S.t('Összesen') },
       targets: { B8: '=SZUM(B2:B7)' }, must: 'SZUM' },
     { id: 'atlag', set: 'alap', title: S.t('ÁTLAG: átlaghőmérséklet'), cols: 3, rows: 10,
       text: S.t('Egy hét napi középhőmérséklete a B2:B8 cellákban van. Számold ki a **B9** cellába az **ÁTLAG** függvénnyel a heti átlagot!'),
-      hint: '=ÁTLAG(B2:B8). Ha nincs ékezet a billentyűzeteden, itt az =ATLAG(B2:B8) is működik, de a magyar Excelben ÁTLAG a pontos név.',
-      data: { A1: 'Nap', B1: '°C', A2: S.t('hétfő'), B2: '18', A3: 'kedd', B3: '21', A4: 'szerda', B4: '24', A5: S.t('csütörtök'), B5: '23', A6: S.t('péntek'), B6: '19', A7: 'szombat', B7: '17', A8: S.t('vasárnap'), B8: '18', A9: S.t('Átlag') },
-      targets: { B9: '=ÁTLAG(B2:B8)' }, must: 'ÁTLAG' },
+      hint: S.t('=ÁTLAG(B2:B8). Ha nincs ékezet a billentyűzeteden, itt az =ATLAG(B2:B8) is működik, de a magyar Excelben ÁTLAG a pontos név.'),
+      data: { A1: S.t('Nap'), B1: '°C', A2: S.t('hétfő'), B2: '18', A3: 'kedd', B3: '21', A4: 'szerda', B4: '24', A5: S.t('csütörtök'), B5: '23', A6: S.t('péntek'), B6: '19', A7: 'szombat', B7: '17', A8: S.t('vasárnap'), B8: '18', A9: S.t('Átlag') },
+      targets: { B9: S.t('=ÁTLAG(B2:B8)') }, must: 'ÁTLAG' },
     { id: 'maxmin', set: 'alap', title: S.t('MAX és MIN: legnagyobb, legkisebb'), cols: 3, rows: 11,
       text: S.t('Ugyanaz a hét. Írd a **B9** cellába a **legmelegebb** nap hőmérsékletét (**MAX**), a **B10** cellába a **leghidegebbét** (**MIN**) – képlettel!'),
-      hint: '=MAX(B2:B8) és =MIN(B2:B8).',
-      data: { A1: 'Nap', B1: '°C', A2: S.t('hétfő'), B2: '18', A3: 'kedd', B3: '21', A4: 'szerda', B4: '24', A5: S.t('csütörtök'), B5: '23', A6: S.t('péntek'), B6: '19', A7: 'szombat', B7: '17', A8: S.t('vasárnap'), B8: '18', A9: 'Legmelegebb', A10: 'Leghidegebb' },
+      hint: S.t('=MAX(B2:B8) és =MIN(B2:B8).'),
+      data: { A1: S.t('Nap'), B1: '°C', A2: S.t('hétfő'), B2: '18', A3: 'kedd', B3: '21', A4: 'szerda', B4: '24', A5: S.t('csütörtök'), B5: '23', A6: S.t('péntek'), B6: '19', A7: 'szombat', B7: '17', A8: S.t('vasárnap'), B8: '18', A9: S.t('Legmelegebb'), A10: S.t('Leghidegebb') },
       targets: { B9: '=MAX(B2:B8)', B10: '=MIN(B2:B8)' } },
     { id: 'darab', set: 'alap', title: S.t('DARAB: hány számot írtunk be?'), cols: 3, rows: 11,
       text: S.t('A klubtagok befizetéseit írtuk fel, de nem mindenki fizetett: ahol üres a cella vagy szöveg áll, ott nincs befizetés. Írd a **B10** cellába a **DARAB** függvénnyel, **hányan fizettek** (hány szám van a B2:B9 tartományban)!'),
-      hint: '=DARAB(B2:B9) – a DARAB csak a számokat számolja meg, az üres és a szöveges cellát nem.',
+      hint: S.t('=DARAB(B2:B9) – a DARAB csak a számokat számolja meg, az üres és a szöveges cellát nem.'),
       data: { A1: S.t('Név'), B1: S.t('Befizetés (Ft)'), A2: 'Anna', B2: '3000', A3: S.t('Béla'), B3: '3000', A4: 'Csilla', B4: S.t('majd jövő héten'), A5: S.t('Dénes'), B5: '3000', A6: 'Erzsi', A7: 'Feri', B7: '1500', A8: 'Gizi', B8: '3000', A9: 'Huba', A10: S.t('Fizetett (fő)') },
       targets: { B10: '=DARAB(B2:B9)' }, must: 'DARAB' },
     { id: 'szorzas-lefele', set: 'alap', title: S.t('Szorzás és másolás lefelé'), cols: 4, rows: 8,
       text: S.t('Számold ki a **D** oszlopba minden sorban a fizetendő összeget: **egységár × darab**.\n\n1. Írd a **D2** cellába: `=B2*C2`\n2. Maradj a D2 cellán, és nyomd meg a **⇊ Kitöltés lefelé** gombot (az Excelben a cella jobb alsó sarkát kell lehúzni).\n\nFigyeld meg: a lejjebb másolt képletben a sorszám magától nő (D3-ban `=B3*C3` lesz). Ez a **relatív hivatkozás**.'),
       hint: S.t('A szorzás jele a csillag (*), az osztásé a perjel (/).'),
-      data: { A1: S.t('Termék'), B1: S.t('Egységár'), C1: 'Darab', D1: S.t('Fizetendő'), A2: S.t('Füzet'), B2: '350', C2: '4', A3: 'Toll', B3: '290', C3: '6', A4: S.t('Ragasztó'), B4: '480', C4: '2', A5: S.t('Olló'), B5: '1290', C5: '1', A6: 'Mappa', B6: '590', C6: '3' },
+      data: { A1: S.t('Termék'), B1: S.t('Egységár'), C1: S.t('Darab'), D1: S.t('Fizetendő'), A2: S.t('Füzet'), B2: '350', C2: '4', A3: S.t('Toll'), B3: '290', C3: '6', A4: S.t('Ragasztó'), B4: '480', C4: '2', A5: S.t('Olló'), B5: '1290', C5: '1', A6: S.t('Mappa'), B6: '590', C6: '3' },
       targets: { D2: '=B2*C2', D3: '=B3*C3', D4: '=B4*C4', D5: '=B5*C5', D6: '=B6*C6' } },
     { id: 'abszolut', set: 'halado', title: S.t('Abszolút hivatkozás: $'), cols: 5, rows: 8,
       text: S.t('Az **E1** cellában van az ÁFA-kulcs (27%). Számold ki a **C** oszlopba minden nettó árhoz az **ÁFA összegét**: nettó ár × ÁFA-kulcs.\n\nÍrd a **C2** cellába: `=B2*$E$1`, majd **töltsd ki lefelé** C6-ig.\n\nA dollárjel **rögzíti** az E1 cellát: másoláskor nem csúszik el. Próbáld ki dollárjel nélkül is (`=B2*E1`) – lefelé másolva hibás lesz, mert E2, E3… üres!'),
@@ -414,7 +414,7 @@
     { id: 'ha-szoveg', set: 'halado', title: S.t('HA: megfelelt vagy nem?'), cols: 3, rows: 8,
       text: S.t('Egy tanfolyam záróvizsgáján **legalább 50 pont** kell a sikerhez. Írd a **C** oszlopba a HA függvénnyel: ha a pont legalább 50, akkor „megfelelt”, különben „nem felelt meg”.\n\nC2-be: `=HA(B2>=50;"megfelelt";"nem felelt meg")`, majd töltsd ki lefelé C6-ig.'),
       hint: S.t('A HA három része pontosvesszővel elválasztva: feltétel; mi legyen, ha igaz; mi legyen, ha hamis. A szöveget idézőjelbe kell tenni. A „legalább” jele: >='),
-      data: { A1: S.t('Név'), B1: 'Pont', C1: S.t('Eredmény'), A2: 'Kati', B2: '72', A3: 'Laci', B3: '49', A4: 'Marika', B4: '50', A5: S.t('Nándor'), B5: '31', A6: 'Olga', B6: '88' },
+      data: { A1: S.t('Név'), B1: S.t('Pont'), C1: S.t('Eredmény'), A2: 'Kati', B2: '72', A3: 'Laci', B3: '49', A4: 'Marika', B4: '50', A5: S.t('Nándor'), B5: '31', A6: 'Olga', B6: '88' },
       targets: { C2: haT(2), C3: haT(3), C4: haT(4), C5: haT(5), C6: haT(6) }, must: 'HA' },
     { id: 'ha-szallitas', set: 'halado', title: S.t('HA számokkal: szállítási díj'), cols: 3, rows: 7,
       text: S.t('Egy webshop **15 000 Ft-tól ingyen** szállít, alatta **1 490 Ft** a szállítás. Írd a **C** oszlopba a szállítási díjat a HA függvénnyel (C2-től C5-ig)!\n\nSegítség: `=HA(B2>=15000;0;1490)`'),
@@ -424,18 +424,18 @@
     { id: 'maradek', set: 'halado', title: S.t('Mennyi marad a hónap végére?'), cols: 3, rows: 10,
       text: S.t('A **B1** cellában a havi nyugdíj (vagy fizetés) van, a B3:B8 cellákban a kiadások. Írd a **B9** cellába, **mennyi pénz marad**: a bevételből vond ki a kiadások összegét!'),
       hint: S.t('Egy képletben függvényt és műveletet is használhatsz: =B1-SZUM(B3:B8)'),
-      data: { A1: S.t('Bevétel'), B1: '268000', A2: S.t('Kiadások:'), A3: 'Rezsi', B3: '41200', A4: S.t('Élelmiszer'), B4: '86000', A5: S.t('Gyógyszer'), B5: '14500', A6: 'Telefon, internet', B6: '9990', A7: S.t('Közös költség'), B7: '22000', A8: S.t('Ajándék unokáknak'), B8: '15000', A9: 'Marad' },
+      data: { A1: S.t('Bevétel'), B1: '268000', A2: S.t('Kiadások:'), A3: S.t('Rezsi'), B3: '41200', A4: S.t('Élelmiszer'), B4: '86000', A5: S.t('Gyógyszer'), B5: '14500', A6: S.t('Telefon, internet'), B6: '9990', A7: S.t('Közös költség'), B7: '22000', A8: S.t('Ajándék unokáknak'), B8: '15000', A9: S.t('Marad') },
       targets: { B9: '=B1-SZUM(B3:B8)' } },
     { id: 'darabteli', set: 'halado', title: S.t('DARABTELI: hány meleg nap volt?'), cols: 3, rows: 10,
       text: S.t('Hány napon volt **25 °C-nál melegebb**? Írd a **B9** cellába a **DARABTELI** függvénnyel!\n\nA feltételt idézőjelbe kell tenni: `=DARABTELI(B2:B8;">25")`'),
       hint: S.t('A DARABTELI két része: a tartomány; a feltétel. A „nagyobb mint” jele: >'),
-      data: { A1: 'Nap', B1: '°C', A2: S.t('hétfő'), B2: '24', A3: 'kedd', B3: '27', A4: 'szerda', B4: '29', A5: S.t('csütörtök'), B5: '25', A6: S.t('péntek'), B6: '31', A7: 'szombat', B7: '22', A8: S.t('vasárnap'), B8: '26', A9: 'Meleg napok' },
+      data: { A1: S.t('Nap'), B1: '°C', A2: S.t('hétfő'), B2: '24', A3: 'kedd', B3: '27', A4: 'szerda', B4: '29', A5: S.t('csütörtök'), B5: '25', A6: S.t('péntek'), B6: '31', A7: 'szombat', B7: '22', A8: S.t('vasárnap'), B8: '26', A9: S.t('Meleg napok') },
       targets: { B9: '=DARABTELI(B2:B8;">25")' }, must: 'DARABTELI' },
     { id: 'kerekites', set: 'halado', title: S.t('KEREKÍTÉS: kerek átlag'), cols: 3, rows: 8,
       text: S.t('Öt hónap villanyszámlájának átlagát szeretnénk **egész forintra kerekítve** látni. Írd a **B7** cellába: az ÁTLAG eredményét kerekítsd 0 tizedesjegyre a **KEREKÍTÉS** függvénnyel!'),
       hint: S.t('Függvényt függvénybe is tehetsz: =KEREKÍTÉS(ÁTLAG(B2:B6);0)'),
       data: { A1: S.t('Hónap'), B1: S.t('Villanyszámla (Ft)'), A2: S.t('június'), B2: '9875', A3: S.t('július'), B3: '11240', A4: 'augusztus', B4: '12013', A5: 'szeptember', B5: '8990', A6: S.t('október'), B6: '10457', A7: S.t('Átlag (kerekítve)') },
-      targets: { B7: '=KEREKÍTÉS(ÁTLAG(B2:B6);0)' }, must: 'KEREKÍTÉS' }
+      targets: { B7: S.t('=KEREKÍTÉS(ÁTLAG(B2:B6);0)') }, must: 'KEREKÍTÉS' }
   ];
   S.digiTasks = TASKS;
   var FACTORS = [1.37, 0.81, 1.9, 0.6, 1.13, 2.2, 0.45, 1.6, 0.92, 1.25], FACTORS2 = [0.55, 1.7, 0.72, 2.3, 0.4, 1.45, 3.1, 0.66, 1.2, 0.85];
@@ -522,7 +522,7 @@
         h += '<tr><th scope="row">' + (r + 1) + '</th>';
         for (c = 0; c < cur.cols; c++) {
           var id = K.cellId(c, r);
-          h += '<td data-id="' + id + '"' + (cur.targets[id] ? ' class="dg-target"' : '') + '><input type="text" aria-label="' + id + ' cella" data-id="' + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"></td>';
+          h += '<td data-id="' + id + '"' + (cur.targets[id] ? ' class="dg-target"' : '') + '><input type="text" aria-label="' + id + S.t(' cella" data-id="') + id + '" autocomplete="off" autocapitalize="off" spellcheck="false"></td>';
         }
         h += '</tr>';
       }
@@ -544,7 +544,10 @@
       });
     }
     function errText(e) {
-      return { '#HIV!': S.t('nem létező cellára hivatkozik'), '#ZÉRÓOSZTÓ!': S.t('nullával osztás (vagy üres tartomány átlaga)'), '#ÉRTÉK!': S.t('rossz típusú adat vagy hibás képlet (zárójel, pontosvessző?)'), '#NÉV?': S.t('ismeretlen függvény- vagy cellanév (elírás?)'), '#KÖR!': S.t('körkörös hivatkozás: a képlet önmagára mutat (az Excel ilyenkor figyelmeztet)') }[e] || 'hiba';
+      var m = {}; /* a hibakódok nyelvfüggők (ERR), ezért futásidőben építjük a táblát */
+      m[ERR.ref] = S.t('nem létező cellára hivatkozik'); m[ERR.div] = S.t('nullával osztás (vagy üres tartomány átlaga)'); m[ERR.val] = S.t('rossz típusú adat vagy hibás képlet (zárójel, pontosvessző?)');
+      m[ERR.name] = S.t('ismeretlen függvény- vagy cellanév (elírás?)'); m[ERR.cyc] = S.t('körkörös hivatkozás: a képlet önmagára mutat (az Excel ilyenkor figyelmeztet)');
+      return m[e] || S.t('hiba');
     }
     function select(id, focus) {
       sel = id; nameEl.textContent = id; fx.value = sheet.get(id);
@@ -598,7 +601,7 @@
       if (!items.length) { chartEl.hidden = false; chartEl.innerHTML = S.t('<p class="muted">A kijelölt oszlopban (') + K.colName(p.c) + S.t(') nincs szám. Kattints egy számokat tartalmazó oszlop cellájára, és nyomd meg újra a 📊 gombot.</p>'); return; }
       var max = Math.max.apply(null, items.map(function (x) { return Math.abs(x[1]); })) || 1;
       chartEl.hidden = false;
-      chartEl.innerHTML = '<p class="dg-tt"><b>Oszlopdiagram – ' + K.colName(p.c) + S.t(' oszlop</b> <button type="button" class="btn sm" data-a="chartclose">✕ Bezárás</button></p><div class="dg-bars">') + items.map(function (x) {
+      chartEl.innerHTML = S.t('<p class="dg-tt"><b>Oszlopdiagram – ') + K.colName(p.c) + S.t(' oszlop</b> <button type="button" class="btn sm" data-a="chartclose">✕ Bezárás</button></p><div class="dg-bars">') + items.map(function (x) {
         return '<div class="dg-barrow"><span class="dg-bl">' + esc(x[0]) + '</span><span class="dg-bt"><i style="width:' + Math.max(2, Math.abs(x[1]) / max * 100) + '%"></i></span><b>' + esc(K.show(x[1])) + '</b></div>';
       }).join('') + S.t('</div><p class="muted">Az Excelben: jelöld ki az adatokat a feliratokkal együtt, majd <b>Beszúrás → Diagram</b> (például oszlop- vagy kördiagram).</p>');
     }
@@ -677,7 +680,7 @@
     function openSc(m) {
       sc = m; att = [];
       el.querySelectorAll('[data-m]').forEach(function (b) { b.classList.toggle('on', b.dataset.m === m.id); });
-      el.querySelector('.dg-mtask').innerHTML = '<div class="dg-tt"><b>📝 Feladat</b></div>' + md(m.task);
+      el.querySelector('.dg-mtask').innerHTML = S.t('<div class="dg-tt"><b>📝 Feladat</b></div>') + md(m.task);
       el.querySelectorAll('[data-f]').forEach(function (i) { i.value = ''; });
       el.querySelector('.dg-files').hidden = true; paintAtt(); fb.innerHTML = '';
     }
@@ -717,7 +720,7 @@
       var best = S.store.get('digi.email', {});
       if (all && !best[sc.id]) { best[sc.id] = 1; S.store.set('digi.email', best); }
       var total = Object.keys(best).length;
-      fb.innerHTML = '<p class="' + (all ? 'dg-ok' : 'dg-no') + '">' + (all ? S.t('🎉 Kiváló levél! Minden szempont rendben.') : good + ' / ' + list.length + S.t(' szempont rendben – javítsd a pirosakat!')) + ' <span class="muted">· 🏅 ' + pts(total * 1000) + S.t(' pont (') + total + '/' + MAILS.length + ' feladat)</span></p>' +
+      fb.innerHTML = '<p class="' + (all ? 'dg-ok' : 'dg-no') + '">' + (all ? S.t('🎉 Kiváló levél! Minden szempont rendben.') : good + ' / ' + list.length + S.t(' szempont rendben – javítsd a pirosakat!')) + ' <span class="muted">· 🏅 ' + pts(total * 1000) + S.t(' pont (') + total + '/' + MAILS.length + S.t(' feladat)</span></p>') +
         '<ul class="dg-checks">' + list.map(function (x) { return '<li class="' + (x[0] ? 'ok' : 'no') + '">' + (x[0] ? '✔ ' : '✘ ') + S.inline(x[1]) + '</li>'; }).join('') + '</ul>';
       return all;
     }
@@ -792,7 +795,7 @@
     if (common) bits = Math.min(bits, 10);
     r.bits = bits;
     r.checks = [
-      [L >= 12, S.t('Legalább 12 karakter hosszú (') + L + ')', S.t('Legyen legalább 12 karakter – most ') + L + '. A hossz a legfontosabb!'],
+      [L >= 12, S.t('Legalább 12 karakter hosszú (') + L + ')', S.t('Legyen legalább 12 karakter – most ') + L + S.t('. A hossz a legfontosabb!')],
       [!common, S.t('Nem szerepel a leggyakoribb jelszavak között'), S.t('Ez az egyik leggyakoribb jelszó – a támadók elsőként ezeket próbálják!')],
       [lower && upper || parts.length >= 3, S.t('Kis- és nagybetű is van benne (vagy több szóból álló jelmondat)'), S.t('Keverj kis- és nagybetűt, vagy használj több szóból álló jelmondatot')],
       [digit || sym || parts.length >= 3, S.t('Van benne szám vagy írásjel'), S.t('Tegyél bele egy számot vagy írásjelet (például - ! ?)')],
@@ -809,7 +812,7 @@
     var U = [[60, S.t('másodperc')], [60, 'perc'], [24, S.t('óra')], [365, 'nap'], [1000, S.t('év')], [1000, S.t('ezer év')], [1000, S.t('millió év')]], v = sec, i = 0;
     while (i < U.length - 1 && v >= U[i][0]) { v /= U[i][0]; i++; }
     if (i === U.length - 1 && v >= 1000) return S.t('több milliárd év');
-    return 'kb. ' + S.fmtNum((v < 10 ? Math.round(v * 10) / 10 : Math.round(v)), null, 'raw') + ' ' + U[i][1];
+    return S.t('kb. ') + S.fmtNum((v < 10 ? Math.round(v * 10) / 10 : Math.round(v)), null, 'raw') + ' ' + U[i][1];
   }
   S.digiJelszo = { analyse: analyse, crackTime: crackTime };
   S.addWidget('digi-jelszo', function (el) {
@@ -821,7 +824,7 @@
       S.t('<div class="dg-actions"><button type="button" class="btn" data-a="gen">🎲 Adj egy jelmondat-ötletet</button></div><p class="dg-gen muted"></p>') +
       S.t('<p class="muted dg-small">Becslés: egy támadó, aki ellopott jelszó-adatbázison <b>másodpercenként 10 milliárd</b> próbálkozást futtat. A valóságban ez a weboldal védelmétől is függ – a lényeg az összehasonlítás: rövid jelszó percek alatt, hosszú jelmondat évszázadok alatt sem törhető fel.</p>');
     var inp = el.querySelector('.dg-pwin'), pers = el.querySelector('.dg-pers');
-    var LV = [[0, 'Nagyon gyenge', '#c22f3a'], [28, 'Gyenge', '#e0662f'], [40, S.t('Közepes'), '#c99400'], [60, S.t('Erős'), '#2f9e44'], [80, S.t('Nagyon erős'), '#138a4c']];
+    var LV = [[0, S.t('Nagyon gyenge'), '#c22f3a'], [28, S.t('Gyenge'), '#e0662f'], [40, S.t('Közepes'), '#c99400'], [60, S.t('Erős'), '#2f9e44'], [80, S.t('Nagyon erős'), '#138a4c']];
     function upd() {
       var pw = inp.value, r = analyse(pw, pers.value), lv = LV[0];
       LV.forEach(function (x) { if (r.bits >= x[0]) lv = x; });
@@ -836,7 +839,7 @@
     inp.addEventListener('input', upd); pers.addEventListener('input', upd);
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-a]'); if (!b) return;
-      if (b.dataset.a === 'eye') { var sh = inp.type === 'password'; inp.type = sh ? 'text' : 'password'; b.textContent = sh ? '🙈 Rejtsd el' : S.t('👁 Mutasd'); }
+      if (b.dataset.a === 'eye') { var sh = inp.type === 'password'; inp.type = sh ? 'text' : 'password'; b.textContent = sh ? S.t('🙈 Rejtsd el') : S.t('👁 Mutasd'); }
       if (b.dataset.a === 'gen') {
         var rnd = new Uint32Array(6), out = [];
         if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(rnd); else for (var i = 0; i < 6; i++) rnd[i] = Math.floor(Math.random() * 4294967296);
@@ -844,7 +847,7 @@
         out[1] = out[1].charAt(0).toUpperCase() + out[1].slice(1);
         var idea = out.join('-') + '-' + (rnd[5] % 90 + 10);
         el.querySelector('.dg-gen').innerHTML = S.t('Ötlet: <code>') + esc(idea) + S.t('</code> – öt véletlen szó és egy szám, kötőjellel. Ezt is csak mintának szánjuk: a sajátodat találd ki te, vagy bízd egy jelszókezelőre.');
-        inp.value = idea; inp.type = 'text'; el.querySelector('[data-a=eye]').textContent = '🙈 Rejtsd el'; upd();
+        inp.value = idea; inp.type = 'text'; el.querySelector('[data-a=eye]').textContent = S.t('🙈 Rejtsd el'); upd();
       }
     });
     upd();
@@ -855,7 +858,7 @@
    * A cégnevek kitaláltak (Duna Bank, CsomagFutár, Villamos Művek Kft. stb.).
    * ===================================================================== */
   var PHISH = [
-    { kind: 'sms', from: '+36 70 412 8890', text: 'CsomagFutar: A csomagja kezbesitese sikertelen. 299 Ft potdij befizetese utan ujra kuldjuk: http://csomagfutar-hu.kezbesites-info.top', fake: true,
+    { kind: 'sms', from: '+36 70 412 8890', text: S.t('CsomagFutar: A csomagja kezbesitese sikertelen. 299 Ft potdij befizetese utan ujra kuldjuk: http://csomagfutar-hu.kezbesites-info.top'), fake: true,
       why: [S.t('Ismeretlen mobilszámról jön, nem a futárcég nevével.'), S.t('Kis összeget kér egy linken – ez a kártyaadatok megszerzésének klasszikus trükkje.'), S.t('A link címe furcsa: a valódi cég neve csak egy hosszú, idegen cím elején áll (.top végű).')] },
     { kind: 'sms', from: 'DunaBank', text: S.t('Duna Bank: 12 990 Ft kartyas vasarlas, ELEKTRO WEBSHOP, 11.28 14:02. Egyenleg: 184 210 Ft. Ha nem On volt, hivja a kartyaja hatoldalan levo szamot.'), fake: false,
       why: [S.t('Csak tájékoztat: nincs benne link, nem kér adatot.'), S.t('Azt javasolja, amit a biztonsági szabály is: a kártya hátoldalán lévő, ismert számot hívd.'), S.t('Ha te vásároltál ennyiért ebben a boltban, ez a szokásos banki értesítés.')] },
@@ -873,11 +876,11 @@
       why: [S.t('Olyan sorsoláson „nyertél”, amin nem is indultál.'), S.t('Kis díjat kér egy linken – a cél a kártyaadat.'), S.t('Túl szép, hogy igaz legyen.')] },
     { kind: 'email', from: S.t('Villamos Művek Kft. <ertesito@villamosmuvek-pelda.hu>'), subj: S.t('Elkészült novemberi számlája'), text: S.t('Tisztelt Felhasználó!\n\nElkészült a novemberi villanyszámlája (8 412 Ft), fizetési határidő: december 15. A számlát ügyfélportálunkon vagy a mobilalkalmazásban tekintheti meg.\n\nÜdvözlettel:\nVillamos Művek Kft.'), note: S.t('Helyzet: ennél a szolgáltatónál van szerződésed, és e-mailben kéred a számlát.'), fake: false,
       why: [S.t('A szolgáltatód, akinél tényleg ügyfél vagy, a megszokott címről ír.'), S.t('Szokásos összeg és határidő, nincs fenyegetés.'), S.t('Nem kell linkre kattintanod: a portált vagy az appot magad is megnyithatod.')] },
-    { kind: 'sms', from: '+44 7700 900123', text: 'Hello! Ez Peter a Kriptobefektetesbol. Garantalt napi 3% hozam, mar 50 000 Ft-tal indulhat! Irjon a WhatsAppon, segitek regisztralni.', fake: true,
+    { kind: 'sms', from: '+44 7700 900123', text: S.t('Hello! Ez Peter a Kriptobefektetesbol. Garantalt napi 3% hozam, mar 50 000 Ft-tal indulhat! Irjon a WhatsAppon, segitek regisztralni.'), fake: true,
       why: [S.t('A „garantált” magas hozam nem létezik – ez befektetési csalás.'), S.t('Külföldi, ismeretlen szám, kéretlen ajánlat.'), S.t('Átvinne egy másik csatornára (WhatsApp), ahol nehezebb ellenőrizni.')] },
     { kind: 'email', from: S.t('Webáruház <rendeles@webaruhaz-pelda.hu>'), subj: S.t('Rendelését feladtuk – 12345'), text: S.t('Kedves Vásárlónk!\n\nA 12345 számú rendelését (vízforraló, 9 990 Ft, már kifizetve) ma átadtuk a futárszolgálatnak. Várható kézbesítés: holnap. A csomag követése a fiókjában érhető el.\n\nKöszönjük a vásárlást!'), note: S.t('Helyzet: tegnap tényleg rendeltél itt egy vízforralót.'), fake: false,
       why: [S.t('Pont arról a rendelésről szól, amit te adtál le, a jó összeggel.'), S.t('Nem kér újabb fizetést vagy adatot.'), S.t('A csomagot a saját fiókodban követheted – nem kell linkre kattintanod.')] },
-    { kind: 'sms', from: '+36 1 999 4455', text: 'Rendorseg: Az On neven bunugy folyik. Az ugy lezarasahoz 30 percen belul hivja ezt a szamot es fizessen 120 000 Ft ovadekot.', fake: true,
+    { kind: 'sms', from: '+36 1 999 4455', text: S.t('Rendorseg: Az On neven bunugy folyik. Az ugy lezarasahoz 30 percen belul hivja ezt a szamot es fizessen 120 000 Ft ovadekot.'), fake: true,
       why: [S.t('A rendőrség soha nem kér pénzt SMS-ben vagy telefonon egy ügy „lezárásához”.'), S.t('Megfélemlít és sürget (30 perc).'), S.t('Ha bizonytalan vagy, hívd a 112-t vagy menj be a rendőrségre.')] },
     { kind: 'email', from: S.t('Microsoft Támogatás <support@micros0ft-help.com>'), subj: S.t('Számítógépe vírusos!'), text: S.t('Figyelem! Számítógépén 5 vírust találtunk. Hívja azonnal technikusunkat, aki távolról megjavítja a gépet. Telepítse ezt a programot: https://micros0ft-help.com/tavsegito'), fake: true,
       why: [S.t('A nagy cégek nem írnak magukról, hogy „vírusos a gépe”.'), S.t('Távsegítő program telepítését kéri – ezzel a csaló átveszi a géped irányítását.'), S.t('A címben nulla (0) van az „o” helyén: micros0ft.')] },
@@ -890,7 +893,7 @@
     el.classList.add('dg-ph');
     function start() { order = S.shuffle ? S.shuffle(PHISH.slice()) : PHISH.slice(); i = 0; score = 0; show(); }
     function msgHtml(m) {
-      if (m.kind === 'sms') return '<div class="dg-phone"><div class="dg-phead">💬 SMS · <b>' + esc(m.from) + '</b></div><div class="dg-bubble">' + esc(m.text) + '</div></div>';
+      if (m.kind === 'sms') return S.t('<div class="dg-phone"><div class="dg-phead">💬 SMS · <b>') + esc(m.from) + '</b></div><div class="dg-bubble">' + esc(m.text) + '</div></div>';
       return S.t('<div class="dg-mailv"><div><small>Feladó:</small> ') + esc(m.from) + S.t('</div><div><small>Tárgy:</small> <b>') + esc(m.subj) + '</b></div><pre>' + esc(m.text) + '</pre></div>';
     }
     function show() {
@@ -902,7 +905,7 @@
         return;
       }
       var m = order[i];
-      el.querySelector('.dg-phbody').innerHTML = '<p class="dg-prog">' + (i + 1) + S.t('. üzenet a ') + order.length + S.t('-ból · 🏅 ') + pts(score * 250) + S.t(' pont</p>') + (m.note ? '<p class="dg-note">ℹ️ ' + esc(m.note) + '</p>' : '') + msgHtml(m) +
+      el.querySelector('.dg-phbody').innerHTML = '<p class="dg-prog">' + S.t('{i}. üzenet a {n}-ból · 🏅 ', { i: i + 1, n: order.length }) + pts(score * 250) + S.t(' pont</p>') + (m.note ? '<p class="dg-note">ℹ️ ' + esc(m.note) + '</p>' : '') + msgHtml(m) +
         S.t('<div class="dg-choice"><button type="button" class="btn dg-bfake" data-v="1">🎣 Adathalász / csaló</button><button type="button" class="btn dg-breal" data-v="0">✅ Valódi, rendben van</button></div><div class="dg-fb" aria-live="polite"></div>');
     }
     el.innerHTML = head(S.t('Adathalász vagy valódi?'), S.t('Nézd meg figyelmesen az üzenetet: ki küldte, mit kér, sürget-e, hová vezet a link? Döntsd el, hogy **csaló** vagy **valódi**! (A cégnevek kitaláltak. Az ékezet nélküli SMS-ek a valóságban is gyakoriak.)')) + '<div class="dg-phbody"></div>';
@@ -926,7 +929,7 @@
   /* =====================================================================
    * 6. SAJÁT OLDAL: #/digi – mind a négy gyakorló, nagyobb betűvel is
    * ===================================================================== */
-  var PAGES = [['tablazat', S.t('📊 Táblázat'), 'digi-tablazat'], ['email', '✉️ E-mail', 'digi-email'], ['jelszo', S.t('🔒 Jelszó'), 'digi-jelszo'], ['adathalasz', S.t('🎣 Adathalász?'), 'digi-adathalasz']];
+  var PAGES = [['tablazat', S.t('📊 Táblázat'), 'digi-tablazat'], ['email', S.t('✉️ E-mail'), 'digi-email'], ['jelszo', S.t('🔒 Jelszó'), 'digi-jelszo'], ['adathalasz', S.t('🎣 Adathalász?'), 'digi-adathalasz']];
   S.addRoute('digi', { title: S.t('Digitális gyakorló'), nav: '', page: function (main, rest, params) {
     var tab = (rest && rest[0]) || (params && params.t) || S.store.get('digi.tab', 'tablazat');
     if (!PAGES.some(function (p) { return p[0] === tab; })) tab = 'tablazat';

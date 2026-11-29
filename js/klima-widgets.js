@@ -70,14 +70,14 @@
   var STORE_H = 2, STORE_ETA = 0.85;
   /* forrás: [kulcs, név, szín, életciklus-kibocsátás kg CO₂e/kWh, költség Ft/kWh (nagyságrend)] */
   var SRC = [
-    ['atom', 'Atom', '#8e6bd8', 0.012, 20],
+    ['atom', S.t('Atom'), '#8e6bd8', 0.012, 20],
     ['egyeb', S.t('Egyéb hazai'), '#8d8d8d', 0.30, 40],
     ['viz', S.t('Víz'), '#2f80c8', 0.024, 20],
     ['szel', S.t('Szél'), '#3fb3c6', 0.011, 22],
-    ['nap', 'Nap', '#f2b705', 0.045, 18],
+    ['nap', S.t('Nap (napenergia)').replace(/ \(napenergia\)$/, ''), '#f2b705', 0.045, 18], /* a „Nap” kulcs máshol 'Day' */
     ['tar', S.t('Tároló (kisütés)'), '#2bb673', 0, 35],
     ['gaz', S.t('Földgáz'), '#e36d3d', 0.49, 45],
-    ['imp', 'Import', '#a0785a', 0.30, 40]
+    ['imp', S.t('Import'), '#a0785a', 0.30, 40]
   ];
   var DEF = { atom: 1.9, nap: 8, szel: 0.3, gaz: 3.5, viz: 0.06, imp: 2.5, tar: 0.3 };
 
@@ -116,7 +116,7 @@
       '<div class="kl-row">' + seg('d', [['tel', S.t('❄️ Téli nap')], ['nyar', S.t('☀️ Nyári nap')], ['szelcsend', S.t('🌫️ Téli szélcsend')]], day) +
       S.t(' <button type="button" class="btn sm" data-reset>Valós magyar mix</button></div>') +
       '<div class="kl-ctrls">' +
-      rng('atom', '⚛️ Atom', 0, 5, 0.1, DEF.atom, 'GW') + rng('nap', '☀️ Nap', 0, 25, 0.5, DEF.nap, 'GW') +
+      rng('atom', S.t('⚛️ Atom'), 0, 5, 0.1, DEF.atom, 'GW') + rng('nap', S.t('☀️ Nap'), 0, 25, 0.5, DEF.nap, 'GW') +
       rng('szel', S.t('🌬️ Szél'), 0, 8, 0.1, DEF.szel, 'GW') + rng('gaz', S.t('🔥 Földgáz'), 0, 6, 0.1, DEF.gaz, 'GW') +
       rng('viz', S.t('💧 Víz'), 0, 1, 0.02, DEF.viz, 'GW') + rng('imp', S.t('🔌 Import (határkapacitás)'), 0, 6, 0.1, DEF.imp, 'GW') +
       rng('tar', S.t('🔋 Tárolás (2 órás)'), 0, 6, 0.1, DEF.tar, 'GW') + '</div>' +
@@ -185,12 +185,12 @@
       el.querySelector('[data-daynote]').textContent = S.t('Nap típusa: ') + DAYS[day].label + S.t('. Napi fogyasztás: ') + f0(Dsum) + ' GWh.';
       el.querySelector('[data-res]').innerHTML = '<div class="w-res">' +
         S.t('<div><small>CO₂-intenzitás</small><b>') + f0(inten) + ' g/kWh</b></div>' +
-        S.t('<div><small>Napi kibocsátás</small><b>') + fmt(co2, 1) + ' ezer t</b></div>' +
+        S.t('<div><small>Napi kibocsátás</small><b>') + fmt(co2, 1) + S.t(' ezer t</b></div>') +
         S.t('<div><small>Alacsony kibocsátású arány</small><b>') + low + '%</b></div>' +
         S.t('<div><small>Import aránya</small><b>') + share('imp') + '%</b></div>' +
         S.t('<div><small>Gáz aránya</small><b>') + share('gaz') + '%</b></div>' +
-        S.t('<div><small>Költség (nagyságrend)</small><b>') + fmt(cost / 1000, 1) + ' Mrd Ft</b></div>' +
-        S.t('<div><small>Átlagos termelési költség</small><b>') + f0(cost / Dsum) + ' Ft/kWh</b></div>' +
+        S.t('<div><small>Költség (nagyságrend)</small><b>') + fmt(cost / 1000, 1) + S.t(' Mrd Ft</b></div>') +
+        S.t('<div><small>Átlagos termelési költség</small><b>') + f0(cost / Dsum) + S.t(' Ft/kWh</b></div>') +
         S.t('<div><small>Déli többlet (export / leszabályozás)</small><b>') + f0(tobblet) + ' GWh</b></div>' +
         '</div>';
       var al = '';
@@ -199,7 +199,7 @@
       } else if (minM < 0.1) {
         al = S.t('<div class="note warn"><b class="t">⚠ Szűkös esti tartalék</b><p>') + minH + S.t(' órakor a még bevethető kapacitás csak <b>') + f0(minM * 100) + S.t('%</b>-kal haladja meg a fogyasztást. Egy erőmű kiesése vagy a szomszédos országok egyidejű csúcsa (ők is este fogyasztanak a legtöbbet) gondot okozhat. A rendszerirányítók legalább ~10–15% tartalékkal szeretnek számolni.</p></div>');
       } else {
-        al = S.t('<div class="note tip"><b class="t">✔ Az esti csúcs is fedezhető</b><p>A legszűkebb esti órában (') + minH + ':00) is kb. ' + f0(minM * 100) + S.t('% tartalék marad.</p></div>');
+        al = S.t('<div class="note tip"><b class="t">✔ Az esti csúcs is fedezhető</b><p>A legszűkebb esti órában (') + minH + S.t(':00) is kb. ') + f0(minM * 100) + S.t('% tartalék marad.</p></div>');
       }
       if (tobblet > 5) al += S.t('<p class="w-help">☀️ Délben <b>') + f0(tobblet) + S.t(' GWh</b> többlet keletkezik, amit a tárolók már nem tudnak felvenni: ezt exportálni kell, vagy le kell szabályozni a napelemeket. Ilyenkor negatív is lehet az ár. Próbáld meg növelni a tárolást!</p>');
       el.querySelector('[data-alert]').innerHTML = al;
@@ -250,14 +250,14 @@
     el.innerHTML = head(S.t('Ökológiai lábnyom-kalkulátor'), S.t('Becsüld meg a saját (vagy a családod egy tagjára jutó) éves szénlábnyomodat **t CO₂e/év**-ben. A számítás nagyságrendi: a cél az, hogy lásd, **mi számít a legtöbbet**. A lakás adatait az egész háztartásra add meg, a kalkulátor elosztja a lakók számával.')) +
       '<div class="kl-sections">' +
       S.t('<fieldset class="kl-fs"><legend>🚗 Közlekedés</legend>') +
-      sel('auto', S.t('Az autó, amivel jársz'), [['benzin', 'Benzines'], ['dizel', S.t('Dízel')], ['hibrid', 'Hibrid'], ['villany', S.t('Villanyautó')], ['nincs', S.t('Nem autózom')]], 'benzin') +
+      sel('auto', S.t('Az autó, amivel jársz'), [['benzin', S.t('Benzines')], ['dizel', S.t('Dízel')], ['hibrid', S.t('Hibrid')], ['villany', S.t('Villanyautó')], ['nincs', S.t('Nem autózom')]], 'benzin') +
       rng('km', S.t('Autós km/év (amennyit benne ülsz)'), 0, 30000, 500, 8000, 'km') +
       rng('utas', S.t('Átlagosan hányan ültök benne'), 1, 5, 1, 1, S.t('fő')) +
-      rng('tomeg', 'Busz, vonat, villamos', 0, 400, 10, 60, S.t('km/hét')) +
+      rng('tomeg', S.t('Busz, vonat, villamos'), 0, 400, 10, 60, S.t('km/hét')) +
       rng('rovid', S.t('Rövid repülőút oda-vissza (Európán belül)'), 0, 10, 1, 1, S.t('db/év')) +
       rng('hosszu', S.t('Hosszú repülőút oda-vissza (más kontinens)'), 0, 5, 1, 0, S.t('db/év')) + '</fieldset>' +
       S.t('<fieldset class="kl-fs"><legend>🏠 Lakás</legend>') +
-      sel('futes', S.t('Fűtés'), [['gaz', S.t('Gázkazán')], ['tav', S.t('Távfűtés')], ['hoszi', S.t('Hőszivattyú')], ['fa', 'Fa, pellet'], ['villany', S.t('Villanyfűtés (közvetlen)')], ['olaj', S.t('Olaj, szén')]], 'gaz') +
+      sel('futes', S.t('Fűtés'), [['gaz', S.t('Gázkazán')], ['tav', S.t('Távfűtés')], ['hoszi', S.t('Hőszivattyú')], ['fa', S.t('Fa, pellet')], ['villany', S.t('Villanyfűtés (közvetlen)')], ['olaj', S.t('Olaj, szén')]], 'gaz') +
       sel('szig', S.t('Az épület szigetelése'), [['regi', S.t('Régi, szigeteletlen')], ['atlag', S.t('Átlagos')], ['jo', S.t('Jól szigetelt')], ['passziv', S.t('Passzívház')]], 'atlag') +
       rng('m2', S.t('Lakás alapterülete'), 20, 250, 5, 80, 'm²') +
       rng('fo', S.t('Hányan laktok benne'), 1, 8, 1, 3, S.t('fő')) +
@@ -265,11 +265,11 @@
       S.t('<label class="pw-chk"><input type="checkbox" data-k="napelem"> Van napelemünk (az áram nagy részét fedezi)</label></fieldset>') +
       S.t('<fieldset class="kl-fs"><legend>🍽️ Étkezés</legend>') +
       sel('etrend', S.t('Étrend'), [['sokhus', S.t('Sok hús (naponta többször)')], ['vegyes', S.t('Átlagos vegyes')], ['kevhus', S.t('Kevés hús')], ['hal', S.t('Hal, de más hús nem')], ['veget', S.t('Vegetáriánus')], ['vegan', S.t('Vegán')]], 'vegyes') +
-      sel('pazar', S.t('Mennyi étel kerül a kukába?'), [['keves', 'Szinte semmi'], ['kozepes', S.t('Néha')], ['sok', 'Sok']], 'kozepes') + '</fieldset>' +
+      sel('pazar', S.t('Mennyi étel kerül a kukába?'), [['keves', S.t('Szinte semmi')], ['kozepes', S.t('Néha')], ['sok', S.t('Sok')]], 'kozepes') + '</fieldset>' +
       S.t('<fieldset class="kl-fs"><legend>🛍️ Vásárlás</legend>') +
       rng('ruha', S.t('Új ruhadarab'), 0, 80, 1, 20, S.t('db/év')) +
       rng('elektr', S.t('Új elektronikai eszköz (telefon, laptop…)'), 0, 5, 1, 1, S.t('db/év')) +
-      sel('egyeb', S.t('Egyéb vásárlás (bútor, játék, szolgáltatás)'), [['keves', S.t('Kevés')], ['atlag', S.t('Átlagos')], ['sok', 'Sok']], 'atlag') + '</fieldset>' +
+      sel('egyeb', S.t('Egyéb vásárlás (bútor, játék, szolgáltatás)'), [['keves', S.t('Kevés')], ['atlag', S.t('Átlagos')], ['sok', S.t('Sok')]], 'atlag') + '</fieldset>' +
       '</div><div class="kl-out" data-out></div>' +
       S.t('<p class="w-help kl-small">Feltételezések: benzines autó kb. 0,20 kg CO₂e/km, villanyautó magyar árammal kb. 0,05; tömegközlekedés kb. 0,05 kg/utaskm; rövid repülőút oda-vissza kb. 0,35 t, hosszú kb. 1,9 t (csak CO₂, a magaslégköri hatások ezt akár kétszeresére növelhetik); gáz kb. 0,22 kg/kWh hő, hőszivattyú SCOP 3,5 mellett kb. 0,065; áram kb. 0,22 kg/kWh; étrendek Scarborough és mtsai. (2014) alapján. A „közös rész” a közszolgáltatások és az infrastruktúra egy főre jutó becsült része.</p>');
 
@@ -278,7 +278,7 @@
       var kmIn = el.querySelector('[data-k="km"]'), utIn = el.querySelector('[data-k="utas"]');
       kmIn.disabled = utIn.disabled = v.auto === 'nincs';
       var maxBar = Math.max(T, 7);
-      var bars = [['Te', T, 'me']].concat(REF.map(function (r) { return [r[0], r[1], '']; })).map(function (b) {
+      var bars = [[S.t('Te'), T, 'me']].concat(REF.map(function (r) { return [r[0], r[1], '']; })).map(function (b) {
         return '<div class="kl-bar ' + b[2] + '"><span>' + esc(b[0]) + '</span><i style="width:' + Math.min(100, b[1] / maxBar * 100).toFixed(1) + '%"></i><b>' + fmt(b[1], 1) + ' t</b></div>';
       }).join('');
       var sorted = parts.slice().sort(function (a, b) { return b[2] - a[2]; });
@@ -294,7 +294,7 @@
       if (v.auto !== 'nincs' && v.km > 0) {
         tryStep(S.t('Fele annyi autózás (busz, vonat, bicikli helyette)'), { km: v.km / 2, tomeg: v.tomeg + v.km / 2 / 52 });
         if (v.auto !== 'villany') tryStep(S.t('Villanyautóra váltás'), { auto: 'villany' });
-        if (v.utas < 2) tryStep('Telekocsi: ketten utaztok', { utas: 2 });
+        if (v.utas < 2) tryStep(S.t('Telekocsi: ketten utaztok'), { utas: 2 });
       }
       if (v.hosszu > 0) tryStep(S.t('Egy hosszú repülőúttal kevesebb'), { hosszu: v.hosszu - 1 });
       if (v.rovid > 0) tryStep(S.t('Rövid repülőút helyett vonat'), { rovid: v.rovid - 1, tomeg: v.tomeg + 2400 / 52 });

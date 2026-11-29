@@ -244,8 +244,8 @@
         s += '<circle cx="' + X(l) + '" cy="' + Y(l, j).toFixed(1) + '" r="10" fill="' + fill + '" stroke="var(--fg-2)" stroke-width="1.2"/>';
         if (l === 0) s += '<text x="' + (X(l) - 15) + '" y="' + (Y(l, j) + 4).toFixed(1) + '" text-anchor="end" font-size="12" class="svg-text">' + names[j] + '</text>';
       }
-      s += '<text x="' + X(cols - 1) + '" y="' + (Y(cols - 1, 0) + 28) + '" text-anchor="middle" font-size="11" class="svg-muted">kimenet</text>';
-      s += '<text x="' + X(0) + '" y="250" text-anchor="middle" font-size="11" class="svg-muted">bemenet</text>';
+      s += '<text x="' + X(cols - 1) + '" y="' + (Y(cols - 1, 0) + 28) + S.t('" text-anchor="middle" font-size="11" class="svg-muted">kimenet</text>');
+      s += '<text x="' + X(0) + S.t('" y="250" text-anchor="middle" font-size="11" class="svg-muted">bemenet</text>');
       if (cols > 2) s += '<text x="' + ((X(1) + X(cols - 2)) / 2) + S.t('" y="250" text-anchor="middle" font-size="11" class="svg-muted">rejtett réteg') + (cols > 3 ? 'ek' : '') + '</text>';
       svg.innerHTML = s;
     }
@@ -253,7 +253,7 @@
       draw(ctx, net, feat, data, { line: lineColor() });
       var acc = accuracy(net, feat, data), npar = 0;
       net.L.forEach(function (ly) { npar += ly.W.length * (ly.W[0].length + 1); });
-      el.querySelector('.miw-stats').innerHTML = S.t('<div><small>Tanítási kör</small><b>') + epoch + '</b></div><div><small>Hiba</small><b>' + (epoch ? hu(loss, 3) : '–') + S.t('</b></div><div><small>Jól besorolt</small><b>') + Math.round(acc * 100) + S.t('%</b></div><div><small>Állítható szám (súly)</small><b>') + npar + '</b></div>';
+      el.querySelector('.miw-stats').innerHTML = S.t('<div><small>Tanítási kör</small><b>') + epoch + S.t('</b></div><div><small>Hiba</small><b>') + (epoch ? hu(loss, 3) : '–') + S.t('</b></div><div><small>Jól besorolt</small><b>') + Math.round(acc * 100) + S.t('%</b></div><div><small>Állítható szám (súly)</small><b>') + npar + '</b></div>';
       var msg = '';
       if (layers === 0 && !extra && (kind === 'xor' || kind === 'kor') && epoch > 200) msg = S.t('<div class="w-msg warn">Rejtett réteg nélkül a háló csak egyenes vonalat tud húzni, ez ide kevés. Adj hozzá egy réteget, vagy kapcsold be a távolságot!</div>');
       else if (epoch > 50 && acc >= 0.97) msg = S.t('<div class="w-msg ok">Szép! A háló megtanulta szétválasztani a két színt.</div>');
@@ -292,7 +292,7 @@
   /* =====================================================================
    * 3. „Következő szó” – bigram-modell
    * ===================================================================== */
-  var KORPUSZ = 'A macska szereti a halat. A macska tud ugrani. A macska a kertben alszik. A macska szereti a napot. ' +
+  var KORPUSZ = S.t('A macska szereti a halat. A macska tud ugrani. A macska a kertben alszik. A macska szereti a napot. ') +
     S.t('A kutya szereti a csontot. A kutya tud úszni. A kutya a kertben játszik. A kutya szereti a gyereket. ') +
     S.t('A madár szereti a magot. A madár tud repülni. A madár a fán énekel. A madár a fán alszik. ') +
     S.t('A hal tud úszni. A hal a tóban él. A gyerek szereti a macskát. A gyerek a kertben játszik. A gyerek tud úszni. ') +
@@ -325,7 +325,7 @@
       gen.forEach(function (w) { if (w === '.') { if (words.length) words[words.length - 1] += '.'; cap = true; } else { words.push(cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); cap = false; } });
       el.querySelector('.miw-gen').innerHTML = words.length ? esc(words.join(' ')) + (gen.length && last() !== '.' ? ' <span class="miw-cur">▍</span>' : '') : S.t('<span class="muted">Nyomd meg a „Következő szó” gombot!</span>');
       var ps = probs(), tot = 0; ps.forEach(function (x) { tot += x.n; });
-      el.querySelector('.miw-ctx').innerHTML = gen.length && last() !== '.' ? S.t('Az utolsó szó: <b>„') + esc(last()) + S.t('”</b>. A szövegben ezután ezek jöttek (') + tot + ' alkalom):' : S.t('Mondat eleje. Ezekkel a szavakkal kezdődtek a mondatok:');
+      el.querySelector('.miw-ctx').innerHTML = gen.length && last() !== '.' ? S.t('Az utolsó szó: <b>„') + esc(last()) + S.t('”</b>. A szövegben ezután ezek jöttek (') + tot + S.t(' alkalom):') : S.t('Mondat eleje. Ezekkel a szavakkal kezdődtek a mondatok:');
       el.querySelector('.miw-bars').innerHTML = ps.map(function (x) {
         return '<div class="miw-bar' + (picked === x.w ? ' on' : '') + '"><span class="miw-bw">' + esc(show(x.w)) + '</span><span class="miw-bt"><i style="width:' + (x.p * 100).toFixed(1) + '%"></i></span><span class="miw-bp">' + hu(x.p * 100, 1) + '%</span><small class="muted">' + x.n + '×</small></div>';
       }).join('');
@@ -380,7 +380,7 @@
         box.querySelector('.miw-again').addEventListener('click', start); return;
       }
       var c = round[k];
-      box.innerHTML = '<div class="miw-qn muted">' + (k + 1) + '. eset a ' + round.length + S.t('-ból</div><p class="miw-case">') + esc(c.t) + '</p>' +
+      box.innerHTML = '<div class="miw-qn muted">' + S.t('{k}. eset a {n}-ból', { k: k + 1, n: round.length }) + '</div><p class="miw-case">' + esc(c.t) + '</p>' +
         S.t('<div class="miw-btns"><button type="button" class="btn" data-a="0">✅ Megbízhatónak tűnik</button><button type="button" class="btn" data-a="1">🚩 Gyanús</button></div><div class="miw-fb"></div>');
       box.querySelectorAll('[data-a]').forEach(function (b) {
         b.addEventListener('click', function () {

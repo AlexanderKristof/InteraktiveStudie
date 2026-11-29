@@ -6,10 +6,10 @@
   var S = window.STUDIE, esc = S.esc;
 
   function deck(s) {
-    var bank = (S.bank || {})[s.id] || {}, cards = [];
+    var cards = [];
+    /* S.lessonQs: magyarul minden kérdés; más nyelven csak a lefordítottak (a kulcs az eredeti sorszám marad) */
     s.lessons.forEach(function (l) {
-      (l.quiz || []).forEach(function (q, i) { cards.push({ key: l.id + '/q' + i, lesson: l, q: q }); });
-      (bank[l.id] || []).forEach(function (q, i) { cards.push({ key: l.id + '/b' + i, lesson: l, q: q }); });
+      S.lessonQs(s, l).forEach(function (x) { cards.push({ key: l.id + '/' + x.k, lesson: l, q: x.q }); });
     });
     return cards;
   }
@@ -17,7 +17,7 @@
   S.pageKartyak = function (main, sid, params) {
     var s = S.subjects.filter(function (x) { return x.id === sid; })[0];
     if (!s) return false;
-    var all = deck(s), skey = 'kartya.' + s.id, boxes = S.store.get(skey, {});
+    var all = deck(s), hu = S.lang === 'hu', stitle = S.qTitleOf(s), skey = 'kartya.' + s.id, boxes = S.store.get(skey, {});
     var lesson = params && params.lecke || '';
     var queue = [], cur = null, flipped = false, seen = 0, good = 0;
 
@@ -32,29 +32,33 @@
       var cnt = [0, 0, 0, 0, 0], p = pool();
       p.forEach(function (c) { cnt[(boxes[c.key] || 1) - 1]++; });
       return '<div class="leitner">' + cnt.map(function (n, i) {
-        return '<div><small>' + (i + 1) + '. doboz</small><b>' + n + '</b><span class="bar"><i style="width:' + (p.length ? Math.round(n / p.length * 100) : 0) + '%"></i></span></div>';
+        return '<div><small>' + S.t('{n}. doboz', { n: i + 1 }) + '</small><b>' + n + '</b><span class="bar"><i style="width:' + (p.length ? Math.round(n / p.length * 100) : 0) + '%"></i></span></div>';
       }).join('') + '</div>';
     }
     function shell(inner) {
-      main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + S.t('Tanulókártyák') + '</span></nav>' +
-        '<h1>🃏 Tanulókártyák: ' + esc(s.title) + '</h1><p class="muted">' + all.length + ' kártya. A jól tudottak hátrébb kerülnek (5. doboz), a rosszul tudottak gyakrabban előjönnek.</p>' +
-        '<div class="chips" id="kc-lessons" style="margin:0 0 12px"><a class="chip' + (lesson ? '' : ' on') + '" href="#/kartyak/' + s.id + '">Mind</a>' + s.lessons.map(function (l) {
-          return '<a class="chip' + (lesson === l.id ? ' on' : '') + '" href="#/kartyak/' + s.id + '?lecke=' + l.id + '">' + esc(l.title) + '</a>';
+      main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(stitle) + '</a><span>›</span><span>' + S.t('Tanulókártyák') + '</span></nav>' +
+        '<h1>' + S.t('🃏 Tanulókártyák: {x}', { x: esc(stitle) }) + '</h1><p class="muted">' + S.t('{n} kártya. A jól tudottak hátrébb kerülnek (5. doboz), a rosszul tudottak gyakrabban előjönnek.', { n: all.length }) + '</p>' +
+        '<div class="chips" id="kc-lessons" style="margin:0 0 12px"><a class="chip' + (lesson ? '' : ' on') + '" href="#/kartyak/' + s.id + '">' + S.t('Mind') + '</a>' + (hu ? s.lessons : s.lessons.filter(function (l) { return all.some(function (c) { return c.lesson === l; }); })).map(function (l) {
+          return '<a class="chip' + (lesson === l.id ? ' on' : '') + '" href="#/kartyak/' + s.id + '?lecke=' + l.id + '">' + esc(S.qTitleOf(s, l)) + '</a>';
         }).join('') + '</div>' + stats() + inner;
     }
     function show() {
+      if (!hu && !pool().length) {
+        shell('<div class="card pad"><p>' + S.t('Ehhez még nincsenek lefordított kártyák.') + '</p><div class="row"><a class="btn" href="#/tantargy/' + s.id + '">' + S.t('← Vissza a tantárgyhoz') + '</a></div></div>');
+        return;
+      }
       if (!queue.length) {
-        shell('<div class="card pad"><h3>' + S.t('Kör vége') + '</h3><p>' + good + ' / ' + seen + ' kártyát tudtál.</p><div class="row"><button type="button" class="btn primary" id="kc-again">' + S.t('Új kör') + '</button>' +
+        shell('<div class="card pad"><h3>' + S.t('Kör vége') + '</h3><p>' + S.t('{a} / {n} kártyát tudtál.', { a: good, n: seen }) + '</p><div class="row"><button type="button" class="btn primary" id="kc-again">' + S.t('Új kör') + '</button>' +
           '<button type="button" class="btn" id="kc-reset">' + S.t('Dobozok ürítése') + '</button><a class="btn" href="#/teszt?targy=' + s.id + '">' + S.t('📝 Teszt ebből a tárgyból') + '</a></div></div>');
         main.querySelector('#kc-again').addEventListener('click', function () { seen = good = 0; build(); show(); });
         main.querySelector('#kc-reset').addEventListener('click', function () {
-          if (!confirm('Minden kártya visszakerül az 1. dobozba. Biztos?')) return;
+          if (!confirm(S.t('Minden kártya visszakerül az 1. dobozba. Biztos?'))) return;
           boxes = {}; S.store.set(skey, boxes); seen = good = 0; build(); show();
         });
         return;
       }
       cur = queue[0]; flipped = false;
-      shell('<button type="button" class="flash" id="kc-card"><span class="muted">' + esc(cur.lesson.title) + ' · ' + (boxes[cur.key] || 1) + '. doboz</span>' +
+      shell('<button type="button" class="flash" id="kc-card"><span class="muted">' + esc(S.qTitleOf(s, cur.lesson)) + ' · ' + S.t('{n}. doboz', { n: boxes[cur.key] || 1 }) + '</span>' +
         '<span class="flash-front kc-q">' + S.inline(cur.q.q) + '</span><span class="flash-hint muted">' + S.t('Gondold végig a választ, aztán kattints a megfordításhoz!') + '</span></button>' +
         '<div class="row" id="kc-act" style="justify-content:center;margin-top:12px"></div>');
       var card = main.querySelector('#kc-card');

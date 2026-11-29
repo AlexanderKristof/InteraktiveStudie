@@ -178,9 +178,9 @@
     S.subjects.forEach(function (s) {
       if (sid && s.id !== sid) return;
       if (!sid && S.level !== 'egyetem' && s.stage === 'szakma') { /* vegyesben is benne vannak a szakmák */ }
-      var bank = (S.bank || {})[s.id] || {};
+      /* S.lessonQs: magyarul minden kérdés; más nyelven csak a lefordítottak */
       s.lessons.forEach(function (l) {
-        (l.quiz || []).concat(bank[l.id] || []).forEach(function (q) { if (q.options && q.options.length >= 2) out.push({ q: q, s: s, l: l }); });
+        S.lessonQs(s, l).forEach(function (x) { var q = x.q; if (q.options && q.options.length >= 2) out.push({ q: q, s: s, l: l }); });
       });
     });
     return out;
@@ -188,9 +188,11 @@
   function igazHamis(main, params) {
     var sid = params && params.t || '';
     var rec = S.store.get('igazhamis.rekord', {});
+    /* más nyelven csak azok a tantárgyak választhatók, amelyekhez van lefordított kérdés */
+    var subs = S.lang === 'hu' ? S.subjects : S.subjects.filter(function (s) { return questionsFor(s.id).length; });
     main.innerHTML = crumbs(S.t('Igaz vagy hamis?')) + '<h1>' + S.t('⚡ Igaz vagy hamis?') + '</h1><p class="lead">' + S.t('Kapsz egy kérdést és egy választ. Döntsd el gyorsan:') + ' <b>' + S.t('igaz') + '</b> ' + S.t('vagy') + ' <b>' + S.t('hamis') + S.t('</b>? 60 másodperced van – minden helyes válasz +1 pont, egy hibás lenullázza a pontot! (Billentyűzeten: ← hamis, → igaz.)</p>') +
       '<div class="row" style="gap:8px;flex-wrap:wrap;align-items:end"><label class="pw-f"><span>' + S.t('Téma') + '</span><select id="ih-t"><option value="">' + S.t('🎲 Vegyes (minden tantárgy)') + '</option>' +
-      S.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(s.icon + ' ' + s.title) + '</option>'; }).join('') + '</select></label>' +
+      subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(s.icon + ' ' + S.qTitleOf(s)) + '</option>'; }).join('') + '</select></label>' +
       '<button type="button" class="btn primary" id="ih-go">' + S.t('▶ Indítás') + '</button><span class="muted">' + S.t('Rekordod (leghosszabb sorozat):') + ' <b>' + (rec[sid || 'vegyes'] || 0) + '</b></span></div><div id="ih-box"></div>';
     main.querySelector('#ih-t').addEventListener('change', function (e) { location.hash = '#/tanulas/igazhamis' + (e.target.value ? '?t=' + e.target.value : ''); });
     S.searchableSelect(main.querySelector('#ih-t'), S.t('🔎 Keresd a tantárgyat…'));
@@ -199,13 +201,14 @@
     function start() {
       var pool = S.shuffle(questionsFor(sid)), i = 0, score = 0, streak = 0, best = 0, good = 0, left = 60, wrong = [], cur = null, fb = '';
       var box = main.querySelector('#ih-box');
+      if (!pool.length) { box.innerHTML = '<div class="card pad"><p>' + S.t('Ehhez a témához még nincsenek lefordított kérdések. Válassz másikat!') + '</p></div>'; return; }
       function next() {
         var it = pool[i++ % pool.length], q = it.q, truth = Math.random() < 0.5;
         var wrongOpts = q.options.map(function (o, k) { return k; }).filter(function (k) { return k !== q.answer; });
         var shownIdx = truth ? q.answer : wrongOpts[Math.floor(Math.random() * wrongOpts.length)];
         cur = { it: it, truth: truth, shown: q.options[shownIdx] };
-        box.innerHTML = '<div class="ih-card card pad"><div class="ih-top"><span>⏱ <b id="ih-left">' + left + '</b> ' + S.t('mp') + '</span><span>Pont: <b>' + score + '</b> <small class="muted">· legjobb sorozat: ' + best + ' · helyes: ' + good + '</small></span>' + (streak >= 3 ? '<span class="combo">🔥 ' + streak + '</span>' : '') + '</div>' +
-          '<small class="muted">' + esc(it.s.icon + ' ' + it.s.title + ' · ' + it.l.title) + '</small><p class="ih-q" id="ih-q">' + S.inline(q.q) + '</p><p class="ih-a" id="ih-a">→ ' + S.inline(String(cur.shown)) + '</p>' +
+        box.innerHTML = '<div class="ih-card card pad"><div class="ih-top"><span>⏱ <b id="ih-left">' + left + '</b> ' + S.t('mp') + '</span><span>' + S.t('Pont:') + ' <b>' + score + '</b> <small class="muted">· ' + S.t('legjobb sorozat: {n}', { n: best }) + ' · ' + S.t('helyes: {n}', { n: good }) + '</small></span>' + (streak >= 3 ? '<span class="combo">🔥 ' + streak + '</span>' : '') + '</div>' +
+          '<small class="muted">' + esc(it.s.icon + ' ' + S.qTitleOf(it.s) + ' · ' + S.qTitleOf(it.s, it.l)) + '</small><p class="ih-q" id="ih-q">' + S.inline(q.q) + '</p><p class="ih-a" id="ih-a">→ ' + S.inline(String(cur.shown)) + '</p>' +
           '<div class="ih-btns"><button type="button" class="btn ih-no" data-v="0" aria-describedby="ih-q ih-a">' + S.t('✗ Hamis') + '</button><button type="button" class="btn ih-yes" data-v="1" aria-describedby="ih-q ih-a">' + S.t('✓ Igaz') + '</button></div></div>';
         box.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { answer(b.dataset.v === '1'); }); });
         /* billentyűzet / képernyőolvasó: az új kérdésnél a fókusz a válaszgombra kerül (a gomb leírása maga az állítás) */
@@ -234,8 +237,8 @@
           else b.classList.add('ih-dim');
         });
         card.querySelector('.ih-top').insertAdjacentHTML('afterend', ok
-          ? '<div class="ih-fb ok" role="status"><span class="ih-big">✓</span> Helyes! +1 pont' + (streak >= 3 ? ' · 🔥 ' + streak + ' egymás után' : '') + '</div>'
-          : S.t('<div class="ih-fb bad" role="status"><span class="ih-big">✗</span> Hibás! ') + (lost ? 'Elveszett a sorozatod (' + lost + ' pont), a pont nullázódott.' : S.t('A pont nullázódott.')) + '</div>');
+          ? '<div class="ih-fb ok" role="status"><span class="ih-big">✓</span> ' + S.t('Helyes! +1 pont') + (streak >= 3 ? ' · 🔥 ' + S.t('{n} egymás után', { n: streak }) : '') + '</div>'
+          : S.t('<div class="ih-fb bad" role="status"><span class="ih-big">✗</span> Hibás! ') + (lost ? S.t('Elveszett a sorozatod ({n} pont), a pont nullázódott.', { n: lost }) : S.t('A pont nullázódott.')) + '</div>');
         var fbEl = card.querySelector('.ih-fb'), rl = card.querySelector('.ih-real');
         if (fbEl && S.announce) { fbEl.removeAttribute('role'); S.announce(fbEl.textContent + (rl ? ' ' + rl.textContent : '')); } /* egyszer, megbízhatóan felolvasva */
         var pt = card.querySelector('.ih-top b + small'); if (pt) pt.previousElementSibling.textContent = score;
@@ -255,9 +258,9 @@
         if (isRec) { r[key] = best; S.store.set('igazhamis.rekord', r); }
         if (S.logActivity) S.logActivity('game', 'igazhamis');
         if (S.classEvent) S.classEvent({ type: 'igazhamis', gid: sid || '', label: '⚡ Igaz vagy hamis?', href: '#/tanulas/igazhamis' + (sid ? '?t=' + sid : ''), correct: good, total: good + wrong.length, best: best, ms: 60000 });
-        box.innerHTML = '<div class="card pad" style="text-align:center"><div style="font-size:3rem">' + (isRec ? '🏆' : '⚡') + '</div><h2>🔥 ' + best + S.t(' pontos legjobb sorozat</h2><p>Összesen ') + good + ' helyes, ' + wrong.length + S.t(' hibás válasz') + (isRec ? ' · <b>' + S.t('Új rekord!') + '</b>' : '') + '</p>' +
+        box.innerHTML = '<div class="card pad" style="text-align:center"><div style="font-size:3rem">' + (isRec ? '🏆' : '⚡') + '</div><h2>🔥 ' + best + S.t(' pontos legjobb sorozat</h2><p>Összesen ') + good + S.t(' helyes, ') + wrong.length + S.t(' hibás válasz') + (isRec ? ' · <b>' + S.t('Új rekord!') + '</b>' : '') + '</p>' +
           (wrong.length ? S.t('<details style="text-align:left"><summary>Amit elrontottál (') + wrong.length + S.t(') – nézd át!</summary><ul>') + wrong.slice(0, 15).map(function (w) {
-            return '<li>' + S.inline(w.it.q.q) + '<br><small>Te: ' + (w.truth ? '„hamis”' : '„igaz”') + S.t(' · Helyes válasz: <b>') + S.inline(String(w.it.q.options[w.it.q.answer])) + '</b> · <a href="#/lecke/' + w.it.s.id + '/' + w.it.l.id + '">' + S.t('lecke') + '</a></small></li>';
+            return '<li>' + S.inline(w.it.q.q) + '<br><small>' + S.t('Te:') + ' ' + (w.truth ? S.t('„hamis”') : S.t('„igaz”')) + S.t(' · Helyes válasz: <b>') + S.inline(String(w.it.q.options[w.it.q.answer])) + '</b> · <a href="#/lecke/' + w.it.s.id + '/' + w.it.l.id + '">' + S.t('lecke') + '</a></small></li>';
           }).join('') + '</ul></details>' : '') + '<p><button type="button" class="btn primary" id="ih-again">' + S.t('🔁 Újra') + '</button></p></div>';
         box.querySelector('#ih-again').addEventListener('click', start);
         var eh = box.querySelector('h2'); if (eh) { eh.setAttribute('tabindex', '-1'); eh.focus({ preventScroll: true }); }

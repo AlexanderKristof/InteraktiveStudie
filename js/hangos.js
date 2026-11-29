@@ -230,12 +230,13 @@
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function quizPick(s, l, n) {
-    var bank = (S.bank && S.bank[s.id] && S.bank[s.id][l.id]) || [], seen = {}, pool = [];
-    (l.quiz || []).concat(bank).forEach(function (q) {
+    /* S.lessonQs: magyarul a leckekvíz + a kérdésbank; más nyelven csak a lefordított kérdések */
+    var all = S.lessonQs(s, l), nOwn = all.filter(function (x) { return x.k.charAt(0) === 'q'; }).length, seen = {}, pool = [];
+    all.map(function (x) { return x.q; }).forEach(function (q) {
       if (!q || !q.q || !q.options || q.options.length < 2 || q.options.length > 6 || !(q.answer >= 0 && q.answer < q.options.length)) return;
       var k = S.norm(q.q); if (seen[k]) return; seen[k] = 1; pool.push(q);
     });
-    var r = seeded(s.id + '/' + l.id), own = pool.slice(0, (l.quiz || []).length), rest = pool.slice(own.length);
+    var r = seeded(s.id + '/' + l.id), own = pool.slice(0, nOwn), rest = pool.slice(own.length);
     function sh(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
     var picked = sh(own).slice(0, Math.ceil(n * 0.6));
     picked = picked.concat(sh(rest).slice(0, n - picked.length));
@@ -276,9 +277,11 @@
       var it = [];
       if (k === 0) it.push({ t: uni ? S.t('Végül ellenőrző kérdések következnek. Minden kérdés után van egy kis gondolkodási idő, utána elhangzik a helyes válasz és az indoklás.') : S.t('Jöhet a kvíz! Felolvasom a kérdést és a lehetőségeket, utána gondolkodhatsz egy kicsit, aztán elmondom a helyes választ.'), p: 900 });
       it.push({ t: (k + 1) + S.t('. kérdés. ') + endDot(toSpeech(q.q)), p: 600 });
-      q.options.forEach(function (o, j) { it.push({ t: cap(ORD[j]) + S.t(' lehetőség: ') + endDot(optSpeech(o)), p: 420, opt: j }); });
-      it.push({ t: 'Gondolkodj!', think: true, p: 0 });
-      var ans = S.t('A helyes válasz ') + (j0(q.answer)) + ' ' + ORD[q.answer] + S.t(' lehetőség: ') + endDot(optSpeech(q.options[q.answer]));
+      /* a magyar sorszámnév (első, második…) más nyelven számmal: „Option 2:” */
+      var hu = S.lang === 'hu';
+      q.options.forEach(function (o, j) { it.push({ t: (hu ? cap(ORD[j]) + S.t(' lehetőség: ') : S.t('{n}. lehetőség:', { n: j + 1 }) + ' ') + endDot(optSpeech(o)), p: 420, opt: j }); });
+      it.push({ t: S.t('Gondolkodj!'), think: true, p: 0 });
+      var ans = (hu ? S.t('A helyes válasz ') + (j0(q.answer)) + ' ' + ORD[q.answer] + S.t(' lehetőség: ') : S.t('A helyes válasz a(z) {n}. lehetőség:', { n: q.answer + 1 }) + ' ') + endDot(optSpeech(q.options[q.answer]));
       it.push({ t: ans, p: 500, ans: true });
       if (q.explain) chunks(toSpeech(q.explain)).forEach(function (c) { it.push({ t: c, p: 380 }); });
       it[it.length - 1].p = 1500;

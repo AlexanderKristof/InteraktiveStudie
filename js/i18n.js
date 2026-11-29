@@ -263,6 +263,22 @@
     out.q = x.q; out.options = x.o.slice(); out.explain = x.e || ''; out._tr = true;
     return out;
   };
+  /* Egy lecke kérdései (leckekvíz + kérdésbank) a megjelenítés nyelvén: [{ q, k }], k = 'q<i>' (kvíz) / 'b<i>' (bank),
+   * az eredeti sorszámmal. Magyarul minden kérdés, változatlan sorrendben; más nyelven csak a lefordítottak
+   * (a lefordított lecke kvíze + S.qTr), a magyar-specifikus (region: 'HU') tantárgy / lecke kimarad – mint a js/teszt.js buildGroups. */
+  S.lessonQs = function (s, l) {
+    var bank = ((S.bank || {})[s.id] || {})[l.id] || [], out = [], hu = S.lang === 'hu';
+    if (!hu && (s.region === 'HU' || l.region === 'HU')) return out;
+    if (hu || l._tr) (l.quiz || []).forEach(function (q, i) { out.push({ q: q, k: 'q' + i }); });
+    bank.forEach(function (q, i) { var t = hu ? q : S.qTr(s.id, l.id, q); if (t) out.push({ q: t, k: 'b' + i }); });
+    return out;
+  };
+  /* a tantárgy / lecke címe a kérdésbank-fordításból, ha maga a tantárgy / lecke nincs lefordítva */
+  S.qTitleOf = function (s, l) {
+    var o = l || s;
+    if (S.lang === 'hu' || o._tr) return o.title;
+    return (l ? S.qTrTitle(s.id, l.id) : S.qTrTitle(s.id)) || o.title;
+  };
 
   if (!doc) return;
 

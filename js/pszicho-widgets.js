@@ -67,8 +67,8 @@
 
   /* ================= Légzőgyakorlat ================= */
   var PATTERNS = {
-    doboz: { name: S.t('Doboz-légzés (4-4-4-4)'), phases: [['be', S.t('Belégzés'), 4], ['tart', 'Tartsd bent', 4], ['ki', S.t('Kilégzés'), 4], ['szunet', S.t('Szünet'), 4]], cycles: 6 },
-    '478': { name: S.t('4-7-8 légzés'), phases: [['be', S.t('Belégzés orron'), 4], ['tart', 'Tartsd bent', 7], ['ki', S.t('Kilégzés szájon'), 8]], cycles: 4 },
+    doboz: { name: S.t('Doboz-légzés (4-4-4-4)'), phases: [['be', S.t('Belégzés'), 4], ['tart', S.t('Tartsd bent'), 4], ['ki', S.t('Kilégzés'), 4], ['szunet', S.t('Szünet'), 4]], cycles: 6 },
+    '478': { name: S.t('4-7-8 légzés'), phases: [['be', S.t('Belégzés orron'), 4], ['tart', S.t('Tartsd bent'), 7], ['ki', S.t('Kilégzés szájon'), 8]], cycles: 4 },
     lassu: { name: S.t('Lassú légzés (4-6)'), phases: [['be', S.t('Belégzés'), 4], ['ki', S.t('Hosszú kilégzés'), 6]], cycles: 8 }
   };
   S.addWidget('psz-legzes', function (el) {
@@ -128,7 +128,7 @@
   });
 
   /* ================= Hangulatnapló ================= */
-  var MOODS = [[1, '😞', 'nagyon rossz'], [2, '😕', 'rossz'], [3, '😐', S.t('közepes')], [4, '🙂', S.t('jó')], [5, '😄', S.t('nagyon jó')]];
+  var MOODS = [[1, '😞', S.t('nagyon rossz')], [2, '😕', 'rossz'], [3, '😐', S.t('közepes')], [4, '🙂', S.t('jó')], [5, '😄', S.t('nagyon jó')]];
   var FEELS = ['nyugodt', S.t('vidám'), S.t('hálás'), 'energikus', S.t('büszke'), S.t('fáradt'), S.t('feszült'), S.t('szorongó'), S.t('szomorú'), S.t('dühös'), S.t('magányos'), 'unott', S.t('csalódott')];
   var HKEY = 'pszicho.hangulat';
   S.addWidget('psz-hangulat', function (el) {
@@ -138,9 +138,9 @@
     load(cur.d);
     el.innerHTML = head(S.t('📓 Hangulatnapló'), S.t('Naponta egy kattintás: hogy érezted magad, milyen érzések voltak jellemzők, mennyit aludtál. Pár hét után **mintázatokat** vehetsz észre (pl. kevés alvás után rosszabb napok). Ez nem teszt és nem diagnózis – csak neked szól.')) +
       S.t('<div class="psz-privacy">🔒 <b>Adatvédelem:</b> a bejegyzések <b>csak ezen az eszközön, ebben a böngészőben</b> tárolódnak, sehova nem kerülnek fel. <b>Közös vagy iskolai gépen ne használd</b>, mert más is megnézheti. A „Haladás átvitele” linkbe a napló szándékosan <b>nem</b> kerül bele. Bármikor törölheted.</div>') +
-      '<div class="psz-row"><label class="pw-f psz-date"><span>Nap</span><input type="date" id="ph-d"></label>' +
+      S.t('<div class="psz-row"><label class="pw-f psz-date"><span>Nap</span><input type="date" id="ph-d"></label>') +
       S.t('<label class="pw-f psz-date"><span>Alvás (óra, nem kötelező)</span><input type="number" id="ph-a" min="0" max="16" step="0.5" inputmode="decimal"></label></div>') +
-      '<div class="psz-lbl">Milyen volt a napod?</div><div class="psz-moods" id="ph-m" role="radiogroup" aria-label="Hangulat">' + MOODS.map(function (m) {
+      S.t('<div class="psz-lbl">Milyen volt a napod?</div><div class="psz-moods" id="ph-m" role="radiogroup" aria-label="Hangulat">') + MOODS.map(function (m) {
         return '<button type="button" role="radio" data-v="' + m[0] + '" title="' + m[2] + '" aria-label="' + m[2] + '"><span>' + m[1] + '</span><small>' + m[2] + '</small></button>';
       }).join('') + '</div>' +
       S.t('<div class="psz-lbl">Milyen érzések voltak jellemzők? (többet is választhatsz)</div><div class="psz-chips" id="ph-t">') + FEELS.map(function (f) {
@@ -204,7 +204,7 @@
       if (!cur.d || cur.d > today()) { msg(S.t('Válassz egy mai vagy korábbi napot.')); return; }
       var a = parseFloat(String(cur.a).replace(',', '.'));
       data.e[cur.d] = { m: cur.m, t: cur.t.slice(), a: isFinite(a) ? Math.max(0, Math.min(16, a)) : '' };
-      save(); paintOut(); msg('Mentve (' + cur.d + ').');
+      save(); paintOut(); msg(S.t('Mentve (') + cur.d + ').');
     });
     el.querySelector('#ph-del').addEventListener('click', function () {
       if (!data.e[cur.d]) { msg(S.t('Ehhez a naphoz nincs bejegyzés.')); return; }
@@ -270,8 +270,8 @@
         b.addEventListener('click', function () {
           var ok = b.dataset.k === c[1]; if (ok) score++;
           box.querySelectorAll('[data-k]').forEach(function (x) { x.disabled = true; if (x.dataset.k === c[1]) x.classList.add('psz-ok'); else if (x === b) x.classList.add('psz-bad'); });
-          box.querySelector('#pc-fb').innerHTML = '<div class="note ' + (ok ? 'tip' : 'warn') + '"><b class="t">' + (ok ? '✓ Igen: ' : S.t('Ez inkább: ')) + esc(TRAPS[c[1]][0]) + '</b><p>' + esc(TRAPS[c[1]][1]) + '</p>' +
-            '<p><b>Rugalmasabb gondolat:</b> ' + esc(c[2]) + '</p></div><button type="button" class="btn primary" id="pc-next">' + (i + 1 < order.length ? S.t('Következő →') : S.t('Eredmény')) + '</button>';
+          box.querySelector('#pc-fb').innerHTML = '<div class="note ' + (ok ? 'tip' : 'warn') + '"><b class="t">' + (ok ? S.t('✓ Igen: ') : S.t('Ez inkább: ')) + esc(TRAPS[c[1]][0]) + '</b><p>' + esc(TRAPS[c[1]][1]) + '</p>' +
+            S.t('<p><b>Rugalmasabb gondolat:</b> ') + esc(c[2]) + '</p></div><button type="button" class="btn primary" id="pc-next">' + (i + 1 < order.length ? S.t('Következő →') : S.t('Eredmény')) + '</button>';
           box.querySelector('#pc-next').addEventListener('click', function () { i++; show(); });
           box.querySelector('#pc-next').focus();
         });

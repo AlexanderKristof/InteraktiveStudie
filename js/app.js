@@ -720,6 +720,8 @@
       akkupakk: 'akkupakk-tervező', fuggveny: 'függvényábrázoló', pitagorasz: 'Pitagorasz-szemléltető', gyakorlas: 'gyakorló feladatok', idovonal: 'idővonal-játék', hajitas: 'hajítás-szimulátor',
       atomepito: 'atomépítő', periodusos: 'periódusos rendszer', parositas: 'párosító játék', hibakereses: 'hibakereső szimulátor', kapcsolas: 'kapcsolás-építő', 'mosfet-iv': 'MOSFET-szimuláció', 'cpu-teljesitmeny': 'CPU-teljesítmény szimuláció' };
     var total = 0, bank = S.bank && S.bank[s.id] || {};
+    /* más nyelven a lefordított kérdések száma (S.lessonQs), kvíz + kérdésbank bontásban */
+    var qCount = function (l) { var xs = S.lessonQs(s, l), nq = xs.filter(function (x) { return x.k.charAt(0) === 'q'; }).length; return nq + ' + ' + (xs.length - nq); };
     var rows = s.lessons.map(function (l, i) {
       total += l.minutes || 0;
       var ws = [];
@@ -729,7 +731,7 @@
       return '<tr><td>' + (i + 1) + '.</td><td><b>' + esc(l.title) + '</b><br><small>' + esc(plain(l.summary)) + '</small>' +
         '<div class="sec">' + (l.sections || []).map(function (x) { return esc(x.title || ''); }).filter(Boolean).join(' · ') + '</div>' +
         (wn.length ? '<div class="w">' + T('Interaktív:') + ' ' + esc(wn.map(function (x) { return T(x); }).join(', ')) + '</div>' : '') + '</td>' +
-        '<td>' + esc((LEVELS[l.level || 1] || LEVELS[1])[0]) + '</td><td>' + (l.minutes ? T('{n} perc', { n: l.minutes }) : '–') + '</td><td>' + (l.quiz || []).length + ' + ' + (bank[l.id] || []).length + '</td></tr>';
+        '<td>' + esc((LEVELS[l.level || 1] || LEVELS[1])[0]) + '</td><td>' + (l.minutes ? T('{n} perc', { n: l.minutes }) : '–') + '</td><td>' + (S.lang === 'hu' ? (l.quiz || []).length + ' + ' + (bank[l.id] || []).length : qCount(l)) + '</td></tr>';
     }).join('');
     var html = '<!doctype html><html lang="' + S.lang + '"><head><meta charset="utf-8"><title>' + T('Tanmenet') + ' – ' + esc(s.title) + '</title><style>' +
       'body{font:13px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;max-width:860px;margin:20px auto;padding:0 16px}h1{font-size:20px;margin:0}.meta{color:#555;margin:4px 0 14px}' +

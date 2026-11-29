@@ -23,7 +23,7 @@
 
   var TYPES = {
     mc: { ico: '📝', t: S.t('Feleletválasztós'), min: 0 },
-    tf: { ico: '⚖️', t: 'Igaz vagy hamis', min: 0 },
+    tf: { ico: '⚖️', t: S.t('Igaz vagy hamis'), min: 0 },
     map: { ico: '🗺️', t: S.t('Térképes tipp'), min: 30 },
     num: { ico: '🔢', t: S.t('Számtipp'), min: 20 },
     ord: { ico: '↕️', t: S.t('Sorba rendezés'), min: 30 },
@@ -184,7 +184,7 @@
   }
   function makeOrd() {
     var n = 3 + rnd(3), r = Math.random(), x = null; /* 3–5 elem */
-    if (r < 0.5) x = ordTimeline(n);
+    if (r < 0.5 && S.lang === 'hu') x = ordTimeline(n); /* az idővonal eseményei csak magyarul vannak meg */
     if (!x && r < 0.8) x = ordSet(n);
     if (!x) x = ordFrac(Math.min(n, 4));
     return x;
@@ -282,7 +282,8 @@
     return dot > 60 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, '') + '…';
   }
   function makePart(used) {
-    var ids = shuf(Object.keys(S.models || {}));
+    /* más nyelven csak a lefordított modellek (az alkatrésznév a kérdés) */
+    var ids = shuf(Object.keys(S.models || {}).filter(function (k) { return S.isTr(S.models[k]); }));
     for (var t = 0; t < ids.length && t < 8; t++) {
       var m = S.models[ids[t]]; if (!m || !m.parts || m.parts.length < 4 || used[m.id]) continue;
       var vis = visibleParts(m); if (!vis) return null;
@@ -323,7 +324,7 @@
         else {
           var q = it.q, truth = Math.random() < 0.5, wrong = q.options.map(function (o, k) { return k; }).filter(function (k) { return k !== q.answer; });
           var shown = truth ? q.answer : wrong[rnd(wrong.length)];
-          x = { y: 'tf', q: q.q, st: String(q.options[shown]), o: ['Igaz', 'Hamis'], a: truth ? 0 : 1, real: String(q.options[q.answer]),
+          x = { y: 'tf', q: q.q, st: String(q.options[shown]), o: [S.t('Igaz'), S.t('Hamis')], a: truth ? 0 : 1, real: String(q.options[q.answer]),
             x: String(q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title };
         }
       } else if (t === 'map' && maps.length) {
