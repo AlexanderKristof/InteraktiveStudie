@@ -3,6 +3,25 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-16-modellek-fuzetek-heti', date: '2026-12-16', title: '🏆 Heti kihívás ranglistával, 🏆 bajnokság a párbajszobában, 6 új modell és 4 új képes füzet',
+    plus: [['+6', 'szétszedhető modell (39 → 45)'], ['+75', 'új alkatrész-magyarázat'], ['+42', 'modellkvíz-kérdés'], ['+4', 'képes füzet (16 → 20)'], ['+70', 'füzetoldal'], ['+20', 'füzetkvíz-kérdés'], ['10 000', 'pont a heti kihívásban'], ['+19', 'kitűző (heti + szoba)']],
+    items: [
+      ['🏆 Heti kihívás: minden héten mindenki ugyanazt a 10 kérdést kapja – általános iskola, középiskola és egyetem szinten külön –, közös top 20 ranglistával', '#/heti'],
+      ['🏆 Bajnokság a párbajszobában: 3 vagy 5 meccs ugyanabban a szobában, állás a lobbiban, a végén díjátadó dobogóval', '#/szoba'],
+      ['🏅 Kitűzők a szobameccsekért (első győzelem, hibátlan meccs, bajnok …)', '#/szoba'],
+      ['☕ Eszpresszógép – szivattyú, kazán, 9 bar', '#/felfedezo/eszpresszogep'],
+      ['⌚ Mechanikus karóra – rugó, fogaskerekek, billegő', '#/felfedezo/karora'],
+      ['🚽 WC-öblítőtartály – úszó, töltőszelep, harang, vízzár', '#/felfedezo/wc-tartaly'],
+      ['🔊 Hangszóró és hangdoboz – mágnes, tekercs, membrán', '#/felfedezo/hangszoro'],
+      ['🛗 Felvonó – kötél, ellensúly, fogókészülék', '#/felfedezo/felvono'],
+      ['🕊️ A madár teste – üreges csontok, légzsákok, repülőizmok', '#/felfedezo/madar'],
+      ['❄️ Képes füzet: Tél, hó és jég', '#/fuzetek/tel-sarkvidekek'],
+      ['🐶 Képes füzet: Háziállatok és kedvencek', '#/fuzetek/haziallatok'],
+      ['🤖 Képes füzet: Robotok és számítógépek', '#/fuzetek/robotok-szamitogepek'],
+      ['🌷 Képes füzet: Magyarország csodái', '#/fuzetek/magyarorszag'],
+      ['💡 Tudtad?: 25 ismétlődő tény összevonva, a kiegészítések megmaradtak', '#/tudtad']
+    ] });
+
   N({ id: '2026-11-30-szoba-eredmeny', date: '2026-11-30', title: '⚔️ Párbajszoba: a kör eredménye jól látható helyen, több idő az eredményre',
     plus: [['+2 mp', 'eredményidő minden kör után (3 → 5 mp)'], ['0', 'görgetés a kapott pontokhoz']],
     items: [

@@ -112,6 +112,7 @@
       ['palya', '🧭', 'Pályaorientáció', 'Milyen szakma illik hozzád? Teszt és szakma-profilok'],
       ['parbaj', '⚔️', 'Párbaj', 'Kvízcsata egy telefonon vagy kihívó linkkel'],
       ['szoba', '🌐', 'Online párbajszoba', 'Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben'],
+      ['heti', '🏆', 'Heti kihívás', 'Heti 10 kérdés mindenkinek ugyanaz – gyűjts pontot, és kerülj fel a ranglistára!'],
       ['osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, hívd meg a többieket, és lássátok egymás eredményeit'],
       ['sajat', '✏️', 'Saját kérdések', 'Írj saját kártyákat, és oszd meg a barátaiddal'],
       ['erettsegi', '🎓', 'Érettségi próbavizsga', '6 tantárgy, időre, pontozással és javítókulccsal'],
