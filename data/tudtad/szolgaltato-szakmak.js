@@ -98,7 +98,7 @@ STUDIE.addFacts([
     id: 'maillard-1912', cat: 'etel',
     q: 'a kenyérhéj, a sült hús és a pörkölt kávé barna színét és illatát **ugyanaz a kémiai reakció** adja, amelyet egy francia vegyész **1912**-ben írt le?',
     why: 'A **Maillard-reakciót** Louis-Camille Maillard francia orvos-vegyész írta le: **aminosavak** és **redukáló cukrok** reakciója magas hőmérsékleten, száraz felületen (gyorsan kb. 140 °C fölött). Több száz illat- és ízanyag keletkezik belőle, és barna színanyagok (melanoidinek).\n\nEzért nem barnul meg a főtt hús (a vízben nem melegszik 100 °C fölé), és ezért kell a steaket szárazra törölni sütés előtt. A pék a tojásos-tejes lekenéssel, a perec lúgos áztatással gyorsítja a barnulást. A túlzott barnítás viszont kerülendő: a sötétre sült felületen több **akrilamid** keletkezik.',
-    links: ['lecke:pek/sutes-kemia', 'tantargy:pek']
+    links: ['lecke:pek/sutes-kemia', 'tantargy:pek', 'lecke:szakacs/technologia', 'lecke:kemia/reakciok', 'lecke:fiz-alap/hotan']
   },
   {
     id: 'kenyer-hutoben', cat: 'etel',

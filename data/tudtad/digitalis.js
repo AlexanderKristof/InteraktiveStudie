@@ -27,8 +27,8 @@ STUDIE.addFacts([
   {
     id: 'dg-123456', cat: 'informatika',
     q: 'évek óta a **„123456”** az egyik leggyakoribb jelszó a világon – és gépi próbálgatással **egy pillanat alatt** kitalálható?',
-    why: 'Az ellopott jelszó-adatbázisok elemzései szerint a lista élén évről évre ugyanazok állnak: `123456`, `password`, `qwerty`, `111111` – magyar nyelvterületen a `jelszo` és a `szeretlek` is gyakori.\n\nA támadók **ezekkel kezdik** a próbálgatást, ezért egy ilyen jelszó szinte azonnal elbukik. A hossz sokkal többet számít, mint a bonyolultság: egy 4–5 véletlen szóból álló **jelmondat** (például „Kerti-törpe-pizzát-süt-este”) a mai gépekkel is évszázadok alatt sem törhető fel próbálgatással.',
-    links: ['lecke:digitalis/jelszavak', 'lecke:informatika/adatbiztonsag']
+    why: 'Az ellopott jelszó-adatbázisok elemzései szerint a lista élén évről évre ugyanazok állnak: `123456`, `password`, `qwerty`, `111111` – magyar nyelvterületen a `jelszo` és a `szeretlek` is gyakori.\n\nA támadók **ezekkel kezdik** a próbálgatást, ezért egy ilyen jelszó szinte azonnal elbukik. A hossz sokkal többet számít, mint a bonyolultság: egy 4–5 véletlen szóból álló **jelmondat** (például „Kerti-törpe-pizzát-süt-este”) a mai gépekkel is évszázadok alatt sem törhető fel próbálgatással.\n\nA „P@ssw0rd!” típusú betűcserék sem segítenek sokat, mert ezeket a mintákat a programok is ismerik; a lehetséges kombinációk száma viszont a **hossztól** hatványozottan nő. Érdemes minden oldalra **más** jelszót használni (jelszókezelővel), és ahol lehet, bekapcsolni a **kétlépcsős azonosítást**.',
+    links: ['lecke:digitalis/jelszavak', 'lecke:informatika/adatbiztonsag', 'lecke:rendszeruzem/biztonsag']
   },
   {
     id: 'dg-qwertz', cat: 'informatika',

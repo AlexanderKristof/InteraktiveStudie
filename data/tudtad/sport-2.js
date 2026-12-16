@@ -57,8 +57,8 @@ STUDIE.addFacts([
   {
     id: 'uszas-hajos-alfred', cat: 'sport', sport: 'uszas', athletes: ['Hajós Alfréd'],
     q: 'az első magyar olimpiai bajnok, Hajós Alfréd 1896-ban **kb. 13 °C-os tengervízben** nyerte meg az 1200 méteres úszást – később pedig **építészként is olimpiai érmet** kapott?',
-    why: 'Az athéni olimpián az úszókat csónakkal vitték ki a nyílt tengerre, onnan kellett a partig úszniuk a hideg, hullámos vízben. Hajós a 100 m-t és az **1200 m-t** is megnyerte – ő lett az **első magyar olimpiai bajnok**. Elmondása szerint testét vastag zsírréteggel kente be a hideg ellen.\n\n13 éves korában apja a Dunába fulladt; ez is elhatározta, hogy kiváló úszó lesz. Később építész lett, és 1924-ben egy **stadiontervvel** ezüstérmet nyert az olimpia művészeti versenyén (aranyat abban a kategóriában nem adtak ki).',
-    links: ['lecke:sport/olimpia', 'lecke:fiz-alap/hotan', 'lecke:tori-alap/magyar-alakok']
+    why: 'Az athéni olimpián az úszókat csónakkal vitték ki a nyílt tengerre, onnan kellett a partig úszniuk a hideg, hullámos vízben. Hajós a 100 m-t és az **1200 m-t** is megnyerte – ő lett az **első magyar olimpiai bajnok**. Elmondása szerint testét vastag zsírréteggel kente be a hideg ellen.\n\n13 éves korában apja a Dunába fulladt; ez is elhatározta, hogy kiváló úszó lesz. Később építész lett, és 1924-ben egy **stadiontervvel** ezüstérmet nyert az olimpia művészeti versenyén (aranyat abban a kategóriában nem adtak ki).\n\nA háttér: az ókori olimpiai játékokat a hagyomány szerint **i. e. 776**-tól rendezték, és i. sz. 393 körül szűntek meg. Pierre de Coubertin kezdeményezésére 1896-ban Athénban rendezték meg az első újkori olimpiát; az úszószámokat a Pireusz melletti öbölben tartották, és a győztes Hajós ekkor még csak **18 éves** volt.',
+    links: ['lecke:sport/olimpia', 'lecke:fiz-alap/hotan', 'lecke:tori-alap/magyar-alakok', 'lecke:tori-alap/gorogok-romaiak']
   },
   {
     id: 'uszas-egerszegi-17-ev', cat: 'sport', sport: 'uszas', athletes: ['Egerszegi Krisztina'],
@@ -549,8 +549,8 @@ STUDIE.addFacts([
   {
     id: 'sporttud-alvas-kosar', cat: 'sport', sport: 'altalanos', theme: 'edzes',
     q: 'egy stanfordi kísérletben a kosarasok **büntetődobás-pontossága kb. 9 százalékponttal javult**, miután hetekig többet aludtak?',
-    why: 'Cheri Mah és munkatársai (2011) a Stanford Egyetem férfi kosárlabdacsapatának 11 játékosát kérték meg, hogy 5–7 héten át éjszakánként **legalább 10 órát töltsenek ágyban**. Átlagosan közel 2 órával többet aludtak, mint korábban.\n\nAz eredmény: a büntetődobás és a hárompontos dobás pontossága **kb. 9 százalékponttal** javult, a sprintidő kb. 0,7 másodperccel csökkent, a reakcióidő is javult. A kísérlet kicsi volt, kontrollcsoport nélkül, de jól illeszkedik ahhoz, amit tudunk: alvás közben **rögzülnek a tanult mozdulatok**, és regenerálódnak az izmok.',
-    links: ['lecke:sport/edzeselmelet', 'lecke:sport/kosarlabda', 'modell:agy#hipofizis', 'lecke:bio-alap/emberi-test-2']
+    why: 'Cheri Mah és munkatársai (2011) a Stanford Egyetem férfi kosárlabdacsapatának 11 játékosát kérték meg, hogy 5–7 héten át éjszakánként **legalább 10 órát töltsenek ágyban**. Átlagosan közel 2 órával többet aludtak, mint korábban.\n\nAz eredmény: a büntetődobás és a hárompontos dobás pontossága **kb. 9 százalékponttal** javult, a sprintidő kb. 0,7 másodperccel csökkent, a reakcióidő is javult. A kísérlet kicsi volt, kontrollcsoport nélkül, de jól illeszkedik ahhoz, amit tudunk: alvás közben **rögzülnek a tanult mozdulatok**, és regenerálódnak az izmok.\n\nA játékosok közérzete is jobb lett. Nem véletlenül mondják: az alvás a legjobb **legális** teljesítményfokozó.',
+    links: ['lecke:sport/edzeselmelet', 'lecke:sport/kosarlabda', 'modell:agy#hipofizis', 'lecke:bio-alap/emberi-test-2', 'lecke:edzo/taplalkozas-regeneracio']
   },
   {
     id: 'sporttud-reakcioido-hang', cat: 'sport', sport: 'altalanos',
@@ -603,8 +603,8 @@ STUDIE.addFacts([
   {
     id: 'sporttud-relativ-eletkor', cat: 'sport', sport: 'altalanos',
     q: 'az utánpótlás-válogatottakban **sokkal több az év elején született** játékos, mint az év végén született – pedig nem tehetségesebbek?',
-    why: 'Egy korosztályba azonos évben születettek kerülnek. Egy januári születésű gyerek akár **majdnem egy évvel idősebb** lehet decemberi társánál – 12 évesen ez nagy különbség magasságban, erőben, ügyességben. Az edzők így gyakran az idősebbeket választják ki, akik aztán több edzést és versenyt kapnak.\n\nEgy U17-es Európa-bajnoki keretekről szóló 2024-es vizsgálat szerint **négyszer annyi** játékos született január–márciusban, mint az év utolsó negyedévében. Ez a **relatív életkor hatása**. Tanulság: ha nem te vagy most a legnagyobb, attól még lehetsz a legjobb – a „késői érők” közül sokan felnőttként utolérik, sőt lehagyják a többieket.',
-    links: ['lecke:sport/sportpszichologia', 'lecke:matematika/szazalek', 'szakszo:valszam/felteteles-valoszinuseg']
+    why: 'Egy korosztályba azonos évben születettek kerülnek. Egy januári születésű gyerek akár **majdnem egy évvel idősebb** lehet decemberi társánál – 12 évesen ez nagy különbség magasságban, erőben, ügyességben. Az edzők így gyakran az idősebbeket választják ki, akik aztán több edzést és versenyt kapnak.\n\nEgy U17-es Európa-bajnoki keretekről szóló 2024-es vizsgálat szerint **négyszer annyi** játékos született január–márciusban, mint az év utolsó negyedévében. Ez a **relatív életkor hatása**. Tanulság: ha nem te vagy most a legnagyobb, attól még lehetsz a legjobb – a „késői érők” közül sokan felnőttként utolérik, sőt lehagyják a többieket.\n\nAngol labdarúgó-akadémiák vizsgálataiban a játékosok kb. **37–49%-a** az első negyedévben, és csak kb. **7–14%-a** az utolsóban született (egyenletes eloszlásnál mindkettő 25% lenne). A következmény: a később érő, év végén született gyerekek egy része idő előtt kiesik a kiválasztásból.',
+    links: ['lecke:sport/sportpszichologia', 'lecke:matematika/szazalek', 'szakszo:valszam/felteteles-valoszinuseg', 'lecke:edzo/gyerekedzes', 'szakszo:valszam/korrelacio-oksag']
   },
   {
     id: 'sporttud-sokoldalusag', cat: 'sport', sport: 'altalanos', theme: 'edzes',

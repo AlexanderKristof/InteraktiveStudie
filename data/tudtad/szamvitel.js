@@ -49,12 +49,6 @@ STUDIE.addFacts([
     links: ['szakszo:konyvvizsgalat/elemzo-eljarasok', 'szakszo:konyvvizsgalat/csalas-hiba', 'szakszo:valszam/eloszlasfuggveny']
   },
   {
-    id: 'szv-afa-27', cat: 'penz',
-    q: 'a magyar **27%-os általános ÁFA-kulcs** a legmagasabb az Európai Unióban?',
-    why: 'Az EU-irányelv szerint az általános kulcs legalább 15% kell legyen; a legtöbb tagállamban 19–25% körüli. Magyarország 2012 óta alkalmaz 27%-os általános kulcsot (2026-ban is), mellette 18%-os és 5%-os kedvezményes kulcs van. A kulcsok és a termékkörök változhatnak – az aktuálisat mindig a NAV oldalán nézd meg.\n\nA vállalkozás könyveiben az ÁFA **nem bevétel és nem költség** (ha levonható): a vevőtől beszedett fizetendő adóból (467) levonja a beszerzéseire jutó előzetesen felszámított adót (466), és csak a különbözetet fizeti be (468). A teljes terhet végül a **végső fogyasztó** viseli.',
-    links: ['szakszo:szamvitel/afa-konyvelese', 'lecke:penz-mindennap/afa-szamla']
-  },
-  {
     id: 'szv-ertekcsokkenes-nem-penz', cat: 'penz',
     q: 'egy cég lehet **veszteséges**, miközben egyre több pénz van a bankszámláján – és fordítva, nyereséges cég is csődbe mehet?',
     why: 'Az eredmény és a pénz két külön dolog. Az **értékcsökkenés** költség, de nem jár pénzkiadással: egy sok gépet használó cég könyvelési veszteség mellett is termelhet pénzt. Fordítva, ha egy gyorsan növekvő cég vevői 90 napra fizetnek, az árbevétel már nyereséget mutat, de a pénz még nincs a számlán – a bérek és a szállítók viszont esedékesek.\n\nEzért kell a mérleg és az eredménykimutatás mellett a **cash-flow kimutatást** is nézni, és ezért vizsgálja a könyvvizsgáló külön a **vállalkozás folytatásának** (going concern) kérdését. Egy régi szakmai mondás: „A profit vélemény, a cash tény.”',

@@ -31,12 +31,6 @@ STUDIE.addFacts([
     links: ['lecke:haztartas/mosas-takaritas']
   },
   {
-    id: 'haztartas-fi-rele-30ma', cat: 'technika',
-    q: 'a lakás **FI-reléje** már **30 milliamper** szivárgó áramot is érzékel, és a másodperc törtrésze alatt lekapcsol?',
-    why: 'Az **áram-védőkapcsoló** (FI-relé) folyamatosan összehasonlítja a fázisvezetőn kimenő és a nullavezetőn visszajövő áramot. Ha a kettő eltér (vagyis valahol áram „szivárog” a föld felé, akár egy emberen keresztül), lekapcsol.\n\nA 30 mA már veszélyes lehet a szívre, de ilyen gyorsan megszakítva általában nem okoz halálos áramütést. A **tesztgomb** megnyomásával ellenőrizheted, hogy működik-e.',
-    links: ['modell:elosztoszekreny#fi', 'lecke:haztartas/javitasok', 'lecke:villanyszereles/vedelmek']
-  },
-  {
     id: 'haztartas-ujraelesztes-utem', cat: 'emberi-test',
     q: 'az újraélesztés **100–120/perces** ütemét a **„Stayin\' Alive”** című dal ritmusa is segít eltalálni?',
     why: 'A Bee Gees dalának tempója kb. **104 ütés/perc**, ami pont a mellkaskompresszió ajánlott tartományába esik. Elsősegély-oktatók világszerte használják ezt a „trükköt”, hogy a tanulók ne nyomják se túl lassan, se túl gyorsan.\n\nA kompresszió a szív helyett pumpálja a vért az agyba. Ha 5–6 cm mélyen, megfelelő ütemben és teljes visszaengedéssel végzed, a mentők érkezéséig életben tarthatod a beteget.',
@@ -59,17 +53,5 @@ STUDIE.addFacts([
     q: 'egy **2000 W-os hősugárzó** egy óra alatt annyi áramot fogyaszt, mint egy **10 W-os LED-izzó 200 órán át**?',
     why: 'Az energia `E = P · t`. A hősugárzó: `2 kW · 1 h = 2 kWh`. A LED: `0,01 kW · 200 h = 2 kWh`.\n\nA hőt termelő készülékek (hősugárzó, villanybojler, sütő, szárítógép) a háztartás igazi „energiafalói”. A világításon spórolni jó dolog, de a fűtésen és a melegvízen sokkal többet lehet.',
     links: ['lecke:haztartas/energiatakarekossag', 'lecke:fizika/energia-munka']
-  },
-  {
-    id: 'haztartas-alvas-memoria', cat: 'emberi-test',
-    q: 'alvás közben az agyad **„visszajátssza”** a napközben tanultakat, és így rögzíti őket?',
-    why: 'Állatkísérletekben megfigyelték, hogy a **hippokampusz** idegsejtjei alvás közben ugyanabban a sorrendben tüzelnek, mint napközben, amikor az állat egy útvonalat tanult. Emberi vizsgálatokban is kimutatták, hogy a tanulás utáni alvás **javítja** a felidézést.\n\nEzért a vizsga előtti átvirrasztott éjszaka kétszeresen árt: fáradtan rosszabbul figyelsz, és a frissen tanultak sem rögzülnek rendesen.',
-    links: ['modell:agy#limbikus', 'lecke:haztartas/idobeosztas-tanulas']
-  },
-  {
-    id: 'haztartas-teszteles-hatas', cat: 'emberi-test',
-    q: 'ha **kikérdezed magad**, többet tanulsz, mintha **újraolvasnád** az anyagot?',
-    why: 'Ez a **tesztelési hatás** (retrieval practice). Egy sokat idézett 2006-os kísérletben (Roediger és Karpicke) az a csoport, amely egy szöveget elolvasott, majd **felidézni próbált**, egy hét múlva sokkal többre emlékezett, mint az, amelyik **többször újraolvasta**, pedig az újraolvasók magabiztosabbak voltak.\n\nA felidézés erőfeszítése erősíti meg az emléknyomot. Ezért hasznosak a leckék végi kvízek és a Tesztközpont kérdései.',
-    links: ['lecke:haztartas/idobeosztas-tanulas', 'modell:agy#neuron']
   }
 ]);

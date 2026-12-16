@@ -1,12 +1,6 @@
 /* Tudtad? – Motorsport-szerelő és versenymérnök. Ellenőrzött tények a versenytechnikából és a boxból. Formátum: js/tudtad.js */
 STUDIE.addFacts([
   {
-    id: 'mot-boxkiallas-180', cat: 'sport', sport: 'f1', athletes: ['Lando Norris'],
-    q: 'a McLaren szerelői **1,80 másodperc** alatt cserélték le mind a négy kereket Lando Norris autóján?',
-    why: 'A 2023-as Katari Nagydíjon felállított boxkiállás-rekordot a Guinness Rekordok Könyve is hitelesítette. A korábbi csúcs a Red Bull 2019-es, 1,82 másodperces kiállása volt.\n\nA titok a **begyakorolt koreográfia**: keréknként három ember (légkulcsos, levevő, felrakó), emelősök, stabilizálók – és egy lámparendszer, amely csak akkor enged, ha minden kerék rögzítve van.',
-    links: ['lecke:motorsport/box-biztonsag', 'lecke:sport/forma1', 'modell:f1-auto#gumik']
-  },
-  {
     id: 'mot-plank-kizaras', cat: 'sport', sport: 'f1', athletes: ['Lewis Hamilton', 'Charles Leclerc'],
     q: 'Lewis Hamiltont és Charles Leclerc-t egy **egyetlen milliméteren** múló szabály miatt zárták ki utólag a 2023-as USA Nagydíjról?',
     why: 'Az F1-es autók padlója alatt egy fa alapú **csúszólap** (plank) fut, amely újonnan 10 mm vastag, és legfeljebb 9 mm-ig kophat. A szabály azt akadályozza meg, hogy a csapatok veszélyesen alacsonyra állítsák az autót.\n\nAustinban a futam után ellenőrzött négy autóból kettőnél túlkopott a lap, így Hamilton elvesztette második, Leclerc a hatodik helyét. A hasmagasságot tehát **biztonsági tartalékkal** kell beállítani.',
@@ -29,12 +23,6 @@ STUDIE.addFacts([
     q: 'egy F1-es esőgumi 300 km/h-nál **kerekenként akár 85 liter vizet** szór ki másodpercenként?',
     why: 'A Pirelli adata szerint a teljes esőgumi (full wet) mély barázdái ennyi vizet vezetnek el a kontaktfolt elől, hogy a gumi ne ússzon fel a vízen (aquaplaning). Négy kerékre számolva ez másodpercenként nagyjából két fürdőkádnyi víz.\n\nNagyon erős esőben mégis gyakran megállítják a versenyt – nem a tapadás, hanem a felcsapó vízpermet miatti **rossz látási viszonyok** miatt.',
     links: ['lecke:motorsport/gumik', 'modell:f1-auto#gumik']
-  },
-  {
-    id: 'mot-grosjean-halo', cat: 'sport', sport: 'f1', athletes: ['Romain Grosjean'],
-    q: 'Romain Grosjean kb. **fél percet** töltött egy lángoló, kettészakadt autóban 2020-ban – és égési sérülésekkel túlélte?',
-    why: 'A 2020-as Bahreini Nagydíjon Grosjean autója nagy sebességgel a szalagkorlátba fúródott, kettészakadt és lángba borult. A **halo** fejvédő keret szétnyitotta a korlátot a feje előtt, a túlélőcella egyben maradt, a tűzálló overall, kesztyű és alsóruházat pedig a vártnál jóval hosszabb ideig védte.\n\nA halo bevezetésekor (2018) sokan bírálták – Grosjean is. A baleset után ő maga mondta, hogy a halo mentette meg az életét.',
-    links: ['lecke:motorsport/box-biztonsag', 'modell:f1-auto#halo']
   },
   {
     id: 'mot-tankolas-tilalom', cat: 'sport', sport: 'f1',

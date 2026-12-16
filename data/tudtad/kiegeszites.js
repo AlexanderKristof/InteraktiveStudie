@@ -372,19 +372,13 @@ STUDIE.addFacts([
     why: 'Amikor beírsz egy webcímet, a gép a **DNS**-től kérdezi meg a hozzá tartozó IP-címet. A lekérdezés legfelső szintje a **gyökérzóna**, amelyet 13 névvel (A-tól M-ig) jelölt gyökérszerver-cím szolgál ki – ennyi fért bele a régi protokoll egyetlen válaszcsomagjába.\n\nEgy-egy cím mögött azonban sok, a világon szétszórt szerver áll, és az **anycast** nevű technika miatt mindig a legközelebbi válaszol. Így ma már jóval **több mint ezer** gyökérszerver-példány működik, és egy-egy kiesése szinte észrevétlen marad.',
     links: ['lecke:rendszeruzem/szerverek', 'lecke:rendszeruzem/halozatok']
   },
-  {
-    id: 'jelszo-hossz', cat: 'informatika',
-    q: 'évek óta a világ egyik leggyakoribb jelszava a **„123456”**, és egy **hosszú, több szóból álló jelszót** sokkal nehezebb feltörni, mint egy rövid, de „bonyolultat”?',
-    why: 'A jelszófeltörők először a gyakori jelszavak listáit próbálják végig – a „123456” így **egy szempillantás alatt** megvan. A „P@ssw0rd!” típusú cserék sem segítenek sokat, mert ezeket a mintákat a programok is ismerik.\n\nA lehetséges kombinációk száma a **hossztól** hatványozottan nő: minden plusz karakter megsokszorozza a próbálkozások számát. Ezért ajánlott a hosszú jelmondat (pl. négy-öt véletlen szó), minden oldalra **más** jelszó (jelszókezelővel), és ahol lehet, a **kétlépcsős azonosítás**.',
-    links: ['lecke:rendszeruzem/biztonsag', 'lecke:informatika/adatbiztonsag']
-  },
 
   /* ───────── SZAKÁCS ───────── */
   {
     id: 'olajtuz-viz-tilos', cat: 'etel',
     q: 'az égő olajra öntött **egy pohár víz robbanásszerű tűzgömböt** okozhat?',
     why: 'Az égő olaj **jóval 100 °C fölött** van, a víz pedig nehezebb nála, ezért lesüllyed az aljára, ahol egy pillanat alatt **gőzzé válik**, és közben a térfogata kb. **1700-szorosára** nő. A kitáguló gőz az égő olajat apró cseppekként szétszórja a levegőben, ami hatalmas lángcsóvaként lobban fel.\n\nHelyesen: a tűzhelyet le kell kapcsolni, és az edényt **fedővel** vagy tűzoltó takaróval letakarni (az oxigén elzárásával kialszik), és nem szabad elmozdítani. Konyhában erre a célra **„F” osztályú** (zsírtűz) oltó a megfelelő. Ha a tűz terjed, azonnal ki kell menni és hívni a 112-t.',
-    links: ['lecke:szakacs/munkavedelem']
+    links: ['lecke:szakacs/munkavedelem', 'lecke:tulelotudas/otthoni-veszhelyzet']
   },
   {
     id: 'restaurant-eroleves', cat: 'etel',

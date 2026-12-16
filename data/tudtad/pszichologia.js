@@ -2,18 +2,6 @@
  * Csak jól alátámasztott eredmények; ahol a kutatás vitatott, ezt jelezzük. */
 STUDIE.addFacts([
   {
-    id: 'psz-mitosz-10-szazalek', cat: 'emberi-test',
-    q: 'a „csak az agyunk 10%-át használjuk” állítás **mítosz**?',
-    why: '**Mítosz:** az agy 90%-a „kihasználatlan tartalék”.\n\n**Valóság:** az agyi képalkotó vizsgálatok (fMRI, PET) szerint egy nap során gyakorlatilag **minden agyterület aktív**, csak nem egyszerre és nem ugyanannyira. Ha az agy 90%-a fölösleges lenne, akkor egy kisebb sérülés is legtöbbször tünetmentes maradna – a valóságban szinte bármelyik terület károsodása valamilyen működészavart okoz. Ráadásul az agy a testtömeg kb. 2%-a, mégis a nyugalmi energiafelhasználás kb. **ötödét** viszi el – az evolúció nem tartana fenn ilyen drága, de használatlan szervet.',
-    links: ['lecke:pszichologia/tanulas-emlekezet', 'modell:agy']
-  },
-  {
-    id: 'psz-mitosz-tanulasi-stilus', cat: 'emberi-test',
-    q: 'nincs meggyőző bizonyíték arra, hogy jobban tanulsz, ha a tananyagot a „tanulási stílusodhoz” (vizuális, auditív, mozgásos) igazítják?',
-    why: '**Mítosz:** mindenki vagy vizuális, vagy auditív, vagy mozgásos típus, és csak a „saját” módján tud jól tanulni.\n\n**Valóság:** Pashler és munkatársai 2008-as áttekintése szerint alig volt olyan vizsgálat, amely megfelelően tesztelte volna ezt, és amelyik igen, az nem igazolta. Az embereknek lehetnek **preferenciáik**, de a stílushoz igazítás nem javítja az eredményt. Ami tényleg segít: a **felidézés**, az **elosztott ismétlés**, és a szöveg + ábra együttes használata – szinte mindenkinél.',
-    links: ['lecke:pszichologia/tanulas-emlekezet', 'lecke:tanari/tanulas-tudomanya']
-  },
-  {
     id: 'psz-mitosz-bal-jobb-agyfelteke', cat: 'emberi-test',
     q: 'nincsenek „bal agyféltekés” (logikus) és „jobb agyféltekés” (kreatív) emberek?',
     why: '**Mítosz:** egyesek a logikus bal, mások a kreatív jobb agyféltekéjüket használják jobban.\n\n**Valóság:** egyes funkciók valóban inkább az egyik féltekéhez kötődnek (például a legtöbb embernél a beszéd nagy része a bal féltekéhez). Egy 2013-as amerikai (Utahi Egyetem) vizsgálat azonban mintegy 1000 ember agyi hálózatait elemezve nem talált olyan személyeket, akik **összességében** az egyik féltekéjüket használnák erősebben. A kreativitás és a logikus gondolkodás is a két félteke és sok agyterület **együttműködéséből** születik.',
@@ -34,8 +22,8 @@ STUDIE.addFacts([
   {
     id: 'psz-mitosz-cukor-hiperaktiv', cat: 'emberi-test',
     q: 'a kettős vak kísérletek szerint a cukor **nem** teszi „pörgőssé”, hiperaktívvá a gyerekeket?',
-    why: '**Mítosz:** a szülinapi torta után a gyerekek a cukortól lesznek hiperaktívak.\n\n**Valóság:** egy 1995-ös metaanalízis (Wolraich és munkatársai, JAMA) olyan kísérleteket összesített, ahol sem a gyerekek, sem a szülők nem tudták, hogy cukrot vagy édesítőszert kaptak – és nem találtak hatást a viselkedésre. Egy másik kísérletben azok a szülők, akiknek azt mondták, hogy a gyerekük cukrot kapott (pedig nem), hiperaktívabbnak **látták** a gyereket. A hatás tehát inkább az **elvárásainkban** és a buli izgalmában van. (A sok cukor ettől még nem egészséges – csak nem ez a mechanizmusa.)',
-    links: ['lecke:pszichologia/gondolkodasi-csapdak']
+    why: '**Mítosz:** a szülinapi torta után a gyerekek a cukortól lesznek hiperaktívak.\n\n**Valóság:** egy 1995-ös metaanalízis (Wolraich és munkatársai, JAMA) olyan kísérleteket összesített, ahol sem a gyerekek, sem a szülők nem tudták, hogy cukrot vagy édesítőszert kaptak – és nem találtak hatást a viselkedésre. Egy másik kísérletben azok a szülők, akiknek azt mondták, hogy a gyerekük cukrot kapott (pedig nem), hiperaktívabbnak **látták** a gyereket. A hatás tehát inkább az **elvárásainkban** és a buli izgalmában van. (A sok cukor ettől még nem egészséges – csak nem ez a mechanizmusa.)\n\nA WHO ajánlása is a hozzáadott cukor visszafogását javasolja – a fogak és az anyagcsere miatt.',
+    links: ['lecke:pszichologia/gondolkodasi-csapdak', 'lecke:szuloknek/mozgas-taplalkozas']
   },
   {
     id: 'psz-mitosz-feher-medve', cat: 'emberi-test',
@@ -52,8 +40,8 @@ STUDIE.addFacts([
   {
     id: 'psz-mitosz-alvas-tanulas', cat: 'emberi-test',
     q: 'alvás közben nem tudsz új tananyagot megtanulni hangfelvételről, de a nappal tanultakat az agyad **megerősíti**?',
-    why: '**Mítosz:** ha alvás közben hallgatod a szavakat, reggelre tudni fogod őket.\n\n**Valóság:** a kontrollált vizsgálatokban az alvás közben lejátszott **új**, összetett tananyagból (pl. idegen szavak jelentése) használható tudás nem marad meg; laborban legfeljebb halvány, tudattalan nyomok mutathatók ki, és ha valaki tudatosan emlékszik, többnyire közben felébredt. Az alvás viszont a **napközben tanultakat** rendezi és megerősíti (konszolidáció): akik tanulás után alszanak, többet tudnak felidézni, mint akik ugyanannyi ideig ébren vannak.',
-    links: ['lecke:pszichologia/alvas', 'lecke:pszichologia/tanulas-emlekezet']
+    why: '**Mítosz:** ha alvás közben hallgatod a szavakat, reggelre tudni fogod őket.\n\n**Valóság:** a kontrollált vizsgálatokban az alvás közben lejátszott **új**, összetett tananyagból (pl. idegen szavak jelentése) használható tudás nem marad meg; laborban legfeljebb halvány, tudattalan nyomok mutathatók ki, és ha valaki tudatosan emlékszik, többnyire közben felébredt. Az alvás viszont a **napközben tanultakat** rendezi és megerősíti (konszolidáció): akik tanulás után alszanak, többet tudnak felidézni, mint akik ugyanannyi ideig ébren vannak.\n\nÁllatkísérletekben azt is megfigyelték, hogy a **hippokampusz** idegsejtjei alvás közben ugyanabban a sorrendben tüzelnek, mint napközben, amikor az állat egy útvonalat tanult – az agy mintegy „visszajátssza” a napot. Ezért a vizsga előtti átvirrasztott éjszaka kétszeresen árt: fáradtan rosszabbul figyelsz, és a frissen tanultak sem rögzülnek rendesen.',
+    links: ['lecke:pszichologia/alvas', 'lecke:pszichologia/tanulas-emlekezet', 'modell:agy#limbikus', 'lecke:haztartas/idobeosztas-tanulas']
   },
   {
     id: 'psz-hazugsag-felismeres', cat: 'emberi-test',
@@ -76,7 +64,7 @@ STUDIE.addFacts([
   {
     id: 'psz-kerdezes-nem-art', cat: 'emberi-test',
     q: 'ha aggódsz egy barátodért, és egyenesen megkérdezed, hogy van, azzal a kutatások szerint **nem** rontasz a helyzetén?',
-    why: '**Mítosz:** ha rákérdezel a nehéz gondolatokra, „ötletet adsz”.\n\n**Valóság:** a témában végzett vizsgálatok áttekintése (Dazzi és munkatársai, 2014) szerint a törődő, közvetlen kérdezés nem növeli a kockázatot – sokaknak inkább megkönnyebbülés, hogy valaki észrevette őket. Ha a válasz aggasztó, ne maradj vele egyedül: szólj egy felnőttnek, vagy hívjátok együtt a **Kék Vonalat (116-111)**, vészhelyzetben a **112**-t.',
-    links: ['lecke:pszichologia/segitsegkeres']
+    why: '**Mítosz:** ha rákérdezel a nehéz gondolatokra, „ötletet adsz”.\n\n**Valóság:** a témában végzett vizsgálatok áttekintése (Dazzi és munkatársai, 2014) szerint a törődő, közvetlen kérdezés nem növeli a kockázatot – sokaknak inkább megkönnyebbülés, hogy valaki észrevette őket. Ha a válasz aggasztó, ne maradj vele egyedül: szólj egy felnőttnek, vagy hívjátok együtt a **Kék Vonalat (116-111)**, vészhelyzetben a **112**-t.\n\nUgyanez érvényes a szülőkre is: ha egy felnőtt egyenesen rákérdez, gondol-e a kamasz öngyilkosságra, az a vizsgálatok szerint nem növeli az öngyilkossági gondolatokat, sőt egyeseknél csökkenti a feszültséget, és lehetőséget ad a segítségkérésre.',
+    links: ['lecke:pszichologia/segitsegkeres', 'lecke:szuloknek/kamaszkor', 'lecke:szuloknek/segitseg', 'tantargy:pszichologia']
   }
 ]);

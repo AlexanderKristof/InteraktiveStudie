@@ -280,7 +280,7 @@ STUDIE.addFacts([
     id: 'agy-energia-10-szazalek', cat: 'emberi-test',
     q: 'az agy a testtömeg **kb. 2%-a**, mégis az energia **kb. 20%-át** használja – és **nem igaz**, hogy csak 10%-át használjuk?',
     why: 'Az agyban kb. **86 milliárd idegsejt** van, és ezek folyamatosan dolgoznak: ionokat pumpálnak a sejthártyán át, hogy jelet tudjanak továbbítani. Ez annyi energiát igényel, hogy az agy nyugalomban is a teljes energiafelhasználás kb. **ötödét** viszi el.\n\nA „csak 10%-át használjuk” tévhit. Képalkotó vizsgálatok (pl. fMRI) szerint egy nap alatt **minden agyterület** aktív, csak nem egyszerre és nem egyforma erővel. Az is árulkodó, hogy az agy szinte bármely részének sérülése valamilyen tünetet okoz. Az evolúció sem tartana fenn egy ilyen „drága” szervet 90%-ban feleslegesen.',
-    links: ['modell:agy#neuron', 'lecke:biologia/ideg-hormon-emesztes', 'szakszo:anatomia/neuron']
+    links: ['modell:agy#neuron', 'lecke:biologia/ideg-hormon-emesztes', 'szakszo:anatomia/neuron', 'lecke:pszichologia/tanulas-emlekezet', 'modell:agy']
   },
   {
     id: 'kisagy-neuronok', cat: 'emberi-test',
@@ -451,12 +451,6 @@ STUDIE.addFacts([
     q: 'a hagyma csak **akkor csíp** a szemedbe, ha a sejtjei **összetörnek**, és két, addig külön tárolt anyag találkozik?',
     why: 'Az ép hagymasejtben a kéntartalmú kiindulási anyag a **sejtplazmában** van, a lebontó enzim (alliináz) viszont a **vakuólumban** – a kettő nem találkozik. Vágáskor a sejtek szétroncsolódnak, az enzim és az anyag összekeveredik, és egy újabb enzim közreműködésével illékony gáz (propántiál-S-oxid) keletkezik. Ez a szem nedves felszínén irritálja az idegvégződéseket, és **könnyezésre** késztet.\n\nTippek: **éles késsel** kevesebb sejt roncsolódik; a **hűtött** hagymából lassabban párolog a gáz; a főzés pedig tönkreteszi az enzimet – ezért a sült hagyma már nem csíp.',
     links: ['modell:level#sejtfal', 'lecke:szakacs/technologia', 'lecke:kemia/reakciok']
-  },
-  {
-    id: 'maillard-reakcio', cat: 'etel',
-    q: 'a főtt hús **soha nem pirul meg**, mert a víz nem lehet 100 °C-nál forróbb?',
-    why: 'A sült hús, a kenyérhéj, a pirítós vagy a kávé barna színe és jellegzetes illata nagyrészt a **Maillard-reakcióból** származik: a cukrok és az aminosavak (fehérjeépítő kövek) több száz különféle íz- és illatanyaggá alakulnak. Ez a reakció igazán csak kb. **140 °C fölött** gyorsul fel.\n\nNormál légnyomáson a víz **100 °C-on forr**, és amíg víz van az étel felszínén, az nem lesz sokkal melegebb. Ezért kell a húst sütés előtt **szárazra törölni**, és ezért pirul meg a serpenyőben, de nem a levesben.',
-    links: ['lecke:szakacs/technologia', 'lecke:kemia/reakciok', 'lecke:fiz-alap/hotan']
   },
   {
     id: 'popcorn-nyomas', cat: 'etel',

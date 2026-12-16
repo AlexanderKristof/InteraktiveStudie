@@ -50,12 +50,6 @@ STUDIE.addFacts([
     links: ['lecke:tori-alap/oskor-civilizaciok', 'lecke:tortenelem/okor']
   },
   {
-    id: 'olimpia-hajos', cat: 'tortenelem',
-    q: 'az első újkori olimpián, 1896-ban egy magyar, **Hajós Alfréd két úszószámot is megnyert** – hideg tengervízben?',
-    why: 'Az ókori olimpiai játékokat a hagyomány szerint **i. e. 776**-tól rendezték, és i. sz. 393 körül szűntek meg. Pierre de Coubertin kezdeményezésére **1896-ban Athénban** rendezték meg az első újkori olimpiát.\n\nAz úszószámokat a nyílt tengeren, a Pireusz melletti öbölben tartották, kb. 13 fokos vízben. A 18 éves Hajós Alfréd megnyerte a **100 m-es és az 1200 m-es** gyorsúszást – ő lett az első magyar olimpiai bajnok. Hajós később építészként is sikeres volt, és 1924-ben építészeti tervével művészeti olimpiai érmet is nyert.',
-    links: ['lecke:tori-alap/gorogok-romaiak', 'lecke:tori-alap/magyar-alakok']
-  },
-  {
     id: 'istvan-koronazas-datum', cat: 'tortenelem',
     q: 'nem tudjuk pontosan, hogy Szent Istvánt **1000 karácsonyán vagy 1001. január 1-jén** koronázták királlyá?',
     why: 'A korabeli források csak annyit őriztek meg, hogy a koronázás az ezredforduló idején, egy jeles egyházi ünnepen történt Esztergomban (vagy Székesfehérváron – ez is vitatott). Két dátum jöhet szóba: **1000. december 25.** vagy **1001. január 1.**\n\nA középkorban az év kezdete sem volt egységes: sok helyen karácsonykor kezdődött az új év. Ezért lehet, hogy a két dátum valójában **ugyanarra a napra** utal, csak másképp számolva. A hagyomány az 1000. évet őrizte meg.',

@@ -43,12 +43,6 @@ STUDIE.addFacts([
     links: ['lecke:klima/hatasok', 'lecke:foldrajz/vizburok']
   },
   {
-    id: 'klima-hoszivattyu-negy', cat: 'technika',
-    q: 'egy hőszivattyú **1 kWh áramból 3–4 kWh hőt** ad, és ez nem sérti az energiamegmaradást?',
-    why: 'A hőszivattyú nem „termeli” a hőt, hanem **szállítja**: a kinti levegőből (télen is!), a talajból vagy a vízből vonja el, és magasabb hőmérsékleten adja le a lakásban – ugyanúgy, ahogy a hűtőszekrény a belsejéből a hátoldalára szállítja a hőt. Az áram csak a kompresszort hajtja. Ezért a hőszivattyús fűtés sokkal kevesebb energiát igényel, mint a villanyfűtés vagy a gázkazán.',
-    links: ['lecke:klima/megoldasok', 'lecke:hoszivattyu/cop']
-  },
-  {
     id: 'klima-aluminium', cat: 'kemia',
     q: 'egy alumíniumdoboz újraolvasztásához csak kb. **5%** annyi energia kell, mint az új alumínium előállításához?',
     why: 'Az alumíniumot a bauxitból nyert timföldből **elektrolízissel** állítják elő, ami rengeteg áramot igényel. A fémet viszont minőségromlás nélkül újra lehet olvasztani, sokszor egymás után. Ezért az alumínium visszagyűjtése (pl. a betétdíjas REpont-rendszerben) a klímának is sokat ér.',

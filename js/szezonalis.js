@@ -236,7 +236,7 @@
     { id: 'tanevkezdes', ico: '🎒', t: S.t('Tanévkezdés'), w: '09-01..09-07',
       d: S.t('Kezdődik az iskola! Egy jó tanulási trükk: ne csak olvasd újra az anyagot, hanem kérdezd ki magad – így sokkal jobban megjegyzed.'),
       u: S.t('A tanuláskutatás két legerősebb eredménye a felidézéses gyakorlás (testing effect) és az elosztott ismétlés (spacing): a rövid, ismételt, egyre ritkuló önellenőrzés tartósabb tudást ad, mint a tömbösített újraolvasás.'),
-      l: ['f:haztartas-teszteles-hatas', 'l:tanari/tanulas-tudomanya', 'l:magyar/helyesiras', 'e:1465-az-academia-istropolitana'],
+      l: ['f:tanari-ujraolvasas-illuzio', 'l:tanari/tanulas-tudomanya', 'l:magyar/helyesiras', 'e:1465-az-academia-istropolitana'],
       q: [[S.t('Melyik tanulási mód segít jobban megjegyezni az anyagot?'), [S.t('ha kikérdezed magad'), S.t('ha csak újraolvasod'), S.t('ha csak aláhúzod'), S.t('ha hangosan zenét hallgatsz közben')], S.t('A felidézés erősíti az emléket.')],
         [S.t('Mi az okos (elosztott) ismétlés lényege?'), [S.t('Egyre hosszabb szünetekkel ismételsz'), S.t('Mindent egy éjszaka alatt tanulsz meg'), S.t('Soha nem ismételsz'), S.t('Csak a dolgozat reggelén tanulsz')], S.t('Pl. 1, 3, 7, 16 nap múlva.')],
         [S.t('Melyik a helyes írásmód?'), ['lyuk', 'juk', S.t('lyúk'), 'jukk'], S.t('A „lyuk” szót ly-nal írjuk.')]] },

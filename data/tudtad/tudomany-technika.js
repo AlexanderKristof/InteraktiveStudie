@@ -164,7 +164,7 @@ STUDIE.addFacts([
     id: 'foldgaz-szagtalan', cat: 'kemia',
     q: 'a földgáznak **valójában nincs szaga** – a jellegzetes „gázszagot” szándékosan adják hozzá?',
     why: 'A földgáz fő összetevője a **metán** (CH₄), amely színtelen és szagtalan. Hogy egy szivárgást észrevegyünk, mielőtt robbanásveszélyes keverék alakulna ki, a szolgáltatók kis mennyiségű, erős szagú **kéntartalmú szagosító anyagot** kevernek hozzá (pl. tetrahidrotiofént vagy merkaptánokat). Az orrunk ezeket már nagyon kis koncentrációban is érzi.\n\nHa gázszagot érzel: ne kapcsolj villanyt, ne használj nyílt lángot, nyiss ablakot, menj ki, és kintről hívd a gázszolgáltató hibabejelentőjét.',
-    links: ['lecke:vizszereles/gaz-alapok', 'lecke:kem-alap/mindennapok']
+    links: ['lecke:vizszereles/gaz-alapok', 'lecke:kem-alap/mindennapok', 'lecke:tulelotudas/otthoni-veszhelyzet']
   },
   {
     id: 'gorilla-uveg-ioncsere', cat: 'kemia',
@@ -219,8 +219,8 @@ STUDIE.addFacts([
   {
     id: 'fi-rele-30-ma', cat: 'technika',
     q: 'a lakás FI reléje már **30 milliamper** (0,03 A) elszivárgó áramra lekapcsol – ez a konnektor teljes áramának csak **kb. ötszázad része**?',
-    why: 'Az **áram-védőkapcsoló** (FI relé) folyamatosan összehasonlítja, mennyi áram megy ki a fázisvezetőn, és mennyi jön vissza a nullán. Ha a kettő eltér, az áram valahol máshol – például egy emberen át a föld felé – folyik el. Ha a különbség eléri a **30 mA**-t, a szabvány szerint legfeljebb **0,3 másodperc** alatt lekapcsol, nagyobb hibaáramnál (150 mA) már 0,04 s alatt.\n\nA kismegszakító egy 16 A-es áramkörnél ilyen kis különbséget észre sem venne – az a vezetékeket védi, az FI relé pedig **az embert**. Érdemes havonta egyszer megnyomni a „T” tesztgombot, hogy kiderüljön, működik-e.',
-    links: ['modell:elosztoszekreny#fi', 'lecke:villanyszereles/vedelmek', 'szakszo:villamosmernoki/aram-vedokapcsolo']
+    why: 'Az **áram-védőkapcsoló** (FI relé) folyamatosan összehasonlítja, mennyi áram megy ki a fázisvezetőn, és mennyi jön vissza a nullán. Ha a kettő eltér, az áram valahol máshol – például egy emberen át a föld felé – folyik el. Ha a különbség eléri a **30 mA**-t, a szabvány szerint legfeljebb **0,3 másodperc** alatt lekapcsol, nagyobb hibaáramnál (150 mA) már 0,04 s alatt.\n\nA kismegszakító egy 16 A-es áramkörnél ilyen kis különbséget észre sem venne – az a vezetékeket védi, az FI relé pedig **az embert**. Érdemes havonta egyszer megnyomni a „T” tesztgombot, hogy kiderüljön, működik-e.\n\nA 30 mA már veszélyes lehet a szívre, de ilyen gyorsan megszakítva általában nem okoz halálos áramütést.',
+    links: ['modell:elosztoszekreny#fi', 'lecke:villanyszereles/vedelmek', 'szakszo:villamosmernoki/aram-vedokapcsolo', 'lecke:haztartas/javitasok']
   },
   {
     id: 'kismegszakito-ket-mechanizmus', cat: 'technika',
@@ -273,8 +273,8 @@ STUDIE.addFacts([
   {
     id: 'hoszivattyu-cop', cat: 'technika',
     q: 'a hőszivattyú **1 kWh áramból 3–5 kWh hőt** is adhat – és ez nem sérti az energiamegmaradás törvényét?',
-    why: 'A hőszivattyú nem „gyártja” a hőt, hanem **átszállítja**: a kinti levegőből veszi el, és a lakásba pumpálja. Az áram csak a kompresszort hajtja, ami ezt a szállítást végzi. A leadott hő = a kintről elvett hő + a kompresszor munkája.\n\nA **COP** (jósági fok) azt mutatja, hányszor annyi hőt ad, mint amennyi áramot felvesz. Még **−10 °C**-os levegőben is van bőven hőenergia, hiszen az abszolút nulla fok (−273 °C) messze van – csak hidegebb időben több munka kell a hő „felpumpálásához”, ezért a COP csökken.',
-    links: ['modell:hoszivattyu#kompresszor', 'modell:hoszivattyu#elparologtato', 'lecke:hoszivattyu/cop']
+    why: 'A hőszivattyú nem „gyártja” a hőt, hanem **átszállítja**: a kinti levegőből veszi el, és a lakásba pumpálja. Az áram csak a kompresszort hajtja, ami ezt a szállítást végzi. A leadott hő = a kintről elvett hő + a kompresszor munkája.\n\nA **COP** (jósági fok) azt mutatja, hányszor annyi hőt ad, mint amennyi áramot felvesz. Még **−10 °C**-os levegőben is van bőven hőenergia, hiszen az abszolút nulla fok (−273 °C) messze van – csak hidegebb időben több munka kell a hő „felpumpálásához”, ezért a COP csökken.\n\nUgyanígy működik a hűtőszekrény is: a belsejéből a hátoldalára szállítja a hőt. A hőszivattyú a kinti levegő mellett a **talajból** vagy a **vízből** is elvonhatja a hőt, ezért a hőszivattyús fűtés sokkal kevesebb energiát igényel, mint a villanyfűtés vagy a gázkazán.',
+    links: ['modell:hoszivattyu#kompresszor', 'modell:hoszivattyu#elparologtato', 'lecke:hoszivattyu/cop', 'lecke:klima/megoldasok']
   },
   {
     id: 'hoszivattyu-leolvasztas', cat: 'technika',

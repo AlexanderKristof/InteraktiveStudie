@@ -253,8 +253,8 @@ STUDIE.addFacts([
   {
     id: 'sp-f1-boxkiallas', cat: 'sport', sport: 'f1', athletes: ['Lando Norris'],
     q: 'a leggyorsabb F1-es kerékcsere **mindössze 1,80 másodpercig** tartott – négy kerékkel?',
-    why: 'A McLaren 2023. október 8-án a Katari Nagydíjon Lando Norris autóján **1,80 s** alatt cserélte ki mind a négy kereket (a korábbi rekordot, 1,82 s-ot a Red Bull tartotta 2019-től).\n\nEgy kerékcserénél kb. 20 szerelő dolgozik egyszerre: kerekenként egy ember lazítja és húzza meg a központi anyát, egy leveszi, egy felteszi a kereket, mások emelik az autót. A tankolás 2010 óta tilos, ezért a boxkiállás tisztán **csapatmunka és sokszor gyakorolt mozdulatsor**.',
-    links: ['modell:f1-auto#gumik', 'lecke:sport/forma1', 'lecke:sport/edzeselmelet']
+    why: 'A McLaren 2023. október 8-án a Katari Nagydíjon Lando Norris autóján **1,80 s** alatt cserélte ki mind a négy kereket (a korábbi rekordot, 1,82 s-ot a Red Bull tartotta 2019-től).\n\nEgy kerékcserénél kb. 20 szerelő dolgozik egyszerre: kerekenként egy ember lazítja és húzza meg a központi anyát, egy leveszi, egy felteszi a kereket, mások emelik az autót. A tankolás 2010 óta tilos, ezért a boxkiállás tisztán **csapatmunka és sokszor gyakorolt mozdulatsor**.\n\nA rekordot a Guinness Rekordok Könyve is hitelesítette. A biztonságról egy lámparendszer gondoskodik: az autót csak akkor engedi el, ha mind a négy kerék rögzítve van.',
+    links: ['modell:f1-auto#gumik', 'lecke:sport/forma1', 'lecke:sport/edzeselmelet', 'lecke:motorsport/box-biztonsag']
   },
   {
     id: 'sp-f1-gumi-hofok', cat: 'sport', sport: 'f1',
@@ -271,8 +271,8 @@ STUDIE.addFacts([
   {
     id: 'sp-f1-halo', cat: 'sport', sport: 'f1', athletes: ['Romain Grosjean'],
     q: 'a pilóta feje fölötti titánív, a **halo** kb. 12 tonnának megfelelő terhelést is kibír, pedig csak néhány kilogramm?',
-    why: 'A halót 2018-ban vezették be. Kb. 7 kg-os, titánötvözetből készül, és az FIA-teszten **125 kN** erőt kell elviselnie – ez kb. 12 tonna súlyának felel meg.\n\n2020-ban Bahreinben Romain Grosjean autója egy szalagkorlátba fúródott és kettétört; a halo félrenyomta a korlátot a feje elől. Grosjean kb. 27–28 másodpercet töltött a lángok között, mégis kisebb égési sérülésekkel kiszállt – a halo, a túlélőcella és a tűzálló ruha együtt mentették meg.',
-    links: ['modell:f1-auto#halo', 'modell:f1-auto#monocoque', 'szakszo:mechanika/feszultseg']
+    why: 'A halót 2018-ban vezették be. Kb. 7 kg-os, titánötvözetből készül, és az FIA-teszten **125 kN** erőt kell elviselnie – ez kb. 12 tonna súlyának felel meg.\n\n2020-ban Bahreinben Romain Grosjean autója egy szalagkorlátba fúródott és kettétört; a halo félrenyomta a korlátot a feje elől. Grosjean kb. 27–28 másodpercet töltött a lángok között, mégis kisebb égési sérülésekkel kiszállt – a halo, a túlélőcella és a tűzálló ruha együtt mentették meg.\n\nA halo bevezetésekor sokan bírálták – maga Grosjean is. A baleset után ő mondta, hogy a halo mentette meg az életét.',
+    links: ['modell:f1-auto#halo', 'modell:f1-auto#monocoque', 'szakszo:mechanika/feszultseg', 'lecke:motorsport/box-biztonsag']
   },
   {
     id: 'sp-f1-hatasfok', cat: 'sport', sport: 'f1',

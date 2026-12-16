@@ -4,8 +4,8 @@ STUDIE.addFacts([
   {
     id: 'pm-afa-eu-legmagasabb', cat: 'penz',
     q: 'a magyar **27%-os általános ÁFA-kulcs az Európai Unió legmagasabb** általános forgalmi adója?',
-    why: 'Az EU-s szabályok szerint az általános ÁFA-kulcs legalább 15% kell legyen, felső határt viszont nem írnak elő. A legtöbb tagállamban 19–25% közötti az általános kulcs (Németországban például 19%), Magyarországon **2012 óta 27%**.\n\nEzért egy bruttó 12 700 Ft-os termék árából **2 700 Ft** az ÁFA – vagyis minden boltban fizetett forint kb. **21%-a** adó. Az ÁFA a magyar költségvetés egyik legnagyobb bevétele.',
-    links: ['lecke:penz-mindennap/afa-szamla', 'szakszo:kozgazdasagtan/fiskalis-politika']
+    why: 'Az EU-s szabályok szerint az általános ÁFA-kulcs legalább 15% kell legyen, felső határt viszont nem írnak elő. A legtöbb tagállamban 19–25% közötti az általános kulcs (Németországban például 19%), Magyarországon **2012 óta 27%**.\n\nEzért egy bruttó 12 700 Ft-os termék árából **2 700 Ft** az ÁFA – vagyis minden boltban fizetett forint kb. **21%-a** adó. Az ÁFA a magyar költségvetés egyik legnagyobb bevétele.\n\nAz általános kulcs mellett **18%-os és 5%-os kedvezményes kulcs** is van; a kulcsok és a termékkörök változhatnak – az aktuálisat mindig a NAV oldalán nézd meg.\n\nA vállalkozás könyveiben az ÁFA **nem bevétel és nem költség** (ha levonható): a vevőtől beszedett fizetendő adóból (467) levonja a beszerzéseire jutó előzetesen felszámított adót (466), és csak a különbözetet fizeti be (468). A teljes terhet végül a **végső fogyasztó** viseli.',
+    links: ['lecke:penz-mindennap/afa-szamla', 'szakszo:kozgazdasagtan/fiskalis-politika', 'szakszo:szamvitel/afa-konyvelese']
   },
   {
     id: 'pm-brutto-27-nem-27', cat: 'penz',
@@ -59,7 +59,7 @@ STUDIE.addFacts([
     id: 'pm-bolti-visszavitel', cat: 'penz',
     q: 'egy boltban vett, **hibátlan** pólót a törvény szerint **nem** kötelesek visszavenni – a 14 napos elállási jog csak az **online és telefonos** vásárlásra vonatkozik?',
     why: 'A **14 napos indoklás nélküli elállás** a **távollévők közötti** (webshop, telefon) és az üzlethelyiségen kívül kötött szerződésekre vonatkozik, mert ott a vásárló nem láthatta, nem próbálhatta fel a terméket.\n\nHa egy bolt mégis visszaveszi a hibátlan terméket, az az ő **üzletpolitikája** (kedvesség, versenyelőny). **Hibás** termék esetén viszont a bolti vásárlásnál is érvényesítheted a **szavatosságot** és a **jótállást**.',
-    links: ['lecke:penz-mindennap/fogyasztovedelem']
+    links: ['lecke:penz-mindennap/fogyasztovedelem', 'lecke:tulelotudas/panasz']
   },
   {
     id: 'pm-jotallas-bizonyitas', cat: 'penz',

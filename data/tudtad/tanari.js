@@ -27,14 +27,14 @@ STUDIE.addFacts([
   {
     id: 'tanari-ujraolvasas-illuzio', cat: 'szakmak',
     q: 'aki egy szöveget **négyszer elolvas**, egy hét múlva kevesebbre emlékszik, mint aki egyszer elolvassa, és **háromszor fejből leírja** – mégis ő érzi magát magabiztosabbnak?',
-    why: '**Roediger és Karpicke (2006)** kísérletében egyetemisták rövid ismeretterjesztő szövegeket tanultak. Öt perc múlva az újraolvasók kicsit jobbak voltak, **egy hét múlva** viszont a felidézést gyakorlók emlékeztek sokkal többre (a beszámolók szerint kb. **61% vs. 40%**).\n\nA legmeglepőbb: a négyszer olvasók **magabiztosabbnak** érezték magukat. Az újraolvasáskor a szöveg ismerősnek tűnik, és ezt az agyunk összekeveri a tudással. Ezért jobb tanulás a fejből felidézés, mint a jegyzet újraolvasása.',
-    links: ['lecke:tanari/tanulas-tudomanya', 'lecke:tanari/ertekeles']
+    why: '**Roediger és Karpicke (2006)** kísérletében egyetemisták rövid ismeretterjesztő szövegeket tanultak. Öt perc múlva az újraolvasók kicsit jobbak voltak, **egy hét múlva** viszont a felidézést gyakorlók emlékeztek sokkal többre (a beszámolók szerint kb. **61% vs. 40%**).\n\nA legmeglepőbb: a négyszer olvasók **magabiztosabbnak** érezték magukat. Az újraolvasáskor a szöveg ismerősnek tűnik, és ezt az agyunk összekeveri a tudással. Ezért jobb tanulás a fejből felidézés, mint a jegyzet újraolvasása.\n\nEzt hívják **tesztelési hatásnak** (retrieval practice): a felidézés erőfeszítése erősíti meg az emléknyomot. Ezért hasznosak a leckék végi kvízek és a Tesztközpont kérdései is.',
+    links: ['lecke:tanari/tanulas-tudomanya', 'lecke:tanari/ertekeles', 'lecke:haztartas/idobeosztas-tanulas', 'modell:agy#neuron']
   },
   {
     id: 'tanari-tanulasi-stilusok-71', cat: 'szakmak',
     q: 'legalább **71** különböző „tanulási stílus” modellt írtak le, és egyikről sem sikerült meggyőzően igazolni, hogy a hozzá igazított tanítás jobb eredményt hozna?',
-    why: '**Coffield és munkatársai (2004)** brit áttekintése 71 tanulásistílus-modellt azonosított, és a legtöbbjüknél gyenge mérési megbízhatóságot talált. **Pashler és munkatársai (2008)** azt vizsgálták, van-e bizonyíték arra, hogy a diák jobban tanul, ha a tanítás a „stílusához” igazodik – és nem találtak a megfelelő módszertannal végzett vizsgálatokban ilyet.\n\nA hiedelem mégis rendkívül elterjedt: **Dekker és munkatársai (2012)** felmérésében a brit tanárok **93%-a** egyetértett vele.',
-    links: ['lecke:tanari/tanulas-tudomanya', 'szakszo:valszam/korrelacio-oksag']
+    why: '**Coffield és munkatársai (2004)** brit áttekintése 71 tanulásistílus-modellt azonosított, és a legtöbbjüknél gyenge mérési megbízhatóságot talált. **Pashler és munkatársai (2008)** azt vizsgálták, van-e bizonyíték arra, hogy a diák jobban tanul, ha a tanítás a „stílusához” igazodik – és nem találtak a megfelelő módszertannal végzett vizsgálatokban ilyet.\n\nA hiedelem mégis rendkívül elterjedt: **Dekker és munkatársai (2012)** felmérésében a brit tanárok **93%-a** egyetértett vele.\n\nAz embereknek lehetnek **preferenciáik**, de a stílushoz igazítás nem javítja az eredményt. Ami tényleg segít: a **felidézés**, az **elosztott ismétlés**, és a szöveg + ábra együttes használata – szinte mindenkinél.',
+    links: ['lecke:tanari/tanulas-tudomanya', 'szakszo:valszam/korrelacio-oksag', 'lecke:pszichologia/tanulas-emlekezet']
   },
   {
     id: 'tanari-visszajelzes-art', cat: 'szakmak',
@@ -57,8 +57,8 @@ STUDIE.addFacts([
   {
     id: 'tanari-okos-dicseret', cat: 'szakmak',
     q: 'ha egy gyereket az **okosságáért** dicsérnek, utána inkább **könnyebb** feladatot választ?',
-    why: '**Mueller és Dweck (1998)** ötödikesekkel végzett kísérletsorozatában a gyerekek egy feladatsor után vagy az okosságukért („nagyon okos vagy”), vagy az erőfeszítésükért kaptak dicséretet. Amikor választhattak, az okosságukért dicsértek jóval gyakrabban kértek **könnyű** feladatot, amin biztosan jól teljesítenek – nem akarták kockáztatni az „okos” címkét.\n\nEgy nehéz feladatsor után ők élvezték kevésbé a munkát és teljesítettek gyengébben, és többen túlozták el az eredményüket, amikor beszámoltak róla.',
-    links: ['lecke:tanari/motivacio', 'lecke:tanari/kommunikacio']
+    why: '**Mueller és Dweck (1998)** ötödikesekkel végzett kísérletsorozatában a gyerekek egy feladatsor után vagy az okosságukért („nagyon okos vagy”), vagy az erőfeszítésükért kaptak dicséretet. Amikor választhattak, az okosságukért dicsértek jóval gyakrabban kértek **könnyű** feladatot, amin biztosan jól teljesítenek – nem akarták kockáztatni az „okos” címkét.\n\nEgy nehéz feladatsor után ők élvezték kevésbé a munkát és teljesítettek gyengébben, és többen túlozták el az eredményüket, amikor beszámoltak róla.\n\nA magyarázat: aki azt hallja, hogy „tehetséges”, attól fél, hogy egy hiba leleplezi. Az erőfeszítésükért, módszerükért dicsért gyerekek inkább a nehezebb, tanulságos feladatot választották, és kitartóbbak voltak. A tanulság szülőnek, tanárnak és edzőnek egyaránt: dicsérd az **erőfeszítést, a stratégiát és a fejlődést** – így a gyerek a kihívást keresi, nem kerüli.',
+    links: ['lecke:tanari/motivacio', 'lecke:tanari/kommunikacio', 'lecke:edzo/kommunikacio-motivacio', 'lecke:sport/sportpszichologia', 'tantargy:edzo', 'lecke:szuloknek/tanulas-otthon']
   },
   {
     id: 'tanari-tanitva-tanulni', cat: 'szakmak',
