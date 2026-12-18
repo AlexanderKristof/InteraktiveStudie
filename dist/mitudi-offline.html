@@ -34005,6 +34005,8 @@ STUDIE.addStubs({
       '<li>' + S.t('Ne a valódi nevedet írd be – válassz egy becenevet (pl. Villám)!') + '</li>' +
       '<li>' + S.t('A becenevedet és a pontjaidat mindenki látja, aki a szobában van.') + '</li>' +
       '<li>' + S.t('A szoba adatai csak a játékhoz kellenek – más adatot nem kérünk tőled.') + '</li>' +
+      '<li>' + S.t('Ne írd meg, hol laksz vagy melyik iskolába jársz.') + '</li>' +
+      '<li>' + S.t('Ha valaki kellemetlenül viselkedik, lépj ki a szobából.') + '</li>' +
       '<li>' + S.t('Ha valami rosszul esik, szólj egy felnőttnek, és jelezd nekünk is:') + ' <a href="' + esc(reportHref(code)) + '">' + S.t('✉️ Jelzés küldése') + '</a></li></ul>' +
       '<p class="szb-safe-more"><a href="#/adatvedelem">' + S.t('🔒 Adatvédelem – mit tárolunk?') + '</a></p></div>';
   }
@@ -119129,7 +119131,8 @@ STUDIE.addLangCourse({
       ['🔒 Új Adatvédelem oldal közérthetően (gyerekeknek röviden is), a statisztika itt kikapcsolható, és minden helyi adat egy gombbal törölhető', '#/adatvedelem'],
       ['📜 Felhasználási feltételek és ✉️ Kapcsolat oldal; a láblécben név szerint', '#/kapcsolat'],
       ['⚔️ Párbaj: a Kilépés gomb most minden helyzetben működik, és alapból iskolai kérdések jönnek', '#/parbaj'],
-      ['🛡️ Párbajszoba: „Biztonságban játszani” tájékoztató a becenév mellett, és bármikor elhagyható a szoba', '#/szoba']
+      ['🛡️ Párbajszoba: „Biztonságban játszani” tájékoztató a becenév mellett, és bármikor elhagyható a szoba', '#/szoba'],
+      ['📊 A névtelen látogatásszámlálás a Beállításokban is kikapcsolható', '#/beallitasok']
     ] });
 
   N({ id: '2026-12-16-modellek-fuzetek-heti', date: '2026-12-16', title: '🏆 Heti kihívás ranglistával, 🏆 bajnokság a párbajszobában, 6 új modell és 4 új képes füzet',
@@ -135474,13 +135477,14 @@ STUDIE.addKresz({
       '<div><b>' + S.t('Felolvasás sebessége') + '</b><div class="seg" id="st-rate">' + [[0.75, 'Lassú'], [0.95, 'Normál'], [1.2, 'Gyors']].map(function (f) {
         return '<button type="button" data-v="' + f[0] + '" class="' + ((st.rate || 0.95) === f[0] ? 'on' : '') + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<div><b>' + S.t('Mélységi szint') + '</b><div class="seg" id="st-level"><button type="button" data-v="iskolai" class="' + (S.level !== 'egyetem' ? 'on' : '') + '">' + S.t('🎒 Iskolai') + '</button><button type="button" data-v="egyetem" class="' + (S.level === 'egyetem' ? 'on' : '') + '">' + S.t('🎓 Egyetemi') + '</button></div></div>' +
-      '</div>' + '<div class="card pad settings i18n-settings"><div><b>🌐 ' + T('Nyelv') + ' / Language</b>' + S.langPickerHtml('seg') + '</div></div>' + '<p class="muted">' + T('A beállítások ezen az eszközön tárolódnak, és bekerülnek a <a href="#/haladas">haladás-mentésbe</a> is.') + '</p>';
+      '</div>' + '<div class="card pad settings i18n-settings"><div><b>🌐 ' + T('Nyelv') + ' / Language</b>' + S.langPickerHtml('seg') + '</div></div>' + (S.statPanel ? S.statPanel() : '') + '<p class="muted">' + T('A beállítások ezen az eszközön tárolódnak, és bekerülnek a <a href="#/haladas">haladás-mentésbe</a> is.') + '</p>';
     function save(k, v) { var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings(); S.pageBeallitasok(); }
     main.querySelectorAll('#st-font button').forEach(function (b) { b.addEventListener('click', function () { save('font', +b.dataset.v); }); });
     main.querySelectorAll('#st-rate button').forEach(function (b) { b.addEventListener('click', function () { save('rate', +b.dataset.v); }); });
     main.querySelectorAll('#st-level button').forEach(function (b) { b.addEventListener('click', function () { S.setLevel(b.dataset.v); }); });
     main.querySelector('#st-contrast').addEventListener('change', function () { save('contrast', this.checked); });
     main.querySelector('#st-motion').addEventListener('change', function () { save('noMotion', this.checked); });
+    if (S.bindStatPanel) S.bindStatPanel(main);
     [['#st-dys', 'dys'], ['#st-lh', 'wideLh'], ['#st-ruler', 'ruler'], ['#st-read', 'readAll'], ['#st-ulinks', 'ulinks']].forEach(function (x) {
       main.querySelector(x[0]).addEventListener('change', function () { save(x[1], this.checked); });
     });
