@@ -32980,6 +32980,8 @@ STUDIE.addStubs({
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
+  /* eseményből jövő link: csak belső, ártalmatlan hash-útvonal (XSS ellen) */
+  function safeHref(h) { h = String(h || ''); return /^#\//.test(h) && !/["'<>\s\\]/.test(h) ? h : '#/osztaly'; }
   var HOME = 'https://mitudi.hu/';
   var MK = 'osztaly.tagsag', QK = 'osztaly.sor', NK = 'osztaly.nick', PK = 'osztaly.parbaj';
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -33577,7 +33579,7 @@ STUDIE.addStubs({
           (cls.locked ? ' · <span class="chip">' + S.t('🔒 belépés lezárva') + '</span>' : '') + (cls.archived ? ' · <span class="chip">' + S.t('🗄 archivált') + '</span>' : '') + (lm.on === false ? ' · <span class="chip">' + S.t('⏸ küldés szünetel') + '</span>' : '') + '</p></div>' +
           '<div class="ot-codebox"><small>' + S.t('Belépési kód') + '</small><b class="ot-mono">' + esc(cls.code) + '</b></div></div>' +
         (cls.archived ? '<p class="ot-note">' + S.t('🗄 Ez az osztályterem archivált: az eredmények megmaradtak és megnézhetők, de új eredmény már nem kerül be.') + '</p>' : '') +
-        (duel && !cls.archived ? '<div class="card pad ot-duel"><b>⚔️ ' + esc(nickOf(duel.member_id)) + S.t(' párbajt indított</b> <span class="muted">') + esc(((duel.payload || {}).tn) || '') + ' · ' + when(evTime(duel)) + '</span> <a class="btn primary" href="' + esc(duel.href) + '" data-duel="' + esc((duel.payload || {}).room || '') + '">' + S.t('Belépés →') + '</a></div>' : '') +
+        (duel && !cls.archived ? '<div class="card pad ot-duel"><b>⚔️ ' + esc(nickOf(duel.member_id)) + S.t(' párbajt indított</b> <span class="muted">') + esc(((duel.payload || {}).tn) || '') + ' · ' + when(evTime(duel)) + '</span> <a class="btn primary" href="' + esc(safeHref(duel.href)) + '" data-duel="' + esc((duel.payload || {}).room || '') + '">' + S.t('Belépés →') + '</a></div>' : '') +
         (!cls.archived && !cls.locked ? '<details class="card pad ot-invite"' + (members.length < 2 ? ' open' : '') + '><summary>' + S.t('📨 Meghívás: kód, link, QR-kód') + '</summary><div class="ot-inv">' +
           '<div><p>' + S.t('Küldd el a linket, vagy mondd be a kódot:') + ' <b class="ot-mono">' + esc(cls.code) + '</b></p><input readonly id="ot-url" class="ot-url" value="' + esc(url) + '" aria-label="' + S.esc(S.t('Meghívó link')) + '">' +
           '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="ot-copy">' + S.t('🔗 Link másolása') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="ot-share">' + S.t('📤 Megosztás') + '</button>' : '') + '</p></div>' +
@@ -33658,7 +33660,7 @@ STUDIE.addStubs({
       var res = e.total ? e.correct + '/' + e.total + ' (' + pct(e.correct, e.total) + '%)' : '';
       if (e.type === 'szoba' && p.rank) res = p.rank + '. hely' + (p.players ? ' / ' + p.players : '') + (res ? ' · ' + res : '');
       if (e.type === 'igazhamis' && p.best != null) res += ' · 🔥 ' + p.best + ' sorozat';
-      return '<li><span class="ot-ic">' + (ic || '•') + '</span><span class="ot-tl"><b>' + (withNick ? esc(nickOf(e.member_id)) + ': ' : '') + '</b>' + (e.href ? '<a href="' + esc(e.href) + '">' + esc(lbl) + '</a>' : esc(lbl)) +
+      return '<li><span class="ot-ic">' + (ic || '•') + '</span><span class="ot-tl"><b>' + (withNick ? esc(nickOf(e.member_id)) + ': ' : '') + '</b>' + (e.href ? '<a href="' + esc(safeHref(e.href)) + '">' + esc(lbl) + '</a>' : esc(lbl)) +
         '<small class="muted"> ' + (e.level === 'egyetem' ? '🎓' : '🎒') + ' ' + when(evTime(e)) + '</small></span><span class="ot-res">' + esc(res) + (e.score ? ' <b>+' + fmt(e.score) + '</b>' : '') + '</span></li>';
     }
     function timeline(evs) {
@@ -33696,9 +33698,9 @@ STUDIE.addStubs({
           '<p><button type="button" class="btn primary ot-big" id="ot-dgo">' + S.t('⚔️ Párbaj indítása') + '</button></p><p class="ot-msg" id="ot-dm" role="alert"></p>'
           : '<p class="muted">' + (cls.archived ? S.t('Archivált osztályteremben nem indítható párbaj.') : S.t('A párbajszobák most nem érhetők el.')) + '</p>') + '</div>' +
         (list.length ? '<div class="card pad"><h3>' + S.t('Korábbi párbajok') + '</h3><ul class="ot-tline">' + list.map(function (e) {
-          var room = (e.payload || {}).room, rs = res.filter(function (r) { return (r.payload || {}).room === room; }).sort(function (a, b) { return (a.payload.rank || 99) - (b.payload.rank || 99); });
-          return '<li><span class="ot-ic">⚔️</span><span class="ot-tl"><a href="' + esc(e.href) + '" data-duel="' + esc(room || '') + '">' + esc(e.label || S.t('Párbaj')) + '</a><small class="muted"> ' + esc(nickOf(e.member_id)) + ' · ' + when(evTime(e)) + '</small>' +
-            (rs.length ? '<br><small>' + rs.map(function (r) { return (r.payload.rank === 1 ? '🥇 ' : r.payload.rank + '. ') + esc(nickOf(r.member_id)) + ' (' + r.correct + '/' + r.total + ')'; }).join(' · ') + '</small>' : '') + '</span></li>';
+          var room = (e.payload || {}).room, rs = res.filter(function (r) { return (r.payload || {}).room === room; }).sort(function (a, b) { return (+a.payload.rank || 99) - (+b.payload.rank || 99); });
+          return '<li><span class="ot-ic">⚔️</span><span class="ot-tl"><a href="' + esc(safeHref(e.href)) + '" data-duel="' + esc(room || '') + '">' + esc(e.label || S.t('Párbaj')) + '</a><small class="muted"> ' + esc(nickOf(e.member_id)) + ' · ' + when(evTime(e)) + '</small>' +
+            (rs.length ? '<br><small>' + rs.map(function (r) { return (+r.payload.rank === 1 ? '🥇 ' : (+r.payload.rank || '?') + '. ') + esc(nickOf(r.member_id)) + ' (' + r.correct + '/' + r.total + ')'; }).join(' · ') + '</small>' : '') + '</span></li>';
         }).join('') + '</ul></div>' : '');
     }
     function settings() {
@@ -53978,7 +53980,12 @@ STUDIE.addStubs({
   }
   function pick(gid, n, seed, stable) { var r = rng(seed); return shuf(pool(gid, stable), r).slice(0, n).map(function (it) { return { it: it, opts: shuf(it.q.options.map(function (t, k) { return { t: t, ok: k === it.q.answer }; }), r) }; }); }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, ''); }
-  function dec(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
+  function dec(s) {
+    var c; try { c = JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; }
+    if (!c || typeof c !== 'object') return null;
+    /* a link bárhonnan jöhet: csak ellenőrzött, korlátozott értékek mennek tovább */
+    return { n: Math.max(1, Math.min(30, parseInt(c.n, 10) || 10)), s: c.s >>> 0, g: typeof c.g === 'string' ? c.g.slice(0, 200) : '', f: String(c.f == null ? '' : c.f).slice(0, 30) };
+  }
   /* Futó játék időzítői: minden késleltetés a later()-en át megy, így a stopAll() (Kilépés, újrarajzolás,
    * más oldalra navigálás) egyszerre leállítja őket, és a már elindult visszahívások sem futnak le (gen). */
   var timers = [], gen = 0;
