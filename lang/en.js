@@ -13466,5 +13466,7 @@ STUDIE.addLang('en', {
   "Mélységi szint: Iskolai (közérthető magyarázatok). Kattints, és átvált Egyetemire!": "Depth: School (plain explanations). Click to switch to University!",
   "Keress… pl. atom, Ohm-törvény": "Search… e.g. atom, Ohm's law",
   "Újdonságok:": "What's new:",
-  "🍎 Tanároknak": "🍎 For teachers"
+  "🍎 Tanároknak": "🍎 For teachers",
+  "Ne írd meg, hol laksz vagy melyik iskolába jársz.": "Don't share where you live or which school you go to.",
+  "Ha valaki kellemetlenül viselkedik, lépj ki a szobából.": "If someone behaves unpleasantly, leave the room."
 });

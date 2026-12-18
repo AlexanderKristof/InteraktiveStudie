@@ -196,5 +196,7 @@ STUDIE.addLang('en', {
 "Eltaláltad!": "You got it!",
 "Részben jó!": "Partly right!",
 "Nem érkezett válaszod.": "No answer from you.",
-"Nem talált.": "Missed."
+"Nem talált.": "Missed.",
+"Ne írd meg, hol laksz vagy melyik iskolába jársz.": "Don't share where you live or which school you go to.",
+"Ha valaki kellemetlenül viselkedik, lépj ki a szobából.": "If someone behaves unpleasantly, leave the room."
 });

@@ -996,13 +996,14 @@
       '<div><b>' + S.t('Felolvasás sebessége') + '</b><div class="seg" id="st-rate">' + [[0.75, 'Lassú'], [0.95, 'Normál'], [1.2, 'Gyors']].map(function (f) {
         return '<button type="button" data-v="' + f[0] + '" class="' + ((st.rate || 0.95) === f[0] ? 'on' : '') + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<div><b>' + S.t('Mélységi szint') + '</b><div class="seg" id="st-level"><button type="button" data-v="iskolai" class="' + (S.level !== 'egyetem' ? 'on' : '') + '">' + S.t('🎒 Iskolai') + '</button><button type="button" data-v="egyetem" class="' + (S.level === 'egyetem' ? 'on' : '') + '">' + S.t('🎓 Egyetemi') + '</button></div></div>' +
-      '</div>' + '<div class="card pad settings i18n-settings"><div><b>🌐 ' + T('Nyelv') + ' / Language</b>' + S.langPickerHtml('seg') + '</div></div>' + '<p class="muted">' + T('A beállítások ezen az eszközön tárolódnak, és bekerülnek a <a href="#/haladas">haladás-mentésbe</a> is.') + '</p>';
+      '</div>' + '<div class="card pad settings i18n-settings"><div><b>🌐 ' + T('Nyelv') + ' / Language</b>' + S.langPickerHtml('seg') + '</div></div>' + (S.statPanel ? S.statPanel() : '') + '<p class="muted">' + T('A beállítások ezen az eszközön tárolódnak, és bekerülnek a <a href="#/haladas">haladás-mentésbe</a> is.') + '</p>';
     function save(k, v) { var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings(); S.pageBeallitasok(); }
     main.querySelectorAll('#st-font button').forEach(function (b) { b.addEventListener('click', function () { save('font', +b.dataset.v); }); });
     main.querySelectorAll('#st-rate button').forEach(function (b) { b.addEventListener('click', function () { save('rate', +b.dataset.v); }); });
     main.querySelectorAll('#st-level button').forEach(function (b) { b.addEventListener('click', function () { S.setLevel(b.dataset.v); }); });
     main.querySelector('#st-contrast').addEventListener('change', function () { save('contrast', this.checked); });
     main.querySelector('#st-motion').addEventListener('change', function () { save('noMotion', this.checked); });
+    if (S.bindStatPanel) S.bindStatPanel(main);
     [['#st-dys', 'dys'], ['#st-lh', 'wideLh'], ['#st-ruler', 'ruler'], ['#st-read', 'readAll'], ['#st-ulinks', 'ulinks']].forEach(function (x) {
       main.querySelector(x[0]).addEventListener('change', function () { save(x[1], this.checked); });
     });

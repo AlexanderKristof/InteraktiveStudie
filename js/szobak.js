@@ -149,6 +149,8 @@
       '<li>' + S.t('Ne a valódi nevedet írd be – válassz egy becenevet (pl. Villám)!') + '</li>' +
       '<li>' + S.t('A becenevedet és a pontjaidat mindenki látja, aki a szobában van.') + '</li>' +
       '<li>' + S.t('A szoba adatai csak a játékhoz kellenek – más adatot nem kérünk tőled.') + '</li>' +
+      '<li>' + S.t('Ne írd meg, hol laksz vagy melyik iskolába jársz.') + '</li>' +
+      '<li>' + S.t('Ha valaki kellemetlenül viselkedik, lépj ki a szobából.') + '</li>' +
       '<li>' + S.t('Ha valami rosszul esik, szólj egy felnőttnek, és jelezd nekünk is:') + ' <a href="' + esc(reportHref(code)) + '">' + S.t('✉️ Jelzés küldése') + '</a></li></ul>' +
       '<p class="szb-safe-more"><a href="#/adatvedelem">' + S.t('🔒 Adatvédelem – mit tárolunk?') + '</a></p></div>';
   }

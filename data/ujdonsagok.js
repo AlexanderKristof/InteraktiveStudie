@@ -12,7 +12,8 @@
       ['🔒 Új Adatvédelem oldal közérthetően (gyerekeknek röviden is), a statisztika itt kikapcsolható, és minden helyi adat egy gombbal törölhető', '#/adatvedelem'],
       ['📜 Felhasználási feltételek és ✉️ Kapcsolat oldal; a láblécben név szerint', '#/kapcsolat'],
       ['⚔️ Párbaj: a Kilépés gomb most minden helyzetben működik, és alapból iskolai kérdések jönnek', '#/parbaj'],
-      ['🛡️ Párbajszoba: „Biztonságban játszani” tájékoztató a becenév mellett, és bármikor elhagyható a szoba', '#/szoba']
+      ['🛡️ Párbajszoba: „Biztonságban játszani” tájékoztató a becenév mellett, és bármikor elhagyható a szoba', '#/szoba'],
+      ['📊 A névtelen látogatásszámlálás a Beállításokban is kikapcsolható', '#/beallitasok']
     ] });
 
   N({ id: '2026-12-16-modellek-fuzetek-heti', date: '2026-12-16', title: '🏆 Heti kihívás ranglistával, 🏆 bajnokság a párbajszobában, 6 új modell és 4 új képes füzet',
