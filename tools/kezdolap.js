@@ -280,7 +280,7 @@ function buildPlans(lazyEntries, regBy, S) {
     }
     /* a modul által név szerint használt, MÁS fájlban regisztrált widgetek (pl. a labor: 'ohm' a js/widgets.js-ből) */
     const wnames = new Set();
-    base.forEach(f => { for (const m of code.get(f).matchAll(/'([a-z][\w-]*)'/g)) if (who.widgets && who.widgets[m[1]] && !who.widgets[m[1]].includes(f)) wnames.add(m[1]); });
+    base.forEach(f => { for (const m of code.get(f).matchAll(/'([a-z][\w-]*)'/g)) if (who.widgets && Array.isArray(who.widgets[m[1]]) && !who.widgets[m[1]].includes(f)) wnames.add(m[1]); });
     /* hibakereső-hivatkozások (S.troubles): a kis data/hibakereses.js is jöjjön (az oldal-modulokat nem rajzoljuk újra) */
     const tr = base.some(f => rawUses(f).has('troubles')) ? SMALL : [];
     const set = finalize(base.concat(widgetFiles(wnames), tr));
