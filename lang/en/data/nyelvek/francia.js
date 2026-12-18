@@ -19,5 +19,7 @@ STUDIE.addLang('en', {
 "szívesen": "like doing",
 "póló": "T-shirts",
 "fiú": "boy",
-"lány": "girl"
+"lány": "girl",
+"ma": "today",
+"tegnap": "yesterday"
 });

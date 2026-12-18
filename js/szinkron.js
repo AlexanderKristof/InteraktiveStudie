@@ -7,7 +7,13 @@
   var S = window.STUDIE, esc = S.esc;
   /* a 'tudasmuhely' előtag / app-azonosító szándékosan marad a MiTudi-átnevezés után: így a régi linkek, kódok és mentett adatok is működnek */
   var PREFIX = 'tudasmuhely.', SITE = 'https://mitudi.hu/';
-  var SKIP = { 'szinkron.last': 1, 'pszicho.hangulat': 1 }; /* a hangulatnapló érzékeny, nem utazik linkben */
+  /* a hangulatnapló érzékeny, nem utazik linkben; az osztálytermi feltöltési sor az eredeti eszközről töltődik fel
+   * (ha utazna, a másik eszközön újrabelépés után duplán kerülne be) */
+  var SKIP = { 'szinkron.last': 1, 'pszicho.hangulat': 1, 'osztaly.sor': 1 };
+  var MAXRAW = 20 * 1024 * 1024; /* kicsomagolva legfeljebb 20 MB (dekompressziós bomba ellen) */
+  /* csak ártalmatlan kulcsnév (a 'tudasmuhely.' előtag után); __proto__ / constructor / prototype soha */
+  function okKey(k) { return typeof k === 'string' && k.length > 0 && k.length <= 160 && !/[\u0000-\u001f\u007f]/.test(k) && !/(^|[.\/:])(__proto__|constructor|prototype)([.\/:]|$)/.test(k) && !SKIP[k]; }
+  function badProp(k) { return k === '__proto__' || k === 'constructor' || k === 'prototype'; }
 
   /* ================= QR-kódoló ================= */
   var ECC_L = [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];
@@ -134,7 +140,7 @@
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k.indexOf(PREFIX) === 0 && !SKIP[k.slice(PREFIX.length)]) data[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k));
+        if (k.indexOf(PREFIX) === 0 && okKey(k.slice(PREFIX.length))) { try { data[k.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(k)); } catch (x) { /* sérült érték: kimarad */ } }
       }
     } catch (e) { /* nincs tárolás */ }
     return data;
@@ -154,6 +160,22 @@
     var cs = new T('deflate-raw'), w = cs.writable.getWriter(); w.write(bytes); w.close();
     return new Response(cs.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
   }
+  /* kicsomagolás darabonként, legfeljebb limit bájtig – efölött megáll ('big'), nem tölti tele a memóriát */
+  function inflate(bytes, limit) {
+    var ds = new DecompressionStream('deflate-raw'), w = ds.writable.getWriter(), rd = ds.readable.getReader(), chunks = [], n = 0;
+    w.write(bytes).catch(function () { /* a hibát az olvasó jelzi */ }); w.close().catch(function () { /* */ });
+    return new Promise(function (res, rej) {
+      function pump() {
+        rd.read().then(function (x) {
+          if (x.done) { var out = new Uint8Array(n), o = 0; chunks.forEach(function (c) { out.set(c, o); o += c.length; }); res(out); return; }
+          n += x.value.length;
+          if (n > limit) { rd.cancel().catch(function () { /* */ }); rej('big'); return; }
+          chunks.push(x.value); pump();
+        }, function () { rej('format'); });
+      }
+      pump();
+    });
+  }
   var canZip = typeof CompressionStream !== 'undefined' && typeof Response !== 'undefined';
   function pack(obj, cb) {
     var json = JSON.stringify({ app: 'tudasmuhely', v: 1, date: new Date().toISOString(), data: obj }), raw = utf8(json);
@@ -164,16 +186,51 @@
     code = (code || '').trim();
     var m = code.match(/[?&]d=([A-Za-z0-9_-]+)/); if (m) code = m[1];
     code = code.replace(/\s+/g, '');
-    function done(bytes) { try { var j = JSON.parse(fromUtf8(bytes)); if (j.app !== 'tudasmuhely' || !j.data) throw 0; cb(null, j); } catch (e) { cb('format'); } }
+    function done(bytes) {
+      try {
+        var j = JSON.parse(fromUtf8(bytes));
+        if (!j || j.app !== 'tudasmuhely' || !j.data || typeof j.data !== 'object' || Array.isArray(j.data)) throw 0;
+        var d = {}; Object.keys(j.data).forEach(function (k) { if (okKey(k)) d[k] = j.data[k]; }); /* kulcs-szűrés */
+        j.data = d; cb(null, j);
+      } catch (e) { cb('format'); }
+    }
     try {
+      if (code.length > MAXRAW) { cb('big'); return; }
       var t = code.charAt(0), bytes = unb64url(code.slice(1));
       if (t === 'j') done(bytes);
-      else if (t === 'z') { if (typeof DecompressionStream === 'undefined') { cb('old'); return; } stream(bytes, DecompressionStream).then(done, function () { cb('format'); }); }
+      else if (t === 'z') { if (typeof DecompressionStream === 'undefined') { cb('old'); return; } inflate(bytes, MAXRAW).then(done, function (e) { cb(e === 'big' ? 'big' : 'format'); }); }
       else cb('format');
     } catch (e) { cb('format'); }
   }
 
-  /* összefésülés: semmi ne vesszen el – objektumok uniója, tömbök uniója, számoknál a nagyobb */
+  /* összefésülés: semmi ne vesszen el – objektumok uniója, tömbök uniója, számoknál a nagyobb.
+   * Kivételek (egészben választunk, mert a részek összefésülése értelmetlen állapotot adna – pl. 12/10 válasz):
+   *   heti.futam  – a félbehagyott heti kör: amelyikben több kérdés volt már (seen);
+   *   heti.eredm  – egy hét egy szintjének eredménye: a beküldött, aztán a befejezett, aztán a jobb;
+   *   osztaly.tagsag – tagságonként (id) a helyi marad; a máshonnan jött tagság belépése nem utazik (újra kell lépni). */
+  function runLen(r) { return r && typeof r === 'object' ? Math.max(+r.seen || 0, Array.isArray(r.ans) ? r.ans.length : 0) : -1; }
+  function better(a, b) {
+    function rank(x) { return !x || typeof x !== 'object' ? [-1, 0, 0] : [x.sent ? 2 : x.done ? 1 : 0, +x.s || 0, 0]; }
+    var ra = rank(a), rb = rank(b);
+    return rb[0] > ra[0] || (rb[0] === ra[0] && rb[1] > ra[1]) ? b : a;
+  }
+  var SPECIAL = {
+    'heti.futam': function (a, b) { return runLen(b) > runLen(a) ? b : a; },
+    'heti.eredm': function (a, b) {
+      if (!a || typeof a !== 'object' || !b || typeof b !== 'object') return a || b;
+      var r = {}; Object.keys(a).forEach(function (k) { if (!badProp(k)) r[k] = a[k]; });
+      Object.keys(b).forEach(function (k) { if (!badProp(k)) r[k] = k in r ? better(r[k], b[k]) : b[k]; });
+      return r;
+    },
+    'osztaly.tagsag': function (a, b) {
+      a = Array.isArray(a) ? a : []; b = Array.isArray(b) ? b : [];
+      var have = {}; a.forEach(function (m) { if (m && m.id) have[m.id] = 1; });
+      return a.concat(b.filter(function (m) { return m && m.id && !have[m.id]; }).map(foreignMember));
+    }
+  };
+  /* máshonnan jött osztálytermi tagság: a munkamenet nem utazik → „lépj be újra a kóddal” (js/osztaly.js: ses) */
+  function foreignMember(m) { var o = {}; Object.keys(m).forEach(function (k) { if (!badProp(k)) o[k] = m[k]; }); o.u = o.u || 'masik-eszkoz'; o.ses = 1; return o; }
+  function mergeKey(k, a, b) { return Object.prototype.hasOwnProperty.call(SPECIAL, k) ? SPECIAL[k](a, b) : merge(a, b); }
   function merge(a, b) {
     if (Array.isArray(a) && Array.isArray(b)) {
       var seen = {}, out = [];
@@ -181,8 +238,8 @@
       return out;
     }
     if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
-      var r = {}; Object.keys(a).forEach(function (k) { r[k] = a[k]; });
-      Object.keys(b).forEach(function (k) { r[k] = k in r ? merge(r[k], b[k]) : b[k]; });
+      var r = {}; Object.keys(a).forEach(function (k) { if (!badProp(k)) r[k] = a[k]; });
+      Object.keys(b).forEach(function (k) { if (!badProp(k)) r[k] = Object.prototype.hasOwnProperty.call(r, k) ? merge(r[k], b[k]) : b[k]; });
       return r;
     }
     if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b);
@@ -191,12 +248,13 @@
   S.syncMerge = merge;
   function summarize(d) {
     var done = 0, ans = 0, notes = 0;
-    Object.keys(d.done || {}).forEach(function (k) { if (d.done[k]) done++; });
+    if (d.done && typeof d.done === 'object') Object.keys(d.done).forEach(function (k) { if (d.done[k]) done++; });
     if (d.quiz && typeof d.quiz === 'object') ans = Object.keys(d.quiz).length;
     if (d.notes && typeof d.notes === 'object') notes = Object.keys(d.notes).length;
     return { keys: Object.keys(d).length, done: done, ans: ans, notes: notes };
   }
   function baseUrl() { return /^https?:/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
+  var ONLINE_NOTE = S.t('🏫 Az online tagságok (osztálytermek, párbajszobák) belépése nem utazik: a listájuk átkerül, de a másik eszközön a kóddal újra be kell lépned. A még fel nem töltött osztálytermi eredmények az eredeti eszközről töltődnek fel.');
 
   /* ================= oldal ================= */
   function page(main, rest, params) {
@@ -212,7 +270,8 @@
       '<p class="muted sy-tip" id="sy-qrtip"></p>' +
       '<label class="sy-l">Link<input type="text" id="sy-link" readonly></label>' +
       '<div class="row"><button type="button" class="btn" id="sy-copy">' + S.t('📋 Link másolása') + '</button>' + (navigator.share ? '<button type="button" class="btn" id="sy-share">' + S.t('📨 Küldés magadnak…') + '</button>' : '') + '</div>' +
-      '<p class="muted sy-tip">' + S.t('A link a teljes haladásodat tartalmazza (leckék, teszteredmények, jegyzetek, saját kérdések). Csak magadnak küldd el, pl. e-mailben vagy üzenetben saját magadnak.') + '</p></div></section>' +
+      '<p class="muted sy-tip">' + S.t('A link a teljes haladásodat tartalmazza (leckék, teszteredmények, jegyzetek, saját kérdések). Csak magadnak küldd el, pl. e-mailben vagy üzenetben saját magadnak.') + '</p>' +
+      '<p class="muted sy-tip">' + ONLINE_NOTE + '</p></div></section>' +
       '<section class="card pad"><h2 style="margin-top:0">' + S.t('📥 Fogadás ezen az eszközön') + '</h2>' +
       '<ol class="sy-steps"><li>' + S.t('A másik eszközön nyisd meg ezt az oldalt, és nyomd meg a „Link és QR-kód készítése” gombot.') + '</li><li>' + S.t('Ezzel a telefonnal olvasd be a QR-kódot a kamerával – vagy nyisd meg a linket, ha elküldted magadnak.') + '</li><li>' + S.t('Válaszd az') + ' <b>' + S.t('Összefésülést') + '</b>' + S.t(': így egyik eszközön elért haladásod sem vész el.') + '</li></ol>' +
       '<label class="sy-l">' + S.t('…vagy illeszd be ide a linket / kódot') + '<textarea id="sy-paste" rows="3" placeholder="' + S.esc(S.t('https://…#/szinkron?d=z…')) + '"></textarea></label>' +
@@ -248,22 +307,55 @@
     function flash(t) { var b = main.querySelector('#sy-copy'), o = b.textContent; b.textContent = '✔ ' + t; setTimeout(function () { b.textContent = o; }, 1500); }
     function offer(box, code) {
       box.innerHTML = '<p class="muted">' + S.t('Kicsomagolás…') + '</p>';
+      box.onclick = null;
       unpack(code, function (err, j) {
-        if (err) { box.innerHTML = '<p class="sy-err">' + (err === 'old' ? 'Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.' : 'Ez nem érvényes MiTudi-link vagy -kód (lehet, hogy nem másolódott ki teljesen).') + '</p>'; return; }
-        var s = summarize(j.data);
-        box.innerHTML = '<p>' + S.t('Mentés ideje:') + ' <b>' + esc(new Date(j.date).toLocaleString(S.locale || 'hu-HU')) + '</b> · ' + s.done + ' kész lecke · ' + s.keys + ' adatcsoport.</p>' +
+        if (err) {
+          box.innerHTML = '<p class="sy-err">' + (err === 'old' ? S.t('Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.')
+            : err === 'big' ? S.t('Ez a kód kicsomagolva túl nagy (20 MB fölött), ezért nem töltjük be. Használd a fájlba mentést.')
+            : S.t('Ez nem érvényes MiTudi-link vagy -kód (lehet, hogy nem másolódott ki teljesen).')) + '</p>';
+          return;
+        }
+        var s = summarize(j.data), dt = new Date(j.date), when = isFinite(dt.getTime()) ? dt.toLocaleString(S.locale || 'hu-HU') : S.t('ismeretlen');
+        var online = ('osztaly.tagsag' in j.data) || ('szoba.lista' in j.data);
+        box.innerHTML = '<p>' + S.t('Mentés ideje:') + ' <b>' + esc(when) + '</b> · ' + S.t('{d} kész lecke · {k} adatcsoport.', { d: s.done, k: s.keys }) + '</p>' +
           '<div class="row"><button type="button" class="btn primary" data-m="merge">' + S.t('🔀 Összefésülés (ajánlott)') + '</button><button type="button" class="btn" data-m="over">' + S.t('♻️ Felülírás') + '</button></div>' +
-          '<p class="muted sy-tip">' + S.t('Összefésülés: mindkét eszköz haladása megmarad. Felülírás: ezen az eszközön minden a kapott állapotra cserélődik.') + '</p>';
-        box.addEventListener('click', function (e) {
-          var m = e.target.getAttribute && e.target.getAttribute('data-m'); if (!m) return;
-          if (m === 'over' && !confirm('Biztosan felülírod az ezen az eszközön lévő haladást?')) return;
-          var cur = collect();
-          if (m === 'over') { Object.keys(cur).forEach(function (k) { try { localStorage.removeItem(PREFIX + k); } catch (x) { /* */ } }); }
-          Object.keys(j.data).forEach(function (k) { S.store.set(k, m === 'merge' && k in cur ? merge(cur[k], j.data[k]) : j.data[k]); });
-          S.store.set('szinkron.last', new Date().toISOString());
-          box.innerHTML = '<p class="sy-ok">✔ Kész! A haladásod betöltve (' + (m === 'merge' ? 'összefésülve' : 'felülírva') + ').</p><div class="row"><a class="btn primary" href="#/haladas">' + S.t('Haladásom megnézése →') + '</a></div>';
+          '<p class="muted sy-tip">' + S.t('Összefésülés: mindkét eszköz haladása megmarad. Felülírás: ezen az eszközön minden a kapott állapotra cserélődik.') + '</p>' +
+          (online ? '<p class="muted sy-tip">' + ONLINE_NOTE + '</p>' : '');
+        var busy = false;
+        box.onclick = function (e) {
+          var m = e.target && e.target.getAttribute && e.target.getAttribute('data-m'); if (!m || busy) return;
+          if (m === 'over' && !confirm(S.t('Biztosan felülírod az ezen az eszközön lévő haladást?'))) return;
+          busy = true;
+          var cur = collect(), backup = {}, plan = {}, i, k;
+          /* 1) másolat a mostani állapotról (hiba esetén ebből állítjuk vissza) */
+          try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && k.indexOf(PREFIX) === 0) backup[k] = localStorage.getItem(k); } }
+          catch (x) { busy = false; box.innerHTML = '<p class="sy-err">' + S.t('Ezen az eszközön nem érhető el a tárhely – a betöltés nem lehetséges.') + '</p>'; return; }
+          /* 2) az új állapot kiszámítása (még semmit sem írunk) */
+          Object.keys(j.data).forEach(function (key) {
+            plan[key] = m === 'merge' && Object.prototype.hasOwnProperty.call(cur, key) ? mergeKey(key, cur[key], j.data[key]) : key === 'osztaly.tagsag' ? SPECIAL[key]([], j.data[key]) : j.data[key];
+          });
+          /* 3) írás; kvótahiba (vagy bármi más) esetén visszaállítás */
+          try {
+            if (m === 'over') Object.keys(cur).forEach(function (key) { localStorage.removeItem(PREFIX + key); });
+            Object.keys(plan).forEach(function (key) { localStorage.setItem(PREFIX + key, JSON.stringify(plan[key])); });
+            localStorage.setItem(PREFIX + 'szinkron.last', JSON.stringify(new Date().toISOString()));
+          } catch (x) {
+            var restored = true;
+            try {
+              Object.keys(plan).forEach(function (key) { if (!((PREFIX + key) in backup)) localStorage.removeItem(PREFIX + key); });
+              Object.keys(backup).forEach(function (key) { localStorage.setItem(key, backup[key]); });
+            } catch (y) { restored = false; }
+            busy = false;
+            box.innerHTML = '<p class="sy-err">⚠️ ' + (restored ? S.t('Nem sikerült betölteni: ezen az eszközön nincs elég tárhely. Semmi nem változott – a korábbi haladásod megmaradt.')
+              : S.t('Nem sikerült betölteni, és a korábbi állapotot sem tudtuk teljesen visszaállítani (elfogyott a tárhely). Szabadíts fel helyet, és próbáld újra.')) + '</p>';
+            return;
+          }
+          box.onclick = null;
+          box.innerHTML = '<p class="sy-ok">' + (m === 'merge' ? S.t('✔ Kész! A haladásod betöltve (összefésülve).') : S.t('✔ Kész! A haladásod betöltve (felülírva).')) + '</p>' +
+            (online ? '<p class="muted sy-tip">' + ONLINE_NOTE + '</p>' : '') +
+            '<div class="row"><a class="btn primary" href="#/haladas">' + S.t('Haladásom megnézése →') + '</a></div>';
           if (S.applySettings) try { S.applySettings(); } catch (x) { /* */ }
-        });
+        };
       });
     }
     if (params.d) offer(main.querySelector('#sy-in-b'), params.d);

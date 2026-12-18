@@ -310,6 +310,6 @@
   }
 
   S.duhongo = { TYPES: TYPES, ORDER: ORDER, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
-  /* a „part” fajta kirajzolása / kezelése: S.duhongo.part = S.rajzkereso (body, mount, ready, ans, fb, HINT, RULE) */
+  /* a „part” fajta kirajzolása / kezelése: S.duhongo.part = S.rajzkereso (body, mount, ready, ans, fb, HINT) */
   Object.defineProperty(S.duhongo, 'part', { enumerable: true, get: function () { return S.rajzkereso; } });
 })();

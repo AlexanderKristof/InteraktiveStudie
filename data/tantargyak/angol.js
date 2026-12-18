@@ -5,7 +5,7 @@ STUDIE.addSubject({
   title: 'Angol nyelv (alapok)',
   icon: '🇬🇧',
   color: '#e5484d',
-  description: 'Köszönés és bemutatkozás, számok és idő, a „to be”, jelen és múlt idők, névelők, többes szám, kérdések, tagadás és hasznos szókincs.',
+  description: 'Köszönés, bemutatkozás, számok és idő, a „to be”, jelen és múlt idők, névelők, többes szám, kérdések, tagadás és hasznos szókincs.',
   intro: 'Az angol a világ egyik legtöbbet használt nyelve: játékokban, videókban, dalokban és az interneten mindenhol találkozol vele. Ebben a tárgyban lépésről lépésre megtanulod az **alapokat**: hogyan köszönj és mutatkozz be, hogyan használd a **„to be”** igét, mikor kell **Present Simple** és mikor **Present Continuous**, hogyan beszélj a **múltról**, és hogyan tegyél fel **kérdéseket**. A példamondatokban az angol szöveg **félkövér**, utána jön a magyar fordítás. Minden leckében van párosító játék is: gyakorolj, amíg hibátlan nem lesz!',
   lessons: [
     /* ------------------------------------------------------------------ */

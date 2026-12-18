@@ -155,6 +155,8 @@
     var n = 0;
     src.forEach(function (x, i) {
       var q = dst[i]; if (!x || !q) return;
+      /* a magyar eredeti megmarad (_hu): a nyelvtől független kérdés-azonosítóhoz (pl. heti kihívás: mindenkinek ugyanaz a sor) */
+      if (!q._hu) q._hu = { q: q.q, options: (q.options || []).slice(), explain: q.explain };
       if (x.q) q.q = x.q;
       if (x.options && x.options.length === q.options.length) q.options = x.options.slice();
       if (x.explain) q.explain = x.explain;

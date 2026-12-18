@@ -5397,3 +5397,53 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .ks-sr-tags .badge { font-size: .72rem; }
 }
 @media (max-width: 360px) { .ks-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ==== Félrekattintás-védelem, pontozás, hibalista (kv-, pb-) – js/parbaj.js, js/szobak.js, js/hetikihivas.js ==== */
+.pb-opt, .hk-opt, .szb-opt, .quiz .opt, .kv-popt { position: relative; min-height: 48px; }
+.pb-opts, .hk-opts, .szb-opts, .quiz .opts, .kv-popts { gap: 8px; }
+.kv-sel { border-color: var(--accent) !important; background: var(--accent-soft) !important; box-shadow: 0 0 0 2px var(--accent) inset; padding-bottom: 14px; }
+.kv-tag { position: absolute; top: -9px; right: 10px; padding: 0 7px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); font-size: .72rem; font-weight: 700; line-height: 18px; pointer-events: none; }
+.kv-bar { position: absolute; left: 8px; right: 8px; bottom: 5px; height: 4px; border-radius: 99px; background: var(--accent); transform-origin: left center; animation: kv-shrink 2s linear forwards; pointer-events: none; }
+@keyframes kv-shrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .kv-bar { animation-duration: 2s; animation-timing-function: steps(4, end); } }
+/* a helyük ne ugráljon: a kérdésszövegnek legalább 3 sornyi helye van */
+.pb-q, .pb-chq, .hk-q, .szb-q { min-height: 3.9em; }
+.quiz .q { min-height: 2.8em; }
+/* párbaj: időzítő, pontjelzés */
+.pb-timer { width: 100%; min-width: 120px; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.pb-timer i { display: block; height: 100%; width: 100%; background: var(--accent); transition: width .2s linear; }
+.pb-timer.low i { background: var(--bad); }
+.pb-ch .pb-timer { margin: 10px 0 2px; }
+.pb-name { align-items: center; gap: 8px; } .pb-name > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pb-gain { font-size: .85rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--fg); white-space: nowrap; }
+.pb-gain.ok { background: var(--ok-soft); } .pb-gain.bad { background: var(--bad-soft); }
+.pb-sent .pb-opts { opacity: .55; }
+.pb-opt.dim { opacity: .55; }
+.pb-opt.bad { background: var(--bad-soft); color: var(--fg); }
+.pb-chfb { min-height: 1.5em; margin: 8px 0 0; }
+.pb-end .pb-hib, .hk-hib, .szb-hib { text-align: left; margin-top: 16px; }
+/* hibalista + gyakorló kör */
+.kv-hib h2, .kv-prac h2 { font-size: 1.15rem; margin: 0 0 8px; }
+.kv-hlist { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; }
+.kv-hlist li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+.kv-hq { margin: 0 0 4px; font-weight: 600; }
+.kv-hl { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .93rem; }
+.kv-your { color: var(--fg); } .kv-right b { color: var(--fg); }
+.kv-hx { margin: 4px 0 0; font-size: .9rem; color: var(--fg); opacity: .85; }
+.kv-hbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.kv-hbtns small { flex: 1 1 220px; }
+.kv-hib-ok { margin: 12px 0 0; font-weight: 600; }
+.kv-prac { padding: 12px; border: 2px dashed var(--line); border-radius: 14px; }
+.kv-ptop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kv-pq { font-size: 1.08rem; font-weight: 600; margin: 10px 0; min-height: 2.6em; overflow-wrap: anywhere; }
+.kv-popts { display: grid; }
+.kv-popt { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.kv-popt:hover:not(:disabled) { border-color: var(--accent); }
+.kv-popt:disabled { cursor: default; }
+.kv-popt.ok { border-color: var(--ok); background: var(--ok-soft); } .kv-popt.bad { border-color: var(--bad); background: var(--bad-soft); }
+.kv-pres { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; } .kv-pres.ok { background: var(--ok-soft); } .kv-pres.bad { background: var(--bad-soft); }
+@media (max-width: 899px) { .pb-arena .pb-opts { gap: 8px; grid-template-columns: 1fr 1fr; } .pb-opt { min-height: 48px; } .pb-arena .pb-q { min-height: 2.6em; } .pb-mid .pb-timer { flex: 1 1 100%; } }
+@media (max-width: 640px) { .kv-hlist { padding-left: 1.1em; } .kv-prac { padding: 10px; } .pb-chq, .hk-q, .szb-q { min-height: 3.4em; } }
+/* ==== párbajszoba – jelenlét, gazda-hiány (javítás) ==== */
+.szb-idle { margin: 6px 0 0; font-size: .92em; }
+.szb-hostaway { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--warn); font-size: .92em; overflow-wrap: anywhere; }

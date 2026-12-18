@@ -22,5 +22,7 @@ STUDIE.addLang('en', {
 "fáradt": "tired",
 "levegő": "air",
 "keres": "looking for",
-"év": "year"
+"év": "year",
+"ma": "today",
+"tegnap": "yesterday"
 });

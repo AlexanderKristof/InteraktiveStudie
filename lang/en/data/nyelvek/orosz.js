@@ -14,5 +14,7 @@ STUDIE.addLang('en', {
 "mínusz": "minus",
 "póló": "T-shirts",
 "te": "you",
-"új": "new"
+"új": "new",
+"ma": "today",
+"tegnap": "yesterday"
 });

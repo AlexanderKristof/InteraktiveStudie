@@ -11,5 +11,7 @@ STUDIE.addLang('en', {
 "Hány óra van?": "What time is it?",
 "radír": "eraser",
 "füzet": "exercise book",
-"új": "new"
+"új": "new",
+"ma": "today",
+"tegnap": "yesterday"
 });

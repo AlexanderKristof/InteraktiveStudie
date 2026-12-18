@@ -16,5 +16,7 @@ STUDIE.addLang('en', {
 "fáradt": "tired",
 "szomorú": "sad",
 "dühös": "angry",
-"alatt": "in"
+"alatt": "in",
+"ma": "today",
+"tegnap": "yesterday"
 });

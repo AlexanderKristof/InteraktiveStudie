@@ -12,5 +12,7 @@ STUDIE.addLang('en', {
 "füzet": "exercise book",
 "szívesen": "like doing",
 "te": "you",
-"év": "year"
+"év": "year",
+"ma": "today",
+"tegnap": "yesterday"
 });

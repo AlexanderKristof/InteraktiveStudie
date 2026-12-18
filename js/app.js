@@ -70,8 +70,10 @@
           return '<button type="button" class="opt" data-k="' + k + '">' + S.inline(o.t) + '</button>';
         }).join('') + '</div><div class="after"></div>';
       if (moved) { var qe = box.querySelector('.q'); if (qe) qe.focus(); }
+      var shownAt = Date.now(); /* dupla koppintás a „Következő” gombon: az új kérdés első 300 ms-a nem számít */
       box.querySelectorAll('.opt').forEach(function (b) {
         b.addEventListener('click', function () {
+          if (Date.now() - shownAt < 300 || b.disabled) return;
           var picked = opts[+b.dataset.k];
           if (picked.ok) score++;
           if (S.srsRecord) S.srsRecord(q, picked.ok, { label: document.title.replace(/ – MiTudi$/, '') || 'Kvíz', href: location.hash });

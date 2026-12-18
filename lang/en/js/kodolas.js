@@ -415,5 +415,6 @@ STUDIE.addLang('en', {
 "Kincsek:": "Treasures:",
 "Szuper! Mind a(z)": "Super! All",
 "🧪 Tesztek:": "🧪 Tests:",
-"Még": "Still"
+"Még": "Still",
+"ismeretlen": "unknown"
 });

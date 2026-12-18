@@ -7,5 +7,6 @@ STUDIE.addLang('en', {
 "százalék": "percent",
 "Százalékszámítás": "Percentages",
 "ellenőrzés": "checking",
-"24 óra": "24 hours"
+"24 óra": "24 hours",
+"ismeretlen": "unknown"
 });

@@ -15,5 +15,7 @@ STUDIE.addLang('en', {
 "füzet": "exercise book",
 "hónap": "months",
 "te": "you",
-"év": "year"
+"év": "year",
+"ma": "today",
+"tegnap": "yesterday"
 });

@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "radír": "eraser",
 "füzet": "exercise book",
 "idő": "time",
-"gyakoriság": "frequency"
+"gyakoriság": "frequency",
+"tegnap": "yesterday"
 });

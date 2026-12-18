@@ -10,5 +10,7 @@ STUDIE.addLang('en', {
 "gyümölcslé": "fruit juice",
 "füzet": "exercise book",
 "idő": "time",
-"fénykép": "photo"
+"fénykép": "photo",
+"ma": "today",
+"tegnap": "yesterday"
 });

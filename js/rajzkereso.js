@@ -23,7 +23,7 @@
  * Válasz (players.answers k): a választott kártya indexe (0–5). Értékelés: { c: 0|1, ok, h: kártyaindex, uv: { k } }.
  *
  * S.rajzkereso = { make(used, cfg), body(x, chosen, locked, rev), mount(root, x, chosen, rev, opts), ready(x, sel),
- *   encode(x, sel), decode(x, k), grade(x, k), ans(x, g), fb(x, my, plus, late), measure(m), level(cfg), HINT, RULE } */
+ *   encode(x, sel), decode(x, k), grade(x, k), ans(x, g), fb(x, my, plus, late), measure(m), level(cfg), HINT } */
 (function () {
   'use strict';
   var S = window.STUDIE;
@@ -427,8 +427,7 @@
     return '<p class="szb-fb bad">' + (late || '') + ' ' + S.t('A helyes: {x}.', { x: right }) + '</p>';
   }
   var HINT = S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.');
-  var RULE = S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>500 + 250</b>, rossz: 0');
 
   S.rajzkereso = { make: make, body: body, mount: mount, ready: ready, encode: encode, decode: decode, grade: grade, ans: ans, fb: fb,
-    measure: measure, level: level, sim: sim, nearDup: nearDup, core: core, cardSvg: cardSvg, HINT: HINT, RULE: RULE, N: N_BY_LV, LIM: LIM };
+    measure: measure, level: level, sim: sim, nearDup: nearDup, core: core, cardSvg: cardSvg, HINT: HINT, N: N_BY_LV, LIM: LIM };
 })();

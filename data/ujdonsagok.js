@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-18-online-javitasok', date: '2026-12-18', title: '🛡️ Biztonságosabb és igazságosabb online játék: 2 mp-es válaszmódosítás, hibalista, javított párbajszoba és osztályterem',
+    plus: [['2 mp', 'a válasz módosítható – ugyanarra koppintva azonnal elküldöd'], ['800 + 200', 'pont: a helyesség számít, a gyorsaság legfeljebb +25%'], ['+1', '„Ezeket rontottad el” lista „Hibásak újra” gombbal'], ['30+', 'online hiba javítva']],
+    items: [
+      ['✋ Félrekattintás ellen: a kijelölt válasz 2 másodpercig átkoppintható; új kérdés után az első pillanat koppintása nem számít', '#/parbaj'],
+      ['❌ Játék végén: ezeket rontottad el, a helyes válasszal és magyarázattal – a hibások a Mai ismétlésbe is bekerülnek', '#/ismetles'],
+      ['⚔️ Egy eszközös párbaj: mindkét játékos válaszol minden kérdésre, kérdésenként 30 mp', '#/parbaj'],
+      ['🌐 Párbajszoba: nem vész el a válasz rossz hálózatnál, nem kell várni a kilépett játékosra, a visszatérő játékos nem rontja el a meccset, holtverseny jól kezelve', '#/szoba'],
+      ['🏆 Heti kihívás: magyar és angol felületen is ugyanaz a 10 kérdés, a hétfordulón befejezett kör is felkerül', '#/heti'],
+      ['🏫 Osztályterem: nem vesznek el az eredmények, ha újra be kell lépni; gyorsabb betöltés', '#/osztaly'],
+      ['🔄 Átvitel: biztonságosabb felülírás és összefésülés', '#/szinkron']
+    ] });
+
   N({ id: '2026-12-18-kezdolap-bizalom', date: '2026-12-18', title: '🧭 Könnyebb első lépés: „Hányadikos vagy?” választó, szintcímkék, megosztás; 🔒 adatvédelmi oldal; ✕ működő kilépés a párbajban',
     plus: [['+6', 'szint a kezdőlapi választóban'], ['+1', 'nagy „Kezdd itt” gomb'], ['+3', 'új oldal: Adatvédelem, Feltételek, Kapcsolat'], ['365', 'lecke megosztható előnézettel'], ['10', 'lecke nehézségi szintje javítva'], ['+35', 'helyesírási javítás (Ohm-törvény)']],
     items: [

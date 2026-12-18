@@ -17,5 +17,7 @@ STUDIE.addLang('en', {
 "hónap": "months",
 "lány": "girl",
 "te": "you",
-"év": "year"
+"év": "year",
+"ma": "today",
+"tegnap": "yesterday"
 });

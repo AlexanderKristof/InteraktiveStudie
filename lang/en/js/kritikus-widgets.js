@@ -449,5 +449,6 @@ STUDIE.addLang('en', {
 "Csak ma!": "Today only!",
 "0 Ft-os okostelefon!": "A 0 HUF smartphone!",
 "„Ingyenes” csali": "“Free” bait",
-"a {n} lehetségesből": "out of a possible {n}"
+"a {n} lehetségesből": "out of a possible {n}",
+"tegnap": "yesterday"
 });

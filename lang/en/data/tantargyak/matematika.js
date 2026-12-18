@@ -7,5 +7,6 @@ STUDIE.addLang('en', {
 "ÁFA": "VAT",
 "Igen": "Yes",
 "Nem": "No",
-"Nincs": "No"
+"Nincs": "No",
+"ismeretlen": "unknown"
 });

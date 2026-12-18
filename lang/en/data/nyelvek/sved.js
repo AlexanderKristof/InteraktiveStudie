@@ -20,5 +20,7 @@ STUDIE.addLang('en', {
 "lány": "girl",
 "te": "you",
 "új": "new",
-"év": "year"
+"év": "year",
+"ma": "today",
+"tegnap": "yesterday"
 });

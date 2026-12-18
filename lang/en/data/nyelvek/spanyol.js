@@ -9,5 +9,7 @@ STUDIE.addLang('en', {
 "rózsaszín": "pink",
 "Hány óra van?": "What time is it?",
 "szívesen": "like doing",
-"új": "new"
+"új": "new",
+"ma": "today",
+"tegnap": "yesterday"
 });

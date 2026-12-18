@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "üres hely": "empty space",
 "Párizs": "Paris",
 "🧮 Számolás játszva": "🧮 Playful maths",
-"hüvelykujj": "thumb"
+"hüvelykujj": "thumb",
+"ma": "today"
 });
