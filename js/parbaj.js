@@ -20,7 +20,12 @@
   }
   function pick(gid, n, seed, stable) { var r = rng(seed); return shuf(pool(gid, stable), r).slice(0, n).map(function (it) { return { it: it, opts: shuf(it.q.options.map(function (t, k) { return { t: t, ok: k === it.q.answer }; }), r) }; }); }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, ''); }
-  function dec(s) { try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; } }
+  function dec(s) {
+    var c; try { c = JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; }
+    if (!c || typeof c !== 'object') return null;
+    /* a link bárhonnan jöhet: csak ellenőrzött, korlátozott értékek mennek tovább */
+    return { n: Math.max(1, Math.min(30, parseInt(c.n, 10) || 10)), s: c.s >>> 0, g: typeof c.g === 'string' ? c.g.slice(0, 200) : '', f: String(c.f == null ? '' : c.f).slice(0, 30) };
+  }
   /* Futó játék időzítői: minden késleltetés a later()-en át megy, így a stopAll() (Kilépés, újrarajzolás,
    * más oldalra navigálás) egyszerre leállítja őket, és a már elindult visszahívások sem futnak le (gen). */
   var timers = [], gen = 0;
