@@ -371,7 +371,7 @@ STUDIE.addLang('en', {
 "Olvadás és forrás": "Melting and boiling",
 "Melegítési görbe: miért áll meg a hőmérséklet 0 és 100 °C-on?": "Heating curve: why does the temperature stop at 0 and 100 °C?",
 "Építs saját áramkört elemekből, izzókból és kapcsolókból!": "Build your own circuit from batteries, bulbs and switches!",
-"Ohm törvénye": "Ohm’s law",
+"Ohm-törvény": "Ohm’s law",
 "Feszültség, ellenállás, áram – és egy izzó, ami fényesedik.": "Voltage, resistance, current – and a bulb that gets brighter.",
 "Hogyan oszlik meg a feszültség és az áram?": "How are the voltage and the current shared?",
 "Titrálás": "Titration",

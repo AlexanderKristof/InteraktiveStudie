@@ -159,7 +159,7 @@ STUDIE.addSubject({
     {
       id: 'szerves-elektrokemia',
       title: 'Szerves kémia és elektrokémia alapjai',
-      level: 3, minutes: 17,
+      level: 2, minutes: 17,
       summary: 'Szénhidrogének, alkoholok, szénhidrátok és fehérjék röviden, majd a galvánelem: hogyan lesz kémiai reakcióból áram.',
       tags: ['szerves kémia', 'szénhidrogén', 'alkán', 'alkén', 'metán', 'etanol', 'alkohol', 'karbonsav', 'szénhidrát', 'glükóz', 'fehérje', 'aminosav', 'elektrokémia', 'galvánelem', 'Daniell-elem', 'anód', 'katód', 'akkumulátor'],
       models: ['akkucella'],

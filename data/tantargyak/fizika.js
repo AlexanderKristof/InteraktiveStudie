@@ -66,7 +66,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora erő kell egy 2 kg-os test 3 m/s²-es gyorsításához?', options: ['6 N', '1,5 N', '5 N', '0,67 N'], answer: 0, explain: 'F = m · a = 2 · 3 = 6 N.' },
         { q: 'Mi változik meg, ha egy test a Földről a Holdra kerül?', options: ['A súlya', 'A tömege', 'Mindkettő', 'Egyik sem'], answer: 0, explain: 'A tömeg állandó, a súly G = m · g, és a Holdon kisebb a g.' },
-        { q: 'Melyik törvény magyarázza, miért dőlsz előre, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye', 'Ohm törvénye', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
+        { q: 'Melyik törvény magyarázza, miért dőlsz előre, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye', 'Az Ohm-törvény', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
         { q: 'Vízszintes talajon milyen szögben dobva repül a legmesszebbre a test (légellenállás nélkül)?', options: ['45°', '30°', '60°', '90°'], answer: 0, explain: 'A távolság v²·sin(2α)/g, ami 2α = 90°, azaz α = 45° esetén a legnagyobb.' }
       ]
     },
@@ -102,8 +102,8 @@ STUDIE.addSubject({
     {
       id: 'elektromossag',
       title: 'Az elektromosság alapjai',
-      level: 2, minutes: 15,
-      summary: 'Töltés, áram, feszültség, ellenállás, Ohm törvénye és a kapcsolások, kísérletekkel.',
+      level: 1, minutes: 15,
+      summary: 'Töltés, áram, feszültség, ellenállás, az Ohm-törvény és a kapcsolások, kísérletekkel.',
       tags: ['elektromosság', 'töltés', 'elektron', 'áram', 'feszültség', 'ellenállás', 'Ohm-törvény', 'soros', 'párhuzamos', 'eredő ellenállás', 'vezető', 'szigetelő'],
       models: ['atom', 'elosztoszekreny'],
       sections: [
@@ -113,7 +113,7 @@ STUDIE.addSubject({
           tip: 'Az áram „hivatalos” (technikai) iránya a pluszból a mínusz felé mutat, holott a fémekben az elektronok éppen fordítva, a mínuszból a plusz felé mozognak. Ez történelmi megállapodás.'
         },
         {
-          title: 'Ohm törvénye',
+          title: 'Ohm-törvény',
           text: 'Egy vezetőn átfolyó áram egyenesen arányos a feszültséggel, és fordítottan az ellenállással:\n\n`I = U / R`, vagyis `U = R · I`.\n\nAz **ellenállás** (R, ohm, Ω) azt mutatja, mennyire akadályozza a vezető az áramot. Hosszabb és vékonyabb vezetéknek nagyobb az ellenállása. Próbáld ki: duplázd meg a feszültséget, és figyeld az áramot!',
           widget: { type: 'ohm' }
         },
@@ -124,7 +124,7 @@ STUDIE.addSubject({
         },
         {
           title: 'Gyakorlás',
-          text: 'Számolj Ohm törvényével, amíg rá nem jön a kezed! Utána, a lecke végén, gyakorold a törtek összeadását is: az `1/R1 + 1/R2` kiszámolásához közös nevező kell.',
+          text: 'Számolj az Ohm-törvénnyel, amíg rá nem jön a kezed! Utána, a lecke végén, gyakorold a törtek összeadását is: az `1/R1 + 1/R2` kiszámolásához közös nevező kell.',
           widget: { type: 'gyakorlas', options: { kind: 'ohm', title: 'Ohm-törvény gyakorló' } }
         }
       ],

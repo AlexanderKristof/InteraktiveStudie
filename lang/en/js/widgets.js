@@ -3,7 +3,7 @@ STUDIE.addLang('en', {
 " szó": " words",
 "▶ Indítás": "▶ Start",
 "⏸ Szünet": "⏸ Pause",
-"Ohm törvénye – próbáld ki!": "Ohm’s law – try it!",
+"Ohm-törvény – próbáld ki!": "Ohm’s law – try it!",
 "Állítsd a feszültséget és az ellenállást, és figyeld, hogyan változik az áram és a teljesítmény. Az izzó fényereje a teljesítménnyel nő.": "Set the voltage and the resistance and watch how the current and the power change. The bulb gets brighter as the power increases.",
 "Feszültség (U)": "Voltage (U)",
 "Ellenállás (R)": "Resistance (R)",

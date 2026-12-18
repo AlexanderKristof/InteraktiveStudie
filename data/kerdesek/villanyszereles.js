@@ -20,7 +20,7 @@ STUDIE.addQuestions('villanyszereles', {
     { q: 'Mit kell tenned a kétpólusú feszültségvizsgálóval a mérés **előtt és után**?', options: ['Ismert feszültségforráson kipróbálni, hogy működik-e', 'Kikapcsolni, hogy kíméld az elemét', 'Lefújni szigetelő spray-vel', 'Rövidre zárni a két mérőcsúcsát'], answer: 0,
       explain: 'Ha a műszer hibás, a „nincs feszültség” kijelzés hamis biztonságérzetet adna. Ezért előtte és utána is ellenőrizni kell egy biztosan feszültség alatt lévő ponton.' },
     { q: 'Miért veszélyesebb vizes kézzel hozzáérni egy feszültség alatti részhez?', options: ['Mert a víz növeli a hálózati feszültséget', 'Mert a nedves bőr ellenállása kisebb, így nagyobb áram folyik', 'Mert a víz megállítja az áramot, és felgyűlik a töltés', 'Mert a víz felmelegszik és megéget'], answer: 1,
-      explain: 'Ohm törvénye szerint ugyanakkora feszültségnél kisebb ellenálláson nagyobb áram folyik. A feszültség a víztől nem változik.' },
+      explain: 'Az Ohm-törvény szerint ugyanakkora feszültségnél kisebb ellenálláson nagyobb áram folyik. A feszültség a víztől nem változik.' },
     { q: 'Mire szolgál a visszakapcsolás elleni biztosítás?', options: ['Hogy a kismegszakító ne oldjon ki munka közben', 'Hogy a vezetékben ne maradjon töltés', 'Hogy más ne kapcsolhassa vissza az áramkört, amíg dolgozol', 'Hogy a mérőműszer ne merüljön le'], answer: 2,
       explain: 'Lakattal, zárható kapcsolóval vagy figyelmeztető táblával akadályozzák meg, hogy valaki tudtán kívül visszakapcsolja a kört, miközben te a vezetékeken dolgozol.' }
   ],

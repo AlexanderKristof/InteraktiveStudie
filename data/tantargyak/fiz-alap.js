@@ -184,14 +184,14 @@ STUDIE.addSubject({
     {
       id: 'elektromossag-feny',
       title: 'Az elektromosság, a mágnesség és a fény alapjai',
-      level: 2, minutes: 18,
+      level: 1, minutes: 18,
       summary: 'Az egyszerű áramkör részei, vezetők és szigetelők, a mágnes, valamint a fény visszaverődése, törése és a színek.',
       tags: ['áramkör', 'áramforrás', 'fogyasztó', 'kapcsoló', 'vezető', 'szigetelő', 'feszültség', 'áramerősség', 'ellenállás', 'Ohm-törvény', 'soros kapcsolás', 'párhuzamos kapcsolás', 'mágnes', 'iránytű', 'elektromágnes', 'fény', 'fényvisszaverődés', 'tükör', 'fénytörés', 'lencse', 'prizma', 'színek', 'szivárvány'],
       models: ['akkucella', 'elosztoszekreny'],
       sections: [
         {
           title: 'Az egyszerű áramkör',
-          text: 'Egy zseblámpa csak akkor világít, ha az áram **körbe tud folyni**. Az **áramkör** részei:\n\n- **áramforrás**: elem, akkumulátor, napelem – ez „hajtja” az áramot (lásd az [[akkucella|akkucella felfedezőjét]]);\n- **fogyasztó**: izzó, motor, csengő – ez alakítja át az elektromos energiát fénnyé, mozgássá, hővé;\n- **vezetékek**: összekötik a részeket;\n- **kapcsoló**: nyitja és zárja az áramkört.\n\nHa az áramkör **zárt**, folyik az áram; ha bárhol **megszakad** (nyitott kapcsoló, kiégett izzó), az áram megszűnik.\n\nA három alapmennyiség:\n\n- **Feszültség (U)**, egysége a **volt (V)**: az áramforrás „hajtóereje”. Ceruzaelem 1,5 V, laposelem 4,5 V, a konnektor 230 V.\n- **Áramerősség (I)**, egysége az **amper (A)**: mennyi töltés folyik át másodpercenként.\n- **Ellenállás (R)**, egysége az **ohm (Ω)**: mennyire akadályozza a fogyasztó az áramot.\n\n**Ohm törvénye**: `I = U / R`. Például egy 6 V-os elemre kapcsolt 12 Ω-os izzón `6 / 12 = 0,5 A` áram folyik. Próbáld ki!',
+          text: 'Egy zseblámpa csak akkor világít, ha az áram **körbe tud folyni**. Az **áramkör** részei:\n\n- **áramforrás**: elem, akkumulátor, napelem – ez „hajtja” az áramot (lásd az [[akkucella|akkucella felfedezőjét]]);\n- **fogyasztó**: izzó, motor, csengő – ez alakítja át az elektromos energiát fénnyé, mozgássá, hővé;\n- **vezetékek**: összekötik a részeket;\n- **kapcsoló**: nyitja és zárja az áramkört.\n\nHa az áramkör **zárt**, folyik az áram; ha bárhol **megszakad** (nyitott kapcsoló, kiégett izzó), az áram megszűnik.\n\nA három alapmennyiség:\n\n- **Feszültség (U)**, egysége a **volt (V)**: az áramforrás „hajtóereje”. Ceruzaelem 1,5 V, laposelem 4,5 V, a konnektor 230 V.\n- **Áramerősség (I)**, egysége az **amper (A)**: mennyi töltés folyik át másodpercenként.\n- **Ellenállás (R)**, egysége az **ohm (Ω)**: mennyire akadályozza a fogyasztó az áramot.\n\n**Ohm-törvény**: `I = U / R`. Például egy 6 V-os elemre kapcsolt 12 Ω-os izzón `6 / 12 = 0,5 A` áram folyik. Próbáld ki!',
           warn: 'A konnektor 230 V-os feszültsége **életveszélyes**! Kísérletezni csak elemmel (1,5–9 V) szabad. Sérült vezetékhez, nyitott elosztódobozhoz soha ne nyúlj, és ne nyúlj elektromos készülékhez vizes kézzel.',
           widget: { type: 'ohm', options: { maxU: 12, u: 4.5 } }
         },
@@ -211,7 +211,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mekkora áram folyik egy 4,5 V-os laposelemre kapcsolt 9 Ω-os izzón?', options: ['40,5 A', '13,5 A', '2 A', '0,5 A'], answer: 3, explain: 'Ohm törvénye: I = U / R = 4,5 V / 9 Ω = 0,5 A.' },
+        { q: 'Mekkora áram folyik egy 4,5 V-os laposelemre kapcsolt 9 Ω-os izzón?', options: ['40,5 A', '13,5 A', '2 A', '0,5 A'], answer: 3, explain: 'Ohm-törvény: I = U / R = 4,5 V / 9 Ω = 0,5 A.' },
         { q: 'Melyik anyag szigetelő?', options: ['Réz', 'Porcelán', 'Grafit', 'Sós víz'], answer: 1, explain: 'A porcelán nem vezeti az áramot, ezért készültek belőle régen a villanyoszlopok szigetelői. A réz, a grafit és a sós víz vezető.' },
         { q: 'Mi történik, ha két mágnes északi pólusát közelíted egymáshoz?', options: ['Taszítják egymást', 'Vonzzák egymást', 'Semmi', 'Elveszítik a mágnességüket'], answer: 0, explain: 'Azonos pólusok taszítják, különbözők vonzzák egymást.' },
         { q: 'A tükörre 35°-os beesési szögben érkezik egy fénysugár. Mekkora a visszaverődési szög?', options: ['55°', '70°', '35°', '145°'], answer: 2, explain: 'A visszaverődés törvénye szerint a beesési szög egyenlő a visszaverődési szöggel: 35°.' }

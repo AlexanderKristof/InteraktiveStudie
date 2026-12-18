@@ -153,7 +153,7 @@ STUDIE.addSubject({
     {
       id: 'befektetes',
       title: 'Megtakarítás és befektetés alapjai',
-      level: 3, minutes: 14,
+      level: 2, minutes: 14,
       summary: 'Kockázat és hozam, diverzifikáció, állampapír, részvény és befektetési alapok. Nem befektetési tanács!',
       tags: ['megtakarítás', 'befektetés', 'kockázat', 'hozam', 'diverzifikáció', 'állampapír', 'részvény', 'kötvény', 'befektetési alap', 'ETF', 'betét', 'időtáv', 'pilótajáték'],
       sections: [

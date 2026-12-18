@@ -18,8 +18,10 @@
   S.newsHomeCard = function () {
     var un = S.newsUnseen(), n = un[0] || S.news[0];
     if (!n) return '';
-    return '<a class="card nw-home' + (un.length ? ' fresh' : '') + '" href="#/ujdonsagok"><span class="ico">🆕</span><span><small>' + (un.length ? un.length + ' új frissítés, amit még nem néztél meg' : 'Legutóbbi frissítés') + ' · ' + esc(n.date) + '</small>' +
-      '<b>' + esc(n.title) + '</b><span class="nw-pl">' + plusHtml(n) + '</span></span><span class="btn primary">' + S.t('Megnézem →') + '</span></a>';
+    /* képernyőolvasónak tagolt szöveg: a részek közé rejtett pont/pontosvessző kerül, különben egybefolyna */
+    var sep = function (x) { return '<span class="sr-only">' + x + ' </span>'; };
+    return '<a class="card nw-home' + (un.length ? ' fresh' : '') + '" href="#/ujdonsagok"><span class="ico" aria-hidden="true">🆕</span><span><small>' + sep(S.t('Újdonságok:')) + (un.length ? un.length + ' új frissítés, amit még nem néztél meg' : 'Legutóbbi frissítés') + ' · ' + esc(n.date) + sep('.') + '</small>' +
+      '<b>' + esc(n.title) + sep('.') + '</b><span class="nw-pl">' + (n.plus || []).map(function (p, i) { return '<span class="nw-plus"><b>' + esc(p[0]) + '</b> ' + esc(p[1]) + (i < n.plus.length - 1 ? sep(';') : sep('.')) + '</span>'; }).join('') + '</span></span><span class="btn primary">' + S.t('Megnézem →') + '</span></a>';
   };
   S.pageUjdonsagok = function (main) {
     var s = seen();

@@ -51,7 +51,7 @@ STUDIE.addSubject({
         },
         {
           title: 'Számold ki: mekkora áram folyna át rajtad?',
-          text: 'Az emberi test ellenállása (kéz–kéz vagy kéz–láb között) nagyfeszültségen kb. **1000 Ω** körül van, nedves bőrrel még kevesebb. Ohm törvényével: `I = U / R = 400 V / 1000 Ω = 0,4 A = 400 mA`.\n\nEmlékezz: már kb. **30 mA** életveszélyes lehet! Állítsd be a csúszkákkal a feszültséget és a test ellenállását.',
+          text: 'Az emberi test ellenállása (kéz–kéz vagy kéz–láb között) nagyfeszültségen kb. **1000 Ω** körül van, nedves bőrrel még kevesebb. Az Ohm-törvénnyel: `I = U / R = 400 V / 1000 Ω = 0,4 A = 400 mA`.\n\nEmlékezz: már kb. **30 mA** életveszélyes lehet! Állítsd be a csúszkákkal a feszültséget és a test ellenállását.',
           widget: { type: 'ohm', options: { maxU: 800, u: 400, maxR: 5000, r: 1000, help: 'Feszültség: az akkumulátor feszültsége. Ellenállás: az emberi test ellenállása (kb. 1000 Ω). Nézd meg, hány **mA** folyna át a testen. 30 mA felett életveszély!' } }
         },
         {

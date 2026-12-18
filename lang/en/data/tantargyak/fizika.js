@@ -3,7 +3,7 @@ STUDIE.addLang('en', {
 "ellenállás": "resistance",
 "pozitív ion": "positive ion",
 "negatív ion": "negative ion",
-"Ohm törvénye": "Ohm’s law",
+"Ohm-törvény": "Ohm’s law",
 "töltés": "charge",
 "Százalékszámítás": "Percentages",
 "áram": "electricity",

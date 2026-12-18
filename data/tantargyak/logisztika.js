@@ -241,7 +241,7 @@ STUDIE.addSubject({
     {
       id: 'incoterms',
       title: 'Az Incoterms alapjai',
-      level: 3, minutes: 15,
+      level: 2, minutes: 15,
       summary: 'Mire valók az Incoterms szabályok, mit szabályoznak és mit nem; a 11 szabály két csoportja, az EXW-től a DDP-ig, és a helyes hivatkozás.',
       tags: ['Incoterms', 'Incoterms 2020', 'ICC', 'paritás', 'kockázatátszállás', 'költségviselés', 'EXW', 'FCA', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP', 'FAS', 'FOB', 'CFR', 'CIF', 'vámkezelés', 'biztosítás', 'nemzetközi kereskedelem'],
       sections: [

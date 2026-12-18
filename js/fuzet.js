@@ -7,7 +7,7 @@
   'use strict';
   var S = window.STUDIE;
   var esc = S.esc;
-  var LV = { 1: 'kezdő', 2: 'haladó', 3: 'profi' };
+  var LV = { 1: 'alapszint', 2: 'középszint', 3: 'haladó' }; /* = js/app.js LEVELS, tools/seo.js LEVEL */
   var ABC = 'abcdefgh';
   var FONTS = [9, 10, 11, 12, 13, 14];
 

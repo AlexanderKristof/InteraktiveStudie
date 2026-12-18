@@ -8,7 +8,7 @@
     ['#/ujdonsagok', '🆕', 'Újdonságok'], ['#/', '📘', 'Tantárgyak'], ['#/felfedezo', '🔍', 'Mi miből áll?'], ['#/egyetem', '🎓', 'Egyetem'],
     ['#/teszt', '📝', 'Tesztközpont'], ['#/ismetles', '🔁', 'Mai ismétlés'], ['#/parbaj', '⚔️', 'Párbaj'], ['#/sajat', '✏️', 'Saját kérdések'],
     ['#/tanulas', '📚', 'Tanulássegéd'], ['#/felkeszito', '📅', 'Vizsgára'], ['#/tudtad', '💡', 'Tudtad?'], ['#/sport', '⚽', 'Sport'],
-    ['#/nyelvek', '🗣️', 'Nyelvek'], ['#/utvonalak', '🧭', 'Útvonalak'], ['#/tanaroknak', '👩‍🏫', 'Tanároknak'], ['#/edzoknek', '🏋️', 'Edzőknek'],
+    ['#/nyelvek', '🗣️', 'Nyelvek'], ['#/utvonalak', '🧭', 'Útvonalak'], ['#/tanaroknak', '🍎', 'Tanároknak'], ['#/edzoknek', '🏋️', 'Edzőknek'],
     ['#/tartalom', '🗂️', 'Tartalomjegyzék'], ['#/haladas', '📈', 'Haladásom'], ['#/jegyzetek', '🗒️', 'Jegyzeteim'], ['#/beallitasok', '⚙️', 'Beállítások']
   ];
   /* a bővítmények (labor, szimulátorok, pályaorientáció…) maguktól is felkerülnek, ha léteznek */

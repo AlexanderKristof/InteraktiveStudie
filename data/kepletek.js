@@ -421,7 +421,7 @@
         e: 'A meleg annyi hőt ad le, amennyit a hideg felvesz. Azonos anyagoknál a tömegekkel súlyozott átlag.', u: 'Hőveszteség és halmazállapot-változás nélkül: Σ cᵢmᵢ(T − Tᵢ) = 0.', ln: ['L:fiz-alap/hotan'], k: 'keveres kalorimetria hokozos furdo' },
 
       /* ================= FIZIKA – elektromosság ================= */
-      { id: 'ohm', c: 'fiz/elek', n: 'Ohm törvénye', f: 'U = R*I', inv: { R: 'U/I', I: 'U/R' },
+      { id: 'ohm', c: 'fiz/elek', n: 'Ohm-törvény', f: 'U = R*I', inv: { R: 'U/I', I: 'U/R' },
         v: [['U', 'feszültség', 'volt'], ['R', 'ellenállás', 'res', 220], ['I', 'áramerősség', 'current:mA', 50]],
         e: 'Nagyobb feszültség nagyobb áramot hajt át; nagyobb ellenállás kisebb áramot enged. Három betű, egy háromszög: U fent, R és I lent.', u: 'Ohmos (lineáris) vezetőkre; diódára, izzószálra (hőmérsékletfüggő R) csak közelítés. Váltakozó áramon U = Z·I.',
         ln: ['L:fizika/elektromossag', 'L:villanyszereles/alapfogalmak', 'L:fiz-alap/elektromossag-feny', 'R:aramkor|🔌 Áramkör-labor'], k: 'ohm torveny feszultseg aram ellenallas' },

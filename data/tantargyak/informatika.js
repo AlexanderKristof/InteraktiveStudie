@@ -145,7 +145,7 @@ STUDIE.addSubject({
     {
       id: 'programozas',
       title: 'A programozás alapjai Pythonban',
-      level: 2, minutes: 18,
+      level: 1, minutes: 18,
       summary: 'Változók, adattípusok, feltételek, ciklusok, listák és függvények rövid Python-példákon.',
       tags: ['programozás', 'Python', 'változó', 'adattípus', 'int', 'float', 'str', 'bool', 'if', 'else', 'for', 'while', 'range', 'lista', 'függvény', 'def', 'return', 'print', 'input'],
       sections: [

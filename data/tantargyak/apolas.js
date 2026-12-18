@@ -132,7 +132,7 @@ STUDIE.addSubject({
     {
       id: 'gyogyszereles',
       title: 'A gyógyszerelés alapjai',
-      level: 2, minutes: 15,
+      level: 1, minutes: 15,
       summary: 'Ki rendel, ki ad be; az „öt helyes” szabály, betegazonosítás, beadási módok, tárolás, gyakori hibák és az adagszámítás alapja.',
       tags: ['gyógyszer', 'gyógyszerelés', 'rendelés', 'öt helyes', 'betegazonosítás', 'karszalag', 'adag', 'dózis', 'beadási mód', 'per os', 'szublingvális', 'transzdermális', 'injekció', 'tárolás', 'hűtőlánc', 'lejárat', 'mellékhatás', 'polifarmácia', 'LASA'],
       sections: [

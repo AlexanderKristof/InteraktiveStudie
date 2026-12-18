@@ -5,7 +5,7 @@ STUDIE.addLang('en', {
 "erősítés": "constructive",
 "test": "body",
 "Gáztörvények": "Gas laws",
-"Ohm törvénye": "Ohm’s law",
+"Ohm-törvény": "Ohm’s law",
 "terület": "areas",
 "idő": "time",
 "ÁFA-kulcs": "VAT rate",

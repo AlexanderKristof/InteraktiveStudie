@@ -1002,7 +1002,7 @@
     ['gaz', '🎈', S.t('Gáztörvények'), S.t('Dugattyús henger: nyomás, térfogat, hőmérséklet.'), 'ho', 'labor-gaz'],
     ['olvadas', '🧊', S.t('Olvadás és forrás'), S.t('Melegítési görbe: miért áll meg a hőmérséklet 0 és 100 °C-on?'), 'ho', 'labor-olvadas'],
     ['aramkor', '🔌', S.t('Áramkör-labor'), S.t('Építs saját áramkört elemekből, izzókból és kapcsolókból!'), 'elek', null, '#/aramkor', 'aramkor'],
-    ['ohm', '💡', S.t('Ohm törvénye'), S.t('Feszültség, ellenállás, áram – és egy izzó, ami fényesedik.'), 'elek', 'ohm'],
+    ['ohm', '💡', S.t('Ohm-törvény'), S.t('Feszültség, ellenállás, áram – és egy izzó, ami fényesedik.'), 'elek', 'ohm'],
     ['soros-parhuzamos', '🔀', S.t('Soros és párhuzamos kapcsolás'), S.t('Hogyan oszlik meg a feszültség és az áram?'), 'elek', 'soros-parhuzamos'],
     ['titralas', '⚗️', S.t('Titrálás'), S.t('Sósav + nátronlúg: pH-görbe és indikátorok színváltása.'), 'kem', 'labor-titralas'],
     ['ph', '🌈', S.t('pH-skála és indikátorok'), S.t('Háztartási anyagok kémhatása, vöröskáposzta-indikátor.'), 'kem', 'labor-ph'],

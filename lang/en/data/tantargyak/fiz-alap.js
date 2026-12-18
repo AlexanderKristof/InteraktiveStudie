@@ -5,6 +5,7 @@ STUDIE.addLang('en', {
 "úszás": "swimming",
 "olvadás": "melting",
 "forrás": "boiling",
+"Ohm-törvény": "Ohm’s law",
 "idő": "time",
 "pálya": "careers",
 "A teljesítmény": "The power",

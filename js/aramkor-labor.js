@@ -593,7 +593,7 @@
         S.t('<h1>⚡ Virtuális áramkör-labor</h1><p class="lead">Építs áramköröket telepből, izzóból, LED-ből, ellenállásból, kapcsolóból és biztosítékból, és mérj ampermérővel, feszültségmérővel! A program minden változtatás után kiszámolja az áramokat és a feszültségeket – úgy, ahogy a mérnöki áramkör-szimulátorok.</p>') +
         '<div class="widget card" id="ak-host"></div>' +
         S.t('<details class="card ak-how"><summary>🧮 Hogyan számol a labor?</summary>') + S.md(
-          S.t('A szimulátor a **csomóponti potenciálok módszerét** (módosított csomóponti analízis, MNA) használja. Minden csomópontra felírja **Kirchhoff csomóponti törvényét** (a befolyó és kifolyó áramok összege nulla), az alkatrészekre pedig **Ohm törvényét** (`I = U / R`). Így egy lineáris egyenletrendszer jön létre, amit **Gauss-eliminációval** old meg.\n\n') +
+          S.t('A szimulátor a **csomóponti potenciálok módszerét** (módosított csomóponti analízis, MNA) használja. Minden csomópontra felírja **Kirchhoff csomóponti törvényét** (a befolyó és kifolyó áramok összege nulla), az alkatrészekre pedig az **Ohm-törvényt** (`I = U / R`). Így egy lineáris egyenletrendszer jön létre, amit **Gauss-eliminációval** old meg.\n\n') +
           S.t('- A telep: forrásfeszültség és 0,2 Ω belső ellenállás – ezért rövidzárnál nem végtelen, hanem „csak” több tíz amper az áram.\n') +
           S.t('- Vezeték, zárt kapcsoló és ampermérő: 0,001 Ω; a feszültségmérő: 10 MΩ (szinte nem vesz fel áramot).\n') +
           S.t('- A LED egyszerűsített modell: kb. 2 V felett kezd vezetni, 30 mA felett kiég. Mivel a LED nem lineáris, a program addig számol újra, amíg minden LED állapota (vezet / nem vezet) ellentmondásmentes.\n') +

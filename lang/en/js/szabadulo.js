@@ -92,7 +92,7 @@ STUDIE.addLang('en', {
 "Kattan a zár! A fiókban egy ellenállás és egy kondenzátor lapul.": "The lock clicks! A resistor and a capacitor are lying in the drawer.",
 "A fiók számzára mellett egy cetli:": "Next to the drawer's combination lock there's a note:",
 "»Az elemlámpa izzóján 6 V feszültség esik, és 0,25 A erősségű áram folyik át rajta. A kód: az izzó ellenállása ohmban.«": "»The bulb of the torch has a voltage of 6 V across it and a current of 0.25 A flows through it. The code: the bulb's resistance in ohms.«",
-"Ohm törvénye a táblán van: U = R · I.": "Ohm's law is on the board: U = R · I.",
+"Az Ohm-törvény a táblán van: U = R · I.": "Ohm's law is on the board: U = R · I.",
 "Az ellenállást így kapod: R = U : I.": "This is how you get the resistance: R = U : I.",
 "6 : 0,25 ugyanaz, mint 6 · 4.": "6 : 0.25 is the same as 6 · 4.",
 "Cetli a zár mellett:": "Note next to the lock:",

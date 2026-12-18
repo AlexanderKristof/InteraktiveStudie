@@ -161,7 +161,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik fizikai törvényen alapul a hidraulikus fék?', options: ['Pascal törvényén', 'Ohm törvényén', 'Newton gravitációs törvényén', 'Archimédész törvényén'], answer: 0, explain: 'A zárt folyadékban a nyomás minden irányban egyformán terjed.' },
+        { q: 'Melyik fizikai törvényen alapul a hidraulikus fék?', options: ['Pascal törvényén', 'Az Ohm-törvényen', 'Newton gravitációs törvényén', 'Archimédész törvényén'], answer: 0, explain: 'A zárt folyadékban a nyomás minden irányban egyformán terjed.' },
         { q: 'Miért kell rendszeresen cserélni a fékfolyadékot?', options: ['Mert vizet szív magába, és csökken a forráspontja', 'Mert elpárolog', 'Mert megváltozik a színe', 'Mert elhasználja a motor'], answer: 0, explain: 'A higroszkópos folyadékban a víz felforrhat, a gőzbuborék miatt a fék hatástalanná válik.' },
         { q: 'Mit csinál az ABS, ha egy kerék blokkolni készül?', options: ['Rövid időre csökkenti annál a keréknél a féknyomást', 'Kikapcsolja a motort', 'Növeli a féknyomást', 'Lekapcsolja a fékrásegítőt'], answer: 0, explain: 'Így a kerék tovább forog, és az autó kormányozható marad.' },
         { q: 'Ha a főfékhenger dugattyúja 1 cm², a munkahengeré 10 cm², és a főhengerre 300 N hat, mekkora erő hat a munkahengeren?', options: ['3000 N', '300 N', '30 N', '3 N'], answer: 0, explain: 'A nyomás ugyanaz, az erő a felülettel arányos: 300 · 10 / 1 = 3000 N.' }

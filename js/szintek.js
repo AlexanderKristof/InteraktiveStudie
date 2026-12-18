@@ -1,6 +1,7 @@
 /* MiTudi – 🎚️ Kérdések forrása szint szerint (párbajszoba, Dühöngő, ⚔️ Párbaj, Osztályterem).
  *
  * Szintek – a besorolás a tantárgy saját metaadatából jön, nem kézi listából:
+ *   isk    📚 Iskolai vegyes     – alt + koz együtt (a ⚔️ Párbaj és a 🌐 Párbajszoba alapértelmezése, lásd defaultSpec)
  *   alt    🎒 Általános iskola  – S.subjects, ahol stage = 'altalanos' (data/tantargyak/*: mat-alap, magyar, termeszet, …)
  *   koz    🏫 Középiskola       – stage = 'kozep' (matematika, fizika, történelem, földrajz, MI, csillagászat, …)
  *   uni    🎓 Egyetem           – S.courses (data/egyetem/*, a tesztközpontban kind: 'Egyetem'), kurzusonként / témánként
@@ -17,12 +18,13 @@
  * Ha van g:/t: elem, a kérdések ezek uniójából jönnek (az L: elem csak a felület állapota); különben az L: szintből.
  * A régi kulcsok ('', 'g:…', 't:…') változatlanul érvényesek.
  *
- * S.szintek = { LEVELS, levelOf(g), parse(spec), pool(spec) → [{q, g, t}], label(spec), short(spec),
+ * S.szintek = { LEVELS, levelOf(g), inLevel(g, l), defaultSpec() → új játék alap-spec, parse(spec), pool(spec) → [{q, g, t}], label(spec), short(spec),
  *               picker(spec, opts) → HTML, bind(root, onChange), read(root) → spec, levelOptions(cur) → <option>-ök } */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
   var LEVELS = [
+    { id: 'isk', ico: '📚', t: S.t('Iskolai vegyes (általános + középiskola)') },
     { id: 'alt', ico: '🎒', t: S.t('Általános iskola (1–8. osztály)') },
     { id: 'koz', ico: '🏫', t: S.t('Középiskola (9–12. osztály)') },
     { id: 'uni', ico: '🎓', t: S.t('Egyetem') },
@@ -54,7 +56,20 @@
     if (!o.lv && o.any) o.lv = 'x';
     return o;
   }
-  function inLevel(g, l) { return !l || l === 'x' || levelOf(g) === l; }
+  /* 'isk' = iskolai vegyes: az általános és a középiskolai tantárgyak együtt (szakma, egyetem, felnőtt élet nélkül) */
+  function inLevel(g, l) { if (!l || l === 'x') return true; var x = levelOf(g); return l === 'isk' ? x === 'alt' || x === 'koz' : x === l; }
+  /* Alapértelmezett kérdésforrás egy ÚJ játékhoz (⚔️ Párbaj, 🌐 Párbajszoba): iskolai vegyes, vagy ha a kezdőlapi
+   * „Hányadikos vagy?” választó ('kezdo.szint') már beállított egy szintet, az annak megfelelő szint.
+   * Szakmai és egyetemi kérdés csak kifejezett választásra (vagy ilyen kezdőlapi választásra) kerül be. */
+  var KEZDO = { alt: 'L:alt', kozep: 'L:koz', szakma: 'L:szakma', egyetem: 'L:uni' };
+  function kezdoSzint() {
+    var v = '';
+    try { v = S.store.get('kezdo.szint', ''); } catch (e) { v = ''; }
+    if (!v) { try { v = window.localStorage.getItem('tudasmuhely.kezdo.szint') || window.localStorage.getItem('kezdo.szint') || ''; } catch (e2) { v = ''; } }
+    if (v && typeof v === 'object') v = v.id || v.szint || v.v || '';
+    return String(v || '').replace(/^"|"$/g, '');
+  }
+  function defaultSpec() { return KEZDO[kezdoSzint()] || 'L:isk'; }
   function pool(spec) {
     var p = parse(spec), out = [], G = groups();
     G.forEach(function (g) {
@@ -96,7 +111,7 @@
   }
   function tree(root) {
     var l = root.getAttribute('data-lv'), box = root.querySelector('.szt-tree'), p = parse(box.getAttribute('data-sel') || '');
-    var G = groups().filter(function (g) { return l === '' || l === 'x' ? true : levelOf(g) === l; });
+    var G = groups().filter(function (g) { return inLevel(g, l); });
     box.innerHTML = G.map(function (g) {
       var all = !!p.g[g.id], some = g.topics.some(function (t) { return p.t[g.id + '/' + t.id]; }), nq = g.topics.reduce(function (a, t) { return a + t.questions.length; }, 0);
       return '<details class="szt-g" data-s="' + esc(S.norm(g.title + ' ' + g.topics.map(function (t) { return t.title; }).join(' '))) + '"' + (some ? ' open' : '') + '><summary><label><input type="checkbox" data-g="' + esc(g.id) + '"' + (all ? ' checked' : '') + '> ' + esc(gLabel(g)) + '</label> <small class="muted">' + S.t('{n} kérdés', { n: nq }) + '</small></summary>' +
@@ -168,5 +183,5 @@
       var v = (prefix || '') + 'L:' + l.id; return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + l.ico + ' ' + esc(l.t) + '</option>';
     }).join('') + '</optgroup>';
   }
-  S.szintek = { LEVELS: LEVELS, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel };
+  S.szintek = { LEVELS: LEVELS, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel, defaultSpec: defaultSpec, kezdoSzint: kezdoSzint };
 })();

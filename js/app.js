@@ -7,7 +7,8 @@
   if (S.attachTroubles) S.attachTroubles();
   if (S.attachKapcsolas) S.attachKapcsolas();
   var T = S.t;
-  var LEVELS = { 1: [T('kezdő'), 'l1'], 2: [T('haladó'), 'l2'], 3: [T('profi'), 'l3'] };
+  /* a lecke „level” mezője (1–3) a tantárgyon BELÜLI nehézség; a feliratok egyeznek a statikus oldalakéval (tools/seo.js) */
+  var LEVELS = { 1: [T('alapszint'), 'l1'], 2: [T('középszint'), 'l2'], 3: [T('haladó'), 'l3'] };
 
   /* ---------- haladás ---------- */
   var progress = S.store.get('progress', {});
@@ -24,6 +25,35 @@
   S.progress = { setProgress: setProgress, get: function (k) { return progress[k]; } };
 
   function subjectById(id) { return S.subjects.filter(function (s) { return s.id === id; })[0]; }
+
+  /* ---------- 🎚️ tananyag-szint: kezdőlapi választó ('kezdo.szint'), keresés, címkék ----------
+   * Kódok: alt · kozep · szakma · egyetem · felnott (+ a választóban: tanar). A besorolás a tantárgy „stage” mezőjéből jön
+   * (mint js/szintek.js), az egyetemi kurzusok (S.courses) „egyetem”. */
+  var SZINT = [['alt', '🎒', 'Általános iskola (5–8.)', 'általános'], ['kozep', '🏫', 'Középiskola', 'középiskola'], ['szakma', '🛠️', 'Szakma', 'szakma'],
+    ['egyetem', '🎓', 'Egyetem', 'egyetem'], ['felnott', '🧭', 'Felnőtt élet', 'felnőtt'], ['tanar', '🍎', 'Tanár vagyok', 'tanár']];
+  var STAGE2SZ = { altalanos: 'alt', kozep: 'kozep', szakma: 'szakma', elet: 'felnott', sport: 'felnott' };
+  function szintRow(k) { return SZINT.filter(function (x) { return x[0] === k; })[0] || null; }
+  S.SZINTEK = SZINT;
+  S.szintOf = function (x) {
+    if (!x) return '';
+    if (typeof x === 'string') { var s0 = subjectById(x); if (s0) x = s0; else return S.courseById && S.courseById(x) ? 'egyetem' : ''; }
+    if (!x.lessons && (x.terms || x.kind === 'Egyetem')) return 'egyetem';
+    return STAGE2SZ[x.stage || 'kozep'] || '';
+  };
+  S.szintNev = function (k) { var r = szintRow(k); return r ? T(r[3]) : ''; };
+  S.szintCimke = function (k) { var r = szintRow(k); return r ? '<span class="ks-lvl ks-lvl-' + k + '" title="' + esc(T('Szint: {x}', { x: T(r[2]) })) + '">' + T(r[3]) + '</span>' : ''; };
+  S.kezdoSzint = function () { var v = S.store.get('kezdo.szint', ''); return szintRow(v) ? v : ''; };
+  /* egy darabban megjelenő ikon: az összetett (ZWJ) emojiból az utolsó tagot tartjuk meg (👩‍🏫 → 🏫, 👨‍🍳 → 🍳) */
+  function ico1(x) { x = String(x || ''); return x.indexOf('\u200d') < 0 ? x : x.split('\u200d').pop(); }
+  S.ico1 = ico1;
+  /* első látogatás: se haladás, se korábbi látogatás jele – ilyenkor az eddigi frissítések nem „újak” a látogatónak */
+  S.firstVisit = !S.store.get('kezdo.elso', null) && !S.store.get('last', null) && !Object.keys(S.store.get('progress', {})).length &&
+    !Object.keys(S.store.get('ujdonsag.latott', {})).length && !Object.keys(S.store.get('activity', {})).length;
+  if (S.firstVisit) {
+    S.store.set('kezdo.elso', new Date().toISOString().slice(0, 10));
+    var seen0 = {}; (S.news || []).forEach(function (n) { seen0[n.id] = 1; });
+    if ((S.news || []).length) S.store.set('ujdonsag.latott', seen0);
+  }
 
   /* ---------- kvíz (leckékhez és modellekhez is) ---------- */
   S.renderQuiz = function (box, quiz, key) {
@@ -104,104 +134,176 @@
   }
   function title(t) { document.title = t ? t + ' – MiTudi' : T('MiTudi – interaktív tanulás'); }
 
-  function workshopRow() {
-    var W = [['feladatok', '🧮', 'Feladatmegoldó', 'Matek, fizika, kémia, pénzügy – tippekkel és lépésenkénti megoldással'],
-      ['labor', '🧪', 'Virtuális labor', 'Kísérletek fizikából és kémiából, veszély nélkül'],
-      ['aramkor', '🔌', 'Áramkör-labor', 'Építs áramkört, és mérd meg, mi történik'],
-      ['szimulatorok', '💹', 'Gazdasági szimulátorok', 'Tőzsdejáték, saját vállalkozás, családi költségvetés – kockázat nélkül'],
-      ['palya', '🧭', 'Pályaorientáció', 'Milyen szakma illik hozzád? Teszt és szakma-profilok'],
-      ['parbaj', '⚔️', 'Párbaj', 'Kvízcsata egy telefonon vagy kihívó linkkel'],
-      ['szoba', '🌐', 'Online párbajszoba', 'Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben'],
-      ['heti', '🏆', 'Heti kihívás', 'Heti 10 kérdés mindenkinek ugyanaz – gyűjts pontot, és kerülj fel a ranglistára!'],
-      ['osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, hívd meg a többieket, és lássátok egymás eredményeit'],
-      ['sajat', '✏️', 'Saját kérdések', 'Írj saját kártyákat, és oszd meg a barátaiddal'],
-      ['erettsegi', '🎓', 'Érettségi próbavizsga', '6 tantárgy, időre, pontozással és javítókulccsal'],
-      ['kodolas', '💻', 'Programozás játszva', 'Robot a rácson és algoritmusok, lépésenkénti futtatással'],
-      ['szabadulo', '🔐', 'Szabadulószoba', 'Törd fel a lakatokat fizika-, matek- és kémiafeladatokkal'],
-      ['idovonal', '🕰️', 'Idővonal és térképek', 'Történelem az őskortól napjainkig, kattintható térképekkel'],
-      ['gyengepontok', '🎯', 'Gyengepont-térkép', 'Hol hibázol a legtöbbet? Célzott gyakorlás'],
-      ['magyarazd', '🗣️', 'Magyarázd el!', 'Írd le a saját szavaiddal – az app megmondja, mi hiányzik'],
-      ['fuzet', '📓', 'Nyomtatható jegyzetfüzet', 'Bármely tantárgyból szép összefoglaló füzet'],
-      ['kepletek', '📐', 'Képletgyűjtemény', '238 képlet kalkulátorral: bármelyik betűt kiszámolja, lépésenként'],
-      ['jatekter', '🎱', 'Fizikai játéktér', 'Hajítás, ütközés, hídépítés, holdraszállás – saját fizikamotor'],
-      ['molekula', '⚗️', 'Molekulaépítő', 'Építs molekulát, az app felismeri és 3D-ben megmutatja'],
-      ['hangos', '🎧', 'Hangos tanulás', 'Leckék podcastként, felolvasott kvízzel – képernyő nélkül'],
-      ['penzterv', '💼', 'Pénzügyi terv és háztartás', 'Költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem és szigetelés – kalkulátorok'],
-      ['szulo', '👪', 'Szülői felület', 'Mit gyakorolt a gyerek, célok, heti jelentés – minden az eszközön marad'],
-      ['kritikus', '🔍', 'Kritikus gondolkodás', 'Álhír-felismerő, érvelési hibák, félrevezető grafikonok, reklámtrükkök'],
-      ['zene', '🎵', 'Zene', 'Zongora, ritmus, hallásfejlesztés, kottaolvasás és hangszerek'],
-      ['rajz', '🎨', 'Rajz', 'Rajztechnikák lépésenként, mellette rajzvászon mentéssel'],
-      ['agytorna', '🧩', 'Agytorna', 'Sudoku, mintázatok, memória, téri látás és logikai rejtvények – napi feladvánnyal'],
-      ['gepeles', '⌨️', 'Gépelés-tanuló', 'Tízujjas gépírás magyar billentyűzeten, ékezetekkel és sebességméréssel'],
-      ['digi', '🖱️', 'Digitális gyakorló', 'Táblázatkezelés, e-mail-írás, jelszómérő és adathalász-kvíz – lépésről lépésre, időseknek is'],
-      ['karrier', '💼', 'Karrier-műhely', 'Interjú-szimulátor, helyzetgyakorlatok, Eisenhower-mátrix és prezentáció-időzítő'],
-      ['szamolas', '🔢', 'Számolás játszva', 'Szorzótábla, fejszámolás, óra, pénz és pizzatörtek 6–10 éveseknek'],
-      ['mesek', '📖', 'Felfedező mesék', 'Interaktív mesék, amelyekben te döntesz – természet, test, történelem, biztonság'],
-      ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek', 'Lapozható, rajzos füzetek kvízzel és matricagyűjtéssel 6–12 éveseknek'],
-      ['projektek', '🏕️', 'Táborok és projektek', 'Többhetes, lépésről lépésre vezetett projektek oklevéllel és tábori programmal'],
-      ['kvizest', '🎉', 'Családi kvízest', 'Több játékos egy képernyőn, mindenki a saját korának megfelelő kérdést kapja'],
-      ['biosim', '🧫', 'Biológiai szimulációk', 'Róka–nyúl populációk, öröklődés, járványmodell és evolúció – kipróbálható modellekkel'],
-      ['jegyzetkartya', '🪄', 'Jegyzetből kártya', 'A jegyzeteidből automatikus tanulókártyák és kérdések'],
-      ['naptar', '🗓️', 'Jeles napok naptára', 'Ünnepek, évfordulók, világnapok – ismertető és mini-kvíz'],
-      ['terkep', '🗺️', 'Térképjáték', 'Országok, fővárosok, megyék, folyók – bökj a térképre!'],
-      ['irodalom', '📕', 'Irodalmi kalauz', 'Kötelező olvasmányok: szereplők hálója, cselekmény-idővonal, értelmezés, kvíz'],
-      ['vizsga', '🚗', 'KRESZ és szakmai vizsgák', 'KRESZ-gyakorló és szakmai próbavizsgák időre, témánkénti kiértékeléssel'],
-      ['szakmasim', '🧰', 'Szakmai szimulátorok', 'Multiméteres hibakeresés, OBD-II diagnosztika, NEWS2 betegesetek'],
-      ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal']]
+  function workshopRow(lv, inLv, head) {
+    var W = [['feladatok', '🧮', 'Feladatmegoldó', 'Matek, fizika, kémia, pénzügy – tippekkel és lépésenkénti megoldással', 'alt kozep szakma tanar'],
+      ['labor', '🧪', 'Virtuális labor', 'Kísérletek fizikából és kémiából, veszély nélkül', 'alt kozep tanar'],
+      ['aramkor', '🔌', 'Áramkör-labor', 'Építs áramkört, és mérd meg, mi történik', 'kozep szakma'],
+      ['szimulatorok', '💹', 'Gazdasági szimulátorok', 'Tőzsdejáték, saját vállalkozás, családi költségvetés – kockázat nélkül', 'kozep felnott'],
+      ['palya', '🧭', 'Pályaorientáció', 'Milyen szakma illik hozzád? Teszt és szakma-profilok', 'kozep szakma'],
+      ['parbaj', '⚔️', 'Párbaj', 'Kvízcsata egy telefonon vagy kihívó linkkel', 'alt kozep szakma tanar'],
+      ['szoba', '🌐', 'Online párbajszoba', 'Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben', 'alt kozep szakma tanar'],
+      ['heti', '🏆', 'Heti kihívás', 'Heti 10 kérdés mindenkinek ugyanaz – gyűjts pontot, és kerülj fel a ranglistára!', 'alt kozep'],
+      ['osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, hívd meg a többieket, és lássátok egymás eredményeit', 'tanar'],
+      ['sajat', '✏️', 'Saját kérdések', 'Írj saját kártyákat, és oszd meg a barátaiddal', 'kozep tanar'],
+      ['erettsegi', '🎓', 'Érettségi próbavizsga', '6 tantárgy, időre, pontozással és javítókulccsal', 'kozep tanar'],
+      ['kodolas', '💻', 'Programozás játszva', 'Robot a rácson és algoritmusok, lépésenkénti futtatással', 'alt kozep'],
+      ['szabadulo', '🔐', 'Szabadulószoba', 'Törd fel a lakatokat fizika-, matek- és kémiafeladatokkal', 'alt kozep'],
+      ['idovonal', '🕰️', 'Idővonal és térképek', 'Történelem az őskortól napjainkig, kattintható térképekkel', 'alt kozep tanar'],
+      ['gyengepontok', '🎯', 'Gyengepont-térkép', 'Hol hibázol a legtöbbet? Célzott gyakorlás', 'kozep szakma egyetem'],
+      ['magyarazd', '🗣️', 'Magyarázd el!', 'Írd le a saját szavaiddal – az app megmondja, mi hiányzik', 'kozep'],
+      ['fuzet', '📓', 'Nyomtatható jegyzetfüzet', 'Bármely tantárgyból szép összefoglaló füzet', 'kozep egyetem tanar'],
+      ['kepletek', '📐', 'Képletgyűjtemény', '238 képlet kalkulátorral: bármelyik betűt kiszámolja, lépésenként', 'kozep szakma egyetem'],
+      ['jatekter', '🎱', 'Fizikai játéktér', 'Hajítás, ütközés, hídépítés, holdraszállás – saját fizikamotor', 'kozep egyetem'],
+      ['molekula', '⚗️', 'Molekulaépítő', 'Építs molekulát, az app felismeri és 3D-ben megmutatja', 'kozep egyetem'],
+      ['hangos', '🎧', 'Hangos tanulás', 'Leckék podcastként, felolvasott kvízzel – képernyő nélkül', 'kozep felnott egyetem'],
+      ['penzterv', '💼', 'Pénzügyi terv és háztartás', 'Költségvetés, célok, nyugdíj, hitelek, energiaszámla, napelem és szigetelés – kalkulátorok', 'felnott'],
+      ['szulo', '👪', 'Szülői felület', 'Mit gyakorolt a gyerek, célok, heti jelentés – minden az eszközön marad', 'felnott tanar'],
+      ['kritikus', '🔍', 'Kritikus gondolkodás', 'Álhír-felismerő, érvelési hibák, félrevezető grafikonok, reklámtrükkök', 'kozep felnott'],
+      ['zene', '🎵', 'Zene', 'Zongora, ritmus, hallásfejlesztés, kottaolvasás és hangszerek', 'alt'],
+      ['rajz', '🎨', 'Rajz', 'Rajztechnikák lépésenként, mellette rajzvászon mentéssel', 'alt'],
+      ['agytorna', '🧩', 'Agytorna', 'Sudoku, mintázatok, memória, téri látás és logikai rejtvények – napi feladvánnyal', 'alt felnott'],
+      ['gepeles', '⌨️', 'Gépelés-tanuló', 'Tízujjas gépírás magyar billentyűzeten, ékezetekkel és sebességméréssel', 'alt felnott'],
+      ['digi', '🖱️', 'Digitális gyakorló', 'Táblázatkezelés, e-mail-írás, jelszómérő és adathalász-kvíz – lépésről lépésre, időseknek is', 'felnott'],
+      ['karrier', '💼', 'Karrier-műhely', 'Interjú-szimulátor, helyzetgyakorlatok, Eisenhower-mátrix és prezentáció-időzítő', 'szakma felnott egyetem'],
+      ['szamolas', '🔢', 'Számolás játszva', 'Szorzótábla, fejszámolás, óra, pénz és pizzatörtek 6–10 éveseknek', 'alt'],
+      ['mesek', '📖', 'Felfedező mesék', 'Interaktív mesék, amelyekben te döntesz – természet, test, történelem, biztonság', 'alt'],
+      ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek', 'Lapozható, rajzos füzetek kvízzel és matricagyűjtéssel 6–12 éveseknek', 'alt'],
+      ['projektek', '🏕️', 'Táborok és projektek', 'Többhetes, lépésről lépésre vezetett projektek oklevéllel és tábori programmal', 'alt kozep'],
+      ['kvizest', '🎉', 'Családi kvízest', 'Több játékos egy képernyőn, mindenki a saját korának megfelelő kérdést kapja', 'alt felnott tanar'],
+      ['biosim', '🧫', 'Biológiai szimulációk', 'Róka–nyúl populációk, öröklődés, járványmodell és evolúció – kipróbálható modellekkel', 'kozep egyetem'],
+      ['jegyzetkartya', '🪄', 'Jegyzetből kártya', 'A jegyzeteidből automatikus tanulókártyák és kérdések', 'kozep egyetem'],
+      ['naptar', '🗓️', 'Jeles napok naptára', 'Ünnepek, évfordulók, világnapok – ismertető és mini-kvíz', 'alt tanar'],
+      ['terkep', '🗺️', 'Térképjáték', 'Országok, fővárosok, megyék, folyók – bökj a térképre!', 'alt kozep'],
+      ['irodalom', '📕', 'Irodalmi kalauz', 'Kötelező olvasmányok: szereplők hálója, cselekmény-idővonal, értelmezés, kvíz', 'alt kozep tanar'],
+      ['vizsga', '🚗', 'KRESZ és szakmai vizsgák', 'KRESZ-gyakorló és szakmai próbavizsgák időre, témánkénti kiértékeléssel', 'szakma felnott'],
+      ['szakmasim', '🧰', 'Szakmai szimulátorok', 'Multiméteres hibakeresés, autódiagnosztika (OBD-II), betegállapot-pontozás (NEWS2)', 'szakma'],
+      ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal', '']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
-    return W.length ? '<div class="section-title" style="margin-top:22px"><h2>' + T('🛠 Interaktív műhely') + '</h2></div><div class="role-row">' + W.map(function (w) {
+    /* szint szerinti szűrés: inLv === true → csak a választott szinthez tartozók, false → a többi, undefined → mind */
+    if (lv) W = W.filter(function (w) { return (' ' + w[4] + ' ').indexOf(' ' + lv + ' ') >= 0 === inLv; });
+    /* általános iskolában a kicsiknek (1–4. osztály) szóló részek kerülnek előre */
+    if (lv === 'alt' && inLv) { var KIDS = ['szamolas', 'mesek', 'fuzetek']; W = W.filter(function (w) { return KIDS.indexOf(w[0]) >= 0; }).concat(W.filter(function (w) { return KIDS.indexOf(w[0]) < 0; })); }
+    return W.length ? '<div class="section-title" style="margin-top:22px"><h2>' + (head || T('🛠 Interaktív műhely')) + '</h2>' + (lv ? '<span class="muted">' + T('{n} eszköz', { n: W.length }) + '</span>' : '') + '</div><div class="role-row">' + W.map(function (w) {
       return '<a class="card role-card" href="#/' + w[0] + '"><span class="ico">' + w[1] + '</span><b>' + T(w[2]) + '</b><small>' + T(w[3]) + '</small></a>'; }).join('') + '</div>' : '';
+  }
+  /* a kezdőlapi csempéken a szakszavak rövid magyarázata (a tantárgy adata változatlan marad) */
+  var GLOSS = [[/\bBMS\b/, 'BMS (akkuvezérlő elektronika)'], [/\bCOP\b/, 'COP (1 kWh áramból hány kWh hő lesz)'],
+    [/^Kommunikáció és aktív hallgatás/, 'Együttműködési („soft”) készségek: kommunikáció és aktív hallgatás']];
+  function gloss(s, txt) {
+    if (S.lang !== 'hu' || s._tr) return txt;
+    GLOSS.forEach(function (g) { txt = txt.replace(g[0], g[1]); });
+    return txt;
+  }
+  function subjectTile(s) {
+    var st = subjectStats(s);
+    return '<a class="card tile" style="--tile:' + s.color + '" href="#/tantargy/' + s.id + '">' +
+      '<span class="ico">' + ico1(s.icon) + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huTitleAttr(s) + '>' + esc(gloss(s, s.description)) + '</p>' +
+      '<span class="meta ks-meta"><span>' + T('{n} lecke · {d} kész', { n: st.total, d: st.done }) + '</span>' + S.szintCimke(S.szintOf(s)) + '</span><span class="bar"><i style="width:' + st.pct + '%"></i></span></a>';
+  }
+  function stageSections(keep) {
+    return S.STAGES.map(function (stg) {
+      var list = S.subjects.filter(function (s) { return (s.stage || 'kozep') === stg[0] && (!keep || keep(s)); });
+      if (S.lang !== 'hu') list = list.filter(function (s) { return s._tr; }).concat(list.filter(function (s) { return !s._tr && s.region !== 'HU'; }), list.filter(function (s) { return !s._tr && s.region === 'HU'; }));
+      if (!list.length) return '';
+      return '<div class="section-title"><h2>' + T(stg[1]) + '</h2><span class="muted">' + T('{n} tantárgy', { n: list.length }) + '</span></div>' +
+        '<div class="grid">' + list.map(subjectTile).join('') + '</div>';
+    }).join('');
+  }
+  /* „Kezdd itt”: szintenként egy ajánlott első lépés (leckénél az első még el nem végzett) */
+  function firstOpen(sid) {
+    var s = subjectById(sid); if (!s || !s.lessons || !s.lessons.length) return null;
+    var l = s.lessons.filter(function (x) { return !isDone(s.id, x.id); })[0] || s.lessons[0];
+    return { href: '#/lecke/' + s.id + '/' + l.id, t: l.title, sub: s.title, ico: s.icon };
+  }
+  function startFor(k) {
+    var x = k === 'alt' ? firstOpen('mat-alap') : k === 'kozep' ? firstOpen('matematika') : k === 'felnott' ? firstOpen('penz-mindennap') : null;
+    if (k === 'szakma') x = { href: '#/palya', t: T('Milyen szakma illik hozzád?'), sub: T('Pályaorientációs teszt'), ico: '🧭' };
+    if (k === 'egyetem') x = { href: '#/egyetem', t: T('Egyetemi kurzusok'), sub: T('Szakszótár, képletek, tanulókártyák'), ico: '🎓' };
+    if (k === 'tanar') x = { href: '#/tanaroknak', t: T('Tanároknak'), sub: T('Dolgozat-összeállító, tanmenet, ötletek'), ico: '🍎' };
+    return x || { href: '#/felfedezo/okostelefon', t: T('Szedj szét egy okostelefont!'), sub: T('Mi miből áll?'), ico: '📱' };
+  }
+  function pickerHtml(k) {
+    var r = szintRow(k), st = startFor(k);
+    return '<div class="ks-box" role="group" aria-labelledby="ks-q"><div class="ks-head"><b id="ks-q" class="ks-q">' + (r ? T('Ezt tanulod:') : T('Hányadikos vagy / mit tanulsz?')) + '</b>' +
+      (r ? ' <span class="ks-cur">' + r[1] + ' ' + T(r[2]) + '</span> <button type="button" class="ks-valt" id="ks-valt" aria-expanded="false" aria-controls="ks-opts">' + T('váltás') + '</button>' : '') + '</div>' +
+      '<div class="ks-opts" id="ks-opts"' + (r ? ' hidden' : '') + '>' + SZINT.map(function (x) {
+        return '<button type="button" class="ks-opt' + (x[0] === k ? ' on' : '') + '" data-ksz="' + x[0] + '" aria-pressed="' + (x[0] === k) + '"><span aria-hidden="true">' + x[1] + '</span> ' + T(x[2]) + '</button>';
+      }).join('') + (r ? '<button type="button" class="ks-opt ks-none" data-ksz="">' + T('Mindent mutass') + '</button>' : '') + '</div>' +
+      '<a class="ks-start" id="ks-start" href="' + st.href + '"><span class="ks-start-ico" aria-hidden="true">' + ico1(st.ico) + '</span><span class="ks-start-t"><small>' + T('Kezdd itt') + ' · ' + esc(st.sub) + '</small><b>' + esc(st.t) + '</b></span><span class="ks-start-go" aria-hidden="true">→</span></a></div>';
+  }
+  function courseTiles() {
+    var cs = S.courses || [];
+    return cs.length ? '<div class="section-title"><h2>' + T('🎓 Egyetemi kurzusok') + '</h2><span class="muted">' + T('{n} kurzus', { n: cs.length }) + '</span></div><div class="grid">' + cs.map(function (c) {
+      return '<a class="card tile" href="#/egyetem/' + c.id + '"><span class="ico">' + ico1(c.icon) + '</span><h3>' + esc(c.title) + '</h3><p>' + esc(c.description || '') + '</p><span class="meta ks-meta"><span>' + T('{n} szakszó', { n: (c.terms || []).length }) + '</span>' + S.szintCimke('egyetem') + '</span></a>';
+    }).join('') + '</div>' : '';
   }
   function pageHome() {
     setNav('home'); title('');
+    var k = S.kezdoSzint(), r = szintRow(k);
     var last = S.store.get('last', null);
     var lastHtml = '';
     if (last) {
       var ls = subjectById(last.s);
       var ll = ls && ls.lessons.filter(function (l) { return l.id === last.l; })[0];
       if (ll) lastHtml = '<a class="card tile" style="--tile:' + ls.color + ';margin-top:20px;flex-direction:row;align-items:center" href="#/lecke/' + ls.id + '/' + ll.id + '">' +
-        '<span class="ico">' + ls.icon + '</span><span><small class="muted">' + T('Folytasd, ahol abbahagytad') + '</small><h3 style="margin:0">' + esc(ll.title) + '</h3><p>' + esc(ls.title) + '</p></span></a>';
+        '<span class="ico">' + ico1(ls.icon) + '</span><span><small class="muted">' + T('Folytasd, ahol abbahagytad') + '</small><h3 style="margin:0">' + esc(ll.title) + '</h3><p>' + esc(ls.title) + '</p></span></a>';
     }
-    var models = Object.keys(S.models).map(function (k) { return S.models[k]; });
+    var models = Object.keys(S.models).map(function (k2) { return S.models[k2]; });
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+    /* az Újdonságok-kártya csak visszatérő látogatónak és csak akkor, ha van még meg nem nézett frissítés */
+    var news = S.newsHomeCard && S.lang === 'hu' && !S.firstVisit && S.newsUnseen && S.newsUnseen().length ? S.newsHomeCard() : '';
+    var catalog;
+    if (r) {
+      var recS = S.subjects.filter(function (s) { return k === 'tanar' ? s.id === 'tanari' : S.szintOf(s) === k; }), recIds = {};
+      recS.forEach(function (s) { recIds[s.id] = 1; });
+      catalog = '<div class="section-title ks-rec-h"><h2>' + T('✨ Neked ajánlott') + ' · ' + r[1] + ' ' + T(r[2]) + '</h2>' + (recS.length ? '<span class="muted">' + T('{n} tantárgy', { n: recS.length }) + '</span>' : '') + '</div>' +
+        (recS.length ? '<div class="grid">' + recS.map(subjectTile).join('') + '</div>' : '') + (k === 'egyetem' ? courseTiles() : '') +
+        workshopRow(k, true, T('🛠 Neked való eszközök')) +
+        '<details class="ks-rest"><summary><b>' + T('📂 Minden más') + '</b> <span class="muted">' + T('a többi tantárgy és eszköz, minden szinten') + '</span></summary>' +
+        stageSections(function (s) { return !recIds[s.id]; }) + workshopRow(k, false, T('🛠 További eszközök')) + '</details>';
+    } else catalog = stageSections();
     main.innerHTML =
-      '<section class="hero">' + (S.kabala ? '<span class="mt-kabala mt-hero-kabala">' + S.kabala('koszon', 132) + '</span>' : '') + '<h1>' + T('Tanulj bármit, a saját tempódban.') + '</h1>' +
-      '<p class="lead">' + T('Interaktív leckék, kísérletek és kvízek, és egy felfedező, ami alkatrészeire szedve mutatja meg, mi miből áll és hogyan készül. Letöltés után internet nélkül is működik.') + '</p>' +
-      '<form class="search-big" id="hero-search"><input type="search" name="q" placeholder="' + esc(T('Mi érdekel? pl. processzor, atom, Ohm-törvény…')) + '" aria-label="' + esc(T('Keresés')) + '"><button class="btn primary" type="submit">' + T('Keresés') + '</button></form>' +
+      '<section class="hero ks-hero">' + (S.kabala ? '<span class="mt-kabala mt-hero-kabala">' + S.kabala('koszon', 132) + '</span>' : '') + '<h1>' + T('Tanulj bármit, a saját tempódban.') + '</h1>' +
+      '<p class="lead">' + T('Interaktív leckék, kísérletek és kvízek, és egy felfedező, amely alkatrészeire szedve mutatja meg, mi miből áll és hogyan készül. Letöltés után internet nélkül is működik.') + '</p>' +
+      '<form class="search-big" id="hero-search" role="search"><input type="search" name="q" placeholder="' + esc(narrow ? T('Mi érdekel? pl. atom, Ohm-törvény') : T('Mi érdekel? pl. processzor, atom, Ohm-törvény…')) + '" aria-label="' + esc(T('Keresés')) + '"><button class="btn primary" type="submit"><span aria-hidden="true">🔎</span> <span class="ks-sb">' + T('Keresés') + '</span></button></form>' +
+      pickerHtml(k) +
       '<div class="chips">' + (S.lang === 'hu' ? ['processzor', 'atom', 'akkumulátor', 'Ohm', 'FI relé', 'Pitagorasz', 'négyütemű motor', 'honfoglalás'] : ['processor', 'atom', 'cell', 'Ohm', 'Pythagoras', 'heart', 'four-stroke engine', 'photosynthesis']).map(function (c) {
         return '<a class="chip" href="#/kereses?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>';
-      }).join('') + '<a class="chip" href="#/tartalom" style="border-style:dashed">' + T('📚 Teljes tartalomjegyzék') + '</a></div>' + (S.newsHomeCard && S.lang === 'hu' ? S.newsHomeCard() : '') + (S.seasonalCard && S.lang === 'hu' ? S.seasonalCard() : '') + (S.srsHomeCard ? S.srsHomeCard() : '') + (S.parentGoalCard ? S.parentGoalCard() : '') + lastHtml + dailyHtml() + examHtml() + factDayHtml() + '</section>' +
+      }).join('') + '<a class="chip" href="#/tartalom" style="border-style:dashed">' + T('📚 Teljes tartalomjegyzék') + '</a></div>' + news + (S.seasonalCard && S.lang === 'hu' ? S.seasonalCard() : '') + (S.srsHomeCard ? S.srsHomeCard() : '') + (S.parentGoalCard ? S.parentGoalCard() : '') + lastHtml + dailyHtml() + examHtml() + factDayHtml() + '</section>' +
       ((S.paths || []).length ? '<div class="section-title"><h2>' + T('🧭 Válassz célt') + (S.lang !== 'hu' ? S.trBadge({}) : '') + '</h2><a href="#/utvonalak">' + T('Összes útvonal →') + '</a></div><p class="muted" style="margin-top:-6px">' + T('Lépésről lépésre végigvezető tanulási tervek, tantárgyakon átívelve.') + '</p><div class="grid"' + S.huAttr({}) + '>' + S.pathCards(4) + '</div>' : '') +
-      S.STAGES.map(function (stg) {
-        var list = S.subjects.filter(function (s) { return (s.stage || 'kozep') === stg[0]; });
-        if (S.lang !== 'hu') list = list.filter(function (s) { return s._tr; }).concat(list.filter(function (s) { return !s._tr && s.region !== 'HU'; }), list.filter(function (s) { return !s._tr && s.region === 'HU'; }));
-        if (!list.length) return '';
-        return '<div class="section-title"><h2>' + T(stg[1]) + '</h2><span class="muted">' + T('{n} tantárgy', { n: list.length }) + '</span></div>' +
-          '<div class="grid">' + list.map(function (s) {
-            var st = subjectStats(s);
-            return '<a class="card tile" style="--tile:' + s.color + '" href="#/tantargy/' + s.id + '">' +
-              '<span class="ico">' + s.icon + '</span><h3>' + esc(s.title) + S.trBadge(s) + '</h3><p' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p>' +
-              '<span class="meta">' + T('{n} lecke · {d} kész', { n: st.total, d: st.done }) + '</span><span class="bar"><i style="width:' + st.pct + '%"></i></span></a>';
-          }).join('') + '</div>';
-      }).join('') +
+      catalog +
       '<div class="section-title"><h2>' + T('Mi miből áll?') + '</h2><a href="#/felfedezo">' + T('Összes →') + '</a></div>' +
       '<p class="muted" style="margin-top:-6px">' + T('Szedd szét, kattints rá, nézz bele. Minden alkatrésznél megtudod, mi az, miből van és hogyan gyártják.') + '</p>' +
       '<div class="grid">' + (S.lang === 'hu' ? models : models.filter(function (m) { return m._tr; }).concat(models.filter(function (m) { return !m._tr; }))).slice(0, 4).map(modelTile).join('') + '</div>' +
-      ((S.courses || []).length ? '<a class="card uni-band" href="#/egyetem" style="text-decoration:none;color:inherit"><span class="ico">🎓</span><span><h2 style="margin:0">' + T('Egyetemistáknak') + '</h2>' +
+      ((S.courses || []).length && k !== 'egyetem' ? '<a class="card uni-band" href="#/egyetem" style="text-decoration:none;color:inherit"><span class="ico">🎓</span><span><h2 style="margin:0">' + T('Egyetemistáknak') + '</h2>' +
         '<span class="muted">' + T('Szakszótár ábrákkal és angol megfelelővel, kattintható képletek, fogalomtérkép és tanulókártyák:') + ' ' +
         S.courses.map(function (c) { return esc(c.title); }).join(', ') + '.</span></span><span class="btn primary">' + T('Megnyitás →') + '</span></a>' : '') +
       (S.pageSport ? '<a class="card uni-band sport-band" href="#/sport" style="text-decoration:none;color:inherit;margin-top:14px"><span class="ico">⚽</span><span><h2 style="margin:0">' + T('Sport és tudomány') + '</h2>' +
         '<span class="muted">' + T('Foci, Forma–1, kosárlabda, úszás, tenisz és még sok más: a sport fizikája, edzéstudomány, rekordok és igaz történetek a kedvenc sportolóidról.') + '</span></span><span class="btn primary">' + T('Megnyitás →') + '</span></a>' : '') +
-      (S.pageTanaroknak ? '<div class="role-row"><a class="card role-card" href="#/tanaroknak"><span class="ico">👩‍🏫</span><b>' + T('Tanároknak') + '</b><small>' + T('Dolgozat-összeállító, osztálydolgozat-link, tanmenet, ötletek az órára') + '</small></a>' +
+      (S.pageTanaroknak ? '<div class="role-row"><a class="card role-card" href="#/tanaroknak"><span class="ico">🍎</span><b>' + T('Tanároknak') + '</b><small>' + T('Dolgozat-összeállító, osztálydolgozat-link, tanmenet, ötletek az órára') + '</small></a>' +
         '<a class="card role-card" href="#/edzoknek"><span class="ico">🏋️</span><b>' + T('Edzőknek') + '</b><small>' + T('Terhelés-kalkulátor, edzéstervezés, sérülésmegelőzés') + '</small></a>' +
-        '<a class="card role-card" href="#/setup"><span class="ico">🏁</span><b>' + T('Motorsport') + '</b><small>' + T('Setup-szimulátor: légy versenymérnök!') + '</small></a></div>' : '') + workshopRow();
+        '<a class="card role-card" href="#/setup"><span class="ico">🏁</span><b>' + T('Motorsport') + '</b><small>' + T('Versenyautó-beállítás (setup): légy versenymérnök!') + '</small></a></div>' : '') + (r ? '' : workshopRow());
     if (S.bindFacts) S.bindFacts(main);
     main.querySelector('#hero-search').addEventListener('submit', function (e) {
       e.preventDefault();
       var q = e.target.q.value.trim();
       if (q) location.hash = '#/kereses?q=' + encodeURIComponent(q);
     });
+    main.querySelectorAll('[data-ksz]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ksz');
+        S.store.set('kezdo.szint', v);
+        var y = window.scrollY; pageHome(); window.scrollTo(0, y);
+        var go = main.querySelector(v ? '#ks-start' : '.ks-opt'); if (go) go.focus({ preventScroll: true });
+        if (S.announce) S.announce(v ? T('Kiválasztva: {x}. Lent a neked ajánlott tantárgyak.', { x: T(szintRow(v)[2]) }) : T('Minden tantárgy látszik.'));
+      });
+    });
+    var vb = main.querySelector('#ks-valt');
+    if (vb) vb.addEventListener('click', function () {
+      var o = main.querySelector('#ks-opts'); o.hidden = !o.hidden; vb.setAttribute('aria-expanded', String(!o.hidden));
+      if (!o.hidden) { var on = o.querySelector('.ks-opt.on') || o.querySelector('.ks-opt'); on.focus(); }
+    });
   }
-
   function examHtml() {
     if (!S.examReminder) return '';
     return S.examReminder() || '<a class="card daily" href="#/felkeszito" style="text-decoration:none;color:inherit"><span class="ico">📅</span><span><b>' + T('Dolgozatot vagy vizsgát írsz?') + '</b><small>' + T('Add meg, miből és mikor: napokra bontott tervet, próbavizsgát és összefoglalót kapsz.') + '</small></span><span class="btn">' + T('Tervet kérek →') + '</span></a>';
@@ -234,7 +336,7 @@
     var st = subjectStats(s);
     main.innerHTML =
       '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + '</span><span>›</span><span>' + esc(s.title) + '</span></nav>' +
-      '<div class="subject-head" style="--tile:' + s.color + '"><span class="ico">' + s.icon + '</span><div><h1>' + esc(s.title) + S.trBadge(s) + '</h1>' +
+      '<div class="subject-head" style="--tile:' + s.color + '"><span class="ico">' + ico1(s.icon) + '</span><div><h1>' + esc(s.title) + S.trBadge(s) + '</h1>' +
       '<p class="lead" style="margin:0"' + S.huTitleAttr(s) + '>' + esc(s.description) + '</p></div></div>' +
       (s.intro ? '<div class="lesson-body"' + S.huAttr(s) + '>' + md(s.intro) + '</div>' : '') +
       '<div class="row" style="--tile:' + s.color + ';margin-top:10px"><span class="muted">' + T('{d} / {n} lecke kész', { d: st.done, n: st.total }) + '</span><span class="bar" style="flex:1;max-width:260px"><i style="width:' + st.pct + '%"></i></span></div>' +
@@ -255,6 +357,46 @@
     var own = S.factsFor('lecke:' + key), rest = S.factsFor('tantargy:' + sid, { subject: sid }).filter(function (f) { return own.indexOf(f) < 0; });
     var off = rest.length ? (new Date().getDate() + key.length) % rest.length : 0;
     return own.concat(rest.slice(off).concat(rest.slice(0, off))).slice(0, Math.max(own.length, 2)).slice(0, 4);
+  }
+
+  /* 🔗 Megosztás: a statikus, kereshető leckeoldal címe (tools/seo.js: /l/<tantárgy>/<lecke>.html minden tantárgy minden
+   * leckéjére; angolul /en/l/… csak a lefordítottakra) – üzenetküldőben ez ad előnézetet (cím, leírás, kép). Fájlból
+   * (file://) megnyitva is a mitudi.hu címet adja. Ha nincs statikus oldal, a #/lecke/… mélylink megy. */
+  var SITE = 'https://mitudi.hu/';
+  function shareUrl(s, l) {
+    if (!s || !l || !s.lessons || s.lessons.indexOf(l) < 0) return SITE + location.hash;
+    return SITE + (S.lang !== 'hu' && l._tr ? 'en/' : '') + 'l/' + encodeURIComponent(s.id) + '/' + encodeURIComponent(l.id) + '.html';
+  }
+  S.lessonShareUrl = function (sid, lid) { var s = subjectById(sid), l = s && s.lessons.filter(function (x) { return x.id === lid; })[0]; return l ? shareUrl(s, l) : SITE + '#/lecke/' + sid + '/' + lid; };
+  function copyText(txt, done) {
+    function legacy() {
+      var ta = document.createElement('textarea'), ok = false;
+      ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, legacy);
+    else legacy();
+  }
+  function bindShare(btn, s, l) {
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var url = shareUrl(s, l);
+      function copy() {
+        copyText(url, function (ok) {
+          var old = btn.parentNode.querySelector('.ks-share-url'); if (old) old.remove();
+          if (ok) { btn.textContent = T('✓ Link kimásolva'); toast(T('🔗 Link kimásolva: {u}', { u: url })); setTimeout(function () { btn.textContent = T('🔗 Megosztás'); }, 2500); }
+          else { /* a vágólap nem érhető el: a link kijelölve, kézzel másolható */
+            btn.insertAdjacentHTML('afterend', '<input class="ks-share-url" readonly aria-label="' + esc(T('A lecke linkje')) + '" value="' + esc(url) + '">');
+            var inp = btn.parentNode.querySelector('.ks-share-url'); inp.focus(); inp.select();
+            toast(T('Másold ki a linket: Ctrl+C (telefonon: tartsd rajta az ujjad)'));
+          }
+        });
+      }
+      if (navigator.share) navigator.share({ title: l.title + ' – ' + s.title, text: l.summary || '', url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+      else copy();
+    });
   }
 
   function pageLesson(sid, lid) {
@@ -288,9 +430,9 @@
       if (hasUni) { body = '<details class="school-fold"><summary>' + T('🎒 Iskolai magyarázat (alapok) – kattints a lenyitáshoz') + '</summary>' + body + widgets + '</details>'; widgets = ''; }
     }
     main.innerHTML =
-      '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + T('{n}. lecke', { n: idx + 1 }) + '</span></nav>' +
+      '<div class="ks-crumbrow"><nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><a href="#/tantargy/' + s.id + '">' + esc(s.title) + '</a><span>›</span><span>' + T('{n}. lecke', { n: idx + 1 }) + '</span></nav>' + S.szintCimke(S.szintOf(s)) + '</div>' +
       '<div class="lesson"><article class="lesson-body">' +
-      '<div class="row" style="gap:8px;margin-bottom:6px"><span class="badge ' + lv[1] + '">' + lv[0] + '</span>' + (l.minutes ? '<span class="badge">' + T('⏱ kb. {n} perc', { n: l.minutes }) + '</span>' : '') + S.trBadge(l._tr ? l : (s.region === 'HU' || l.region === 'HU' ? { region: 'HU' } : l)) + '</div>' +
+      '<div class="row" style="gap:8px;margin-bottom:6px"><span class="badge ' + lv[1] + '">' + lv[0] + '</span>' + (l.minutes ? '<span class="badge">' + T('⏱ kb. {n} perc', { n: l.minutes }) + '</span>' : '') + S.trBadge(l._tr ? l : (s.region === 'HU' || l.region === 'HU' ? { region: 'HU' } : l)) + '<button type="button" class="btn sm ks-share" id="ks-share" title="' + esc(T('A lecke nyilvános oldalának linkje – üzenetben címmel és leírással jelenik meg')) + '">' + T('🔗 Megosztás') + '</button></div>' +
       '<div' + S.huTitleAttr(l) + '><h1>' + esc(l.title) + '</h1><p class="lead">' + esc(l.summary) + '</p></div>' + (S.toolsHtml ? S.toolsHtml('lecke:' + key) : '') +
       (S.routes && S.routes.hangos ? '<p class="hg-listen"><a class="btn sm" href="#/hangos/' + s.id + '/' + l.id + '">' + T('🎧 Hallgasd meg') + '</a></p>' : '') +
       uniTop + '<div class="i18n-content"' + S.huAttr(l) + '>' + body + '</div>' + widgets +
@@ -309,6 +451,7 @@
       }).join('') + (l.quiz ? '<li><a href="#kviz" data-jump="kviz">' + T('Kvíz') + '</a></li>' : '') + '</ol></aside></div>';
 
     if (S.bindFacts) S.bindFacts(main);
+    bindShare(main.querySelector('#ks-share'), s, l);
     if (S.bindTools) S.bindTools(main, 'lecke:' + key, { title: l.title, href: '#/lecke/' + key, kind: s.title + ' · lecke', icon: s.icon }, main.querySelector('.lesson-body'));
     var doneBtn = main.querySelector('#done');
     function paintDone() {
@@ -402,12 +545,13 @@
   function buildIndex() {
     index = [];
     S.subjects.forEach(function (s) {
-      index.push({ hu: !s._tr, kind: 'Tantárgy', icon: s.icon, title: s.title, sub: s.description, href: '#/tantargy/' + s.id, text: s.description + ' ' + (s.intro || '') });
+      var slv = S.szintOf(s);
+      index.push({ hu: !s._tr, lvl: slv, kind: 'Tantárgy', icon: ico1(s.icon), title: s.title, sub: s.description, href: '#/tantargy/' + s.id, text: s.description + ' ' + (s.intro || '') });
       s.lessons.forEach(function (l) {
         var txt = [l.summary, (l.tags || []).join(' ')].concat((l.sections || []).map(function (x) { return (x.title || '') + ' ' + (x.text || '') + ' ' + (x.tip || '') + ' ' + (x.warn || ''); })).join(' ');
         var lu = S.lessonUni[s.id + '/' + l.id];
         if (lu) txt += ' ' + lu.text + ' ' + (lu.glossary || []).map(function (g) { return g.hu + ' ' + (g.en || '') + ' ' + (g.latin || ''); }).join(' ');
-        index.push({ hu: !l._tr, kind: 'Lecke', icon: s.icon, title: l.title, sub: s.title + ' · ' + l.summary, href: '#/lecke/' + s.id + '/' + l.id, text: txt, tags: (l.tags || []).join(' ') });
+        index.push({ hu: !l._tr, lvl: slv, kind: 'Lecke', icon: ico1(s.icon), title: l.title, sub: s.title + ' · ' + l.summary, href: '#/lecke/' + s.id + '/' + l.id, text: txt, tags: (l.tags || []).join(' ') });
       });
     });
     Object.keys(S.models).forEach(function (k) {
@@ -421,13 +565,13 @@
       var t = S.troubles[k], ref = (t.lessons || [])[0];
       if (!ref) return;
       var sid = ref.split('/')[0], sub = S.subjects.filter(function (x) { return x.id === sid; })[0];
-      index.push({ hu: true, kind: 'Hibakereső', icon: '🛠️', title: t.title, sub: (sub ? sub.title + ' · ' : '') + T('lépésről lépésre hibakeresés'), href: '#/lecke/' + ref,
+      index.push({ hu: true, lvl: sub ? S.szintOf(sub) : '', kind: 'Hibakereső', icon: '🛠️', title: t.title, sub: (sub ? sub.title + ' · ' : '') + T('lépésről lépésre hibakeresés'), href: '#/lecke/' + ref,
         text: t.intro + ' ' + Object.keys(t.nodes).map(function (n) { return (t.nodes[n].q || '') + ' ' + (t.nodes[n].result || ''); }).join(' ') });
     });
     (S.courses || []).forEach(function (c) {
-      index.push({ hu: true, kind: 'Egyetem', icon: c.icon, title: c.title, sub: c.description, href: '#/egyetem/' + c.id, text: c.description + ' ' + (c.intro || '') });
+      index.push({ hu: true, lvl: 'egyetem', kind: 'Egyetem', icon: ico1(c.icon), title: c.title, sub: c.description, href: '#/egyetem/' + c.id, text: c.description + ' ' + (c.intro || '') });
       c.terms.forEach(function (t) {
-        index.push({ hu: true, kind: 'Szakszó', icon: c.icon, title: t.term, sub: c.title + ' · ' + t.short, href: '#/egyetem/' + c.id + '/fogalom/' + t.id,
+        index.push({ hu: true, lvl: 'egyetem', kind: 'Szakszó', icon: ico1(c.icon), title: t.term, sub: c.title + ' · ' + t.short, href: '#/egyetem/' + c.id + '/fogalom/' + t.id,
           text: [t.short, t.text, t.example, t.pitfall].join(' '), tags: (t.en || '') + ' ' + (t.tags || '') });
       });
     });
@@ -479,7 +623,8 @@
     if (!index) buildIndex();
     var terms = norm(q).split(/\s+/).filter(function (t) { return t.length > 0; });
     if (!terms.length) return [];
-    var out = [];
+    var out = [], mine = S.kezdoSzint();
+    if (mine === 'tanar') mine = '';
     index.forEach(function (it) {
       var sc = 0;
       for (var i = 0; i < terms.length; i++) {
@@ -503,6 +648,7 @@
       if (it.boost) sc += it.boost;
       if (S.lang !== 'hu' && !it.hu) sc += 6; /* más nyelven a lefordított tartalom előre kerül */
       if (it.weak) sc = Math.round(sc * 0.55); /* a hosszú „Tudtad?”-címek ne nyomják el a modelleket, leckéket */
+      if (mine && it.lvl === mine) sc += 30; /* a kezdőlapon választott szint találatai előre kerülnek */
       out.push({ it: it, sc: sc });
     });
     out.sort(function (a, b) { return b.sc - a.sc; });
@@ -518,7 +664,7 @@
     return t;
   }
   function resultRow(it, q, hi) {
-    return '<a class="sr' + (hi ? ' hi' : '') + '" href="' + it.href + '"><span class="ico">' + it.icon + '</span><span class="t"' + (it.hu && S.lang !== 'hu' ? ' lang="hu"' : '') + '><b>' + mark(it.title, q) + '</b><span>' + esc(it.sub) + '</span></span><span class="badge kind">' + T(it.kind) + '</span></a>';
+    return '<a class="sr' + (hi ? ' hi' : '') + '" href="' + it.href + '"><span class="ico">' + it.icon + '</span><span class="t"' + (it.hu && S.lang !== 'hu' ? ' lang="hu"' : '') + '><b>' + mark(it.title, q) + '</b><span>' + esc(it.sub) + '</span></span><span class="ks-sr-tags">' + (it.lvl ? S.szintCimke(it.lvl) : '<span class="ks-lvl ks-lvl-all">' + T('mindenkinek') + '</span>') + '<span class="badge kind">' + T(it.kind) + '</span></span></a>';
   }
   function pageSearch(q) {
     setNav(''); title(T('Keresés: {q}', { q: q }));
@@ -541,14 +687,14 @@
         'A név kérdés és válasz egyszerre: **„Mi tudi?”** – mit tudsz már, és mit tudhatsz meg ma? A kalauzunk egy kíváncsi ' + (S.kabalaNev ? S.kabalaNev().toLowerCase() : 'gepárd') + ', aki végigkísér a gyerekeknek szóló részeken. ' +
         'A tananyag szabadon felhasználható (kód: MIT, tartalom: CC BY 4.0), a webcím: **mitudi.hu**.') + '</section>' +
       '<h1>' + S.t('Hogyan töltsem le és használjam?') + '</h1>' + md(
-        'A MiTudi egy egyszerű weboldal, ami **teljesen a saját gépeden fut**: nem kell hozzá internet, regisztráció vagy telepítés.\n\n' +
+        'A MiTudi egy egyszerű weboldal, amely **teljesen a saját gépeden fut**: nem kell hozzá internet, regisztráció vagy telepítés.\n\n' +
         '**1. lehetőség: egyetlen fájl.** Töltsd le a `mitudi-offline.html` fájlt (a `dist` mappában található, lásd a lenti gombot), és nyisd meg dupla kattintással bármilyen böngészőben. Pendrive-ra is másolható, e-mailben is elküldhető. Angol nyelvű egyfájlos változat: `mitudi-offline-en.html`.\n\n' +
         '**2. lehetőség: a teljes mappa.** Töltsd le a projektet ZIP-ként (GitHubon: Code → Download ZIP), csomagold ki, és nyisd meg az `index.html` fájlt.\n\n' +
         '**3. lehetőség: telepítés alkalmazásként.** Ha a tananyag egy weboldalon van közzétéve (például az iskola szerverén), a böngésző menüjében válaszd a „Telepítés” vagy „Hozzáadás a kezdőképernyőhöz” lehetőséget. Az első megnyitás után offline is működik, telefonon is.\n\n' +
         'A haladásod (elvégzett leckék, kvízeredmények) a böngésződben tárolódik ezen az eszközön. Ha másik gépre ülsz, ott elölről indul.\n\n' +
         'A tananyag bővíthető: minden tantárgy és modell egy-egy külön fájl a `data` mappában. A leírás a `README.md` fájlban van.') +
       '<p class="row dl-files" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="dist/mitudi-offline.html" download hreflang="hu">⬇ mitudi-offline.html (🇭🇺 magyar)</a><a class="btn" href="dist/mitudi-offline-en.html" download hreflang="en" lang="en">⬇ mitudi-offline-en.html (🇬🇧 English)</a></p>' +
-      '<div class="row" style="margin-top:12px"><button class="btn" id="reset" type="button">' + S.t('Haladás törlése ezen az eszközön') + '</button></div>' + (S.statPanel ? S.statPanel() : '') + '</article>';
+      '<div class="row" style="margin-top:12px"><button class="btn" id="reset" type="button">' + S.t('Haladás törlése ezen az eszközön') + '</button></div>' + (S.statPanel ? S.statPanel() : '') + '<p class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#/adatvedelem">' + T('🔒 Adatvédelem') + '</a><a class="btn" href="#/feltetelek">' + T('📜 Feltételek') + '</a><a class="btn" href="#/kapcsolat">' + T('✉️ Kapcsolat') + '</a></p></article>';
     if (S.bindStatPanel) S.bindStatPanel(main);
     main.querySelector('#reset').addEventListener('click', function () {
       if (confirm('Biztosan törlöd az összes elvégzett leckét és kvízeredményt?')) {
@@ -563,7 +709,7 @@
       '<article class="lesson-body"><section class="card pad mt-about">' + (S.kabala ? '<span class="mt-kabala">' + S.kabala('koszon', 96) + '</span>' : '') + '<h2 style="margin-top:0">' + T('Mi a MiTudi?') + '</h2>' + md(T('ABOUT_INTRO_MD')) + '</section>' +
       '<h1>' + T('Hogyan töltsem le és használjam?') + '</h1>' + md(T('ABOUT_HOWTO_MD')) +
       '<p class="row dl-files" style="gap:8px;flex-wrap:wrap"><a class="btn primary" href="dist/mitudi-offline.html" download hreflang="hu">⬇ mitudi-offline.html (🇭🇺 Hungarian)</a><a class="btn" href="dist/mitudi-offline-en.html" download hreflang="en" lang="en">⬇ mitudi-offline-en.html (🇬🇧 English)</a></p>' +
-      '<div class="row" style="margin-top:12px"><button class="btn" id="reset" type="button">' + T('Haladás törlése ezen az eszközön') + '</button></div>' + (S.statPanel ? S.statPanel() : '') + '</article>';
+      '<div class="row" style="margin-top:12px"><button class="btn" id="reset" type="button">' + T('Haladás törlése ezen az eszközön') + '</button></div>' + (S.statPanel ? S.statPanel() : '') + '<p class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="#/adatvedelem">' + T('🔒 Adatvédelem') + '</a><a class="btn" href="#/feltetelek">' + T('📜 Feltételek') + '</a><a class="btn" href="#/kapcsolat">' + T('✉️ Kapcsolat') + '</a></p></article>';
     if (S.bindStatPanel) S.bindStatPanel(main);
     main.querySelector('#reset').addEventListener('click', function () {
       if (confirm(T('Biztosan törlöd az összes elvégzett leckét és kvízeredményt?'))) {
@@ -698,6 +844,8 @@
 
   /* ---------- fejléc keresője ---------- */
   var input = document.getElementById('search');
+  /* telefonon rövid helyőrző, hogy ne vágódjon le */
+  if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) input.placeholder = T('Keress… pl. atom, Ohm-törvény');
   var pop = document.getElementById('search-pop');
   var hi = -1, cur = [];
   function closePop() { pop.hidden = true; hi = -1; }
@@ -730,10 +878,12 @@
   S.level = S.store.get('level', 'iskolai');
   var levelBtn = document.getElementById('level');
   function paintLevel() {
-    levelBtn.innerHTML = S.level === 'egyetem' ? '🎓 <span>' + T('Egyetemi') + '</span>' : '🎒 <span>' + T('Iskolai') + '</span>';
-    levelBtn.title = S.level === 'egyetem' ? T('Mélységi szint: egyetemi (elmélet, képletek, angol szakszavak). Kattints a váltáshoz!') : T('Mélységi szint: iskolai és szakmai. Kattints a váltáshoz!');
-    /* a látható felirat (Iskolai/Egyetemi) is legyen benne az akadálymentes névben (WCAG 2.5.3) */
-    levelBtn.setAttribute('aria-label', (S.level === 'egyetem' ? T('Egyetemi') : T('Iskolai')) + ' – ' + T('Mélységi szint váltása'));
+    var uni = S.level === 'egyetem', nm = uni ? T('Egyetemi') : T('Iskolai');
+    /* szöveges címke: asztalon „Mélységi szint: Iskolai”, telefonon „Iskolai” (a hátizsák magában nem mond semmit) */
+    levelBtn.innerHTML = '<span class="lv-ico" aria-hidden="true">' + (uni ? '🎓' : '🎒') + '</span> <span class="lv-pre">' + T('Mélységi szint:') + '</span> <span class="lv-t">' + nm + '</span>';
+    levelBtn.title = uni ? T('Mélységi szint: Egyetemi (elmélet, képletek, angol szakszavak). Kattints, és visszavált Iskolaira!') : T('Mélységi szint: Iskolai (közérthető magyarázatok). Kattints, és átvált Egyetemire!');
+    /* a látható felirat is legyen benne az akadálymentes névben (WCAG 2.5.3) */
+    levelBtn.setAttribute('aria-label', T('Mélységi szint:') + ' ' + nm + ' – ' + T('váltás'));
     document.documentElement.setAttribute('data-level', S.level);
   }
   S.setLevel = function (lv) {
@@ -874,9 +1024,9 @@
   var installEvt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); installEvt = e;
-    var foot = document.querySelector('.foot p');
+    var foot = document.querySelector('.foot .foot-legal') || document.querySelector('.foot p');
     if (foot && !document.getElementById('install-btn')) {
-      foot.insertAdjacentHTML('beforeend', ' · <button type="button" class="linkish" id="install-btn">' + T('📲 Telepítés alkalmazásként') + '</button>');
+      foot.insertAdjacentHTML('beforeend', ' <button type="button" class="linkish" id="install-btn">' + T('📲 Telepítés alkalmazásként') + '</button>');
       document.getElementById('install-btn').addEventListener('click', function () {
         if (!installEvt) return;
         installEvt.prompt();

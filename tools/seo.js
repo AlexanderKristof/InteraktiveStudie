@@ -56,6 +56,9 @@ const EN_OK = SE && SE.lang === 'en';
 const cname = fs.existsSync(path.join(root, 'CNAME')) ? fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim() : '';
 const BASE = (cname ? 'https://' + cname : 'https://mitudi.hu') + '/';
 const BRAND = 'MiTudi';
+/* egységes megosztási előnézetkép (1200×630 JPEG) minden statikus oldalon – ha nincs meg, a generálás leáll */
+const OG_IMAGE = 'icons/og-image.jpg';
+if (!fs.existsSync(path.join(root, OG_IMAGE))) { console.error('Hiányzik az előnézetkép: ' + OG_IMAGE); process.exit(1); }
 
 /* ---------- segédek ---------- */
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -90,11 +93,11 @@ const MARK = '<svg class="sx-mark" viewBox="0 0 512 512" aria-hidden="true"><rec
 const pages = [];
 const APP = 'https://mitudi.hu/';
 const TXT = {
-  hu: { open: '▶ Megnyitás', openFull: '▶ Megnyitás az interaktív ' + BRAND + 'ban', crumbs: 'Morzsamenü', locale: 'hu_HU',
+  hu: { open: '▶ Megnyitás', openFull: '▶ Megnyitás az interaktív ' + BRAND + 'ban', crumbs: 'Morzsamenü', locale: 'hu_HU', imgAlt: BRAND + ' – ingyenes, interaktív tananyag, offline is működik',
     foot: '<b>' + BRAND + '</b> – ingyenes, interaktív tananyag, offline is működik. Ez az oldal a tananyag szöveges változata; a kvízek, ábrák és szimulációk az interaktív változatban vannak.',
     ai: '🤖 Mesterséges intelligencia segítségével készült – az MI és az ember is tévedhet, fontos ügyekben ellenőrizd más forrásból is. Hibát találtál?', mail: 'Írd meg nekünk!', subj: 'Hibajelzés: ',
     all: 'Minden oldal', openApp: BRAND + ' megnyitása', lic: 'Tananyag: CC BY 4.0, kód: MIT' },
-  en: { open: '▶ Open', openFull: '▶ Open in interactive ' + BRAND, crumbs: 'Breadcrumb', locale: 'en_GB',
+  en: { open: '▶ Open', openFull: '▶ Open in interactive ' + BRAND, crumbs: 'Breadcrumb', locale: 'en_GB', imgAlt: BRAND + ' – free, interactive learning that also works offline',
     foot: '<b>' + BRAND + '</b> – free, interactive learning that also works offline. This page is the text version of the material; the quizzes, figures and simulations are in the interactive version.',
     ai: '🤖 Made with the help of artificial intelligence (the English translation too) – both AI and people can make mistakes, so check important things in other sources as well. Found a mistake?', mail: 'Tell us!', subj: 'Error report: ',
     all: 'All English pages', openApp: 'Open ' + BRAND, lic: 'Content: CC BY 4.0, code: MIT' }
@@ -103,7 +106,7 @@ function page(o) {
   /* o: { file (gyökérhez képest), url (kanonikus, gyökérhez képest), title, desc, crumbs: [[szöveg, href]], body, app (hash útvonal), type, ld, lang, alt } */
   const lang = o.lang || 'hu', T = TXT[lang];
   const depth = o.file.split('/').length - 1, up = depth ? '../'.repeat(depth) : './';
-  const canon = BASE + o.url, img = BASE + 'icons/og-image.jpg', fullTitle = o.title + ' | ' + BRAND;
+  const canon = BASE + o.url, img = BASE + OG_IMAGE, fullTitle = o.title + ' | ' + BRAND;
   const ld = Object.assign({ '@context': 'https://schema.org' }, o.ld || { '@type': 'WebPage' }, { url: canon, name: o.title, description: o.desc, inLanguage: lang,
     isPartOf: { '@type': 'WebSite', name: BRAND, url: BASE }, publisher: { '@type': 'EducationalOrganization', name: BRAND, url: BASE } });
   const crumbs = [[BRAND, lang === 'en' ? up + 'en/index.html' : up + 'o/tartalom.html']].concat(o.crumbs || []);
@@ -115,8 +118,8 @@ function page(o) {
     '<title>' + esc(fullTitle) + '</title>\n<meta name="description" content="' + esc(o.desc) + '">\n<link rel="canonical" href="' + esc(canon) + '">\n' + alts +
     '<meta property="og:type" content="' + (o.type || 'website') + '">\n<meta property="og:site_name" content="' + BRAND + '">\n<meta property="og:locale" content="' + T.locale + '">\n' +
     '<meta property="og:title" content="' + esc(o.title) + '">\n<meta property="og:description" content="' + esc(o.desc) + '">\n<meta property="og:url" content="' + esc(canon) + '">\n' +
-    '<meta property="og:image" content="' + img + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' +
-    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(o.title) + '">\n<meta name="twitter:description" content="' + esc(o.desc) + '">\n<meta name="twitter:image" content="' + img + '">\n' +
+    '<meta property="og:image" content="' + img + '">\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="' + esc(T.imgAlt) + '">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="' + esc(o.title) + '">\n<meta name="twitter:description" content="' + esc(o.desc) + '">\n<meta name="twitter:image" content="' + img + '">\n<meta name="twitter:image:alt" content="' + esc(T.imgAlt) + '">\n' +
     '<meta name="theme-color" content="#1f4fd1">\n<link rel="icon" href="' + up + 'icons/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="' + up + 'icons/apple-touch-icon.png">\n' +
     '<link rel="stylesheet" href="' + up + 'css/seo.css">\n<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>\n</head>\n<body>\n' +
     '<header class="sx-top"><a class="sx-brand" href="' + (lang === 'en' ? up + 'en/index.html' : up + 'index.html') + '">' + MARK + '<span>Mi<b>Tudi</b></span></a>' +
@@ -215,6 +218,9 @@ const CORE = [
   ['edzoknek', '🏋️', 'Edzőknek', 'Terhelés-kalkulátor, edzéstervezés és sérülésmegelőzés.'],
   ['setup', '🏁', 'Versenyautó setup-szimulátor', 'Légy versenymérnök: állítsd be az autót, és nézd meg, hogyan változik a köridő.'],
   ['ismetles', '🔁', 'Okos ismétlés', 'Elosztott ismétlés az egész programban: mindig azt kérdezi, amit épp felejtenél.'],
+  ['adatvedelem', '🔒', 'Adatvédelem', 'Milyen adat keletkezik, hol marad, ki látja és hogyan törölheted – közérthetően, szülőknek és tanároknak.'],
+  ['kapcsolat', '✉️', 'Kapcsolat', 'E-mail, hibajelzés, tanároknak és iskoláknak.'],
+  ['feltetelek', '📜', 'Felhasználási feltételek', 'Ingyenes, oktatási célú; licenc és illem az online részeken.'],
   ['nevjegy', 'ℹ️', 'Letöltés és használat', 'Mi a MiTudi, hogyan töltheted le, és hogyan használhatod internet nélkül, telefonon is.']
 ];
 const seenTool = new Set();
@@ -311,6 +317,29 @@ if (EN_OK && (enSubj.length || enModels.length)) {
 }
 
 /* ---------- kiírás ---------- */
+/* <lastmod> a sitemapben: ha egy oldal törzse (<body>…) nem változott, megmarad az előző sitemap dátuma; ha változott (vagy új), a mai nap.
+ * Előző dátum híján (első futás) a fájl utolsó git-commitjának napja. A <head> (meta) változása nem számít tartalomváltozásnak. */
+const TODAY = new Date().toISOString().slice(0, 10);
+const bodyOf = h => { const i = h.indexOf('<body>'); return i < 0 ? h : h.slice(i); };
+const oldMod = {};
+try { for (const m of fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>(?:<[^>]*>)*?<lastmod>([\d-]+)<\/lastmod>/g)) oldMod[m[1].replace(/&amp;/g, '&')] = m[2]; } catch (e) { /* nincs még sitemap */ }
+let gitMod = null;
+const gitDate = f => {
+  if (!gitMod) {
+    gitMod = {};
+    try {
+      let d = '';
+      require('child_process').execFileSync('git', ['log', '--format=@%cs', '--name-only', '--', 'l', 'm', 'e', 'o', 'en', 'index.html'], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] })
+        .split('\n').forEach(x => { if (x[0] === '@') d = x.slice(1); else if (x && !gitMod[x]) gitMod[x] = d; });
+    } catch (e) { /* nincs git */ }
+  }
+  return gitMod[f];
+};
+pages.forEach(p => {
+  const f = path.join(root, p.file);
+  let prev = null; try { prev = fs.readFileSync(f, 'utf8'); } catch (e) { /* új oldal */ }
+  p.lastmod = prev != null && bodyOf(prev) === bodyOf(p.html) && (oldMod[BASE + p.url] || gitDate(p.file)) || TODAY;
+});
 ['l', 'm', 'e', 'o', 'en'].forEach(d => fs.rmSync(path.join(root, d), { recursive: true, force: true }));
 let bytes = 0;
 pages.forEach(p => {
@@ -320,6 +349,8 @@ pages.forEach(p => {
   bytes += Buffer.byteLength(p.html);
 });
 const urls = [''].concat(pages.map(p => p.url));
+const modOf = { '': pages.reduce((a, p) => (p.lastmod > a ? p.lastmod : a), gitDate('index.html') || '') };
+pages.forEach(p => { modOf[p.url] = p.lastmod; });
 /* hreflang-párok a sitemapben is (a gyökér = magyar alkalmazás ↔ en/ angol kezdőlap) */
 const altOf = { '': EN_OK && pages.some(p => p.url === 'en/') ? 'en/' : null };
 pages.forEach(p => { if (p.alt != null) altOf[p.url] = p.alt; });
@@ -329,7 +360,7 @@ const altXml = u => {
   return '<xhtml:link rel="alternate" hreflang="hu" href="' + esc(BASE + hu) + '"/><xhtml:link rel="alternate" hreflang="en" href="' + esc(BASE + en) + '"/><xhtml:link rel="alternate" hreflang="x-default" href="' + esc(BASE + hu) + '"/>';
 };
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  urls.map(u => '  <url><loc>' + esc(BASE + u) + '</loc>' + altXml(u) + (u === '' ? '<priority>1.0</priority>' : '') + '</url>').join('\n') + '\n</urlset>\n';
+  urls.map(u => '  <url><loc>' + esc(BASE + u) + '</loc>' + altXml(u) + '<lastmod>' + modOf[u] + '</lastmod>' + (u === '' ? '<priority>1.0</priority>' : '') + '</url>').join('\n') + '\n</urlset>\n';
 fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 fs.writeFileSync(path.join(root, 'robots.txt'), '# MiTudi – minden tartalom szabadon bejárható. A statikus, kereshető oldalakat a tools/seo.js generálja.\nUser-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /supabase/\n\nSitemap: ' + BASE + 'sitemap.xml\n');
 

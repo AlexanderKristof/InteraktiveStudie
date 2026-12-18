@@ -142,7 +142,7 @@ STUDIE.addSubject({
     {
       id: 'gaz-alapok',
       title: 'Gázszerelés alapjai (elmélet)',
-      level: 2, minutes: 12,
+      level: 1, minutes: 12,
       summary: 'Ki szerelhet gázt, hogyan ismered fel a szivárgást, mit tegyél gázszagnál, és miért életveszélyes a szén-monoxid.',
       tags: ['gáz', 'földgáz', 'PB-gáz', 'gázszivárgás', 'gázszag', 'szén-monoxid', 'CO', 'CO-érzékelő', 'gázszerelő', 'kémény', 'égéstermék'],
       sections: [

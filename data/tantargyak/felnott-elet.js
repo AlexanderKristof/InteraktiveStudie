@@ -213,7 +213,7 @@ STUDIE.addSubject({
     {
       id: 'munkaszerzodes',
       title: 'Munkaszerződés és munkajog alapjai',
-      level: 2, minutes: 18,
+      level: 1, minutes: 18,
       summary: 'A Munka törvénykönyve (2012. évi I. törvény) legfontosabb szabályai: szerződés, próbaidő, munkaidő, szabadság, betegség, felmondás, végkielégítés, fiatalok védelme.',
       tags: ['Munka törvénykönyve', 'Mt.', 'munkaszerződés', 'próbaidő', 'munkaidő', 'túlóra', 'rendkívüli munkaidő', 'szabadság', 'pótszabadság', 'betegszabadság', 'felmondás', 'felmondási idő', 'végkielégítés', 'fiatal munkavállaló', 'minimálbér', 'garantált bérminimum'],
       sections: [

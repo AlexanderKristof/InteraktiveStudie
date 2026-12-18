@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-18-kezdolap-bizalom', date: '2026-12-18', title: '🧭 Könnyebb első lépés: „Hányadikos vagy?” választó, szintcímkék, megosztás; 🔒 adatvédelmi oldal; ✕ működő kilépés a párbajban',
+    plus: [['+6', 'szint a kezdőlapi választóban'], ['+1', 'nagy „Kezdd itt” gomb'], ['+3', 'új oldal: Adatvédelem, Feltételek, Kapcsolat'], ['365', 'lecke megosztható előnézettel'], ['10', 'lecke nehézségi szintje javítva'], ['+35', 'helyesírási javítás (Ohm-törvény)']],
+    items: [
+      ['🧭 A kezdőlapon kiválaszthatod, hányadikos vagy, vagy mit tanulsz – az ehhez illő tantárgyak kerülnek előre, és egy „Kezdd itt” gomb azonnal elindít', '#/'],
+      ['🏷️ Szintcímke a keresési találatokon, a leckéken és a tantárgykártyákon; a nehézség most alapszint / középszint / haladó', '#/'],
+      ['🔗 Megosztás gomb a leckéken: üzenetküldőben címmel és leírással jelenik meg', '#/lecke/fizika/elektromossag'],
+      ['🔒 Új Adatvédelem oldal közérthetően (gyerekeknek röviden is), a statisztika itt kikapcsolható, és minden helyi adat egy gombbal törölhető', '#/adatvedelem'],
+      ['📜 Felhasználási feltételek és ✉️ Kapcsolat oldal; a láblécben név szerint', '#/kapcsolat'],
+      ['⚔️ Párbaj: a Kilépés gomb most minden helyzetben működik, és alapból iskolai kérdések jönnek', '#/parbaj'],
+      ['🛡️ Párbajszoba: „Biztonságban játszani” tájékoztató a becenév mellett, és bármikor elhagyható a szoba', '#/szoba']
+    ] });
+
   N({ id: '2026-12-16-modellek-fuzetek-heti', date: '2026-12-16', title: '🏆 Heti kihívás ranglistával, 🏆 bajnokság a párbajszobában, 6 új modell és 4 új képes füzet',
     plus: [['+6', 'szétszedhető modell (39 → 45)'], ['+75', 'új alkatrész-magyarázat'], ['+42', 'modellkvíz-kérdés'], ['+4', 'képes füzet (16 → 20)'], ['+70', 'füzetoldal'], ['+20', 'füzetkvíz-kérdés'], ['10 000', 'pont a heti kihívásban'], ['+19', 'kitűző (heti + szoba)']],
     items: [

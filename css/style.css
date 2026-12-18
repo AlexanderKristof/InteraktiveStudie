@@ -5292,3 +5292,108 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .szc-tab th, .szc-tab td { padding: 6px 6px; } .szc-tab { font-size: .88rem; }
   .szk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==== Párbaj kilépés + párbajszoba biztonsági tájékoztató (szb-safe, szb-leave) – js/parbaj.js, js/szobak.js ==== */
+.szb-safe { margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, transparent); font-size: .92rem; line-height: 1.45; }
+.szb-safe-h { margin: 0 0 4px; }
+.szb-safe ul { margin: 0; padding-left: 1.2em; }
+.szb-safe li { margin: 2px 0; }
+.szb-safe-more { margin: 6px 0 0; font-size: .88rem; }
+.szb-safe a { overflow-wrap: anywhere; }
+.szb-leave { white-space: nowrap; }
+@media (max-width: 640px) {
+  .szb-safe { font-size: .9rem; padding: 8px 10px; }
+  .szb-headr { justify-content: flex-start; }
+}
+
+/* ==== bizalmi oldalak (js/jogi.js) + lábléc ==== */
+.foot .foot-brand { margin: 0 0 8px; }
+.foot .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 900px; margin: 0 auto 6px; }
+.foot .foot-links a { display: inline-block; padding: 4px 8px; border-radius: 8px; color: var(--fg-2); text-decoration: none; overflow-wrap: anywhere; }
+.foot .foot-links a:hover, .foot .foot-links a:focus-visible { background: var(--surface-2); color: var(--accent); text-decoration: underline; }
+.foot .foot-legal { padding-top: 6px; border-top: 1px dashed var(--line); font-size: .86rem; }
+.foot .foot-legal a { color: var(--muted); }
+.jg { max-width: 820px; }
+.jg h2 { margin-top: 1.6em; }
+.jg-lead { font-size: 1.05rem; color: var(--fg-2); }
+.jg-kids { border-left: 5px solid var(--brand-2, #ffc246); background: var(--surface); margin: 16px 0; }
+.jg-kids h2 { margin-top: 0; }
+.jg-kids ul { margin: 0; padding-left: 1.2em; line-height: 1.7; font-size: 1.02rem; }
+.jg-row { gap: 8px; flex-wrap: wrap; }
+.jg-more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.jg-upd { font-size: .85rem; }
+.jg-mail .jg-big { font-size: 1.35rem; font-weight: 700; margin: 0 0 8px; overflow-wrap: anywhere; }
+.jg a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .foot .foot-links { gap: 2px 2px; }
+  .foot .foot-links a { padding: 6px 7px; }
+  .jg-mail .jg-big { font-size: 1.1rem; }
+}
+
+/* ==== kezdőlap-szint (szintválasztó, „Kezdd itt”, szintcímkék, megosztás, mélységi szint felirata) ==== */
+.ks-box { margin-top: 14px; max-width: 640px; display: grid; gap: 10px; }
+.ks-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.ks-q { font-size: 1.02rem; }
+.ks-cur { font-weight: 650; }
+.ks-valt { border: 1px solid var(--line); background: var(--surface); color: var(--accent); border-radius: 999px; padding: 3px 12px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; min-height: 32px; }
+.ks-valt:hover { border-color: var(--accent); }
+.ks-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ks-opts[hidden] { display: none; }
+.ks-opt { min-height: 46px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 7px 10px; font: inherit; font-size: .93rem; font-weight: 600; line-height: 1.2; cursor: pointer; text-align: left; }
+.ks-opt:hover { border-color: var(--accent); }
+.ks-opt.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ks-none { color: var(--fg-2); font-weight: 500; }
+.ks-start { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px; border-radius: 14px; background: var(--accent); color: var(--accent-fg); text-decoration: none; box-shadow: var(--shadow); }
+.ks-start:hover { filter: brightness(1.08); }
+.ks-start:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.ks-start-ico { font-size: 1.7rem; line-height: 1; flex: none; }
+.ks-start-t { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ks-start-t small { font-size: .82rem; font-weight: 600; }
+.ks-start-t b { font-size: 1.1rem; overflow-wrap: anywhere; }
+.ks-start-go { font-size: 1.4rem; font-weight: 700; flex: none; }
+/* szintcímke: általános · középiskola · szakma · egyetem · felnőtt (AA kontraszt világos és sötét módban is) */
+.ks-lvl { display: inline-block; flex: none; font-size: .74rem; font-weight: 650; line-height: 1.5; padding: 0 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.ks-lvl-alt { color: #8a4b00; } .ks-lvl-kozep { color: #1f4fd1; } .ks-lvl-szakma { color: #0b6b5a; } .ks-lvl-egyetem { color: #6b2fb3; } .ks-lvl-felnott { color: #a1235e; } .ks-lvl-tanar { color: #7a5a00; } .ks-lvl-all { color: var(--fg-2); }
+:root[data-theme="dark"] .ks-lvl-alt { color: #ffc46b; } :root[data-theme="dark"] .ks-lvl-kozep { color: #a3bdff; } :root[data-theme="dark"] .ks-lvl-szakma { color: #63d6c0; }
+:root[data-theme="dark"] .ks-lvl-egyetem { color: #cfb1ff; } :root[data-theme="dark"] .ks-lvl-felnott { color: #ff9fca; } :root[data-theme="dark"] .ks-lvl-tanar { color: #f2cf6b; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks-lvl-alt { color: #ffc46b; } :root:not([data-theme="light"]) .ks-lvl-kozep { color: #a3bdff; } :root:not([data-theme="light"]) .ks-lvl-szakma { color: #63d6c0; }
+  :root:not([data-theme="light"]) .ks-lvl-egyetem { color: #cfb1ff; } :root:not([data-theme="light"]) .ks-lvl-felnott { color: #ff9fca; } :root:not([data-theme="light"]) .ks-lvl-tanar { color: #f2cf6b; }
+}
+:root.hc .ks-lvl { color: var(--fg); }
+/* halvány másodlagos szövegek erősebben (pl. „6 lecke · 0 kész”): --fg-2 ≥ 7:1 világosban és sötétben is */
+.tile .meta, .ks-meta, .role-card small, .nw-home small { color: var(--fg-2); }
+.ks-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ks-crumbrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 10px; }
+.ks-crumbrow .crumbs { margin-bottom: 0; }
+.ks-share { margin-left: auto; }
+.ks-share-url { flex: 1 1 100%; min-width: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; font-size: .85rem; }
+.ks-sr-tags { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; margin-left: auto; }
+.ks-rest { margin-top: 30px; padding: 2px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ks-rest > summary { cursor: pointer; padding: 14px 0; font-size: 1.08rem; }
+.ks-rest[open] { padding-bottom: 18px; }
+.ks-rest .section-title:first-of-type { margin-top: 8px; }
+.ks-rec-h h2 { overflow-wrap: anywhere; }
+.level-btn .lv-pre { font-weight: 500; color: var(--fg-2); }
+:root[data-level="egyetem"] .level-btn .lv-pre { color: inherit; }
+@media (max-width: 900px) { .level-btn .lv-pre { display: none; } }
+@media (max-width: 640px) {
+  .level-btn { padding: 0 10px; }
+  .level-btn span.lv-ico, .level-btn span.lv-t { display: inline; }
+  .ks-hero { padding-top: 2px; }
+  .ks-hero h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .ks-hero .lead { display: none; }
+  .ks-hero .mt-hero-kabala .kabala { width: 52px; height: 61px; }
+  .ks-hero .search-big { flex-direction: row; margin-top: 10px; }
+  .ks-hero .search-big input { padding: 12px 12px; font-size: .97rem; }
+  .ks-hero .search-big .btn { flex: none; padding-left: 14px; padding-right: 14px; }
+  .ks-hero .search-big .ks-sb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .ks-box { margin-top: 12px; gap: 8px; }
+  .ks-opts { gap: 6px; }
+  .ks-opt { font-size: .84rem; padding: 6px 8px; }
+  .ks-start { min-height: 56px; }
+  .ks-rest { padding: 2px 12px; }
+  .ks-sr-tags { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .ks-sr-tags .badge { font-size: .72rem; }
+}
+@media (max-width: 360px) { .ks-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

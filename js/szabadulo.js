@@ -123,7 +123,7 @@
           v: {
             i: { lock: 'num', answer: '24', data: { kind: 'ohm', U: 6, I: 0.25 },
               clue: S.t('A fiók számzára mellett egy cetli: <b>»Az elemlámpa izzóján 6 V feszültség esik, és 0,25 A erősségű áram folyik át rajta. A kód: az izzó ellenállása ohmban.«</b>'),
-              hints: [S.t('Ohm törvénye a táblán van: U = R · I.'), S.t('Az ellenállást így kapod: R = U : I.'), S.t('6 : 0,25 ugyanaz, mint 6 · 4.')],
+              hints: [S.t('Az Ohm-törvény a táblán van: U = R · I.'), S.t('Az ellenállást így kapod: R = U : I.'), S.t('6 : 0,25 ugyanaz, mint 6 · 4.')],
               explain: 'R = U : I = 6 V : 0,25 A = 24 Ω.' },
             e: { lock: 'num', answer: '575', data: { kind: 'power-r', U: 230, P: 92 },
               clue: S.t('Cetli a zár mellett: <b>»Egy 230 V-os hálózatra kapcsolt fűtőszál teljesítménye 92 W. A kód: a fűtőszál ellenállása ohmban.«</b>'),

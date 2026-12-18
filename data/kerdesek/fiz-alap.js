@@ -62,7 +62,7 @@ STUDIE.addQuestions('fiz-alap', {
     { q: 'Mi a bimetall szalag működésének alapja?', options: ['A két fém különböző mértékben tágul melegítéskor', 'A fémek mágnesesek', 'A fém melegítéskor megolvad', 'A fém melegítéskor összehúzódik'], answer: 0, explain: 'A két, egymáshoz rögzített fém közül az egyik jobban tágul, ezért a szalag elhajlik. Így kapcsol ki például a vasaló vagy a vízforraló.' }
   ],
   'elektromossag-feny': [
-    { q: 'Egy 9 V-os elemre 3 Ω-os ellenállást kapcsolunk. Mekkora áram folyik?', options: ['27 A', '0,33 A', '6 A', '3 A'], answer: 3, explain: 'Ohm törvénye: I = U / R = 9 V / 3 Ω = 3 A.' },
+    { q: 'Egy 9 V-os elemre 3 Ω-os ellenállást kapcsolunk. Mekkora áram folyik?', options: ['27 A', '0,33 A', '6 A', '3 A'], answer: 3, explain: 'Ohm-törvény: I = U / R = 9 V / 3 Ω = 3 A.' },
     { q: 'Egy 230 V-ra kapcsolt fogyasztón 0,5 A áram folyik. Mekkora az ellenállása?', options: ['115 Ω', '460 Ω', '230,5 Ω', '0,002 Ω'], answer: 1, explain: 'R = U / I = 230 V / 0,5 A = 460 Ω.' },
     { q: 'Sorba kapcsolt izzók közül az egyik kiég. Mi történik?', options: ['A többi tovább világít', 'A többi erősebben világít', 'Csak a szomszédja alszik ki', 'Az összes kialszik'], answer: 3, explain: 'Soros kapcsolásnál csak egy útja van az áramnak. Ha egy izzó kiég, az áramkör megszakad, és mind kialszik.' },
     { q: 'Hogyan vannak bekötve a lakás lámpái és konnektorai?', options: ['Sorosan', 'Párhuzamosan', 'Egyáltalán nincsenek összekötve', 'Mindegyik külön elemről megy'], answer: 1, explain: 'Párhuzamosan, így mindegyik megkapja a 230 V-ot, és egymástól függetlenül ki-be kapcsolhatók.' },

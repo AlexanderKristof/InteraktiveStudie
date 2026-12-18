@@ -137,6 +137,22 @@
       '<p><a class="btn primary" href="' + HOME + '#/szoba">' + S.t('🌐 mitudi.hu megnyitása') + '</a></p></div>';
   }
 
+  /* 🛡️ rövid, gyereknek is érthető biztonsági tájékoztató a becenév mező mellé (hub + belépés).
+   * Az adatbázisban (supabase/szobak*.sql) nincs automatikus törlés, ezért időtartamot nem ígérünk. */
+  var REPORT = 'mitudi.hibak@gmail.com';
+  function reportHref(code) {
+    return 'mailto:' + REPORT + '?subject=' + encodeURIComponent(S.t('Jelzés: párbajszoba') + (code ? ' ' + code : '')) +
+      '&body=' + encodeURIComponent(S.t('Szia!\n\nValami rosszul esett egy párbajszobában.\nSzobakód: {c}\nMi történt? (pl. csúnya becenév):\n\n', { c: code || '–' }));
+  }
+  function safetyNote(code) {
+    return '<div class="szb-safe" role="note"><p class="szb-safe-h"><b>' + S.t('🛡️ Biztonságban játszani') + '</b></p><ul>' +
+      '<li>' + S.t('Ne a valódi nevedet írd be – válassz egy becenevet (pl. Villám)!') + '</li>' +
+      '<li>' + S.t('A becenevedet és a pontjaidat mindenki látja, aki a szobában van.') + '</li>' +
+      '<li>' + S.t('A szoba adatai csak a játékhoz kellenek – más adatot nem kérünk tőled.') + '</li>' +
+      '<li>' + S.t('Ha valami rosszul esik, szólj egy felnőttnek, és jelezd nekünk is:') + ' <a href="' + esc(reportHref(code)) + '">' + S.t('✉️ Jelzés küldése') + '</a></li></ul>' +
+      '<p class="szb-safe-more"><a href="#/adatvedelem">' + S.t('🔒 Adatvédelem – mit tárolunk?') + '</a></p></div>';
+  }
+
   /* ---------- kérdések a tesztközpont bankjából ---------- */
   function validQ(q) { return q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length >= 2 && q.options.length <= 6 && typeof q.answer === 'number' && q.options[q.answer] != null; }
   /* a kulcs („spec”) formátuma és a szint szerinti válogatás: js/szintek.js (S.szintek) */
@@ -287,12 +303,13 @@
 
   /* ---------- hub ---------- */
   function hub(main) {
-    var st = normCfg(S.store.get('szoba.beall3', null) || S.store.get('szoba.beall2', {})), nick = S.store.get('szoba.nick', '');
+    /* új felhasználónál a kérdésforrás alapja iskolai vegyes (vagy a kezdőlapi szintválasztó szintje), nem az egész tananyag */
+    var st = normCfg(S.store.get('szoba.beall3', null) || S.store.get('szoba.beall2', null) || { k: S.szintek.defaultSpec ? S.szintek.defaultSpec() : 'L:isk' }), nick = S.store.get('szoba.nick', '');
     var list = S.store.get('szoba.lista', []);
     main.innerHTML = crumbs() + '<h1>' + S.t('🌐 Online párbajszoba') + '</h1><p class="lead">' + S.t('Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben – mindenki a saját telefonján vagy gépén.') + '</p>' +
       (online() ? '<div class="szb-hub">' +
         '<div class="card pad szb-new"><h2>' + S.t('➕ Szoba létrehozása') + '</h2>' +
-          '<label class="szb-f"><span>' + S.t('Beceneved') + '</span><input id="szb-nick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nick) + '"></label>' +
+          '<label class="szb-f"><span>' + S.t('Beceneved') + '</span><input id="szb-nick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nick) + '"></label>' + safetyNote('') +
           '<p class="muted szs-line" id="szs-line"></p>' +
           '<details class="szs-det" id="szs-det"><summary>' + S.t('⚙️ Beállítások – a szobában, indítás előtt is módosíthatod') + '</summary>' + setForm(st) + '</details>' +
           '<p><button type="button" class="btn primary" id="szb-create">' + S.t('🌐 Szoba létrehozása') + '</button></p><p class="szb-msg" id="szb-cmsg" role="alert"></p></div>' +
@@ -300,7 +317,7 @@
           '<label class="szb-f"><span>' + S.t('Szobakód') + '</span><input id="szb-code" class="szb-codein" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7MPX"></label>' +
           '<p><button type="button" class="btn primary" id="szb-go">' + S.t('▶ Belépés') + '</button></p><p class="szb-msg" id="szb-jmsg" role="alert"></p></div>' +
         '</div>' : offlineCard()) +
-      '<p class="muted szb-privacy">' + S.t('🔒 Csak a becenevedet és a pontszámodat tároljuk, a szobakóddal bárki megnézheti a szobát. Ne add meg a valódi teljes nevedet.') + '</p>' +
+      '<p class="muted szb-privacy">' + S.t('🔒 Csak a becenevedet és a pontszámodat tároljuk; a szobakóddal bárki megnézheti a szobát.') + ' <a href="#/adatvedelem">' + S.t('Adatvédelem') + '</a></p>' +
       '<div class="card pad szb-mine"><h2>' + S.t('🗂 Szobáim') + '</h2>' + (list.length ? '<ul class="szb-list">' + list.map(function (x) {
         return '<li><a href="#/szoba/' + esc(x.c) + '"><b class="szb-mono">' + esc(x.c) + '</b> <span>' + esc(x.t || '') + '</span></a> <small class="muted">' + (x.h ? '👑 gazda · ' : '') + new Date(x.d).toLocaleDateString(S.locale || 'hu-HU') + '</small> <i class="szb-st" data-c="' + esc(x.c) + '"></i></li>';
       }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nincs szobád. Hozz létre egyet, vagy lépj be egy kóddal!') + '</p>') + '</div>' +
@@ -539,7 +556,8 @@
       }, function () { /* a következő körben újra */ });
     }
     function destroy() {
-      dead = true; clearInterval(timer);
+      dead = true; clearInterval(timer); clearTimeout(saveTmr); timer = null;
+      if (mapCtl) { try { mapCtl.destroy(); } catch (e) { /* már nincs */ } mapCtl = null; }
       if (ch) { try { sb.removeChannel(ch); } catch (e) { /* már zárva */ } ch = null; }
       window.removeEventListener('hashchange', onHash); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('keydown', onKey);
     }
@@ -547,6 +565,15 @@
     function onVis() { if (!document.hidden && room) poll(); }
     window.addEventListener('hashchange', onHash); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
     cleanup = destroy;
+    /* ✕ Szoba elhagyása (minden nézetben a fejlécben): időzítő, Realtime-csatorna, figyelők le, vissza a szobák listájához.
+     * A játékos sora a szobában marad (a ranglistán látszik); a meghívó linkkel később visszaléphet. */
+    box.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('#szb-leave'); if (!b) return;
+      var playing = room && room.status === 'running' && mine;
+      if (playing && !window.confirm(S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))) return;
+      destroy(); if (cleanup === destroy) cleanup = null;
+      location.hash = '#/szoba';
+    });
 
     /* --- állapot --- */
     function qs() { return Array.isArray(room.questions) ? room.questions : []; }
@@ -728,7 +755,7 @@
     }
     function head(sub) {
       return '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
-        '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span></div></div>';
+        '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span><button type="button" class="btn sm szb-leave" id="szb-leave">' + S.t('✕ Szoba elhagyása') + '</button></div></div>';
     }
     function sorted() {
       return act().sort(function (a, b) { var x = scoreOf(a), y = scoreOf(b); return y.score - x.score || y.correct - x.correct || Date.parse(a.joined_at) - Date.parse(b.joined_at); });
@@ -789,7 +816,7 @@
         (msg || '<h2>' + S.t('👋 Belépés a szobába') + '</h2>' + (room.status === 'running' ? '<p>' + S.t('A játék már elkezdődött – a hátralévő kérdésekre még válaszolhatsz.') + '</p>' : '<p>' + S.t('A gazda még nem indította el a játékot.') + '</p>') +
           '<label class="szb-f"><span>Beceneved</span><input id="szb-jnick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Villám')) + '" value="' + esc(nk) + '"></label>' +
           '<p><button type="button" class="btn primary" id="szb-join">' + S.t('▶ Belépek') + '</button></p><p class="szb-msg" id="szb-jm" role="alert"></p>' +
-          '<p class="muted szb-privacy">' + S.t('🔒 Csak a becenevedet és a pontszámodat tároljuk. Ne add meg a valódi teljes nevedet.') + '</p>') +
+          safetyNote(code)) +
         '<p><a href="#/szoba">' + S.t('← Vissza a szobákhoz') + '</a></p></div>' + side() + '</div>';
       paintLive();
       var b = box.querySelector('#szb-join'); if (!b) return;

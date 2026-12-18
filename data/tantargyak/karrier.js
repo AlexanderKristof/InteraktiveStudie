@@ -165,7 +165,7 @@ STUDIE.addSubject({
     {
       id: 'csapat-vezetes',
       title: 'Csapatmunka és a vezetés alapjai',
-      level: 2, minutes: 18,
+      level: 1, minutes: 18,
       summary: 'Hogyan fejlődik egy csapat, mitől működik jól (pszichológiai biztonság), és mit csinál egy jó vezető – akkor is, ha nincs „főnök” titulusa.',
       tags: ['csapatmunka', 'csapat', 'Tuckman', 'alakulás', 'viharzás', 'normák', 'teljesítés', 'pszichológiai biztonság', 'Project Aristotle', 'vezetés', 'vezetési stílus', 'helyzetfüggő vezetés', 'delegálás', 'egyéni beszélgetés'],
       sections: [

@@ -282,6 +282,9 @@ Object.keys(S.tr || {}).forEach(kind => {
   });
 });
 
+/* 🔎 statikus leckeoldalak (tools/seo.js): minden leckének legyen l/<tantárgy>/<lecke>.html-je – ha nincs, a seo.js nem futott az új lecke után */
+{ const noPage = []; S.subjects.forEach(s => s.lessons.forEach(l => { if (!fs.existsSync(path.join(root, 'l', s.id, l.id + '.html'))) noPage.push(s.id + '/' + l.id); })); if (noPage.length) warns.push('statikus oldal nélküli lecke (' + noPage.length + ', futtasd: node tools/seo.js): ' + noPage.slice(0, 5).join(', ')); }
+
 console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount);
 console.log('Modellek: ' + Object.keys(S.models).length + ', egyetemi kurzusok: ' + (S.courses || []).length + ', szakszavak: ' + termCount + ', hibakeresők: ' + Object.keys(S.troubles || {}).length + ', tények: ' + (S.facts || []).length + ', nyelvek: ' + (S.langCourses || []).length);
 console.log('Fordítások: felületi kulcsok ' + trCount.dict + ', tantárgyak ' + trCount.subjects + ', leckék ' + trCount.lessons + ', leckekvíz ' + trCount.quiz + ', modellek ' + trCount.models + ' (' + trCount.parts + ' alkatrész), tények ' + trCount.facts);

@@ -40,7 +40,7 @@ STUDIE.addSubject({
       id: 'alapfogalmak',
       title: 'Feszültség, áram, ellenállás',
       level: 1, minutes: 12,
-      summary: 'A három alapmennyiség és Ohm törvénye, kipróbálható áramkörrel.',
+      summary: 'A három alapmennyiség és az Ohm-törvény, kipróbálható áramkörrel.',
       tags: ['Ohm', 'Ohm-törvény', 'volt', 'amper', 'ohm', 'watt', 'teljesítmény'],
       models: ['atom'],
       sections: [
@@ -49,7 +49,7 @@ STUDIE.addSubject({
           text: 'Képzeld el az áramkört vízcsőként:\n\n- A **feszültség (U, volt, V)** a víznyomás: ez hajtja a töltéseket.\n- Az **áramerősség (I, amper, A)** az, hogy másodpercenként mennyi víz folyik át a csövön.\n- Az **ellenállás (R, ohm, Ω)** a cső szűkülete: minél szűkebb, annál kevesebb víz jut át ugyanakkora nyomáson.\n\nA fémekben az áramot az atomok közt szabadon mozgó **elektronok** viszik. Hogy ezek honnan jönnek, azt az [[atom|atom felfedezőjében]] nézheted meg.'
         },
         {
-          title: 'Ohm törvénye',
+          title: 'Ohm-törvény',
           text: 'A három mennyiség között egyszerű kapcsolat van:\n\n`U = R · I`   →   `I = U / R`   →   `R = U / I`\n\nPélda: egy 230 V-ra kapcsolt, 46 Ω-os vízforraló fűtőszálán `I = 230 / 46 = 5 A` áram folyik.',
           widget: { type: 'ohm' }
         },
@@ -60,7 +60,7 @@ STUDIE.addSubject({
         },
         {
           title: 'Gyakorlás',
-          text: 'Számolj Ohm törvényével, amíg rá nem jön a kezed!',
+          text: 'Számolj az Ohm-törvénnyel, amíg rá nem jön a kezed!',
           widget: { type: 'gyakorlas', options: { kind: 'ohm', title: 'Ohm-törvény gyakorló' } }
         }
       ],
