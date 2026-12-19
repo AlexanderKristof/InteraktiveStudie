@@ -218,6 +218,7 @@
     var mode = params && params.mod === 'reg' ? 'reg' : 'login';
     main.innerHTML = crumbs() + '<h1>' + S.t('📒 Tanári napló') + '</h1>' +
       '<p class="lead">' + S.t('Modern, gyors napló tanároknak: órák rögzítése egy kattintásos jelenléttel, feljegyzések (felszerelés, házi feladat, dicséret …) megjegyzéssel, diákonkénti idővonal és összesítő, havi mulasztási kimutatás, jegyek súlyozott átlaggal. A szülők és a diákok meghívókóddal csak a saját adataikat látják.') + '</p>' + notice() +
+      '<p><a class="btn sm" href="#/naplosugo">' + S.t('📘 Súgó: hogyan működik?') + '</a></p>' +
       (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') +
       '<div class="nl-auth card pad">' +
       '<div class="nl-seg" role="tablist"><button type="button" role="tab" class="btn' + (mode === 'login' ? ' on' : '') + '" data-m="login" aria-selected="' + (mode === 'login') + '">' + S.t('🔑 Belépés') + '</button>' +
@@ -370,7 +371,7 @@
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>') +
       '<details class="card pad"><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
-      '<p><a class="btn" href="#/naplo/jelszo">' + S.t('🔑 Jelszó módosítása') + '</a></p>' +
+      '<p class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/naplo/jelszo">' + S.t('🔑 Jelszó módosítása') + '</a><a class="btn" href="#/naplosugo">' + S.t('📘 Súgó') + '</a></p>' +
       '<p class="muted">' + S.t('Fióktörlés: írj nekünk (Kapcsolat oldal); a saját osztályaidat te magad is törölheted a Beállításokban.') + '</p></details>' +
       '</div>';
     flash = '';

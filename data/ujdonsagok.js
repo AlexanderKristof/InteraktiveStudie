@@ -3,6 +3,17 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-naplo-uzenetek', date: '2026-12-19', title: '✉️ Tanári napló: üzenetek, szülői igazolás, szülői kezdőlap és súgó',
+    plus: [['+2', 'új fül: ✉️ Üzenetek és 📨 Igazolások'], ['+1', 'szülői kezdőlap gyermekenkénti kártyával'], ['+1', 'súgóoldal lépésről lépésre, GYIK-kel'], ['9', 'telefonos javítás (kilógó tartalom, kis gombok)']],
+    items: [
+      ['✉️ Üzenet egy diák szüleinek, körüzenet az egész osztálynak „olvasta: 12/24” kijelzéssel, üzenet kollégának', '#/naplo'],
+      ['📨 Szülői igazolás beküldése okkal; az osztályfőnök egy kattintással elfogadja – a hiányzások igazolttá válnak; keret-figyelmeztetés', '#/naplo'],
+      ['👪 Szülői kezdőlap: mai nap, heti összesítő, új jegyek és feljegyzések „ÚJ” jelöléssel, igazolásra váró órák', '#/naplo'],
+      ['📘 Tanári napló súgó: tanároknak, szülőknek, diákoknak, gyakori kérdések', '#/naplosugo'],
+      ['📱 Telefonon szebb: nem lóg ki a Tesztközpont, a leckelista, a Haladásom és a Párbaj; nagyobb kis gombok', '#/teszt']
+    ]
+  });
+
   N({ id: '2026-12-19-naplo-jegyek', date: '2026-12-19', title: '🔢 Tanári napló: jegyek, súlyozott átlagok, félévi javaslat és „Mi kell a jobb jegyhez?”',
     plus: [['+2', 'új fül: 🔢 Jegyek és 📈 Átlagok'], ['8', 'jegytípus, súly 50–300%'], ['+1', 'közös jegy az egész osztálynak egy mozdulattal'], ['+1', '„Mi kell a jobb jegyhez?” kalkulátor diáknak és szülőnek']],
     items: [

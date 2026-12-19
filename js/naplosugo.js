@@ -3,7 +3,7 @@
  * A tények forrása a kód: js/naplo.js (gombfeliratok SZÓ SZERINT onnan), supabase/naplo.sql (meghívókód: 14 nap,
  * szülői kód 2×, diák- és tanári kód 1×, óránként legfeljebb 20 hibás kódpróbálkozás), supabase/naplo-2.sql (jegyek).
  * Ha a napló felülete változik, ezt az oldalt is frissíteni kell.
- * 4. KÖR UTÁN FRISSÍTENDŐ: a „Hamarosan” doboz (soon()) – üzenetek és szülői igazolás leírása. */
+ * Az üzenetek és a szülői igazolás leírása a soon() dobozban és a tanári „Üzenetek, igazolások” lépésekben van. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -27,10 +27,11 @@
 
   /* ---------- 4. KÖR UTÁN FRISSÍTENDŐ: üzenetek, szülői igazolás ---------- */
   function soon() {
-    return '<aside class="ns-soon" id="ns-soon" aria-label="' + esc(S.t('Hamarosan')) + '"><b>' + S.t('🔜 Hamarosan') + '</b>' +
-      ul([S.t('<b>Üzenetek:</b> a szülő és a tanár a naplón belül írhat egymásnak, a tanár körüzenetet is küldhet az osztály szüleinek.'),
-        S.t('<b>Igazolás beküldése:</b> a szülő a naplóban küldheti be a gyereke hiányzásának igazolását, az osztályfőnök pedig elfogadja vagy elutasítja.')]) +
-      '<p class="muted">' + S.t('Amíg ezek nem készülnek el: kérdés esetén keresd a tanárt a megszokott módon, a hivatalos igazolást pedig a hivatalos csatornán (KRÉTA, ellenőrző) add le.') + '</p></aside>';
+    return '<aside class="ns-soon" id="ns-soon" aria-label="' + esc(S.t('Üzenetek és igazolás')) + '"><b>' + S.t('✉️ Üzenetek és 📨 igazolás') + '</b>' +
+      ul([S.t('<b>Üzenetek:</b> a „✉️ Üzenetek” fülön írhatsz a gyermeked tanárainak, és itt látod a tanár üzeneteit és körüzeneteit is. Ha egy körüzenetre lehet válaszolni, a válaszodat csak a küldő tanár látja.'),
+        S.t('<b>Igazolás beküldése:</b> a kezdőlapon a gyermeked kártyáján vagy az „📨 Igazolások” fülön válaszd ki az órákat (vagy egy dátumtartományt), az okot (betegség, családi ok, orvosi vizsgálat, egyéb) és küldd be. Az osztályfőnök elfogadja vagy indoklással elutasítja; amíg nem döntött, visszavonhatod.'),
+        S.t('<b>Igazolási keret:</b> a szülő tanévenként néhány napot igazolhat (az iskola házirendje szerint, alapból 3 nap). A napló figyelmeztet, ha túllépnéd – a döntés az osztályfőnöké.')]) +
+      '<p class="muted">' + S.t('Ez a napló kiegészítő: a hivatalos igazolást az iskola kérésére a hivatalos csatornán (KRÉTA, ellenőrző) is add le.') + '</p></aside>';
   }
 
   function page(main) {
@@ -104,6 +105,13 @@
         S.t('<b>Bukásveszély:</b> ha a tantárgyi átlag 2,00 alatt van, vagy sok az elégtelen (legalább 3, vagy a jegyek harmada). Ezeket a diákokat a napló külön kiemeli.'),
         S.t('A táblázat a {a} gombbal letölthető.', { a: b(S.t('⬇ CSV')) })]) +
 
+      '<h3 id="ns-t-uzenet" tabindex="-1">' + S.t('✉️ Üzenetek és 📨 igazolások') + '</h3>' + ul([
+        S.t('<b>Üzenetek fül:</b> az „✉️ Új üzenet” gombbal írhatsz egy diák szüleinek (bejelölheted, hogy a diák is lássa), körüzenetet küldhetsz az egész osztály szüleinek, vagy írhatsz egy kollégának. Körüzenetnél látod, hány szülő olvasta, és kik nem.'),
+        S.t('Az üzenet 10 percig javítható, 24 óráig visszavonható. Óránként legfeljebb 30 üzenet, naponta legfeljebb 20 körüzenet küldhető.'),
+        S.t('<b>Igazolások fül</b> (osztályfőnöknek): itt jelennek meg a szülők által beküldött igazolások az érintett órákkal. Elfogadáskor a hiányzások egy lépésben „igazolt”-ra váltanak; elutasításnál indoklást kell írni.'),
+        S.t('A szülői igazolási keret (alapból 3 nap tanévenként) a ⚙️ Beállításokban állítható. A napló túllépéskor csak figyelmeztet.'),
+        S.t('A napló kezdőlapján egy jelvény mutatja az olvasatlan üzenetek és az elbírálandó igazolások számát.')
+      ]) +
       '<h3 id="ns-t-egyeb" tabindex="-1">' + S.t('🛠 Napló, archiválás, törlés, jelszó') + '</h3>' +
       ul([S.t('<b>Módosítási napló:</b> a {a} fülön az utolsó 300 módosítás: ki, mikor, mit rögzített vagy változtatott (a régi és az új értékkel). Csak az osztály tanárai látják.', { a: b(S.t('🕘 Módosítások')) }),
         S.t('<b>Ha egy diák elment az osztályból:</b> a {a} fülön a neve mellett {b} → {c}. Az adatai megmaradnak, és bármikor visszaveheted. A {d} végleges – ehhez be kell írnod a diák nevét.', { a: b(S.t('👥 Diákok')), b: b(S.t('⋯ Továbbiak')), c: b(S.t('🚪 Már nem jár ide')), d: b(S.t('🗑 Törlés minden adatával')) }),
@@ -174,7 +182,7 @@
       '<p class="ns-herob">' + start + '</p></section>' +
       '<nav class="card pad ns-toc" id="ns-toc" tabindex="-1" aria-label="' + esc(S.t('Tartalom')) + '"><h2>' + S.t('📑 Tartalom') + '</h2><div class="ns-tocb">' +
       toc.map(function (x) { return '<button type="button" class="btn ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="ns-tocsub"><span class="muted">' + S.t('Tanároknak:') + '</span> ' + [['ns-t-start', S.t('🚀 Első lépések')], ['ns-t-ora', S.t('🗓 Óra')], ['ns-t-diak', S.t('📄 Diáklap')], ['ns-t-jegy', S.t('🔢 Jegyek')], ['ns-t-atlag', S.t('📈 Átlagok')], ['ns-t-egyeb', S.t('🛠 Archiválás, törlés, jelszó')]]
+      '<div class="ns-tocsub"><span class="muted">' + S.t('Tanároknak:') + '</span> ' + [['ns-t-start', S.t('🚀 Első lépések')], ['ns-t-ora', S.t('🗓 Óra')], ['ns-t-diak', S.t('📄 Diáklap')], ['ns-t-jegy', S.t('🔢 Jegyek')], ['ns-t-atlag', S.t('📈 Átlagok')], ['ns-t-uzenet', S.t('✉️ Üzenetek, igazolások')], ['ns-t-egyeb', S.t('🛠 Archiválás, törlés, jelszó')]]
         .map(function (x) { return '<button type="button" class="chip ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join(' ') + '</div></nav>' +
       sec('ns-mi', toc[0][1], s1) + sec('ns-tanar', toc[1][1], s2) + sec('ns-szulo', toc[2][1], s3) + sec('ns-diak', toc[3][1], s4) + sec('ns-gyik', toc[4][1], s5) +
       '<p class="ns-end">' + start + '</p></article>';
