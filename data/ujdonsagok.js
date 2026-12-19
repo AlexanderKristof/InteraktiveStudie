@@ -3,6 +3,15 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-naplo-ertesites', date: '2026-12-19', title: '🔔 Tanári napló: e-mail-értesítés szülőknek és tanároknak',
+    plus: [['+1', 'összefoglaló e-mail: új üzenet, elbírált igazolás, közelgő esemény'], ['2', 'gyakoriság: negyedóránként vagy naponta egyszer'], ['1', 'kattintásos leiratkozás minden levélben']],
+    items: [
+      ['🔔 Bekapcsolás és beállítás: 👤 Fiókom → 🔔 E-mail-értesítések (alapból ki van kapcsolva)', '#/naplo'],
+      ['🔒 A levélben nincs üzenetszöveg, jegy vagy név – csak hogy valami új történt, és egy gomb a naplóhoz', '#/adatvedelem'],
+      ['📘 A súgóban: hogyan működik, és mit tegyél, ha nem jön levél', '#/naplosugo']
+    ]
+  });
+
   N({ id: '2026-12-19-naplo-naptar', date: '2026-12-19', title: '🗓 Tanári napló: naptár (dolgozatok, értekezletek) és kimutatások',
     plus: [['+2', 'új fül: 🗓 Naptár és 📊 Kimutatások'], ['10', 'eseménytípus saját színnel és ikonnal'], ['+1', 'letöltés a telefon naptárába (.ics)'], ['6', 'kimutatás CSV-vel és nyomtatható nézettel']],
     items: [

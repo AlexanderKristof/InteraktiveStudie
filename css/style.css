@@ -5980,6 +5980,29 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
   .nl-stats .nl-tile { border: 1px solid #999; }
   .nl-stats .nl-hbar, .nl-stats .nl-ccbar, .nl-stats .nl-gd, .nl-stats .nl-dbb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* napló: e-mail-értesítés (6. kör) – ajánló kártya és a Fiókom blokk */
+.nl-ntfo { position: relative; margin: 0 0 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.nl-ntfo h2 { margin: 0 34px 8px 0; font-size: 1.15rem; }
+.nl-ntfo p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.nl-ntfx { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--fg-2); font-size: 1rem; cursor: pointer; }
+.nl-ntfx:hover, .nl-ntfx:focus-visible { background: var(--surface); }
+.nl-ntfb { display: flex; flex-wrap: wrap; gap: 8px; }
+.nl-ntfo .nl-msg:empty { display: none; }
+.nl-ntf { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); }
+.nl-ntf h3 { margin: 0 0 6px; }
+.nl-ntf .small { font-size: .85rem; }
+.nl-ntff fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 10px; margin: 0 0 10px; min-width: 0; }
+.nl-ntff legend { padding: 0 6px; font-weight: 650; }
+.nl-ntff fieldset[disabled] { opacity: .55; }
+.nl-ntfr, .nl-ntfk { display: flex; gap: 10px; align-items: flex-start; padding: 6px 2px; cursor: pointer; overflow-wrap: anywhere; }
+.nl-ntfr input, .nl-ntfk input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.nl-ntfr span, .nl-ntfk span { min-width: 0; }
+.nl-ntfk .badge { background: var(--warn-soft); color: var(--fg); }
+.nl-ntfh { margin: 6px 0 0 30px; max-width: 220px; }
+@media (max-width: 640px) {
+  .nl-ntfb .btn { flex: 1 1 auto; }
+  .nl-ntfh { margin-left: 0; }
+}
 /* ==== napló súgó ==== */
 .ns { max-width: 860px; margin: 0 auto; }
 .ns-hero { background: linear-gradient(120deg, #1f4fd1, #0f766e); }

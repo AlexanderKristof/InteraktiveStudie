@@ -9,31 +9,38 @@
     <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <item>
+      <title>🔔 Tanári napló: e-mail-értesítés szülőknek és tanároknak</title>
+      <link>https://mitudi.hu/#/naplo</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-19-naplo-ertesites</guid>
+      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; összefoglaló e-mail: új üzenet, elbírált igazolás, közelgő esemény · &lt;b&gt;2&lt;/b&gt; gyakoriság: negyedóránként vagy naponta egyszer · &lt;b&gt;1&lt;/b&gt; kattintásos leiratkozás minden levélben&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🔔 Bekapcsolás és beállítás: 👤 Fiókom → 🔔 E-mail-értesítések (alapból ki van kapcsolva)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/adatvedelem&quot;&gt;🔒 A levélben nincs üzenetszöveg, jegy vagy név – csak hogy valami új történt, és egy gomb a naplóhoz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplosugo&quot;&gt;📘 A súgóban: hogyan működik, és mit tegyél, ha nem jön levél&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>🗓 Tanári napló: naptár (dolgozatok, értekezletek) és kimutatások</title>
       <link>https://mitudi.hu/#/naplo</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-19-naplo-naptar</guid>
-      <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 11:59:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;b&gt;+2&lt;/b&gt; új fül: 🗓 Naptár és 📊 Kimutatások · &lt;b&gt;10&lt;/b&gt; eseménytípus saját színnel és ikonnal · &lt;b&gt;+1&lt;/b&gt; letöltés a telefon naptárába (.ics) · &lt;b&gt;6&lt;/b&gt; kimutatás CSV-vel és nyomtatható nézettel&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🗓 Havi, heti és lista nézet; figyelmeztetés, ha egy napra már 2 dolgozat jut&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;👪 Szülőnek: „Közelgő események” a következő 14 napra a gyermek kártyáján&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;📊 Mulasztások diákonként (igazolt, igazolatlan, késés, jelenlét %), tantárgyanként, feljegyzések, igazolások, jegyek&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplosugo&quot;&gt;📘 A súgó kiegészült a naptárral és a kimutatásokkal&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>✉️ Tanári napló: üzenetek, szülői igazolás, szülői kezdőlap és súgó</title>
       <link>https://mitudi.hu/#/naplo</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-19-naplo-uzenetek</guid>
-      <pubDate>Sat, 19 Dec 2026 11:59:00 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 11:58:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;b&gt;+2&lt;/b&gt; új fül: ✉️ Üzenetek és 📨 Igazolások · &lt;b&gt;+1&lt;/b&gt; szülői kezdőlap gyermekenkénti kártyával · &lt;b&gt;+1&lt;/b&gt; súgóoldal lépésről lépésre, GYIK-kel · &lt;b&gt;9&lt;/b&gt; telefonos javítás (kilógó tartalom, kis gombok)&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;✉️ Üzenet egy diák szüleinek, körüzenet az egész osztálynak „olvasta: 12/24” kijelzéssel, üzenet kollégának&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;📨 Szülői igazolás beküldése okkal; az osztályfőnök egy kattintással elfogadja – a hiányzások igazolttá válnak; keret-figyelmeztetés&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;👪 Szülői kezdőlap: mai nap, heti összesítő, új jegyek és feljegyzések „ÚJ” jelöléssel, igazolásra váró órák&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplosugo&quot;&gt;📘 Tanári napló súgó: tanároknak, szülőknek, diákoknak, gyakori kérdések&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/teszt&quot;&gt;📱 Telefonon szebb: nem lóg ki a Tesztközpont, a leckelista, a Haladásom és a Párbaj; nagyobb kis gombok&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>🔢 Tanári napló: jegyek, súlyozott átlagok, félévi javaslat és „Mi kell a jobb jegyhez?”</title>
       <link>https://mitudi.hu/#/naplo</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-19-naplo-jegyek</guid>
-      <pubDate>Sat, 19 Dec 2026 11:58:00 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 11:57:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;b&gt;+2&lt;/b&gt; új fül: 🔢 Jegyek és 📈 Átlagok · &lt;b&gt;8&lt;/b&gt; jegytípus, súly 50–300% · &lt;b&gt;+1&lt;/b&gt; közös jegy az egész osztálynak egy mozdulattal · &lt;b&gt;+1&lt;/b&gt; „Mi kell a jobb jegyhez?” kalkulátor diáknak és szülőnek&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🔢 Jegyrács tantárgyanként: súlyozott átlag, osztályátlag, jegyeloszlás, bukásveszély és trend jelzése&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;📝 Dolgozat jegyei egyszerre: billentyűvel 1–5, automatikusan a következő diákra lép; alsósoknak szöveges értékelés is&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🎓 Félévi és év végi jegy: javasolt jegy a határesetek jelzésével (pl. 3,45–3,55)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;📈 Átlagok: diák × tantárgy táblázat színezéssel és „Figyelj rájuk” listával&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🎯 Diák és szülő: jegyek idővonalon, „Ha most zárnánk” becslés és „Mi kell a jobb jegyhez?”&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🔑 Jelszó módosítása közvetlenül a „👤 Fiókom” részből&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>📒 Új: Tanári napló a KRÉTA mellé – órák, jelenlét, feljegyzések, szülői nézet</title>
       <link>https://mitudi.hu/#/naplo</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-19-tanari-naplo</guid>
-      <pubDate>Sat, 19 Dec 2026 11:57:00 +0000</pubDate>
+      <pubDate>Sat, 19 Dec 2026 11:56:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;b&gt;+1&lt;/b&gt; tanári napló valódi névvel, e-mailes belépéssel · &lt;b&gt;4&lt;/b&gt; szerep: osztályfőnök, szaktanár, szülő, diák · &lt;b&gt;6&lt;/b&gt; feljegyzés-kategória szabad megjegyzéssel · &lt;b&gt;+2&lt;/b&gt; CSV-export: diáklap és havi összesítő · &lt;b&gt;3&lt;/b&gt; párbajszoba-javítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;📒 Óra rögzítése egy képernyőn: jelen / hiányzik / késik, igazolás, „Mindenki jelen”, és feljegyzés pl. „felszerelés – tolla hiányzott”&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🔑 Meghívókódok: a szaktanár, a szülő és a diák kóddal csatlakozik – mindenki csak azt látja, amihez joga van&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;🧒 Diáklap időszak- és tantárgyszűréssel, havi összesítő, módosítási napló&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/naplo&quot;&gt;👪 Szülői nézet: a saját gyereke hiányzásai és feljegyzései, csak olvasható&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/adatvedelem&quot;&gt;🔒 Adatkezelés: mit tárolunk és hogyan törölhető&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🌐 Párbajszoba: szobalink megnyitása konzolhiba nélkül, rendezettebb nézet annak, aki nem játszik&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>

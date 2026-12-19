@@ -3,7 +3,8 @@
  * A tények forrása a kód: js/naplo.js (gombfeliratok SZÓ SZERINT onnan), supabase/naplo.sql (meghívókód: 14 nap,
  * szülői kód 2×, diák- és tanári kód 1×, óránként legfeljebb 20 hibás kódpróbálkozás), supabase/naplo-2.sql (jegyek).
  * Ha a napló felülete változik, ezt az oldalt is frissíteni kell.
- * Az üzenetek és a szülői igazolás leírása a soon() dobozban és a tanári „Üzenetek, igazolások” lépésekben van. */
+ * Az üzenetek és a szülői igazolás leírása a soon() dobozban és a tanári „Üzenetek, igazolások” lépésekben van.
+ * Az e-mail-értesítés (supabase/naplo-5.sql, korlátok: címzettenként 6, összesen 300 levél / nap) a „🔔 E-mail-értesítés” részben. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -40,6 +41,7 @@
       ['ns-tanar', S.t('👩‍🏫 Tanároknak')],
       ['ns-szulo', S.t('👪 Szülőknek')],
       ['ns-diak', S.t('🎒 Diákoknak')],
+      ['ns-ertesites', S.t('🔔 E-mail-értesítés')],
       ['ns-gyik', S.t('❓ Gyakori kérdések, hibaelhárítás')]
     ];
     var start = '<a class="btn primary ns-start" href="#/naplo">' + S.t('📒 Kezdd itt: a napló megnyitása') + '</a>';
@@ -164,7 +166,19 @@
         [S.t('Nézd meg a naplód'), p('A napló kezdőlapján a {a} résznél a saját hiányzásaidat, késéseidet, a rólad írt feljegyzéseket, a jegyeidet és az átlagaidat látod – más diákét nem. Itt is van {b}: kiszámolja, hány jó jegy kell a célodhoz. 💪', { a: b(S.t('🎒 Saját naplóm')), b: b(S.t('🎯 Mi kell a jobb jegyhez?')) })]
       ]);
 
-    /* ===== 5. GYIK ===== */
+    /* ===== 5. E-mail-értesítés (supabase/naplo-5.sql + Edge Function) ===== */
+    var s6 = p('Ha szeretnéd, a napló <b>rövid összefoglaló levelet</b> küld az újdonságokról – így nem kell folyton benézned. <b>Alapból ki van kapcsolva</b>: csak az kap levelet, aki maga kéri.') +
+      steps([
+        [S.t('Bekapcsolás'), p('A napló kezdőlapján nyisd le a {a} részt, és keresd a {b} blokkot. Válaszd ki, mikor kérsz levelet ({c} vagy {d}), jelöld be a témákat, majd {e}. Szülőként és tanárként a kezdőlapon egy ajánló kártya is megjelenik: a {f} gombbal egy kattintással bekapcsolhatod.', { a: b(S.t('👤 Fiókom')), b: b(S.t('🔔 E-mail-értesítések')), c: b(S.t('⚡ Hamar')), d: b(S.t('📅 Naponta egyszer')), e: b(S.t('✔ Mentés')), f: b(S.t('✔ Igen, kérem')) })],
+        [S.t('Miről jön levél?'), ul([S.t('<b>Szülőnek:</b> új üzenet vagy körüzenet a tanártól, elbírált igazolás (elfogadva / elutasítva), új naptáresemény a következő 2 hétből. Kérhetsz levelet az új jegyről, feljegyzésről és a rögzített hiányzásról is – ezek alapból ki vannak kapcsolva.'),
+          S.t('<b>Tanárnak:</b> új üzenet szülőtől vagy kollégától; osztályfőnöknek az új beküldött igazolás is.'),
+          S.t('<b>Diáknak:</b> a neki is szóló üzenetek és az új naptáresemények.')])],
+        [S.t('Mi van a levélben?'), p('<b>Csak darabszámok</b> az osztály nevével, például: „9.B: 2 új üzenet, 1 elfogadott igazolás”, és egy gomb a naplóhoz. Az üzenet szövege, a jegy, a feljegyzés, a gyermek vagy a tanár neve <b>nem</b> kerül a levélbe – ezeket belépés után a naplóban látod. Ha egy üzenetet a levél előtt már elolvastál a naplóban, arról nem jön levél.')],
+        [S.t('Leiratkozás'), p('Minden levél alján ott a {a} link: egy kattintás, és nem kapsz több levelet. A beállításban a {b} választásával is kikapcsolhatod.', { a: b(S.t('Leiratkozás egy kattintással')), b: b(S.t('🔕 Kikapcsolva')) })]
+      ]) +
+      tip(S.t('🔒 Ha a postafiókodat más is olvassa (pl. közös családi e-mail), a jegyekről, feljegyzésekről és hiányzásokról szóló értesítést inkább hagyd kikapcsolva.'));
+
+    /* ===== 6. GYIK ===== */
     var s5 = faq(S.t('📭 Nem jött meg a megerősítő (vagy jelszó-) levél.'),
         ul([S.t('Nézd meg a <b>levélszemét (spam)</b> és a „Promóciók” mappát is.'),
           S.t('Várj <b>néhány percet</b> – a levél néha késik.'),
@@ -191,6 +205,13 @@
           S.t('<b>Osztály törlése:</b> MINDEN hozzá tartozó adat végleg törlődik (diákok, órák, jelenlét, feljegyzések, jegyek, kapcsolatok, kódok, módosítási napló). Nem vonható vissza.'),
           S.t('<b>Kapcsolat bontása</b> (szülő vagy diák): csak a hozzáférés szűnik meg, a napló adatai megmaradnak.'),
           S.t('<b>Szaktanár kilépése</b> ({a}): az általa rögzített órák megmaradnak, de többé nem látja az osztályt.', { a: S.t('🚪 Kilépek az osztályból') })])) +
+      faq(S.t('🔔 Nem jön az e-mail-értesítő.'),
+        ul([S.t('Nézd meg, be van-e kapcsolva: {a} → {b} – a gyakoriság ne {c} legyen, és legyen bejelölve legalább egy téma.', { a: b(S.t('👤 Fiókom')), b: b(S.t('🔔 E-mail-értesítések')), c: b(S.t('🔕 Kikapcsolva')) }),
+          S.t('Levél csak akkor jön, ha <b>van újdonság</b>. Ha az üzenetet közben már elolvastad a naplóban, arról nem küldünk levelet.'),
+          S.t('A „Hamar” beállításnál a levél <b>negyedórán belül</b>, a „Naponta egyszer” beállításnál a választott időpont után érkezik (és csak ha aznap volt újdonság).'),
+          S.t('Nézd meg a <b>levélszemét (spam)</b> és a „Promóciók” mappát is. A feladó: mitudi.hibak@gmail.com – érdemes felvenni a névjegyeid közé.'),
+          S.t('Biztonsági okból egy címzett naponta legfeljebb 6, a napló összesen naponta legfeljebb 300 értesítőt küld. Ha ez betelt, a többi újdonság a másnapi levélben jön.'),
+          S.t('Ha a beállításoknál „még nincs beállítva a szerveren” üzenetet látsz, az értesítést a napló üzemeltetője még nem kapcsolta be – szólj nekünk a Kapcsolat oldalon.')])) +
       faq(S.t('✏️ Nem tudom módosítani az órát vagy a jegyet.'),
         p('Egy tantárgy óráit és jegyeit csak a tantárgy tanára és az osztályfőnök írhatja – a többi tanár csak olvassa. Archivált osztályba senki nem írhat (a {a} fülön visszaállítható).', { a: b(S.t('⚙️ Beállítások')) })) +
       '<p class="muted ns-more">' + S.t('Nem találtad a választ? Írj nekünk:') + ' <a href="#/kapcsolat">' + S.t('✉️ Kapcsolat') + '</a></p>';
@@ -203,7 +224,7 @@
       toc.map(function (x) { return '<button type="button" class="btn ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       '<div class="ns-tocsub"><span class="muted">' + S.t('Tanároknak:') + '</span> ' + [['ns-t-start', S.t('🚀 Első lépések')], ['ns-t-ora', S.t('🗓 Óra')], ['ns-t-diak', S.t('📄 Diáklap')], ['ns-t-jegy', S.t('🔢 Jegyek')], ['ns-t-atlag', S.t('📈 Átlagok')], ['ns-t-naptar', S.t('🗓 Naptár')], ['ns-t-kimut', S.t('📊 Kimutatások')], ['ns-t-uzenet', S.t('✉️ Üzenetek, igazolások')], ['ns-t-egyeb', S.t('🛠 Archiválás, törlés, jelszó')]]
         .map(function (x) { return '<button type="button" class="chip ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join(' ') + '</div></nav>' +
-      sec('ns-mi', toc[0][1], s1) + sec('ns-tanar', toc[1][1], s2) + sec('ns-szulo', toc[2][1], s3) + sec('ns-diak', toc[3][1], s4) + sec('ns-gyik', toc[4][1], s5) +
+      sec('ns-mi', toc[0][1], s1) + sec('ns-tanar', toc[1][1], s2) + sec('ns-szulo', toc[2][1], s3) + sec('ns-diak', toc[3][1], s4) + sec('ns-ertesites', toc[4][1], s6) + sec('ns-gyik', toc[5][1], s5) +
       '<p class="ns-end">' + start + '</p></article>';
 
     main.querySelector('.ns').addEventListener('click', function (ev) {

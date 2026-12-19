@@ -13,6 +13,9 @@
  * közös jegyek halványan, .ics export; a szülő / diák láthatóság szerint, „Közelgő események” a gyermek kártyáján) és
  * kimutatások (mulasztás diákonként és tantárgyanként, jelzési szintek, feljegyzések, igazolások, jegystatisztika,
  * CSS-diagramok, CSV, nyomtatható nézet).
+ * 6. kör (supabase/naplo-5.sql + supabase/functions/naplo-ertesito): e-mail-értesítés – összefoglaló levél (negyedóránként
+ * vagy naponta) csak darabszámokkal; beállítás a „👤 Fiókom → 🔔 E-mail-értesítések” blokkban (alapból KI), egyszeri
+ * ajánló kártya a kezdőlapon, egy kattintásos leiratkozás (#/naplo?leiratkozas=ok|hiba).
  *
  * Útvonalak:
  *   #/naplo                       belépés / regisztráció, illetve a kezdőlap (osztályaim, gyermekeim, kód beváltása)
@@ -153,7 +156,7 @@
     if (/tul_sok_igazolas/.test(m)) return S.t('Túl sok igazolás rövid idő alatt (naponta legfeljebb 10). Várj az elbírálásra.');
     if (/tul_sok_esemeny/.test(m)) return S.t('Túl sok esemény (óránként legfeljebb 60 új, osztályonként legfeljebb 1500). Várj egy kicsit, vagy törölj régieket.');
     if (/visszavonva/.test(m)) return S.t('Ezt az üzenetet már visszavontad.');
-    if (c === 'PGRST202' || c === '42P01' || c === '42883' || c === '42703' || /could not find the (function|table)|does not exist|schema cache/i.test(m)) return /naplo_(event|stats)/.test(m) ? S.t('A naptár és a kimutatások adatbázisa még nincs beállítva a szerveren (supabase/naplo-4.sql).') : /naplo_(thread|message|excuse|unread|class_contacts)|excuse_days/.test(m) ? S.t('Az üzenetek és a szülői igazolások adatbázisa még nincs beállítva a szerveren (supabase/naplo-3.sql).') : /naplo_grade/.test(m) ? S.t('A jegyek adatbázisa még nincs beállítva a szerveren (supabase/naplo-2.sql).') : S.t('A napló adatbázisa még nincs beállítva a szerveren (supabase/naplo.sql).');
+    if (c === 'PGRST202' || c === '42P01' || c === '42883' || c === '42703' || /could not find the (function|table)|does not exist|schema cache/i.test(m)) return /naplo_notify/.test(m) ? S.t('Az e-mail-értesítések adatbázisa még nincs beállítva a szerveren (supabase/naplo-5.sql) – szólj a napló üzemeltetőjének.') : /naplo_(event|stats)/.test(m) ? S.t('A naptár és a kimutatások adatbázisa még nincs beállítva a szerveren (supabase/naplo-4.sql).') : /naplo_(thread|message|excuse|unread|class_contacts)|excuse_days/.test(m) ? S.t('Az üzenetek és a szülői igazolások adatbázisa még nincs beállítva a szerveren (supabase/naplo-3.sql).') : /naplo_grade/.test(m) ? S.t('A jegyek adatbázisa még nincs beállítva a szerveren (supabase/naplo-2.sql).') : S.t('A napló adatbázisa még nincs beállítva a szerveren (supabase/naplo.sql).');
     return S.t('Hiba történt: ') + m;
   }
   function q(p) { return p.then(function (r) { if (r && r.error) throw r.error; return r ? r.data : null; }); }
@@ -229,7 +232,7 @@
     main.innerHTML = crumbs() + '<h1>' + S.t('📒 Tanári napló') + '</h1>' +
       '<p class="lead">' + S.t('Modern, gyors napló tanároknak: órák rögzítése egy kattintásos jelenléttel, feljegyzések (felszerelés, házi feladat, dicséret …) megjegyzéssel, diákonkénti idővonal és összesítő, havi mulasztási kimutatás, jegyek súlyozott átlaggal. A szülők és a diákok meghívókóddal csak a saját adataikat látják.') + '</p>' + notice() +
       '<p><a class="btn sm" href="#/naplosugo">' + S.t('📘 Súgó: hogyan működik?') + '</a></p>' +
-      (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') +
+      (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') + unsubNote(params) +
       '<div class="nl-auth card pad">' +
       '<div class="nl-seg" role="tablist"><button type="button" role="tab" class="btn' + (mode === 'login' ? ' on' : '') + '" data-m="login" aria-selected="' + (mode === 'login') + '">' + S.t('🔑 Belépés') + '</button>' +
       '<button type="button" role="tab" class="btn' + (mode === 'reg' ? ' on' : '') + '" data-m="reg" aria-selected="' + (mode === 'reg') + '">' + S.t('✨ Regisztráció') + '</button>' +
@@ -357,7 +360,7 @@
     (my.pending || []).forEach(function (x) { if (myT[x.class_id] === 'of') { pend[x.class_id] = (pend[x.class_id] || 0) + 1; pendN++; } });
     main.innerHTML = crumbs() + '<div class="nl-top"><h1>' + S.t('📒 Tanári napló') + '</h1><div class="nl-me"><span>👤 <b>' + esc(prof.display_name) + '</b> <small class="muted">' + esc(me.email || '') + '</small></span>' +
       '<button type="button" class="btn" id="nl-out">' + S.t('🚪 Kijelentkezés') + '</button></div></div>' + notice() +
-      (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') +
+      (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') + unsubNote(params) + ntfOffer(my) +
       (unrN || pendN ? '<div class="card pad nl-todo" role="status"><b>' + S.t('🔔 Teendők:') + '</b> ' +
         tcls.filter(function (c) { return unr[c.id] || pend[c.id]; }).map(function (c) {
           return '<span class="nl-todoi"><b>' + esc(c.name) + ':</b> ' + (unr[c.id] ? '<a href="#/naplo/o/' + c.id + '/uzenetek">' + S.t('✉️ {n} olvasatlan üzenet', { n: unr[c.id] }) + '</a>' : '') + (unr[c.id] && pend[c.id] ? ' · ' : '') +
@@ -379,13 +382,16 @@
       '<div class="nl-two"><label class="nl-f"><span>' + S.t('Tanév') + '</span><input id="nl-cy" maxlength="9" value="' + esc(schoolYear()) + '" placeholder="2026/2027"></label>' +
       '<label class="nl-f"><span>' + S.t('Iskola (nem kötelező)') + '</span><input id="nl-cs" maxlength="120"></label></div>' +
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>') +
-      '<details class="card pad"><summary>' + S.t('👤 Fiókom') + '</summary>' +
+      '<details class="card pad" id="nl-acc"' + (params && (params.ertesites || params.leiratkozas) ? ' open' : '') + '><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
+      '<section class="nl-ntf" id="nl-ntf" aria-labelledby="nl-ntf-h"></section>' +
       '<p class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/naplo/jelszo">' + S.t('🔑 Jelszó módosítása') + '</a><a class="btn" href="#/naplosugo">' + S.t('📘 Súgó') + '</a></p>' +
       '<p class="muted">' + S.t('Fióktörlés: írj nekünk (Kapcsolat oldal); a saját osztályaidat te magad is törölheted a Beállításokban.') + '</p></details>' +
       '</div>';
     flash = '';
     if ((my.links || []).length) family(main.querySelector('#nl-fam'), my, cmap, smap);
+    notifyBox(main, my);
+    bindNtfOffer(main, my);
     main.querySelector('#nl-out').addEventListener('click', function () {
       sb.auth.signOut().then(function () { me = null; prof = null; route(main, [], {}); }, function () { me = null; prof = null; route(main, [], {}); });
     });
@@ -429,6 +435,128 @@
       }, function (e) { setMsg(main, 'nl-pnm', errText(e)); });
     });
   }
+  /* ================= e-mail-értesítés (supabase/naplo-5.sql + supabase/functions/naplo-ertesito) =================
+   * Alapból KI (adatvédelem). A beállítást a felhasználó maga írja (RLS: csak a sajátját); a leveleket a szerver
+   * (Edge Function) küldi negyedóránként / naponta, CSAK darabszámokkal. A levél leiratkozó linkje a
+   * #/naplo?leiratkozas=ok|hiba címre irányít vissza. */
+  var NTF_SEL = 'freq,daily_hour,c_uzenet,c_igazolas,c_esemeny,c_jegy,c_feljegyzes,c_hianyzas,last_sent_at';
+  var NTF_DEF = { freq: 'ki', daily_hour: 16, c_uzenet: true, c_igazolas: true, c_esemeny: true, c_jegy: false, c_feljegyzes: false, c_hianyzas: false };
+  var NTF_KEYS = ['freq', 'daily_hour', 'c_uzenet', 'c_igazolas', 'c_esemeny', 'c_jegy', 'c_feljegyzes', 'c_hianyzas'];
+  function ntfRoles(my) {
+    var links = my.links || [], teach = my.teach || [];
+    return { teacher: teach.length > 0, of: teach.some(function (t) { return t.role === 'of'; }),
+      parent: links.some(function (k) { return k.kind === 'szulo'; }), student: links.some(function (k) { return k.kind === 'diak'; }) };
+  }
+  /* [mező, cím, magyarázat, érzékeny-e] – csak a szerepeihez illő kategóriák látszanak */
+  function ntfCats(r) {
+    var c = [['c_uzenet', S.t('✉️ Új üzenetek'), r.teacher && r.parent ? S.t('szülőtől, kollégától, illetve a gyermeked tanáraitól') : r.teacher ? S.t('szülőtől, kollégától') : r.parent ? S.t('a tanároktól, körüzenetek is') : S.t('a neked is szóló üzenetek'), false]];
+    if (r.parent || r.of) c.push(['c_igazolas', S.t('📨 Igazolások'), r.parent && r.of ? S.t('elbírálták a tiédet; osztályfőnökként: új beküldött igazolás') : r.parent ? S.t('elfogadták vagy elutasították') : S.t('új beküldött igazolás (osztályfőnökként)'), false]);
+    if (r.parent || r.student) c.push(['c_esemeny', S.t('🗓 Új naptáresemények'), S.t('dolgozat, kirándulás, szülői értekezlet … a következő 2 hétből'), false]);
+    if (r.parent) c.push(['c_jegy', S.t('🔢 Új jegyek'), S.t('csak a darabszám, a jegy nem'), true],
+      ['c_feljegyzes', S.t('📝 Új feljegyzések'), S.t('csak a darabszám, a szöveg nem'), true],
+      ['c_hianyzas', S.t('🕐 Hiányzás, késés rögzítése'), S.t('csak a darabszám'), true]);
+    return c;
+  }
+  function ntfMerge(p) { var o = {}; NTF_KEYS.forEach(function (k) { o[k] = p && p[k] != null ? p[k] : NTF_DEF[k]; }); o.last_sent_at = p && p.last_sent_at || null; return o; }
+  /* mentés: van sor → módosítás; nincs → létrehozás (ha közben máshol létrejött: módosítás) */
+  function ntfSave(n, row) {
+    function upd() { return q(sb.from('naplo_notify_prefs').update(row).eq('user_id', me.id).select(NTF_SEL)).then(function (x) { return (x && x.length ? x[0] : x) || row; }); }
+    if (n.p) return upd();
+    var ins = { user_id: me.id }; NTF_KEYS.forEach(function (k) { ins[k] = row[k]; });
+    return q(sb.from('naplo_notify_prefs').insert(ins).select(NTF_SEL).maybeSingle()).then(function (x) { return x || row; }, function (e) {
+      if (String(e && e.code) === '23505') return upd();
+      throw e;
+    });
+  }
+  function unsubNote(params) {
+    var v = params && params.leiratkozas;
+    if (v === 'ok') return '<p class="nl-flash card pad" role="status">' + S.t('✔ Leiratkoztál az e-mail-értesítésekről. Bármikor visszakapcsolhatod: 👤 Fiókom → 🔔 E-mail-értesítések.') + '</p>';
+    if (v) return '<p class="card pad nl-warn" role="status">' + S.t('⚠️ Ez a leiratkozó link nem érvényes (vagy a fiók már nem létezik). Lépj be, és a 👤 Fiókom → 🔔 E-mail-értesítések részben kapcsold ki az értesítést.') + '</p>';
+    return '';
+  }
+  function ntfOfferKey() { return 'naplo.ntfAjanlo.' + me.id; }
+  /* egyszeri, bezárható ajánló a kezdőlapon (szülőnek / tanárnak), amíg még soha nem állította be */
+  function ntfOffer(my) {
+    var r = ntfRoles(my), n = my.notify;
+    if (!(r.parent || r.teacher) || !n || !n.ok || n.p || S.store.get(ntfOfferKey(), 0)) return '';
+    var what = r.parent ? S.t('Ha a tanár üzenetet küld, elbírálja az igazolást, vagy új esemény kerül a naptárba,') : r.of ? S.t('Ha szülő vagy kolléga ír neked, vagy új igazolás érkezik,') : S.t('Ha szülő vagy kolléga ír neked,');
+    return '<section class="card pad nl-ntfo" id="nl-ntfo" aria-labelledby="nl-ntfo-h"><button type="button" class="nl-ntfx" data-a="x" aria-label="' + esc(S.t('Bezárás')) + '" title="' + esc(S.t('Bezárás')) + '">✕</button>' +
+      '<h2 id="nl-ntfo-h">' + S.t('🔔 Kérsz e-mail-értesítést?') + '</h2>' +
+      '<p>' + what + ' ' + S.t('rövid összefoglaló levelet küldünk – negyedóránként legfeljebb egyet.') + '</p>' +
+      '<p class="muted">' + S.t('🔒 A levélben csak darabszám van (pl. „9.B: 2 új üzenet”) – üzenetszöveg, jegy, név nem. Bármikor kikapcsolhatod, a levél alján egy kattintással is.') + '</p>' +
+      '<p class="nl-ntfb"><button type="button" class="btn primary" data-a="on">' + S.t('✔ Igen, kérem') + '</button><button type="button" class="btn" data-a="set">' + S.t('⚙️ Beállítom') + '</button><button type="button" class="btn" data-a="x">' + S.t('Most nem') + '</button></p>' + msgBox('nl-ntfo-m') + '</section>';
+  }
+  function bindNtfOffer(main, my) {
+    var box = main.querySelector('#nl-ntfo'); if (!box) return;
+    function close() { S.store.set(ntfOfferKey(), 1); if (box.parentNode) box.parentNode.removeChild(box); }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-a]'); if (!b || b.disabled) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'x') { close(); return; }
+      if (a === 'set') {
+        close();
+        var d = main.querySelector('#nl-acc'), f = main.querySelector('#nl-ntf');
+        if (d) d.open = true;
+        if (f && f.scrollIntoView) f.scrollIntoView({ block: 'start' });
+        return;
+      }
+      var row = ntfMerge(null); row.freq = '15perc';
+      busy(b, true);
+      ntfSave(my.notify, row).then(function (x) {
+        my.notify.p = ntfMerge(x); S.store.set(ntfOfferKey(), 1);
+        box.innerHTML = '<p class="nl-msg ok" role="status">' + esc(S.t('✔ Bekapcsolva! Az újdonságokról összefoglaló levelet kapsz ide: {e}. Módosítás: 👤 Fiókom → 🔔 E-mail-értesítések.', { e: me.email || '' })) + '</p>';
+        notifyBox(main, my);
+      }, function (e) { busy(b, false); setMsg(box, 'nl-ntfo-m', errText(e)); });
+    });
+  }
+  /* „🔔 E-mail-értesítések” blokk a Fiókom részben */
+  function notifyBox(main, my) {
+    var box = main.querySelector('#nl-ntf'); if (!box) return;
+    var n = my.notify || { ok: false }, head = '<h3 id="nl-ntf-h">' + S.t('🔔 E-mail-értesítések') + '</h3>';
+    if (!n.ok) { box.innerHTML = head + '<p class="nl-msg bad">' + esc(errText(n.e)) + '</p>'; return; }
+    var p = ntfMerge(n.p), r = ntfRoles(my), cats = ntfCats(r), hours = [];
+    for (var h = 6; h <= 21; h++) hours.push(h);
+    var FREQ = [['ki', S.t('🔕 Kikapcsolva'), S.t('nem küldünk levelet')], ['15perc', S.t('⚡ Hamar'), S.t('negyedóránként legfeljebb egy összefoglaló')], ['napi', S.t('📅 Naponta egyszer'), S.t('egy összefoglaló a választott időpontban')]];
+    box.innerHTML = head +
+      '<p class="muted">' + esc(S.t('Összefoglaló levél az újdonságokról ide: {e}. Csak darabszámok (pl. „9.B: 2 új üzenet, 1 elfogadott igazolás”) – tartalom, jegy, név nem kerül a levélbe.', { e: me.email || '' })) + '</p>' +
+      '<form id="nl-ntff" class="nl-ntff">' +
+      '<fieldset class="nl-ntfq"><legend>' + S.t('Mikor kapjak levelet?') + '</legend>' + FREQ.map(function (f) {
+        return '<label class="nl-ntfr"><input type="radio" name="nl-ntfq" value="' + f[0] + '"' + (p.freq === f[0] ? ' checked' : '') + '><span><b>' + f[1] + '</b> <small class="muted">' + f[2] + '</small></span></label>';
+      }).join('') +
+      '<label class="nl-f nl-sm nl-ntfh"' + (p.freq === 'napi' ? '' : ' hidden') + '><span>' + S.t('A napi levél ideje') + '</span><select id="nl-ntfhr">' + hours.map(function (x) { return '<option value="' + x + '"' + (x === +p.daily_hour ? ' selected' : '') + '>' + pad(x) + ':00</option>'; }).join('') + '</select></label></fieldset>' +
+      '<fieldset class="nl-ntfc"' + (p.freq === 'ki' ? ' disabled' : '') + '><legend>' + S.t('Miről?') + '</legend>' + cats.map(function (c) {
+        return '<label class="nl-ntfk"><input type="checkbox" data-k="' + c[0] + '"' + (p[c[0]] ? ' checked' : '') + '><span><b>' + c[1] + '</b> <small class="muted">' + c[2] + '</small>' + (c[3] ? ' <span class="badge">' + S.t('érzékeny') + '</span>' : '') + '</span></label>';
+      }).join('') + (r.parent ? '<p class="muted small">' + S.t('Az „érzékeny” pontok alapból ki vannak kapcsolva: ha más is olvashatja a postafiókodat, inkább hagyd így.') + '</p>' : '') + '</fieldset>' +
+      '<p><button class="btn primary" type="submit">' + S.t('✔ Mentés') + '</button></p></form>' + msgBox('nl-ntfm') +
+      (p.last_sent_at ? '<p class="muted small">' + esc(S.t('Utolsó értesítő: {t}', { t: huTime(p.last_sent_at) })) + '</p>' : '') +
+      '<p class="muted small">' + S.t('A leveleket a MiTudi Gmail-fiókja küldi (adatfeldolgozó: Google). Leiratkozás: a levél alján egy kattintással, vagy itt a „Kikapcsolva” választásával.') + ' <a href="#/adatvedelem">' + S.t('🔒 Adatvédelem') + '</a></p>';
+    var form = box.querySelector('#nl-ntff');
+    form.addEventListener('change', function () {
+      var f = (form.querySelector('input[name=nl-ntfq]:checked') || {}).value || 'ki';
+      form.querySelector('.nl-ntfh').hidden = f !== 'napi';
+      form.querySelector('.nl-ntfc').disabled = f === 'ki';
+      setMsg(box, 'nl-ntfm', '');
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var row = ntfMerge(p), btn = form.querySelector('button[type=submit]');
+      row.freq = (form.querySelector('input[name=nl-ntfq]:checked') || {}).value || 'ki';
+      row.daily_hour = +form.querySelector('#nl-ntfhr').value || 16;
+      [].forEach.call(form.querySelectorAll('input[data-k]'), function (i) { row[i.getAttribute('data-k')] = i.checked; });
+      delete row.last_sent_at;
+      if (row.freq !== 'ki' && !cats.some(function (c) { return row[c[0]]; })) { setMsg(box, 'nl-ntfm', S.t('Jelölj be legalább egy témát, vagy válaszd a „Kikapcsolva” lehetőséget.')); return; }
+      busy(btn, true);
+      ntfSave(n, row).then(function (x) {
+        busy(btn, false);
+        n.p = ntfMerge(x); n.p.last_sent_at = p.last_sent_at; p = ntfMerge(n.p);
+        S.store.set(ntfOfferKey(), 1);
+        var o = main.querySelector('#nl-ntfo'); if (o && o.parentNode) o.parentNode.removeChild(o);
+        setMsg(box, 'nl-ntfm', row.freq === 'ki' ? S.t('✔ Mentve – az e-mail-értesítés ki van kapcsolva.') :
+          row.freq === 'napi' ? S.t('✔ Mentve – naponta egyszer, {h}:00 után kapsz összefoglalót (ha volt újdonság).', { h: pad(row.daily_hour) }) :
+          S.t('✔ Mentve – az újdonságokról negyedórán belül összefoglaló levelet kapsz.'), true);
+      }, function (e) { busy(btn, false); setMsg(box, 'nl-ntfm', errText(e)); });
+    });
+  }
   function loadMine() {
     return Promise.all([
       q(sb.from('naplo_teachers').select('class_id,role').eq('user_id', me.id)),
@@ -439,9 +567,11 @@
       return Promise.all([
         ids.length ? q(sb.from('naplo_students').select('id,full_name,class_id,active').in('id', ids)) : Promise.resolve([]),
         soft(q(sb.rpc('naplo_unread'))),
-        (r[0] || []).some(function (t) { return t.role === 'of'; }) ? soft(q(sb.from('naplo_excuses').select('id,class_id,status').eq('status', 'bekuldve'))) : null
+        (r[0] || []).some(function (t) { return t.role === 'of'; }) ? soft(q(sb.from('naplo_excuses').select('id,class_id,status').eq('status', 'bekuldve'))) : null,
+        /* e-mail-értesítés beállítása (naplo-5.sql); ha a tábla nincs meg, a hibát a Fiókom blokk írja ki */
+        q(sb.from('naplo_notify_prefs').select(NTF_SEL).eq('user_id', me.id).maybeSingle()).then(function (p) { return { ok: true, p: p || null }; }, function (e) { return { ok: false, e: e }; })
       ]).then(function (x) {
-        return { teach: r[0] || [], links: links, classes: r[2] || [], students: x[0] || [], unread: x[1] || [], pending: x[2] || [], unreadOk: !!x[1] };
+        return { teach: r[0] || [], links: links, classes: r[2] || [], students: x[0] || [], unread: x[1] || [], pending: x[2] || [], unreadOk: !!x[1], notify: x[3] };
       });
     });
   }
