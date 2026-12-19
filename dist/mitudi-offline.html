@@ -5425,8 +5425,24 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .topbar { column-gap: 6px; }
   .topbar .level-btn { padding: 0 8px; }
 }
-@media (max-width: 350px) { .brand-name { display: none; } }
+@media (max-width: 380px) { .brand-name { display: none; } }
 #theme { font-size: 1.25rem; line-height: 1; }
+/* 👤 fiók-menü */
+#fiok { font-size: 1.15rem; line-height: 1; }
+#fiok[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.fk-pop { position: fixed; z-index: 60; top: 64px; right: 12px; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 140px); overflow: auto; padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.fk-h { margin: 0 0 8px; font-size: 1.2rem; }
+.fk-h3 { margin: 14px 0 2px; font-size: 1.02rem; }
+.fk-who { margin: 0 0 8px; overflow-wrap: anywhere; }
+.fk-note { margin: 0 0 8px; font-size: .9rem; }
+.fk-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.fk-btns .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+.fk-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 6px; }
+.fk-role { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 9px 10px; min-height: 44px; text-align: left; cursor: pointer; font: inherit; font-size: .92rem; }
+.fk-role:hover { background: var(--surface-2); }
+.fk-role.on { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 650; }
+.fk-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+@media (max-width: 640px) { .fk-pop { top: 58px; right: 8px; width: calc(100vw - 16px); } }
 @media (max-width: 640px) {
   .level-btn { padding: 0 10px; }
   .level-btn span.lv-ico, .level-btn span.lv-t { display: inline; }
@@ -6106,6 +6122,7 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
     </div>
     <button id="level" class="level-btn" type="button" aria-label="Mélységi szint váltása"></button>
     <button id="theme" class="icon-btn" type="button" aria-label="Világos / sötét mód">◐</button>
+    <button id="fiok" class="icon-btn" type="button" aria-label="Fiók: belépés és ki vagy" aria-haspopup="dialog" aria-expanded="false">👤</button>
   </header>
 
   <main id="main" tabindex="-1"></main>
@@ -124049,6 +124066,14 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-fiok-menu', date: '2026-12-19', title: '👤 Új fiók-gomb a fejlécben: belépés és „Ki vagy?” egy helyen',
+    plus: [['+1', 'fiók-gomb a fejlécben, a mélységi szint és a téma mellett'], ['7', 'szerep közül választhatsz: általános iskola, középiskola, szakma, egyetem, felnőtt, tanár, szülő']],
+    items: [
+      ['🔑 Belépés és regisztráció a Tanári naplóba egy kattintással; bejelentkezve a neved és a „📒 Naplóm” gomb', '#/naplo'],
+      ['🎒 Ki vagy? – ehhez igazodik a kezdőlap és az ajánlott tantárgyak; szülőként a Szülői felület nyílik', '#/']
+    ]
+  });
+
   N({ id: '2026-12-19-naplo-ertesites', date: '2026-12-19', title: '🔔 Tanári napló: e-mail-értesítés szülőknek és tanároknak',
     plus: [['+1', 'összefoglaló e-mail: új üzenet, elbírált igazolás, közelgő esemény'], ['2', 'gyakoriság: negyedóránként vagy naponta egyszer'], ['1', 'kattintásos leiratkozás minden levélben']],
     items: [
@@ -140497,6 +140522,72 @@ STUDIE.addKresz({
     document.documentElement.setAttribute('data-theme', theme);
     S.store.set('theme', theme);
   });
+
+  /* ---------- 👤 fiók-menü a fejlécben: belépés a Tanári naplóba + „Ki vagy?” (a kezdőlapi szintválasztóval közös 'kezdo.szint') ----------
+   * A napló munkamenetét csak a helyi tárolóból olvassuk ('mitudi-naplo-auth'), a Supabase-t itt nem töltjük be. */
+  function naploUser() {
+    try {
+      var j = JSON.parse(localStorage.getItem('mitudi-naplo-auth') || 'null');
+      var u = j && (j.user || (j.currentSession && j.currentSession.user));
+      if (!u || !u.email) return null;
+      var m = u.user_metadata || {};
+      return { email: u.email, name: m.display_name || m.name || m.full_name || '' };
+    } catch (e) { return null; }
+  }
+  var fiokBtn = document.getElementById('fiok'), fiokPop = null;
+  function fiokClose(focus) {
+    if (!fiokPop) return;
+    fiokPop.parentNode.removeChild(fiokPop); fiokPop = null;
+    fiokBtn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', fiokOutside, true);
+    document.removeEventListener('keydown', fiokKey, true);
+    if (focus) fiokBtn.focus();
+  }
+  function fiokOutside(e) { if (fiokPop && !fiokPop.contains(e.target) && e.target !== fiokBtn) fiokClose(false); }
+  function fiokKey(e) { if (e.key === 'Escape') fiokClose(true); }
+  function fiokHtml() {
+    var u = naploUser(), cur = S.kezdoSzint(), szulo = S.store.get('szerep', '') === 'szulo';
+    var roles = SZINT.map(function (r) {
+      var on = !szulo && cur === r[0];
+      return '<button type="button" class="fk-role' + (on ? ' on' : '') + '" data-fk="' + r[0] + '" aria-pressed="' + on + '">' + r[1] + ' ' + esc(T(r[2])) + '</button>';
+    }).join('') + '<button type="button" class="fk-role' + (szulo ? ' on' : '') + '" data-fk="szulo" aria-pressed="' + szulo + '">👪 ' + esc(T('Szülő vagyok')) + '</button>';
+    var acc = u
+      ? '<p class="fk-who">✅ ' + esc(T('Bejelentkezve:')) + ' <b>' + esc(u.name || u.email) + '</b>' + (u.name ? '<br><small>' + esc(u.email) + '</small>' : '') + '</p>' +
+        '<p class="fk-btns"><a class="btn primary" href="#/naplo">' + T('📒 Naplóm') + '</a><a class="btn" href="#/naplo/jelszo">' + T('🔑 Jelszó') + '</a></p>'
+      : '<p class="muted fk-note">' + T('Fiók csak a 📒 Tanári naplóhoz kell (tanár, szülő, diák). Minden más fiók nélkül, ingyen működik.') + '</p>' +
+        '<p class="fk-btns"><a class="btn primary" href="#/naplo?mod=login">' + T('🔑 Belépés') + '</a><a class="btn" href="#/naplo?mod=reg">' + T('✨ Regisztráció') + '</a></p>';
+    return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
+      '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
+      '<div class="fk-roles">' + roles + '</div>' +
+      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a></p>';
+  }
+  function fiokOpen() {
+    fiokPop = document.createElement('div');
+    fiokPop.className = 'fk-pop card'; fiokPop.id = 'fiok-pop';
+    fiokPop.setAttribute('role', 'dialog'); fiokPop.setAttribute('aria-labelledby', 'fk-h');
+    fiokPop.innerHTML = fiokHtml();
+    document.body.appendChild(fiokPop);
+    fiokBtn.setAttribute('aria-expanded', 'true');
+    fiokPop.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-fk]');
+      if (b) {
+        var v = b.getAttribute('data-fk');
+        if (v === 'szulo') { S.store.set('szerep', 'szulo'); S.store.set('kezdo.szint', ''); }
+        else { S.store.set('szerep', ''); S.store.set('kezdo.szint', v); }
+        fiokClose(false);
+        toast(v === 'szulo' ? T('👪 Szülőként: a Szülői felületen látod, mit gyakorolt a gyereked.') : T('Kiválasztva: {x}', { x: T(szintRow(v)[2]) }));
+        var dest = v === 'szulo' ? '#/szulo' : '#/';
+        if (location.hash === dest || (dest === '#/' && !location.hash)) route(); else location.hash = dest;
+        return;
+      }
+      if (e.target.closest && e.target.closest('a')) fiokClose(false);
+    });
+    document.addEventListener('click', fiokOutside, true);
+    document.addEventListener('keydown', fiokKey, true);
+    var f = fiokPop.querySelector('a,button'); if (f) f.focus();
+  }
+  if (fiokBtn) fiokBtn.addEventListener('click', function () { if (fiokPop) fiokClose(true); else fiokOpen(); });
+  window.addEventListener('hashchange', function () { fiokClose(false); });
 
   /* ---------- telepítés alkalmazásként (ha a böngésző felajánlja) ---------- */
   var installEvt = null;
