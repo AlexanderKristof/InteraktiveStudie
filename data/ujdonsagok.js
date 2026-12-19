@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-tanari-naplo', date: '2026-12-19', title: '📒 Új: Tanári napló a KRÉTA mellé – órák, jelenlét, feljegyzések, szülői nézet',
+    plus: [['+1', 'tanári napló valódi névvel, e-mailes belépéssel'], ['4', 'szerep: osztályfőnök, szaktanár, szülő, diák'], ['6', 'feljegyzés-kategória szabad megjegyzéssel'], ['+2', 'CSV-export: diáklap és havi összesítő'], ['3', 'párbajszoba-javítás']],
+    items: [
+      ['📒 Óra rögzítése egy képernyőn: jelen / hiányzik / késik, igazolás, „Mindenki jelen”, és feljegyzés pl. „felszerelés – tolla hiányzott”', '#/naplo'],
+      ['🔑 Meghívókódok: a szaktanár, a szülő és a diák kóddal csatlakozik – mindenki csak azt látja, amihez joga van', '#/naplo'],
+      ['🧒 Diáklap időszak- és tantárgyszűréssel, havi összesítő, módosítási napló', '#/naplo'],
+      ['👪 Szülői nézet: a saját gyereke hiányzásai és feljegyzései, csak olvasható', '#/naplo'],
+      ['🔒 Adatkezelés: mit tárolunk és hogyan törölhető', '#/adatvedelem'],
+      ['🌐 Párbajszoba: szobalink megnyitása konzolhiba nélkül, rendezettebb nézet annak, aki nem játszik', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-18-online-javitasok', date: '2026-12-18', title: '🛡️ Biztonságosabb és igazságosabb online játék: 2 mp-es válaszmódosítás, hibalista, javított párbajszoba és osztályterem',
     plus: [['2 mp', 'a válasz módosítható – ugyanarra koppintva azonnal elküldöd'], ['800 + 200', 'pont: a helyesség számít, a gyorsaság legfeljebb +25%'], ['+1', '„Ezeket rontottad el” lista „Hibásak újra” gombbal'], ['30+', 'online hiba javítva']],
     items: [

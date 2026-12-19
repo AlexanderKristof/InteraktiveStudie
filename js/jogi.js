@@ -1,7 +1,8 @@
 /* MiTudi – bizalmi oldalak: 🔒 Adatvédelem (#/adatvedelem), ✉️ Kapcsolat (#/kapcsolat), 📜 Felhasználási feltételek (#/feltetelek).
  * Közérthetően, szülőknek és tanároknak, a gyerekeknek külön „röviden” dobozzal.
  * A tények forrása a kód: js/stat.js (GoatCounter, 'nostat' kapcsoló, Do Not Track), js/szobak.js · js/hetikihivas.js ·
- * js/osztaly.js (Supabase, névtelen munkamenet), supabase/*.sql (mit tárol, ki látja, törlés), LICENSE (MIT + CC BY 4.0).
+ * js/osztaly.js (Supabase, névtelen munkamenet), js/naplo.js + supabase/naplo.sql (tanári napló: e-mailes fiók, valódi
+ * diáknevek, ki mit lát, kaszkádtörlés), supabase/*.sql (mit tárol, ki látja, törlés), LICENSE (MIT + CC BY 4.0).
  * Ha ezek változnak, ezt az oldalt is frissíteni kell (FRISSITVE dátum). */
 (function () {
   'use strict';
@@ -13,7 +14,7 @@
   /* A Supabase-projekt adatközpontja (Supabase → Project Settings → General → Region), pl. 'Frankfurt, Németország (EU)'. Üresen nem írunk helyet. */
   var SB_HELY = '';
   var EMAIL = 'mitudi.hibak@gmail.com';
-  var FRISSITVE = '2026. december 18.';
+  var FRISSITVE = '2026. december 19.';
   /* ============================================ */
 
   function uzemelteto() { return UZEMELTETO ? esc(UZEMELTETO) : S.t('a MiTudi fejlesztője (magánszemély)'); }
@@ -37,6 +38,7 @@
       '<li>' + S.t('Nem kell regisztrálnod, és nem kérjük a neved, a címed vagy a telefonszámod.') + '</li>' +
       '<li>' + S.t('A haladásod és a jegyzeteid csak a te eszközödön vannak. Mi nem látjuk őket.') + '</li>' +
       '<li>' + S.t('Az online párbajban, a heti kihívásban és az osztályteremben becenevet használsz. Mások látják – ezért ne a teljes neved legyen!') + '</li>' +
+      '<li>' + S.t('A tanárod a tanári naplóban a valódi nevedet használhatja (például hogy hiányoztál vagy dicséretet kaptál). Ezt csak a tanáraid, a szüleid és – ha kapsz kódot – te látod.') + '</li>' +
       '<li>' + S.t('Ha valaki csúnyát ír, vagy valami furcsa, szólj egy felnőttnek (szülőnek, tanárnak).') + '</li>' +
       '</ul></section>' +
 
@@ -56,6 +58,9 @@
       S.md(S.t('Ez a három funkció internetet használ, és a Supabase nevű felhőszolgáltatás adatbázisában tárol adatot. Csak akkor működnek, ha megnyitod őket – a többi oldal nem küld ide semmit.\n\n- **Belépés fiók nélkül:** az első használatkor a böngésző kap egy véletlen, névtelen azonosítót. Nincs e-mail-cím, jelszó vagy telefonszám. Az azonosító a böngésződben marad; ha törlöd az adatokat, újat kapsz.\n- **Becenév:** te választod. Ne a teljes neved legyen, és ne legyen sértő.\n- **🌐 Online párbajszoba (#/szoba):** a szoba neve, témája, a kérdések, a becenevek, a válaszok és a pontszámok. A szobában játszók látják egymás becenevét és pontját; a szoba kódjának ismeretében bárki megnézheti, ezért nyilvánosnak tekintendő.\n- **🏆 Heti kihívás (#/heti):** becenév, szint, pontszám, helyes válaszok száma és idő. A ranglista nyilvános.\n- **🏫 Osztályterem (#/osztaly):** az osztályterem neve, a tagok beceneve és eredményei (pl. teszt, lecke, játék). A tagok látják egymás eredményeit. A tag bármikor kiléphet – ilyenkor a tagsága és az eredményei törlődnek –, a küldést szüneteltetheti, és a saját eredményeit törölheti; a létrehozó eltávolíthat tagot.')) +
       '<p>' + S.t('Meddig marad meg? Jelenleg nincs automatikus törlés: a szobák, a heti eredmények és az osztálytermek megmaradnak. Ha törölni szeretnéd a becenevedet vagy eredményedet, írj nekünk, és töröljük – add meg a becenevet és a szoba kódját, illetve a hetet vagy az osztályterem nevét:') + ' ' + mailLink(S.t('Adattörlési kérés')) + '.' + sbHely + '</p>' +
 
+      '<h2 id="naplo">' + S.t('📒 Tanári napló') + '</h2>' +
+      S.md(S.t('A tanári napló (#/naplo) a tanár **kiegészítő, nem hivatalos** nyilvántartása a hivatalos iskolai napló (KRÉTA) mellett – azt nem helyettesíti. A többi online funkciótól eltérően itt **e-mail-címmel és jelszóval** kell belépni, és a diákok **valódi nevükkel** szerepelnek.\n\n- **Fiók:** e-mail-cím, jelszó (a Supabase belépési rendszere kezeli; a jelszót nem tároljuk olvasható formában) és a megadott név. A regisztrációhoz és az elfelejtett jelszóhoz a rendszer e-mailt küld.\n- **Amit a tanár rögzít:** az osztály neve, tanéve és (ha megadja) az iskola neve; a diákok teljes neve; a tantárgyak; az órák dátuma, óraszáma és témája; a jelenlét (jelen, hiányzik, késik és hány percet, valamint az igazolás állapota: igazolásra vár / igazolt / igazolatlan); a feljegyzések (felszerelés, házi feladat, felmentés, dicséret, figyelmeztetés, egyéb) a hozzájuk írt megjegyzéssel.\n- **Módosítási napló:** a rendszer feljegyzi, ki és mikor rögzítette, módosította vagy törölte az órát, a jelenlétet és a feljegyzést (a régi és az új értékkel). Ezt csak az osztály tanárai látják.\n- **Ki mit lát?** Az osztály tanárai (osztályfőnök és a meghívott szaktanárok) az osztály minden diákjának adatait látják; a szaktanár csak a saját tantárgyának óráit írhatja. A **szülő** és a **diák** csak meghívókóddal kapcsolódhat, és csak az adott diák mulasztásait és feljegyzéseit, az osztály óráinak dátumát, tantárgyát és témáját, valamint az osztály tanárainak nevét látja – más diák adatát nem. Ezt nem csak a felület, hanem az adatbázis jogosultsági szabályai is ellenőrzik. Fiók nélkül senki nem lát semmit.\n- **A tanár és az iskola felelőssége:** a diákok adatait a tanár viszi fel, ezért neki (illetve az iskolájának) kell gondoskodnia arról, hogy ehhez jogalapja legyen (például az iskola engedélye, a szülők tájékoztatása, szükség esetén hozzájárulásuk). Ha bizonytalan vagy, kérdezd az iskola adatvédelmi tisztviselőjét. Csak a szükséges adatot írd be: a megjegyzésbe ne kerüljön egészségügyi vagy más különleges adat (felmentésnél elég például: „orvosi igazolással”).\n- **Törlés:** a tanár bármikor törölheti egy diák összes adatát, illetve az egész osztályt – az osztály törlésekor **minden** hozzá tartozó adat (diákok, órák, jelenlét, feljegyzések, szülői és diák kapcsolatok, meghívókódok, módosítási napló) végleg törlődik. A szülő és a diák maga is bonthatja a kapcsolatát. A fiókod törlését e-mailben kérheted; ekkor a fiókod, a neved és azok az osztályok is törlődnek, amelyeknek osztályfőnöke vagy.\n- **Meddig marad meg?** Nincs automatikus törlés: az adatok addig maradnak, amíg a tanár törli őket (javasoljuk, hogy a tanév végén, ha már nincs rájuk szükség, töröld az osztályt). A törölt adat a tárhelyszolgáltató esetleges biztonsági mentéseiből a mentések lejártakor tűnik el.\n- **Belépés a böngészőben:** a napló belépése külön tárolódik a párbajszoba névtelen azonosítójától. Közös vagy iskolai gépen mindig jelentkezz ki.\n\nAz adatokat semmi másra nem használjuk, nem adjuk el és nem adjuk tovább.')) +
+
       '<h2>' + S.t('📴 Offline változat') + '</h2>' +
       '<p>' + S.t('A letöltött egyfájlos változat (mitudi-offline.html) és a saját gépről megnyitott mappa semmit nem küld: nincs számlálás, és az online funkciók sem indulnak el.') + '</p>' +
 
@@ -71,12 +76,12 @@
 
     if (S.bindStatPanel) S.bindStatPanel(main);
     main.querySelector('#jg-wipe').addEventListener('click', function () {
-      if (!confirm(S.t('Biztosan törlöd az összes MiTudi-adatot ezen az eszközön? A haladásod, a jegyzeteid, a beállításaid és az online becenevedhez tartozó belépés is törlődik. Ez nem vonható vissza.'))) return;
+      if (!confirm(S.t('Biztosan törlöd az összes MiTudi-adatot ezen az eszközön? A haladásod, a jegyzeteid, a beállításaid és az online becenevedhez tartozó belépés és a tanári napló belépése is törlődik (a naplóban tárolt adatok a szerveren maradnak). Ez nem vonható vissza.'))) return;
       var n = 0;
       try {
         var keys = [];
         for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
-        keys.forEach(function (k) { if (k && (k.indexOf('tudasmuhely.') === 0 || k === 'mitudi-szoba-auth' || k.indexOf('mitudi-szoba-auth') === 0)) { localStorage.removeItem(k); n++; } });
+        keys.forEach(function (k) { if (k && (k.indexOf('tudasmuhely.') === 0 || k.indexOf('mitudi-szoba-auth') === 0 || k.indexOf('mitudi-naplo-auth') === 0)) { localStorage.removeItem(k); n++; } });
       } catch (e) { /* nincs tárolás */ }
       alert(S.t('Kész: {n} tárolt elem törölve. Az oldal most újraindul.', { n: n }));
       location.hash = '#/'; location.reload();
@@ -109,7 +114,7 @@
 
       '<h2>' + S.t('👩‍🏫 Tanároknak és iskoláknak') + '</h2>' +
       S.md(S.t('A MiTudi ingyenesen használható órán és otthoni feladatnak is, regisztráció nélkül. A **Tanároknak** oldalon dolgozat-összeállító, megosztható dolgozatlink és ötletek vannak; az **Osztályterem** fiók nélkül, becenévvel gyűjti a diákok eredményeit. A tananyag CC BY 4.0 licenc alatt szabadon felhasználható. Az egyfájlos offline változat internet nélkül, iskolai gépeken is fut.\n\nTémajavaslatot, tantervi visszajelzést vagy együttműködési ötletet is szívesen fogadunk e-mailben.')) +
-      '<p class="row jg-row"><a class="btn" href="#/tanaroknak">' + S.t('👩‍🏫 Tanároknak') + '</a><a class="btn" href="#/osztaly">' + S.t('🏫 Osztályterem') + '</a><a class="btn" href="#/nevjegy">' + S.t('⬇ Letöltés offline') + '</a></p>' +
+      '<p class="row jg-row"><a class="btn" href="#/tanaroknak">' + S.t('👩‍🏫 Tanároknak') + '</a><a class="btn" href="#/osztaly">' + S.t('🏫 Osztályterem') + '</a><a class="btn" href="#/naplo">' + S.t('📒 Tanári napló') + '</a><a class="btn" href="#/nevjegy">' + S.t('⬇ Letöltés offline') + '</a></p>' +
 
       '<h2>' + S.t('👪 Szülőknek') + '</h2>' +
       '<p>' + S.t('Ha a gyereked online becenevét vagy eredményét törölni szeretnéd, vagy aggaszt valami a párbajszobában, írj nekünk a becenévvel és a szoba kódjával. A Szülői felületen (ugyanazon az eszközön) azt is láthatod, mit gyakorolt a gyerek.') + '</p>' +

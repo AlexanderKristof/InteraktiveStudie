@@ -15,6 +15,7 @@
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Tanároknak') + '</span></nav>' +
       '<section class="learn-hero" style="background:linear-gradient(120deg,#7c3aed,#db2777)"><h1>' + S.t('👩‍🏫 Tanároknak') + '</h1><p class="lead">' + S.t('Minden eszköz egy helyen, amivel az órára készülhetsz, dolgozatot állíthatsz össze, vagy az osztállyal közösen tanulhattok. Internet nélkül, regisztráció nélkül, ingyen.') + '</p></section>' +
       '<div class="section-title"><h2>' + S.t('🧰 Eszközök az órához') + '</h2></div><div class="learn-grid">' +
+      tile('#/naplo', '📒', 'Tanári napló', 'A KRÉTA mellé: órák rögzítése jelenléttel és feljegyzésekkel (pl. „felszerelés – tolla hiányzott”), diáklap, havi összesítő, CSV-export és csak olvasható szülői nézet. Valódi névvel, e-mailes belépéssel.') +
       tile('#/osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, oszd meg a kódot vagy a QR-kódot: a diákok becenévvel lépnek be, és mindenki látja az eredményeket tantárgyanként, témánként, hetente.') +
       tile('#/osszeallito', '🧩', 'Dolgozat-összeállító', 'Keress kulcsszóra kb. ' + Math.round(S.testGroups().reduce(function (a, g) { return a + g.topics.reduce(function (b, t) { return b + t.questions.length; }, 0); }, 0) / 100) * 100 + ' kérdés között, válogass, és nyomtass dolgozatot megoldókulccsal.') +
       tile('#/sajat', '✏️', 'Saját kérdéssor', 'Írj saját kérdéseket, nyomtasd ki, vagy oszd meg linkként/fájlként a diákokkal.') +

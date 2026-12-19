@@ -146,6 +146,7 @@
       ['szoba', '🌐', 'Online párbajszoba', 'Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben', 'alt kozep szakma tanar'],
       ['heti', '🏆', 'Heti kihívás', 'Heti 10 kérdés mindenkinek ugyanaz – gyűjts pontot, és kerülj fel a ranglistára!', 'alt kozep'],
       ['osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, hívd meg a többieket, és lássátok egymás eredményeit', 'tanar'],
+      ['naplo', '📒', 'Tanári napló', 'Órák, jelenlét, feljegyzések – a KRÉTA mellé, szülői nézettel', 'tanar'],
       ['sajat', '✏️', 'Saját kérdések', 'Írj saját kártyákat, és oszd meg a barátaiddal', 'kozep tanar'],
       ['erettsegi', '🎓', 'Érettségi próbavizsga', '6 tantárgy, időre, pontozással és javítókulccsal', 'kozep tanar'],
       ['kodolas', '💻', 'Programozás játszva', 'Robot a rácson és algoritmusok, lépésenkénti futtatással', 'alt kozep'],
