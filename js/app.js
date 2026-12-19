@@ -1060,7 +1060,9 @@
     return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
       '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
       '<div class="fk-roles">' + roles + '</div>' +
-      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a></p>';
+      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a>' +
+      /* keskeny kijelzőn, ha a 🔔 is látszik, a ◐ gomb ide kerül (css: .fk-theme) */
+      '<button type="button" class="linkish fk-theme" data-fkt="1">' + T('◐ Világos / sötét mód') + '</button></p>';
   }
   function fiokOpen() {
     fiokPop = document.createElement('div');
@@ -1070,6 +1072,7 @@
     document.body.appendChild(fiokPop);
     fiokBtn.setAttribute('aria-expanded', 'true');
     fiokPop.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-fkt]')) { document.getElementById('theme').click(); return; }
       var b = e.target.closest && e.target.closest('[data-fk]');
       if (b) {
         var v = b.getAttribute('data-fk');
@@ -1089,6 +1092,26 @@
   }
   if (fiokBtn) fiokBtn.addEventListener('click', function () { if (fiokPop) fiokClose(true); else fiokOpen(); });
   window.addEventListener('hashchange', function () { fiokClose(false); });
+
+  /* ---------- 🔔 csengő: a napló értesítési központja (a panel és a lekérés: js/naplo.js → S.naploInbox) ----------
+   * Csak napló-munkamenettel látszik (helyi tároló), és csak ekkor töltjük be a napló kódját (lustán) – a Supabase-t is
+   * az S.naploInbox tölti be, csak ha kell. file://-ról (internet nélküli változat) rejtve marad. */
+  var csBtn = document.getElementById('csengo');
+  function csNeed(cb) {
+    if (S.naploInbox) { cb(); return; }
+    if (!S.lazyRoute) { if (S.need) S.need(function () { if (S.naploInbox) cb(); }); return; }
+    if (S.lazyRoute(['naplo'], function () { if (S.naploInbox) cb(); }) && S.naploInbox) cb();
+  }
+  function csStart() {
+    /* ha az aktuális oldal még a saját fájljait tölti, ne vegyük el előle a betöltésjelzőt */
+    if (!S.naploInbox && document.querySelector('#main .lazy-wait')) { setTimeout(csStart, 1500); return; }
+    csNeed(function () { S.naploInbox.init(csBtn); });
+  }
+  if (csBtn && /^https?:$/.test(location.protocol) && naploUser()) {
+    csBtn.hidden = false;
+    setTimeout(csStart, 1200);
+  }
+  if (csBtn) csBtn.addEventListener('click', function () { csNeed(function () { S.naploInbox.init(csBtn); S.naploInbox.toggle(); }); });
 
   /* ---------- telepítés alkalmazásként (ha a böngésző felajánlja) ---------- */
   var installEvt = null;

@@ -176,7 +176,15 @@
         [S.t('Mi van a levélben?'), p('<b>Csak darabszámok</b> az osztály nevével, például: „9.B: 2 új üzenet, 1 elfogadott igazolás”, és egy gomb a naplóhoz. Az üzenet szövege, a jegy, a feljegyzés, a gyermek vagy a tanár neve <b>nem</b> kerül a levélbe – ezeket belépés után a naplóban látod. Ha egy üzenetet a levél előtt már elolvastál a naplóban, arról nem jön levél.')],
         [S.t('Leiratkozás'), p('Minden levél alján ott a {a} link: egy kattintás, és nem kapsz több levelet. A beállításban a {b} választásával is kikapcsolhatod.', { a: b(S.t('Leiratkozás egy kattintással')), b: b(S.t('🔕 Kikapcsolva')) })]
       ]) +
-      tip(S.t('🔒 Ha a postafiókodat más is olvassa (pl. közös családi e-mail), a jegyekről, feljegyzésekről és hiányzásokról szóló értesítést inkább hagyd kikapcsolva.'));
+      tip(S.t('🔒 Ha a postafiókodat más is olvassa (pl. közös családi e-mail), a jegyekről, feljegyzésekről és hiányzásokról szóló értesítést inkább hagyd kikapcsolva.')) +
+      /* 🔔 csengő a fejlécben (supabase/naplo-6.sql) */
+      '<h3 id="ns-csengo">' + S.t('🔔 Értesítések a fejlécben (csengő)') + '</h3>' +
+      p('Belépés után a fejlécben, a 👤 gomb mellett egy <b>csengő</b> is megjelenik. A piros szám az olvasatlan újdonságokat mutatja; kattintásra lenyílik a lista az <b>elmúlt 30 nap</b> eseményeivel, és mindegyik tétel a megfelelő napló-oldalra visz (beszélgetés, igazolás, naptár, jegyek).') +
+      ul([S.t('<b>Szülőnek:</b> új üzenet és körüzenet, elbírált igazolás, új vagy módosult esemény a következő 2 hétből, új jegy, új feljegyzés, rögzített hiányzás vagy késés – csak a saját gyermeke(i)ről.'),
+        S.t('<b>Tanárnak:</b> új üzenet szülőtől vagy kollégától, osztályfőnöknek az új beküldött igazolás, és ha egy kolléga új eseményt vesz fel az osztály naptárába.'),
+        S.t('<b>Diáknak:</b> a neki is szóló üzenetek, az új jegyei és az új naptáresemények.'),
+        S.t('<b>Olvasottság:</b> amit megnyitsz, olvasott lesz; a {a} gomb mindet olvasottnak jelöli. Ezt a fiókodhoz mentjük, ezért kilépés után és másik eszközön is megmarad. Ha egy beszélgetést megnyitsz, a csengőben is olvasott lesz – a {a} viszont a beszélgetést nem jelöli olvasottnak (a tanár ugyanis látja, ki olvasta el az üzenetét).', { a: b(S.t('✔ Mind olvasott')) }),
+        S.t('<b>Élő frissítés:</b> a csengő pár percenként magától frissül; egy nyitott beszélgetésben az új üzenet néhány másodpercen belül, oldalfrissítés nélkül megjelenik, a beírt (még el nem küldött) szöveged pedig megmarad.')]);
 
     /* ===== 6. GYIK ===== */
     var s5 = faq(S.t('📭 Nem jött meg a megerősítő (vagy jelszó-) levél.'),

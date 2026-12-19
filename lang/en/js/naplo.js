@@ -23,7 +23,9 @@ STUDIE.addLang('en', {
 "Dátum": "Date",
 "Hónap": "Month",
 "Típus": "Type",
+"hiba": "error",
 "Te": "You",
 "ma": "today",
+"tegnap": "yesterday",
 "Ehhez nincs jogosultságod.": "You don't have permission for this."
 });

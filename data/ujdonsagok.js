@@ -3,6 +3,16 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-csengo', date: '2026-12-20', title: '🔔 Csengő a fejlécben és élő üzenetek a Tanári naplóban',
+    plus: [['+1', 'értesítési központ: üzenet, igazolás, esemény, jegy, feljegyzés'], ['30', 'nap értesítései egy helyen, minden eszközön'], ['~5 mp', 'alatt megjelenik az új üzenet, frissítés nélkül']],
+    items: [
+      ['🔔 Csengő bejelentkezve: piros szám az olvasatlanokkal, kattintásra lista, „Mind olvasott” gomb', '#/naplo'],
+      ['💾 Az olvasottságot a szerver jegyzi meg – kilépés vagy másik telefon után is megmarad', '#/naplo'],
+      ['💬 Nyitott beszélgetésben az új üzenet magától megjelenik; a félig megírt szöveg nem vész el', '#/naplo'],
+      ['📘 A súgó kiegészült a csengővel', '#/naplosugo']
+    ]
+  });
+
   N({ id: '2026-12-19-fiok-menu', date: '2026-12-19', title: '👤 Új fiók-gomb a fejlécben: belépés és „Ki vagy?” egy helyen',
     plus: [['+1', 'fiók-gomb a fejlécben, a mélységi szint és a téma mellett'], ['7', 'szerep közül választhatsz: általános iskola, középiskola, szakma, egyetem, felnőtt, tanár, szülő']],
     items: [
