@@ -7,5 +7,6 @@ STUDIE.addLang('en', {
 "üres hely": "empty space",
 "Mentés": "Save",
 ", és": ", and",
+"Hét": "Week",
 "💾 Mentés": "💾 Save"
 });

@@ -3,6 +3,16 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-naplo-naptar', date: '2026-12-19', title: '🗓 Tanári napló: naptár (dolgozatok, értekezletek) és kimutatások',
+    plus: [['+2', 'új fül: 🗓 Naptár és 📊 Kimutatások'], ['10', 'eseménytípus saját színnel és ikonnal'], ['+1', 'letöltés a telefon naptárába (.ics)'], ['6', 'kimutatás CSV-vel és nyomtatható nézettel']],
+    items: [
+      ['🗓 Havi, heti és lista nézet; figyelmeztetés, ha egy napra már 2 dolgozat jut', '#/naplo'],
+      ['👪 Szülőnek: „Közelgő események” a következő 14 napra a gyermek kártyáján', '#/naplo'],
+      ['📊 Mulasztások diákonként (igazolt, igazolatlan, késés, jelenlét %), tantárgyanként, feljegyzések, igazolások, jegyek', '#/naplo'],
+      ['📘 A súgó kiegészült a naptárral és a kimutatásokkal', '#/naplosugo']
+    ]
+  });
+
   N({ id: '2026-12-19-naplo-uzenetek', date: '2026-12-19', title: '✉️ Tanári napló: üzenetek, szülői igazolás, szülői kezdőlap és súgó',
     plus: [['+2', 'új fül: ✉️ Üzenetek és 📨 Igazolások'], ['+1', 'szülői kezdőlap gyermekenkénti kártyával'], ['+1', 'súgóoldal lépésről lépésre, GYIK-kel'], ['9', 'telefonos javítás (kilógó tartalom, kis gombok)']],
     items: [

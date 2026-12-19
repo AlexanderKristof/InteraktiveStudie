@@ -78,7 +78,7 @@
     ]) +
 
       '<h3 id="ns-t-ora" tabindex="-1">' + S.t('🗓 Óra rögzítése: jelenlét és feljegyzések') + '</h3>' + steps([
-      [S.t('Új óra'), p('Az {a} fülön kattints a {b} gombra. Add meg a dátumot, hányadik óra (1–10.), a tantárgyat és – ha szeretnéd – az óra témáját.', { a: b(S.t('🗓 Órák')), b: b(S.t('➕ Új óra rögzítése')) })],
+      [S.t('Új óra'), p('Az {a} fülön kattints a {b} gombra. Add meg a dátumot, hányadik óra (1–10.), a tantárgyat és – ha szeretnéd – az óra témáját.', { a: b(S.t('🕐 Órák')), b: b(S.t('➕ Új óra rögzítése')) })],
       [S.t('Jelenlét'), p('Alapból mindenki {a}. Csak a kivételeket kell megjelölnöd: {b} vagy {c}. Késésnél írd be, hány percet késett (1–90). Hiányzásnál és késésnél kiválaszthatod az igazolás állapotát: {d}, {e} vagy {f}. Ha közben elrontottad, a {g} gomb mindenkit visszaállít jelenlévőre.', { a: b('✔ ' + S.t('Jelen')), b: b('✖ ' + S.t('Hiányzik')), c: b('⏱ ' + S.t('Késik')), d: b(S.t('Igazolásra vár')), e: b(S.t('Igazolt')), f: b(S.t('Igazolatlan')), g: b(S.t('✔ Mindenki jelen')) })],
       [S.t('Feljegyzések'), p('A diák neve alatt hat gomb van: {a} {b} {c} {d} {e} {f}. Ha rákattintasz egyre, megjelenik mellette egy szövegmező a megjegyzésnek, például: <i>„felszerelés – tolla hiányzott”</i>, <i>„a 3. feladat nincs kész”</i>, <i>„kiváló kiselőadás”</i>. A gombra újra kattintva a feljegyzés eltűnik.', { a: b(S.t('🎒 Felszerelés hiányzik')), b: b(S.t('📓 Házi feladat hiányzik')), c: b(S.t('🩺 Felmentés')), d: b(S.t('⭐ Dicséret')), e: b(S.t('⚠️ Figyelmeztetés')), f: b(S.t('✏️ Egyéb')) })],
       [S.t('Mentés'), p('Kattints a {a} gombra. Ha nem mentettél, és elnavigálnál, a napló rákérdez. Egy napra, óraszámra és tantárgyra csak egy óra lehet – ha már van, nyisd meg azt, és módosítsd. Egy órát később is szerkeszthetsz, vagy a {b} gombbal törölhetsz.', { a: b(S.t('💾 Mentés')), b: b(S.t('🗑 Óra törlése')) })]
@@ -87,7 +87,7 @@
 
       '<h3 id="ns-t-diak" tabindex="-1">' + S.t('📄 Diáklap és havi összesítő') + '</h3>' +
       ul([S.t('<b>Diáklap:</b> a {a} fülön a diák neve melletti {b} gombbal nyílik. Két nézete van: {c} és {d}. Fent választhatsz időszakot (ez a tanév, ez a hónap, utolsó 30 nap, minden vagy egyedi). Az összesítő megmutatja a hiányzott órákat (ebből igazolt, igazolatlan, vár), a késéseket és a feljegyzéseket; alatta az idővonal.', { a: b(S.t('👥 Diákok')), b: b(S.t('📄 Diáklap')), c: b(S.t('📅 Mulasztások, feljegyzések')), d: b(S.t('🔢 Jegyek és átlagok')) }),
-        S.t('<b>Havi összesítő:</b> a {a} fülön egy hónap minden diákja egy táblázatban (hiányzott óra, ebből igazolt / igazolatlan / igazolásra vár, késések, feljegyzések). A {b} gombbal letöltheted, és megnyithatod Excelben vagy más táblázatkezelőben.', { a: b(S.t('📊 Havi összesítő')), b: b(S.t('⬇ CSV letöltése')) })]) +
+        S.t('<b>Havi összesítő:</b> a {a} fülön egy hónap minden diákja egy táblázatban (hiányzott óra, ebből igazolt / igazolatlan / igazolásra vár, késések, feljegyzések). A {b} gombbal letöltheted, és megnyithatod Excelben vagy más táblázatkezelőben.', { a: b(S.t('🧮 Havi összesítő')), b: b(S.t('⬇ CSV letöltése')) })]) +
 
       '<h3 id="ns-t-jegy" tabindex="-1">' + S.t('🔢 Jegyek') + '</h3>' + steps([
       [S.t('Közös jegy az egész osztálynak'), p('A {a} fülön válaszd ki a tantárgyat, majd kattints az {b} gombra (pl. egy dolgozathoz). Add meg a beírás dátumát, a típust, a súlyt és – ha szeretnéd – a témát. Utána minden diák sorába beírhatod a jegyét.', { a: b(S.t('🔢 Jegyek')), b: b(S.t('➕ Új jegy az egész osztálynak')) }) +
@@ -104,6 +104,24 @@
         S.t('Színek: a kerekített átlag szerint (5 zöld … 1 piros). ↗ javul, ↘ romlik: az utolsó 3 jegy átlaga legalább fél jeggyel jobb vagy rosszabb a korábbiakénál.'),
         S.t('<b>Bukásveszély:</b> ha a tantárgyi átlag 2,00 alatt van, vagy sok az elégtelen (legalább 3, vagy a jegyek harmada). Ezeket a diákokat a napló külön kiemeli.'),
         S.t('A táblázat a {a} gombbal letölthető.', { a: b(S.t('⬇ CSV')) })]) +
+
+      '<h3 id="ns-t-naptar" tabindex="-1">' + S.t('🗓 Naptár: dolgozatok, határidők, események') + '</h3>' + steps([
+      [S.t('A naptár nézetei'), p('A {a} fülön havi rácsot látsz (a mai nap kiemelve); a {b} és a {c} gomb között válthatsz, a ‹ › nyilakkal lapozhatsz, a {d} gomb visszavisz a mai naphoz. Telefonon a naptár magától lista nézetben nyílik. Egy napra kattintva alul megjelenik a nap minden eseménye.', { a: b(S.t('🗓 Naptár')), b: b(S.t('Hét')), c: b(S.t('Lista')), d: b(S.t('Ma')) }) +
+        p('A {a} és a {b} kapcsolóval halványan a megtartott órákat és a közös jegyoszlopokat is ráteheted a naptárra.', { a: b(S.t('tanítási órák')), b: b(S.t('beírt jegyek')) })],
+      [S.t('Új esemény'), p('Kattints az {a} gombra (vagy egy nap paneljén az {b} gombra). Válaszd ki a típust (dolgozat, témazáró, szóbeli felelés, házi feladat határidő, kirándulás, szülői értekezlet, fogadóóra, ünnepség, tanítási szünet, egyéb), adj címet, dátumot – több napos eseménynél az utolsó napot is –, ha kell, kezdési és befejezési időt, tantárgyat és leírást.', { a: b(S.t('➕ Új esemény')), b: b(S.t('➕ Új esemény erre a napra')) })],
+      [S.t('Ki látja?'), p('Minden eseménynél beállítod, ki látja: {a} (🔒), {b} vagy {c}. A szülői értekezlet és a fogadóóra alapból csak a tanároknak és a szülőknek szól.', { a: b(S.t('Csak a tanárok')), b: b(S.t('Tanárok és szülők')), c: b(S.t('Mindenki (a diákok is)')) })],
+      [S.t('Ki szerkesztheti?'), p('Az osztályfőnök bármilyen eseményt felvehet, módosíthat és törölhet. A szaktanár csak a <b>saját tantárgyához</b> írhat ki dolgozatot, témazárót, szóbeli felelést vagy házi feladat határidőt; a többi eseményt csak olvassa. Minden változás bekerül a módosítási naplóba.')],
+      [S.t('Két dolgozat egy napon?'), p('Ha arra a napra már van legalább két dolgozat vagy témazáró, a napló figyelmeztet (a rácson ⚠️ jelzi a 3 vagy több számonkérést). Ez csak figyelmeztetés, a mentést nem tiltja – egyeztess a kollégákkal a házirend szerint.')],
+      [S.t('Exportálás a saját naptáradba'), p('Az {a} gomb letölt egy .ics fájlt az egész tanév általad látható eseményeivel. Ezt a Google Naptár, az Outlook és az iPhone Naptár is be tudja olvasni (importálás). Ez egyszeri másolat: ha később változik a naptár, töltsd le újra.', { a: b(S.t('📆 Exportálás (.ics)')) })]
+    ]) +
+
+      '<h3 id="ns-t-kimut" tabindex="-1">' + S.t('📊 Kimutatások') + '</h3>' +
+      ul([S.t('A {a} fülön választhatsz időszakot: ez a hónap, előző hónap, ez a félév, ez a tanév vagy egyéni (legfeljebb 400 nap).', { a: b(S.t('📊 Kimutatások')) }),
+        S.t('<b>Mulasztások diákonként:</b> hiányzott órák (igazolt, igazolatlan, igazolásra vár), késések percben, jelenléti arány. A diák nevére kattintva a diáklapja nyílik.'),
+        S.t('<b>Jelzés</b> (csak osztályfőnöknek): a tanév igazolatlan óráit figyeli (1, 10, 30, 50 óra). Ez csak tájékoztató; a hivatalos teendő (értesítés, KRÉTA) az iskoláé, a pontos szabályt a hatályos jogszabály és a házirend adja meg.'),
+        S.t('Ezen kívül: hiányzás tantárgyanként, feljegyzések kategóriánként, a szülői igazolások statisztikája (elfogadott, elutasított, átlagos elbírálási idő) és jegystatisztika (átlagok, jegyeloszlás) – oszlopdiagrammal.'),
+        S.t('<b>Szaktanárként</b> csak a saját tantárgyaid adatait látod.'),
+        S.t('Minden táblázat letölthető a {a} gombbal; a {b} gomb nyomtatható (PDF-be menthető) változatot ad.', { a: b(S.t('⬇ CSV')), b: b(S.t('🖨 Nyomtatás')) })]) +
 
       '<h3 id="ns-t-uzenet" tabindex="-1">' + S.t('✉️ Üzenetek és 📨 igazolások') + '</h3>' + ul([
         S.t('<b>Üzenetek fül:</b> az „✉️ Új üzenet” gombbal írhatsz egy diák szüleinek (bejelölheted, hogy a diák is lássa), körüzenetet küldhetsz az egész osztály szüleinek, vagy írhatsz egy kollégának. Körüzenetnél látod, hány szülő olvasta, és kik nem.'),
@@ -132,6 +150,7 @@
         S.t('<b>Csak a saját gyermekedet</b> – más diák nevét, jegyét, hiányzását nem.'),
         S.t('a hiányzásait és késéseit (az igazolás állapotával), a tanári feljegyzéseket a megjegyzéssel, a jegyeit és az átlagait'),
         S.t('az osztály óráinak dátumát, tantárgyát és témáját, valamint az osztály tanárainak nevét'),
+        S.t('a {a} (dolgozatok, határidők, szülői értekezlet, fogadóóra – amit a tanár a szülőknek is láthatóvá tett): a gyermeked kártyáján a következő 14 nap, a {b} fülön az egész hónap, és .ics fájlként a saját naptáradba is letöltheted', { a: b(S.t('🗓 Naptárt')), b: b(S.t('🗓 Naptár')) }),
         S.t('<b>{a}</b> – egy tantárgynál kiválaszthatod, milyen jegyet szeretne a gyermeked, és a napló kiszámolja, hány jó jegy kellene hozzá. A „Ha most zárnánk” csak becslés: a félévi és az év végi jegyet a tanár adja.', { a: S.t('🎯 Mi kell a jobb jegyhez?') })
       ]) + p('A nézet <b>csak olvasható</b>: nem tudsz benne módosítani semmit.') + '</div>' +
       soon() +
@@ -182,7 +201,7 @@
       '<p class="ns-herob">' + start + '</p></section>' +
       '<nav class="card pad ns-toc" id="ns-toc" tabindex="-1" aria-label="' + esc(S.t('Tartalom')) + '"><h2>' + S.t('📑 Tartalom') + '</h2><div class="ns-tocb">' +
       toc.map(function (x) { return '<button type="button" class="btn ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="ns-tocsub"><span class="muted">' + S.t('Tanároknak:') + '</span> ' + [['ns-t-start', S.t('🚀 Első lépések')], ['ns-t-ora', S.t('🗓 Óra')], ['ns-t-diak', S.t('📄 Diáklap')], ['ns-t-jegy', S.t('🔢 Jegyek')], ['ns-t-atlag', S.t('📈 Átlagok')], ['ns-t-uzenet', S.t('✉️ Üzenetek, igazolások')], ['ns-t-egyeb', S.t('🛠 Archiválás, törlés, jelszó')]]
+      '<div class="ns-tocsub"><span class="muted">' + S.t('Tanároknak:') + '</span> ' + [['ns-t-start', S.t('🚀 Első lépések')], ['ns-t-ora', S.t('🗓 Óra')], ['ns-t-diak', S.t('📄 Diáklap')], ['ns-t-jegy', S.t('🔢 Jegyek')], ['ns-t-atlag', S.t('📈 Átlagok')], ['ns-t-naptar', S.t('🗓 Naptár')], ['ns-t-kimut', S.t('📊 Kimutatások')], ['ns-t-uzenet', S.t('✉️ Üzenetek, igazolások')], ['ns-t-egyeb', S.t('🛠 Archiválás, törlés, jelszó')]]
         .map(function (x) { return '<button type="button" class="chip ns-go" data-go="' + x[0] + '">' + x[1] + '</button>'; }).join(' ') + '</div></nav>' +
       sec('ns-mi', toc[0][1], s1) + sec('ns-tanar', toc[1][1], s2) + sec('ns-szulo', toc[2][1], s3) + sec('ns-diak', toc[3][1], s4) + sec('ns-gyik', toc[4][1], s5) +
       '<p class="ns-end">' + start + '</p></article>';

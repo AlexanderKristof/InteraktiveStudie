@@ -6,6 +6,7 @@ STUDIE.addLang('en', {
 "🌐 mitudi.hu megnyitása": "🌐 Open mitudi.hu",
 "igen": "yes",
 "óra": "hour",
+"Összesen": "Total",
 "📚 Tantárgyak": "📚 Subjects",
 "⚙️ Beállítások": "⚙️ Settings",
 "Osztály": "Class",
@@ -16,6 +17,7 @@ STUDIE.addLang('en', {
 "Név": "Name",
 "🗑 Törlés": "🗑 Delete",
 "Állapot": "State",
+"Hét": "Week",
 "Átlag": "Average",
 "Tárgy": "Subject",
 "💾 Mentés": "💾 Save",
@@ -23,5 +25,6 @@ STUDIE.addLang('en', {
 "Hónap": "Month",
 "Típus": "Type",
 "Te": "You",
+"ma": "today",
 "Ehhez nincs jogosultságod.": "You don't have permission for this."
 });

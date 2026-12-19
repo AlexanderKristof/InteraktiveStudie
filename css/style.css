@@ -5845,6 +5845,141 @@ a.nl-unb:hover { filter: brightness(1.1); }
   .nl-thr { gap: 8px; padding: 10px; }
 }
 
+/* tanári napló – 5. kör: naptár (nl-cal*, nl-ev*) és kimutatások (nl-st*, nl-cch*) */
+.nl-evc { --ec: #6b7280; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-width: 0; padding: 2px 7px; border-radius: 7px; border-left: 4px solid var(--ec); background: color-mix(in srgb, var(--ec) 15%, var(--surface)); color: var(--fg); font-size: .86rem; line-height: 1.3; text-decoration: none; }
+a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); }
+.nl-evc .nl-evt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nl-evc small { color: var(--fg-2); }
+.nl-evi { flex: none; }
+.nl-evv { flex: none; font-size: .75rem; }
+.ek-dolgozat { --ec: #d9480f; } .ek-temazaro { --ec: #c92a2a; } .ek-szobeli { --ec: #7048e8; } .ek-hazi { --ec: #c28a00; }
+.ek-kirandulas { --ec: #2b8a3e; } .ek-szuloi { --ec: #1c7ed6; } .ek-fogadoora { --ec: #0c8599; } .ek-unnepseg { --ec: #d6336c; }
+.ek-szunet { --ec: #5c940d; } .ek-egyeb { --ec: #868e96; }
+.nl-evleg { display: flex; flex-wrap: wrap; gap: 6px; }
+.nl-calbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 10px; }
+.nl-calnav { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.nl-calnav .btn { min-width: 44px; justify-content: center; text-align: center; }
+.nl-calt { margin: 0 0 0 6px; font-size: 1.25rem; text-transform: capitalize; }
+.nl-vsw2 { margin: 0; }
+.nl-calopts { align-items: center; }
+.nl-calopts .nl-chk { margin: 0; font-weight: 600; font-size: .92rem; }
+.nl-monw { overflow-x: auto; max-width: 100%; }
+.nl-month { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.nl-month th { padding: 6px 4px; font-size: .8rem; color: var(--fg-2); text-align: left; border-bottom: 1px solid var(--line); }
+.nl-month th.we { color: var(--muted); }
+.nl-cd { vertical-align: top; height: 104px; padding: 4px; border: 1px solid var(--line); cursor: pointer; overflow: hidden; }
+.nl-cd.we { background: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); }
+.nl-cd.off { background: color-mix(in srgb, #5c940d 10%, var(--surface)); }
+.nl-cd.out { opacity: .55; }
+.nl-cd.today .nl-cdn { background: var(--accent); color: var(--accent-fg); }
+.nl-cd.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+.nl-cdn { font: inherit; font-weight: 700; font-size: .9rem; min-width: 28px; height: 28px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: var(--fg); cursor: pointer; }
+.nl-cdn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nl-cdev { display: grid; gap: 3px; margin-top: 2px; min-width: 0; }
+.nl-cdev .nl-evc { font-size: .78rem; padding: 1px 5px; }
+.nl-cmore { font-size: .76rem; color: var(--fg-2); font-weight: 600; }
+.nl-cwarn { display: inline-block; margin-left: 4px; font-size: .75rem; font-weight: 800; color: var(--bad); }
+.nl-cxs { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 3px; }
+.nl-cx { font-size: .74rem; color: var(--muted); opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.nl-cdp { margin: 12px 0; }
+.nl-cdph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.nl-cdph h3 { margin: 0; font-size: 1.05rem; }
+.nl-evlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.nl-evli { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.nl-evli > .nl-evc { font-size: .92rem; padding: 4px 9px; }
+.nl-evmeta { font-size: .85rem; }
+.nl-evdesc { flex: 1 1 100%; font-size: .9rem; color: var(--fg-2); overflow-wrap: anywhere; padding-left: 12px; }
+.nl-agenda .nl-day { margin-top: 14px; }
+.nl-agenda .nl-day.today { color: var(--accent); }
+.nl-agenda li.nl-cxs { margin: 0; }
+.nl-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.nl-wd { padding: 8px; min-width: 0; }
+.nl-wd h3 { margin: 0 0 6px; font-size: .95rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.nl-wd.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.nl-wd.we { background: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); }
+.nl-wd .nl-evli { display: grid; gap: 2px; }
+.nl-wd .nl-evli > .nl-evc { font-size: .84rem; padding: 2px 6px; }
+.nl-wd .nl-evmeta, .nl-wd .nl-evdesc { font-size: .78rem; padding-left: 0; }
+.nl-wd .nl-cx { white-space: normal; }
+.nl-wadd { margin-left: auto; font-weight: 800; text-decoration: none; padding: 0 6px; border-radius: 6px; }
+.nl-wempty { margin: 0; }
+.nl-evwarn { margin: 10px 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); border-left: 4px solid var(--warn); color: var(--fg); font-weight: 600; }
+.nl-evform fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+.nl-evform legend { font-weight: 600; font-size: .93rem; margin-bottom: 6px; padding: 0; }
+.nl-evkinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.nl-evk { --ec: #868e96; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-left: 5px solid var(--ec); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 600; font-size: .92rem; }
+.nl-evk:has(input:checked) { background: color-mix(in srgb, var(--ec) 18%, var(--surface)); border-color: var(--ec); }
+.nl-evk input { accent-color: var(--ec); }
+.nl-evdates { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: flex-end; }
+.nl-evdates .nl-f { flex: 1 1 150px; }
+.nl-evmulti { margin: 0 0 18px; }
+.nl-evvis { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.nl-evform textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); }
+.nl-upc .nl-evc { max-width: 60%; }
+.nl-upc .nl-glist li { flex-wrap: wrap; }
+/* kimutatások */
+.nl-stats { display: grid; gap: 12px; }
+.nl-sth { margin: 0; }
+.nl-ss { min-width: 0; }
+.nl-ssh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; }
+.nl-ssh h3 { margin: 0; font-size: 1.08rem; }
+.nl-sttbl td.nl-bad { color: var(--bad); }
+.nl-sttbl tr.nl-flag th[scope=row] { box-shadow: inset 4px 0 0 var(--warn); }
+.nl-pc { white-space: nowrap; text-align: left !important; }
+.nl-hbar { display: inline-block; vertical-align: middle; width: 56px; height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.nl-hbar > span { display: block; height: 100%; background: var(--ok); }
+.nl-hbar.w > span { background: var(--warn); } .nl-hbar.b > span { background: var(--bad); }
+.nl-cch { display: flex; gap: 6px; align-items: flex-end; height: 150px; margin: 0 0 12px; overflow-x: auto; padding-bottom: 2px; }
+.nl-ccb { flex: 1 1 0; min-width: 44px; max-width: 90px; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.nl-ccn { font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nl-cct { flex: 1 1 auto; width: 70%; display: flex; align-items: flex-end; }
+.nl-ccbar { --gc: var(--accent); display: block; width: 100%; min-height: 2px; border-radius: 6px 6px 0 0; background: var(--gc); }
+.nl-ccbar.b { --gc: var(--bad); }
+.nl-ccbar.k-felszereles, .nl-ccbar.k-hazi { --gc: var(--warn); } .nl-ccbar.k-dicseret { --gc: var(--ok); } .nl-ccbar.k-figyelmeztetes { --gc: var(--bad); }
+.nl-ccbar.g1 { --gc: var(--bad); } .nl-ccbar.g2 { --gc: color-mix(in srgb, var(--bad) 45%, var(--warn)); } .nl-ccbar.g3 { --gc: var(--warn); }
+.nl-ccbar.g4 { --gc: color-mix(in srgb, var(--ok) 55%, var(--accent)); } .nl-ccbar.g5 { --gc: var(--ok); }
+.nl-ccl { font-size: .74rem; color: var(--fg-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nl-gstrow { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+.nl-gstc { min-width: 0; }
+.nl-gstc h4 { margin: 0 0 6px; font-size: .95rem; }
+.nl-gdist { display: flex; gap: 1px; align-items: stretch; min-width: 110px; border-radius: 5px; overflow: hidden; }
+.nl-gdist .nl-gd { display: inline-block; flex: 1 1 0; height: 18px; min-width: 0; font-size: .7rem; line-height: 18px; color: #fff; font-weight: 700; text-align: center; background: var(--gc); overflow: hidden; }
+.nl-gd.g1 { --gc: var(--bad); } .nl-gd.g2 { --gc: color-mix(in srgb, var(--bad) 45%, var(--warn)); } .nl-gd.g3 { --gc: var(--warn); }
+.nl-gd.g4 { --gc: color-mix(in srgb, var(--ok) 55%, var(--accent)); } .nl-gd.g5 { --gc: var(--ok); }
+.nl-stinfo { margin-top: 10px; }
+.nl-stinfo summary { cursor: pointer; font-weight: 600; }
+.nl-stfoot { margin: 0; }
+@media (max-width: 760px) {
+  .nl-week { grid-template-columns: 1fr; }
+  .nl-wd { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 10px; }
+  .nl-wd h3 { grid-row: span 2; flex-direction: column; align-items: flex-start; }
+  .nl-gstrow { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nl-calt { font-size: 1.05rem; flex: 1 1 100%; margin: 4px 0 0; }
+  .nl-cd { height: 64px; padding: 2px; }
+  .nl-cdn { min-width: 24px; height: 24px; padding: 0 4px; font-size: .82rem; }
+  .nl-cdev .nl-evc { padding: 0 2px; border-left-width: 3px; font-size: .7rem; }
+  .nl-cdev .nl-evc .nl-evt, .nl-cdev .nl-evv { display: none; }
+  .nl-cd .nl-cxs, .nl-cmore { display: none; }
+  .nl-month th { font-size: .72rem; padding: 4px 2px; }
+  .nl-evkinds { grid-template-columns: 1fr 1fr; }
+  .nl-evk { font-size: .85rem; padding: 6px 8px; }
+  .nl-wd { grid-template-columns: 70px minmax(0, 1fr); }
+  .nl-upc .nl-evc { max-width: 100%; }
+}
+@media print {
+  main:has(.nl-stats) > .crumbs, main:has(.nl-stats) > .nl-tabs, main:has(.nl-stats) > .nl-top .badge, main:has(.nl-stats) > .nl-flash,
+  main:has(.nl-stats) > .nl-bar, .nl-stats .btn, .nl-stats details:not([open]) { display: none !important; }
+  .nl-stats .card { border: 0; box-shadow: none; padding: 0; background: #fff; }
+  .nl-stats .nl-ss { break-inside: avoid-page; page-break-inside: avoid; margin-bottom: 14px; }
+  .nl-stats .nl-tblw { overflow: visible; border: 0; }
+  .nl-stats .nl-tbl { font-size: 9pt; color: #000; }
+  .nl-stats .nl-tbl th, .nl-stats .nl-tbl td { border: 1px solid #999; padding: 3px 5px; color: #000; background: #fff; position: static; }
+  .nl-stats a { color: #000; text-decoration: none; }
+  .nl-stats .nl-tile { border: 1px solid #999; }
+  .nl-stats .nl-hbar, .nl-stats .nl-ccbar, .nl-stats .nl-gd, .nl-stats .nl-dbb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 /* ==== napló súgó ==== */
 .ns { max-width: 860px; margin: 0 auto; }
 .ns-hero { background: linear-gradient(120deg, #1f4fd1, #0f766e); }
