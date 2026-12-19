@@ -590,7 +590,10 @@
       });
     }
     function load() {
-      return Promise.all([fetchRoom(), fetchPlayers()]).then(function (r) {
+      /* munkamenet nélkül a közvetlen olvasás úgyis 401-et adna (konzolhiba) – előbb belépünk, aztán olvasunk */
+      return (uid ? Promise.resolve(uid) : getUid().then(function (id) { return id || ensureAuth(); })).then(function () {
+        return Promise.all([fetchRoom(), fetchPlayers()]);
+      }).then(function (r) {
         if (!r[0].error && r[0].data) return { room: r[0].data, players: r[1].error ? null : r[1].data || [], count: 0 };
         if (r[0].error && !isDenied(r[0].error)) throw r[0].error;
         return peekLoad(r[0].error);
@@ -949,7 +952,7 @@
     }
     function head(sub) {
       return '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
-        '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span><button type="button" class="btn sm szb-leave" id="szb-leave">' + S.t('✕ Szoba elhagyása') + '</button></div></div>';
+        '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span>' + (mine ? '<button type="button" class="btn sm szb-leave" id="szb-leave">' + S.t('✕ Szoba elhagyása') + '</button>' : '') + '</div></div>';
     }
     function sorted() {
       return act().sort(function (a, b) { var x = scoreOf(a), y = scoreOf(b); return y.score - x.score || y.correct - x.correct || Date.parse(a.joined_at) - Date.parse(b.joined_at); });
@@ -1457,7 +1460,7 @@
       var btns = (room.next_code ? '<p class="szb-next">' + S.t('🔁 Visszavágó indult:') + ' <a class="btn primary" href="#/szoba/' + esc(room.next_code) + S.t('">Belépés a(z) ') + esc(room.next_code) + ' szobába →</a></p>' : '') +
         (isHost() ? '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="szb-again">' + esc(againTxt) + '</button><button type="button" class="btn" id="szb-copy">' + S.t('🔗 Meghívó link másolása') + '</button><a class="btn" href="#/szoba">' + S.t('🌐 Új szoba') + '</a></p>' +
           '<p class="muted">' + hostNote + '</p>'
-          : '<p class="szb-wait">' + guestNote + '</p><p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="szb-copy">' + S.t('🔗 Meghívó link másolása') + '</button><a class="btn" href="#/szoba">' + S.t('🌐 Új szoba') + '</a></p>') +
+          : (mine ? '<p class="szb-wait">' + guestNote + '</p>' : '') + '<p class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="szb-copy">' + S.t('🔗 Meghívó link másolása') + '</button><a class="btn" href="#/szoba">' + S.t('🌐 Új szoba') + '</a></p>') +
         '<p class="szb-msg" id="szb-am" role="alert"></p><input readonly id="szb-url" class="szb-url" value="' + esc(inviteUrl(code)) + '" aria-label="' + S.esc(S.t('A szoba linkje')) + '"><p class="muted">' + S.t('A szoba linkje később is megnyitható, és ezt a végeredményt mutatja.') + '</p>';
       var hib = mm && !legacy() ? '<div class="szb-hib" id="szb-hib"></div>' : '';
       btns = hostNoteHtml() + (cupFail ? '<p class="szb-msg">' + S.t('⚠️ A bajnoki állást nem sikerült elmenteni (túl sok adat). Az eredmény itt látszik, de a bajnokság nem folytatható – indítsatok újat.') + '</p>' : '') + btns;

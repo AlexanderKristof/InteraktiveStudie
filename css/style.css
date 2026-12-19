@@ -2813,6 +2813,7 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
 .szb-side { position: sticky; top: 70px; min-width: 0; }
 .szb-board { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .szb-board li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); }
+.szb-board li.muted { display: block; grid-column: 1 / -1; background: none; }
 .szb-board li.me { outline: 2px solid var(--accent); }
 .szb-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .szb-rk { font-weight: 700; color: var(--muted); }
