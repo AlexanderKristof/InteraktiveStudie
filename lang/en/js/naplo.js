@@ -11,13 +11,17 @@ STUDIE.addLang('en', {
 "Osztály": "Class",
 "🗄 Archiválás": "🗄 Archive",
 "üres hely": "empty space",
+"✏️ Szerkesztés": "✏️ Edit",
 "Mégse": "Cancel",
 "Név": "Name",
 "🗑 Törlés": "🗑 Delete",
+"Állapot": "State",
 "Átlag": "Average",
+"Tárgy": "Subject",
 "💾 Mentés": "💾 Save",
 "Dátum": "Date",
 "Hónap": "Month",
 "Típus": "Type",
+"Te": "You",
 "Ehhez nincs jogosultságod.": "You don't have permission for this."
 });
