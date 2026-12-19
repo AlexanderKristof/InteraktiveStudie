@@ -305,7 +305,7 @@
       busy(btn, true);
       sb.auth.updateUser({ password: a }).then(function (r) {
         busy(btn, false);
-        if (r && r.error) { setMsg(main, 'nl-pm', errText(r.error)); return; }
+        if (r && r.error) { setMsg(main, 'nl-pm', /reauth|recent/i.test(r.error.message || '') ? S.t('Biztonsági okból jelszót csak friss belépés után lehet cserélni: jelentkezz ki, lépj be újra, és próbáld meg ismét (vagy kérj jelszó-visszaállító levelet).') : errText(r.error)); return; }
         flash = S.t('✔ Az új jelszavad elmentve.');
         location.hash = '#/naplo';
       }, function (e) { busy(btn, false); setMsg(main, 'nl-pm', errText(e)); });
@@ -344,7 +344,8 @@
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + '</section>' +
       '<details class="card pad"><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
-      '<p class="muted">' + S.t('Jelszócsere: jelentkezz ki, és válaszd az „Elfelejtett jelszó” lehetőséget. Fióktörlés: írj nekünk (Kapcsolat oldal); a saját osztályaidat te magad is törölheted a Beállításokban.') + '</p></details>' +
+      '<p><a class="btn" href="#/naplo/jelszo">' + S.t('🔑 Jelszó módosítása') + '</a></p>' +
+      '<p class="muted">' + S.t('Fióktörlés: írj nekünk (Kapcsolat oldal); a saját osztályaidat te magad is törölheted a Beállításokban.') + '</p></details>' +
       '</div>';
     flash = '';
     main.querySelector('#nl-out').addEventListener('click', function () {

@@ -10,7 +10,8 @@
       ['📝 Dolgozat jegyei egyszerre: billentyűvel 1–5, automatikusan a következő diákra lép; alsósoknak szöveges értékelés is', '#/naplo'],
       ['🎓 Félévi és év végi jegy: javasolt jegy a határesetek jelzésével (pl. 3,45–3,55)', '#/naplo'],
       ['📈 Átlagok: diák × tantárgy táblázat színezéssel és „Figyelj rájuk” listával', '#/naplo'],
-      ['🎯 Diák és szülő: jegyek idővonalon, „Ha most zárnánk” becslés és „Mi kell a jobb jegyhez?”', '#/naplo']
+      ['🎯 Diák és szülő: jegyek idővonalon, „Ha most zárnánk” becslés és „Mi kell a jobb jegyhez?”', '#/naplo'],
+      ['🔑 Jelszó módosítása közvetlenül a „👤 Fiókom” részből', '#/naplo']
     ]
   });
 
