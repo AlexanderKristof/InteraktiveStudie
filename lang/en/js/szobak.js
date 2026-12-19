@@ -148,7 +148,6 @@ STUDIE.addLang('en', {
 "<div class=\"card pad szb-warn\"><p><b>Ez nem szobakód: „": "<div class=\"card pad szb-warn\"><p><b>This is not a room code: “",
 "A kód 4–8 betűből vagy számból áll.": "A code consists of 4–8 letters or digits.",
 "Összesen": "Total",
-"⚙️ Beállítások": "⚙️ Settings",
 "A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.": "The rounds mix the selected types in random order – every match is different. Map, drawing, ordering and matching rounds get at least 30 seconds.",
 "-ban/-ben": "(year)",
 "Igaz": "True",

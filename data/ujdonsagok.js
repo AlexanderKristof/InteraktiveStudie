@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-fiok-menu', date: '2026-12-19', title: '👤 Új fiók-gomb a fejlécben: belépés és „Ki vagy?” egy helyen',
+    plus: [['+1', 'fiók-gomb a fejlécben, a mélységi szint és a téma mellett'], ['7', 'szerep közül választhatsz: általános iskola, középiskola, szakma, egyetem, felnőtt, tanár, szülő']],
+    items: [
+      ['🔑 Belépés és regisztráció a Tanári naplóba egy kattintással; bejelentkezve a neved és a „📒 Naplóm” gomb', '#/naplo'],
+      ['🎒 Ki vagy? – ehhez igazodik a kezdőlap és az ajánlott tantárgyak; szülőként a Szülői felület nyílik', '#/']
+    ]
+  });
+
   N({ id: '2026-12-19-naplo-ertesites', date: '2026-12-19', title: '🔔 Tanári napló: e-mail-értesítés szülőknek és tanároknak',
     plus: [['+1', 'összefoglaló e-mail: új üzenet, elbírált igazolás, közelgő esemény'], ['2', 'gyakoriság: negyedóránként vagy naponta egyszer'], ['1', 'kattintásos leiratkozás minden levélben']],
     items: [

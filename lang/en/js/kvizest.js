@@ -4,7 +4,6 @@ STUDIE.addLang('en', {
 "Játékos": "Player",
 "✕ Kilépés": "✕ Quit",
 "Elem": "Element",
-"⚙️ Beállítások": "⚙️ Settings",
 "Ügyes vagy!": "Well done!",
 "pont ·": "points ·",
 "az": "next to the",

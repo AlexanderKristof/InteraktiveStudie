@@ -87,7 +87,6 @@ STUDIE.addLang('en', {
 "📚 Tantárgyak": "📚 Subjects",
 "🕒 Idővonal": "🕒 Timeline",
 "👑 Kezelés": "👑 Manage",
-"⚙️ Beállítások": "⚙️ Settings",
 " · 👑 te hoztad létre": " · 👑 created by you",
 "⏸ küldés szünetel": "⏸ sending paused",
 "🗄 Ez az osztályterem archivált: az eredmények megmaradtak és megnézhetők, de új eredmény már nem kerül be.": "🗄 This classroom is archived: the results are kept and can be viewed, but no new results are added.",

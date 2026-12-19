@@ -8,7 +8,6 @@ STUDIE.addLang('en', {
 "óra": "hour",
 "Összesen": "Total",
 "📚 Tantárgyak": "📚 Subjects",
-"⚙️ Beállítások": "⚙️ Settings",
 "Osztály": "Class",
 "🗄 Archiválás": "🗄 Archive",
 "üres hely": "empty space",

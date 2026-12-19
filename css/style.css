@@ -5398,8 +5398,24 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
   .topbar { column-gap: 6px; }
   .topbar .level-btn { padding: 0 8px; }
 }
-@media (max-width: 350px) { .brand-name { display: none; } }
+@media (max-width: 380px) { .brand-name { display: none; } }
 #theme { font-size: 1.25rem; line-height: 1; }
+/* 👤 fiók-menü */
+#fiok { font-size: 1.15rem; line-height: 1; }
+#fiok[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.fk-pop { position: fixed; z-index: 60; top: 64px; right: 12px; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 140px); overflow: auto; padding: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.fk-h { margin: 0 0 8px; font-size: 1.2rem; }
+.fk-h3 { margin: 14px 0 2px; font-size: 1.02rem; }
+.fk-who { margin: 0 0 8px; overflow-wrap: anywhere; }
+.fk-note { margin: 0 0 8px; font-size: .9rem; }
+.fk-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.fk-btns .btn { flex: 1 1 auto; justify-content: center; text-align: center; }
+.fk-roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 6px; }
+.fk-role { border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 12px; padding: 9px 10px; min-height: 44px; text-align: left; cursor: pointer; font: inherit; font-size: .92rem; }
+.fk-role:hover { background: var(--surface-2); }
+.fk-role.on { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 650; }
+.fk-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+@media (max-width: 640px) { .fk-pop { top: 58px; right: 8px; width: calc(100vw - 16px); } }
 @media (max-width: 640px) {
   .level-btn { padding: 0 10px; }
   .level-btn span.lv-ico, .level-btn span.lv-t { display: inline; }

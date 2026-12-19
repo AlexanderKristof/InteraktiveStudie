@@ -1024,6 +1024,72 @@
     S.store.set('theme', theme);
   });
 
+  /* ---------- 👤 fiók-menü a fejlécben: belépés a Tanári naplóba + „Ki vagy?” (a kezdőlapi szintválasztóval közös 'kezdo.szint') ----------
+   * A napló munkamenetét csak a helyi tárolóból olvassuk ('mitudi-naplo-auth'), a Supabase-t itt nem töltjük be. */
+  function naploUser() {
+    try {
+      var j = JSON.parse(localStorage.getItem('mitudi-naplo-auth') || 'null');
+      var u = j && (j.user || (j.currentSession && j.currentSession.user));
+      if (!u || !u.email) return null;
+      var m = u.user_metadata || {};
+      return { email: u.email, name: m.display_name || m.name || m.full_name || '' };
+    } catch (e) { return null; }
+  }
+  var fiokBtn = document.getElementById('fiok'), fiokPop = null;
+  function fiokClose(focus) {
+    if (!fiokPop) return;
+    fiokPop.parentNode.removeChild(fiokPop); fiokPop = null;
+    fiokBtn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', fiokOutside, true);
+    document.removeEventListener('keydown', fiokKey, true);
+    if (focus) fiokBtn.focus();
+  }
+  function fiokOutside(e) { if (fiokPop && !fiokPop.contains(e.target) && e.target !== fiokBtn) fiokClose(false); }
+  function fiokKey(e) { if (e.key === 'Escape') fiokClose(true); }
+  function fiokHtml() {
+    var u = naploUser(), cur = S.kezdoSzint(), szulo = S.store.get('szerep', '') === 'szulo';
+    var roles = SZINT.map(function (r) {
+      var on = !szulo && cur === r[0];
+      return '<button type="button" class="fk-role' + (on ? ' on' : '') + '" data-fk="' + r[0] + '" aria-pressed="' + on + '">' + r[1] + ' ' + esc(T(r[2])) + '</button>';
+    }).join('') + '<button type="button" class="fk-role' + (szulo ? ' on' : '') + '" data-fk="szulo" aria-pressed="' + szulo + '">👪 ' + esc(T('Szülő vagyok')) + '</button>';
+    var acc = u
+      ? '<p class="fk-who">✅ ' + esc(T('Bejelentkezve:')) + ' <b>' + esc(u.name || u.email) + '</b>' + (u.name ? '<br><small>' + esc(u.email) + '</small>' : '') + '</p>' +
+        '<p class="fk-btns"><a class="btn primary" href="#/naplo">' + T('📒 Naplóm') + '</a><a class="btn" href="#/naplo/jelszo">' + T('🔑 Jelszó') + '</a></p>'
+      : '<p class="muted fk-note">' + T('Fiók csak a 📒 Tanári naplóhoz kell (tanár, szülő, diák). Minden más fiók nélkül, ingyen működik.') + '</p>' +
+        '<p class="fk-btns"><a class="btn primary" href="#/naplo?mod=login">' + T('🔑 Belépés') + '</a><a class="btn" href="#/naplo?mod=reg">' + T('✨ Regisztráció') + '</a></p>';
+    return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
+      '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
+      '<div class="fk-roles">' + roles + '</div>' +
+      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a></p>';
+  }
+  function fiokOpen() {
+    fiokPop = document.createElement('div');
+    fiokPop.className = 'fk-pop card'; fiokPop.id = 'fiok-pop';
+    fiokPop.setAttribute('role', 'dialog'); fiokPop.setAttribute('aria-labelledby', 'fk-h');
+    fiokPop.innerHTML = fiokHtml();
+    document.body.appendChild(fiokPop);
+    fiokBtn.setAttribute('aria-expanded', 'true');
+    fiokPop.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-fk]');
+      if (b) {
+        var v = b.getAttribute('data-fk');
+        if (v === 'szulo') { S.store.set('szerep', 'szulo'); S.store.set('kezdo.szint', ''); }
+        else { S.store.set('szerep', ''); S.store.set('kezdo.szint', v); }
+        fiokClose(false);
+        toast(v === 'szulo' ? T('👪 Szülőként: a Szülői felületen látod, mit gyakorolt a gyereked.') : T('Kiválasztva: {x}', { x: T(szintRow(v)[2]) }));
+        var dest = v === 'szulo' ? '#/szulo' : '#/';
+        if (location.hash === dest || (dest === '#/' && !location.hash)) route(); else location.hash = dest;
+        return;
+      }
+      if (e.target.closest && e.target.closest('a')) fiokClose(false);
+    });
+    document.addEventListener('click', fiokOutside, true);
+    document.addEventListener('keydown', fiokKey, true);
+    var f = fiokPop.querySelector('a,button'); if (f) f.focus();
+  }
+  if (fiokBtn) fiokBtn.addEventListener('click', function () { if (fiokPop) fiokClose(true); else fiokOpen(); });
+  window.addEventListener('hashchange', function () { fiokClose(false); });
+
   /* ---------- telepítés alkalmazásként (ha a böngésző felajánlja) ---------- */
   var installEvt = null;
   window.addEventListener('beforeinstallprompt', function (e) {

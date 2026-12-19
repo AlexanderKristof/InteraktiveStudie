@@ -3,7 +3,6 @@ STUDIE.addLang('en', {
 "🌐 mitudi.hu megnyitása": "🌐 Open mitudi.hu",
 "nem": "no",
 "📚 Tantárgyak": "📚 Subjects",
-"⚙️ Beállítások": "⚙️ Settings",
 "🗄 Archiválás": "🗄 Archive",
 "üres hely": "empty space",
 "Mentés": "Save",

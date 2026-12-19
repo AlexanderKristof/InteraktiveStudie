@@ -743,6 +743,7 @@ STUDIE.addLang('en', {
 "⭐ Kedvencek ({n})": "⭐ Favourites ({n})",
 "📝 Jegyzetek ({n})": "📝 Notes ({n})",
 "ℹ️ Korábban tagja voltál ennek az osztályteremnek, de már nem vagy az (kiléptél, vagy a létrehozó eltávolított). Újra beléphetsz.": "ℹ️ You used to be a member of this classroom but no longer are (you left, or the creator removed you). You can join again.",
+"⚙️ Beállítások": "⚙️ Settings",
 "elvégzett lecke": "lessons completed",
 "pont": "points",
 "bökj a rajzon a megnevezett alkatrészre: talált <b>500 + 250</b>, mellé, de közel legfeljebb <b>200</b>": "tap the named part in the drawing: a hit is <b>500 + 250</b>, a near miss up to <b>200</b>",
