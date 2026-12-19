@@ -5443,6 +5443,42 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 .fk-role.on { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 650; }
 .fk-links { display: flex; gap: 14px; flex-wrap: wrap; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
 @media (max-width: 640px) { .fk-pop { top: 58px; right: 8px; width: calc(100vw - 16px); } }
+/* 🔔 csengő: értesítési központ (js/naplo.js → S.naploInbox, js/app.js) */
+#csengo { position: relative; font-size: 1.05rem; line-height: 1; padding: 0; }
+#csengo[hidden] { display: none; }
+#csengo[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+#csengo.cs-off > span:first-child { opacity: .45; }
+.cs-n { position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: #d92d20; color: #fff; font-size: .68rem; font-weight: 800; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.cs-n[hidden] { display: none; }
+.cs-pop { width: min(400px, calc(100vw - 24px)); padding: 14px 12px 12px; }
+.cs-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 0 4px; }
+.cs-head .fk-h { margin: 0; }
+.cs-head .fk-h:focus { outline: none; }
+.cs-sum { margin: 2px 4px 6px; font-size: .85rem; }
+.cs-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.cs-it { display: flex; align-items: flex-start; gap: 10px; padding: 9px 8px; border-radius: 10px; color: var(--fg); text-decoration: none; min-height: 44px; }
+.cs-it:hover, .cs-it:focus-visible { background: var(--surface-2); }
+.cs-it.unread { background: var(--accent-soft); }
+.cs-it.unread:hover, .cs-it.unread:focus-visible { background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface-2)); }
+.cs-ico { flex: none; width: 26px; text-align: center; font-size: 1.15rem; line-height: 1.3; }
+.cs-tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.cs-tx b { font-weight: 600; overflow-wrap: anywhere; }
+.cs-it.unread .cs-tx b { font-weight: 750; }
+.cs-tx small { color: var(--fg-2); font-size: .82rem; overflow-wrap: anywhere; }
+.cs-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 99px; background: var(--accent); }
+.cs-empty { margin: 10px 4px; color: var(--fg-2); }
+.cs-body { min-height: 40px; }
+.cs-pop .fk-links { margin-top: 10px; }
+@media (max-width: 640px) { .cs-pop { width: calc(100vw - 16px); } }
+/* keskeny kijelzőn a 🔔 helyét a ◐ adja át: a világos / sötét váltó a 👤 menübe kerül (a fejléc egy sorban marad) */
+.fk-theme { display: none; }
+@media (max-width: 640px) {
+  .topbar:has(#csengo:not([hidden])) #theme { display: none; }
+  body:has(#csengo:not([hidden])) .fk-theme { display: inline; }
+}
+/* élő szál: „⬇ Új üzenet” jelzés */
+.nl-newmsg { position: fixed; z-index: 30; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); box-shadow: 0 6px 18px rgba(0,0,0,.25); border-radius: 99px; }
+@media (max-width: 640px) { .nl-newmsg { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
 @media (max-width: 640px) {
   .level-btn { padding: 0 10px; }
   .level-btn span.lv-ico, .level-btn span.lv-t { display: inline; }
@@ -5539,8 +5575,9 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 .nl-auth { max-width: 520px; }
 .nl-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 .nl-how, .nl-home > * { margin-top: 14px; }
-.nl-home { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
-.nl-home > * { margin-top: 0; }
+.nl-home { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
+.nl-home > * { margin-top: 0; min-width: 0; }
+.nl-home fieldset { min-width: 0; }
 .nl-home h2 { margin-top: 0; font-size: 1.15rem; }
 .nl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .nl-list li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; overflow-wrap: anywhere; }
@@ -6122,6 +6159,7 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
     </div>
     <button id="level" class="level-btn" type="button" aria-label="Mélységi szint váltása"></button>
     <button id="theme" class="icon-btn" type="button" aria-label="Világos / sötét mód">◐</button>
+    <button id="csengo" class="icon-btn" type="button" hidden aria-label="Értesítések" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><span class="cs-n" hidden></span></button>
     <button id="fiok" class="icon-btn" type="button" aria-label="Fiók: belépés és ki vagy" aria-haspopup="dialog" aria-expanded="false">👤</button>
   </header>
 
@@ -36989,6 +37027,7 @@ STUDIE.addStubs({
 
       '<h2 id="naplo">' + S.t('📒 Tanári napló') + '</h2>' +
       S.md(S.t('A tanári napló (#/naplo) a tanár **kiegészítő, nem hivatalos** nyilvántartása a hivatalos iskolai napló (KRÉTA) mellett – azt nem helyettesíti. A többi online funkciótól eltérően itt **e-mail-címmel és jelszóval** kell belépni, és a diákok **valódi nevükkel** szerepelnek.\n\n- **Fiók:** e-mail-cím, jelszó (a Supabase belépési rendszere kezeli; a jelszót nem tároljuk olvasható formában) és a megadott név. A regisztrációhoz és az elfelejtett jelszóhoz a rendszer e-mailt küld.\n- **Amit a tanár rögzít:** az osztály neve, tanéve és (ha megadja) az iskola neve; a diákok teljes neve; a tantárgyak; az órák dátuma, óraszáma és témája; a jelenlét (jelen, hiányzik, késik és hány percet, valamint az igazolás állapota: igazolásra vár / igazolt / igazolatlan); a feljegyzések (felszerelés, házi feladat, felmentés, dicséret, figyelmeztetés, egyéb) a hozzájuk írt megjegyzéssel; a **jegyek** (osztályzat 1–5 vagy alsó tagozatos szöveges értékelés, dátum, típus – pl. felelet, dolgozat, témazáró –, súly, téma, valamint a félévi és az év végi jegy). Az átlagokat, a javasolt jegyet és a bukásveszély jelzését a böngésző számolja a jegyekből – ezek csak tájékoztató becslések, a jegyet mindig a tanár adja.\n- **Módosítási napló:** a rendszer feljegyzi, ki és mikor rögzítette, módosította vagy törölte az órát, a jelenlétet, a feljegyzést és a jegyet (a régi és az új értékkel). Ezt csak az osztály tanárai látják.\n- **Ki mit lát?** Az osztály tanárai (osztályfőnök és a meghívott szaktanárok) az osztály minden diákjának adatait látják; a szaktanár csak a saját tantárgyának óráit és jegyeit írhatja. A **szülő** és a **diák** csak meghívókóddal kapcsolódhat, és csak az adott diák mulasztásait, feljegyzéseit és jegyeit, az osztály óráinak dátumát, tantárgyát és témáját, valamint az osztály tanárainak nevét látja – más diák adatát nem. Ezt nem csak a felület, hanem az adatbázis jogosultsági szabályai is ellenőrzik. Fiók nélkül senki nem lát semmit.\n- **Üzenetek:** a tanár írhat egy diák szüleinek, körüzenetet az egész osztály szüleinek (a válaszadás tiltható), az osztályfőnök és a szaktanár pedig egymásnak. Tároljuk az üzenet szövegét, a feladót, az időpontot, a szerkesztés idejét, és hogy ki mikor olvasta el. Az üzenetet csak a beszélgetés résztvevői látják (a diák alapból nem látja a szüleinek szóló üzenetet, csak ha a tanár kifejezetten neki is szánja); a körüzenetet küldő tanár látja, hány szülő olvasta. Az üzenet 10 percig szerkeszthető, 24 óráig visszavonható – visszavonáskor a szövege törlődik, csak a „visszavonva” jelölés marad. Az üzenetek szövege **nem** kerül a módosítási naplóba. A tanár ehhez látja az osztály szüleinek és diákfiókjainak nevét, a szülők pedig a gyermekük tanárainak nevét.\n- **Szülői igazolás:** a szülő igazolást küldhet a gyermeke hiányzásáról (az órák vagy egy időszak, az ok kategóriája – betegség, családi ok, orvosi vizsgálat, egyéb – és rövid szöveg). Ezt csak a szülők és az osztályfőnök látják, a szaktanár és a diák nem. Az osztályfőnök elfogadja vagy indoklással elutasítja; elfogadáskor az érintett hiányzások „igazolt” állapotba kerülnek. A szülő által igazolható napok számát az iskola házirendje határozza meg (gyakori érték: 3 nap/tanév) – a napló ezt csak jelzi, nem tiltja. Az igazolásba se kerüljön diagnózis: elég például „betegség, orvosi igazolás leadva”. A módosítási napló az igazolásnak csak az állapotát és dátumait jegyzi fel, a szövegét nem.\n- **E-mail-értesítés (csak ha bekapcsolod):** alapból ki van kapcsolva; a „👤 Fiókom → 🔔 E-mail-értesítések” részben te kapcsolhatod be (negyedóránként legfeljebb egy, vagy naponta egy összefoglaló levél). A levél a fiókod e-mail-címére megy, és **csak darabszámokat** tartalmaz az osztály nevével (pl. „9.B: 2 új üzenet, 1 elfogadott igazolás, 1 új naptáresemény”) – üzenetszöveg, igazolási ok, jegy, feljegyzés, a gyermek vagy a tanár neve **nem** kerül bele. A jegyekről, feljegyzésekről és hiányzásokról szóló értesítés külön is kikapcsolt alapból (érzékeny adat). Ehhez tároljuk a beállításodat (gyakoriság, témák, a legutóbbi levél ideje) és egy tartalom nélküli küldési naplót (kinek, mikor, hány tétel); a küldési napló 90 nap után magától törlődik. A leveleket a MiTudi Gmail-fiókja küldi: így a Google (Gmail) **adatfeldolgozóként** megkapja a címzett e-mail-címét és a levél fenti tartalmát. Leiratkozás bármikor: a levél alján lévő linkkel egy kattintással, vagy a beállításban. A fiókod törlésekor a beállítás és a küldési napló is törlődik.\n- **A tanár és az iskola felelőssége:** a diákok adatait a tanár viszi fel, ezért neki (illetve az iskolájának) kell gondoskodnia arról, hogy ehhez jogalapja legyen (például az iskola engedélye, a szülők tájékoztatása, szükség esetén hozzájárulásuk). Ha bizonytalan vagy, kérdezd az iskola adatvédelmi tisztviselőjét. Csak a szükséges adatot írd be: a megjegyzésbe ne kerüljön egészségügyi vagy más különleges adat (felmentésnél elég például: „orvosi igazolással”).\n- **Törlés:** a tanár bármikor törölheti egy diák összes adatát, illetve az egész osztályt – az osztály törlésekor **minden** hozzá tartozó adat (diákok, órák, jelenlét, feljegyzések, jegyek, szülői és diák kapcsolatok, meghívókódok, üzenetek, igazolások, módosítási napló) végleg törlődik. A szülő és a diák maga is bonthatja a kapcsolatát. A fiókod törlését e-mailben kérheted; ekkor a fiókod, a neved és azok az osztályok is törlődnek, amelyeknek osztályfőnöke vagy.\n- **Meddig marad meg?** Nincs automatikus törlés: az adatok addig maradnak, amíg a tanár törli őket (javasoljuk, hogy a tanév végén, ha már nincs rájuk szükség, töröld az osztályt). A törölt adat a tárhelyszolgáltató esetleges biztonsági mentéseiből a mentések lejártakor tűnik el.\n- **Belépés a böngészőben:** a napló belépése külön tárolódik a párbajszoba névtelen azonosítójától. Közös vagy iskolai gépen mindig jelentkezz ki.\n\nAz adatokat semmi másra nem használjuk, nem adjuk el és nem adjuk tovább.')) +
+      S.md(S.t('**🔔 Értesítések a fejlécben (csengő):** a csengő tételeit a szerver a fenti naplóadatokból számolja ki, minden belépéskor újra (ugyanazzal a jogosultsággal: mindenki csak azt látja, amit a naplóban is). Külön csak azt tároljuk, hogy mit jelöltél olvasottnak (a „Mind olvasott” időpontját és az egyenként megnyitott tételek azonosítóját, tartalom nélkül) – így kilépés után és másik eszközön is megmarad. Az egyenkénti jelölések 60 nap után maguktól törlődnek, a fiókod törlésekor pedig mind.')) +
 
       '<h2>' + S.t('📴 Offline változat') + '</h2>' +
       '<p>' + S.t('A letöltött egyfájlos változat (mitudi-offline.html) és a saját gépről megnyitott mappa semmit nem küld: nincs számlálás, és az online funkciók sem indulnak el.') + '</p>' +
@@ -37078,6 +37117,9 @@ STUDIE.addStubs({
  * 6. kör (supabase/naplo-5.sql + supabase/functions/naplo-ertesito): e-mail-értesítés – összefoglaló levél (negyedóránként
  * vagy naponta) csak darabszámokkal; beállítás a „👤 Fiókom → 🔔 E-mail-értesítések” blokkban (alapból KI), egyszeri
  * ajánló kártya a kezdőlapon, egy kattintásos leiratkozás (#/naplo?leiratkozas=ok|hiba).
+ * 7. kör (supabase/naplo-6.sql): 🔔 értesítési központ a fejlécben (S.naploInbox; a gombot a js/app.js kapcsolja be),
+ * szerveroldali olvasottsággal; élő üzenetek (nyitott szálban 4,5 mp-es, a szállistán és a fül-jelvényen 15 mp-es
+ * lekérdezés, csak látható lapon).
  *
  * Útvonalak:
  *   #/naplo                       belépés / regisztráció, illetve a kezdőlap (osztályaim, gyermekeim, kód beváltása)
@@ -37446,6 +37488,7 @@ STUDIE.addStubs({
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>') +
       '<details class="card pad" id="nl-acc"' + (params && (params.ertesites || params.leiratkozas) ? ' open' : '') + '><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
+      '<p class="muted nl-csinfo">' + S.t('🔔 Értesítések a fejlécben: a csengő az elmúlt 30 nap újdonságait mutatja (üzenet, igazolás, esemény, jegy …), a számjelvény az olvasatlanokat. Hogy mit olvastál el, azt a fiókodhoz mentjük, így kilépés után és másik eszközön is megmarad.') + '</p>' +
       '<section class="nl-ntf" id="nl-ntf" aria-labelledby="nl-ntf-h"></section>' +
       '<p class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" href="#/naplo/jelszo">' + S.t('🔑 Jelszó módosítása') + '</a><a class="btn" href="#/naplosugo">' + S.t('📘 Súgó') + '</a></p>' +
       '<p class="muted">' + S.t('Fióktörlés: írj nekünk (Kapcsolat oldal); a saját osztályaidat te magad is törölheted a Beállításokban.') + '</p></details>' +
@@ -38961,13 +39004,19 @@ STUDIE.addStubs({
       '<p class="muted nl-legend">' + S.t('🔒 A szülőkkel folytatott beszélgetést csak te és az adott diák szülei látják (a diák csak akkor, ha így küldted). A körüzenetet az osztály minden tanára látja. A szülő a körüzenetre csak neked válaszolhat.') + '</p>';
     flash = '';
     main.querySelector('#nl-rfm').addEventListener('click', function () { route(main, ['o', c.id, 'uzenetek'], params); });
-    Promise.all([q(sb.from('naplo_threads').select(TSEL).eq('class_id', c.id).order('last_at', { ascending: false }).limit(300)), soft(q(sb.rpc('naplo_unread')))]).then(function (r) {
-      if (t0 !== tok) return;
-      var ths = r[0] || [], un = unreadIdx(r[1]), box = main.querySelector('#nl-thl');
-      var list = ths.filter(function (t) { return f === 'mind' || (f === 'olvasatlan' ? un.th[t.id] : f === 'szulok' ? t.kind === 'diak' : f === 'kor' ? t.kind === 'osztaly' : t.kind === 'tanari'); });
-      box.innerHTML = list.length ? '<ul class="nl-thl">' + list.map(function (t) { return threadLi(t, un.th[t.id] || 0, base + '/uzenet/' + t.id, thrWho(ctx, t)); }).join('') + '</ul>' :
-        '<p class="muted card pad">' + (f === 'mind' ? S.t('Még nincs üzenet. Írj a szülőknek vagy egy kollégának az „Új üzenet” gombbal.') : S.t('Nincs ilyen beszélgetés.')) + '</p>';
-    }).catch(function (e) { var b = main.querySelector('#nl-thl'); if (b) b.innerHTML = '<p class="nl-msg bad">' + esc(errText(e)) + '</p>'; });
+    var shown = null;
+    function load() {
+      return Promise.all([q(sb.from('naplo_threads').select(TSEL).eq('class_id', c.id).order('last_at', { ascending: false }).limit(300)), soft(q(sb.rpc('naplo_unread')))]).then(function (r) {
+        if (t0 !== tok) return;
+        var ths = r[0] || [], un = unreadIdx(r[1]), box = main.querySelector('#nl-thl'); if (!box) return;
+        var list = ths.filter(function (t) { return f === 'mind' || (f === 'olvasatlan' ? un.th[t.id] : f === 'szulok' ? t.kind === 'diak' : f === 'kor' ? t.kind === 'osztaly' : t.kind === 'tanari'); });
+        var h = list.length ? '<ul class="nl-thl">' + list.map(function (t) { return threadLi(t, un.th[t.id] || 0, base + '/uzenet/' + t.id, thrWho(ctx, t)); }).join('') + '</ul>' :
+          '<p class="muted card pad">' + (f === 'mind' ? S.t('Még nincs üzenet. Írj a szülőknek vagy egy kollégának az „Új üzenet” gombbal.') : S.t('Nincs ilyen beszélgetés.')) + '</p>';
+        if (h !== shown) { shown = h; box.innerHTML = h; } /* csak változáskor rajzoljuk újra (a fókusz megmarad) */
+      });
+    }
+    load().catch(function (e) { var b = main.querySelector('#nl-thl'); if (b) b.innerHTML = '<p class="nl-msg bad">' + esc(errText(e)) + '</p>'; });
+    liveTick(t0, function () { return !!main.querySelector('#nl-thl .nl-thl, #nl-thl > p.card'); }, load, 15000);
   }
 
   /* ---------- ✉️ tanár: új üzenet ---------- */
@@ -39094,7 +39143,7 @@ STUDIE.addStubs({
         if (t0 !== tok) return;
         var names = {}; (x[0] || []).forEach(function (p) { names[p.user_id] = p.display_name; });
         draw(th, msgs, names, x[1]);
-        soft(q(sb.rpc('naplo_thread_mark_read', { p_thread: th.id })));
+        soft(q(sb.rpc('naplo_thread_mark_read', { p_thread: th.id }))).then(function () { inboxKick(200); });
       });
     }).catch(function (e) { if (t0 === tok) main.innerHTML = o.head + '<p class="nl-msg bad">' + esc(errText(e)) + '</p>'; });
 
@@ -39150,6 +39199,7 @@ STUDIE.addStubs({
           q(sb.rpc('naplo_message_edit', { p_id: id, p_body: v })).then(function () { editing = null; reload(S.t('✔ Módosítva.')); }, function (e) { busy(b, false); alert(errText(e)); });
         }
       });
+      liveMsgs(th, msgs, names, list, msgLi);
       var form = main.querySelector('#nl-cmp');
       guard = function () { return !!((form && main.contains(form) && form.querySelector('#nl-cb').value.trim()) || (editing && main.contains(editing))); };
       if (!form) return;
@@ -39163,6 +39213,45 @@ STUDIE.addStubs({
           function (e) { busy(btn, false); setMsg(main, 'nl-cm', errText(e) + ' ' + S.t('(A beírt szöveg megmaradt.)')); });
       });
     }
+  }
+  /* élő szál: 4,5 mp-enként (csak látható lapon) az utolsó ismert üzenet utáni sorok; a beíró mezőhöz nem nyúl.
+   * Ha a felhasználó a lap alján volt, ott marad; különben „⬇ Új üzenet” gomb jelenik meg. Az új (másoktól jött)
+   * üzenet után a szál olvasottnak jelölődik (hiszen látja), és a csengő is frissül. */
+  function liveMsgs(th, msgs, names, list, msgLi) {
+    var t0 = tok, known = {}, lastAt = msgs.length ? msgs[msgs.length - 1].created_at : th.created_at, nb = null;
+    msgs.forEach(function (m) { known[m.id] = 1; });
+    var live = document.createElement('p'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); live.id = 'nl-live';
+    list.parentNode.insertBefore(live, list.nextSibling);
+    function atBottom() { var de = document.documentElement; return window.innerHeight + window.pageYOffset >= de.scrollHeight - 160; }
+    function toBottom() { window.scrollTo(0, document.documentElement.scrollHeight); }
+    function hideNb() { if (nb && nb.parentNode) nb.parentNode.removeChild(nb); nb = null; window.removeEventListener('scroll', onScroll); }
+    function onScroll() { if (atBottom()) hideNb(); }
+    function showNb() {
+      if (nb) return;
+      nb = document.createElement('button'); nb.type = 'button'; nb.className = 'btn primary nl-newmsg'; nb.textContent = S.t('⬇ Új üzenet');
+      nb.addEventListener('click', function () { var l = list.lastElementChild; if (l && l.scrollIntoView) l.scrollIntoView({ block: 'center' }); hideNb(); });
+      list.parentNode.insertBefore(nb, live);
+      window.addEventListener('scroll', onScroll);
+    }
+    liveTick(t0, function () { return document.body.contains(list); }, function () {
+      return q(sb.from('naplo_messages').select('id,author_id,body,created_at,edited_at,retracted').eq('thread_id', th.id).gt('created_at', lastAt).order('created_at', { ascending: true })).then(function (rows) {
+        rows = (rows || []).filter(function (m) { return !known[m.id]; });
+        if (!rows.length || t0 !== tok) return;
+        var miss = rows.map(function (m) { return m.author_id; }).filter(function (u, i, a) { return u && u !== me.id && !names[u] && a.indexOf(u) === i; });
+        return (miss.length ? soft(q(sb.from('naplo_profiles').select('user_id,display_name').in('user_id', miss))) : Promise.resolve(null)).then(function (ps) {
+          (ps || []).forEach(function (p) { names[p.user_id] = p.display_name; });
+          if (t0 !== tok || !document.body.contains(list)) return;
+          var bottom = atBottom();
+          rows.forEach(function (m) { known[m.id] = 1; msgs.push(m); lastAt = m.created_at; list.insertAdjacentHTML('beforeend', msgLi(m)); });
+          var inc = rows.filter(function (m) { return m.author_id !== me.id; });
+          if (inc.length) {
+            live.textContent = S.t('Új üzenet érkezett ({n}).', { n: inc.length });
+            soft(q(sb.rpc('naplo_thread_mark_read', { p_thread: th.id }))).then(function () { inboxKick(200); });
+          }
+          if (bottom) toBottom(); else if (inc.length) showNb();
+        });
+      });
+    }, 4500);
   }
   function pageThreadT(main, ctx, tid, params, seg) {
     var base = '#/naplo/o/' + ctx.cls.id;
@@ -39300,18 +39389,22 @@ STUDIE.addStubs({
         '<p class="muted nl-legend">' + (k.parent ? S.t('🔒 A tanárral folytatott beszélgetést csak ti (a szülők) és az adott tanár látjátok – a gyermek csak azt, amit a tanár neki is küldött. A körüzenetre adott válaszod is csak a tanárhoz jut el.') : S.t('🎒 Itt a neked (is) szóló üzeneteket látod. A szüleidnek szóló üzeneteket csak ők látják.')) + '</p>';
       flash = '';
       main.querySelector('#nl-rfk').addEventListener('click', function () { route(main, seg, params); });
-      Promise.all([q(sb.from('naplo_threads').select(TSEL).eq('class_id', k.c.id).order('last_at', { ascending: false }).limit(200)), soft(q(sb.rpc('naplo_unread')))]).then(function (r) {
+      var shown = null;
+      function load() { return Promise.all([q(sb.from('naplo_threads').select(TSEL).eq('class_id', k.c.id).order('last_at', { ascending: false }).limit(200)), soft(q(sb.rpc('naplo_unread')))]).then(function (r) {
         var ths = (r[0] || []).filter(function (t) { return t.kind === 'osztaly' || t.student_id === sid; }), un = unreadIdx(r[1]), ids = {};
         ths.forEach(function (t) { if (t.teacher_id) ids[t.teacher_id] = 1; });
         return (Object.keys(ids).length ? q(sb.from('naplo_profiles').select('user_id,display_name').in('user_id', Object.keys(ids))) : Promise.resolve([])).then(function (ps) {
           if (t0 !== tok) return;
           var pn = {}; (ps || []).forEach(function (p) { pn[p.user_id] = p.display_name; });
-          var box = main.querySelector('#nl-thl');
-          box.innerHTML = ths.length ? '<ul class="nl-thl">' + ths.map(function (t) {
+          var box = main.querySelector('#nl-thl'); if (!box) return;
+          var h = ths.length ? '<ul class="nl-thl">' + ths.map(function (t) {
             return threadLi(t, un.th[t.id] || 0, k.self + '/uzenet/' + t.id, (t.kind === 'osztaly' ? S.t('📢 Körüzenet – {n}', { n: pn[t.teacher_id] || S.t('tanár') }) : S.t('Tanár: {n}', { n: pn[t.teacher_id] || '?' })));
           }).join('') + '</ul>' : '<p class="muted card pad">' + S.t('Még nincs üzenet. 📭') + '</p>';
+          if (h !== shown) { shown = h; box.innerHTML = h; }
         });
-      }).catch(function (e) { var b = main.querySelector('#nl-thl'); if (b) b.innerHTML = '<p class="nl-msg bad">' + esc(errText(e)) + '</p>'; });
+      }); }
+      load().catch(function (e) { var b = main.querySelector('#nl-thl'); if (b) b.innerHTML = '<p class="nl-msg bad">' + esc(errText(e)) + '</p>'; });
+      liveTick(t0, function () { return !!main.querySelector('#nl-thl .nl-thl, #nl-thl > p.card'); }, load, 15000);
     });
   }
   function pageKidThread(main, sid, tid, params, seg) {
@@ -40087,6 +40180,231 @@ STUDIE.addStubs({
     }
   }
 
+  /* ================= 🔔 értesítési központ – a fejléc csengője (supabase/naplo-6.sql) =================
+   * A tételeket a szerver számolja (naplo_inbox: az utolsó 30 nap, legfeljebb 50 tétel, ugyanazzal a láthatósággal,
+   * mint a napló és az e-mail-értesítő); az olvasottság is a szerveren van (naplo_inbox_mark), így kilépés, másik eszköz
+   * vagy böngészőtörlés után is megmarad. A gombot a js/app.js teszi láthatóvá (ha van napló-munkamenet a helyi
+   * tárolóban), és csak ekkor tölti be ezt a fájlt; a Supabase-könyvtár is csak ekkor töltődik be.
+   * Frissítés: betöltéskor, 2 percenként (csak látható lapon), és a napló oldalain végzett műveletek után. */
+  var IB = { btn: null, pop: null, items: [], st: '', timer: 0, at: 0, busy: false, wait: [], kick: 0 };
+  var IB_POLL = 120000;
+  function ibAgo(ts) {
+    var t = ms(ts), d = Math.max(0, Date.now() - t), m = Math.floor(d / 6e4);
+    if (m < 1) return S.t('most');
+    if (m < 60) return S.t('{n} perce', { n: m });
+    if (m < 360 || isoDate(new Date(t)) === today()) return S.t('{n} órája', { n: Math.max(1, Math.floor(m / 60)) });
+    var y = new Date(); y.setDate(y.getDate() - 1);
+    if (isoDate(new Date(t)) === isoDate(y)) return S.t('tegnap');
+    var days = Math.round((parseIso(today()) - parseIso(isoDate(new Date(t)))) / 864e5);
+    return days < 7 ? S.t('{n} napja', { n: days }) : huDate(isoDate(new Date(t)));
+  }
+  function ibHref(x) {
+    var d = x.r_student ? '#/naplo/d/' + x.r_student : '#/naplo', o = '#/naplo/o/' + x.r_class;
+    switch (x.r_kind) {
+      case 'uz': return x.r_view === 't' ? o + '/uzenet/' + x.r_ref : x.r_student ? d + '/uzenet/' + x.r_ref : '#/naplo';
+      case 'ie': case 'ir': return d + '/igazolasok';
+      case 'ib': return o + '/igazolasok';
+      case 'es': case 'em': return x.r_view === 't' ? o + '/esemeny/' + x.r_ref : d + '/naptar?nezet=lista&nap=' + encodeURIComponent(x.r_extra || '');
+      case 'je': return d + '?nezet=jegyek';
+      default: return d;
+    }
+  }
+  function ibRange(s) { var p = String(s || '').split('/'); return p.length === 2 ? dRange(p[0], p[1]) : ''; }
+  /* [ikon, főszöveg, kiegészítés] – csak a szerver által adott, minimális adatokból */
+  function ibText(x) {
+    var who = x.r_view === 'k' ? x.r_student_name : '', cl = x.r_class_name || '';
+    var place = [who, x.r_view === 't' || !who ? cl : ''].filter(Boolean).join(' · ');
+    switch (x.r_kind) {
+      case 'uz': return [x.r_extra === 'osztaly' ? '📢' : x.r_extra === 'tanari' ? '👩‍🏫' : '✉️', x.r_title || S.t('Üzenet'),
+        [x.r_n > 1 ? S.t('{n} új üzenet', { n: x.r_n }) : S.t('Új üzenet'), x.r_info ? S.t('tőle: {n}', { n: x.r_info }) : '', place]];
+      case 'ie': return ['✅', S.t('Igazolás elfogadva'), [ibRange(x.r_info), place]];
+      case 'ir': return ['❌', S.t('Igazolás elutasítva'), [ibRange(x.r_info), place, S.t('nézd meg az indoklást')]];
+      case 'ib': return ['📨', S.t('Új igazolás: {n}', { n: x.r_student_name || '' }), [ibRange(x.r_info), cl, S.t('elbírálásra vár')]];
+      case 'es': case 'em': return [(EVKM[x.r_info] || [0, '🗓'])[1], x.r_title || S.t('Esemény'),
+        [x.r_kind === 'em' ? S.t('Módosult esemény') : S.t('Új esemény'), x.r_extra ? shortDay(x.r_extra) : '', place]];
+      case 'je': return ['🔢', x.r_info === 'felevi' ? S.t('Félévi jegy: {t}', { t: x.r_title || '' }) : x.r_info === 'evvegi' ? S.t('Év végi jegy: {t}', { t: x.r_title || '' }) : S.t('Új jegy: {t}', { t: x.r_title || '' }), [place]];
+      case 'fe': return [(KIND[x.r_info] || [0, '📝'])[1].split(' ')[0], S.t('Új feljegyzés: {k}', { k: ((KIND[x.r_info] || [0, 0, 0, S.t('feljegyzés')])[3]).replace(/^\S+\s/, '') }),
+        [x.r_title || '', x.r_extra ? shortDay(x.r_extra) : '', place]];
+      case 'hi': return ['🕐', x.r_info === 'keses' ? S.t('Késés rögzítve') : S.t('Hiányzás rögzítve'), [x.r_title || '', x.r_extra ? shortDay(x.r_extra) : '', place]];
+    }
+    return ['🔔', S.t('Értesítés'), [place]];
+  }
+  function ibUnread() { return IB.items.filter(function (x) { return !x.r_read; }).length; }
+  function ibBadge() {
+    var b = IB.btn; if (!b) return;
+    var n = IB.st === 'ok' ? ibUnread() : 0, el = b.querySelector('.cs-n');
+    if (el) { el.textContent = n > 9 ? '9+' : String(n); el.hidden = !n; }
+    b.classList.toggle('cs-off', IB.st === 'offline');
+    b.setAttribute('aria-label', n ? S.t('Értesítések: {n} olvasatlan', { n: n }) : IB.st === 'offline' ? S.t('Értesítések (nincs internet)') : S.t('Értesítések'));
+    b.title = b.getAttribute('aria-label');
+  }
+  function ibShow(on) { if (IB.btn) IB.btn.hidden = !on; if (!on) ibClose(false); }
+  /* lekérés; cb(állapot) – 'ok' | 'nosql' | 'offline' | 'nouser' | 'hiba' */
+  function ibFetch(cb) {
+    if (cb) IB.wait.push(cb);
+    if (IB.busy) return;
+    if (!online()) { IB.st = 'offline'; ibDone(); return; }
+    IB.busy = true;
+    loadLib(function (err) {
+      if (err) { IB.st = 'offline'; ibDone(); return; }
+      start().then(function () {
+        if (!me) { IB.st = 'nouser'; IB.items = []; ibDone(); return; }
+        return q(sb.rpc('naplo_inbox', { p_limit: 50 })).then(function (rows) {
+          IB.items = rows || []; IB.st = 'ok'; IB.at = Date.now(); ibDone();
+        });
+      }).catch(function (e) {
+        var m = String((e && (e.message || e.code)) || e || '');
+        IB.st = /PGRST202|42883|naplo_inbox|could not find the function|schema cache/i.test(m + ' ' + (e && e.code)) ? 'nosql'
+          : /failed to fetch|network|load failed/i.test(m) || navigator.onLine === false ? 'offline' : 'hiba';
+        IB.err = e; ibDone();
+      });
+    });
+  }
+  function ibDone() {
+    IB.busy = false;
+    ibShow(IB.st !== 'nouser');
+    ibBadge();
+    if (IB.pop) ibRender();
+    var w = IB.wait; IB.wait = []; w.forEach(function (f) { try { f(IB.st); } catch (e) { /* */ } });
+  }
+  function ibSchedule() {
+    clearTimeout(IB.timer);
+    IB.timer = setTimeout(function () {
+      if (document.visibilityState !== 'hidden' && IB.btn && !IB.btn.hidden) ibFetch();
+      ibSchedule();
+    }, IB_POLL);
+  }
+  /* a napló oldalain végzett műveletek után (és belépéskor / kilépéskor) – rövid késleltetéssel, összevonva */
+  function inboxKick(delay) {
+    if (!IB.btn) { if (me) ibInit(document.getElementById('csengo')); return; }
+    if (!me) { IB.items = []; IB.st = 'nouser'; ibShow(false); return; }
+    ibShow(true);
+    clearTimeout(IB.kick);
+    IB.kick = setTimeout(function () { if (delay != null || Date.now() - IB.at > 4000) ibFetch(); }, delay == null ? 1200 : delay);
+  }
+  function ibMark(keys, all) {
+    var p = all ? { p_keys: null, p_all: true } : { p_keys: keys, p_all: false };
+    return loadLib(function (err) { if (!err && me) soft(q(sb.rpc('naplo_inbox_mark', p))); });
+  }
+  function ibListHtml() {
+    if (IB.st === 'offline') return '<p class="cs-empty">' + S.t('📡 Nincs internetkapcsolat – az értesítéseket akkor frissítjük, ha újra lesz.') + '</p>';
+    if (IB.st === 'nosql') return '<p class="cs-empty">' + S.t('🛠 Az értesítési központ a szerveren még nincs bekapcsolva (a napló üzemeltetőjének le kell futtatnia a supabase/naplo-6.sql fájlt). A napló többi része addig is működik.') + '</p>';
+    if (IB.st === 'hiba') return '<p class="cs-empty">' + esc(errText(IB.err)) + ' <button type="button" class="btn sm" data-cs="retry">' + S.t('↻ Újra') + '</button></p>';
+    if (IB.st !== 'ok') return loading();
+    if (!IB.items.length) return '<p class="cs-empty">' + S.t('🌤 Nincs új értesítés az elmúlt 30 napból. Ha üzenet, jegy, igazolás vagy új esemény érkezik, itt látod.') + '</p>';
+    return '<ul class="cs-list">' + IB.items.map(function (x, i) {
+      var t = ibText(x), sub = t[2].filter(Boolean).concat([ibAgo(x.r_at)]).join(' · ');
+      return '<li><a class="cs-it' + (x.r_read ? '' : ' unread') + '" href="' + ibHref(x) + '" data-i="' + i + '"><span class="cs-ico" aria-hidden="true">' + t[0] + '</span>' +
+        '<span class="cs-tx"><b>' + esc(t[1]) + '</b><small>' + esc(sub) + '</small></span>' +
+        (x.r_read ? '' : '<span class="cs-dot"><span class="sr-only">' + S.t('olvasatlan') + '</span></span>') + '</a></li>';
+    }).join('') + '</ul>';
+  }
+  function ibRender() {
+    var p = IB.pop; if (!p) return;
+    var n = IB.st === 'ok' ? ibUnread() : 0, foc = document.activeElement && p.contains(document.activeElement) ? document.activeElement.getAttribute('data-cs') || document.activeElement.getAttribute('data-i') : null;
+    p.innerHTML = '<div class="cs-head"><h2 class="fk-h" id="cs-h">' + S.t('🔔 Értesítések') + '</h2>' +
+      (n ? '<button type="button" class="btn sm" data-cs="all">' + S.t('✔ Mind olvasott') + '</button>' : '') + '</div>' +
+      (IB.st === 'ok' && IB.items.length ? '<p class="muted cs-sum" aria-live="polite">' + (n ? S.t('{n} olvasatlan', { n: n }) : S.t('Minden olvasott.')) + '</p>' : '') +
+      '<div class="cs-body">' + ibListHtml() + '</div>' +
+      '<p class="fk-links"><a href="#/naplo?ertesites=1">' + S.t('🔔 E-mail-értesítések beállítása') + '</a><a href="#/naplo">' + S.t('📒 Naplóm') + '</a><a href="#/naplosugo">' + S.t('📘 Súgó') + '</a></p>';
+    var f = foc && (p.querySelector('[data-cs="' + foc + '"]') || p.querySelector('[data-i="' + foc + '"]'));
+    if (f) f.focus();
+  }
+  function ibOutside(e) { if (IB.pop && !IB.pop.contains(e.target) && !(IB.btn && IB.btn.contains(e.target))) ibClose(false); }
+  function ibKey(e) { if (e.key === 'Escape') ibClose(true); }
+  function ibClose(focus) {
+    if (!IB.pop) return;
+    if (IB.pop.parentNode) IB.pop.parentNode.removeChild(IB.pop);
+    IB.pop = null;
+    if (IB.btn) IB.btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', ibOutside, true);
+    document.removeEventListener('keydown', ibKey, true);
+    if (focus && IB.btn) IB.btn.focus();
+  }
+  function ibOpen() {
+    var p = IB.pop = document.createElement('div');
+    p.className = 'fk-pop card cs-pop'; p.id = 'csengo-pop';
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-labelledby', 'cs-h');
+    document.body.appendChild(p);
+    IB.btn.setAttribute('aria-expanded', 'true');
+    ibRender();
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-cs]');
+      if (b) {
+        var a = b.getAttribute('data-cs');
+        if (a === 'all') {
+          IB.items.forEach(function (x) { x.r_read = true; });
+          ibMark(null, true); ibBadge(); ibRender();
+          var h = p.querySelector('#cs-h'); if (h) { h.tabIndex = -1; h.focus(); }
+        } else if (a === 'retry') { IB.st = ''; ibRender(); ibFetch(); }
+        return;
+      }
+      var it = e.target.closest && e.target.closest('a.cs-it');
+      if (it) {
+        var x = IB.items[+it.getAttribute('data-i')];
+        if (x && !x.r_read) { x.r_read = true; ibMark([x.r_key], false); ibBadge(); }
+      }
+      if (e.target.closest && e.target.closest('a')) ibClose(false);
+    });
+    document.addEventListener('click', ibOutside, true);
+    document.addEventListener('keydown', ibKey, true);
+    var f = p.querySelector('a,button'); if (f) f.focus();
+    /* megnyitáskor friss adat, ha a legutóbbi lekérés 20 mp-nél régebbi */
+    if (Date.now() - IB.at > 20000) ibFetch();
+  }
+  function ibInit(btn) {
+    if (!btn || IB.btn) return;
+    IB.btn = btn;
+    if (location.protocol === 'file:') { ibShow(false); return; } /* a napló file://-ról nem működik */
+    ibFetch();
+    ibSchedule();
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && IB.btn && !IB.btn.hidden && Date.now() - IB.at > 60000) ibFetch();
+    });
+    window.addEventListener('online', function () { if (IB.btn && !IB.btn.hidden) ibFetch(); });
+    window.addEventListener('hashchange', function () { ibClose(false); });
+  }
+  S.naploInbox = {
+    init: ibInit,
+    toggle: function () { if (!IB.btn) return; if (IB.pop) ibClose(true); else ibOpen(); },
+    refresh: function (cb) { ibFetch(cb); },
+    state: function () { return { st: IB.st, unread: ibUnread(), items: IB.items.length }; }
+  };
+
+  /* ================= élő frissítés (üzenetek) =================
+   * Lekérdezéssel (polling), a meglévő RLS-es táblákon: csak látható lapon, csak amíg az oldal nyitva van (tok),
+   * rejtett lapon szünetel, és a lap láthatóvá válásakor azonnal frissít. Realtime-csatorna nem kell. */
+  function liveTick(t0, alive, fn, every) {
+    var timer = 0;
+    function plan(d) { clearTimeout(timer); timer = setTimeout(run, d); }
+    function run() {
+      if (t0 !== tok || !alive()) { document.removeEventListener('visibilitychange', vis); return; }
+      if (document.visibilityState === 'hidden') { plan(every); return; }
+      Promise.resolve().then(fn).then(function () { plan(every); }, function () { plan(every * 2); });
+    }
+    function vis() {
+      if (t0 !== tok || !alive()) { document.removeEventListener('visibilitychange', vis); return; }
+      if (document.visibilityState === 'visible') plan(300);
+    }
+    document.addEventListener('visibilitychange', vis);
+    plan(every);
+  }
+  /* az osztály fül-jelvényei (Üzenetek) – 15 mp-enként */
+  function liveTabBadge(main, cid) {
+    var t0 = tok;
+    liveTick(t0, function () { return !!main.querySelector('.nl-tabs a[href="#/naplo/o/' + cid + '/uzenetek"]'); }, function () {
+      return soft(q(sb.rpc('naplo_unread'))).then(function (rows) {
+        if (!rows || t0 !== tok) return;
+        var n = rows.filter(function (x) { return x.class_id === cid; }).reduce(function (a, x) { return a + x.unread; }, 0);
+        var a = main.querySelector('.nl-tabs a[href="#/naplo/o/' + cid + '/uzenetek"]'); if (!a) return;
+        var b = a.querySelector('.nl-unb');
+        if (!n) { if (b) b.parentNode.removeChild(b); return; }
+        if (!b) { a.insertAdjacentHTML('beforeend', ' <span class="nl-unb"></span>'); b = a.querySelector('.nl-unb'); }
+        if (b.textContent !== String(n)) { b.textContent = n; b.title = S.t('{n} olvasatlan üzenet', { n: n }); inboxKick(300); }
+      });
+    }, 15000);
+  }
+
   /* ================= útválasztás ================= */
   function route(main, seg, params) {
     var my = ++tok;
@@ -40100,6 +40418,7 @@ STUDIE.addStubs({
       if (err) { main.innerHTML = crumbs() + '<h1>' + S.t('📒 Tanári napló') + '</h1>' + offlineCard(); return; }
       start().then(function () {
         if (my !== tok) return;
+        inboxKick();
         if (seg[0] === 'jelszo') { pagePassword(main); return; }
         if (!me) { pageAuth(main, params); return; }
         return loadProfile().then(function (p) {
@@ -40129,6 +40448,7 @@ STUDIE.addStubs({
               else if (t === 'naplo') tabAudit(main, ctx, params);
               else if (t === 'beallitas') tabSettings(main, ctx);
               else tabLessons(main, ctx, params);
+              liveTabBadge(main, ctx.cls.id);
             });
           }
           if (seg[0] === 'd' && UUID.test(seg[1] || '')) {
@@ -40336,7 +40656,15 @@ STUDIE.addStubs({
         [S.t('Mi van a levélben?'), p('<b>Csak darabszámok</b> az osztály nevével, például: „9.B: 2 új üzenet, 1 elfogadott igazolás”, és egy gomb a naplóhoz. Az üzenet szövege, a jegy, a feljegyzés, a gyermek vagy a tanár neve <b>nem</b> kerül a levélbe – ezeket belépés után a naplóban látod. Ha egy üzenetet a levél előtt már elolvastál a naplóban, arról nem jön levél.')],
         [S.t('Leiratkozás'), p('Minden levél alján ott a {a} link: egy kattintás, és nem kapsz több levelet. A beállításban a {b} választásával is kikapcsolhatod.', { a: b(S.t('Leiratkozás egy kattintással')), b: b(S.t('🔕 Kikapcsolva')) })]
       ]) +
-      tip(S.t('🔒 Ha a postafiókodat más is olvassa (pl. közös családi e-mail), a jegyekről, feljegyzésekről és hiányzásokról szóló értesítést inkább hagyd kikapcsolva.'));
+      tip(S.t('🔒 Ha a postafiókodat más is olvassa (pl. közös családi e-mail), a jegyekről, feljegyzésekről és hiányzásokról szóló értesítést inkább hagyd kikapcsolva.')) +
+      /* 🔔 csengő a fejlécben (supabase/naplo-6.sql) */
+      '<h3 id="ns-csengo">' + S.t('🔔 Értesítések a fejlécben (csengő)') + '</h3>' +
+      p('Belépés után a fejlécben, a 👤 gomb mellett egy <b>csengő</b> is megjelenik. A piros szám az olvasatlan újdonságokat mutatja; kattintásra lenyílik a lista az <b>elmúlt 30 nap</b> eseményeivel, és mindegyik tétel a megfelelő napló-oldalra visz (beszélgetés, igazolás, naptár, jegyek).') +
+      ul([S.t('<b>Szülőnek:</b> új üzenet és körüzenet, elbírált igazolás, új vagy módosult esemény a következő 2 hétből, új jegy, új feljegyzés, rögzített hiányzás vagy késés – csak a saját gyermeke(i)ről.'),
+        S.t('<b>Tanárnak:</b> új üzenet szülőtől vagy kollégától, osztályfőnöknek az új beküldött igazolás, és ha egy kolléga új eseményt vesz fel az osztály naptárába.'),
+        S.t('<b>Diáknak:</b> a neki is szóló üzenetek, az új jegyei és az új naptáresemények.'),
+        S.t('<b>Olvasottság:</b> amit megnyitsz, olvasott lesz; a {a} gomb mindet olvasottnak jelöli. Ezt a fiókodhoz mentjük, ezért kilépés után és másik eszközön is megmarad. Ha egy beszélgetést megnyitsz, a csengőben is olvasott lesz – a {a} viszont a beszélgetést nem jelöli olvasottnak (a tanár ugyanis látja, ki olvasta el az üzenetét).', { a: b(S.t('✔ Mind olvasott')) }),
+        S.t('<b>Élő frissítés:</b> a csengő pár percenként magától frissül; egy nyitott beszélgetésben az új üzenet néhány másodpercen belül, oldalfrissítés nélkül megjelenik, a beírt (még el nem küldött) szöveged pedig megmarad.')]);
 
     /* ===== 6. GYIK ===== */
     var s5 = faq(S.t('📭 Nem jött meg a megerősítő (vagy jelszó-) levél.'),
@@ -124066,6 +124394,16 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-csengo', date: '2026-12-20', title: '🔔 Csengő a fejlécben és élő üzenetek a Tanári naplóban',
+    plus: [['+1', 'értesítési központ: üzenet, igazolás, esemény, jegy, feljegyzés'], ['30', 'nap értesítései egy helyen, minden eszközön'], ['~5 mp', 'alatt megjelenik az új üzenet, frissítés nélkül']],
+    items: [
+      ['🔔 Csengő bejelentkezve: piros szám az olvasatlanokkal, kattintásra lista, „Mind olvasott” gomb', '#/naplo'],
+      ['💾 Az olvasottságot a szerver jegyzi meg – kilépés vagy másik telefon után is megmarad', '#/naplo'],
+      ['💬 Nyitott beszélgetésben az új üzenet magától megjelenik; a félig megírt szöveg nem vész el', '#/naplo'],
+      ['📘 A súgó kiegészült a csengővel', '#/naplosugo']
+    ]
+  });
+
   N({ id: '2026-12-19-fiok-menu', date: '2026-12-19', title: '👤 Új fiók-gomb a fejlécben: belépés és „Ki vagy?” egy helyen',
     plus: [['+1', 'fiók-gomb a fejlécben, a mélységi szint és a téma mellett'], ['7', 'szerep közül választhatsz: általános iskola, középiskola, szakma, egyetem, felnőtt, tanár, szülő']],
     items: [
@@ -140559,7 +140897,9 @@ STUDIE.addKresz({
     return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
       '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
       '<div class="fk-roles">' + roles + '</div>' +
-      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a></p>';
+      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a>' +
+      /* keskeny kijelzőn, ha a 🔔 is látszik, a ◐ gomb ide kerül (css: .fk-theme) */
+      '<button type="button" class="linkish fk-theme" data-fkt="1">' + T('◐ Világos / sötét mód') + '</button></p>';
   }
   function fiokOpen() {
     fiokPop = document.createElement('div');
@@ -140569,6 +140909,7 @@ STUDIE.addKresz({
     document.body.appendChild(fiokPop);
     fiokBtn.setAttribute('aria-expanded', 'true');
     fiokPop.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-fkt]')) { document.getElementById('theme').click(); return; }
       var b = e.target.closest && e.target.closest('[data-fk]');
       if (b) {
         var v = b.getAttribute('data-fk');
@@ -140588,6 +140929,26 @@ STUDIE.addKresz({
   }
   if (fiokBtn) fiokBtn.addEventListener('click', function () { if (fiokPop) fiokClose(true); else fiokOpen(); });
   window.addEventListener('hashchange', function () { fiokClose(false); });
+
+  /* ---------- 🔔 csengő: a napló értesítési központja (a panel és a lekérés: js/naplo.js → S.naploInbox) ----------
+   * Csak napló-munkamenettel látszik (helyi tároló), és csak ekkor töltjük be a napló kódját (lustán) – a Supabase-t is
+   * az S.naploInbox tölti be, csak ha kell. file://-ról (internet nélküli változat) rejtve marad. */
+  var csBtn = document.getElementById('csengo');
+  function csNeed(cb) {
+    if (S.naploInbox) { cb(); return; }
+    if (!S.lazyRoute) { if (S.need) S.need(function () { if (S.naploInbox) cb(); }); return; }
+    if (S.lazyRoute(['naplo'], function () { if (S.naploInbox) cb(); }) && S.naploInbox) cb();
+  }
+  function csStart() {
+    /* ha az aktuális oldal még a saját fájljait tölti, ne vegyük el előle a betöltésjelzőt */
+    if (!S.naploInbox && document.querySelector('#main .lazy-wait')) { setTimeout(csStart, 1500); return; }
+    csNeed(function () { S.naploInbox.init(csBtn); });
+  }
+  if (csBtn && /^https?:$/.test(location.protocol) && naploUser()) {
+    csBtn.hidden = false;
+    setTimeout(csStart, 1200);
+  }
+  if (csBtn) csBtn.addEventListener('click', function () { csNeed(function () { S.naploInbox.init(csBtn); S.naploInbox.toggle(); }); });
 
   /* ---------- telepítés alkalmazásként (ha a böngésző felajánlja) ---------- */
   var installEvt = null;
