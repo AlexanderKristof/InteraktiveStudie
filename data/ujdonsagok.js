@@ -3,6 +3,17 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-19-naplo-jegyek', date: '2026-12-19', title: '🔢 Tanári napló: jegyek, súlyozott átlagok, félévi javaslat és „Mi kell a jobb jegyhez?”',
+    plus: [['+2', 'új fül: 🔢 Jegyek és 📈 Átlagok'], ['8', 'jegytípus, súly 50–300%'], ['+1', 'közös jegy az egész osztálynak egy mozdulattal'], ['+1', '„Mi kell a jobb jegyhez?” kalkulátor diáknak és szülőnek']],
+    items: [
+      ['🔢 Jegyrács tantárgyanként: súlyozott átlag, osztályátlag, jegyeloszlás, bukásveszély és trend jelzése', '#/naplo'],
+      ['📝 Dolgozat jegyei egyszerre: billentyűvel 1–5, automatikusan a következő diákra lép; alsósoknak szöveges értékelés is', '#/naplo'],
+      ['🎓 Félévi és év végi jegy: javasolt jegy a határesetek jelzésével (pl. 3,45–3,55)', '#/naplo'],
+      ['📈 Átlagok: diák × tantárgy táblázat színezéssel és „Figyelj rájuk” listával', '#/naplo'],
+      ['🎯 Diák és szülő: jegyek idővonalon, „Ha most zárnánk” becslés és „Mi kell a jobb jegyhez?”', '#/naplo']
+    ]
+  });
+
   N({ id: '2026-12-19-tanari-naplo', date: '2026-12-19', title: '📒 Új: Tanári napló a KRÉTA mellé – órák, jelenlét, feljegyzések, szülői nézet',
     plus: [['+1', 'tanári napló valódi névvel, e-mailes belépéssel'], ['4', 'szerep: osztályfőnök, szaktanár, szülő, diák'], ['6', 'feljegyzés-kategória szabad megjegyzéssel'], ['+2', 'CSV-export: diáklap és havi összesítő'], ['3', 'párbajszoba-javítás']],
     items: [
