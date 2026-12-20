@@ -817,7 +817,7 @@
     var exact = y === 'num' ? g.diff === 0 : g.km <= (x.km || 1000) * 0.004;
     if (exact) return { c: 'ok', t: S.t('🎯 Pontos tipp!') };
     if (g.ok) return { c: 'ok', t: S.t('🎯 Nagyon közel!') };
-    if (s.best) return { c: 'part', t: S.t('⭐ Te voltál a legközelebb!') };
+    if (s.best && all && Object.keys(all).length > 1) return { c: 'part', t: S.t('⭐ Te voltál a legközelebb!') };
     var rk = 1; if (all) Object.keys(all).forEach(function (k) { var o = all[k]; if (o && o !== s && isFinite(o.e) && o.e < s.e) rk++; });
     var many = all && Object.keys(all).length > 1;
     return { c: s.p > 0 ? 'part' : 'bad', t: many ? S.t('📏 {n}. legközelebb', { n: rk }) : g.c >= 0.4 ? S.t('📏 Közel jártál') : S.t('📏 Messze volt') };
@@ -1630,7 +1630,7 @@
     function mixRules(ty, n) {
       var D = S.duhongo, R = {
         mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>200</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 200</b>'),
-        map: S.t('4 betűjelű pötty a térképen, egy a helyes: <b>800 + 200</b> gyorsasági bónusz, rossz: 0 (a nehézség szerint a pöttyök messze vagy közel vannak egymáshoz)'),
+        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 200</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
         num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>900</b>') + S.t(', a legjobb') + ' <b>+100</b>',
         ord: S.t('hibátlan sorrend <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
         part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 200</b>, rossz: 0') };
@@ -1903,7 +1903,7 @@
     }
     function mountMap(x, chosen, rev) {
       var host = box.querySelector('#szbd-map'); if (!host || !S.mapGuess) return;
-      mapCtl = S.mapGuess.render(host, x.m, { hide: ['p'], onPick: rev || subOf(mine, TL.q) ? null : function (ll) {
+      mapCtl = S.mapGuess.render(host, x.m, { hide: ['p', 'tiny'], onPick: rev || subOf(mine, TL.q) ? null : function (ll) {
         if (!TL || TL.ph !== 'q' || subOf(mine, TL.q)) return;
         sel = ll; selQ = TL.q; mapCtl.clearMarks(); mapCtl.mark(ll, 'tj-pin szbd-me'); setFinal();
       } });

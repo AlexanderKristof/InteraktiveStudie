@@ -3,10 +3,10 @@
 (function () {
   var N = STUDIE.addNews;
 
-  N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty) és pontosabb számtipp-visszajelzés',
-    plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint a pöttyök távolságával'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
+  N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty vagy szabad bökés) és pontosabb számtipp-visszajelzés',
+    plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint: 2 hihető pötty · 4 hihető pötty · pötty nélkül'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
     items: [
-      ['🗺️ Dühöngő, térképes kör: a térképen 4 pötty (A–D), ezek közül kell kiválasztani a helyeset – bökj a pöttyre vagy a betűre. Könnyűnél a pöttyök messze vannak egymástól, közepesnél kettő közel, nehéznél mind a 4 a környéken', '#/szoba'],
+      ['🗺️ Dühöngő, térképes kör: könnyűnél és közepesnél 4 pötty (A–D) közül kell kiválasztani a helyeset (bökj a pöttyre vagy a betűre). Könnyű: 2 pötty messze van, 2 között kell dönteni · közepes: mind a 4 a környéken · nehéz: nincs pötty, a helyére kell bökni a térképen', '#/szoba'],
       ['🔢 Számtipp: a messzi tipp már nem „Részben jó” – azt látod, hányadik legközelebb voltál, vagy hogy pontosan eltaláltad', '#/szoba']
     ]
   });

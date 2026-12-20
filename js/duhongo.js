@@ -23,7 +23,7 @@
   var TYPES = {
     mc: { ico: '📝', t: S.t('Feleletválasztós'), min: 0 },
     tf: { ico: '⚖️', t: S.t('Igaz vagy hamis'), min: 0 },
-    map: { ico: '🗺️', t: S.t('Térkép – melyik pötty?'), min: 30 },
+    map: { ico: '🗺️', t: S.t('Térképes kör'), min: 30 },
     num: { ico: '🔢', t: S.t('Számtipp'), min: 20 },
     ord: { ico: '↕️', t: S.t('Sorba rendezés'), min: 30 },
     pair: { ico: '🔗', t: S.t('Párosítás'), min: 30 },
@@ -291,7 +291,9 @@
         while (!x && bi < bank.length) { var c = derivedTf(bank[bi++], want); if (c && c.a === (want ? 0 : 1)) x = c; else if (c && !alt) alt = c; }
         if (!x) x = alt;
       } else if (t === 'map' && maps.length) {
-        x = mapChoice(maps.shift(), lvlAt(out0.length, n));
+        var mq = maps.shift(), ml = lvlAt(out0.length, n);
+        if (ml === 3) { var mp0 = S.mapGuess.maps[mq.m] || {}; x = { y: 'map', q: mq.q, m: mq.m, p: mq.p, km: mp0.maxKm || 1000, i: mq.i, s: '🗺️ ' + (mp0.t || S.t('Térkép')) }; } /* nehéz: nincs pötty – bökj a helyére */
+        else x = mapChoice(mq, ml);
       } else if (t === 'num' && nums.length) {
         var u = nums.shift();
         x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
@@ -308,7 +310,8 @@
   }
   /* 🗺️ Térképes kör = 4 betűjelű pötty a térképen, ezek közül egy a helyes hely (feleletválasztós, y: 'mc' + g: pontok).
    * A rossz pöttyök a többi térképes kérdés valós helyei ugyanazon a térképen. Nehézség (lv):
-   * 1 – mind a 3 messze van a helyestől · 2 – 1 közeli, 2 messzi (a 4-ből 2 hihető) · 3 – a 3 legközelebbi hely (mind a 4 hihető). */
+   * 1 (könnyű) – 1 közeli és 2 messzi rossz pötty: 2 simán kizárható, 2 között kell dönteni ·
+   * 2 (közepes) – a 3 legközelebbi hely: mind a 4 hihető. (3 – nehéz: nincs pötty, szabad bökés – ld. make.) */
   function mapChoice(m, lv) {
     var MG = S.mapGuess, mp = MG.maps[m.m] || {}, km = mp.maxKm || 1000, vw = mp.view, sep = km * 0.06;
     var seenP = {}, cand = [];
@@ -320,7 +323,7 @@
     });
     cand.sort(function (a, b) { return a.d - b.d; });
     var near = cand.slice(0, 5), far = cand.slice(Math.ceil(cand.length / 2)); /* a legközelebbi 5 hely · a messzebbik fele */
-    var want = lv === 1 ? [far, far, far] : lv === 3 ? [near, near, near] : [near, far, far], pick = [m.p];
+    var want = lv === 2 ? [near, near, near] : [near, far, far], pick = [m.p];
     function ok(c) { return pick.every(function (q) { return MG.distanceKm(q, c.p) >= sep; }); }
     want.forEach(function (list) { var c = (list === near ? list : shuf(list)).filter(ok)[0]; if (c) pick.push(c.p); }); /* nehéznél a legközelebbiek */
     shuf(cand).forEach(function (c) { if (pick.length < 4 && ok(c)) pick.push(c.p); });

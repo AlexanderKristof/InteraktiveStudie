@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MiTudiv78 – Újdonságok</title>
+    <title>MiTudiv79 – Újdonságok</title>
     <link>https://mitudi.hu/#/ujdonsagok</link>
     <atom:link href="https://mitudi.hu/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök – ingyenes, offline is működő interaktív tananyag.</description>
@@ -9,11 +9,11 @@
     <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <item>
-      <title>🗺️ Új térképes kör (4 pötty) és pontosabb számtipp-visszajelzés</title>
+      <title>🗺️ Új térképes kör (4 pötty vagy szabad bökés) és pontosabb számtipp-visszajelzés</title>
       <link>https://mitudi.hu/#/szoba</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-20-tipp-visszajelzes</guid>
       <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-      <description>&lt;p&gt;&lt;b&gt;4&lt;/b&gt; betűjelű pötty a térképen – egy a helyes · &lt;b&gt;3&lt;/b&gt; nehézségi szint a pöttyök távolságával · &lt;b&gt;+4&lt;/b&gt; új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb · &lt;b&gt;+100&lt;/b&gt; pont a legközelebbi tippnek akkor is, ha mindenki messze járt&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🗺️ Dühöngő, térképes kör: a térképen 4 pötty (A–D), ezek közül kell kiválasztani a helyeset – bökj a pöttyre vagy a betűre. Könnyűnél a pöttyök messze vannak egymástól, közepesnél kettő közel, nehéznél mind a 4 a környéken&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🔢 Számtipp: a messzi tipp már nem „Részben jó” – azt látod, hányadik legközelebb voltál, vagy hogy pontosan eltaláltad&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+      <description>&lt;p&gt;&lt;b&gt;4&lt;/b&gt; betűjelű pötty a térképen – egy a helyes · &lt;b&gt;3&lt;/b&gt; nehézségi szint: 2 hihető pötty · 4 hihető pötty · pötty nélkül · &lt;b&gt;+4&lt;/b&gt; új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb · &lt;b&gt;+100&lt;/b&gt; pont a legközelebbi tippnek akkor is, ha mindenki messze járt&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🗺️ Dühöngő, térképes kör: könnyűnél és közepesnél 4 pötty (A–D) közül kell kiválasztani a helyeset (bökj a pöttyre vagy a betűre). Könnyű: 2 pötty messze van, 2 között kell dönteni · közepes: mind a 4 a környéken · nehéz: nincs pötty, a helyére kell bökni a térképen&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🔢 Számtipp: a messzi tipp már nem „Részben jó” – azt látod, hányadik legközelebb voltál, vagy hogy pontosan eltaláltad&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>
       <title>👨‍👩‍👧 Családi kvíz: +3 téma, átnézett nehézségi szintek</title>
