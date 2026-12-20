@@ -82,6 +82,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'Mitől függ a nyomás, miért nő a mélységgel a víznyomás, mi a légnyomás, és miért úszik a hajó.',
       tags: ['nyomás', 'pascal', 'nyomott felület', 'hidrosztatikai nyomás', 'közlekedőedények', 'légnyomás', 'Torricelli', 'barométer', 'Arkhimédész', 'felhajtóerő', 'úszás', 'lebegés', 'elmerülés'],
+      models: ['vitorlashajo', 'tuzoltoauto'],
       sections: [
         {
           title: 'Nyomás szilárd testeknél',

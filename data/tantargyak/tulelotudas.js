@@ -96,6 +96,7 @@ STUDIE.addSubject({
       level: 1, minutes: 13,
       summary: 'Hol vannak a főcsapok és elzárók, mit tegyél konyhai olajtűznél, szén-monoxid-riasztásnál, csőtörésnél, beázásnál és hosszabb áramszünetnél.',
       tags: ['vészhelyzet', 'tűz', 'olajtűz', 'tűzoltó készülék', 'füstérzékelő', 'szén-monoxid', 'CO-érzékelő', 'gázszag', 'csőtörés', 'főcsap', 'beázás', 'áramszünet', '112', 'vészhelyzeti csomag'],
+      models: ['tuzoltoauto'],
       sections: [
         {
           title: 'Beköltözéskor: hol van a főcsap?',
@@ -240,6 +241,7 @@ STUDIE.addSubject({
       level: 1, minutes: 12,
       summary: 'Gomb felvarrása, egyszerű öltések, felhajtás gyorsan, a vasaló pöttyei, gőzölés, szárítás összemenés nélkül, tárolás és moly elleni védelem, cipőápolás.',
       tags: ['varrás', 'gomb', 'öltés', 'tű', 'cérna', 'felhajtás', 'vasalás', 'vasaló', 'gőzölés', 'szárítás', 'összemegy', 'moly', 'tárolás', 'cipőápolás', 'ruha', 'mosási címke'],
+      models: ['varrogep'],
       sections: [
         {
           title: 'Gomb felvarrása 5 perc alatt',

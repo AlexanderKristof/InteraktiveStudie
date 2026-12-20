@@ -150,6 +150,7 @@ STUDIE.addSubject({
       level: 1, minutes: 15,
       summary: 'Csillagképek és tájékozódás az égen, hogyan találjuk meg a bolygókat, milyen távcső jó kezdésnek, és miért fontosak a magyar csillagoségbolt-parkok.',
       tags: ['csillagkép', 'Göncölszekér', 'Sarkcsillag', 'nyári háromszög', 'Orion', 'bolygók megfigyelése', 'ekliptika', 'távcső', 'lencsés távcső', 'tükrös távcső', 'binokulár', 'fényszennyezés', 'csillagoségbolt-park', 'Zselic', 'Hortobágy', 'Bükk'],
+      models: ['tavcso'],
       sections: [
         {
           title: 'Csillagképek és tájékozódás',
@@ -251,7 +252,7 @@ STUDIE.addSubject({
     },
     {
       id: 'szondak-tavcsovek',
-      models: ['muhold'],
+      models: ['muhold', 'tavcso'],
       title: 'Űrszondák és űrtávcsövek',
       level: 2, minutes: 14,
       summary: 'Voyager, New Horizons, marsjárók, Hubble és James Webb: hogyan jutnak el a szondák a bolygókhoz, és miért visszük a távcsöveket a világűrbe.',

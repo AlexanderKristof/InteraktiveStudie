@@ -138,7 +138,7 @@ STUDIE.addSubject({
       level: 2, minutes: 14,
       summary: 'Szervrendszereink működése dióhéjban: mozgás, keringés, légzés, emésztés, és mit tehetsz az egészségedért.',
       tags: ['emberi test', 'szervrendszer', 'csontváz', 'izom', 'szív', 'vérkeringés', 'pulzus', 'tüdő', 'légzés', 'emésztés', 'egészség', 'táplálkozás', 'alvás'],
-      models: ['sziv', 'vese'],
+      models: ['sziv', 'vese', 'fog'],
       sections: [
         {
           title: 'Sejttől a szervezetig',

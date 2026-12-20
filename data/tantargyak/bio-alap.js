@@ -190,7 +190,7 @@ STUDIE.addSubject({
       level: 1, minutes: 16,
       summary: 'Csontok és izmok, a szív és a vérkeringés, a légzés útja, az emésztés lépései, és mit tehetsz az egészségedért.',
       tags: ['csontváz', 'csont', 'ízület', 'izom', 'gerinc', 'szív', 'vérkeringés', 'artéria', 'véna', 'hajszálér', 'vér', 'vörösvérsejt', 'fehérvérsejt', 'pulzus', 'légzés', 'tüdő', 'léghólyagocska', 'rekeszizom', 'emésztés', 'gyomor', 'vékonybél', 'máj', 'egészséges életmód', 'táplálkozás', 'alvás'],
-      models: ['sziv'],
+      models: ['sziv', 'fog'],
       sections: [
         {
           title: 'A mozgás: csontok, ízületek, izmok',

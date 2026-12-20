@@ -125,7 +125,7 @@ STUDIE.addSubject({
     },
     {
       id: 'ideg-hormon-emesztes',
-      models: ['vese'],
+      models: ['vese', 'fog'],
       title: 'Szervrendszerek II: idegrendszer, hormonok, emésztés',
       level: 2, minutes: 16,
       summary: 'A neuron és a reflexív, a hormonális szabályozás (inzulin, adrenalin) és a táplálék útja az emésztőrendszerben.',

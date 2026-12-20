@@ -129,7 +129,7 @@
   <url><loc>https://mitudi.hu/l/fiz-alap/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/fiz-alap/mozgas.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/fiz-alap/ero-tomeg.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://mitudi.hu/l/fiz-alap/nyomas.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mitudi.hu/l/fiz-alap/nyomas.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/fiz-alap/energia-munka.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/fiz-alap/hotan.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/fiz-alap/elektromossag-feny.html</loc><lastmod>2026-12-18</lastmod></url>
@@ -180,7 +180,7 @@
   <url><loc>https://mitudi.hu/l/bio-alap/novenyek.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/bio-alap/allatok.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/bio-alap/okologia.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://mitudi.hu/l/bio-alap/emberi-test-1.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mitudi.hu/l/bio-alap/emberi-test-1.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/bio-alap/emberi-test-2.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/szakacs/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/szakacs/higienia.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -316,11 +316,11 @@
   <url><loc>https://mitudi.hu/l/tulelotudas/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/rosszullet.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/serulesek.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://mitudi.hu/l/tulelotudas/otthoni-veszhelyzet.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mitudi.hu/l/tulelotudas/otthoni-veszhelyzet.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/csap-wc.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/furas-polc.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/festes.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://mitudi.hu/l/tulelotudas/ruhaapolas.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mitudi.hu/l/tulelotudas/ruhaapolas.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/alberlet.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/koltozes.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/tulelotudas/panasz.html</loc><lastmod>2026-11-28</lastmod></url>
@@ -410,7 +410,7 @@
   <url><loc>https://mitudi.hu/l/csillagaszat/nap-csillagok.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/csillagaszat/galaxisok.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/csillagaszat/hold.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://mitudi.hu/l/csillagaszat/egbolt.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://mitudi.hu/l/csillagaszat/egbolt.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/csillagaszat/gravitacio-palyak.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/l/csillagaszat/raketak.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/l/csillagaszat/szondak-tavcsovek.html</loc><lastmod>2026-12-20</lastmod></url>
@@ -473,6 +473,12 @@
   <url><loc>https://mitudi.hu/m/zongora.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/m/muhold.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/m/klima.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/fog.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/varrogep.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/gitar.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/vitorlashajo.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/tuzoltoauto.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mitudi.hu/m/tavcso.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://mitudi.hu/e/digitalis-technika.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/e/villamosmernoki.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://mitudi.hu/e/e-mobilitas.html</loc><lastmod>2026-11-28</lastmod></url>

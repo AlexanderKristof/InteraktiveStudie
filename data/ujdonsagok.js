@@ -3,6 +3,22 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-modellek-fuzetek-3', date: '2026-12-20', title: '🎸 Újabb 6 szétszedhető modell és 4 képes füzet',
+    plus: [['+6', 'szétszedhető modell (57 → 63)'], ['+80', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (28 → 32)'], ['+56', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
+    items: [
+      ['🦷 Az emberi fog és a fogazat – zománc, dentin, tejfogak', '#/felfedezo/fog'],
+      ['🧵 Varrógép – a hurkos öltés négy lépésben', '#/felfedezo/varrogep'],
+      ['🎸 Akusztikus és elektromos gitár – húr, hangszekrény, hangszedő', '#/felfedezo/gitar'],
+      ['⛵ Vitorlás hajó – hogyan halad szél ellen?', '#/felfedezo/vitorlashajo'],
+      ['🚒 Tűzoltóautó – szivattyú, tömlők, létra', '#/felfedezo/tuzoltoauto'],
+      ['🔭 Csillagászati távcső – lencsés és tükrös távcső, nagyítás', '#/felfedezo/tavcso'],
+      ['🏞️ Képes füzet: Folyók és tavak – a Duna és a Balaton', '#/fuzetek/folyok-tavak'],
+      ['⏰ Képes füzet: Az idő – órák, naptár, évszakok', '#/fuzetek/ido-naptar'],
+      ['👑 Képes füzet: Magyar történelem – honfoglalás és királyok', '#/fuzetek/honfoglalas-kiralyok'],
+      ['🌲 Képes füzet: Az erdő élete', '#/fuzetek/erdo']
+    ]
+  });
+
   N({ id: '2026-12-20-osztaly-biztonsag', date: '2026-12-20', title: '🏫 Osztályterem: tanári és baráti csoport, szerveren számolt pontok',
     plus: [['+2', 'csoporttípus: 👥 Baráti csoport és 🏫 Tanári osztályterem'], ['+1', 'szerveroldali pontszámítás az osztálytermi eredményekhez'], ['30', 'nap után magától törlődik a párbajszoba'], ['+2', 'biztonsági szabály a böngészőnek (CSP, referrer)']],
     items: [
