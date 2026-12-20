@@ -38,7 +38,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi a különbség a párolgás és a forrás között?', options: ['A párolgás csak a felszínen, bármilyen hőmérsékleten történik, a forrás a folyadék belsejében is, adott hőmérsékleten', 'Semmi, a kettő ugyanaz', 'A párolgás csak 100 °C-on történik', 'A forrás szilárd anyagból gázt csinál'], answer: 0, explain: 'A ruha szobahőmérsékleten is megszárad (párolgás), a víz viszont csak 100 °C-on forr, buborékokkal.' },
-        { q: 'Hogyan nyernéd vissza a sót a sós vízből?', options: ['Szűréssel', 'Mágnessel', 'Bepárlással', 'Ülepítéssel'], answer: 2, explain: 'A só oldott állapotban átmegy a szűrőn. Ha a vizet elpárologtatjuk, a só visszamarad.' },
+        { q: 'Hogyan lehet visszanyerni a sót a sós vízből?', options: ['Szűréssel', 'Mágnessel', 'Bepárlással', 'Ülepítéssel'], answer: 2, explain: 'A só oldott állapotban átmegy a szűrőn. Ha a vizet elpárologtatjuk, a só visszamarad.' },
         { q: 'Mi történik a jeges víz hőmérsékletével, amíg a jég olvad?', options: ['Folyamatosan nő', '0 °C-on marad', 'Csökken', 'Hirtelen 100 °C lesz'], answer: 1, explain: 'Olvadás közben a felvett hő az átalakulásra fordítódik, a hőmérséklet nem változik.' },
         { q: 'Melyik halmazállapotú anyag tölti ki a teljes rendelkezésre álló teret?', options: ['A szilárd', 'A folyékony', 'Mindegyik', 'A légnemű'], answer: 3, explain: 'A gázok részecskéi szabadon mozognak, ezért kitöltik az egész edényt.' }
       ]

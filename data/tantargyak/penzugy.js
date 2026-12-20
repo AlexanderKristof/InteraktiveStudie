@@ -105,7 +105,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mennyi lesz 100 000 Ft 2 év múlva évi 5%-os kamatos kamattal?', options: ['105 000 Ft', '110 000 Ft', '110 250 Ft', '125 000 Ft'], answer: 2, explain: '100 000 · 1,05 · 1,05 = 110 250 Ft. Az első év után 105 000, a második évben ennek az 5%-a, 5 250 Ft jön hozzá.' },
         { q: 'Mit mutat a THM?', options: ['Csak a kamatot', 'A hitel összes költségét éves százalékban', 'A betét hozamát', 'Az inflációt'], answer: 1, explain: 'A THM a kamaton kívül a díjakat és költségeket is tartalmazza.' },
-        { q: 'A betét kamata 3%, az infláció 5%. Mi történik a pénzed vásárlóerejével?', options: ['Nő kb. 8%-kal', 'Nő kb. 2%-kal', 'Csökken kb. 2%-kal', 'Nem változik'], answer: 2, explain: 'Reálkamat ≈ 3% − 5% = −2%, a pénzed kevesebbet ér.' },
+        { q: 'A betét kamata 3%, az infláció 5%. Mi történik a betétben tartott pénz vásárlóerejével?', options: ['Nő kb. 8%-kal', 'Nő kb. 2%-kal', 'Csökken kb. 2%-kal', 'Nem változik'], answer: 2, explain: 'Reálkamat ≈ 3% − 5% = −2%, a pénzed kevesebbet ér.' },
         { q: 'A 72-es szabály szerint kb. hány év alatt duplázódik meg a pénz évi 8%-kal?', options: ['6 év', '9 év', '12 év', '18 év'], answer: 1, explain: '72 / 8 = 9 év. (Pontosan számolva kb. 9,01 év.)' }
       ]
     },
@@ -145,7 +145,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik, ha ugyanazt a hitelt hosszabb futamidőre veszed fel?', options: ['Nagyobb a részlet és olcsóbb a hitel', 'Kisebb a részlet, de összesen többet fizetsz vissza', 'Semmi nem változik', 'Kisebb a részlet és kevesebbet fizetsz vissza'], answer: 1, explain: 'Hosszabb ideig fizetsz kamatot, így a hitel teljes költsége nő.' },
+        { q: 'Mi történik, ha ugyanazt a hitelt hosszabb futamidőre veszik fel?', options: ['Nagyobb a részlet és olcsóbb a hitel', 'Kisebb a részlet, de összesen többet kell visszafizetni', 'Semmi nem változik', 'Kisebb a részlet és kevesebbet kell visszafizetni'], answer: 1, explain: 'Hosszabb ideig fizetsz kamatot, így a hitel teljes költsége nő.' },
         { q: 'Mi a KHR?', options: ['Egy hitelkártya-típus', 'A Központi Hitelinformációs Rendszer, ami a hiteladatokat nyilvántartja', 'Egy állampapír', 'A kamat rövidítése'], answer: 1, explain: 'Késedelmes tartozás esetén az adatok a KHR-be kerülnek.' },
         { q: 'Melyik hitelforma a legdrágább tartósan használva?', options: ['Jelzáloghitel', 'Hitelkártya és folyószámlahitel', 'Diákhitel', '0% THM-es áruhitel'], answer: 1, explain: 'A hitelkártya és a hitelkeret kamata jellemzően magas.' }
       ]

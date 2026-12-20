@@ -303,7 +303,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik egy rasztergrafikus képpel, ha nagyon felnagyítod?', options: ['Élesebb lesz', 'Kockás, homályos lesz', 'Átlátszó lesz', 'Vektorgrafika lesz belőle'], answer: 1, explain: 'A raszteres kép pixelekből áll, nagyításkor a pixelek is nagyok lesznek.' },
+        { q: 'Mi történik egy rasztergrafikus képpel, ha nagyon felnagyítják?', options: ['Élesebb lesz', 'Kockás, homályos lesz', 'Átlátszó lesz', 'Vektorgrafika lesz belőle'], answer: 1, explain: 'A raszteres kép pixelekből áll, nagyításkor a pixelek is nagyok lesznek.' },
         { q: 'Milyen grafikában érdemes logót készíteni?', options: ['vektorgrafikában', 'kis felbontású JPG-ben', 'GIF animációban', 'kézzel, papíron, beszkennelés nélkül'], answer: 0, explain: 'A vektoros logó bármilyen méretben éles marad.' },
         { q: 'Meddig védi a szerzői jog a művet Magyarországon?', options: ['A mű elkészülte után 5 évig', 'Csak a szerző életében', 'A szerző halála után 70 évig', 'Örökké'], answer: 2, explain: 'A védelem a szerző életében és halála után 70 évig tart. Ezután a mű közkinccsé válik.' },
         { q: 'Melyik jó tanács plakáttervezéshez?', options: ['Minél több szöveg, kis betűvel', 'Minél több különböző betűtípus', 'Sárga betű fehér háttéren', 'Kevés szöveg, nagy betű, erős kontraszt'], answer: 3, explain: 'A plakátot pár másodperc alatt, messziről kell megérteni.' }

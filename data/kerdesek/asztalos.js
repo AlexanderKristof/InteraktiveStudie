@@ -30,7 +30,7 @@ STUDIE.addQuestions('asztalos', {
       explain: '3 · 0,15 · 0,02 = 0,009 m³.' },
     { q: 'Hány darab 4 m × 0,2 m × 0,025 m-es deszka tesz ki 1 m³-t?', options: ['20', '200', '50', '500'], answer: 2,
       explain: 'Egy deszka 4 · 0,2 · 0,025 = 0,02 m³, tehát 1 / 0,02 = 50 darab.' },
-    { q: 'A számított faanyagszükséglet 0,8 m³, a szabászati ráhagyás 25%. Mennyit rendelj?', options: ['0,8 m³', '0,85 m³', '1,05 m³', '1,0 m³'], answer: 3,
+    { q: 'A számított faanyagszükséglet 0,8 m³, a szabászati ráhagyás 25%. Mennyit kell rendelni?', options: ['0,8 m³', '0,85 m³', '1,05 m³', '1,0 m³'], answer: 3,
       explain: '0,8 · 1,25 = 1,0 m³. A ráhagyás fedezi a vágási veszteséget és a hibás részeket.' },
     { q: 'Mi jellemzi a rétegelt lemezt?', options: ['Faforgácsból és ragasztóból préselik', 'A szomszédos furnérrétegek rostiránya merőleges', 'Csak egyetlen vastag rétegből áll', 'Kizárólag kültéri felhasználásra készül'], answer: 1,
       explain: 'A keresztben ragasztott rétegek miatt minden irányban erős és méretstabil.' },
@@ -51,13 +51,13 @@ STUDIE.addQuestions('asztalos', {
       explain: 'A felváltva kihajlított fogak a lapnál szélesebb vágatot nyitnak, így a lap szabadon mozog.' },
     { q: 'Mi jellemzi a japán fűrészt?', options: ['Tolásra vág, vastag lappal', 'Kizárólag fémre való', 'Húzásra vág, ezért vékony lehet a lapja', 'Elektromos meghajtású'], answer: 2,
       explain: 'Húzáskor a lap feszül, nem hajlik ki, ezért nagyon vékony lehet, és finom, keskeny vágatot ad.' },
-    { q: 'Milyen fűrésszel készítenél pontos csapvállat egy kötéshez?', options: ['Rókafarkú fűrésszel', 'Lombfűrésszel', 'Láncfűrésszel', 'Hátas (gerinces) fűrésszel'], answer: 3,
+    { q: 'Milyen fűrésszel készítenek pontos csapvállat egy kötéshez?', options: ['Rókafarkú fűrésszel', 'Lombfűrésszel', 'Láncfűrésszel', 'Hátas (gerinces) fűrésszel'], answer: 3,
       explain: 'A hátas fűrész gerince merevíti a lapot, így egyenes, pontos vágást ad.' },
     { q: 'Mire való a hosszgyalu (eresztőgyalu)?', options: ['Hosszú felületek, élek egyenesítésére', 'Ívelt, homorú felületek gyalulására', 'Hornyok és csapok kialakítására', 'Kizárólag a bütü gyalulására'], answer: 0,
       explain: 'Hosszú talpa átível a kisebb mélyedéseken, és csak a kiálló részeket gyalulja le, így egyenesít.' },
     { q: 'Mi a gyalu fedővasának (csapóvasának) a feladata?', options: ['Rögzíti a gyalut a munkapadhoz', 'Megtöri a forgácsot, hogy ne hasadjon előre', 'Védi a kezet az éles vastól', 'Méri a forgács vastagságát'], answer: 1,
       explain: 'A fedővas közvetlenül az él mögött megtöri a forgácsot, ezzel csökkenti a kiszakadást.' },
-    { q: 'Mivel ütöd a vésőt?', options: ['Acélkalapáccsal', 'Tenyérrel', 'Fakalapáccsal', 'Csavarhúzó nyelével'], answer: 2,
+    { q: 'Mivel ütik a vésőt?', options: ['Acélkalapáccsal', 'Tenyérrel', 'Fakalapáccsal', 'Csavarhúzó nyelével'], answer: 2,
       explain: 'A fakalapács nem teszi tönkre a vésőnyelet, és ütése rugalmasabb.' },
     { q: 'Tolómérőn a nóniusz 0-ja a 35 és 36 mm közé esik, és a nóniusz 8. vonala egyezik. Mennyi a méret?', options: ['35,08 mm', '43 mm', '36,8 mm', '35,8 mm'], answer: 3,
       explain: '35 mm + 8 · 0,1 mm = 35,8 mm.' },
@@ -65,7 +65,7 @@ STUDIE.addQuestions('asztalos', {
       explain: 'Pitagorasz-tétel (a 3-4-5 szabály tízszerese): √(60² + 80²) = √10 000 = 100 cm.' },
     { q: 'Mekkora a gyaluvas szokásos köszörülési szöge?', options: ['Kb. 10°', 'Kb. 25°', 'Kb. 45°', 'Kb. 60°'], answer: 1,
       explain: 'Kb. 25°-ra köszörülik, és erre kerül egy kb. 30°-os mikroél (élezési szög).' },
-    { q: 'Élezéskor miről tudod, hogy a durva kövön elég anyagot vettél le?', options: ['Az él fényesen csillogni kezd', 'A kő színe hirtelen megváltozik', 'Az él túloldalán vékony sorja képződik végig', 'A kövön lévő víz felforrósodik'], answer: 2,
+    { q: 'Élezéskor miről lehet tudni, hogy a durva kövön már elég anyag lejött?', options: ['Az él fényesen csillogni kezd', 'A kő színe hirtelen megváltozik', 'Az él túloldalán vékony sorja képződik végig', 'A kövön lévő víz felforrósodik'], answer: 2,
       explain: 'A sorja jelzi, hogy a két lap találkozik. Ezután finom kövön simítod, és a hátoldalon lehúzod a sorját.' }
   ],
 
@@ -109,16 +109,16 @@ STUDIE.addQuestions('asztalos', {
       explain: 'A keményfa nem enged, a csavar ékként szétrepeszti. A magátmérőnek megfelelő előfúrás ezt megelőzi.' },
     { q: 'Melyik ragasztó a legjobb restauráláshoz, mert melegen visszaoldható?', options: ['Epoxi', 'Poliuretán (PUR)', 'D4-es PVAc', 'Csontenyv (bőrenyv)'], answer: 3,
       explain: 'A csontenyv melegítéssel és nedvességgel oldható, így a régi bútor később ismét szétszedhető, javítható.' },
-    { q: 'Mi történik, ha a PVAc ragasztót túl hideg (kb. +5 °C alatti) műhelyben használod?', options: ['Gyorsabban, keményebben köt', 'Nem köt rendesen, a kötés gyenge marad', 'Habzani kezd a felületen', 'Vízállóvá válik a kötés'], answer: 1,
+    { q: 'Mi történik, ha a PVAc ragasztót túl hideg (kb. +5 °C alatti) műhelyben használják?', options: ['Gyorsabban, keményebben köt', 'Nem köt rendesen, a kötés gyenge marad', 'Habzani kezd a felületen', 'Vízállóvá válik a kötés'], answer: 1,
       explain: 'A diszperziós ragasztó minimális filmképző hőmérséklete alatt nem képez összefüggő réteget, krétásan szárad.' },
     { q: 'Mi az „éhes kötés”?', options: ['Ragasztó nélkül összeállított kötés', 'Túl sok ragasztóval készült kötés', 'Túl erős szorítással kipréselt ragasztójú, gyenge kötés', 'Csavarral rögzített, ragasztatlan kötés'], answer: 2,
       explain: 'Ha túl erősen szorítasz, a ragasztó nagy része kipréselődik, és alig marad a felületek között.' }
   ],
 
   feluletkezeles: [
-    { q: 'P80-as papírral nagyoltál. Melyik a jó folytatás pác alá?', options: ['Azonnal P320', 'P120, majd P180', 'P60', 'Nem kell tovább csiszolni'], answer: 1,
+    { q: 'A felületet P80-as papírral nagyolták. Melyik a jó folytatás pác alá?', options: ['Azonnal P320', 'P120, majd P180', 'P60', 'Nem kell tovább csiszolni'], answer: 1,
       explain: 'Fokozatosan kell haladni, különben a finom papír nem tünteti el a durva karcait.' },
-    { q: 'Miért nedvesíted meg a felületet vizes pácolás előtt?', options: ['Hogy a pác jobban illatozzon száradás után', 'Hogy sötétebb és mélyebb legyen a szín', 'Hogy a fa felülete hűvös maradjon', 'Hogy a szálak előre felálljanak, és lecsiszold'], answer: 3,
+    { q: 'Miért nedvesítik meg a felületet vizes pácolás előtt?', options: ['Hogy a pác jobban illatozzon száradás után', 'Hogy sötétebb és mélyebb legyen a szín', 'Hogy a fa felülete hűvös maradjon', 'Hogy a szálak előre felálljanak, és le lehessen csiszolni őket'], answer: 3,
       explain: 'Ha nem így teszel, a vizes pác állítja fel a szálakat, és a felület érdes marad.' },
     { q: 'Miért lesz a bütü pácolás után sötétebb?', options: ['Mert több pácot szív be', 'Mert keményebb', 'Mert kevesebb pácot szív be', 'Mert ott a geszt van'], answer: 0,
       explain: 'A bütün a rostok nyitott végei szívják a folyadékot, ezért több pác jut bele.' },
@@ -134,7 +134,7 @@ STUDIE.addQuestions('asztalos', {
       explain: 'A szabványos fazékpánt 35 mm-es furatba (pántfészekbe) kerül az ajtó belső oldalán.' },
     { q: 'Mi a 32 mm-es rendszer a lapbútoroknál?', options: ['A lapok szabványos vastagsága mm-ben', 'A szabványos furatsor-osztás (polctartók, vasalatok)', 'A fiókok szabványos belső magassága', 'A pántok maximális nyitási szöge fokban'], answer: 1,
       explain: 'A korpusz oldalán 32 mm-es osztású furatsor van, ehhez illeszkednek a polctartók és sok vasalat.' },
-    { q: 'Miért rögzítsd a hátfalat csak átlóméréses ellenőrzés után?', options: ['Mert rögzítés után már nem lehet festeni', 'Mert a hátfal merevít, és ahogy rögzíted, úgy marad', 'Mert így olcsóbb és gyorsabb', 'Mert a hátfal mindig görbe'], answer: 1,
+    { q: 'Miért csak átlóméréses ellenőrzés után rögzítik a hátfalat?', options: ['Mert rögzítés után már nem lehet festeni', 'Mert a hátfal merevít, és ahogy rögzítik, úgy marad', 'Mert így olcsóbb és gyorsabb', 'Mert a hátfal mindig görbe'], answer: 1,
       explain: 'A hátfal rögzíti a korpusz alakját. Ha ferdén csavarozod fel, az ajtók és fiókok nem fognak jól záródni.' }
   ]
 });

@@ -231,7 +231,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi alapján dönti el egy ajánlórendszer, mit mutasson neked?', options: ['Teljesen véletlenszerűen, sorsolással választ', 'Mit néztél, kedveltél, és mit szerettek a hozzád hasonlók', 'A telefonod színe és típusa alapján dönt', 'Csak a videók címének ábécérendje alapján'], answer: 1, explain: 'A korábbi viselkedésedből és a hasonló felhasználókéból jósol.' },
+        { q: 'Mi alapján dönti el egy ajánlórendszer, mit mutasson a felhasználónak?', options: ['Teljesen véletlenszerűen, sorsolással választ', 'Mit nézett, kedvelt, és mit szerettek a hozzá hasonlók', 'A telefon színe és típusa alapján dönt', 'Csak a videók címének ábécérendje alapján'], answer: 1, explain: 'A korábbi viselkedésedből és a hasonló felhasználókéból jósol.' },
         { q: 'Mit jelent a „buborék” a közösségi médiában?', options: ['Egy szappanbuborék-fújós ügyességi játékot', 'Az ajánlások miatt főleg a véleményedet erősítő tartalmat látod', 'Egy új, buborékos értesítési telefonfunkciót', 'Hogy lassú és akadozik az internetkapcsolat'], answer: 1, explain: 'Az ajánló azt mutatja, amire valószínűleg kattintasz, így beszűkülhet, amit a világból látsz.' },
         { q: 'Mire használja a gépi tanulást egy útvonaltervező leginkább?', options: ['A forgalom és a menetidő előrejelzésére', 'Az utak megépítésére', 'A benzin árának beállítására', 'A KRESZ megírására'], answer: 0, explain: 'A forgalmi adatok alapján jósolja, hol lesz dugó és mikor érsz oda.' }
       ]
@@ -307,8 +307,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik a legjobb módja annak, hogy MI-vel tanulj egy témazáróra?', options: ['Megíratom vele a jegyzetet, és elolvasom egyszer', 'Kikérdeztetem magam, és csak a válaszom után nézem a megoldást', 'Dolgozat közben titokban használom', 'Semmiképp nem használom, mert mindig téved'], answer: 1, explain: 'A felidézés (kikérdezés) az egyik leghatékonyabb tanulási módszer; a gép ebben jó partner.' },
-        { q: 'Nem tudod, szabad-e MI-t használni egy beadandóhoz. Mit teszel?', options: ['Használom, és nem szólok', 'Megkérdezem előre a tanárt', 'Megkérdezem a gépet, szabad-e', 'Egy barátom beadandóját másolom'], answer: 1, explain: 'A szabályt a tanár és az iskola határozza meg.' },
+        { q: 'Melyik a legjobb módja annak, hogy egy diák MI-vel tanuljon egy témazáróra?', options: ['Megíratja vele a jegyzetet, és egyszer elolvassa', 'Kikérdezteti magát, és csak a saját válasza után nézi meg a megoldást', 'Dolgozat közben titokban használja', 'Semmiképp nem használja, mert mindig téved'], answer: 1, explain: 'A felidézés (kikérdezés) az egyik leghatékonyabb tanulási módszer; a gép ebben jó partner.' },
+        { q: 'Egy diák nem tudja, szabad-e MI-t használni egy beadandóhoz. Mi a helyes lépés?', options: ['Használni, és nem szólni', 'Előre megkérdezni a tanárt', 'Megkérdezni a gépet, szabad-e', 'Egy barát beadandóját lemásolni'], answer: 1, explain: 'A szabályt a tanár és az iskola határozza meg.' },
         { q: 'Miért nem elég a kész megoldást bemásolni, még ha helyes is?', options: ['Mert a gép mindig hibás megoldást ad, akármit kérdezel', 'A tanulás a saját gondolkodásodban történik, a dolgozatnál nincs gép', 'Mert a bemásolás lassú, körülményes és fárasztó', 'Mert a kész megoldás drága, fizetős szolgáltatás'], answer: 1, explain: 'A tudás attól épül, hogy te oldod meg, idézed fel, fogalmazod meg.' }
       ]
     },

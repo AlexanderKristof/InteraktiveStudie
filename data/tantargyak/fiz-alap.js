@@ -106,7 +106,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Egy 800 N súlyú láda 0,5 m²-es alappal áll a padlón. Mekkora nyomást fejt ki?', options: ['400 Pa', '800,5 Pa', '1600 Pa', '0,000625 Pa'], answer: 2, explain: 'p = F / A = 800 N / 0,5 m² = 1600 Pa.' },
         { q: 'Miért éles a kés?', options: ['Hogy kis felületen nagy nyomást fejtsen ki', 'Hogy kisebb legyen a súlya', 'Hogy csökkenjen a súrlódás', 'Hogy nagyobb legyen a felület'], answer: 0, explain: 'Ugyanakkora erő kisebb felületen nagyobb nyomást hoz létre, ezért vág jobban az éles kés.' },
-        { q: 'Hogyan változik a légnyomás, ha felmászol egy hegyre?', options: ['Nő', 'Nem változik', 'Először nő, aztán csökken', 'Csökken'], answer: 3, explain: 'Feljebb kevesebb levegő van fölötted, ezért kisebb a légnyomás.' },
+        { q: 'Hogyan változik a légnyomás, ha valaki felmászik egy hegyre?', options: ['Nő', 'Nem változik', 'Először nő, aztán csökken', 'Csökken'], answer: 3, explain: 'Feljebb kevesebb levegő van fölötted, ezért kisebb a légnyomás.' },
         { q: 'Mikor úszik egy test a víz felszínén?', options: ['Ha nagyobb a tömege, mint 1 kg', 'Ha a sűrűsége kisebb a víz sűrűségénél', 'Ha nagyobb a sűrűsége a víznél', 'Ha fémből van'], answer: 1, explain: 'Ha a test (átlagos) sűrűsége kisebb a folyadékénál, a felhajtóerő már részleges bemerüléskor eléri a súlyát, így úszik.' }
       ]
     },
@@ -137,7 +137,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mennyi munkát végzel, ha egy 5 kg-os dobozt 2 m magasra emelsz (g ≈ 10 N/kg)?', options: ['10 J', '25 J', '7 J', '100 J'], answer: 3, explain: 'F = 5 · 10 = 50 N, W = F · s = 50 N · 2 m = 100 J.' },
+        { q: 'Mennyi munkát végeznek, ha egy 5 kg-os dobozt 2 m magasra emelnek (g ≈ 10 N/kg)?', options: ['10 J', '25 J', '7 J', '100 J'], answer: 3, explain: 'F = 5 · 10 = 50 N, W = F · s = 50 N · 2 m = 100 J.' },
         { q: 'Milyen energiaátalakulás történik egy vízerőműben?', options: ['Kémiai → elektromos', 'Helyzeti → mozgási → elektromos', 'Sugárzási → elektromos', 'Elektromos → helyzeti'], answer: 1, explain: 'A magasan tárolt víz lezúdul (helyzeti → mozgási), és megforgatja a turbinát, ami a generátorral áramot termel.' },
         { q: 'Egy motor 30 s alatt 6000 J munkát végez. Mekkora a teljesítménye?', options: ['200 W', '180 000 W', '6030 W', '5 W'], answer: 0, explain: 'P = W / t = 6000 J / 30 s = 200 W.' },
         { q: 'Mire jó a mozgócsiga?', options: ['Munkát takarít meg', 'Csak az erő irányát változtatja meg', 'Feleakkora erővel emelhetünk vele', 'Kétszer akkora erő kell hozzá'], answer: 2, explain: 'A terhet két kötélszár tartja, ezért feleakkora erő elég – de kétszer annyi kötelet kell húzni, így a munka ugyanannyi.' }
@@ -214,7 +214,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora áram folyik egy 4,5 V-os laposelemre kapcsolt 9 Ω-os izzón?', options: ['40,5 A', '13,5 A', '2 A', '0,5 A'], answer: 3, explain: 'Ohm-törvény: I = U / R = 4,5 V / 9 Ω = 0,5 A.' },
         { q: 'Melyik anyag szigetelő?', options: ['Réz', 'Porcelán', 'Grafit', 'Sós víz'], answer: 1, explain: 'A porcelán nem vezeti az áramot, ezért készültek belőle régen a villanyoszlopok szigetelői. A réz, a grafit és a sós víz vezető.' },
-        { q: 'Mi történik, ha két mágnes északi pólusát közelíted egymáshoz?', options: ['Taszítják egymást', 'Vonzzák egymást', 'Semmi', 'Elveszítik a mágnességüket'], answer: 0, explain: 'Azonos pólusok taszítják, különbözők vonzzák egymást.' },
+        { q: 'Mi történik, ha két mágnes északi pólusát egymáshoz közelítik?', options: ['Taszítják egymást', 'Vonzzák egymást', 'Semmi', 'Elveszítik a mágnességüket'], answer: 0, explain: 'Azonos pólusok taszítják, különbözők vonzzák egymást.' },
         { q: 'A tükörre 35°-os beesési szögben érkezik egy fénysugár. Mekkora a visszaverődési szög?', options: ['55°', '70°', '35°', '145°'], answer: 2, explain: 'A visszaverődés törvénye szerint a beesési szög egyenlő a visszaverődési szöggel: 35°.' }
       ]
     }

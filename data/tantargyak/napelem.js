@@ -39,7 +39,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. mekkora egy szilícium napelemcella feszültsége?', options: ['0,5–0,7 V', '12 V', '230 V', '37 V'], answer: 0, explain: 'Egy cella csak kb. 0,6 V-ot ad, ezért kötnek sok cellát sorba egy modulban.' },
-        { q: 'Mi történik a feszültséggel, ha 10 db 37,5 V-os modult sorba kötsz?', options: ['375 V lesz', '37,5 V marad', '3,75 V lesz', '750 V lesz'], answer: 0, explain: 'Soros kötésnél a feszültségek összeadódnak: 10 · 37,5 = 375 V.' },
+        { q: 'Mi történik a feszültséggel, ha 10 db 37,5 V-os modult sorba kötnek?', options: ['375 V lesz', '37,5 V marad', '3,75 V lesz', '750 V lesz'], answer: 0, explain: 'Soros kötésnél a feszültségek összeadódnak: 10 · 37,5 = 375 V.' },
         { q: 'Mit jelent a Wp?', options: ['A szabványos vizsgálati feltételek (STC) melletti csúcsteljesítményt', 'Az éves termelést wattórában', 'A modul tömegét', 'A modul feszültségét'], answer: 0, explain: '1000 W/m² besugárzás, 25 °C cellahőmérséklet mellett mért teljesítmény.' },
         { q: 'Mikor termel jobban ugyanaz a napelem, azonos besugárzásnál?', options: ['Hidegben', 'Kánikulában', 'Nincs különbség', 'Éjszaka'], answer: 0, explain: 'A hőmérséklet emelkedésével csökken a cella feszültsége és teljesítménye.' }
       ]
@@ -221,7 +221,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mivel tisztítsd a napelemet?', options: ['Puha kefével és lágy vízzel, hűvösben', 'Magasnyomású mosóval', 'Súrolószerrel', 'Drótkefével'], answer: 0, explain: 'A magasnyomású mosó és a súrolás károsíthatja az üveg bevonatát és a tömítéseket.' },
+        { q: 'Mivel tisztítják a napelemet?', options: ['Puha kefével és lágy vízzel, hűvösben', 'Magasnyomású mosóval', 'Súrolószerrel', 'Drótkefével'], answer: 0, explain: 'A magasnyomású mosó és a súrolás károsíthatja az üveg bevonatát és a tömítéseket.' },
         { q: 'Mit mutat meg a hőkamerás vizsgálat?', options: ['A forró pontokat (hibás cellák, csatlakozók)', 'A modulok tömegét', 'A tető dőlésszögét', 'Az áramárakat'], answer: 0, explain: 'A hibás cellák és rossz csatlakozások melegebbek a környezetüknél.' },
         { q: 'Miért kapcsolhat le az inverter nyári délben „hálózati túlfeszültség” hibával?', options: ['Mert a hálózat feszültsége a megengedett határ fölé emelkedett', 'Mert túl hideg van', 'Mert kevés a fény', 'Mert lemerült az akku'], answer: 0, explain: 'Sok betápláló inverter megemeli a helyi hálózat feszültségét; 253 V fölött az inverter lekapcsol.' }
       ]

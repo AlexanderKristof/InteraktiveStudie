@@ -239,6 +239,18 @@ function buildPlans(lazyEntries, regBy, S) {
     if (needsAll(set)) return null;
     return withLang(set, true, noTitles);
   };
+  /* ⚡ oldalak, amelyek a teljes tananyag nélkül is megjelenhetnek: a kérdésbankot maguk kérik (S.need), amikor kell.
+   * #/szoba/KÓD: a belépő játékos azonnal látja a szobát; a bank csak a gazdának kell (űrlap, kérdéssor összeállítása).
+   * A lista a modul nem-tananyag függőségei (a szintválasztó, a Dühöngő, a kattintásvédelem / hibalista, a QR-kód). */
+  const PARTIAL = { szoba: ['js/szintek.js', 'js/duhongo.js', 'js/rajzkereso.js', 'js/parbaj.js', 'js/szinkron.js'] };
+  const partial = (base, extra) => {
+    const want = new Set(base.concat(extra).filter(f => idx.has(f)));
+    /* csak a felsorolt modulok és a fordítócsomagjaik – a kérdésbankot / tananyagot NEM húzzuk be */
+    const set = new Set(want);
+    order.filter(f => isLang(f) && [...rawUses(f)].some(p => [...want].some(w => (provides.get(w) || new Set()).has(p) && !BIG_REG.has(p) && !core.has(p)))).forEach(f => set.add(f));
+    titleFiles.forEach(f => set.add(f));
+    return set;
+  };
   const out = { subject: {}, model: {}, route: {}, sub: {} };
   /* tantárgy: lecke, tantárgyoldal, kártyák */
   /* a hibakereső fák (kicsi) is jöjjenek; a data/kapcsolatok.js NEM: betöltéskor az összes leckét módosítja, ezért a helyén kell futnia */
@@ -283,7 +295,7 @@ function buildPlans(lazyEntries, regBy, S) {
     base.forEach(f => { for (const m of code.get(f).matchAll(/'([a-z][\w-]*)'/g)) if (who.widgets && Array.isArray(who.widgets[m[1]]) && !who.widgets[m[1]].includes(f)) wnames.add(m[1]); });
     /* hibakereső-hivatkozások (S.troubles): a kis data/hibakereses.js is jöjjön (az oldal-modulokat nem rajzoljuk újra) */
     const tr = base.some(f => rawUses(f).has('troubles')) ? SMALL : [];
-    const set = finalize(base.concat(widgetFiles(wnames), tr));
+    const set = PARTIAL[r] ? partial(base, PARTIAL[r]) : finalize(base.concat(widgetFiles(wnames), tr));
     if (set) out.route[r] = pack(set);
   });
   /* a mag (nem lusta) modulok oldalai (pl. #/naptar, #/szulo): azonnal megjelenhetnek, ha nem a teljes tananyagra épülnek */

@@ -14,6 +14,17 @@
     var g = S.bank[group] = S.bank[group] || {};
     Object.keys(byTopic).forEach(function (t) { g[t] = (g[t] || []).concat(byTopic[t]); });
   };
+  /* 👨‍👩‍👧 Családi kvíz (data/csaladi/*.js): előre összeállított, szórakoztató érdekesség-kérdések témánként,
+   * három nehézséggel – lv: 1 könnyű (általános iskolás is), 2 közepes (alap), 3 nehéz (mind a négy válasz hihető).
+   *   STUDIE.addCsaladi({ id, title, icon, questions: [{ q, options: [4], answer, explain, lv }] })
+   *   STUDIE.addIgazHamis([{ s: 'önálló állítás', a: true|false, x: 'magyarázat', t: 'témaazonosító', lv }])  (a Dühöngő igaz/hamis köreihez) */
+  S.csaladi = S.csaladi || [];
+  S.addCsaladi = function (th) {
+    var cur = S.csaladi.filter(function (x) { return x.id === th.id; })[0];
+    if (cur) cur.questions = cur.questions.concat(th.questions || []); else S.csaladi.push({ id: th.id, title: th.title, icon: th.icon || '', questions: (th.questions || []).slice() });
+  };
+  S.igazHamis = S.igazHamis || [];
+  S.addIgazHamis = function (arr) { S.igazHamis = S.igazHamis.concat(arr || []); };
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   /* ---------- a kérdésbank összeállítása ---------- */
@@ -61,6 +72,11 @@
           return { id: l.id, title: tt || l.title, href: '#/lecke/' + s.id + '/' + l.id, questions: qs, _tr: l._tr || !!tt, hu: en && !l._tr && !tt };
         }).filter(function (t) { return t.questions.length; }), _tr: s._tr || !!gt, region: s.region });
     });
+    /* 👨‍👩‍👧 Családi kvíz – csak magyarul (a kérdések nincsenek lefordítva) */
+    if (!en && S.csaladi.length) groups.push({ id: 'csaladi', title: S.t('Családi kvíz'), icon: '👨‍👩‍👧', color: '#e8590c', kind: S.t('Családi kvíz'),
+      topics: S.csaladi.map(function (th) {
+        return { id: th.id, title: (th.icon ? th.icon + ' ' : '') + th.title, href: '#/teszt', questions: th.questions.map(function (q, i) { return Object.assign({ id: 'csaladi/' + th.id + '/' + i }, q); }) };
+      }).filter(function (t) { return t.questions.length; }) });
     var models = Object.keys(S.models).map(function (k) { return S.models[k]; }).filter(function (m) { return m.quiz && m.quiz.length; });
     if (models.length) groups.push({ id: 'felfedezo', title: S.t('Mi miből áll?'), icon: '🔍', color: '#0e9aa7', kind: S.t('Felfedező'), _tr: true,
       topics: models.map(function (m) {

@@ -89,7 +89,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi a lúgosító anyag (ammónia, MEA) szerepe a tartós festékben?', options: ['Illatosít', 'Felnyitja a kutikulát, hogy a festékmolekulák bejussanak', 'Színt ad', 'Zárja a kutikulát'], answer: 1, explain: 'A lúgos közeg megduzzasztja a hajat, és felnyitja a pikkelyeket.' },
         { q: 'Hány %-os a 20 vol erősségű oxidálószer?', options: ['3%', '6%', '9%', '12%'], answer: 1, explain: '10 vol = 3%, 20 vol = 6%, 30 vol = 9%, 40 vol = 12%.' },
-        { q: 'Szőkítés után sárgás maradt a haj. Milyen tónussal semlegesíted?', options: ['Ibolya (lila)', 'Arany', 'Réz', 'Vörös'], answer: 0, explain: 'A színkörön a sárgával szemben az ibolya áll.' }
+        { q: 'Szőkítés után sárgás maradt a haj. Milyen tónussal semlegesítik?', options: ['Ibolya (lila)', 'Arany', 'Réz', 'Vörös'], answer: 0, explain: 'A színkörön a sárgával szemben az ibolya áll.' }
       ]
     },
     {
@@ -129,7 +129,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent, hogy az allergiás bőrreakció „késleltetett”?', options: ['Csak évek múlva jelentkezik', 'Jellemzően 1–3 nappal az érintkezés után jelentkezik', 'Csak a második hajmosáskor jelentkezik', 'Azonnal, másodperceken belül jelentkezik'], answer: 1, explain: 'A kontakt allergia T-sejtes, késleltetett típusú reakció, ezért kell a bőrpróbát napokkal a festés előtt végezni.' },
         { q: 'A vendég bőrpróbája pozitív lett (viszket, piros). Mi a teendő?', options: ['Gyengébb oxidálóval megfested', 'Nem végzed el a festést, és dokumentálod', 'Rövidebb hatóidővel megfested', 'Antiallergiás tablettát adsz neki'], answer: 1, explain: 'Pozitív próba esetén a terméket nem szabad használni. Gyógyszert a fodrász nem adhat.' },
-        { q: 'Miért kérdezel rá a „fekete henna” tetoválásra?', options: ['Mert a henna kifakítja a festéket', 'Mert gyakran nagy koncentrációjú PPD-t tartalmaz, ami allergiássá tehette a vendéget', 'Mert a tetoválás miatt nem lehet hajat vágni', 'Divatból'], answer: 1, explain: 'A bőrre kent PPD erős szenzibilizációt okozhat, és utána a hajfesték is súlyos reakciót válthat ki.' }
+        { q: 'Miért kérdez rá a fodrász a „fekete henna” tetoválásra?', options: ['Mert a henna kifakítja a festéket', 'Mert gyakran nagy koncentrációjú PPD-t tartalmaz, ami allergiássá tehette a vendéget', 'Mert a tetoválás miatt nem lehet hajat vágni', 'Divatból'], answer: 1, explain: 'A bőrre kent PPD erős szenzibilizációt okozhat, és utána a hajfesték is súlyos reakciót válthat ki.' }
       ]
     },
     {
@@ -211,9 +211,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen emelési szöggel kapsz súlyos, egy vonalban végződő vágást?', options: ['0°', '90°', '180°', 'Mindegy'], answer: 0, explain: 'A tompa vágást lefésült, 0°-os tincsekkel készítik.' },
+        { q: 'Milyen emelési szöggel kapható súlyos, egy vonalban végződő vágást?', options: ['0°', '90°', '180°', 'Mindegy'], answer: 0, explain: 'A tompa vágást lefésült, 0°-os tincsekkel készítik.' },
         { q: 'Mire szolgál a keresztellenőrzés?', options: ['A haj színének ellenőrzésére', 'Arra, hogy az ellenkező irányú tincsekkel ellenőrizd a vágás egyenletességét', 'A fejbőr ellenőrzésére', 'Az olló élességének ellenőrzésére'], answer: 1, explain: 'Az ellenkező irányból emelt tincsekben kiderülnek a lépcsők, hibák, aszimmetria.' },
-        { q: 'Miért a szék magasságát állítod, és nem te hajolsz le?', options: ['Mert így gyorsabb', 'A gerinced és a vállad védelme miatt (ergonómia)', 'Mert a vendég kéri', 'Mert az olló így élesebb'], answer: 1, explain: 'Egész napos munkában a görnyedt testtartás tartós mozgásszervi panaszokat okoz.' }
+        { q: 'Miért a szék magasságát állítja a fodrász, ahelyett hogy lehajolna?', options: ['Mert így gyorsabb', 'A gerinc és a váll védelme miatt (ergonómia)', 'Mert a vendég kéri', 'Mert az olló így élesebb'], answer: 1, explain: 'Egész napos munkában a görnyedt testtartás tartós mozgásszervi panaszokat okoz.' }
       ]
     },
     {
@@ -317,7 +317,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi tartozik a rezsibe?', options: ['Csak a festék ára', 'Bérleti díj, áram, víz, eszközök kopása, könyvelés', 'A vendég borravalója', 'Csak a bér'], answer: 1, explain: 'A rezsi a működés általános költsége, amelyet a munkaórákra kell elosztani.' },
         { q: 'Miért érdemes grammra mérni a felhasznált festéket?', options: ['Mert így pontos az anyagköltség, és kevesebb a pazarlás', 'Mert a vendég kéri', 'Mert a festék így tartósabb', 'Nem érdemes'], answer: 0, explain: 'A mérés pontosabb színt és pontosabb árképzést ad.' },
-        { q: 'Mit tegyél, mielőtt egy vendégről készült fotót kiteszel a közösségi oldaladra?', options: ['Semmit', 'Kérd a hozzájárulását', 'Vágd le a fejét', 'Elég, ha nem írod ki a nevét'], answer: 1, explain: 'A fénykép személyes adat; a felhasználásához a vendég hozzájárulása kell.' }
+        { q: 'Mit kell tenni, mielőtt egy vendégről készült fotót kitesznek a szalon közösségi oldalára?', options: ['Semmit', 'Kérni a hozzájárulását', 'Levágni a fejét a képről', 'Elég, ha nem írják ki a nevét'], answer: 1, explain: 'A fénykép személyes adat; a felhasználásához a vendég hozzájárulása kell.' }
       ]
     }
   ]

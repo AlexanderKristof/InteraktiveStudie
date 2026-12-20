@@ -10,7 +10,7 @@ STUDIE.addQuestions('foldrajz', {
     { q: 'Két város földrajzi hosszúsága 30°-kal tér el. Hány óra a helyi idők különbsége?', options: ['2 óra', '30 óra', '3 óra', '1 óra'], answer: 0, explain: '15° = 1 óra, tehát 30° / 15° = 2 óra.' },
     { q: 'Mit jelölnek a szintvonalak a térképen?', options: ['Az országhatárokat', 'Az azonos tengerszint feletti magasságú pontokat', 'Az utakat', 'Az azonos hőmérsékletű pontokat'], answer: 1, explain: 'Ahol a szintvonalak sűrűn futnak, ott meredek a lejtő.' },
     { q: 'Milyen színnel jelöli a domborzati térkép az alföldeket?', options: ['Barna', 'Kék', 'Fehér', 'Zöld'], answer: 3, explain: 'A zöld az alacsony síkságot, a sárga–barna árnyalatok a dombokat és hegyeket, a kék a vizeket jelölik.' },
-    { q: 'Mi történik, ha nyugatról keletre átlépsz a nemzetközi dátumválasztó vonalon?', options: ['Egy napot visszalépsz a naptárban', 'Egy napot előrelépsz', 'Egy órát visszaállítasz', 'Semmi'], answer: 0, explain: 'Keletre haladva időzónánként előre kell állítani az órát; ezt a dátumválasztó vonalon egy nap visszalépés egyenlíti ki.' }
+    { q: 'Mi történik, ha valaki nyugatról keletre átlépi a nemzetközi dátumválasztó vonalat?', options: ['Egy napot visszalép a naptárban', 'Egy napot előrelép', 'Egy órát visszaállít', 'Semmi'], answer: 0, explain: 'Keletre haladva időzónánként előre kell állítani az órát; ezt a dátumválasztó vonalon egy nap visszalépés egyenlíti ki.' }
   ],
   'fold-szerkezete': [
     { q: 'Kb. mekkora a Föld sugara?', options: ['637 km', '6370 km', '63 700 km', '12 000 000 km'], answer: 1, explain: 'A Föld sugara kb. 6370 km, átmérője ennek kétszerese, kb. 12 740 km.' },

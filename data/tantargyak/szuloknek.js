@@ -382,7 +382,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik számon hívhatják ingyen, névtelenül, éjjel-nappal a gyerekek és fiatalok a Kék Vonalat?', options: ['104', '107', '1830', '116-111'], answer: 3, explain: 'A Kék Vonal gyerekeknek és fiataloknak szóló száma a 116-111.' },
-        { q: 'Kihez fordulhatsz elsősorban egy 4 éves gyerek beszédfejlődése miatti aggodalommal az óvodán és a gyermekorvoson kívül?', options: ['A pedagógiai szakszolgálathoz (logopédia)', 'A rendőrséghez', 'Az Internet Hotline-hoz', 'A Lelki Elsősegély Telefonszolgálathoz'], answer: 0, explain: 'A pedagógiai szakszolgálat ingyenes logopédiai ellátást és vizsgálatot is nyújt.' },
+        { q: 'Kihez fordulhat a szülő elsősorban egy 4 éves gyerek beszédfejlődése miatti aggodalommal az óvodán és a gyermekorvoson kívül?', options: ['A pedagógiai szakszolgálathoz (logopédia)', 'A rendőrséghez', 'Az Internet Hotline-hoz', 'A Lelki Elsősegély Telefonszolgálathoz'], answer: 0, explain: 'A pedagógiai szakszolgálat ingyenes logopédiai ellátást és vizsgálatot is nyújt.' },
         { q: 'Melyik számot kell hívni rendelési időn kívül, NEM életveszélyes gyermekbetegség esetén?', options: ['112', '1830', '116-123', '116-111'], answer: 1, explain: 'Az 1830 az egységes orvosi ügyeleti szám; életveszélyben a 112-t kell hívni.' }
       ]
     }

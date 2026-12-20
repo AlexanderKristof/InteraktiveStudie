@@ -170,7 +170,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hány napon belül állhatsz el indoklás nélkül egy interneten vásárolt terméktől általában?', options: ['3 nap', '8 nap', '14 nap', '30 nap'], answer: 2, explain: 'A távollévők között kötött szerződéseknél 14 nap az elállási határidő, néhány kivétellel.' },
+        { q: 'Hány napon belül lehet elállni indoklás nélkül egy interneten vásárolt terméktől általában?', options: ['3 nap', '8 nap', '14 nap', '30 nap'], answer: 2, explain: 'A távollévők között kötött szerződéseknél 14 nap az elállási határidő, néhány kivétellel.' },
         { q: 'Melyik a Gyermekjogi Egyezmény egyik alapelve?', options: ['A gyermek mindenek felett álló érdeke', 'A gyermek 14 évesen nagykorú', 'A gyermek nem mondhat véleményt', 'A gyermek nem járhat iskolába'], answer: 0, explain: 'Minden, gyermeket érintő döntésnél a gyermek érdekét kell elsődlegesen figyelembe venni.' },
         { q: 'Korlátozható-e a szólásszabadság?', options: ['Soha, semmilyen esetben', 'Igen, bármikor, a kormány döntése szerint', 'Igen, más alapjog védelmében, szükséges és arányos mértékben', 'Csak hétvégén'], answer: 2, explain: 'Az alapjogok korlátozása csak szükséges és arányos lehet, pl. más jó hírnevének védelmében.' }
       ]

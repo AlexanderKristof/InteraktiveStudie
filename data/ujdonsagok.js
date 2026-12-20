@@ -3,6 +3,19 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-csaladi-kviz-szoba', date: '2026-12-20', title: '👨‍👩‍👧 Családi kvíz és jobb online szoba',
+    plus: [['+1500', 'Családi kvíz-kérdés 10 témában (könnyű / közepes / nehéz)'], ['+600', 'valódi igaz/hamis állítás'], ['660', 'kérdés átfogalmazva általános formára („általában hogyan szokás…”)'], ['10 mp', 'eredményjelzés alapból (5–30 mp vagy a gazda lépteti)'], ['5–100', 'kérdés egy szobameccsben'], ['≈5×', 'gyorsabb belépés a szobába']],
+    items: [
+      ['👨‍👩‍👧 Családi kvíz: érdekes, előre összeválogatott kérdések történelemből, földrajzból, természetből, tudományból, kultúrából, sportból, gasztronómiából, hétköznapi és magyar érdekességekből – nehéz fokozaton mind a 4 válasz hihető', '#/teszt'],
+      ['🌐 Online szoba: kérdésforrás választható – Családi kvíz (akár csak egy témából, pl. csak történelem) vagy Teljes tananyag', '#/szoba'],
+      ['⏱ Az eredmény a kérdések között tovább látszik (alapból 10 mp, állítható), vagy a szobafőnök lépteti a Tovább gombbal', '#/szoba'],
+      ['🔤 A helyes válasz betűje kiegyensúlyozott (nem lehet ugyanaz kétszer egymás után többször), és a már látott kérdések nem jönnek újra a következő meccsekben', '#/szoba'],
+      ['🔥 Dühöngő: a kiválasztott témából kérdez; az igaz/hamis kérdések valódi, érthető állítások', '#/szoba'],
+      ['✅ Ha akadozik a net, akkor sem maradsz le arról, hogy eltaláltad-e: felugró üzenet és „Előző kérdés” sor jelzi; a kilépő játékosra a kör nem vár', '#/szoba'],
+      ['🚀 A szobához csatlakozó játékosnak már nem kell az egész tananyagot letöltenie (≈23 MB helyett ≈2 MB)', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-egyetem-szakmai-atnezes', date: '2026-12-20', title: '🎓 Egyetemi anyagok szakmai javítása + 4 új alapozó tárgy',
     plus: [['+4', 'új egyetemi tárgy (36 → 40)'], ['+219', 'új szakszó ábrákkal, példával'], ['+50', 'új képlet'], ['227', 'szakmai javítás (pontos tételfeltételek, ellenpéldák)'], ['484', 'képlet teljes alakban a statikus oldalakon is']],
     items: [

@@ -100,7 +100,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik, ha a cellákat sorba kötöd?', options: ['Összeadódik a feszültségük', 'Összeadódik a kapacitásuk (Ah)', 'Csökken a feszültség', 'Semmi nem változik'], answer: 0, explain: 'Sorosan a feszültség, párhuzamosan a kapacitás nő.' },
+        { q: 'Mi történik, ha a cellákat sorba kötik?', options: ['Összeadódik a feszültségük', 'Összeadódik a kapacitásuk (Ah)', 'Csökken a feszültség', 'Semmi nem változik'], answer: 0, explain: 'Sorosan a feszültség, párhuzamosan a kapacitás nő.' },
         { q: 'Mekkora az energiája egy 350 V-os, 200 Ah-s akkupakknak?', options: ['70 kWh', '700 kWh', '7 kWh', '550 kWh'], answer: 0, explain: 'E = 350 · 200 / 1000 = 70 kWh.' },
         { q: 'Mit jelent a SoC?', options: ['Töltöttségi szint (százalékban)', 'Az akku egészségi állapota', 'A cella típusa', 'A töltő teljesítménye'], answer: 0, explain: 'SoC = State of Charge. Az egészségi állapot a SoH.' },
         { q: 'Mi a cellakiegyenlítés (balanszolás) célja?', options: ['Hogy minden cella egyforma töltöttségű legyen', 'Hogy az autó egyenesen menjen', 'Hogy hűtse az akkut', 'Hogy növelje a cellák feszültségét 5 V-ra'], answer: 0, explain: 'A legkevésbé töltött cella korlátozza a merítést, a legjobban töltött a töltést; kiegyenlítés nélkül a pakk egyre kevesebbet tudna tárolni.' },

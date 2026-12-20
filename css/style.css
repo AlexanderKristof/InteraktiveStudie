@@ -5123,6 +5123,8 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 .szt-lv { display: flex; flex-wrap: wrap; gap: 6px; }
 .szt-chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font: inherit; font-size: .92rem; cursor: pointer; text-align: left; max-width: 100%; }
 .szt-chip:hover { border-color: var(--accent); }
+.szt-diff { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.szt-diff[hidden] { display: none; }
 .szt-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
 .szt-sum { margin: 6px 0; font-size: .9rem; overflow-wrap: anywhere; }
 .szt-more { margin: 4px 0; min-width: 0; }
@@ -6334,3 +6336,34 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
   .ts-tb-body .tb-stage { height: 52vh; }
 }
 @media (hover: none) { .ts-keys { display: none; } }
+
+/* ---------- 🌐 párbajszoba v76: kérdésforrás (Családi / Teljes), léptetés, előző kérdés, felugró visszajelzés ---------- */
+.szs-src2 { display: grid; gap: 8px; }
+.szs-srcm { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.szs-sopt { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); cursor: pointer; }
+.szs-sopt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.szs-sopt span { display: grid; gap: 2px; }
+.szs-sopt input { margin-top: 3px; }
+.szs-fam[hidden], .szs-all[hidden] { display: none; }
+.szs-fam { display: grid; gap: 8px; }
+.szs-fth { display: flex; flex-wrap: wrap; gap: 6px; }
+.szs-thc { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); cursor: pointer; font-size: .92rem; }
+.szs-thc input, .szs-sopt input, .szb-f .szs-thc input, .szb-f .szs-sopt input { width: auto; max-width: none; padding: 0; margin: 0; flex: none; }
+.szs-sopt input, .szb-f .szs-sopt input { margin-top: 3px; }
+.szs-thc:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.szs-fd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.szs-fsum { margin: 0; }
+.szbd-tc.szbd-gen small { font-size: .78rem; }
+.szb-nextp { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0 4px; }
+.szb-prev { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; font-size: .9rem; background: var(--surface-2); }
+.szb-prev.ok { background: var(--ok-soft); color: var(--ok); }
+.szb-prev.bad { background: var(--bad-soft); color: var(--bad); }
+.szb-prev.mid { background: var(--warn-soft); color: var(--warn); }
+.szb-prev .muted { color: inherit; opacity: .8; }
+.szb-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 9000; max-width: min(92vw, 520px); padding: 12px 16px; border-radius: 12px;
+  font-weight: 700; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); background: var(--surface, #fff); color: var(--fg, #111); border: 2px solid var(--line); transition: opacity .35s, transform .35s; }
+.szb-toast.ok { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.szb-toast.bad { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.szb-toast.mid { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.szb-toast.out { opacity: 0; transform: translateX(-50%) translateY(12px); }
+@media (prefers-reduced-motion: reduce) { .szb-toast { transition: none; } }

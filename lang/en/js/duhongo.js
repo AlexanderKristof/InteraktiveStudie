@@ -1,5 +1,6 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/duhongo.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+"Igaz vagy hamis?": "True or false?",
 "Feleletválasztós": "Multiple choice",
 "Igaz vagy hamis": "True or false",
 "Térképes tipp": "Map guess",

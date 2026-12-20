@@ -132,7 +132,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora az áttétel, ha a hajtó kerék 12, a hajtott 36 fogú?', options: ['3 : 1', '1 : 3', '24 : 1', '48 : 1'], answer: 0, explain: 'i = z2 / z1 = 36 / 12 = 3. A kimenet háromszor lassabb, a nyomaték háromszoros.' },
         { q: 'Mit változtat meg a sebességváltó?', options: ['A fordulatszám és a nyomaték arányát', 'A motor teljesítményét', 'A motor lökettérfogatát', 'Az üzemanyag fajtáját'], answer: 0, explain: 'A teljesítmény (veszteségektől eltekintve) ugyanaz marad, csak fordulat és nyomaték cserélődik.' },
-        { q: 'Mi történik, ha lenyomod a kuplungpedált?', options: ['Megszakad a kapcsolat a motor és a váltó között', 'Az autó fékez', 'A motor nagyobb fordulatra kapcsol', 'Bekapcsol az első fokozat'], answer: 0, explain: 'A kinyomócsapágy elhúzza a nyomólapot, a kuplungtárcsa felszabadul.' },
+        { q: 'Mi történik, ha lenyomják a kuplungpedált?', options: ['Megszakad a kapcsolat a motor és a váltó között', 'Az autó fékez', 'A motor nagyobb fordulatra kapcsol', 'Bekapcsol az első fokozat'], answer: 0, explain: 'A kinyomócsapágy elhúzza a nyomólapot, a kuplungtárcsa felszabadul.' },
         { q: 'Miért kell a differenciálmű?', options: ['Mert kanyarban a két hajtott kerék eltérő sebességgel forog', 'Hogy több üzemanyagot spóroljon', 'Hogy hűtse a váltót', 'Hogy a motor gyorsabban induljon'], answer: 0, explain: 'A külső kerék hosszabb ívet fut be, mint a belső, ezt a differenciálmű kiegyenlíti.' }
       ]
     },

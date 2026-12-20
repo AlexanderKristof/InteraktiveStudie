@@ -205,7 +205,7 @@ STUDIE.addSubject({
         { q: 'Mi igaz a laktátra?', options: ['Haszontalan salakanyag', 'Csak betegeknél keletkezik', 'Ez okozza a másnapi izomlázat', 'Üzemanyag: a szív és a máj is felhasználja'], answer: 3, explain: 'A laktát értékes üzemanyag; az izomláz oka a rostok mikrosérülése.' },
         { q: 'Mi a perctérfogat képlete?', options: ['verőtérfogat / pulzus', 'pulzus · verőtérfogat', 'pulzus + verőtérfogat', 'VO₂max · pulzus'], answer: 1, explain: 'Perctérfogat = pulzus · verőtérfogat, nyugalomban kb. 5 l/perc.' },
         { q: 'Melyik izomrosttípus jellemző az állóképességi sportolókra?', options: ['Simaizom', 'II-es (gyors) rostok', 'I-es (lassú) rostok', 'Szívizom'], answer: 2, explain: 'A lassú, sok mitokondriumot tartalmazó I-es rostok nehezen fáradnak.' },
-        { q: 'Mit tegyél, ha egy csapattársadon hőguta jeleit látod?', options: ['Várd meg, míg magától elmúlik', 'Folytassa az edzést lassabban', 'Hívj segítséget, vidd árnyékba, hűtsd', 'Adj neki energiaitalt'], answer: 2, explain: 'A hőguta életveszélyes: 112, árnyék, hűtés.' }
+        { q: 'Mi a teendő, ha egy csapattárson hőguta jelei látszanak?', options: ['Megvárni, míg magától elmúlik', 'Folytassa az edzést lassabban', 'Segítséget hívni, árnyékba vinni, hűteni', 'Energiaitalt adni neki'], answer: 2, explain: 'A hőguta életveszélyes: 112, árnyék, hűtés.' }
       ]
     },
     {
@@ -288,7 +288,7 @@ STUDIE.addSubject({
         { q: 'Kb. hány kcal energiát ad 1 g zsír?', options: ['9 kcal', '7 kcal', '17 kcal', '4 kcal'], answer: 0, explain: 'A zsír kb. 9 kcal/g, a szénhidrát és a fehérje kb. 4 kcal/g.' },
         { q: 'Egy 60 kg-os sportoló 6 g/kg szénhidrátot szeretne enni. Mennyi ez naponta?', options: ['36 g', '160 g', '360 g', '600 g'], answer: 2, explain: '60 · 6 = 360 g szénhidrát.' },
         { q: 'Mekkora folyadékvesztéstől romlik érezhetően az állóképességi teljesítmény?', options: ['A testtömeg kb. 2%-ától', 'A testtömeg kb. 0,1%-ától', 'Soha', 'A testtömeg kb. 20%-ától'], answer: 0, explain: 'Kb. 2%-os testtömeg-csökkenés már rontja a teljesítményt.' },
-        { q: 'Edzés előtt 52 kg voltál, utána 51,4 kg, és közben 0,4 l vizet ittál. Kb. mennyi folyadékot vesztettél?', options: ['1,0 l', '0,6 l', '1,4 l', '0,2 l'], answer: 0, explain: '0,6 kg csökkenés + 0,4 l ital ≈ 1,0 l izzadság.' },
+        { q: 'Egy sportoló edzés előtt 52 kg volt, utána 51,4 kg, és közben 0,4 l vizet ivott. Kb. mennyi folyadékot vesztett?', options: ['1,0 l', '0,6 l', '1,4 l', '0,2 l'], answer: 0, explain: '0,6 kg csökkenés + 0,4 l ital ≈ 1,0 l izzadság.' },
         { q: 'Mennyi fehérjét ajánlanak naponta sportolóknak?', options: ['0,2–0,4 g/kg', '1,2–2,0 g/kg', '10 g/kg', '5–7 g/kg'], answer: 1, explain: 'Sportolóknak kb. 1,2–2,0 g/kg/nap, több étkezésre elosztva.' },
         { q: 'Miért kockázatosak az étrend-kiegészítők versenysportolóknak?', options: ['Mert drágák a családnak', 'Mert túl finomak, és sokat esznek belőle', 'Mert nincs bennük semmi hatóanyag', 'Szennyezettek lehetnek tiltott szerrel, és a sportoló felel'], answer: 3, explain: 'A doppingszabályok szerint a sportoló felel a szervezetében talált tiltott anyagért.' },
         { q: 'Mi a RED-S?', options: ['Egy vérvizsgálat neve a sportorvosi rendelőben', 'Tartósan alacsony energia-hozzáférhetőség, ha túl keveset eszik', 'Egy izotóniás sportital márkaneve a boltban', 'Egy intervallumos, magaslati edzésmódszer neve'], answer: 1, explain: 'A tartós energiahiány rontja a növekedést, a csontokat, a hormonrendszert és a teljesítményt.' }

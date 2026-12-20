@@ -11,7 +11,7 @@ STUDIE.addQTr('en', "foldrajz", { title: "Geography", topics: {
     "qia1ahv": { q: "The longitudes of two cities differ by 30°. What is the difference between their local times?", o: ["2 hours", "30 hours", "3 hours", "1 hour"], e: "15° = 1 hour, so 30° / 15° = 2 hours." },
     "q1yfqbri": { q: "What do contour lines show on a map?", o: ["National borders", "Points at the same height above sea level", "Roads", "Points with the same temperature"], e: "Where the contour lines are close together, the slope is steep." },
     "q1kuc7o6": { q: "What colour does a relief map use for lowlands?", o: ["Brown", "Blue", "White", "Green"], e: "Green shows low plains, shades of yellow and brown show hills and mountains, and blue shows water." },
-    "qx6zxr3": { q: "What happens if you cross the International Date Line from west to east?", o: ["You go back one day in the calendar", "You go forward one day", "You set your watch back one hour", "Nothing"], e: "Travelling east, you have to put your clock forward in each time zone; going back one day at the date line balances this out." }
+    "q1pz7iu3": { q: "What happens if you cross the International Date Line from west to east?", o: ["You go back one day in the calendar", "You go forward one day", "You set your watch back one hour", "Nothing"], e: "Travelling east, you have to put your clock forward in each time zone; going back one day at the date line balances this out." }
   } },
   "fold-szerkezete": { title: "The structure of the Earth and plate tectonics", q: {
     "qcr3w7y": { q: "Roughly what is the radius of the Earth?", o: ["637 km", "6370 km", "63,700 km", "12,000,000 km"], e: "The Earth’s radius is about 6370 km, and its diameter is twice that, about 12,740 km." },

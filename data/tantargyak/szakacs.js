@@ -50,8 +50,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit jelent a CCP a HACCP-rendszerben?', options: ['Kritikus szabályozási pont', 'Központi konyhai pult', 'Cégvezetői ellenőrzési pont', 'Csomagolt cikkek polca'], answer: 0, explain: 'Olyan lépés, ahol a veszélyt meg lehet és meg kell szüntetni, pl. a hőkezelés.' },
-        { q: 'Hol tárold a nyers húst a hűtőben?', options: ['Az alsó polcon, lefedve', 'A legfelső polcon', 'A kész ételek mellett, hogy könnyen elérd', 'Az ajtóban'], answer: 0, explain: 'Így a leve nem csöpöghet a kész ételre.' },
-        { q: 'Mit kell tenned, ha reggel hasmenésed van?', options: ['Szólni a vezetőnek, és nem dolgozhatsz élelmiszerrel', 'Gyógyszert beveszel és dolgozol', 'Csak kesztyűben dolgozol', 'Nem szólsz, ha nem lázas'], answer: 0, explain: 'A hasmenés fertőző betegség jele lehet, ezért jelenteni kell.' }
+        { q: 'Hol tárolják a nyers húst a hűtőben?', options: ['Az alsó polcon, lefedve', 'A legfelső polcon', 'A kész ételek mellett, hogy könnyen elérhető legyen', 'Az ajtóban'], answer: 0, explain: 'Így a leve nem csöpöghet a kész ételre.' },
+        { q: 'Mi a teendő, ha egy konyhai dolgozónak reggel hasmenése van?', options: ['Szólni a vezetőnek, és nem dolgozhat élelmiszerrel', 'Gyógyszert bevenni és dolgozni', 'Csak kesztyűben dolgozni', 'Nem szólni, ha nem lázas'], answer: 0, explain: 'A hasmenés fertőző betegség jele lehet, ezért jelenteni kell.' }
       ]
     },
     {
@@ -201,8 +201,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Meggyulladt az olaj a serpenyőben. Mit NEM szabad tenni?', options: ['Vizet önteni rá', 'Lekapcsolni a hőforrást', 'Fedővel letakarni', 'Tűzoltó takarót teríteni rá'], answer: 0, explain: 'A víz gőzzé válik, és a lángoló olajat szétszórja: tűzgömb keletkezik.' },
-        { q: 'Mennyi ideig hűtsd folyó vízzel az égett bőrfelületet?', options: ['Kb. 20 percig', 'Kb. 10 másodpercig', 'Egyáltalán nem kell hűteni', 'Jégkockát kell rátenni 1 órára'], answer: 0, explain: 'A hűvös, nem jeges folyóvíz kb. 20 percig hűtsön.' },
-        { q: 'Leesik a kés a pultról. Mit teszel?', options: ['Hátralépek, és hagyom leesni', 'Utánakapok', 'A lábammal megpróbálom elkapni', 'Elugrok, és a kezemmel tompítom'], answer: 0, explain: 'A leeső kést soha nem szabad elkapni.' }
+        { q: 'Mennyi ideig kell folyó vízzel hűteni az égett bőrfelületet?', options: ['Kb. 20 percig', 'Kb. 10 másodpercig', 'Egyáltalán nem kell hűteni', 'Jégkockát kell rátenni 1 órára'], answer: 0, explain: 'A hűvös, nem jeges folyóvíz kb. 20 percig hűtsön.' },
+        { q: 'Leesik a kés a pultról. Mi a helyes reakció?', options: ['Hátralépni, és hagyni leesni', 'Utánakapni', 'Lábbal megpróbálni elkapni', 'Elugrani, és kézzel tompítani'], answer: 0, explain: 'A leeső kést soha nem szabad elkapni.' }
       ]
     },
     {

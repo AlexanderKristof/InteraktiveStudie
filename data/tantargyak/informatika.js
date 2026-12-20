@@ -53,7 +53,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik a RAM tartalmával, ha kikapcsolod a gépet?', options: ['Elvész, mert a RAM felejtő tár', 'Megmarad, mint az SSD-n', 'Átmásolódik a processzorba', 'Kinyomtatódik'], answer: 0, explain: 'A RAM gyors, de csak áram alatt tárol. A fájlokat ezért a háttértárra kell menteni.' },
+        { q: 'Mi történik a RAM tartalmával, ha kikapcsolják a gépet?', options: ['Elvész, mert a RAM felejtő tár', 'Megmarad, mint az SSD-n', 'Átmásolódik a processzorba', 'Kinyomtatódik'], answer: 0, explain: 'A RAM gyors, de csak áram alatt tárol. A fájlokat ezért a háttértárra kell menteni.' },
         { q: 'Mit mond ki a tárolt program elve?', options: ['A programot nyomtatva kell tárolni', 'A program és az adatok ugyanabban a memóriában vannak', 'A programot csak egyszer lehet futtatni', 'Minden programnak saját gépe van'], answer: 1, explain: 'Ezért lehet a gépet átkábelezés nélkül új feladatra „átprogramozni”: csak egy másik programot kell betölteni.' },
         { q: 'Melyik eszköz kimeneti (output) eszköz?', options: ['Billentyűzet', 'Mikrofon', 'Hangszóró', 'Webkamera'], answer: 2, explain: 'A hangszóró a gépből ad ki információt. A többi bemeneti eszköz.' },
         { q: 'Mi a három lépés, amit a processzor újra és újra ismétel?', options: ['Mentés, nyomtatás, törlés', 'Lehívás, értelmezés, végrehajtás', 'Bekapcsolás, futás, kikapcsolás', 'Letöltés, telepítés, frissítés'], answer: 1, explain: 'Fetch–decode–execute: kiolvassa az utasítást, megfejti, majd végrehajtja.' }
@@ -265,7 +265,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik a legerősebb jelszó?', options: ['Peti2009', 'qwerty123', 'lila-zsiráf-kávét-főz-hétfőn', 'Jelszo!'], answer: 2, explain: 'A hosszú, véletlen szavakból álló jelmondat a legnehezebben törhető. A többiben név, évszám vagy ismert minta van.' },
         { q: 'Mit jelent a 3-2-1 mentési szabály?', options: ['3 jelszó, 2 fiók, 1 e-mail', '3 példány, 2 különböző eszközön, 1 máshol tárolva', 'Háromnaponta, kétszer, egy órán át', '3 vírusirtó, 2 tűzfal, 1 router'], answer: 1, explain: 'Így egy eszköz meghibásodása, ellopása vagy egy zsarolóvírus sem viszi el minden adatodat.' },
-        { q: 'SMS-t kapsz: „Csomagod elakadt, fizesd ki a 299 Ft vámot ezen a linken!” Mit teszel?', options: ['Kifizetem, olcsó', 'Nem kattintok, a futárcég hivatalos oldalán vagy alkalmazásában nézek utána', 'Továbbküldöm a barátaimnak is', 'Megadom a kártyaadatot, de csak a felét'], answer: 1, explain: 'Klasszikus adathalász üzenet: sürget, kis összeget kér, és ismeretlen linkre irányít.' }
+        { q: 'Valaki SMS-t kap: „Csomagod elakadt, fizesd ki a 299 Ft vámot ezen a linken!” Mi a helyes teendő?', options: ['Kifizetni, olcsó', 'Nem kattintani, a futárcég hivatalos oldalán vagy alkalmazásában utánanézni', 'Továbbküldeni a barátoknak is', 'Megadni a kártyaadatot, de csak a felét'], answer: 1, explain: 'Klasszikus adathalász üzenet: sürget, kis összeget kér, és ismeretlen linkre irányít.' }
       ]
     }
   ]

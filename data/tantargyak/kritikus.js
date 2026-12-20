@@ -94,7 +94,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent a laterális olvasás?', options: ['Az oldal szövegét lassan, többször elolvasni', 'Új lapon más forrásokban utánanézni az oldalnak és a szerzőnek', 'Csak a címet és az első bekezdést elolvasni', 'A cikk alatti kommenteket elolvasni'], answer: 1, explain: 'A profi tényellenőrzők nem az oldal dizájnja alapján döntenek, hanem kívülről, más forrásokból ellenőriznek.' },
         { q: 'Mire jó a fordított képkeresés?', options: ['Megmutatja, hol és mikor jelent meg korábban ugyanaz a kép', 'Kijavítja a kép színeit', 'Megmondja, ki van a képen, név szerint', 'Minden képről eldönti, hogy MI készítette-e'], answer: 0, explain: 'Így kiderül, ha egy régi vagy más helyen készült képet új hírhez használnak.' },
-        { q: 'Egy hír nagyon feldühít, és azonnal továbbküldenéd. Mi a teendő a tényellenőrzés első lépése szerint?', options: ['Küldd tovább gyorsan, mielőtt törlik az oldalról', 'Írj egy dühös, határozott kommentet alá', 'Állj meg, és ne oszd meg, amíg nem nézted meg a forrását', 'Lájkold, de még ne oszd meg a barátaiddal'], answer: 2, explain: 'Az erős érzelem a legjobb jel arra, hogy álljunk meg, mielőtt cselekszünk.' }
+        { q: 'Egy hír nagyon feldühít valakit, és azonnal továbbküldené. Mi a teendő a tényellenőrzés első lépése szerint?', options: ['Gyorsan továbbküldeni, mielőtt törlik az oldalról', 'Dühös, határozott kommentet írni alá', 'Megállni, és nem megosztani, amíg a forrását meg nem nézte', 'Lájkolni, de még nem megosztani a barátokkal'], answer: 2, explain: 'Az erős érzelem a legjobb jel arra, hogy álljunk meg, mielőtt cselekszünk.' }
       ]
     },
     /* ------------------------------------------------------------------ 3 */
@@ -213,7 +213,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent a 2022. május 28. óta érvényes „30 napos szabály” az akcióknál?', options: ['Egy akció legfeljebb 30 napig tarthat', 'Az áthúzott ár az előző 30 nap legalacsonyabb ára legyen', 'Minden akciós termék 30 napon belül visszavihető', 'A boltnak 30 naponta kötelező akciót tartania'], answer: 1, explain: 'Így nem lehet a „korábbi” árat előbb felemelni, majd látványosan „leakciózni”.' },
         { q: 'Egy influenszer ingyen kap egy cipőt, és bemutatja a videójában. Kell-e reklámként jelölnie?', options: ['Nem, mert nem kapott pénzt', 'Csak ha több mint 10 000 követője van', 'Igen, mert az ingyen termék is ellenszolgáltatás', 'Csak angolul kell jelölnie'], answer: 2, explain: 'Bármilyen ellenszolgáltatás – pénz, termék, utazás – esetén jelölni kell, magyarul, a bejegyzés elején.' },
-        { q: '„Akár 70% kedvezmény mindenre!” Mire figyelj?', options: ['Az „akár” miatt a 70% csak a legnagyobb, talán csak pár terméknél', 'Minden egyes termék pontosan 70%-kal olcsóbb', 'A 70% a legkisebb kedvezmény, ennél több is lehet', 'A mondat semmit nem jelent, figyelmen kívül hagyható'], answer: 0, explain: 'Az „akár” a legjobb esetet mutatja, nem a jellemzőt.' }
+        { q: '„Akár 70% kedvezmény mindenre!” Mire kell figyelni?', options: ['Az „akár” miatt a 70% csak a legnagyobb, talán csak pár terméknél', 'Minden egyes termék pontosan 70%-kal olcsóbb', 'A 70% a legkisebb kedvezmény, ennél több is lehet', 'A mondat semmit nem jelent, figyelmen kívül hagyható'], answer: 0, explain: 'Az „akár” a legjobb esetet mutatja, nem a jellemzőt.' }
       ]
     },
     /* ------------------------------------------------------------------ 6 */
@@ -283,7 +283,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik figyelmeztető jele az összeesküvés-gondolkodásnak?', options: ['Ha valaki forrásokat keres', 'Ha minden ellenbizonyítékot a titkolózás újabb bizonyítékának tekint', 'Ha valaki megváltoztatja a véleményét új adatok alapján', 'Ha valaki hivatalos dokumentumokat olvas'], answer: 1, explain: 'A cáfolhatatlanság – hogy semmi nem győzhetné meg az ellenkezőjéről – tipikus jel.' },
         { q: 'Miben különbözik a Watergate-ügy egy összeesküvés-elmélettől?', options: ['Bizonyítékok alapján derült ki és bizonyosodott be', 'Semmiben, az is csak egy elmélet', 'Abban, hogy kevesebb ember vett részt benne', 'Abban, hogy régen történt'], answer: 0, explain: 'A valódi összeesküvéseket dokumentumok, tanúk, bíróságok bizonyítják.' },
-        { q: 'Mi a leghasznosabb hozzáállás, ha egy barátod egy összeesküvés-elméletről beszél?', options: ['Kinevetni, hogy belássa, milyen nevetséges', 'Megszakítani vele a kapcsolatot azonnal', 'Kíváncsian kérdezni, egy-egy állításról tisztelettel beszélni', 'Mindenben egyetérteni vele a béke kedvéért'], answer: 2, explain: 'A megalázás ellenállást szül; a tiszteletteljes, kérdező beszélgetés többet ér.' }
+        { q: 'Mi a leghasznosabb hozzáállás, ha egy barát egy összeesküvés-elméletről beszél?', options: ['Kinevetni, hogy belássa, milyen nevetséges', 'Megszakítani vele a kapcsolatot azonnal', 'Kíváncsian kérdezni, egy-egy állításról tisztelettel beszélni', 'Mindenben egyetérteni vele a béke kedvéért'], answer: 2, explain: 'A megalázás ellenállást szül; a tiszteletteljes, kérdező beszélgetés többet ér.' }
       ]
     },
     /* ------------------------------------------------------------------ 8 */
@@ -358,7 +358,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik egy alternatívát kereső kérdés?', options: ['„Mit értesz pontosan ez alatt?”', '„Mi más magyarázhatja ugyanezt?”', '„Ki írta, és mikor?”', '„Tetszett neked az egész?”'], answer: 1, explain: 'Az alternatív magyarázatok keresése megóv az elhamarkodott ok-okozati következtetéstől.' },
         { q: 'Miért csapdakérdés az, hogy „Abbahagytad már a puskázást?”', options: ['Mert túl hosszú és bonyolult', 'Mert nyitott, kifejtős kérdés', 'Mert idegen szót tartalmaz', 'Mert bármelyik válasz elismeri a puskázást'], answer: 3, explain: 'A kérdés olyan feltételezést rejt, amelyet a válaszadó nem fogadott el.' },
-        { q: 'Mi a legjobb, amit egy MI-csevegő hivatkozásával tehetsz?', options: ['Megnyitod, és ellenőrzöd, létezik-e, és tényleg azt írja-e', 'Elhiszed, mert a gép nem téved', 'Bemásolod a dolgozatodba ellenőrzés nélkül', 'Figyelmen kívül hagyod az összes MI-választ'], answer: 0, explain: 'A csevegők kitalálhatnak forrásokat, ezért mindig ellenőrizni kell.' }
+        { q: 'Mi a legjobb, amit egy MI-csevegő hivatkozásával tenni lehet?', options: ['Megnyitni, és ellenőrizni, létezik-e, és tényleg azt írja-e', 'Elhinni, mert a gép nem téved', 'Ellenőrzés nélkül bemásolni a dolgozatba', 'Figyelmen kívül hagyni az összes MI-választ'], answer: 0, explain: 'A csevegők kitalálhatnak forrásokat, ezért mindig ellenőrizni kell.' }
       ]
     },
     /* ------------------------------------------------------------------ 10 */

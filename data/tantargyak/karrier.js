@@ -84,7 +84,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Hány fő gondolatot érdemes egy rövid előadásba tenni?', options: ['Legfeljebb kb. 3-at', 'Legalább 10-et', 'Pontosan 1-et, példák nélkül', 'Ahányat csak lehet'], answer: 0, explain: 'A hallgatók néhány fő gondolatot tudnak megjegyezni; a többi elvész.' },
         { q: 'Miért ne olvasd fel a diákat?', options: ['Mert a szabályzat tiltja', 'Mert a közönség gyorsabban olvas, és nem rád figyel', 'Mert a diákon egyáltalán nem lehet szöveg', 'Mert így túl rövid lesz az előadás'], answer: 1, explain: 'A dia a közönségnek szóló segítség, nem a te súgód.' },
-        { q: 'Mit tegyél, ha a próbán túl hosszú lett az előadásod?', options: ['Beszélj gyorsabban', 'Hagyd ki a zárást', 'Húzz a tartalomból, és gyakorold újra stopperrel', 'Ne foglalkozz vele, majd siettetnek'], answer: 2, explain: 'A gyorsabb beszéd érthetetlen lesz; a tartalom rövidítése a jó megoldás.' }
+        { q: 'Mit érdemes tenni, ha a próbán túl hosszúnak bizonyult az előadás?', options: ['Gyorsabban beszélni', 'Kihagyni a zárást', 'Húzni a tartalomból, és stopperrel újra gyakorolni', 'Nem foglalkozni vele, majd siettetnek'], answer: 2, explain: 'A gyorsabb beszéd érthetetlen lesz; a tartalom rövidítése a jó megoldás.' }
       ]
     },
     /* ------------------------------------------------------------------ 3 */
@@ -157,8 +157,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik konfliktuskezelési stílus a legjobb egy fontos, tartós ügyben, ha van rá idő?', options: ['Elkerülés (a téma halogatása)', 'Együttműködés (mindkét fél érdekeinek feltárása)', 'Versengés (a saját érdek erőből)', 'Alkalmazkodás (engedés a másiknak)'], answer: 1, explain: 'Az együttműködés több időt kér, de tartós, mindkét félnek jó megoldást adhat.' },
-        { q: 'Mi a nehéz beszélgetés jó első lépése, ha nagyon dühös vagy?', options: ['Azonnal mindent elmondani', 'E-mailt írni az egész osztálynak', 'Lehűlni, és később, négyszemközt beszélni', 'Soha többé nem szólni a kollégához'], answer: 2, explain: 'Erős érzelem közben nehéz tisztán gondolkodni és hallgatni.' },
-        { q: 'Mikor NEM kell előbb az érintettel megbeszélni a problémát, mielőtt vezetőhöz vagy HR-hez fordulsz?', options: ['Ha zaklatásról, megalázásról vagy fenyegetésről van szó', 'Ha a kolléga hangosan telefonál az irodában', 'Ha más a véleménye a közös projektről', 'Ha reggel nem köszönt vissza neked'], answer: 0, explain: 'Zaklatás, fenyegetés esetén jogod van közvetlenül segítséget kérni.' }
+        { q: 'Mi a nehéz beszélgetés jó első lépése, ha valaki nagyon dühös?', options: ['Azonnal mindent elmondani', 'E-mailt írni az egész osztálynak', 'Lehűlni, és később, négyszemközt beszélni', 'Soha többé nem szólni a kollégához'], answer: 2, explain: 'Erős érzelem közben nehéz tisztán gondolkodni és hallgatni.' },
+        { q: 'Mikor NEM kell előbb az érintettel megbeszélni a problémát, mielőtt valaki vezetőhöz vagy HR-hez fordul?', options: ['Ha zaklatásról, megalázásról vagy fenyegetésről van szó', 'Ha a kolléga hangosan telefonál az irodában', 'Ha más a véleménye a közös projektről', 'Ha reggel nem köszönt vissza'], answer: 0, explain: 'Zaklatás, fenyegetés esetén jogod van közvetlenül segítséget kérni.' }
       ]
     },
     /* ------------------------------------------------------------------ 5 */
@@ -270,7 +270,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent az SBI-modellben a „B” (Behavior)?', options: ['A konkrét, megfigyelt viselkedést', 'A másik ember jellemét', 'A bónuszt', 'A vezető véleményét a személyről'], answer: 0, explain: 'Tényt mondunk („kétszer közbevágtál”), nem minősítést („bunkó voltál”).' },
         { q: 'Mi a szendvics-módszer egyik hátránya?', options: ['Túl rövid, ezért nem hat', 'Csak írásban használható, szóban nem', 'A munkahelyi szabályok tiltják', 'A hallgató „várja a de-t”, és a kritika elveszhet'], answer: 3, explain: 'Jobb külön, őszintén dicsérni, és a kritikát tényszerűen elmondani.' },
-        { q: 'Mi az első teendő, ha kritikát kapsz?', options: ['Azonnal visszavágni', 'Végighallgatni, és rákérdezni a részletekre', 'Megsértődni', 'Elmondani, hogy a másik is hibázott'], answer: 1, explain: 'A végighallgatás és a rákérdezés segít megérteni, mit vár a másik.' }
+        { q: 'Mi az első teendő, ha valaki kritikát kap?', options: ['Azonnal visszavágni', 'Végighallgatni, és rákérdezni a részletekre', 'Megsértődni', 'Elmondani, hogy a másik is hibázott'], answer: 1, explain: 'A végighallgatás és a rákérdezés segít megérteni, mit vár a másik.' }
       ]
     },
     /* ------------------------------------------------------------------ 8 */
@@ -338,7 +338,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit tegyél, ha az interjún a bérigényedet kérdezik?', options: ['Mondd, hogy „mindegy, bármennyi jó nekem”', 'Mondj piaci adatra épülő sávot, és tisztázd, hogy bruttóról van szó', 'Mondj egy nagyon magas számot, mindenféle indoklás nélkül', 'Ne válaszolj, és terelj gyorsan más témára'], answer: 1, explain: 'A megalapozott sáv felkészültséget mutat, és jó horgony a tárgyalásban.' },
+        { q: 'Mit érdemes tenni, ha az interjún a bérigényről kérdeznek?', options: ['Azt mondani, hogy „mindegy, bármennyi jó nekem”', 'Piaci adatra épülő sávot mondani, és tisztázni, hogy bruttóról van szó', 'Egy nagyon magas számot mondani, mindenféle indoklás nélkül', 'Nem válaszolni, és gyorsan más témára terelni'], answer: 1, explain: 'A megalapozott sáv felkészültséget mutat, és jó horgony a tárgyalásban.' },
         { q: 'Melyik a legerősebb érv egy fizetésemelés-kérésnél?', options: ['Hogy drága lett az albérlet, a rezsi és a bérlet', 'Hogy a kollégád ugyanazért többet keres nálad', 'A konkrét, számokkal alátámasztott eredményeid és új feladataid', 'Hogy régóta, évek óta nem kaptál semmilyen emelést'], answer: 2, explain: 'A munkáltatónak a hozzájárulásod értéke a meggyőző érv.' },
         { q: 'A főnök azt mondja, most nincs keret emelésre. Mi a legjobb lépés?', options: ['Megkérdezni, mikor lesz és mi kell hozzá, és később visszatérni rá', 'Azonnal, sértődötten felmondani, és elmenni a cégtől', 'Soha többé nem hozni szóba a témát a főnöknek', 'Panaszkodni a kollégáknak a főnökről és a cégről'], answer: 0, explain: 'A „most nem” nem „soha” – egy konkrét időpont és feltétel előre visz.' }
       ]

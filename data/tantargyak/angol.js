@@ -45,8 +45,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mondasz, ha este 7-kor megérkezel egy születésnapi buliba?', options: ['Good evening!', 'Good night!', 'Good afternoon!', 'Goodbye!'], answer: 0, explain: 'Érkezéskor este a Good evening! a helyes. A Good night! csak elköszönéskor használható.' },
-        { q: 'Hogyan mondod angolul: „Tizenhárom éves vagyok.”?', options: ['I have thirteen years.', 'I’m thirteen.', 'I’m thirty.', 'My age has thirteen.'], answer: 1, explain: 'Az életkort a be igével fejezzük ki: I’m thirteen (years old). A thirty harminc lenne.' },
+        { q: 'Mit mondanak angolul, ha valaki este 7-kor megérkezik egy születésnapi buliba?', options: ['Good evening!', 'Good night!', 'Good afternoon!', 'Goodbye!'], answer: 0, explain: 'Érkezéskor este a Good evening! a helyes. A Good night! csak elköszönéskor használható.' },
+        { q: 'Hogyan mondják angolul: „Tizenhárom éves vagyok.”?', options: ['I have thirteen years.', 'I’m thirteen.', 'I’m thirty.', 'My age has thirteen.'], answer: 1, explain: 'Az életkort a be igével fejezzük ki: I’m thirteen (years old). A thirty harminc lenne.' },
         { q: 'Mennyi az idő, ha azt mondják: „It’s half past four”?', options: ['3:30', '4:50', '4:30', '4:15'], answer: 2, explain: 'Half past four = fél órával múlt négy, vagyis 4:30 (magyarul fél öt).' },
         { q: 'Melyik elöljáró kell a napok elé? „___ Friday”', options: ['in', 'at', 'to', 'on'], answer: 3, explain: 'A napok elé on kell: on Friday, on Monday.' }
       ]
@@ -89,7 +89,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Egészítsd ki: „My brother ___ fourteen years old.”', options: ['am', 'are', 'is', 'be'], answer: 2, explain: 'A my brother egyes szám 3. személy (= he), ezért is kell.' },
         { q: 'Melyik mondat helyes?', options: ['Anna very nice.', 'Anna is very nice.', 'Anna are very nice.', 'Is Anna very nice.'], answer: 1, explain: 'Az angolban a be ige nem hagyható el, és harmadik személyben az is a helyes alak. Az „Is Anna very nice.” kérdő szórendű, de pont van a végén, tehát állításként hibás.' },
-        { q: 'Hogyan kérdezed: „Fáradt vagy?”', options: ['You are tired?', 'Are tired you?', 'Is you tired?', 'Are you tired?'], answer: 3, explain: 'Kérdésben az are az alany elé kerül: Are you tired?' },
+        { q: 'Hogyan kérdezik angolul: „Fáradt vagy?”', options: ['You are tired?', 'Are tired you?', 'Is you tired?', 'Are you tired?'], answer: 3, explain: 'Kérdésben az are az alany elé kerül: Are you tired?' },
         { q: 'Melyik a helyes? „The dog wags ___ tail.”', options: ['its', 'it’s', 'his’s', 'it'], answer: 0, explain: 'Az its birtokos névmás (annak a …-ja). Az it’s jelentése: it is.' }
       ]
     },
@@ -189,7 +189,7 @@ STUDIE.addSubject({
         { q: 'Mi a „buy” múlt ideje?', options: ['buyed', 'bought', 'brought', 'buied'], answer: 1, explain: 'A buy rendhagyó: buy – bought. A brought a bring (hoz) múlt ideje.' },
         { q: 'Egészítsd ki: „We ___ at the zoo last Sunday.”', options: ['was', 'are', 'were', 'did'], answer: 2, explain: 'Last Sunday = múlt. A we mellé a be múlt ideje were.' },
         { q: 'Melyik mondat helyes?', options: ['Did you went to the party?', 'Did you go to the party?', 'Do you went to the party?', 'Went you to the party?'], answer: 1, explain: 'Kérdésben did + alapalak: Did you go…?' },
-        { q: 'Hogyan mondod: „Három éve költöztünk ide.”?', options: ['We moved here three years ago.', 'We moved here ago three years.', 'We move here three years ago.', 'We moved here before three years.'], answer: 0, explain: 'Az ago az időtartam után áll, és Past Simple kell: moved.' }
+        { q: 'Hogyan mondják angolul: „Három éve költöztünk ide.”?', options: ['We moved here three years ago.', 'We moved here ago three years.', 'We move here three years ago.', 'We moved here before three years.'], answer: 0, explain: 'Az ago az időtartam után áll, és Past Simple kell: moved.' }
       ]
     },
     /* ------------------------------------------------------------------ */
@@ -337,7 +337,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent: „my younger sister”?', options: ['a nővérem', 'a húgom', 'az unokatestvérem', 'a nagynéném'], answer: 1, explain: 'Younger sister = fiatalabb lánytestvér, vagyis húg. A nővér older sister.' },
         { q: 'Melyik a helyes? „I have to ___ my homework.”', options: ['make', 'do', 'write up', 'take'], answer: 1, explain: 'A házi feladatot angolul do-val csináljuk: do my homework.' },
-        { q: 'Hogyan mondod: „Busszal megyek iskolába.”?', options: ['I go to school with the bus.', 'I go to school by bus.', 'I go to the school by a bus.', 'I go to school on bus.'], answer: 1, explain: 'Járműnél by + jármű névelő nélkül: by bus. A go to school is névelő nélküli állandó kifejezés.' },
+        { q: 'Hogyan mondják angolul: „Busszal megyek iskolába.”?', options: ['I go to school with the bus.', 'I go to school by bus.', 'I go to the school by a bus.', 'I go to school on bus.'], answer: 1, explain: 'Járműnél by + jármű névelő nélkül: by bus. A go to school is névelő nélküli állandó kifejezés.' },
         { q: 'Mit jelent az „electrician”?', options: ['villanyszerelő', 'elektronika', 'villanyáram', 'mérnök'], answer: 0, explain: 'Az electrician szakmát jelöl: villanyszerelő. A mérnök engineer.' }
       ]
     }

@@ -213,10 +213,43 @@
    * kirajzolás (body / mount), kódolás (k = a választott kártya indexe) és értékelés. */
   function makePart(used, cfg) { return S.rajzkereso.make(used, cfg); }
 
-  /* cfg: { pool: [{q, g, t}] (a szoba bankkérdései), n, types: ['mc', …], mcq: function (it) → mc-kérdés, seconds } */
+  /* ⚖️ igaz/hamis kör a kérdésbank egy feleletválasztós kérdéséből: a kérdés a kontextus, az állítás pedig
+   * „Igaz-e, hogy erre a kérdésre ez a helyes válasz: …?”. Csak önmagában is érthető opció lehet állítás
+   * (nem „Mindkettő”, „Egyik sem”, „A és B”, „Csak …” stb.). want: true = igaz állítás kell. null: nem használható. */
+  var NOT_SELF = /^(mindkett|mindhár|mindegyik|mind a |egyik sem|egyik se\b|egyik sincs|egyiknek sem|egyik se |csak |az előző|a fenti|fentiek|egyik válasz|mindkét|all of|none of|both|neither|only )/i;
+  function selfOk(o) { o = String(o == null ? '' : o).trim(); return !!o && !NOT_SELF.test(o) && !/^[A-F][).]?\s*(és|vagy|and|or|,|\+)\s*[A-F]\b/.test(o) && o.length <= 160; }
+  function derivedTf(it, want) {
+    var q = it.q, right = q.options[q.answer];
+    var wrong = q.options.map(function (o, k) { return k; }).filter(function (k) { return k !== q.answer && selfOk(q.options[k]); });
+    var truth = want && selfOk(right) ? true : !want && wrong.length ? false : selfOk(right) ? true : wrong.length ? false : null;
+    if (truth == null) return null;
+    var shown = truth ? right : q.options[wrong[rnd(wrong.length)]];
+    return { y: 'tf', dv: 1, q: q.q, st: S.t('Igaz-e, hogy erre a kérdésre ez a helyes válasz: „{o}”?', { o: String(shown) }), o: [S.t('Igaz'), S.t('Hamis')], a: truth ? 0 : 1,
+      real: String(right), x: String(q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title };
+  }
+  /* önálló állításból (S.igazHamis, js/szintek.js tfPool) */
+  function stmtTf(z) {
+    var th = (S.csaladi || []).filter(function (c) { return c.id === z.t; })[0];
+    return { y: 'tf', q: S.t('Igaz vagy hamis?'), st: String(z.s), o: [S.t('Igaz'), S.t('Hamis')], a: z.a ? 0 : 1, real: '', x: String(z.x || '').slice(0, 600),
+      s: '⚖️ ' + (th ? (th.icon ? th.icon + ' ' : '') + th.title : S.t('Igaz vagy hamis')) };
+  }
+  /* kiegyensúlyozott igaz/hamis sorozat: annyi igaz, mint hamis (±1), és legfeljebb 2 egyforma egymás után */
+  function truthSeq(n) {
+    var out = [], c = [0, 0];
+    for (var i = 0; i < n; i++) {
+      var ban = i >= 2 && out[i - 1] === out[i - 2] ? out[i - 1] : null, k;
+      if (ban != null) k = !ban; else k = c[1] === c[0] ? Math.random() < 0.5 : c[1] < c[0];
+      out.push(k); c[k ? 1 : 0]++;
+    }
+    return out;
+  }
+
+  /* cfg: { pool: [{q, g, t}] (a szoba bankkérdései), tfs: önálló igaz/hamis állítások, n, types: ['mc', …],
+   *        mcq: function (it) → mc-kérdés, seconds, fresh(list, n, txt): a legkevésbé látott elemek (js/szobak.js), txt(x): a kör kivonat-szövege } */
   function make(cfg) {
-    var bank = shuf(cfg.pool || []), types = (cfg.types || ORDER).filter(function (t) { return TYPES[t]; });
-    if (bank.length < 2) types = types.filter(function (t) { return t !== 'mc' && t !== 'tf'; });
+    var fr = cfg.fresh || function (list, n) { return shuf(list).slice(0, n); }, txt = cfg.txt || function (x) { return x.q; };
+    var types = (cfg.types || ORDER).filter(function (t) { return TYPES[t]; }), tfs = cfg.tfs || [], pool = cfg.pool || [];
+    if (pool.length < 2) types = types.filter(function (t) { return t !== 'mc' && (t !== 'tf' || tfs.length >= 2); });
     if (!S.mapGuess || !S.terkepGeo) types = types.filter(function (t) { return t !== 'map'; });
     if (!S.models || !Object.keys(S.models).length || typeof document === 'undefined' || !document.elementsFromPoint) types = types.filter(function (t) { return t !== 'part'; });
     if (!types.length) types = ['num', 'ord', 'pair'];
@@ -230,29 +263,40 @@
       if (!rep) break;
     }
     seq = best.seq;
-    var maps = shuf((S.mapGuess && S.mapGuess.questions) || []), nums = shuf(NUM), bi = 0, usedM = {};
+    var nMc = seq.filter(function (t) { return t === 'mc'; }).length, nTf = seq.filter(function (t) { return t === 'tf'; }).length;
+    /* 👀 a kérdések a még nem látottakból (ld. js/szobak.js fresh) – a bankból tartalékkal (a nem alakítható igaz/hamis miatt) */
+    var bank = fr(pool, nMc + nTf * 3 + 10, function (it) { return it.q.q; }), bi = 0;
+    var tT = fr(tfs.filter(function (z) { return z.a; }), nTf, function (z) { return z.s; }), tF = fr(tfs.filter(function (z) { return !z.a; }), nTf, function (z) { return z.s; });
+    var truths = truthSeq(nTf), ti = 0;
+    var maps = fr((S.mapGuess && S.mapGuess.questions) || [], n, function (m) { return m.q; }), nums = fr(NUM, NUM.length, function (u) { return u.q; }), usedM = {}, usedX = {};
+    /* a sorba rendezős / párosítós körből több jelöltet készítünk, és a legkevésbé látottat választjuk */
+    function gen(f) {
+      var c = [];
+      for (var k = 0; k < 6; k++) { var y = f(); if (y && !usedX[txt(y)]) c.push(y); }
+      var pick = c.length ? fr(c, 1, txt)[0] : f();
+      if (pick) usedX[txt(pick)] = 1;
+      return pick;
+    }
     var out = seq.map(function (t) {
       var x = null;
-      if ((t === 'mc' || t === 'tf') && bi < bank.length) {
-        var it = bank[bi++];
-        if (t === 'mc') { x = cfg.mcq(it); x.y = 'mc'; }
-        else {
-          var q = it.q, truth = Math.random() < 0.5, wrong = q.options.map(function (o, k) { return k; }).filter(function (k) { return k !== q.answer; });
-          var shown = truth ? q.answer : wrong[rnd(wrong.length)];
-          x = { y: 'tf', q: q.q, st: String(q.options[shown]), o: [S.t('Igaz'), S.t('Hamis')], a: truth ? 0 : 1, real: String(q.options[q.answer]),
-            x: String(q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title };
-        }
+      if (t === 'mc' && bi < bank.length) { x = cfg.mcq(bank[bi++]); x.y = 'mc'; }
+      else if (t === 'tf') {
+        var want = truths[ti++], z = (want ? tT : tF).shift() || (want ? tF : tT).shift();
+        if (z) x = stmtTf(z);
+        var alt = null; /* a kívánt igazságértékű állítást keressük (kiegyensúlyozás); ha nincs, a másik is jó */
+        while (!x && bi < bank.length) { var c = derivedTf(bank[bi++], want); if (c && c.a === (want ? 0 : 1)) x = c; else if (c && !alt) alt = c; }
+        if (!x) x = alt;
       } else if (t === 'map' && maps.length) {
-        var m = maps.pop(), mp = S.mapGuess.maps[m.m] || {};
+        var m = maps.shift(), mp = S.mapGuess.maps[m.m] || {};
         x = { y: 'map', q: m.q, m: m.m, p: m.p, km: mp.maxKm || 1000, i: m.i, s: '🗺️ ' + (mp.t || S.t('Térkép')) };
       } else if (t === 'num' && nums.length) {
-        var u = nums.pop();
+        var u = nums.shift();
         x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
         if (u.ev) { x.ev = 1; x.w = u.a >= 1700 ? 60 : 150; x.u = ''; }
-      } else if (t === 'ord') { x = makeOrd(); if (x) x.s = S.t('↕️ Sorba rendezés'); }
-      else if (t === 'pair') { x = makePair(); x.s = S.t('🔗 Párosítás'); }
+      } else if (t === 'ord') { x = gen(makeOrd); if (x) x.s = S.t('↕️ Sorba rendezés'); }
+      else if (t === 'pair') { x = gen(makePair); x.s = S.t('🔗 Párosítás'); }
       else if (t === 'part') { x = makePart(usedM, cfg); if (!x) { usedM = {}; x = makePart(usedM, cfg); } }
-      if (!x) { var u2 = nums.pop() || NUM[rnd(NUM.length)]; x = { y: 'num', q: u2.q, a: u2.a, u: u2.ev ? '' : (u2.u || ''), i: u2.i || '', s: S.t('🔢 Számtipp') }; if (u2.ev) { x.ev = 1; x.w = u2.a >= 1700 ? 60 : 150; } }
+      if (!x) { var u2 = nums.shift() || NUM[rnd(NUM.length)]; x = { y: 'num', q: u2.q, a: u2.a, u: u2.ev ? '' : (u2.u || ''), i: u2.i || '', s: S.t('🔢 Számtipp') }; if (u2.ev) { x.ev = 1; x.w = u2.a >= 1700 ? 60 : 150; } }
       x.sec = secs(x, cfg.seconds);
       return x;
     });
@@ -309,7 +353,9 @@
     var ok = +k === x.a; return { c: ok ? 1 : 0, ok: ok };
   }
 
-  S.duhongo = { TYPES: TYPES, ORDER: ORDER, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
+  /* a témától független (általános műveltségi) körfajták – a szobában külön jelöljük, és konkrét témánál alapból nincsenek bekapcsolva */
+  var GENERAL = { map: 1, num: 1, ord: 1, pair: 1, part: 1 };
+  S.duhongo = { TYPES: TYPES, ORDER: ORDER, GENERAL: GENERAL, selfOk: selfOk, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
   /* a „part” fajta kirajzolása / kezelése: S.duhongo.part = S.rajzkereso (body, mount, ready, ans, fb, HINT) */
   Object.defineProperty(S.duhongo, 'part', { enumerable: true, get: function () { return S.rajzkereso; } });
 })();

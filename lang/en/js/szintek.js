@@ -2,7 +2,10 @@
 STUDIE.addLang('en', {
 "🎲 Vegyes – az egész tananyagból": "🎲 Mixed – from all the material",
 "🔎 Keresd a tantárgyat vagy a témát (pl. tört, Ohm, IFRS)…": "🔎 Find a subject or topic (e.g. fraction, Ohm, cell)…",
+"Nehézség": "Difficulty",
 "kérdés": "questions",
+"Könnyű": "Easy",
+"Nehéz": "Hard",
 "Általános iskola (1–8. osztály)": "Primary school (years 1–8)",
 "Középiskola (9–12. osztály)": "Secondary school (years 9–12)",
 "Felnőtt élet és sport": "Adult life and sport",

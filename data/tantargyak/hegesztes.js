@@ -86,7 +86,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi forog esztergáláskor?', options: ['A kés', 'A munkadarab', 'Mindkettő', 'Egyik sem'], answer: 1, explain: 'Esztergáláskor a munkadarab forog, a kés áll és előtoló mozgást végez. Marásnál fordítva: a szerszám forog.' },
-        { q: 'Mekkora magfuratot fúrsz M8-as menethez?', options: ['8 mm', '6,8 mm', '7,5 mm', '5 mm'], answer: 1, explain: 'Magfurat ≈ 8 − 1,25 = 6,75 mm, a gyakorlatban 6,8 mm-es fúró.' },
+        { q: 'Mekkora magfuratot fúrnak M8-as menethez?', options: ['8 mm', '6,8 mm', '7,5 mm', '5 mm'], answer: 1, explain: 'Magfurat ≈ 8 − 1,25 = 6,75 mm, a gyakorlatban 6,8 mm-es fúró.' },
         { q: 'Ugyanabban az anyagban a nagyobb átmérőjű fúróhoz…', options: ['…nagyobb fordulatszám kell', '…kisebb fordulatszám kell', '…ugyanakkora fordulatszám kell', '…nem kell hűtés'], answer: 1, explain: 'n = 1000 · vc / (d · π): nagyobb d esetén kisebb n adja ugyanazt a forgácsolási sebességet.' }
       ]
     },
@@ -259,7 +259,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi a „hegesztőszem” oka?', options: ['Az ív UV-sugárzása', 'A füst', 'A szikra', 'A zaj'], answer: 0, explain: 'Az ív UV-sugárzása okozza a szaruhártya-gyulladást, órákkal a sugárzás után.' },
-        { q: 'Mivel keresd a gázszivárgást?', options: ['Öngyújtóval', 'Szappanos vízzel', 'Szaglással', 'Gyufával'], answer: 1, explain: 'A szappanos víz buborékot képez a szivárgásnál. Lánggal keresni életveszélyes.' },
+        { q: 'Mivel keresik a gázszivárgást?', options: ['Öngyújtóval', 'Szappanos vízzel', 'Szaglással', 'Gyufával'], answer: 1, explain: 'A szappanos víz buborékot képez a szivárgásnál. Lánggal keresni életveszélyes.' },
         { q: 'Miért nem szabad olajos kézzel az oxigénpalack szelepéhez nyúlni?', options: ['Mert csúszik', 'Mert a nagy nyomású oxigén és az olaj öngyulladást, robbanást okozhat', 'Mert az oxigén mérgező', 'Mert a szelep berozsdásodik'], answer: 1, explain: 'Tiszta oxigénben az olaj és a zsír hevesen, akár robbanásszerűen ég.' }
       ]
     }

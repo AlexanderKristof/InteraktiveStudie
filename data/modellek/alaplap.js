@@ -280,7 +280,7 @@
       { q: 'Mit csinál a VRM?', options: ['A 12 V-ot a processzornak kellő kb. 1 V-ra alakítja', 'Tárolja a programokat, amíg a gép ki van kapcsolva', 'Hűti a videokártyát egy külön ventilátorral', 'Hálózati kapcsolatot ad a gép és a router között'], answer: 0, explain: 'A VRM kapcsolóüzemű átalakító: nagy áramot ad alacsony feszültségen.' },
       { q: 'Mire való a CMOS-elem?', options: ['Kikapcsolt állapotban is járatja az órát', 'Ebből kap áramot a processzor induláskor', 'Ez indítja a tápegységet', 'Ez tölti a telefonodat USB-n keresztül'], answer: 0, explain: 'A kis gombelem a valós idejű órát (és egyes beállításokat) tartja életben.' },
       { q: 'Hány rétegből áll általában egy alaplap?', options: ['6–12 rétegből', 'Mindig 1 rétegből', 'Kb. 100 rétegből', '2 rétegből, a két oldalából'], answer: 0, explain: 'A belső rétegekben futnak a vezetékek és a táp-/földsíkok, ezeket préselik egybe.' },
-      { q: 'Melyik program fut le először, amikor bekapcsolod a gépet?', options: ['A UEFI (BIOS) a flash chipről', 'A böngésző', 'Az operációs rendszer a RAM-ból', 'A videokártya illesztőprogramja'], answer: 0, explain: 'A UEFI ellenőrzi a hardvert, és ő tölti be az operációs rendszert.' }
+      { q: 'Melyik program fut le először, amikor bekapcsolják a gépet?', options: ['A UEFI (BIOS) a flash chipről', 'A böngésző', 'Az operációs rendszer a RAM-ból', 'A videokártya illesztőprogramja'], answer: 0, explain: 'A UEFI ellenőrzi a hardvert, és ő tölti be az operációs rendszert.' }
     ]
   });
 })();

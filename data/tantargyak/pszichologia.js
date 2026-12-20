@@ -205,7 +205,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit mutattak a kísérletek az érzelmek szavakkal való megnevezéséről?', options: ['Felerősíti az érzelmet', 'Csökkentheti az érzelmi feszültséget', 'Semmi hatása nincs', 'Csak felnőtteknél működik'], answer: 1, explain: 'Az érzelem megnevezése (affektuscímkézés) sokszor csökkenti a feszültséget.' },
-        { q: 'Mi történik gyakran, ha egy gondolatot erőszakkal el akarsz nyomni?', options: ['Végleg eltűnik', 'Átalakul örömmé', 'Elfelejted az egész napot', 'Gyakran visszatér, sőt felerősödik'], answer: 3, explain: 'A „fehér medve” kísérletek szerint az elfojtott gondolat gyakran visszatér.' },
+        { q: 'Mi történik gyakran, ha valaki egy gondolatot erőszakkal el akar nyomni?', options: ['Végleg eltűnik', 'Átalakul örömmé', 'Elfelejti az egész napot', 'Gyakran visszatér, sőt felerősödik'], answer: 3, explain: 'A „fehér medve” kísérletek szerint az elfojtott gondolat gyakran visszatér.' },
         { q: 'Mit mutatnak a kutatások a düh „kiadásáról” (pl. párna ütése)?', options: ['Inkább fenntartja a dühöt', 'A legjobb módszer', 'Csak sportolóknál működik', 'Megszünteti a haragot örökre'], answer: 0, explain: 'A düh gyakorlása fenntartja a dühöt; a megnyugtató tevékenységek csökkentik.' }
       ]
     },
@@ -392,7 +392,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik számon érik el a fiatalok ingyenesen, éjjel-nappal a Kék Vonalat?', options: ['112', '116-111', '107', '104'], answer: 1, explain: 'A Kék Vonal 116-111 ingyenes, névtelen, és éjjel-nappal hívható.' },
         { q: 'Mi a különbség a pszichológus és a pszichiáter között?', options: ['Nincs különbség, a kettő ugyanazt jelenti', 'A pszichiáter orvos, gyógyszert is felírhat; a pszichológus nem', 'A pszichológus orvos, a pszichiáter viszont nem', 'Csak a pszichológus beszélget, a pszichiáter nem'], answer: 1, explain: 'A pszichiáter orvosi végzettségű; gyógyszert csak orvos írhat fel.' },
-        { q: 'A barátod elmondja, hogy bántani akarja magát, és megkér, hogy ne mondd el senkinek. Mit tegyél?', options: ['Tartsd titokban, mert megígérted neki, és ő kérte', 'Ne foglalkozz vele, biztosan csak figyelmet akar kapni', 'Írd ki a közösségi médiába, hogy mások is segítsenek', 'Mondd meg, hogy szólsz egy felnőttnek, és segíts segítséget kérni'], answer: 3, explain: 'Veszély esetén a biztonság fontosabb a titoktartásnál; vonj be felnőttet vagy hívd a 116-111-et.' }
+        { q: 'Egy barát elmondja, hogy bántani akarja magát, és megkér, hogy ezt senkinek ne mondják el. Mi a helyes reakció?', options: ['Titokban tartani, mert ez volt az ígéret, és ő kérte', 'Nem foglalkozni vele, biztosan csak figyelmet akar kapni', 'Kiírni a közösségi médiába, hogy mások is segítsenek', 'Megmondani neki, hogy szólni kell egy felnőttnek, és segíteni neki segítséget kérni'], answer: 3, explain: 'Veszély esetén a biztonság fontosabb a titoktartásnál; vonj be felnőttet vagy hívd a 116-111-et.' }
       ]
     }
   ]

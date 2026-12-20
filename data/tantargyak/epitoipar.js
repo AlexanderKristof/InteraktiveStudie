@@ -79,7 +79,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kb. milyen mély a fagyhatár Magyarországon?', options: ['80 cm', '20 cm', '2 m', '5 m'], answer: 0, explain: 'Az alapot a kb. 80 cm-es fagyhatár alá kell vinni.' },
         { q: 'Mikor használnak lemezalapot?', options: ['Gyenge vagy egyenlőtlen talajon, pincés háznál', 'Csak kerítéshez', 'Ha nagyon jó a talaj', 'Fából készült házaknál soha'], answer: 0, explain: 'A lemezalap nagy felületen osztja el a terhet.' },
-        { q: 'Egy derékszög kitűzésekor 3 m-t és 4 m-t mérsz ki. Mekkora legyen az átló?', options: ['5 m', '7 m', '6 m', '4,5 m'], answer: 0, explain: '3² + 4² = 25, √25 = 5 m.' }
+        { q: 'Egy derékszög kitűzésekor 3 m-t és 4 m-t mérnek ki. Mekkora legyen az átló?', options: ['5 m', '7 m', '6 m', '4,5 m'], answer: 0, explain: '3² + 4² = 25, √25 = 5 m.' }
       ]
     },
     {
@@ -111,7 +111,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik, ha több vizet keversz a betonba?', options: ['Gyengébb és jobban repedezik', 'Erősebb lesz', 'Gyorsabban eléri a végső szilárdságát', 'Nem változik semmi'], answer: 0, explain: 'A többletvíz pórusokat hagy, és nő a zsugorodás.' },
+        { q: 'Mi történik, ha több vizet kevernek a betonba?', options: ['Gyengébb és jobban repedezik', 'Erősebb lesz', 'Gyorsabban eléri a végső szilárdságát', 'Nem változik semmi'], answer: 0, explain: 'A többletvíz pórusokat hagy, és nő a zsugorodás.' },
         { q: 'Hány m³ beton kell egy 6 m × 5 m-es, 10 cm vastag aljzatba (veszteség nélkül)?', options: ['3 m³', '30 m³', '0,3 m³', '300 m³'], answer: 0, explain: '6 · 5 · 0,1 = 3 m³.' },
         { q: 'Miért kell a friss betont nedvesen tartani?', options: ['Mert a kötéshez víz kell, és a gyors kiszáradás repedést okoz', 'Hogy könnyebb legyen kizsaluzni', 'Hogy szebb színe legyen', 'Nem kell, a beton száradással szilárdul'], answer: 0, explain: 'A cement a vízzel kémiai reakcióban szilárdul.' }
       ]

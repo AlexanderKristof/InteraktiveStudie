@@ -114,7 +114,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit teszel, ha átvételkor sérült raklapot találsz?', options: ['Szó nélkül átveszed', 'A fuvarozó jelenlétében jegyzőkönyvet veszel fel, és a szállítólevélre is rávezeted', 'Később szólsz a főnöknek', 'Elrejted'], answer: 1, explain: 'A szállítási kárt az átvételkor kell rögzíteni, utólag nehéz bizonyítani.' },
+        { q: 'Mi a teendő, ha átvételkor sérült raklap kerül elő?', options: ['Szó nélkül átvenni', 'A fuvarozó jelenlétében jegyzőkönyvet felvenni, és a szállítólevélre is rávezetni', 'Később szólni a főnöknek', 'Elrejteni'], answer: 1, explain: 'A szállítási kárt az átvételkor kell rögzíteni, utólag nehéz bizonyítani.' },
         { q: 'Melyik tárolási mód biztosít természetes FIFO-t?', options: ['Behajtós állvány', 'Átfolyós (gravitációs) állvány', 'Blokktárolás', 'Halomtárolás'], answer: 1, explain: 'Az átfolyós állványban az áru az egyik oldalon kerül be, a másikon jön ki.' },
         { q: 'Mekkora az EUR-raklap?', options: ['1000 × 1000 mm', '1200 × 800 mm', '1200 × 1000 mm', '800 × 600 mm'], answer: 1, explain: 'Az EUR (EPAL) raklap mérete 1200 × 800 mm.' }
       ]
@@ -155,7 +155,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi történik a targonca teherbírásával, ha a teher súlypontja messzebb van a villa tövétől, mint az adattáblán?', options: ['Nő', 'Csökken', 'Nem változik', 'Megduplázódik'], answer: 1, explain: 'Hosszabb erőkar → nagyobb billentőnyomaték, ezért kevesebb teher emelhető.' },
-        { q: 'Mit teszel, ha a targonca oldalra borul?', options: ['Kiugrasz', 'Bent maradsz bekapcsolt övvel, kapaszkodsz, és a borulással ellentétes irányba dőlsz', 'Elengeded a kormányt', 'Felállsz'], answer: 1, explain: 'A kiugró vezetőt gyakran a gép vagy a vezetővédő tető zúzza össze.' },
+        { q: 'Mit kell tennie a vezetőnek, ha a targonca oldalra borul?', options: ['Kiugrani', 'Bent maradni bekapcsolt övvel, kapaszkodni, és a borulással ellentétes irányba dőlni', 'Elengedni a kormányt', 'Felállni'], answer: 1, explain: 'A kiugró vezetőt gyakran a gép vagy a vezetővédő tető zúzza össze.' },
         { q: 'Miért kell az akkumulátoros targoncát jól szellőző helyen tölteni?', options: ['Mert meleg lesz', 'Mert töltés közben robbanásveszélyes hidrogéngáz keletkezhet', 'Mert zajos', 'Mert így gyorsabb'], answer: 1, explain: 'A savas ólomakkumulátor töltésekor hidrogén és oxigén fejlődhet.' }
       ]
     },
@@ -307,8 +307,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit teszel, ha meghajlott állványoszlopot látsz?', options: ['Semmit, még bírja', 'Azonnal jelzed, és a sérült részt ki kell üríteni, le kell zárni', 'Visszahajlítod kalapáccsal', 'Ráteszel még egy raklapot'], answer: 1, explain: 'A sérült állvány váratlanul összeomolhat.' },
-        { q: 'Hogyan emelj fel egy nehéz dobozt?', options: ['Egyenes lábbal, előrehajolva', 'Térdből, egyenes háttal, a testedhez közel', 'Hirtelen rántással', 'Egy kézzel, oldalra fordulva'], answer: 1, explain: 'A lábizmok erősebbek, és így a gerincet kevésbé terheled.' },
+        { q: 'Mi a teendő, ha meghajlott állványoszlopot vesznek észre?', options: ['Semmit, még bírja', 'Azonnal jelezni, és a sérült részt ki kell üríteni, le kell zárni', 'Kalapáccsal visszahajlítani', 'Még egy raklapot rátenni'], answer: 1, explain: 'A sérült állvány váratlanul összeomolhat.' },
+        { q: 'Hogyan helyes felemelni egy nehéz dobozt?', options: ['Egyenes lábbal, előrehajolva', 'Térdből, egyenes háttal, a testhez közel', 'Hirtelen rántással', 'Egy kézzel, oldalra fordulva'], answer: 1, explain: 'A lábizmok erősebbek, és így a gerincet kevésbé terheled.' },
         { q: 'Hova nem szabad soha árut tenni?', options: ['A kijelölt tárhelyre', 'A menekülési útra, vészkijárat és tűzoltó készülék elé', 'Raklapra', 'Állványra a terhelhetőség határán belül'], answer: 1, explain: 'Vészhelyzetben a szabad menekülési út életeket ment.' }
       ]
     }

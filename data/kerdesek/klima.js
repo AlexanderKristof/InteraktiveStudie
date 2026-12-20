@@ -106,7 +106,7 @@ STUDIE.addQuestions('klima', {
       explain: 'Kívül az árnyékoló a hőt még az üveg előtt megfogja; belül a hő már a szobába jutott.' },
     { q: 'Melyik öntözési mód a legtakarékosabb?', options: ['Árasztás', 'Esőztetés délben', 'Csepegtető öntözés', 'Locsolókocsi'], answer: 2,
       explain: 'A csepegtető öntözés közvetlenül a gyökérzónához viszi a vizet, kevés a párolgás.' },
-    { q: 'Mit érdemes tenned hőségriasztás idején?', options: ['Déli napon sportolni a szabadban, sokat', 'Rendszeresen inni, kerülni a déli napot, figyelni az idősekre', 'Kevesebbet inni, hogy ne izzadj annyit', 'Az autóban hagyni a háziállatot árnyékban parkolva'], answer: 1,
+    { q: 'Mit érdemes tenni hőségriasztás idején?', options: ['Déli napon sportolni a szabadban, sokat', 'Rendszeresen inni, kerülni a déli napot, figyelni az idősekre', 'Kevesebbet inni, hogy kevesebb legyen az izzadás', 'Az autóban hagyni a háziállatot árnyékban parkolva'], answer: 1,
       explain: 'A hőség az időseket, a betegeket és a kisgyerekeket veszélyezteti a legjobban; a lezárt autó percek alatt életveszélyesen felforrósodik.' },
     { q: 'Miért segít az aszály ellen a talaj szervesanyag-tartalmának növelése?', options: ['Mert a szerves anyag szivacsként tartja a vizet', 'Mert lehűti a levegőt a talaj fölött', 'Mert elűzi a felhőket, így kevesebb a jég', 'Nem segít, csak a talaj színét változtatja'], answer: 0,
       explain: 'A humuszban gazdag talaj több vizet raktároz és jobban befogadja az esőt.' },
@@ -126,7 +126,7 @@ STUDIE.addQuestions('klima', {
       explain: 'Tíz nemzeti park van, emellett a Natura 2000 hálózat is védi az élőhelyeket.' },
     { q: 'Melyik inváziós (idegenhonos, terjedő) növény Magyarországon?', options: ['Selyemkóró', 'Kocsányos tölgy', 'Fehér tündérrózsa', 'Mezei pipacs'], answer: 0,
       explain: 'A selyemkóró Észak-Amerikából származik, és kiszorítja az őshonos gyepi növényeket.' },
-    { q: 'Mit ne tegyél soha a megunt kedvtelésből tartott teknősöddel?', options: ['Ne vidd állatorvoshoz rendszeresen', 'Ne engedd szabadon a természetben', 'Ne etesd naponta többször', 'Ne adj neki friss vizet'], answer: 1,
+    { q: 'Mit nem szabad soha tenni egy megunt, kedvtelésből tartott teknőssel?', options: ['Rendszeresen állatorvoshoz vinni', 'Szabadon engedni a természetben', 'Naponta többször etetni', 'Friss vizet adni neki'], answer: 1,
       explain: 'A szabadon engedett idegenhonos állatok kiszoríthatják az őshonos fajokat (pl. az ékszerteknős a mocsári teknőst).' }
   ],
   hulladek: [

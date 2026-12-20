@@ -317,7 +317,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Hány allergént sorol fel az uniós 1169/2011 rendelet?', options: ['7', '10', '14', '20'], answer: 2, explain: 'A rendelet 14 allergént (illetve allergéncsoportot) sorol fel.' },
         { q: 'Mehet-e laktózmentes tej egy tejfehérje-allergiás vásárlónak?', options: ['Igen', 'Nem, mert a tejfehérje benne van', 'Csak kis mennyiségben', 'Csak forralva'], answer: 1, explain: 'A laktózmentes tejből csak a tejcukrot bontják le, a fehérjék megmaradnak.' },
-        { q: 'Hogyan csökkented a lisztpor belégzését?', options: ['Magasról szórod a lisztet', 'Lassan indítod a dagasztógépet, elszívás, nedves takarítás, szükség esetén maszk', 'Szárazon söpörsz', 'Sűrűbben porolsz'], answer: 1, explain: 'A porképződés csökkentése a pékasztma megelőzésének alapja.' }
+        { q: 'Hogyan csökkenthető a lisztpor belégzése?', options: ['Magasról szórva a lisztet', 'Lassú dagasztógép-indítás, elszívás, nedves takarítás, szükség esetén maszk', 'Száraz söpréssel', 'Sűrűbb porolással'], answer: 1, explain: 'A porképződés csökkentése a pékasztma megelőzésének alapja.' }
       ]
     }
   ]

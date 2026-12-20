@@ -167,7 +167,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi az első teendő, ha gázszagot érzel a lakásban?', options: ['Felkapcsolod a villanyt, hogy lásd a szivárgást', 'Ne kapcsolj semmit, ne gyújts lángot, szellőztess és hagyd el a lakást', 'Megkeresed öngyújtóval a szivárgást', 'Felhívod a szolgáltatót a lakásból'], answer: 1, explain: 'Bármilyen szikra berobbanthatja a gáz–levegő elegyet. Telefonálni is csak kint, biztonságos helyen szabad.' },
+        { q: 'Mi az első teendő, ha gázszag érezhető a lakásban?', options: ['Felkapcsolni a villanyt, hogy látszódjon a szivárgás', 'Semmit nem kapcsolni, lángot nem gyújtani, szellőztetni és elhagyni a lakást', 'Öngyújtóval megkeresni a szivárgást', 'A lakásból felhívni a szolgáltatót'], answer: 1, explain: 'Bármilyen szikra berobbanthatja a gáz–levegő elegyet. Telefonálni is csak kint, biztonságos helyen szabad.' },
         { q: 'Miért veszélyes különösen a szén-monoxid?', options: ['Mert erős, szúrós szaga van', 'Mert színtelen és szagtalan, nem veszed észre', 'Mert csak nyáron keletkezik', 'Mert könnyen felrobban'], answer: 1, explain: 'Érzékszervekkel nem észlelhető, ezért kell CO-érzékelő.' },
         { q: 'Ki szerelhet gázvezetéket?', options: ['Bárki, aki ügyes', 'A villanyszerelő', 'Kizárólag jogosultsággal rendelkező gázszerelő', 'A kéményseprő'], answer: 2, explain: 'A gázszerelés engedélyhez kötött tevékenység.' },
         { q: 'Hol gyűlik össze a szivárgó PB-gáz?', options: ['A mennyezet alatt', 'A padlón, pincében, mélyedésekben', 'Egyenletesen eloszlik', 'Sehol, azonnal elillan'], answer: 1, explain: 'A propán-bután nehezebb a levegőnél, ezért lefelé áramlik.' }
@@ -198,7 +198,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi az első lépés egy csaptelep cseréje előtt?', options: ['Lecsavarni a csapot', 'Elzárni a vizet és nyomásmentesíteni a vezetéket', 'Felhívni a szolgáltatót', 'Kikapcsolni a gázt'], answer: 1, explain: 'Elzárás és nyomásmentesítés nélkül a víz azonnal kifolyna.' },
         { q: 'Mi okozza leggyakrabban, hogy egy csapból gyenge a sugár?', options: ['Kevés a víz a hálózatban', 'Vízköves, eltömődött perlátor', 'Túl nagy a nyomás', 'Levegős a radiátor'], answer: 1, explain: 'A perlátor szűrőjén megáll a vízkő és a szennyeződés. Tisztítás után rendszerint megjavul.' },
-        { q: 'Hogyan ellenőrizheted, hogy van-e rejtett szivárgás?', options: ['Mindent elzárva figyeled, hogy forog-e a vízóra', 'Megnézed a gázórát', 'Lehúzod a WC-t', 'Megméred a fűtés nyomását'], answer: 0, explain: 'Ha minden fogyasztó zárva van, a vízórának állnia kell.' }
+        { q: 'Hogyan lehet ellenőrizni, hogy van-e rejtett szivárgás?', options: ['Mindent elzárva figyelni, hogy forog-e a vízóra', 'Megnézni a gázórát', 'Lehúzni a WC-t', 'Megmérni a fűtés nyomását'], answer: 0, explain: 'Ha minden fogyasztó zárva van, a vízórának állnia kell.' }
       ]
     }
   ]

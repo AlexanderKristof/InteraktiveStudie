@@ -1,0 +1,28 @@
+/* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/csaladi/gasztro.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
+STUDIE.addLang('en', {
+"Nitrogén": "Nitrogen",
+"Bécs": "Vienna",
+"Franciaország": "France",
+"Olaszország": "Italy",
+"Spanyolország": "Spain",
+"Lengyelország": "Poland",
+"Csehország": "Czechia",
+"Szlovákia": "Slovakia",
+"Görögország": "Greece",
+"Portugália": "Portugal",
+"Finnország": "Finland",
+"Írország": "Ireland",
+"Egyesült Királyság": "United Kingdom",
+"Japán": "Japan",
+"Kína": "China",
+"Ausztrália": "Australia",
+"Argentína": "Argentina",
+"Törökország": "Turkey",
+"Bulgária": "Bulgaria",
+"Ázsia": "Asia",
+"Dél-Amerika": "South America",
+"Észak-Amerika": "North America",
+"Izland": "Iceland",
+"Afrika": "Africa",
+"Alma": "Apple"
+});

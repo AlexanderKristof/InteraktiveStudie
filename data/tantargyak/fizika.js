@@ -67,7 +67,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora erő kell egy 2 kg-os test 3 m/s²-es gyorsításához?', options: ['6 N', '1,5 N', '5 N', '0,67 N'], answer: 0, explain: 'F = m · a = 2 · 3 = 6 N.' },
         { q: 'Mi változik meg, ha egy test a Földről a Holdra kerül?', options: ['A súlya', 'A tömege', 'Mindkettő', 'Egyik sem'], answer: 0, explain: 'A tömeg állandó, a súly G = m · g, és a Holdon kisebb a g.' },
-        { q: 'Melyik törvény magyarázza, miért dőlsz előre, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye', 'Az Ohm-törvény', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
+        { q: 'Melyik törvény magyarázza, miért dőlnek előre az utasok, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye', 'Az Ohm-törvény', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
         { q: 'Vízszintes talajon milyen szögben dobva repül a legmesszebbre a test (légellenállás nélkül)?', options: ['45°', '30°', '60°', '90°'], answer: 0, explain: 'A távolság v²·sin(2α)/g, ami 2α = 90°, azaz α = 45° esetén a legnagyobb.' }
       ]
     },
@@ -96,7 +96,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hányszorosára nő a mozgási energia, ha a sebesség kétszeresére nő?', options: ['Négyszeresére', 'Kétszeresére', 'Nyolcszorosára', 'Nem változik'], answer: 0, explain: 'E = ½ · m · v², a v² miatt 2² = 4.' },
-        { q: 'Mennyi munkát végzel, ha 50 N erővel 4 m-en át tolsz egy dobozt az erő irányában?', options: ['200 J', '12,5 J', '54 J', '0,08 J'], answer: 0, explain: 'W = F · s = 50 · 4 = 200 J.' },
+        { q: 'Mennyi munkát végeznek, ha 50 N erővel 4 m-en át tolnak egy dobozt az erő irányában?', options: ['200 J', '12,5 J', '54 J', '0,08 J'], answer: 0, explain: 'W = F · s = 50 · 4 = 200 J.' },
         { q: 'Mekkora a hatásfok, ha 200 J befektetett energiából 50 J hasznos?', options: ['25%', '50%', '75%', '400%'], answer: 0, explain: 'η = 50 / 200 = 0,25 = 25%.' },
         { q: 'Mi a teljesítmény mértékegysége?', options: ['watt (W)', 'joule (J)', 'newton (N)', 'kilowattóra (kWh)'], answer: 0, explain: 'A watt = joule / másodperc. A kWh energiaegység.' }
       ]

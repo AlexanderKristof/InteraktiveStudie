@@ -110,7 +110,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora lehet legfeljebb egy fájl FAT32 fájlrendszeren?', options: ['4 MB', '4 GB', '2 TB', 'Nincs korlát'], answer: 1, explain: 'A FAT32 fájlonként 4 GB-ot enged, ezért nagy videókhoz exFAT vagy NTFS kell.' },
         { q: 'Mit jelent a `chmod 640` jogosultság?', options: ['Mindenki mindent tehet', 'Tulajdonos: olvas, ír; csoport: olvas; mások: semmi', 'Tulajdonos: semmi; mások: minden', 'Csak futtatni lehet'], answer: 1, explain: '6 = 4 + 2 (rw-), 4 = r--, 0 = ---.' },
-        { q: 'Melyik paranccsal nézed meg Linuxon a gép IP-címét?', options: ['`ls`', '`cd`', '`ip a`', '`pwd`'], answer: 2, explain: 'Az `ip a` (ip address) kiírja az összes hálózati csatoló címeit. Windowson ennek az `ipconfig` felel meg.' }
+        { q: 'Melyik paranccsal nézhető meg Linuxon a gép IP-címét?', options: ['`ls`', '`cd`', '`ip a`', '`pwd`'], answer: 2, explain: 'Az `ip a` (ip address) kiírja az összes hálózati csatoló címeit. Windowson ennek az `ipconfig` felel meg.' }
       ]
     },
     {

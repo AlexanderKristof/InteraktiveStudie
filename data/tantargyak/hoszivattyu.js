@@ -219,7 +219,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen gyakran tisztítsd szezonban a klíma szűrőit?', options: ['2–4 hetente', '10 évente', 'Soha', 'Naponta háromszor'], answer: 0, explain: 'A koszos szűrő rontja a hatékonyságot és a levegőminőséget.' },
+        { q: 'Milyen gyakran ajánlott szezonban tisztítani a klíma szűrőit?', options: ['2–4 hetente', '10 évente', 'Soha', 'Naponta háromszor'], answer: 0, explain: 'A koszos szűrő rontja a hatékonyságot és a levegőminőséget.' },
         { q: 'Mit jelent, ha fogy a hűtőközeg?', options: ['Szivárgást, amit meg kell keresni', 'Normális fogyást', 'Hogy túl sokat használtad', 'Hogy hideg van kint'], answer: 0, explain: 'A zárt hűtőkörből közeg csak szivárgással távozhat.' },
         { q: 'Normális-e, hogy télen fűtéskor időnként gőz száll fel a kültéri egységből?', options: ['Igen, ez a leolvasztás', 'Nem, ez tűz', 'Nem, ez szivárgás', 'Csak nyáron normális'], answer: 0, explain: 'Leolvasztáskor a jég elolvad, és a meleg lamellákról gőz száll fel.' }
       ]

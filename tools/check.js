@@ -108,6 +108,34 @@ Object.keys(S.bank || {}).forEach(g => {
   });
 });
 
+/* 👨‍👩‍👧 Családi kvíz + igaz/hamis állítások */
+let csalCount = 0;
+const csalSeen = new Map();
+(S.csaladi || []).forEach(th => {
+  if (!th.id || !th.title) err('családi kvíz', 'hiányzó téma-azonosító vagy cím');
+  const pos = [0, 0, 0, 0], lvN = [0, 0, 0, 0];
+  (th.questions || []).forEach((q, i) => {
+    const w = 'családi kvíz ' + th.id + ' #' + (i + 1); csalCount++;
+    quizCheck(w, q, true);
+    if (![1, 2, 3].includes(q.lv)) err(w, 'hiányzó/érvénytelen nehézség (lv: 1–3)');
+    else lvN[q.lv]++;
+    if (Number.isInteger(q.answer)) pos[q.answer]++;
+    const key = String(q.q).trim().toLowerCase();
+    if (csalSeen.has(key)) err(w, 'ismétlődő kérdés (' + csalSeen.get(key) + ')'); else csalSeen.set(key, w);
+  });
+  const n = (th.questions || []).length;
+  if (n >= 40 && pos.some(x => x < n * 0.18 || x > n * 0.32)) warn('családi kvíz ' + th.id, 'egyenetlen helyes-válasz-pozíciók: ' + pos.join('/'));
+});
+(S.igazHamis || []).forEach((x, i) => {
+  const w = 'igaz/hamis #' + (i + 1);
+  if (!x || typeof x.s !== 'string' || !x.s.trim()) return err(w, 'hiányzó állítás');
+  if (typeof x.a !== 'boolean') err(w, 'az „a” mező true/false legyen');
+  if (!x.x) warn(w, 'nincs magyarázat');
+  if (![1, 2, 3].includes(x.lv)) err(w, 'hiányzó/érvénytelen nehézség (lv: 1–3)');
+  if (x.t && !(S.csaladi || []).some(th => th.id === x.t)) err(w, 'ismeretlen téma: ' + x.t);
+  [x.s, x.x].forEach(t => markup(w, t));
+});
+
 /* Modellek */
 Object.values(S.models).forEach(m => {
   const ids = new Set();
@@ -293,7 +321,7 @@ Object.keys(S.tr || {}).forEach(kind => {
 /* 🔎 statikus leckeoldalak (tools/seo.js): minden leckének legyen l/<tantárgy>/<lecke>.html-je – ha nincs, a seo.js nem futott az új lecke után */
 { const noPage = []; S.subjects.forEach(s => s.lessons.forEach(l => { if (!fs.existsSync(path.join(root, 'l', s.id, l.id + '.html'))) noPage.push(s.id + '/' + l.id); })); if (noPage.length) warns.push('statikus oldal nélküli lecke (' + noPage.length + ', futtasd: node tools/seo.js): ' + noPage.slice(0, 5).join(', ')); }
 
-console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount);
+console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount + ', családi kvíz: ' + csalCount + ', igaz/hamis állítás: ' + (S.igazHamis || []).length);
 console.log('Modellek: ' + Object.keys(S.models).length + ', egyetemi kurzusok: ' + (S.courses || []).length + ', szakszavak: ' + termCount + ', hibakeresők: ' + Object.keys(S.troubles || {}).length + ', tények: ' + (S.facts || []).length + ', nyelvek: ' + (S.langCourses || []).length);
 console.log('Fordítások: felületi kulcsok ' + trCount.dict + ', tantárgyak ' + trCount.subjects + ', leckék ' + trCount.lessons + ', leckekvíz ' + trCount.quiz + ', modellek ' + trCount.models + ' (' + trCount.parts + ' alkatrész), tények ' + trCount.facts);
 if (warns.length) console.log('\nFigyelmeztetések (' + warns.length + '):\n  ' + warns.slice(0, 40).join('\n  ') + (warns.length > 40 ? '\n  …' : ''));
