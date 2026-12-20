@@ -15,7 +15,7 @@
  *   ord: „1” + a választott sorrend számjegyei (pl. [2,0,1] → 1201) · pair: „1” + bal elemenként a jobb oldali index
  *   part: a választott kártya indexe (0–5); a kártyák (modell, alkatrész, kivágás) a kérdésobjektumban vannak
  *
- * S.duhongo = { TYPES, ORDER, make(cfg), grade(x, k), encode(x, sel), decode(x, k), secs(x, base), NUM, part: {…} } */
+ * S.duhongo = { TYPES, ORDER, make(cfg), capacity(cfg) → legfeljebb ennyi kör (Infinity: korlátlan), grade(x, k), encode(x, sel), decode(x, k), secs(x, base), NUM, part: {…} } */
 (function () {
   'use strict';
   var S = window.STUDIE;
@@ -32,15 +32,16 @@
   var ORDER = ['mc', 'tf', 'map', 'num', 'ord', 'pair', 'part'];
 
   /* ---------------------------------------------------------------- számtipp
-   * a: a helyes (egész) érték, u: mértékegység, w: abszolút tűrés (évszámoknál), i: rövid magyarázat.
+   * a: a helyes (egész) érték, u: mértékegység, w: abszolút tűrés (évszámoknál), i: rövid magyarázat,
+   * k: a vele „összeszólaló” térképes kérdés (S.mapGuess.questions id) – egy meccsen nem jön mindkettő (az egyik elárulná a másikat).
    * Pont: közelség = 1 − eltérés / tűrés (évszám: |tipp − év| / w; egyébként relatív eltérés / 50%). */
   var NUM = [
     /* földrajz, csillagászat */
-    { q: S.t('Hány méter magas a Föld legmagasabb hegye, a Mount Everest (a 2020-as közös kínai–nepáli mérés szerint)?'), a: 8849, u: 'm', i: S.t('A 2020-as mérés szerint 8848,86 m – kerekítve 8849 m.') },
-    { q: S.t('Hány méter magas Magyarország legmagasabb pontja, a Kékes?'), a: 1014, u: 'm', i: S.t('A Kékes a Mátrában van, 1014 m magas.') },
-    { q: S.t('Hány méter magas Afrika legmagasabb hegye, a Kilimandzsáró?'), a: 5895, u: 'm', i: S.t('A Kilimandzsáró legmagasabb csúcsa, az Uhuru 5895 m.') },
-    { q: S.t('Hány méter magas a Kaukázusban álló Elbrusz?'), a: 5642, u: 'm', i: S.t('Az Elbrusz nyugati csúcsa 5642 m.') },
-    { q: S.t('Hány méter mély a Föld legmélyebb tava, a Bajkál-tó a legmélyebb pontján?'), a: 1642, u: 'm', i: S.t('A Bajkál legnagyobb mélysége 1642 m.') },
+    { q: S.t('Hány méter magas a Föld legmagasabb hegye, a Mount Everest (a 2020-as közös kínai–nepáli mérés szerint)?'), a: 8849, u: 'm', i: S.t('A 2020-as mérés szerint 8848,86 m – kerekítve 8849 m.'), k: 'everest' },
+    { q: S.t('Hány méter magas Magyarország legmagasabb pontja, a Kékes?'), a: 1014, u: 'm', i: S.t('A Kékes a Mátrában van, 1014 m magas.'), k: 'kekes' },
+    { q: S.t('Hány méter magas Afrika legmagasabb hegye, a Kilimandzsáró?'), a: 5895, u: 'm', i: S.t('A Kilimandzsáró legmagasabb csúcsa, az Uhuru 5895 m.'), k: 'kilimandzsaro' },
+    { q: S.t('Hány méter magas a Kaukázusban álló Elbrusz?'), a: 5642, u: 'm', i: S.t('Az Elbrusz nyugati csúcsa 5642 m.'), k: 'elbrusz' },
+    { q: S.t('Hány méter mély a Föld legmélyebb tava, a Bajkál-tó a legmélyebb pontján?'), a: 1642, u: 'm', i: S.t('A Bajkál legnagyobb mélysége 1642 m.'), k: 'bajkal' },
     { q: S.t('Hány négyzetkilométer a Balaton felszíne (kb.)?'), a: 594, u: 'km²', i: S.t('A Balaton kb. 594 km² – Közép-Európa legnagyobb tava.') },
     { q: S.t('Hány négyzetkilométer Magyarország területe (kb.)?'), a: 93030, u: 'km²', i: S.t('Magyarország területe kb. 93 030 km².') },
     { q: S.t('Hány kilométer hosszú a Duna (kb.)?'), a: 2850, u: 'km', i: S.t('A Duna kb. 2850 km hosszú – Európa második leghosszabb folyója a Volga után.') },
@@ -88,13 +89,13 @@
     { q: S.t('Mennyi 25 négyzete (25²)?'), a: 625, u: '', i: '25 × 25 = 625.' },
     { q: S.t('Hány perc van egy hétben?'), a: 10080, u: 'perc', i: S.t('7 × 24 × 60 = 10 080 perc.') },
     /* történelem – évszámok */
-    { q: S.t('Melyik évben volt a mohácsi csata?'), a: 1526, ev: 1, i: S.t('1526. augusztus 29-én.') },
-    { q: S.t('Melyik évben volt a tatárjárás idején a muhi csata?'), a: 1241, ev: 1, i: S.t('1241 áprilisában, a Sajó mellett.') },
-    { q: S.t('Melyik évben aratott győzelmet Hunyadi János Nándorfehérvárnál?'), a: 1456, ev: 1, i: S.t('1456 júliusában – ennek emlékére szól a déli harangszó.') },
+    { q: S.t('Melyik évben volt a mohácsi csata?'), a: 1526, ev: 1, i: S.t('1526. augusztus 29-én.'), k: 'mohacs' },
+    { q: S.t('Melyik évben volt a tatárjárás idején a muhi csata?'), a: 1241, ev: 1, i: S.t('1241 áprilisában, a Sajó mellett.'), k: 'muhi' },
+    { q: S.t('Melyik évben aratott győzelmet Hunyadi János Nándorfehérvárnál?'), a: 1456, ev: 1, i: S.t('1456 júliusában – ennek emlékére szól a déli harangszó.'), k: 'nandorfehervar' },
     { q: S.t('Melyik évben választották királlyá Hunyadi Mátyást?'), a: 1458, ev: 1, i: S.t('1458 januárjában, a Duna jegén – a hagyomány szerint.') },
-    { q: S.t('Melyik évben érte el Kolumbusz Amerikát (első útján)?'), a: 1492, ev: 1, i: S.t('1492. október 12-én.') },
-    { q: S.t('Melyik évben tette közzé Luther Márton a 95 tételét?'), a: 1517, ev: 1, i: S.t('1517-ben – ezt tekintjük a reformáció kezdetének.') },
-    { q: S.t('Melyik évben védte meg Dobó István Eger várát a török ostrom ellen?'), a: 1552, ev: 1, i: S.t('1552 őszén – erről szól Gárdonyi Géza Egri csillagok című regénye.') },
+    { q: S.t('Melyik évben érte el Kolumbusz Amerikát (első útján)?'), a: 1492, ev: 1, i: S.t('1492. október 12-én.'), k: 'kolumbusz' },
+    { q: S.t('Melyik évben tette közzé Luther Márton a 95 tételét?'), a: 1517, ev: 1, i: S.t('1517-ben – ezt tekintjük a reformáció kezdetének.'), k: 'wittenberg' },
+    { q: S.t('Melyik évben védte meg Dobó István Eger várát a török ostrom ellen?'), a: 1552, ev: 1, i: S.t('1552 őszén – erről szól Gárdonyi Géza Egri csillagok című regénye.'), k: 'eger' },
     { q: S.t('Melyik évben foglalták vissza Budát a töröktől?'), a: 1686, ev: 1, i: S.t('1686. szeptember 2-án.') },
     { q: S.t('Melyik évben kötötték a Rákóczi-szabadságharcot lezáró szatmári békét?'), a: 1711, ev: 1, i: '1711-ben.' },
     { q: S.t('Melyik évben kezdődött a francia forradalom (a Bastille ostroma)?'), a: 1789, ev: 1, i: S.t('1789. július 14-én.') },
@@ -106,15 +107,15 @@
     { q: S.t('Melyik évben rendezték az első újkori olimpiát Athénban?'), a: 1896, ev: 1, i: '1896-ban.' },
     { q: S.t('Melyik évben süllyedt el a Titanic?'), a: 1912, ev: 1, i: S.t('1912. április 15-én, első útján.') },
     { q: S.t('Melyik évben tört ki az első világháború?'), a: 1914, ev: 1, i: S.t('1914 júliusában.') },
-    { q: S.t('Melyik évben írták alá a trianoni békeszerződést?'), a: 1920, ev: 1, i: S.t('1920. június 4-én.') },
+    { q: S.t('Melyik évben írták alá a trianoni békeszerződést?'), a: 1920, ev: 1, i: S.t('1920. június 4-én.'), k: 'trianon' },
     { q: S.t('Melyik évben ért véget a második világháború Európában?'), a: 1945, ev: 1, i: S.t('1945 májusában (Németország feltétel nélküli megadása).') },
     { q: S.t('Melyik évben tört ki a magyar forradalom és szabadságharc október 23-án?'), a: 1956, ev: 1, i: S.t('1956. október 23-án.') },
     { q: S.t('Melyik évben léptek először emberek a Holdra?'), a: 1969, ev: 1, i: S.t('1969. július 20-án (Apollo–11: Neil Armstrong és Buzz Aldrin).') },
-    { q: S.t('Melyik évben történt a csernobili atomerőmű-baleset?'), a: 1986, ev: 1, i: S.t('1986. április 26-án.') },
-    { q: S.t('Melyik évben omlott le a berlini fal?'), a: 1989, ev: 1, i: S.t('1989. november 9-én.') },
+    { q: S.t('Melyik évben történt a csernobili atomerőmű-baleset?'), a: 1986, ev: 1, i: S.t('1986. április 26-án.'), k: 'csernobil' },
+    { q: S.t('Melyik évben omlott le a berlini fal?'), a: 1989, ev: 1, i: S.t('1989. november 9-én.'), k: 'berlinifal' },
     { q: S.t('Melyik évben lett Magyarország az Európai Unió tagja?'), a: 2004, ev: 1, i: S.t('2004. május 1-jén.') },
-    { q: S.t('Melyik évben volt a hastingsi csata, amely után Hódító Vilmos Anglia királya lett?'), a: 1066, ev: 1, i: S.t('1066. október 14-én.') },
-    { q: S.t('Melyik évben szenvedett végső vereséget Napóleon Waterloonál?'), a: 1815, ev: 1, i: S.t('1815. június 18-án.') },
+    { q: S.t('Melyik évben volt a hastingsi csata, amely után Hódító Vilmos Anglia királya lett?'), a: 1066, ev: 1, i: S.t('1066. október 14-én.'), k: 'hastings' },
+    { q: S.t('Melyik évben szenvedett végső vereséget Napóleon Waterloonál?'), a: 1815, ev: 1, i: S.t('1815. június 18-án.'), k: 'waterloo' },
     { q: S.t('Melyik évben halt meg I. (Szent) István király?'), a: 1038, ev: 1, i: S.t('1038. augusztus 15-én.') },
     { q: S.t('Melyik évben bukott meg a Nyugatrómai Birodalom (a hagyományos dátum szerint)?'), a: 476, ev: 1, i: S.t('476-ban, amikor Romulus Augustulust letették.') }
   ];
@@ -150,24 +151,41 @@
     return { y: 'ord', q: q, o: idx.map(function (i) { return o[i]; }), d: det ? idx.map(function (i) { return det[i]; }) : null,
       a: o.map(function (x, i) { return idx.indexOf(i); }) };
   }
-  function ordTimeline(n) {
-    var ev = ((S.idovonal && S.idovonal.esemenyek) || []).filter(function (e) { return e.y >= -3000 && e.t && !/\d{3,4}/.test(e.t) && e.t.length <= 70; });
+  /* 🕰️ időrend: csak egyértelműen datálható, pontszerű események. Kimarad: „század”-os, „–” időszakos (évszámtartományos)
+   * és „kora” típusú korszak (és az Indus-völgyi civilizáció), valamint az uralkodó/tisztség megnevezése (pl. „Mária Terézia”, „Zsigmond császár”), mert az
+   * uralkodás évtizedekig tart – egy közben történt eseményhez képest nincs egyértelmű sorrendje. A távolság is nagyobb:
+   * évszázadonként változó (ókor / „körül” dátum: ≥ 150 év, középkor: ≥ 60, újkor: ≥ 40), a két esemény szigorúbbika számít. */
+  var EV_AMBIG = /(\b(király|királynő|császár|fejedelem|kormányzó)( is)?$|^Mária Terézia$|\bkora$|Indus-völgyi városok)/i; /* az Indus-völgyi városok ~Kr. e. 2600–1900: korszak */
+  function evGap(e) { var y = Math.floor(e.y), circa = /körül/.test(e.l || ''); return y < 0 || (circa && y < 1500) ? 150 : y < 1500 ? 60 : circa ? 60 : 40; }
+  function ordTimeline(n, st) {
+    var used = (st && st.ev) || {};
+    var ev = ((S.idovonal && S.idovonal.esemenyek) || []).filter(function (e) {
+      return e.y >= -3000 && e.t && !/\d{3,4}/.test(e.t) && e.t.length <= 70 && !/század|\d\s*[–-]\s*\d|[a-zá-ű]–[a-zá-ű]/i.test(e.l || '') && !EV_AMBIG.test(e.t);
+    });
+    var fresh0 = ev.filter(function (e) { return !used[e.t]; });
+    if (fresh0.length >= n * 3) ev = fresh0; /* 🔁 hosszú meccsen se ismétlődjenek az események (amíg van elég új) */
     for (var tries = 0; tries < 30; tries++) {
       var pick = [], list = shuf(ev);
       for (var i = 0; i < list.length && pick.length < n; i++) {
         var e = list[i];
-        if (pick.every(function (p) { return Math.abs(Math.floor(p.y) - Math.floor(e.y)) >= 25 && p.t !== e.t; })) pick.push(e);
+        if (pick.every(function (p) { return Math.abs(Math.floor(p.y) - Math.floor(e.y)) >= Math.max(evGap(p), evGap(e)) && p.t !== e.t; })) pick.push(e);
       }
       if (pick.length === n) {
         pick.sort(function (a, b) { return a.y - b.y; });
-        return mkOrd(pick.map(function (e) { return e.t; }), S.t('Tedd időrendbe – a legkorábbitól a legkésőbbiig!'), pick.map(function (e) { return e.l || yearTxt(e.y); }));
+        var x = mkOrd(pick.map(function (e) { return e.t; }), S.t('Tedd időrendbe – a legkorábbitól a legkésőbbiig!'), pick.map(function (e) { return e.l || yearTxt(e.y); }));
+        x._m = { ev: pick.map(function (e) { return e.t; }) };
+        return x;
       }
     }
     return null;
   }
-  function ordSet(n) {
-    var s = ORD_SETS[rnd(ORD_SETS.length)], keep = shuf(s.o.map(function (x, i) { return i; })).slice(0, Math.min(n, s.o.length)).sort(function (a, b) { return a - b; });
-    return mkOrd(keep.map(function (i) { return s.o[i]; }), s.q, null);
+  function ordSet(n, st) {
+    var used = (st && st.set) || {}, sets = ORD_SETS.filter(function (s) { return !used[s.q]; });
+    if (!sets.length) { if (st) st.set = {}; sets = ORD_SETS; } /* 🔁 minden sor volt már: elölről */
+    var s = sets[rnd(sets.length)], keep = shuf(s.o.map(function (x, i) { return i; })).slice(0, Math.min(n, s.o.length)).sort(function (a, b) { return a - b; });
+    var x = mkOrd(keep.map(function (i) { return s.o[i]; }), s.q, null);
+    x._m = { set: s.q };
+    return x;
   }
   function ordFrac(n) {
     var D = [2, 3, 4, 5, 8, 10], vals = [], guard = 0;
@@ -181,10 +199,11 @@
     vals.sort(function (a, b) { return a.v - b.v; });
     return mkOrd(vals.map(function (x) { return x.l; }), S.t('Rendezd növekvő sorrendbe – a legkisebbtől!'), vals.map(function (x) { return '≈ ' + String(+x.v.toFixed(3)).replace('.', ','); }));
   }
-  function makeOrd() {
+  /* st: a meccs eddig felhasznált sorai / eseményei / párjai (ismétlés ellen) – a gen() jegyzi fel a választottét (x._m) */
+  function makeOrd(st) {
     var n = 3 + rnd(3), r = Math.random(), x = null; /* 3–5 elem */
-    if (r < 0.5 && S.lang === 'hu') x = ordTimeline(n); /* az idővonal eseményei csak magyarul vannak meg */
-    if (!x && r < 0.8) x = ordSet(n);
+    if (r < 0.5 && S.lang === 'hu') x = ordTimeline(n, st); /* az idővonal eseményei csak magyarul vannak meg */
+    if (!x && r < 0.8) x = ordSet(n, st);
     if (!x) x = ordFrac(Math.min(n, 4));
     return x;
   }
@@ -193,17 +212,37 @@
     var R = shuf(rows.map(function (r, i) { return i; }));
     return { y: 'pair', q: q, l: rows.map(function (r) { return r[0]; }), r: R.map(function (i) { return rows[i][1]; }), a: rows.map(function (r, i) { return R.indexOf(i); }) };
   }
+  /* túl könnyű pár: a főváros / székhely neve az ország / megye nevével (vagy egy szavával) kezdődik – ékezet és írásmód nélkül
+   * (Luxemburg – Luxembourg, Andorra – Andorra la Vella, Békés – Békéscsaba, Győr-Moson-Sopron – Győr, Zala – Zalaegerszeg) */
+  function trivialPair(a, b) {
+    function ws(s) { return S.norm(s).split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; }); }
+    var A = ws(a), B = ws(b);
+    return A.some(function (x) { return B.some(function (y) { var m = Math.min(5, x.length, y.length); return x.slice(0, m) === y.slice(0, m); }); });
+  }
   function capRows(mapId) {
     var M = S.mapGuess; if (!M || !S.terkepGeo) return [];
     var seen = {};
-    return M.pool(mapId).filter(function (o) { if (!o.cap || o.tiny || seen[o.cap] || /koszov/i.test(o.n)) return false; /* vitatott státuszú terület nélkül */ seen[o.cap] = 1; return o.cap !== o.n; }).map(function (o) { return [o.n, o.cap]; });
+    return M.pool(mapId).filter(function (o) { if (!o.cap || o.tiny || seen[o.cap] || /koszov/i.test(o.n)) return false; /* vitatott státuszú terület nélkül */ seen[o.cap] = 1; return o.cap !== o.n && !trivialPair(o.n, o.cap); }).map(function (o) { return [o.n, o.cap]; });
   }
-  function makePair() {
-    var n = 3 + rnd(2), r = rnd(4), rows;
-    if (r === 0) { rows = capRows('europa'); if (rows.length >= n) return mkPair(S.t('Párosítsd az országokat a fővárosukkal!'), shuf(rows).slice(0, n)); }
-    if (r === 1) { rows = capRows('magyarorszag'); if (rows.length >= n) return mkPair(S.t('Párosítsd a megyéket a megyeszékhelyükkel!'), shuf(rows).slice(0, n)); }
-    if (r === 2) return mkPair(S.t('Párosítsd a mértékegységet azzal a mennyiséggel, amelyet mér!'), shuf(SI).slice(0, n));
-    return mkPair(S.t('Párosítsd a kémiai elemeket a vegyjelükkel!'), shuf(ELEM).slice(0, n));
+  function makePair(st) {
+    var n = 3 + rnd(2), used = (st && st.row) || {}, cats = shuf([0, 1, 2, 3]);
+    function fresh0(rows) { var f = rows.filter(function (r) { return !used[r[0]]; }); return f.length >= n ? f : null; } /* 🔁 csak még nem párosított sorok */
+    for (var pass = 0; pass < 2; pass++) {
+      for (var ci = 0; ci < cats.length; ci++) {
+        var r = cats[ci], q, rows;
+        if (r === 0) { rows = capRows('europa'); q = S.t('Párosítsd az országokat a fővárosukkal!'); }
+        else if (r === 1) { rows = capRows('magyarorszag'); q = S.t('Párosítsd a megyéket a megyeszékhelyükkel!'); }
+        else if (r === 2) { rows = SI; q = S.t('Párosítsd a mértékegységet azzal a mennyiséggel, amelyet mér!'); }
+        else { rows = ELEM; q = S.t('Párosítsd a kémiai elemeket a vegyjelükkel!'); }
+        if (rows.length < n) continue;
+        if (!pass) rows = fresh0(rows); else if (st) { rows.forEach(function (w) { delete st.row[w[0]]; }); } /* 2. kör: ez a fajta elfogyott – elölről */
+        if (!rows) continue;
+        var x = mkPair(q, shuf(rows).slice(0, n));
+        x._m = { row: x.l.slice() };
+        return x;
+      }
+    }
+    return null;
   }
 
 
@@ -215,11 +254,21 @@
 
   /* ⚖️ igaz/hamis kör a kérdésbank egy feleletválasztós kérdéséből: a kérdés a kontextus, az állítás pedig
    * „Igaz-e, hogy erre a kérdésre ez a helyes válasz: …?”. Csak önmagában is érthető opció lehet állítás
-   * (nem „Mindkettő”, „Egyik sem”, „A és B”, „Csak …” stb.). want: true = igaz állítás kell. null: nem használható. */
+   * (nem „Mindkettő”, „Egyik sem”, „A és B”, „Csak …”, és nem „Igen” / „Nem” – abból kettős tagadás lenne).
+   * want: true = igaz állítás kell. null: nem használható. */
   var NOT_SELF = /^(mindkett|mindhár|mindegyik|mind a |egyik sem|egyik se\b|egyik sincs|egyiknek sem|egyik se |csak |az előző|a fenti|fentiek|egyik válasz|mindkét|all of|none of|both|neither|only )/i;
-  function selfOk(o) { o = String(o == null ? '' : o).trim(); return !!o && !NOT_SELF.test(o) && !/^[A-F][).]?\s*(és|vagy|and|or|,|\+)\s*[A-F]\b/.test(o) && o.length <= 160; }
+  var YESNO = /^(igen|nem|igaz|hamis|true|false|yes|no)[.!]?$/i;
+  function selfOk(o) { o = String(o == null ? '' : o).trim(); return !!o && !NOT_SELF.test(o) && !YESNO.test(o) && !/^[A-F][).]?\s*(és|vagy|and|or|,|\+)\s*[A-F]\b/.test(o) && o.length <= 160; }
+  /* a kérdés a (rejtett) válaszlehetőségekhez viszonyít („az alábbiak közül”, „Melyik történt korábban?”, „Melyik a legkisebb szám?”):
+   * egyetlen opcióval nem dönthető el, igaz-e – ilyenből nem lesz igaz/hamis kör */
+  var RELATIVE = /(alábbi|felsoroltak közül|felsorolt \S+ közül|a következők közül|ezek közül|a fentiek közül|történt (korábban|később|előbb)|^melyik (a )?(legkisebb|legnagyobb) (szám|tört)\b|^melyik (szám|tört) (a )?(nagyobb|kisebb)\?)/i;
+  function canDerive(it) {
+    var q = it && it.q; if (!q || !Array.isArray(q.options) || RELATIVE.test(String(q.q))) return false;
+    return q.options.some(function (o) { return selfOk(o); });
+  }
   function derivedTf(it, want) {
     var q = it.q, right = q.options[q.answer];
+    if (RELATIVE.test(String(q.q))) return null;
     var wrong = q.options.map(function (o, k) { return k; }).filter(function (k) { return k !== q.answer && selfOk(q.options[k]); });
     var truth = want && selfOk(right) ? true : !want && wrong.length ? false : selfOk(right) ? true : wrong.length ? false : null;
     if (truth == null) return null;
@@ -233,27 +282,89 @@
     return { y: 'tf', q: S.t('Igaz vagy hamis?'), st: String(z.s), o: [S.t('Igaz'), S.t('Hamis')], a: z.a ? 0 : 1, real: '', x: String(z.x || '').slice(0, 600),
       s: '⚖️ ' + (th ? (th.icon ? th.icon + ' ' : '') + th.title : S.t('Igaz vagy hamis')) };
   }
-  /* kiegyensúlyozott igaz/hamis sorozat: annyi igaz, mint hamis (±1), és legfeljebb 2 egyforma egymás után */
-  function truthSeq(n) {
-    var out = [], c = [0, 0];
-    for (var i = 0; i < n; i++) {
-      var ban = i >= 2 && out[i - 1] === out[i - 2] ? out[i - 1] : null, k;
-      if (ban != null) k = !ban; else k = c[1] === c[0] ? Math.random() < 0.5 : c[1] < c[0];
-      out.push(k); c[k ? 1 : 0]++;
-    }
-    return out;
+  /* kiegyensúlyozott igaz/hamis sorozat, menet közben: annyi igaz, mint hamis (±1), és legfeljebb 2 egyforma egymás után.
+   * want() a következő kívánt érték, got(k) a ténylegesen kiadott (ha a kívánt nem volt meg, a másik számít) */
+  function truthGen() {
+    var c = [0, 0], prev = [];
+    return {
+      want: function () {
+        var n = prev.length, ban = n >= 2 && prev[n - 1] === prev[n - 2] ? prev[n - 1] : null;
+        return ban != null ? !ban : c[1] === c[0] ? Math.random() < 0.5 : c[1] < c[0];
+      },
+      got: function (k) { prev.push(!!k); c[k ? 1 : 0]++; }
+    };
   }
 
-  /* cfg: { pool: [{q, g, t}] (a szoba bankkérdései), tfs: önálló igaz/hamis állítások, n, types: ['mc', …],
-   *        mcq: function (it) → mc-kérdés, seconds, fresh(list, n, txt): a legkevésbé látott elemek (js/szobak.js), txt(x): a kör kivonat-szövege } */
+  /* ---------------------------------------------------------------- egy meccsen belüli „összeszólás” ellen
+   * 🔢 Egy számtipp válasza ne szerepeljen egy másik kör szövegében (térképes kérdés „(1526)”, idővonal-esemény évszáma,
+   * feleletválasztós opció / magyarázat), és fordítva. Évszámnál mindig, egyéb számnál 100-tól (a kis számok – 8, 12 – túl gyakoriak).
+   * ⚖️ Egy önálló igaz/hamis állítás ne ugyanazt a tényt kérdezze, mint egy feleletválasztós kör: azonosnak vesszük, ha az
+   * mc helyes válasza szerepel az állításban, és legalább 2 tartalmas szótő (≥ 5 betű, első 6 betű) közös. */
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/(\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/g, '$1'); }
+  function numKey(u) { var a = Math.abs(Math.round(u.a)); return u.ev || a >= 100 ? String(a) : ''; }
+  function hasNum(text, v) { return !!v && new RegExp('(^|[^\\d])' + v + '(?!\\d)').test(text); }
+  function arr(a) { return Array.isArray(a) ? a.join(' · ') : ''; }
+  function roundTxt(x) { return [x.q, x.st, x.real, x.x, x.i, arr(x.o), arr(x.d), arr(x.l), arr(x.r)].filter(Boolean).join(' · '); }
+  function itemTxt(it) { var q = it.q; return [q.q, arr(q.options), q.explain || ''].join(' · '); }
+  function stems(s) { var o = {}; (S.norm(s).match(/[a-z0-9]{5,}/g) || []).forEach(function (w) { o[w.slice(0, 6)] = 1; }); return o; }
+  function sameFact(st, q) {
+    var ans = S.norm(String(q.options[q.answer])).replace(/[^a-z0-9]+/g, ' ').trim();
+    if (ans.length < 2 || (' ' + S.norm(st).replace(/[^a-z0-9]+/g, ' ') + ' ').indexOf(' ' + ans + ' ') < 0) return false;
+    var a = stems(st), b = stems(q.q), c = 0;
+    for (var w in b) if (b.hasOwnProperty(w) && a[w]) c++;
+    return c >= 2;
+  }
+
+  /* ---------------------------------------------------------------- kapacitás
+   * 🎯 Konkrét témánál a témához tartozó körfajták (mc, tf) a téma kérdéseiből / állításaiból készülnek – ha elfogynak,
+   * NEM töltjük fel témán kívüli (általános műveltségi) körrel: a kiválasztott többi fajtából pótolunk, és ha az sincs,
+   * a meccs rövidebb lesz. capacity(cfg) megmondja, hány kör készíthető (közelítőleg; Infinity, ha van korlátlanul
+   * generálható fajta: ord, pair, part) – a szobabeállítás ezzel figyelmeztethet / vághatja le a körszámot. */
+  function validQ(q) { return q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length >= 2 && q.options.length <= 6 && typeof q.answer === 'number' && q.options[q.answer] != null; }
+  function partOk() { return !!(S.models && Object.keys(S.models).length && typeof document !== 'undefined' && document.elementsFromPoint && S.rajzkereso); }
+  function usable(sel, pool, tfs) {
+    return sel.filter(function (t) {
+      if (t === 'mc') return pool.length >= 1;
+      if (t === 'tf') return tfs.length >= 1 || pool.some(canDerive);
+      if (t === 'map') return !!(S.mapGuess && S.terkepGeo && (S.mapGuess.questions || []).length);
+      if (t === 'part') return partOk();
+      return true;
+    });
+  }
+  function capOf(types, pool, tfs) {
+    var c = 0, has = function (t) { return types.indexOf(t) >= 0; };
+    if (has('ord') || has('pair') || has('part')) return Infinity;
+    if (has('mc')) c += pool.length;
+    if (has('tf')) c += tfs.length + (has('mc') ? 0 : pool.filter(canDerive).length); /* mc + tf: a bankkérdés vagy mc, vagy tf lesz */
+    if (has('map')) c += (S.mapGuess.questions || []).length;
+    if (has('num')) c += NUM.length;
+    return c;
+  }
+  function selTypes(cfg) { var t = cfg.types || cfg.ty; return (Array.isArray(t) ? t : ORDER).filter(function (x) { return TYPES[x]; }); }
+  function capacity(cfg) {
+    cfg = cfg || {};
+    var Z = S.szintek, k = cfg.k || '', sel = selTypes(cfg);
+    var pool = cfg.pool || (Z && Z.pool ? Z.pool(k).filter(function (it) { return validQ(it.q); }) : []);
+    var tfs = cfg.tfs || (Z && Z.tfPool ? Z.tfPool(k) : []), types = usable(sel, pool, tfs);
+    if (!types.length) return !sel.length || sel.some(function (t) { return GENERAL[t]; }) ? Infinity : 0; /* általános fajtánál a make() más általános fajtára vált */
+    return capOf(types, pool, tfs);
+  }
+
+  /* cfg: { pool: [{q, g, t}] (a szoba bankkérdései), tfs: önálló igaz/hamis állítások, n, types: ['mc', …], k: a kérdésforrás (spec),
+   *        mcq: function (it) → mc-kérdés, seconds, fresh(list, n, txt): a legkevésbé látott elemek (js/szobak.js), txt(x): a kör kivonat-szövege }
+   * Az eredmény legfeljebb n kör – kevesebb, ha a kiválasztott fajtákhoz nincs elég anyag (ld. capacity). */
   function make(cfg) {
+    cfg = cfg || {};
     var fr = cfg.fresh || function (list, n) { return shuf(list).slice(0, n); }, txt = cfg.txt || function (x) { return x.q; };
-    var types = (cfg.types || ORDER).filter(function (t) { return TYPES[t]; }), tfs = cfg.tfs || [], pool = cfg.pool || [];
-    if (pool.length < 2) types = types.filter(function (t) { return t !== 'mc' && (t !== 'tf' || tfs.length >= 2); });
-    if (!S.mapGuess || !S.terkepGeo) types = types.filter(function (t) { return t !== 'map'; });
-    if (!S.models || !Object.keys(S.models).length || typeof document === 'undefined' || !document.elementsFromPoint) types = types.filter(function (t) { return t !== 'part'; });
-    if (!types.length) types = ['num', 'ord', 'pair'];
-    var seq = [], n = Math.max(1, cfg.n | 0), best = null;
+    var sel = selTypes(cfg), tfs = cfg.tfs || [], pool = cfg.pool || [], types = usable(sel, pool, tfs);
+    if (!types.length) {
+      if (sel.length && !sel.some(function (t) { return GENERAL[t]; })) return []; /* csak témakörök, és a témához nincs anyag: nincs témán kívüli pótlás */
+      types = ['num', 'ord', 'pair']; /* pl. térkép / rajz nem tölthető be: másik általános fajta */
+    }
+    var n = Math.max(1, cfg.n | 0), cap = capOf(types, pool, tfs);
+    if (cap < n) n = cap;
+    if (n < 1) return [];
+    var seq = [], best = null;
     for (var tr = 0; tr < 60; tr++) { /* véletlen keverés: mindegyik fajta legalább egyszer (ha a körszám engedi), és ne jöjjön kétszer egymás után ugyanaz */
       seq = [];
       while (seq.length < n) seq = seq.concat(shuf(types));
@@ -263,49 +374,115 @@
       if (!rep) break;
     }
     seq = best.seq;
-    var nMc = seq.filter(function (t) { return t === 'mc'; }).length, nTf = seq.filter(function (t) { return t === 'tf'; }).length;
-    /* 👀 a kérdések a még nem látottakból (ld. js/szobak.js fresh) – a bankból tartalékkal (a nem alakítható igaz/hamis miatt) */
-    var bank = fr(pool, nMc + nTf * 3 + 10, function (it) { return it.q.q; }), bi = 0;
-    var tT = fr(tfs.filter(function (z) { return z.a; }), nTf, function (z) { return z.s; }), tF = fr(tfs.filter(function (z) { return !z.a; }), nTf, function (z) { return z.s; });
-    var truths = truthSeq(nTf), ti = 0;
-    var maps = fr((S.mapGuess && S.mapGuess.questions) || [], n, function (m) { return m.q; }), nums = fr(NUM, NUM.length, function (u) { return u.q; }), usedM = {}, usedX = {};
+    /* 👀 a kérdések a még nem látottakból (ld. js/szobak.js fresh) – a teljes listák „legkevésbé látott” sorrendben, ebből veszünk */
+    var bank = fr(pool, pool.length, function (it) { return it.q.q; });
+    var tT = fr(tfs.filter(function (z) { return z.a; }), tfs.length, function (z) { return z.s; }), tF = fr(tfs.filter(function (z) { return !z.a; }), tfs.length, function (z) { return z.s; });
+    var MQ = (S.mapGuess && S.mapGuess.questions) || [];
+    var maps = fr(MQ, MQ.length, function (m) { return m.q; }), nums = fr(NUM, NUM.length, function (u) { return u.q; }), usedM = {}, usedX = {};
+    var st = { set: {}, ev: {}, row: {} }, tg = truthGen();
+    var shown = '', numV = [], numK = {}, mapK = {}, mcQ = [], stmts = [];
+    function leaks(text) { if (!numV.length) return false; var t = digitsOf(text); return numV.some(function (v) { return hasNum(t, v); }); }
+    /* 🗺️ / 📈 nehézség: a kérdéssor nehézsége (N:1|2|3; N:L = a meccs során egyre nehezebb), alapból közepes */
+    var nd = S.szintek && cfg.k ? S.szintek.parse(cfg.k).n : '';
+    function lvlAt(i, tot) { return nd === '1' || nd === '3' ? +nd : nd === 'L' ? (tot < 2 ? 2 : 1 + Math.min(2, Math.floor(3 * i / tot))) : 2; }
+    /* 📈 N:L létra a feleletválasztós és igaz/hamis körökben is: az i. körre a lvlAt(i) szintű kérdés jön (ha nincs, a legközelebbi).
+     * A szint nélküli (nem Családi kvíz) kérdés közepesnek számít – vegyes forrásnál (ld. js/szintek.js lvOk) így kerül a létra közepére. */
+    function tgt(p) { return nd === 'L' ? lvlAt(p, n) : 0; }
+    function itLv(it) { return +(it.q && it.q.lv) || 2; }
+    function zLv(z) { return +z.lv || 2; }
+    /* az első (legkevésbé látott) megfelelő elem a listából – létránál a célszinthez legközelebbi; kiveszi a listából */
+    function take(list, ok, target, lvf) {
+      var bi = -1, bd = 9, lim = Math.min(list.length, 400);
+      for (var i = 0; i < list.length && (i < lim || bi < 0); i++) {
+        if (!ok(list[i])) continue;
+        var d = target ? Math.abs(lvf(list[i]) - target) : 0;
+        if (d < bd) { bd = d; bi = i; if (!d) break; }
+      }
+      return bi < 0 ? null : list.splice(bi, 1)[0];
+    }
+    function mcOk(it) { return !leaks(itemTxt(it)) && !stmts.some(function (s) { return sameFact(s, it.q); }); }
+    function stOk(z) { return !leaks(z.s + ' ' + (z.x || '')) && !mcQ.some(function (q) { return sameFact(z.s, q); }); }
+    function takeDerived(want, target) {
+      var hit = null, hd = 9, alt = null, ad = 9, lim = Math.min(bank.length, 400);
+      for (var i = 0; i < bank.length && (i < lim || (!hit && !alt)); i++) {
+        var it = bank[i]; if (!canDerive(it) || leaks(itemTxt(it))) continue;
+        var right = String(it.q.options[it.q.answer]);
+        if (mcQ.some(function (q) { return sameFact(it.q.q + ' ' + right, q); })) continue;
+        var c = derivedTf(it, want); if (!c) continue;
+        var d = target ? Math.abs(itLv(it) - target) : 0;
+        if (c.a === (want ? 0 : 1)) { if (d < hd) { hd = d; hit = { i: i, x: c, it: it }; if (!d) break; } }
+        else if (d < ad) { ad = d; alt = { i: i, x: c, it: it }; }
+      }
+      var r = hit || alt; if (!r) return null; /* a kívánt igazságértékű állítást keressük (kiegyensúlyozás); ha nincs, a másik is jó */
+      bank.splice(r.i, 1); return r;
+    }
     /* a sorba rendezős / párosítós körből több jelöltet készítünk, és a legkevésbé látottat választjuk */
     function gen(f) {
       var c = [];
-      for (var k = 0; k < 6; k++) { var y = f(); if (y && !usedX[txt(y)]) c.push(y); }
-      var pick = c.length ? fr(c, 1, txt)[0] : f();
-      if (pick) usedX[txt(pick)] = 1;
+      for (var k = 0; k < 6; k++) { var y = f(st); if (y && !usedX[txt(y)] && !leaks(roundTxt(y))) c.push(y); }
+      for (k = 0; !c.length && k < 6; k++) { y = f(st); if (y && !leaks(roundTxt(y))) c.push(y); } /* csak ismétlés van: az is jó, de számtippet ne áruljon el */
+      var pick = c.length ? fr(c, 1, txt)[0] : null;
+      if (!pick) return null;
+      usedX[txt(pick)] = 1;
+      var m = pick._m; delete pick._m;
+      if (m) { if (m.set) st.set[m.set] = 1; (m.ev || []).forEach(function (e) { st.ev[e] = 1; }); (m.row || []).forEach(function (w) { st.row[w] = 1; }); }
       return pick;
     }
-    /* 🗺️ térképes kör nehézsége: a kérdéssor nehézsége (N:1|2|3; N:L = a meccs során egyre nehezebb), alapból közepes */
-    var nd = S.szintek && cfg.k ? S.szintek.parse(cfg.k).n : '';
-    function lvlAt(i, tot) { return nd === '1' || nd === '3' ? +nd : nd === 'L' ? (tot < 2 ? 2 : 1 + Math.min(2, Math.floor(3 * i / tot))) : 2; }
-    var out0 = [];
-    var out = seq.map(function (t) {
-      var x = null;
-      if (t === 'mc' && bi < bank.length) { x = cfg.mcq(bank[bi++]); x.y = 'mc'; }
-      else if (t === 'tf') {
-        var want = truths[ti++], z = (want ? tT : tF).shift() || (want ? tF : tT).shift();
-        if (z) x = stmtTf(z);
-        var alt = null; /* a kívánt igazságértékű állítást keressük (kiegyensúlyozás); ha nincs, a másik is jó */
-        while (!x && bi < bank.length) { var c = derivedTf(bank[bi++], want); if (c && c.a === (want ? 0 : 1)) x = c; else if (c && !alt) alt = c; }
-        if (!x) x = alt;
-      } else if (t === 'map' && maps.length) {
-        var mq = maps.shift(), ml = lvlAt(out0.length, n);
-        if (ml === 3) { var mp0 = S.mapGuess.maps[mq.m] || {}; x = { y: 'map', q: mq.q, m: mq.m, p: mq.p, km: mp0.maxKm || 1000, i: mq.i, s: '🗺️ ' + (mp0.t || S.t('Térkép')) }; } /* nehéz: nincs pötty – bökj a helyére */
-        else x = mapChoice(mq, ml);
-      } else if (t === 'num' && nums.length) {
-        var u = nums.shift();
-        x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
-        if (u.ev) { x.ev = 1; x.w = u.a >= 1700 ? 60 : 150; x.u = ''; }
-      } else if (t === 'ord') { x = gen(makeOrd); if (x) x.s = S.t('↕️ Sorba rendezés'); }
-      else if (t === 'pair') { x = gen(makePair); x.s = S.t('🔗 Párosítás'); }
-      else if (t === 'part') { x = makePart(usedM, cfg); if (!x) { usedM = {}; x = makePart(usedM, cfg); } }
-      if (!x) { var u2 = nums.shift() || NUM[rnd(NUM.length)]; x = { y: 'num', q: u2.q, a: u2.a, u: u2.ev ? '' : (u2.u || ''), i: u2.i || '', s: S.t('🔢 Számtipp') }; if (u2.ev) { x.ev = 1; x.w = u2.a >= 1700 ? 60 : 150; } }
-      x.sec = secs(x, cfg.seconds); if (x.g) x.sec = Math.max(x.sec, TYPES.map.min);
-      out0.push(x);
+    function numRound(u) {
+      var x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
+      if (u.ev) { x.ev = 1; x.w = u.a >= 1700 ? 60 : 150; x.u = ''; }
+      numV.push(numKey(u)); if (u.k) numK[u.k] = 1;
       return x;
-    });
+    }
+    function one(t, p) {
+      var x = null;
+      if (t === 'mc') {
+        var it = take(bank, mcOk, tgt(p), itLv); if (!it) return null;
+        x = cfg.mcq(it); x.y = 'mc'; mcQ.push(it.q);
+      } else if (t === 'tf') {
+        var want = tg.want(), z = take(want ? tT : tF, stOk, tgt(p), zLv) || take(want ? tF : tT, stOk, tgt(p), zLv);
+        if (z) { x = stmtTf(z); stmts.push(z.s); }
+        else { var r = takeDerived(want, tgt(p)); if (!r) return null; x = r.x; stmts.push(r.it.q.q + ' ' + x.real); }
+        tg.got(x.a === 0);
+      } else if (t === 'map') {
+        for (var g = 0; g < 8 && !x; g++) {
+          var mq = take(maps, function (m) { return !numK[m.id] && !leaks(m.q + ' ' + (m.i || '')); }, 0); if (!mq) return null;
+          var ml = lvlAt(p, n);
+          if (ml === 3) { var mp0 = S.mapGuess.maps[mq.m] || {}; x = { y: 'map', q: mq.q, m: mq.m, p: mq.p, km: mp0.maxKm || 1000, i: mq.i, s: '🗺️ ' + (mp0.t || S.t('Térkép')) }; } /* nehéz: nincs pötty – bökj a helyére */
+          else x = mapChoice(mq, ml);
+          if (x) mapK[mq.id] = 1;
+        }
+      } else if (t === 'num') {
+        var u = take(nums, function (v) { return !(v.k && mapK[v.k]) && !hasNum(shown, numKey(v)); }, 0); if (!u) return null;
+        x = numRound(u);
+      } else if (t === 'ord') { x = gen(makeOrd); if (x) x.s = S.t('↕️ Sorba rendezés'); }
+      else if (t === 'pair') { x = gen(makePair); if (x) x.s = S.t('🔗 Párosítás'); }
+      else if (t === 'part') {
+        var pc = cfg; /* 🎯 a rajzos kör is a kérdéssor nehézségét követi (N:1 → 3 kártya, N:3 → 6, N:L → egyre több) */
+        if (nd) { pc = {}; for (var kk in cfg) if (cfg.hasOwnProperty(kk)) pc[kk] = cfg[kk]; pc.lv = lvlAt(p, n); }
+        for (var pt = 0; pt < 5; pt++) { /* a rajz magyarázata se árulja el egy számtipp válaszát (pl. „6371 km”) */
+          x = makePart(usedM, pc); if (!x) { usedM = {}; x = makePart(usedM, pc); }
+          if (!x || !leaks(roundTxt(x))) break;
+          x = null;
+        }
+      }
+      if (x && x.y !== 'num') shown += ' · ' + digitsOf(roundTxt(x));
+      return x;
+    }
+    var out = [], dead = {};
+    for (var si = 0; si < seq.length; si++) {
+      /* ha a kiosztott fajtából már nincs (elfogyott a téma), a kiválasztott többi fajtából pótolunk – témán kívüli tartalom nélkül */
+      var order = [seq[si]].concat(shuf(types.filter(function (t) { return t !== seq[si]; }))), x = null;
+      if (out.length) { var last = out[out.length - 1].y; order.sort(function (a, b) { return (a === seq[si] ? 0 : a === last ? 2 : 1) - (b === seq[si] ? 0 : b === last ? 2 : 1); }); }
+      for (var oi = 0; oi < order.length && !x; oi++) {
+        if (dead[order[oi]]) continue;
+        x = one(order[oi], out.length);
+        if (!x) dead[order[oi]] = 1;
+      }
+      if (!x) break; /* egyik kiválasztott fajtából sincs több */
+      x.sec = secs(x, cfg.seconds); if (x.g) x.sec = Math.max(x.sec, TYPES.map.min);
+      out.push(x);
+    }
     return out;
   }
   /* 🗺️ Térképes kör = 4 betűjelű pötty a térképen, ezek közül egy a helyes hely (feleletválasztós, y: 'mc' + g: pontok).
@@ -357,11 +534,11 @@
     if (y === 'map') {
       if (!v || !isFinite(v[0])) return { c: 0, ok: false, km: Infinity };
       var km = S.mapGuess ? S.mapGuess.distanceKm(v, x.p) : Infinity, sc = S.mapGuess ? S.mapGuess.score(km, x.km) : 0;
-      return { c: sc / 1000, ok: sc >= 700, km: km, ll: v };
+      return { c: sc / 1000, ok: km <= (x.km || 1000) * 0.004, near: sc >= 700, km: km, ll: v }; /* ok = telitalálat (ez számít „helyes” válasznak), near = nagyon közel */
     }
     if (y === 'num') {
       var d = v - x.a, e = x.w ? Math.abs(d) / x.w : Math.abs(d) / Math.max(1, Math.abs(x.a)) / 0.5, c = Math.max(0, 1 - e);
-      return { c: c, ok: c >= 0.7 || d === 0, diff: d, g: v };
+      return { c: c, ok: d === 0, near: c >= 0.7, diff: d, g: v }; /* ok = pontos tipp (ez számít „helyes” válasznak), near = nagyon közel */
     }
     if (y === 'ord') {
       if (!v) return { c: 0, ok: false, pos: 0 };
@@ -374,7 +551,9 @@
     }
     if (y === 'pair') {
       if (!v) return { c: 0, ok: false, m: 0 };
-      n = x.l.length; var m = 0; for (i = 0; i < n; i++) if (v[i] === x.a[i]) m++;
+      n = x.l.length; var m = 0;
+      if (v.length !== n || v.some(function (j, ii) { return !(j >= 0 && j < n) || v.indexOf(j) !== ii; })) return { c: 0, ok: false, m: 0, arr: v }; /* csak érvényes párosítás (minden jobb oldali elem egyszer) */
+      for (i = 0; i < n; i++) if (v[i] === x.a[i]) m++;
       return { c: m / n, ok: m === n, m: m, arr: v };
     }
     if (y === 'part') return S.rajzkereso.grade(x, k);
@@ -383,7 +562,7 @@
 
   /* a témától független (általános műveltségi) körfajták – a szobában külön jelöljük, és konkrét témánál alapból nincsenek bekapcsolva */
   var GENERAL = { map: 1, num: 1, ord: 1, pair: 1, part: 1 };
-  S.duhongo = { TYPES: TYPES, ORDER: ORDER, GENERAL: GENERAL, selfOk: selfOk, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
+  S.duhongo = { TYPES: TYPES, ORDER: ORDER, GENERAL: GENERAL, selfOk: selfOk, capacity: capacity, NUM: NUM, ORD_SETS: ORD_SETS, ELEM: ELEM, SI: SI, make: make, grade: grade, encode: encode, decode: decode, secs: secs, fmtN: fmtN, yearTxt: yearTxt };
   /* a „part” fajta kirajzolása / kezelése: S.duhongo.part = S.rajzkereso (body, mount, ready, ans, fb, HINT) */
   Object.defineProperty(S.duhongo, 'part', { enumerable: true, get: function () { return S.rajzkereso; } });
 })();

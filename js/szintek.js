@@ -43,6 +43,10 @@
   ];
   var DX = { '12': [1, 2], '23': [2, 3] };
   function aud(n) { return DIFFS.filter(function (x) { return x.id === String(n); })[0] || (DX[n] ? { id: String(n), ico: '', t: '', d: '', lv: DX[n] } : null); }
+  /* A nehézség-szűrő csak a „lv” mezővel bíró (Családi kvíz) kérdésekre / állításokra hat: a szint nélküli kérdés minden
+   * N-en átmegy. Vegyes forrásnál (pl. g:csaladi,g:fizika,N:3) így a nem családi rész nincs nehézség szerint szűrve – a
+   * felület a nehézség-választót is csak Családi forrásnál mutatja (hasCsal), a címke pedig ilyenkor csak a családi részre
+   * értendő; a 📈 létra (N:L – js/szobak.js ladder, js/duhongo.js make) a szint nélküli kérdést közepesnek (2) veszi. */
   function lvOk(n, lv) { var a = aud(n); return !a || !lv || a.lv.indexOf(+lv) >= 0; }
   var STAGE = { altalanos: 'alt', kozep: 'koz', szakma: 'szakma', elet: 'elet', sport: 'elet' };
   var stageOf = null;

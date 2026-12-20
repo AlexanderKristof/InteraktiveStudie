@@ -6376,3 +6376,8 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
 .szbd-dots { margin-bottom: 10px; }
 .szbd-dopts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 520px) { .szbd-dopts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* párbajszoba: a kérdésszám melletti forrás-infó, régi szerver jelzése, kilépett lobbitag */
+.szs-pool { display: block; margin-top: 4px; }
+.szs-pool.szs-warn { color: var(--warn); font-weight: 600; }
+.szs-old { margin: 0 0 10px; padding: 6px 10px; border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface-2); }
+.szb-pl.off small { font-size: .8em; }

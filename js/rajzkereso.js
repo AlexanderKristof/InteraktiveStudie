@@ -45,7 +45,8 @@
   function noText(s) { return String(s || '').replace(/<text\b[\s\S]*?<\/text>/g, '').replace(/<title\b[\s\S]*?<\/title>/g, ''); }
 
   /* ---------------------------------------------------------------- szint */
-  /* a Dühöngő-beállítás szintje: 'altalanos' | 'kozep' | 'egyetem' (vagy 'konnyu' | 'kozepes' | 'nehez', 1–3); alapból közepes */
+  /* a Dühöngő-beállítás szintje: 'altalanos' | 'kozep' | 'egyetem' (vagy 'konnyu' | 'kozepes' | 'nehez', 1–3); alapból közepes.
+   * A Családi kvíz nehézségét (N:1|2|3|L) a js/duhongo.js make() körönként számként adja át (cfg.lv: 1–3) – az erősebb a spec szintjénél. */
   function level(cfg) {
     var v = cfg && (cfg.szint != null ? cfg.szint : cfg.lvl != null ? cfg.lvl : cfg.level != null ? cfg.level : cfg.lv);
     if ((v == null || v === '') && cfg && S.szintek && S.szintek.parse && typeof cfg.k === 'string') v = S.szintek.parse(cfg.k).lv; /* a kérdések forrása (js/szintek.js spec) */

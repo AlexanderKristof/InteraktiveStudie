@@ -3,6 +3,19 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-szoba-javitasok', date: '2026-12-20', title: '🛠️ Online szoba: logikai hibák javítása (időzítés, kérdések, pontozás)',
+    plus: [['50+', 'javított hiba az online szobában (4 átnézésből)'], ['0', 'témán kívüli kérdés a témás Dühöngőben (előtte: 229 tesztmeccsből)'], ['0', 'elárult válasz egy meccsen belül (előtte: 84 / 300 meccs)'], ['10 mp', 'után indul a következő kérdés, ha a léptető gazda kilépett (előtte 2 perc)']],
+    items: [
+      ['⏱ A gazda „Tovább” gombja már nem írhatja át utólag a korábbi kérdések idejét – a leadott válaszok érvényesek maradnak', '#/szoba'],
+      ['👑 Ha a léptető gazda kilép, a játék magától megy tovább, és a szoba a végén akkor is lezárul; a lobbiból kilépőre nem vár a játék', '#/szoba'],
+      ['🔥 Dühöngő: csak a választott témából kérdez (kevés kérdésnél rövidebb lesz a meccs), a nehézségi szintet a képes és a vegyes körök is követik', '#/szoba'],
+      ['🧩 Nincs több elárult válasz (egy kör évszáma egy másik kör megoldása), dupla tény, eldönthetetlen igaz/hamis vagy átfedő korszak a sorba rendezésben', '#/szoba'],
+      ['🎯 Pontosabb pontozás és visszajelzés: döntetlen tippnél kiírja, ki kapta a +100-at; a sorba rendezés részpontja a jó helyek arányát követi', '#/szoba'],
+      ['👋 Aki menet közben lép be, nem kap hamis „Nem válaszoltál” üzeneteket, és a kimaradt kérdések nem kerülnek a hibái közé', '#/szoba'],
+      ['📋 Kevés kérdésnél figyelmeztet a beállítás, nem lehet két egyforma becenév, és a háttérbe tett alkalmazás csak a már kiválasztott válaszokat küldi el', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty vagy szabad bökés) és pontosabb számtipp-visszajelzés',
     plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint: 2 hihető pötty · 4 hihető pötty · pötty nélkül'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
     items: [
