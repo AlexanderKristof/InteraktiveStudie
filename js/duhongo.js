@@ -23,7 +23,7 @@
   var TYPES = {
     mc: { ico: '📝', t: S.t('Feleletválasztós'), min: 0 },
     tf: { ico: '⚖️', t: S.t('Igaz vagy hamis'), min: 0 },
-    map: { ico: '🗺️', t: S.t('Térképes tipp'), min: 30 },
+    map: { ico: '🗺️', t: S.t('Térkép – melyik pötty?'), min: 30 },
     num: { ico: '🔢', t: S.t('Számtipp'), min: 20 },
     ord: { ico: '↕️', t: S.t('Sorba rendezés'), min: 30 },
     pair: { ico: '🔗', t: S.t('Párosítás'), min: 30 },
@@ -277,6 +277,10 @@
       if (pick) usedX[txt(pick)] = 1;
       return pick;
     }
+    /* 🗺️ térképes kör nehézsége: a kérdéssor nehézsége (N:1|2|3; N:L = a meccs során egyre nehezebb), alapból közepes */
+    var nd = S.szintek && cfg.k ? S.szintek.parse(cfg.k).n : '';
+    function lvlAt(i, tot) { return nd === '1' || nd === '3' ? +nd : nd === 'L' ? (tot < 2 ? 2 : 1 + Math.min(2, Math.floor(3 * i / tot))) : 2; }
+    var out0 = [];
     var out = seq.map(function (t) {
       var x = null;
       if (t === 'mc' && bi < bank.length) { x = cfg.mcq(bank[bi++]); x.y = 'mc'; }
@@ -287,8 +291,7 @@
         while (!x && bi < bank.length) { var c = derivedTf(bank[bi++], want); if (c && c.a === (want ? 0 : 1)) x = c; else if (c && !alt) alt = c; }
         if (!x) x = alt;
       } else if (t === 'map' && maps.length) {
-        var m = maps.shift(), mp = S.mapGuess.maps[m.m] || {};
-        x = { y: 'map', q: m.q, m: m.m, p: m.p, km: mp.maxKm || 1000, i: m.i, s: '🗺️ ' + (mp.t || S.t('Térkép')) };
+        x = mapChoice(maps.shift(), lvlAt(out0.length, n));
       } else if (t === 'num' && nums.length) {
         var u = nums.shift();
         x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
@@ -297,10 +300,32 @@
       else if (t === 'pair') { x = gen(makePair); x.s = S.t('🔗 Párosítás'); }
       else if (t === 'part') { x = makePart(usedM, cfg); if (!x) { usedM = {}; x = makePart(usedM, cfg); } }
       if (!x) { var u2 = nums.shift() || NUM[rnd(NUM.length)]; x = { y: 'num', q: u2.q, a: u2.a, u: u2.ev ? '' : (u2.u || ''), i: u2.i || '', s: S.t('🔢 Számtipp') }; if (u2.ev) { x.ev = 1; x.w = u2.a >= 1700 ? 60 : 150; } }
-      x.sec = secs(x, cfg.seconds);
+      x.sec = secs(x, cfg.seconds); if (x.g) x.sec = Math.max(x.sec, TYPES.map.min);
+      out0.push(x);
       return x;
     });
     return out;
+  }
+  /* 🗺️ Térképes kör = 4 betűjelű pötty a térképen, ezek közül egy a helyes hely (feleletválasztós, y: 'mc' + g: pontok).
+   * A rossz pöttyök a többi térképes kérdés valós helyei ugyanazon a térképen. Nehézség (lv):
+   * 1 – mind a 3 messze van a helyestől · 2 – 1 közeli, 2 messzi (a 4-ből 2 hihető) · 3 – a 3 legközelebbi hely (mind a 4 hihető). */
+  function mapChoice(m, lv) {
+    var MG = S.mapGuess, mp = MG.maps[m.m] || {}, km = mp.maxKm || 1000, vw = mp.view, sep = km * 0.06;
+    var seenP = {}, cand = [];
+    (MG.questions || []).forEach(function (o) {
+      if (!o || o.id === m.id || !o.p) return;
+      if (vw && !(o.p[0] >= vw[0] && o.p[0] <= vw[2] && o.p[1] >= vw[1] && o.p[1] <= vw[3])) return;
+      var key = Math.round(o.p[0] * 10) + ',' + Math.round(o.p[1] * 10); if (seenP[key]) return; seenP[key] = 1;
+      var d = MG.distanceKm(o.p, m.p); if (d >= sep) cand.push({ p: o.p, d: d });
+    });
+    cand.sort(function (a, b) { return a.d - b.d; });
+    var near = cand.slice(0, 5), far = cand.slice(Math.ceil(cand.length / 2)); /* a legközelebbi 5 hely · a messzebbik fele */
+    var want = lv === 1 ? [far, far, far] : lv === 3 ? [near, near, near] : [near, far, far], pick = [m.p];
+    function ok(c) { return pick.every(function (q) { return MG.distanceKm(q, c.p) >= sep; }); }
+    want.forEach(function (list) { var c = (list === near ? list : shuf(list)).filter(ok)[0]; if (c) pick.push(c.p); }); /* nehéznél a legközelebbiek */
+    shuf(cand).forEach(function (c) { if (pick.length < 4 && ok(c)) pick.push(c.p); });
+    if (pick.length < 4) return null;
+    return { y: 'mc', mapq: 1, q: m.q, o: ['📍', '📍', '📍', '📍'], g: pick, a: 0, gm: m.m, x: m.i || '', s: '🗺️ ' + (mp.t || S.t('Térkép')), lv: lv };
   }
   function secs(x, base) { var t = TYPES[x.y || 'mc'] || TYPES.mc; return Math.max(base || 20, t.min); }
 

@@ -9,7 +9,7 @@
  *   – a, b: [hosszúság, szélesség] fokban; distanceKm: gömbi (haversine) távolság km-ben, R = 6371 km
  *   – score(km, maxKm): 0–1000 pont, 10-re kerekítve; telitalálat (≈0 km) = 1000
  *   – render(...) egy vezérlőt ad vissza: { pick, distanceTo(id, ll), highlight, mark, line, focus, reset, clearMarks, destroy, … }
- *     opts: { onPick(ll, info), labels, quizOnly, hide: ['p'], height } – info: { x, y, id (a bökött terület), tiny } */
+ *     opts: { onPick(ll, info), labels, quizOnly, hide: ['p', 'tiny'], height } – 'tiny': a mikroállamok jelölőköre se – info: { x, y, id (a bökött terület), tiny } */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -210,7 +210,7 @@
       '<g class="tj-deco">' + M.deco.map(function (o) { return pathEl(o, o.t === 'a' ? 'tj-lake' : 'tj-dr'); }).join('') + '</g>' +
       '<g class="tj-lakes">' + M.items.filter(function (o) { return o.t === 'a' && o.k === 'to'; }).map(function (o) { return pathEl(o, 'tj-lake tj-ar'); }).join('') + '</g>' +
       '<g class="tj-lines">' + M.items.filter(function (o) { return o.t === 'l'; }).map(function (o) { return pathEl(o, 'tj-line'); }).join('') + '</g>' +
-      '<g class="tj-tiny">' + M.items.filter(function (o) { return o.tiny && (o.q || M.m.layer === 'hu'); }).map(function (o) { return '<circle class="tj-tm" data-id="' + esc(o.id) + '" data-r="5" cx="' + o.c[0].toFixed(1) + '" cy="' + o.c[1].toFixed(1) + '" r="5"/>'; }).join('') + '</g>' +
+      '<g class="tj-tiny">' + (hide.indexOf('tiny') >= 0 ? [] : M.items).filter(function (o) { return o.tiny && (o.q || M.m.layer === 'hu'); }).map(function (o) { return '<circle class="tj-tm" data-id="' + esc(o.id) + '" data-r="5" cx="' + o.c[0].toFixed(1) + '" cy="' + o.c[1].toFixed(1) + '" r="5"/>'; }).join('') + '</g>' +
       '<g class="tj-pts">' + (hide.indexOf('p') >= 0 ? '' : M.items.filter(function (o) { return o.t === 'p'; }).map(function (o) { return '<circle class="tj-pt tj-k-' + o.k + '" data-id="' + esc(o.id) + '" data-r="4" cx="' + o.xy[0].toFixed(1) + '" cy="' + o.xy[1].toFixed(1) + '" r="4"/>'; }).join('')) + '</g>' +
       '<g class="tj-labels"></g><g class="tj-marks"></g></svg>';
     container.innerHTML = '<div class="tj-map" id="tjm' + my + '"><div class="tj-svgbox">' + svg + '</div>' +

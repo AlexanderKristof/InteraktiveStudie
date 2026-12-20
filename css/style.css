@@ -6367,3 +6367,12 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
 .szb-toast.mid { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
 .szb-toast.out { opacity: 0; transform: translateX(-50%) translateY(12px); }
 @media (prefers-reduced-motion: reduce) { .szb-toast { transition: none; } }
+/* 🗺️ Dühöngő térképes kör: 4 betűjelű pötty */
+.tj-mk.szbd-dp { fill: #f08c00; }
+.tj-mk.szbd-dp.szbd-me { fill: var(--accent); }
+.tj-mk.szbd-dp.szbd-dx { fill: #adb5bd; }
+.tj-mk.szbd-dp.szbd-me.szbd-dx { fill: var(--bad); }
+.tj-mk.szbd-dp.tj-target { fill: var(--ok); }
+.szbd-dots { margin-bottom: 10px; }
+.szbd-dopts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 520px) { .szbd-dopts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

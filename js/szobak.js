@@ -297,9 +297,10 @@
     var cnt = {}, prev = [];
     Q.forEach(function (x) {
       if (!x || (x.y && x.y !== 'mc') || !Array.isArray(x.o) || typeof x.a !== 'number' || x.o[x.a] == null) return;
-      var m = x.o.length, t = pickSlot(m, cnt, prev), right = x.o[x.a], rest = S.shuffle(x.o.filter(function (o, i) { return i !== x.a; }));
-      rest.splice(t, 0, right);
-      x.o = rest; x.a = t; cnt[t] = (cnt[t] || 0) + 1; prev.push(t);
+      var m = x.o.length, t = pickSlot(m, cnt, prev), idx = S.shuffle(x.o.map(function (o, i) { return i; }).filter(function (i) { return i !== x.a; }));
+      idx.splice(t, 0, x.a);
+      x.o = idx.map(function (i) { return x.o[i]; }); if (Array.isArray(x.g)) x.g = idx.map(function (i) { return x.g[i]; }); /* 🗺️ a térképes kör pöttyei a betűkkel együtt mozognak */
+      x.a = t; cnt[t] = (cnt[t] || 0) + 1; prev.push(t);
     });
     return Q;
   }
@@ -797,16 +798,29 @@
       if (y === 'map' || y === 'num') {
         p = Math.round(90 * g.c) * 10;
         var e = y === 'map' ? g.km : Math.abs(g.diff);
-        if (g.c > 0 && (!best || e < best.e || (e === best.e && +a.t < best.t))) best = { id: id, e: e, t: +a.t };
+        if (isFinite(e) && (!best || e < best.e || (e === best.e && +a.t < best.t))) best = { id: id, e: e, t: +a.t }; /* a legközelebbi tipp akkor is +100, ha messze volt */
       } else if (g.ok) p = pts(true, y === 'mc' || y === 'tf' ? Math.max(s, +a.t - WIN) : +a.t, s, T, lp);
       else if (y === 'part') p = Math.round(20 * g.c) * 10;
       else if (y === 'ord') p = Math.round(Math.max(0, 2 * g.c - 1) * 60) * 10;
       else if (y === 'pair') p = Math.round(g.c * 60) * 10;
       else p = 0;
       out[id] = { g: g, p: p, best: false };
+      if (y === 'map' || y === 'num') out[id].e = e;
     });
     if (best) { out[best.id].p += 100; out[best.id].best = true; }
     return out;
+  }
+  /* 🎯 térkép / számtipp: a visszajelzés a valódi közelséget mondja („Részben jó” helyett) –
+   * pontos tipp · nagyon közel (≥ 700 pont értékű közelség) · a kör legközelebbi tippje · hányadik legközelebb volt */
+  function nearInfo(x, s, all) {
+    var y = (x && x.y) || 'mc', g = s && s.g; if (!g) return null;
+    var exact = y === 'num' ? g.diff === 0 : g.km <= (x.km || 1000) * 0.004;
+    if (exact) return { c: 'ok', t: S.t('🎯 Pontos tipp!') };
+    if (g.ok) return { c: 'ok', t: S.t('🎯 Nagyon közel!') };
+    if (s.best) return { c: 'part', t: S.t('⭐ Te voltál a legközelebb!') };
+    var rk = 1; if (all) Object.keys(all).forEach(function (k) { var o = all[k]; if (o && o !== s && isFinite(o.e) && o.e < s.e) rk++; });
+    var many = all && Object.keys(all).length > 1;
+    return { c: s.p > 0 ? 'part' : 'bad', t: many ? S.t('📏 {n}. legközelebb', { n: rk }) : g.c >= 0.4 ? S.t('📏 Közel jártál') : S.t('📏 Messze volt') };
   }
   var WIN = 2000; /* = S.kattintas.WIN (js/parbaj.js) – itt rögzítve, mert minden kliensnek ugyanígy kell számolnia */
   function pts(ok, t, s, T, lp) { /* 800 + max. 200 gyorsasági bónusz; lobbimester-szobában p + max. b */
@@ -1365,7 +1379,8 @@
       var pre = r.v ? '' : (subOf(mine, q) ? S.t('⏰ Későn érkezett. ') : S.t('⏰ Nem válaszoltál. '));
       if (y === 'mc') return { ok: 0, t: pre + S.t('❌ A helyes: {l}) {o}', { l: L(x, x.a), o: plainTxt(x.o[x.a]) }) };
       if (y === 'tf') return { ok: 0, t: pre + (x.a ? S.t('❌ Az állítás HAMIS volt.') : S.t('❌ Az állítás IGAZ volt.')) };
-      if (y === 'num') return { ok: p ? 2 : 0, t: pre + (p ? '🎯 +' + fmtPts(p) + ' · ' : '❌ ') + S.t('A helyes: {v}', { v: numTxt(x, x.a) }) };
+      if ((y === 'num' || y === 'map') && r.v && sc) { var ni = nearInfo(x, sc, null); return { ok: ni.c === 'ok' ? 1 : ni.c === 'part' ? 2 : 0, t: ni.t + (p ? ' +' + fmtPts(p) : '') + (y === 'num' ? ' · ' + S.t('A helyes: {v}', { v: numTxt(x, x.a) }) : '') }; }
+      if (y === 'num') return { ok: 0, t: pre + '❌ ' + S.t('A helyes: {v}', { v: numTxt(x, x.a) }) };
       return { ok: p ? 2 : 0, t: pre + (p ? S.t('🟡 Részben jó: +{p}', { p: fmtPts(p) }) : S.t('❌ Most nem sikerült.')) };
     }
     function plainTxt(s) { var d = document.createElement('div'); d.innerHTML = S.inline(String(s == null ? '' : s)); return d.textContent; }
@@ -1615,7 +1630,7 @@
     function mixRules(ty, n) {
       var D = S.duhongo, R = {
         mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>200</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 200</b>'),
-        map: S.t('bökj a térképre – a közelség legfeljebb <b>900</b> ') + S.t('pont, a kör legjobbja') + S.t(' <b>+100</b> (egyenlő távolságnál a gyorsabb)'),
+        map: S.t('4 betűjelű pötty a térképen, egy a helyes: <b>800 + 200</b> gyorsasági bónusz, rossz: 0 (a nehézség szerint a pöttyök messze vagy közel vannak egymáshoz)'),
         num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>900</b>') + S.t(', a legjobb') + ' <b>+100</b>',
         ord: S.t('hibátlan sorrend <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
         part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 200</b>, rossz: 0') };
@@ -1778,6 +1793,7 @@
       sel = k; selQ = TL.q; selAt = win ? Date.now() : 0;
       box.querySelectorAll('.szb-opt').forEach(function (b) { var on = +b.dataset.k === k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
       if (win && S.kattintas) S.kattintas.mark(box.querySelectorAll('.szb-opt'), k, selAt);
+      if (x.g && mapCtl) dotMarks(x, k, false);
       setFinal();
     }
     function WIN_GUARD() { return S.kattintas ? S.kattintas.GUARD : 300; }
@@ -1815,7 +1831,7 @@
       var y = qy(x);
       if (y === 'mc' || y === 'tf') {
         return (y === 'tf' ? '<p class="szbd-st">' + (x.dv ? '' : '<span class="muted">' + S.t('Az állítás:') + '</span> ') + S.inline(x.st) + '</p>' : '') +
-          '<div class="szb-opts' + (y === 'tf' ? ' szbd-tf' : '') + '" role="group" aria-label="' + S.esc(S.t('Válaszlehetőségek')) + '">' + x.o.map(function (o, k) {
+          (x.g ? '<div class="szbd-map szbd-dots" id="szbd-map"></div>' : '') + '<div class="szb-opts' + (y === 'tf' ? ' szbd-tf' : '') + (x.g ? ' szbd-dopts' : '') + '" role="group" aria-label="' + S.esc(S.t('Válaszlehetőségek')) + '">' + x.o.map(function (o, k) {
             var cls = rev ? (k === x.a ? ' ok' : chosen === k ? ' bad' : ' dim') : chosen === k ? ' sel' : '', pend = !locked && chosen === k && selAt && S.kattintas;
             return '<button type="button" class="szb-opt' + cls + (pend ? ' kv-sel' : '') + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '><span class="szb-l' + (y === 'mc' && isLm() ? ' lm-c' + k : '') + '">' + (y === 'mc' && isLm() ? '<i aria-hidden="true">' + SHAPE[k] + '</i>' : '') + L(x, k) + '</span><span>' + (y === 'tf' ? (k ? '❌ ' : '✅ ') : '') + S.inline(o) + '</span>' + (pend ? S.kattintas.tag(selAt) : '') + '</button>';
           }).join('') + '</div>';
@@ -1900,6 +1916,29 @@
       mapCtl.mark(x.p, 'tj-target');
       if (pts2.length > 1) mapCtl.focusPoints(pts2);
     }
+    /* 🗺️ térképes kör: 4 betűjelű pötty (x.g) – bökés a térképen = a legközelebbi pötty; eredménynél a helyes zöld,
+     * a többi játékos választása a pötty mellett (becenév) */
+    function mountDots(x, chosen, rev) {
+      var host = box.querySelector('#szbd-map'); if (!host || !S.mapGuess) return;
+      var canPick = !rev && !subOf(mine, TL.q);
+      mapCtl = S.mapGuess.render(host, x.gm, { hide: ['p', 'tiny'], onPick: canPick ? function (ll) {
+        if (!TL || TL.ph !== 'q' || subOf(mine, TL.q)) return;
+        var bk = 0, bd = Infinity; x.g.forEach(function (p, k) { var d = S.mapGuess.distanceKm(ll, p); if (d < bd) { bd = d; bk = k; } });
+        choose(bk);
+      } : null });
+      if (!mapCtl) return;
+      host._ctl = mapCtl;
+      dotMarks(x, chosen, rev);
+      mapCtl.focusPoints(x.g);
+    }
+    function dotMarks(x, chosen, rev) {
+      var who = {}; if (rev) TL.elig.forEach(function (p) { var a = TL.valid[p.id]; if (a) (who[+a.k] = who[+a.k] || []).push(p.nick); });
+      mapCtl.clearMarks();
+      x.g.forEach(function (p, k) {
+        var cls = 'szbd-dp' + (chosen === k ? ' szbd-me' : '') + (rev ? (k === x.a ? ' tj-target' : ' szbd-dx') : '');
+        mapCtl.mark(p, cls, L(x, k) + (rev && who[k] ? ' · ' + who[k].join(', ') : ''));
+      });
+    }
     /* 🎯 Keresd meg a rajzon!: a kártyák kirajzolása és kezelése a js/rajzkereso.js-ben (S.rajzkereso) */
     function mountPart(x, chosen, rev) {
       var sc = TL.sc || {}, others = rev ? TL.elig.map(function (p) { var g = TL.valid[p.id] && sc[p.id] && sc[p.id].g; return g && g.h >= 0 ? { k: g.h, nick: p.nick, cls: colorOf(p) } : null; }).filter(Boolean) : null;
@@ -1921,10 +1960,11 @@
     function roundBanner(x) {
       var sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id];
       function st(s) { return s && s.g && s.g.ok ? 'ok' : s && s.p > 0 ? 'part' : 'bad'; }
-      var cls = my ? st(my) : 'bad', ico = { ok: '✅', part: '🟡', bad: '❌' };
-      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + ico[cls] + '</span><span class="szb-rb-txt">' +
-        (cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine || !myV ? S.t('Nem érkezett válaszod.') : S.t('Nem talált.')) +
-        '</span><b class="szb-rb-pt">+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont') + (isLm() && me() ? ' · ' + S.t('{n}. hely', { n: rankIn(sorted(), mine) }) : '') + '</b>' + (my && my.best ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + '</div>';
+      var cls = my ? st(my) : 'bad', ico = { ok: '✅', part: '🟡', bad: '❌' }, yy = (x && x.y) || 'mc', ni = my && (yy === 'map' || yy === 'num') ? nearInfo(x, my, sc) : null;
+      if (ni) cls = ni.c;
+      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + (ni ? (ni.c === 'ok' ? '🎯' : ni.c === 'part' ? '📏' : '❌') : ico[cls]) + '</span><span class="szb-rb-txt">' +
+        (ni ? ni.t.replace(/^\S+ /, '') : cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine || !myV ? S.t('Nem érkezett válaszod.') : S.t('Nem talált.')) +
+        '</span><b class="szb-rb-pt">+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont') + (isLm() && me() ? ' · ' + S.t('{n}. hely', { n: rankIn(sorted(), mine) }) : '') + '</b>' + (my && my.best && !ni ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + '</div>';
       if (isLm()) return '<div class="szb-rb" role="status">' + big + '</div>'; /* sok játékos: a többiek eredménye a kivetítőn */
       var others = TL.elig.filter(function (p) { return p !== mine; }).map(function (p) {
         var s2 = TL.valid[p.id] && sc[p.id], c = s2 ? st(s2) : 'bad';
@@ -1936,7 +1976,7 @@
       var y = qy(x), sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id], fb = '';
       var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? S.t(' ⭐ a kör legjobbja') : '') : '';
       var late = !myV ? (mySub ? S.t('⏰ Későn érkezett a válaszod.') : S.t('⏰ Nem véglegesítettél időben.')) : '';
-      if (y === 'mc') fb = my && my.g.ok ? '<p class="szb-fb ok">✅ Helyes!' + plus + '</p>' : '<p class="szb-fb bad">' + (late || S.t('❌ Nem talált.')) + S.t(' A helyes válasz: <b>') + S.inline(x.o[x.a]) + '</b></p>';
+      if (y === 'mc') fb = my && my.g.ok ? '<p class="szb-fb ok">✅ Helyes!' + plus + '</p>' : '<p class="szb-fb bad">' + (late || S.t('❌ Nem talált.')) + S.t(' A helyes válasz: <b>') + (x.g ? L(x, x.a) + S.t(' pötty') : S.inline(x.o[x.a])) + '</b></p>';
       else if (y === 'tf') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok">✅ Helyes!' + plus : 'bad">' + (late || S.t('❌ Nem talált.'))) + S.t(' Az állítás <b>') + (x.a ? 'HAMIS' : 'IGAZ') + '</b>.' + (x.a && x.real ? S.t(' A helyes válasz: <b>') + S.inline(x.real) + '</b>' : '') + '</p>';
       else if (y === 'num') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">' + S.t('🎯 A helyes válasz:') + ' <b>' + esc(numTxt(x, x.a)) + '</b>' + (my ? ' · a tipped: ' + esc(numTxt(x, my.g.g)) + ' (' + esc(diffTxt(x, my.g.diff)) + ')' + plus : ' · ' + late) + '</p>';
       else if (y === 'map') fb = '<p class="szb-fb ' + (my && my.g.ok ? 'ok' : my ? 'wait' : 'bad') + '">' + (my ? '📏 ' + esc(kmTxt(my.g.km)) + S.t(' a helyes ponttól.') + plus : late) + '</p><p class="muted szbd-legend"><i class="szbd-dot szbd-ok"></i>' + S.t('zöld pont: a helyes hely · a színes pontok a játékosok tippjei') + '</p>';
@@ -1969,6 +2009,7 @@
       tf: S.t('Döntsd el: igaz vagy hamis az állítás (billentyű: I / H). 2 mp múlva magától elküldődik – ugyanarra koppintva azonnal.'),
       num: S.t('Írd be a tipped (egész szám), majd véglegesítsd (Enter). Aki közelebb van, több pontot kap.'),
       map: S.t('Bökj a térképre (nagyíthatsz is), egy pin jelenik meg – áthelyezheted –, majd véglegesítsd. A távolság számít.'),
+      mapdot: S.t('Bökj a szerinted helyes pöttyre a térképen (nagyíthatsz is), vagy válaszd a betűjét alul, majd véglegesítsd.'),
       ord: S.t('Koppints az elemekre a helyes sorrendben, majd véglegesítsd.'),
       pair: S.t('Párosíts minden elemet, majd véglegesítsd.'),
       part: S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.')
@@ -1978,8 +2019,8 @@
       if (selQ !== v.qi) { sel = null; selQ = v.qi; pairAct = 0; selAt = 0; selLock = false; shownAt = Date.now(); }
       if (mapCtl) { try { mapCtl.destroy(); } catch (e) { /* már nincs */ } mapCtl = null; }
       if (y !== 'mc' && !D) { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>' + S.t('Ehhez a körhöz frissítsd az oldalt.') + '</b></p></div>'; return paintLive(); }
-      if ((y === 'map' && !S.terkepGeo) || (y === 'part' && S.need && !S.lazyReady)) { /* gyors belépéskor a térkép / a rajzok adatai még töltődhetnek */
-        box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main"><div class="lazy-wait" role="status"><span class="spin"></span> ' + (y === 'map' ? S.t('Térkép betöltése…') : S.t('Rajzok betöltése…')) + '</div></div>' + side() + '</div>';
+      if (((y === 'map' || x.g) && !S.terkepGeo) || (y === 'part' && S.need && !S.lazyReady)) { /* gyors belépéskor a térkép / a rajzok adatai még töltődhetnek */
+        box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main"><div class="lazy-wait" role="status"><span class="spin"></span> ' + (y === 'map' || x.g ? S.t('Térkép betöltése…') : S.t('Rajzok betöltése…')) + '</div></div>' + side() + '</div>';
         S.need(function () { if (!dead) { lastKey = ''; tick(); } });
         return paintLive();
       }
@@ -1991,16 +2032,17 @@
         : st === 'p' ? '<p class="szb-fb wait">' + S.t('📤 Küldés…') + '</p>'
         : st === 'l' ? '<p class="szb-fb wait">' + S.t('🔒 Véglegesítve: <b>{v}</b> – a 2 mp-es ablak végén elküldjük.', { v: y === 'tf' ? (sel ? S.t('Hamis') : S.t('Igaz')) : L(x, sel) }) + '</p>' : '';
       if (rev) { if (fbQ[v.qi] !== 3) fbQ[v.qi] = 2; seen([qText(x)]); }
-      var tag = D && D.TYPES[y] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[y].ico + ' ' + esc(D.TYPES[y].t) + '</span>' : '';
+      var ty = x.g ? 'map' : y, tag = D && D.TYPES[ty] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[ty].ico + ' ' + esc(D.TYPES[ty].t) + '</span>' : '';
       box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
         '<div class="szb-qhead"><b>' + (v.qi + 1) + ' / ' + n + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
         '<div class="szb-bar"><i id="szb-barfill"></i></div><p class="szb-hurry" id="szb-hurry" hidden>' + S.t('⚡ Valaki már válaszolt – siess!') + '</p>' +
         '<p class="szb-idle muted" id="szb-idle" hidden>' + S.t('💤 Két kérdést kihagytál, ezért nem várunk rád – de most is válaszolhatsz.') + '</p>' + hostNoteHtml() + (v.ph === 'q' ? prevLine(v.qi) : '') + '<p class="szb-q">' + S.inline(x.q) + '</p>' + (rev ? roundBanner(x) : '') +
         '<div id="szbd-body">' + bodyHtml(x, chosen, locked, rev) + '</div>' +
-        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[y] || HINT.mc) + '</small></p>') +
+        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[x.g ? 'mapdot' : y] || HINT.mc) + '</small></p>') +
         '<div aria-live="polite">' + fb + '</div></div>' + side() + '</div>';
       paintLive();
       if (y === 'map') mountMap(x, chosen, rev);
+      if (x.g) mountDots(x, chosen, rev);
       if (y === 'part') mountPart(x, chosen, rev);
       /* eredménynél a kártya teteje (kérdés + eredménysáv) legyen látható – ne kelljen görgetni */
       if (rev) { var mc = box.querySelector('.szb-main'); if (mc && mc.getBoundingClientRect().top < 0 && mc.scrollIntoView) mc.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
@@ -2330,7 +2372,7 @@
 
   /* Az Osztályterem „Osztálytermi párbaj” gombja ezzel nyit szobát (ugyanaz a motor). */
   S.szoba = {
-    topicSelect: topicSelect, cleanNick: cleanNick, labelFor: labelFor,
+    topicSelect: topicSelect, roundScores: roundScores, nearInfo: nearInfo, /* ellenőrzéshez */ cleanNick: cleanNick, labelFor: labelFor,
     modeField: function () { return modeField('', null); }, /* Osztályterem: játékmód + fajták (a create() a #szb-mode mezőből olvassa) */
     create: function (cfg) {
       return new Promise(function (ok, no) { loadLib(function (err) { if (err) no({ message: OFFLINE }); else S.need(function () { createRoom(cfg).then(ok, no); }); }); });

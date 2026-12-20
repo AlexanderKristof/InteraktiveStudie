@@ -3,7 +3,6 @@ STUDIE.addLang('en', {
 "Igaz vagy hamis?": "True or false?",
 "Feleletválasztós": "Multiple choice",
 "Igaz vagy hamis": "True or false",
-"Térképes tipp": "Map guess",
 "Számtipp": "Number guess",
 "Sorba rendezés": "Put in order",
 "Párosítás": "Matching",

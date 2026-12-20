@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty) és pontosabb számtipp-visszajelzés',
+    plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint a pöttyök távolságával'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
+    items: [
+      ['🗺️ Dühöngő, térképes kör: a térképen 4 pötty (A–D), ezek közül kell kiválasztani a helyeset – bökj a pöttyre vagy a betűre. Könnyűnél a pöttyök messze vannak egymástól, közepesnél kettő közel, nehéznél mind a 4 a környéken', '#/szoba'],
+      ['🔢 Számtipp: a messzi tipp már nem „Részben jó” – azt látod, hányadik legközelebb voltál, vagy hogy pontosan eltaláltad', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-csaladi-kviz-bovites', date: '2026-12-20', title: '👨‍👩‍👧 Családi kvíz: +3 téma, átnézett nehézségi szintek',
     plus: [['+550', 'Családi kvíz-kérdés (1500 → 2050)'], ['+3', 'új téma: Suli – érdekesen, Kvízest – vegyes, Szólások, nyelv, furfang'], ['+110', 'igaz/hamis állítás (600 → 710)'], ['95', 'átnézett, javított kérdés'], ['+1', 'nehézség: 📈 Vegyes – könnyűtől egyre nehezebb']],
     items: [

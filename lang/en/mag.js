@@ -624,6 +624,7 @@ STUDIE.addLang('en', {
 "helyes válasz <b>500</b> + legfeljebb <b>250</b> gyorsasági bónusz": "correct answer <b>500</b> + up to <b>250</b> speed bonus",
 "ugyanígy: <b>500 + 250</b>": "the same: <b>500 + 250</b>",
 "bökj a térképre – a közelség legfeljebb <b>700</b> ": "tap the map – closeness is worth up to <b>700</b> ",
+"pont, a kör legjobbja": "points, the best of the round",
 " <b>+50</b> (egyenlő távolságnál a gyorsabb)": " <b>+50</b> (the faster one if the distance is equal)",
 "aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>700</b>": "the closer guess (relative difference; for dates, in years) gets more points: up to <b>700</b>",
 "hibátlan sorrend <b>500 + 250</b>": "perfect order <b>500 + 250</b>",
