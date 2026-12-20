@@ -1149,14 +1149,11 @@
     window.addEventListener('load', function () {
       var had = !!navigator.serviceWorker.controller, reloaded = false;
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () {});
-      /* ha új változat érkezett és átvette az irányítást: amíg a látogató még nem kezdett bele semmibe, egyszer
-       * újratöltjük; ha már kattintott / gépelt (pl. épp teszttémákat válogat vagy játszik), nem töltjük újra a feje
-       * fölött – egy sáv jelenik meg, és ő dönti el, mikor frissít */
-      var acted = false;
-      ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { acted = true; }, true); });
+      /* új változat érkezett és átvette az irányítást: egy sáv jelenik meg, a látogató dönti el, mikor frissít
+       * (a verziószám a logó mellett látszik: index.html .brand-ver = sw.js CACHE) */
       navigator.serviceWorker.addEventListener('controllerchange', function () {
+        /* soha nem töltjük újra magától (az újratöltés a tananyagot is újra betöltené): csak egy „Frissítés” sáv jelenik meg */
         if (!had || reloaded) return;
-        if (!acted) { reloaded = true; location.reload(); return; }
         if (document.getElementById('upd-bar')) return;
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');

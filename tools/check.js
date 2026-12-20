@@ -18,6 +18,14 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script (?:src|data-lazy="[^"]*" data-src)="([^"]+)"><\/script>/g)].map(m => m[1]);
 const errors = [], warns = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);
+
+/* a logó melletti verziószám (index.html .brand-ver) egyezzen a service worker gyorsítótárának számával (sw.js CACHE) */
+(function () {
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/CACHE = 'tudasmuhely-(v\d+)'/);
+  const ix = fs.readFileSync(path.join(root, 'index.html'), 'utf8').match(/class="brand-ver"[^>]*>(v\d+)</);
+  if (!sw || !ix) err('index.html', 'a verziószám (brand-ver) vagy az sw.js CACHE nem található');
+  else if (sw[1] !== ix[1]) err('index.html', 'a logó melletti verzió (' + ix[1] + ') nem egyezik az sw.js CACHE-sel (' + sw[1] + ')');
+})();
 const warn = (where, msg) => warns.push(where + ': ' + msg);
 
 const ctx = { console, setTimeout, clearTimeout };
