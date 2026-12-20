@@ -6412,7 +6412,7 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v78</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v79</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok">Újdonságok</a>
@@ -24247,7 +24247,7 @@ STUDIE.addStubs({
   var TYPES = {
     mc: { ico: '📝', t: S.t('Feleletválasztós'), min: 0 },
     tf: { ico: '⚖️', t: S.t('Igaz vagy hamis'), min: 0 },
-    map: { ico: '🗺️', t: S.t('Térkép – melyik pötty?'), min: 30 },
+    map: { ico: '🗺️', t: S.t('Térképes kör'), min: 30 },
     num: { ico: '🔢', t: S.t('Számtipp'), min: 20 },
     ord: { ico: '↕️', t: S.t('Sorba rendezés'), min: 30 },
     pair: { ico: '🔗', t: S.t('Párosítás'), min: 30 },
@@ -24515,7 +24515,9 @@ STUDIE.addStubs({
         while (!x && bi < bank.length) { var c = derivedTf(bank[bi++], want); if (c && c.a === (want ? 0 : 1)) x = c; else if (c && !alt) alt = c; }
         if (!x) x = alt;
       } else if (t === 'map' && maps.length) {
-        x = mapChoice(maps.shift(), lvlAt(out0.length, n));
+        var mq = maps.shift(), ml = lvlAt(out0.length, n);
+        if (ml === 3) { var mp0 = S.mapGuess.maps[mq.m] || {}; x = { y: 'map', q: mq.q, m: mq.m, p: mq.p, km: mp0.maxKm || 1000, i: mq.i, s: '🗺️ ' + (mp0.t || S.t('Térkép')) }; } /* nehéz: nincs pötty – bökj a helyére */
+        else x = mapChoice(mq, ml);
       } else if (t === 'num' && nums.length) {
         var u = nums.shift();
         x = { y: 'num', q: u.q, a: u.a, u: u.u || '', i: u.i || '', s: S.t('🔢 Számtipp') };
@@ -24532,7 +24534,8 @@ STUDIE.addStubs({
   }
   /* 🗺️ Térképes kör = 4 betűjelű pötty a térképen, ezek közül egy a helyes hely (feleletválasztós, y: 'mc' + g: pontok).
    * A rossz pöttyök a többi térképes kérdés valós helyei ugyanazon a térképen. Nehézség (lv):
-   * 1 – mind a 3 messze van a helyestől · 2 – 1 közeli, 2 messzi (a 4-ből 2 hihető) · 3 – a 3 legközelebbi hely (mind a 4 hihető). */
+   * 1 (könnyű) – 1 közeli és 2 messzi rossz pötty: 2 simán kizárható, 2 között kell dönteni ·
+   * 2 (közepes) – a 3 legközelebbi hely: mind a 4 hihető. (3 – nehéz: nincs pötty, szabad bökés – ld. make.) */
   function mapChoice(m, lv) {
     var MG = S.mapGuess, mp = MG.maps[m.m] || {}, km = mp.maxKm || 1000, vw = mp.view, sep = km * 0.06;
     var seenP = {}, cand = [];
@@ -24544,7 +24547,7 @@ STUDIE.addStubs({
     });
     cand.sort(function (a, b) { return a.d - b.d; });
     var near = cand.slice(0, 5), far = cand.slice(Math.ceil(cand.length / 2)); /* a legközelebbi 5 hely · a messzebbik fele */
-    var want = lv === 1 ? [far, far, far] : lv === 3 ? [near, near, near] : [near, far, far], pick = [m.p];
+    var want = lv === 2 ? [near, near, near] : [near, far, far], pick = [m.p];
     function ok(c) { return pick.every(function (q) { return MG.distanceKm(q, c.p) >= sep; }); }
     want.forEach(function (list) { var c = (list === near ? list : shuf(list)).filter(ok)[0]; if (c) pick.push(c.p); }); /* nehéznél a legközelebbiek */
     shuf(cand).forEach(function (c) { if (pick.length < 4 && ok(c)) pick.push(c.p); });
@@ -58237,7 +58240,7 @@ STUDIE.addStubs({
     var exact = y === 'num' ? g.diff === 0 : g.km <= (x.km || 1000) * 0.004;
     if (exact) return { c: 'ok', t: S.t('🎯 Pontos tipp!') };
     if (g.ok) return { c: 'ok', t: S.t('🎯 Nagyon közel!') };
-    if (s.best) return { c: 'part', t: S.t('⭐ Te voltál a legközelebb!') };
+    if (s.best && all && Object.keys(all).length > 1) return { c: 'part', t: S.t('⭐ Te voltál a legközelebb!') };
     var rk = 1; if (all) Object.keys(all).forEach(function (k) { var o = all[k]; if (o && o !== s && isFinite(o.e) && o.e < s.e) rk++; });
     var many = all && Object.keys(all).length > 1;
     return { c: s.p > 0 ? 'part' : 'bad', t: many ? S.t('📏 {n}. legközelebb', { n: rk }) : g.c >= 0.4 ? S.t('📏 Közel jártál') : S.t('📏 Messze volt') };
@@ -59050,7 +59053,7 @@ STUDIE.addStubs({
     function mixRules(ty, n) {
       var D = S.duhongo, R = {
         mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>200</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 200</b>'),
-        map: S.t('4 betűjelű pötty a térképen, egy a helyes: <b>800 + 200</b> gyorsasági bónusz, rossz: 0 (a nehézség szerint a pöttyök messze vagy közel vannak egymáshoz)'),
+        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 200</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
         num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>900</b>') + S.t(', a legjobb') + ' <b>+100</b>',
         ord: S.t('hibátlan sorrend <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
         part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 200</b>, rossz: 0') };
@@ -59323,7 +59326,7 @@ STUDIE.addStubs({
     }
     function mountMap(x, chosen, rev) {
       var host = box.querySelector('#szbd-map'); if (!host || !S.mapGuess) return;
-      mapCtl = S.mapGuess.render(host, x.m, { hide: ['p'], onPick: rev || subOf(mine, TL.q) ? null : function (ll) {
+      mapCtl = S.mapGuess.render(host, x.m, { hide: ['p', 'tiny'], onPick: rev || subOf(mine, TL.q) ? null : function (ll) {
         if (!TL || TL.ph !== 'q' || subOf(mine, TL.q)) return;
         sel = ll; selQ = TL.q; mapCtl.clearMarks(); mapCtl.mark(ll, 'tj-pin szbd-me'); setFinal();
       } });
@@ -159750,10 +159753,10 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
-  N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty) és pontosabb számtipp-visszajelzés',
-    plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint a pöttyök távolságával'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
+  N({ id: '2026-12-20-tipp-visszajelzes', date: '2026-12-20', title: '🗺️ Új térképes kör (4 pötty vagy szabad bökés) és pontosabb számtipp-visszajelzés',
+    plus: [['4', 'betűjelű pötty a térképen – egy a helyes'], ['3', 'nehézségi szint: 2 hihető pötty · 4 hihető pötty · pötty nélkül'], ['+4', 'új visszajelzés a számtippnél: Pontos tipp! · Nagyon közel! · Te voltál a legközelebb! · 2., 3. … legközelebb'], ['+100', 'pont a legközelebbi tippnek akkor is, ha mindenki messze járt']],
     items: [
-      ['🗺️ Dühöngő, térképes kör: a térképen 4 pötty (A–D), ezek közül kell kiválasztani a helyeset – bökj a pöttyre vagy a betűre. Könnyűnél a pöttyök messze vannak egymástól, közepesnél kettő közel, nehéznél mind a 4 a környéken', '#/szoba'],
+      ['🗺️ Dühöngő, térképes kör: könnyűnél és közepesnél 4 pötty (A–D) közül kell kiválasztani a helyeset (bökj a pöttyre vagy a betűre). Könnyű: 2 pötty messze van, 2 között kell dönteni · közepes: mind a 4 a környéken · nehéz: nincs pötty, a helyére kell bökni a térképen', '#/szoba'],
       ['🔢 Számtipp: a messzi tipp már nem „Részben jó” – azt látod, hányadik legközelebb voltál, vagy hogy pontosan eltaláltad', '#/szoba']
     ]
   });
