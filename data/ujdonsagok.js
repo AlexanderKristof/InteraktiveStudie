@@ -3,6 +3,16 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-lobbimester', date: '2026-12-20', title: '🎓 Lobbimester: kivetítős osztálykvíz, amit a tanár vezet',
+    plus: [['+1', 'új szobatípus: 🎓 Lobbimester (a tanár vezet, nem játszik)'], ['100', 'diák egy szobában (eddig 50)'], ['3', 'kérdésforrás: kérdésbank, saját pakli, összeállító kosara'], ['+5', 'új beállítás: idő 5–240 mp, pont/helyes válasz, bónusz, léptetés, eredményjelzés ideje']],
+    items: [
+      ['📽 Kivetítő nézet: nagy kérdés, négy színes csempe a teljes válaszszöveggel, visszaszámlálás és „ennyien válaszoltak”', '#/szoba'],
+      ['📊 Minden kérdés után: helyes válasz, válaszeloszlás, leggyorsabb diák és az első öt – utána a tanár lép tovább (vagy automatikusan megy)', '#/szoba'],
+      ['📱 A diákok a saját telefonjukon látják a kérdést és a válaszokat, kérdésenként „+pont · helyezés” visszajelzéssel', '#/szoba'],
+      ['✏️ Saját kérdéssor: írd meg a Saját kérdések oldalon, vagy válogass a Kérdés-összeállítóban', '#/sajat']
+    ]
+  });
+
   N({ id: '2026-12-20-modellek-fuzetek-3', date: '2026-12-20', title: '🎸 Újabb 6 szétszedhető modell és 4 képes füzet',
     plus: [['+6', 'szétszedhető modell (57 → 63)'], ['+80', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (28 → 32)'], ['+56', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
     items: [
