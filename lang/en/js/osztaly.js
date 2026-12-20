@@ -40,7 +40,6 @@ STUDIE.addLang('en', {
 "Hozz létre egy osztálytermet – például a 9.B-nek, az edzéscsoportnak vagy a barátaidnak. A tagok becenévvel lépnek be, és": "Create a classroom – for example for your class, your training group or your friends. Members join with a nickname, and",
 "mindenki látja mindenki eredményét": "everyone sees everyone’s results",
 ": ranglista, tantárgyak, témák, heti és havi bontásban.": ": leaderboard, subjects, topics, by week and by month.",
-"➕ Új osztályterem": "➕ New classroom",
 "Az osztályterem neve": "Classroom name",
 "pl. 9.B fizika": "e.g. Year 9 physics",
 "pl. Kovács tanár úr / Edző": "e.g. Mr Smith / Coach",
