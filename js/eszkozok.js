@@ -101,8 +101,10 @@
     if (pr) pr.addEventListener('click', function () {
       var w = window.open('', '_blank'); if (!w) return;
       w.document.write('<!doctype html><meta charset="utf-8"><title>Jegyzeteim</title><style>body{font:14px/1.5 system-ui,Arial;max-width:760px;margin:20px auto;padding:0 16px}h2{font-size:15px;margin:16px 0 4px;border-top:1px solid #ccc;padding-top:8px}</style><h1>Jegyzeteim</h1>' +
-        nk.map(function (k) { return '<h2>' + esc(notes[k].title) + ' <small>(' + esc(notes[k].kind || '') + ')</small></h2><div>' + esc(notes[k].text).replace(/\n/g, '<br>') + '</div>'; }).join('') + '<script>' + S.t('print()') + '<\/script>');
+        nk.map(function (k) { return '<h2>' + esc(notes[k].title) + ' <small>(' + esc(notes[k].kind || '') + ')</small></h2><div>' + esc(notes[k].text).replace(/\n/g, '<br>') + '</div>'; }).join(''));
       w.document.close();
+      // A nyomtatást innen indítjuk (a beágyazott <script>-et a biztonsági szabály – CSP – nem engedné).
+      setTimeout(function () { try { w.focus(); w.print(); } catch (e) { /* */ } }, 50);
     });
   };
 })();

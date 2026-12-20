@@ -144,7 +144,7 @@
         var n = 0; g.topics.forEach(function (t) { n += t.questions.length; });
         return '<details class="card ts-group" style="--tile:' + g.color + '"' + (S.lang !== 'hu' && !g._tr ? ' lang="hu"' : '') + (g.topics.some(function (t) { return sel[g.id + '/' + t.id]; }) ? ' open' : '') + '>' +
           '<summary><span class="ico">' + g.icon + '</span><span class="ts-gt"><b>' + esc(g.title) + (S.trBadge && g.id !== 'felfedezo' && !(S.courseById && S.courseById(g.id)) ? S.trBadge(g) : S.lang !== 'hu' && g.id !== 'felfedezo' ? S.trBadge({}) : '') + '</b><small>' + S.t('{n} téma', { n: g.topics.length }) + ' · ' + S.t('{n} kérdés', { n: n }) + '</small></span>' +
-          '<label class="ts-all" onclick="event.stopPropagation()"><input type="checkbox" data-group="' + g.id + '"> ' + S.t('mind') + '</label></summary>' +
+          '<label class="ts-all"><input type="checkbox" data-group="' + g.id + '"> ' + S.t('mind') + '</label></summary>' +
           '<div class="ts-list">' + g.topics.map(function (t) {
             var key = g.id + '/' + t.id, p = topicPct(st, key);
             return '<label class="ts-topic"><input type="checkbox" data-key="' + key + '"' + (sel[key] ? ' checked' : '') + '><span' + (t.hu ? ' lang="hu"' : '') + '>' + esc(t.title) + '</span>' +
@@ -181,7 +181,7 @@
         var any = gs.some(function (g) { return g.topics.some(function (t) { return sel[g.id + '/' + t.id]; }); });
         return '<details class="ts-section" data-sec="' + sec[0] + '"' + (any ? ' open' : '') + '><summary class="ts-sec-head"><span class="ts-sec-title">' + sec[1] + '</span>' +
           '<span class="ts-sec-meta">' + S.t(sec[0] === 'felfedezo' ? '{n} csoport' : sec[0] === 'egyetem' ? '{n} kurzus' : S.t('{n} tantárgy'), { n: gs.length }) + ' · ' + S.t('{n} kérdés', { n: qn }) + ' <b data-seccount="' + sec[0] + '"></b></span>' +
-          '<label class="ts-all" onclick="event.stopPropagation()"><input type="checkbox" data-section="' + sec[0] + '"> ' + S.t('mind') + '</label></summary><div class="ts-sec-body">' + gs.map(groupHtml).join('') + '</div></details>';
+          '<label class="ts-all"><input type="checkbox" data-section="' + sec[0] + '"> ' + S.t('mind') + '</label></summary><div class="ts-sec-body">' + gs.map(groupHtml).join('') + '</div></details>';
       }).join('') + '</div>' +
       '<aside class="card pad ts-side"><h3>' + S.t('Beállítások') + '</h3>' +
       '<p class="muted" style="margin:0 0 4px">' + S.t('Visszajelzés') + '</p><div class="ts-modes">' +
@@ -256,6 +256,7 @@
       main.querySelector('#ts-sum').innerHTML = avail ? S.t(mode === 'vizsga' ? S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, vizsga módban.') : S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, azonnali visszajelzéssel.'), { n: n, a: avail }) : S.t('Jelölj ki legalább egy témát!');
       main.querySelector('#ts-start').disabled = !avail;
     }
+    main.querySelectorAll('label.ts-all').forEach(function (l) { l.addEventListener('click', function (e) { e.stopPropagation(); }); }); /* a „mind” ne nyissa / zárja a lenyílót */
     main.querySelectorAll('[data-key]').forEach(function (i) { i.addEventListener('change', function () { if (i.checked) sel[i.dataset.key] = 1; else delete sel[i.dataset.key]; paint(); }); });
     main.querySelectorAll('[data-group]').forEach(function (i) {
       i.addEventListener('change', function () {
@@ -324,7 +325,7 @@
       '.o{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}.o div:before{content:"☐ ";}' +
       '.key{break-before:page}.key ol{columns:3;font-size:12px}.key li{break-inside:avoid;margin-bottom:4px}' +
       '@media print{.noprint{display:none}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p>' +
       '<h1>' + esc(title || S.t('Feladatlap')) + '</h1><div class="meta">' + (topics.length > 6 ? topics.slice(0, 6).map(esc).join(' · ') + ' · …' : topics.map(esc).join(' · ')) + '<br>' + S.t('{n} kérdés', { n: qs.length }) + ' · MiTudi</div>' +
       '<div class="name"><span>' + S.t('Név:') + '</span><span>' + S.t('Osztály:') + '</span><span>' + S.t('Dátum:') + '</span><span>Pont: &nbsp;&nbsp;&nbsp;/ ' + qs.length + '</span></div>' +
       '<ol class="q">' + qs.map(function (x) {
@@ -336,7 +337,7 @@
       }).join('') + '</ol></div></body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
 
   /* ---------- napi kihívás: dátumból kevert, mindenkinek ugyanaz az 5 kérdés ---------- */

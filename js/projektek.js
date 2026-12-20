@@ -126,10 +126,10 @@
   function openPrint(title, body, css) {
     var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
       'body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;margin:0;padding:20px}.noprint{margin-bottom:12px}' +
-      '@media print{.noprint{display:none}body{padding:0}}' + css + S.t('</style></head><body><p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>') + body + '</body></html>';
+      '@media print{.noprint{display:none}body{padding:0}}' + css + S.t('</style></head><body><p class="noprint"><button data-print="1">🖨 Nyomtatás</button></p>') + body + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
   function huDate(d) { var m = [S.t('január'), S.t('február'), S.t('március'), S.t('április'), S.t('május'), S.t('június'), S.t('július'), 'augusztus', 'szeptember', S.t('október'), 'november', 'december']; return d.getFullYear() + '. ' + m[d.getMonth()] + ' ' + d.getDate() + '.'; }
   function printCert(p, name, pr) {

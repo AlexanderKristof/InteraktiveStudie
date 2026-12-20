@@ -138,11 +138,11 @@
       '.meta{color:#555;font-size:12px;margin:2px 0 12px}section{break-inside:avoid;border-top:1px solid #ccc;padding-top:6px;margin-top:10px}' +
       'h2{font-size:15px;margin:0 0 4px}p{margin:3px 0}ul{margin:3px 0 3px 18px;padding:0}code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:12px}' +
       '.sum{font-style:italic;color:#333}.notes{list-style:none;margin-left:0}@media print{.noprint{display:none}body{margin:0 auto}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + S.t('Összefoglaló:') + ' ' + esc(ex.title) + '</h1>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + S.t('Összefoglaló:') + ' ' + esc(ex.title) + '</h1>' +
       '<div class="meta">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(ex.date) + ' · MiTudi</div>' + html + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(doc); w.document.close();
+    w.document.open(); w.document.write(doc); w.document.close(); if (S.printBind) S.printBind(w);
   }
 
   /* ---------- oldalak ---------- */

@@ -928,13 +928,13 @@
       'body{font:13px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;max-width:860px;margin:20px auto;padding:0 16px}h1{font-size:20px;margin:0}.meta{color:#555;margin:4px 0 14px}' +
       'table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:6px 6px;text-align:left;vertical-align:top}th{background:#f2f2f2;font-size:12px}' +
       'small{color:#444}.sec{font-size:12px;color:#333;margin-top:3px}.w{font-size:12px;color:#2357d9;margin-top:2px}@media print{.noprint{display:none}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + T('Tanmenet') + ': ' + esc(s.icon + ' ' + s.title) + '</h1>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + T('Tanmenet') + ': ' + esc(s.icon + ' ' + s.title) + '</h1>' +
       '<div class="meta">' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + ' · ' + T('{n} lecke · kb. {m} perc önálló tanulás', { n: s.lessons.length, m: total }) + ' · MiTudi</div>' +
       (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
       '<table><thead><tr><th>#</th><th>' + S.t('Lecke, részei, interaktív elemek') + '</th><th>' + T('Szint') + '</th><th>' + S.t('Idő') + '</th><th>' + T('Kvíz + bank') + '</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'syllabus') {
@@ -1109,6 +1109,10 @@
    * Csak napló-munkamenettel látszik (helyi tároló), és csak ekkor töltjük be a napló kódját (lustán) – a Supabase-t is
    * az S.naploInbox tölti be, csak ha kell. file://-ról (internet nélküli változat) rejtve marad. */
   var csBtn = document.getElementById('csengo');
+  /* új ablakban megnyitott nyomtatható lap: a [data-print] gomb (inline onclick helyett – a Content-Security-Policy tiltja) */
+  S.printBind = function (w) {
+    try { [].forEach.call(w.document.querySelectorAll('[data-print]'), function (b) { b.addEventListener('click', function () { w.focus(); w.print(); }); }); } catch (e) { /* bezárt ablak */ }
+  };
   function csNeed(cb) {
     if (S.naploInbox) { cb(); return; }
     if (!S.lazyRoute) { if (S.need) S.need(function () { if (S.naploInbox) cb(); }); return; }

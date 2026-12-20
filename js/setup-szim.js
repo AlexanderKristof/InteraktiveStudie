@@ -335,8 +335,8 @@
       w.document.write('<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Setup-lap</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}td:last-child{text-align:right}h1{margin:0}</style></head><body>' +
         '<h1>Setup-lap</h1><p>' + esc(TRACKS[trk].name) + S.t(' · becsült köridő: <b>') + lapStr(m.lap) + S.t('</b> · MiTudi setup-szimulátor (oktatási modell)</p>') +
         GROUPS.map(function (g) { return '<h3>' + g[1] + '</h3><table>' + P.filter(function (p) { return p[1] === g[0]; }).map(function (p) { return '<tr><td>' + esc(p[2]) + '</td><td>' + fmtv(v[p[0]], p[8]) + ' ' + esc(p[3]) + '</td></tr>'; }).join('') + '</table>'; }).join('') +
-        S.t('<h3>Megjegyzések a pilótától / mérnöktől</h3><div style="height:120px;border:1px solid #ccc"></div><p><button onclick="print()">🖨 Nyomtatás</button></p></body></html>'));
-      w.document.close();
+        S.t('<h3>Megjegyzések a pilótától / mérnöktől</h3><div style="height:120px;border:1px solid #ccc"></div><p><button data-print="1">🖨 Nyomtatás</button></p></body></html>'));
+      w.document.close(); if (S.printBind) S.printBind(w);
     });
     paint();
   });

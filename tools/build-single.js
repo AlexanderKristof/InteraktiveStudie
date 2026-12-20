@@ -36,6 +36,8 @@ html = html.replace(/<script data-lazy="([^"]*)" data-src="([^"]+)"><\/script>/g
   const code = fs.readFileSync(path.join(root, src), 'utf8').replace(/<\/script/gi, '<\\/script');
   return '<script type="text/x-lazy" data-lazy="' + g + '" data-src="' + src + '">/* ' + src + ' */\n' + code + '\n</script>';
 });
+// A Content-Security-Policy az online oldalnak szól: az egyfájlos változatban minden szkript beágyazott, ezért kimarad.
+html = html.replace(/\s*<!-- 🔒 Biztonsági szabályok[\s\S]*?-->/, '').replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/, '');
 // Egyfájlos módban nincs manifest és service worker; az ikon beágyazva.
 html = html.replace(/\s*<link rel="manifest"[^>]*>/, '');
 const icon = fs.readFileSync(path.join(root, 'icons/favicon.svg'), 'utf8');

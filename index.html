@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 🔒 Biztonsági szabályok (a GitHub Pages nem enged saját HTTP-fejlécet, ezért meta-címkével). Az egyfájlos változatból
+       a tools/build-single.js kiveszi (ott minden szkript beágyazott). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tudasmuhely.goatcounter.com; font-src 'self' data:; connect-src 'self' https://acrlrhijksveqsuirbxt.supabase.co wss://acrlrhijksveqsuirbxt.supabase.co https://tudasmuhely.goatcounter.com; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>MiTudi – interaktív tanulás, ingyen és offline is</title>
   <meta name="description" content="MiTudi: ingyenes, magyar nyelvű interaktív tananyag iskolásoknak, szakmát tanulóknak, egyetemistáknak és felnőtteknek – leckék, kvízek, szimulációk, kísérletek és a „Mi miből áll?” felfedező. Regisztráció nélkül, offline is működik.">
   <meta name="theme-color" content="#1f4fd1">
