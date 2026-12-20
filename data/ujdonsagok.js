@@ -3,6 +3,23 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-modellek-fuzetek', date: '2026-12-20', title: '🫁 6 új szétszedhető modell, 4 új képes füzet és csiszolt Tanári napló',
+    plus: [['+6', 'szétszedhető modell (45 → 51)'], ['+77', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (20 → 24)'], ['+72', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica'], ['+10', 'javítás a naplóban']],
+    items: [
+      ['🫁 Az emberi tüdő és a légzés – rekeszizom, hörgőfa, léghólyagocskák', '#/felfedezo/tudo'],
+      ['📷 Digitális fényképezőgép – objektív, rekesz, zár, képérzékelő', '#/felfedezo/fenykepezogep'],
+      ['💧 Vízerőmű és gát – turbina, generátor, hallépcső', '#/felfedezo/vizeromu'],
+      ['⚓ Tengeralattjáró – ballaszttartályok, periszkóp, szonár', '#/felfedezo/tengeralattjaro'],
+      ['🚜 Hidraulikus markológép – munkahengerek, Pascal-elv', '#/felfedezo/markolo'],
+      ['🔬 Fénymikroszkóp – objektív, okulár, nagyítás', '#/felfedezo/mikroszkop'],
+      ['🧭 Képes füzet: Nagy felfedezők és hajósok', '#/fuzetek/felfedezok'],
+      ['🏗️ Képes füzet: Hogyan épül a ház, a híd és a torony?', '#/fuzetek/epitkezes'],
+      ['🦇 Képes füzet: Barlangok és a föld alatti világ', '#/fuzetek/barlangok'],
+      ['🪙 Képes füzet: A pénz és a vásárlás', '#/fuzetek/penz-vasarlas'],
+      ['🚪 Kilépés a 👤 fiók-menüből; telefonon jobban görgethető fülsor és sok apró javítás a naplóban', '#/naplo']
+    ]
+  });
+
   N({ id: '2026-12-20-csengo', date: '2026-12-20', title: '🔔 Csengő a fejlécben és élő üzenetek a Tanári naplóban',
     plus: [['+1', 'értesítési központ: üzenet, igazolás, esemény, jegy, feljegyzés'], ['30', 'nap értesítései egy helyen, minden eszközön'], ['~5 mp', 'alatt megjelenik az új üzenet, frissítés nélkül']],
     items: [

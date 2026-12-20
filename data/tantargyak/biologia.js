@@ -14,7 +14,7 @@ STUDIE.addSubject({
       level: 1, minutes: 15,
       summary: 'Prokarióta és eukarióta sejt, a sejtalkotók feladatai, anyagszállítás a membránon át, fotoszintézis és sejtlégzés.',
       tags: ['sejt', 'sejtalkotó', 'sejtmembrán', 'sejtmag', 'mitokondrium', 'riboszóma', 'endoplazmatikus retikulum', 'Golgi-készülék', 'zöld színtest', 'sejtfal', 'prokarióta', 'eukarióta', 'diffúzió', 'ozmózis', 'fotoszintézis', 'sejtlégzés', 'ATP'],
-      models: ['sejt'],
+      models: ['sejt', 'mikroszkop'],
       sections: [
         {
           title: 'Az élet legkisebb egysége',
@@ -100,7 +100,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'A szív felépítése és működése, a kis és nagy vérkör, a vér összetétele, valamint a légzőrendszer és a gázcsere.',
       tags: ['keringési rendszer', 'szív', 'pitvar', 'kamra', 'billentyű', 'vérkör', 'artéria', 'véna', 'hajszálér', 'vér', 'vörösvérsejt', 'hemoglobin', 'vérnyomás', 'légzés', 'tüdő', 'léghólyagocska', 'gázcsere', 'rekeszizom'],
-      models: ['sziv'],
+      models: ['sziv', 'tudo'],
       sections: [
         {
           title: 'A szív és a két vérkör',
