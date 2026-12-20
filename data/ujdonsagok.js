@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-egyetem-szakmai-atnezes', date: '2026-12-20', title: '🎓 Egyetemi anyagok szakmai javítása + 4 új alapozó tárgy',
+    plus: [['+4', 'új egyetemi tárgy (36 → 40)'], ['+219', 'új szakszó ábrákkal, példával'], ['+50', 'új képlet'], ['227', 'szakmai javítás (pontos tételfeltételek, ellenpéldák)'], ['484', 'képlet teljes alakban a statikus oldalakon is']],
+    items: [
+      ['🧮 Új: Diszkrét matematika – logika, kombinatorika, számelmélet, gráfelmélet (54 szakszó)', '#/egyetem/diszkret-matek'],
+      ['📈 Új: Differenciálegyenletek – Picard–Lindelöf, lineáris rendszerek, fázisportrék, Laplace, PDE-k (54 szakszó)', '#/egyetem/diffegyenletek'],
+      ['🖥 Új: Operációs rendszerek – folyamatok, ütemezés, szinkronizáció, memória, fájlrendszerek (56 szakszó)', '#/egyetem/operacios-rendszerek'],
+      ['🌐 Új: Számítógép-hálózatok – rétegek, IP-címzés, útválasztás, TCP, DNS, TLS (55 szakszó)', '#/egyetem/halozatok'],
+      ['✅ Szakmai átnézés alapján javítva mind a 36 tárgy: hiányzó tételfeltételek, ellenpéldák, pontosabb definíciók (pl. AES utolsó köre, SEPIC, VaR, Stefan–Boltzmann, Hückel-szabály)', '#/egyetem'],
+      ['📄 A kurzusok nyomtatható/statikus oldalán is megjelennek a képletek a jelmagyarázattal és a kidolgozott példák', '#/egyetem']
+    ]
+  });
+
   N({ id: '2026-12-20-tabla-segitseg-tanuloszoba', date: '2026-12-20', title: '✏️ Tábla és 💡 Segítség a tesztekben, 📚 Tanulószoba, 🛡 tanári jóváhagyás',
     plus: [['+1', 'virtuális tábla a tesztekhez (színek, radír, visszavonás)'], ['+2', 'segítségszint: „Mit kell itt csinálni?” és Felezés'], ['6000+', 'kérdéshez módszer-tipp a leckéből'], ['0', 'elveszett teszt: a megkezdett teszt mindig folytatható'], ['+1', '„Vissza a szobába” gomb az egész oldalon']],
     items: [

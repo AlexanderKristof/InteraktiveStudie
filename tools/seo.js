@@ -80,6 +80,9 @@ function rewriteLinks(html, up) {
   });
 }
 const md = (t, up) => rewriteLinks(S.md(t), up);
+// Képletjelölés (mint js/university.js mathHtml): x_1, x_{max}, x^2, x^{n+1}.
+const mathHtml = t => esc(t).replace(/_\{([^}]*)\}/g, '<sub>$1</sub>').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>')
+  .replace(/_([A-Za-z0-9α-ωΑ-Ω]+)/g, '<sub>$1</sub>').replace(/\^([A-Za-z0-9+\-α-ω]+)/g, '<sup>$1</sup>');
 /* „<b>Címke</b> szöveg” – egybekezdéses szövegnél egy <p>-ben, több blokknál (lista is) <div>-ben, hogy érvényes maradjon a HTML */
 function labeled(label, text, up) {
   if (!text) return '';
@@ -195,8 +198,16 @@ models.forEach(m => {
     ld: { '@type': 'Course', educationalLevel: c.level || 'egyetem', provider: { '@type': 'EducationalOrganization', name: BRAND, url: BASE } },
     body: up => '<p class="sx-meta">' + esc(c.level || '') + '</p>' + (c.intro ? md(c.intro, up) : '') +
       (c.topics || []).map(t => { const ts = c.terms.filter(x => x.topic === t.id); return ts.length ? '<h2>' + esc(t.title) + '</h2><dl class="sx-terms">' + ts.map(x =>
-        '<dt>' + esc(x.term) + (x.en ? ' <small lang="en">(' + esc(x.en) + ')</small>' : '') + '</dt><dd>' + esc(plain(x.short)) + '</dd>').join('') + '</dl>' : ''; }).join('') +
-      ((c.formulas || []).length ? '<h2>Képletek</h2><ul>' + c.formulas.map(f => '<li>' + esc(f.title) + (f.en ? ' <small lang="en">(' + esc(f.en) + ')</small>' : '') + '</li>').join('') + '</ul>' : '') });
+        '<dt id="' + esc(x.id) + '">' + esc(x.term) + (x.en ? ' <small lang="en">(' + esc(x.en) + ')</small>' : '') + '</dt><dd>' + esc(plain(x.short)) +
+        (x.text || x.example || x.pitfall ? '<details class="sx-more"><summary>Részletesen' + (x.example ? ', példával' : '') + '</summary>' + (x.text ? md(x.text, up) : '') +
+          (x.example ? '<div class="sx-tip" role="note"><b>Példa:</b> ' + md(x.example, up).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') +
+          (x.pitfall ? '<div class="sx-warn" role="note"><b>Gyakori hiba:</b> ' + md(x.pitfall, up).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') + '</details>' : '') +
+        '</dd>').join('') + '</dl>' : ''; }).join('') +
+      ((c.formulas || []).length ? '<h2>Képletek</h2>' + c.formulas.map(f => '<section class="sx-formula" id="k-' + esc(f.id) + '"><h3>' + esc(f.title) + (f.en ? ' <small lang="en">(' + esc(f.en) + ')</small>' : '') + '</h3>' +
+        '<p class="sx-eq">' + (f.parts || []).map(p => mathHtml(p.t)).join(' ') + '</p>' +
+        ((f.parts || []).some(p => p.d) ? '<ul class="sx-sym">' + f.parts.filter(p => p.d).map(p => '<li><b>' + mathHtml(p.t) + '</b>: ' + esc(plain(p.d)) + (p.unit ? ' <small>[' + esc(p.unit) + ']</small>' : '') + (p.more ? ' – ' + esc(plain(p.more)) : '') + '</li>').join('') + '</ul>' : '') +
+        (f.text ? md(f.text, up) : '') +
+        (f.example ? '<div class="sx-tip" role="note"><b>Példa:</b> ' + md(f.example, up).replace(/^<p>|<\/p>$/g, '') + '</div>' : '') + '</section>').join('') : '') });
 });
 
 /* ---------- eszközoldalak ---------- */

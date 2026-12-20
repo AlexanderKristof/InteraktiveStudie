@@ -63,3 +63,10 @@ table { border-collapse: collapse; display: block; overflow-x: auto; }
 .sx-lang { margin-left: auto; margin-right: 8px; font-size: .9rem; text-decoration: none; padding: 6px 10px; border-radius: 999px; border: 1px solid currentColor; opacity: .85; white-space: nowrap; }
 .sx-lang:hover { opacity: 1; }
 .sx-lang + .sx-open-sm { margin-left: 0; }
+.sx-more { margin: 6px 0 4px; }
+.sx-more > summary { cursor: pointer; color: var(--accent, #2563eb); font-weight: 600; }
+.sx-more[open] > summary { margin-bottom: 6px; }
+.sx-formula { border: 1px solid var(--line, #ddd); border-radius: 12px; padding: 10px 14px; margin: 12px 0; }
+.sx-formula h3 { margin: 0 0 6px; }
+.sx-eq { font-size: 1.15rem; font-family: "Cambria Math", "STIX Two Math", serif; overflow-x: auto; white-space: nowrap; padding: 4px 0; }
+.sx-sym { font-size: .95rem; color: var(--fg-2); }
