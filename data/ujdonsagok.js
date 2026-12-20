@@ -3,6 +3,19 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-tabla-segitseg-tanuloszoba', date: '2026-12-20', title: '✏️ Tábla és 💡 Segítség a tesztekben, 📚 Tanulószoba, 🛡 tanári jóváhagyás',
+    plus: [['+1', 'virtuális tábla a tesztekhez (színek, radír, visszavonás)'], ['+2', 'segítségszint: „Mit kell itt csinálni?” és Felezés'], ['6000+', 'kérdéshez módszer-tipp a leckéből'], ['0', 'elveszett teszt: a megkezdett teszt mindig folytatható'], ['+1', '„Vissza a szobába” gomb az egész oldalon']],
+    items: [
+      ['✏️ Tábla: a teszt közben levezetheted a számolást – egérrel, ujjal vagy tollal; kérdésenként megmarad a teszt végéig', '#/teszt'],
+      ['💡 Segítség gomb (a Beállításokban kikapcsolható): módszer a leckéből – a megoldás nélkül –, majd ha kell, Felezés', '#/teszt'],
+      ['📐 Szélesebb tesztnézet: az előző kérdés megoldása és a Tudtad? kényelmesen elfér, nincs üres sáv', '#/teszt'],
+      ['▶ A megkezdett teszt nem vész el: ha megnézed a leckét vagy kikattintasz, a Tesztközpontban folytathatod (a lecke- és Tudtad?-linkek új lapon nyílnak)', '#/teszt'],
+      ['🌐 Párbajszoba: ha kikattintasz, bárhonnan egy gombbal visszatérsz ugyanoda; a gazdánál és a lobbimesternél a szobakód mindig látszik, és egy kattintással másolható', '#/szoba'],
+      ['📚 Az Osztályterem új neve Tanulószoba – így nem keveredik a Tanári napló osztályaival (a régi linkek is működnek)', '#/tanuloszoba'],
+      ['🍎 Tanári napló: új osztályt csak jóváhagyott tanár nyithat – a tanári jogot a naplóban lehet kérni', '#/naplo']
+    ]
+  });
+
   N({ id: '2026-12-20-verzio-frissites', date: '2026-12-20', title: '🔖 Verziószám a logó mellett, nincs dupla betöltés',
     plus: [['v73', 'a mostani változat – a bal felső sarokban, a MiTudi logó mellett mindig látszik'], ['0', 'automatikus újratöltés frissítéskor']],
     items: [
