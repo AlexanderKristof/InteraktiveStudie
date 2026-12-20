@@ -2,7 +2,7 @@
  * Útvonalak: #/projektek (hub)  ·  #/projektek/<id> (egy projekt)
  * Adat: data/projektek.js (S.PROJEKTEK). Haladás: S.store 'projektek.halad' = { <id>: { d: { 'hét-feladat': 1 }, w: { hét: 1 }, fin: 1, s: kezdés, name } }.
  * Nyomtatás (új ablakban): oklevél a projekt végén, és tábor mód – egy hetes, napi bontású tábori program.
- * Osztályterem: hét (szakasz) teljesítésekor és a projekt végén S.classEvent (ha van). */
+ * Tanulószoba: hét (szakasz) teljesítésekor és a projekt végén S.classEvent (ha van). */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

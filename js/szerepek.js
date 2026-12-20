@@ -17,7 +17,7 @@
       '<div class="section-title"><h2>' + S.t('🧰 Eszközök az órához') + '</h2></div><div class="learn-grid">' +
       tile('#/naplo', '📒', 'Tanári napló', 'A KRÉTA mellé: órák rögzítése jelenléttel és feljegyzésekkel (pl. „felszerelés – tolla hiányzott”), diáklap, havi összesítő, CSV-export és csak olvasható szülői nézet. Valódi névvel, e-mailes belépéssel.') +
       tile('#/naplosugo', '📘', 'Súgó: Tanári napló', 'Lépésről lépésre: regisztráció, osztály, órák, jegyek, szülői és diák meghívókód, gyakori kérdések.') +
-      tile('#/osztaly', '🏫', 'Osztályterem', 'Hozz létre osztálytermet, oszd meg a kódot vagy a QR-kódot: a diákok becenévvel lépnek be, és mindenki látja az eredményeket tantárgyanként, témánként, hetente.') +
+      tile('#/tanuloszoba', '👥', 'Tanulószoba', 'Hozz létre tanulószobát, oszd meg a kódot vagy a QR-kódot: a diákok becenévvel lépnek be, és mindenki látja az eredményeket tantárgyanként, témánként, hetente.') +
       tile('#/osszeallito', '🧩', 'Dolgozat-összeállító', 'Keress kulcsszóra kb. ' + Math.round(S.testGroups().reduce(function (a, g) { return a + g.topics.reduce(function (b, t) { return b + t.questions.length; }, 0); }, 0) / 100) * 100 + ' kérdés között, válogass, és nyomtass dolgozatot megoldókulccsal.') +
       tile('#/sajat', '✏️', 'Saját kérdéssor', 'Írj saját kérdéseket, nyomtasd ki, vagy oszd meg linkként/fájlként a diákokkal.') +
       tile('#/teszt', '🔗', 'Osztálydolgozat-link', 'A Tesztközpontban linket készíthetsz: minden diák ugyanazt a kérdés- és válaszsorrendet kapja, névvel és időkorláttal.') +

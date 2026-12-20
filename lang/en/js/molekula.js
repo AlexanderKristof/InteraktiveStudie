@@ -828,7 +828,6 @@ STUDIE.addLang('en', {
 "Rendezve:": "Balanced:",
 "Az egyenletrendszer:": "The system of equations:",
 "Kezdd azzal az elemmel, amelyik a legkevesebb anyagban szerepel!": "Start with the element that appears in the fewest substances!",
-"Közepes": "Medium",
 "👀 Megoldás": "👀 Solution",
 "↺ Újrakezdés": "↺ Start again",
 "Bal oldal": "Left side"

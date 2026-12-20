@@ -2,7 +2,7 @@
  * Útvonalak:  #/szakmasim  ·  #/szakmasim/villany  (villanyszerelői mérés multiméterrel)
  *             #/szakmasim/obd  (OBD-II hibakód-olvasó, döntési fa)  ·  #/szakmasim/vitalis  (ápolói vitális paraméterek, NEWS2)
  * Oktatási szimulációk: egyszerűsített modellek, nem helyettesítik a szakmai képzést, a gyártói utasítást vagy a klinikai protokollt.
- * Ha az osztályterem elérhető (S.classEvent), minden eset végén eseményt küld. */
+ * Ha a tanulószoba elérhető (S.classEvent), minden eset végén eseményt küld. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

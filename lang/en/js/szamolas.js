@@ -163,7 +163,6 @@ STUDIE.addLang('en', {
 "a valódi forintcímletekkel dolgozunk; a „fizess pontosan” feladatban több helyes megoldás is van – bármelyik pontos kifizetés jó.": "we work with real forint denominations 🇭🇺; in the “pay exactly” task there are several correct solutions – any exact payment is fine.",
 "Törtek:": "Fractions:",
 "előbb azonos nevezőjű törteket hasonlítsunk és adjunk össze; a nehéz szinten jönnek az egyenlő értékű törtek (pl. ½ = 2/4).": "first compare and add fractions with the same denominator; equivalent fractions (e.g. ½ = 2/4) come at the hard level.",
-"Minden eredmény csak ezen az eszközön marad. Ha a gyerek osztályterembe lépett be, a kör végeredménye oda is bekerül.": "All results stay on this device only. If the child has joined a classroom, the result of the round is sent there too.",
 "mínusz": "minus",
 "Ft": "HUF",
 "Így van! ": "That’s right! ",

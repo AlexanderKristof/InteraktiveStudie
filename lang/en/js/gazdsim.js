@@ -404,7 +404,6 @@ STUDIE.addLang('en', {
 "Befektetés": "Investing",
 "Ft": "HUF",
 "Szuper!": "Super!",
-"Közepes": "Medium",
 "Élelmiszer": "Food",
 "Összeg": "Amount",
 "Bevétel": "Income",

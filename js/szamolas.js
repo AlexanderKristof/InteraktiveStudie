@@ -3,7 +3,7 @@
  * Közös játékmotor: kör (10 kérdés vagy 60 másodperc), első próbára 100 pont + gyorsasági bónusz,
  * második próbára 50 pont, jutalom-animáció, csillagok, legjobb eredmények az S.store-ban
  * ('szamolas.best', 'szamolas.csillag', 'szamolas.sorok', 'szamolas.beall'), felolvasás (Web Speech API).
- * A kör végén: S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'szamolas-<játék>', … }) – ha az osztályterem elérhető.
+ * A kör végén: S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'szamolas-<játék>', … }) – ha a tanulószoba elérhető.
  * Nyilvános segédek a többi „Kicsiknek” oldalnak: S.kicsi.speak(szöveg), S.kicsi.burst(elem), S.kicsi.ttsOk. */
 (function () {
   'use strict';
@@ -714,7 +714,7 @@
       S.t('<li><b>Óra:</b> a magyar „negyed / fél / háromnegyed” a következő órára utal (3:30 = fél négy) – ez a leggyakoribb hiba, ezért a játék külön figyelmeztet rá.</li>') +
       S.t('<li><b>Pénz:</b> a valódi forintcímletekkel dolgozunk; a „fizess pontosan” feladatban több helyes megoldás is van – bármelyik pontos kifizetés jó.</li>') +
       S.t('<li><b>Törtek:</b> előbb azonos nevezőjű törteket hasonlítsunk és adjunk össze; a nehéz szinten jönnek az egyenlő értékű törtek (pl. ½ = 2/4).</li>') +
-      S.t('<li>Minden eredmény csak ezen az eszközön marad. Ha a gyerek osztályterembe lépett be, a kör végeredménye oda is bekerül.</li></ul></details></div>');
+      S.t('<li>Minden eredmény csak ezen az eszközön marad. Ha a gyerek tanulószobába lépett be, a kör végeredménye oda is bekerül.</li></ul></details></div>');
     var ab = main.querySelector('#kk-auto'); if (ab) ab.addEventListener('change', function () { S.store.set('kicsi.felolvas', ab.checked); });
   }
 

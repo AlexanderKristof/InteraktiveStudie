@@ -19,10 +19,14 @@
  * 7. kör (supabase/naplo-6.sql): 🔔 értesítési központ a fejlécben (S.naploInbox; a gombot a js/app.js kapcsolja be),
  * szerveroldali olvasottsággal; élő üzenetek (nyitott szálban 4,5 mp-es, a szállistán és a fül-jelvényen 15 mp-es
  * lekérdezés, csak látható lapon).
+ * 8. kör (supabase/naplo-7.sql): 🍎 tanári jogosultság – osztályt létrehozni és szaktanári meghívót elfogadni csak
+ * jóváhagyott tanár tud; kérelem a kezdőlapon (név, iskola, tantárgyak, megjegyzés), elbírálás a 🛡 Főadmin oldalon
+ * (#/naplo/admin; főadmin: mitudi.hibak@gmail.com, megerősített címmel). Szülői / diák rész: változatlan.
  *
  * Útvonalak:
  *   #/naplo                       belépés / regisztráció, illetve a kezdőlap (osztályaim, gyermekeim, kód beváltása)
  *   #/naplo/jelszo                új jelszó (a jelszó-visszaállító levél linkje ide hoz)
+ *   #/naplo/admin[?f=fuggo|tanarok|egyeb&q=…]   🛡 főadmin: tanári kérelmek elbírálása, jóváhagyott tanárok, visszavonás
  *   #/naplo/o/<osztály>[/fül]     osztály: orak · naptar · jegyek · atlagok · kimutatas · diakok · tantargyak · tanarok · osszesito · naplo · beallitas
  *   #/naplo/o/<osztály>/jegy/<oszlop|uj|felevi|evvegi>?t=<tantárgy>   közös jegy az egész osztálynak / félévi / év végi jegyek
  *   #/naplo/o/<osztály>/ora/<óra|uj>   óra rögzítése / szerkesztése
@@ -34,7 +38,7 @@
  *   #/naplo/d/<diák>/uzenetek | /uzenet/<szál|uj>[?valasz=<körüzenet>] | /igazolasok[?orak=<óra,óra…>]   szülő / diák
  *
  * Adatbázis: supabase/naplo.sql (szigorú RLS: a jogosultságot az adatbázis ellenőrzi; a kliens csak a gombokat rejti el).
- * Supabase-kapcsolat: SAJÁT kliens, saját tárolókulccsal ('mitudi-naplo-auth') – a párbajszoba / osztályterem névtelen
+ * Supabase-kapcsolat: SAJÁT kliens, saját tárolókulccsal ('mitudi-naplo-auth') – a párbajszoba / Tanulószoba névtelen
  * munkamenete (S.sb, 'mitudi-szoba-auth') így nem keveredik a napló e-mailes munkamenetével; egyik a másikat nem
  * jelentkezteti ki. A supabase-js (js/vendor/supabase.js) lustán töltődik be, ugyanúgy, mint a js/szobak.js-ben.
  * PKCE-folyamat: a megerősítő / jelszó-visszaállító link ?code=… paramétert kap (a #/ útvonalat nem zavarja), és ugyanabban
@@ -160,6 +164,13 @@
     if (/signups? not allowed|signup.*disabled/i.test(m)) return S.t('A regisztráció most nincs bekapcsolva a szerveren.');
     if (/rate limit|too many|429|security purposes/i.test(m)) return S.t('Túl sok próbálkozás rövid idő alatt – várj egy kicsit (akár egy órát), és próbáld újra.');
     if (/tul_sok_proba/.test(m)) return S.t('Túl sok hibás kód rövid idő alatt – próbáld újra egy óra múlva.');
+    if (/nem_tanar/.test(m)) return S.t('Ehhez jóváhagyott tanári jogosultság kell. Kérd a Tanári napló kezdőlapján („🍎 Tanári jogosultság kérése”).');
+    if (/mar_tanar/.test(m)) return S.t('Már jóváhagyott tanár vagy – töltsd újra az oldalt.');
+    if (/hianyos_kerelem/.test(m)) return S.t('Add meg a teljes neved, az iskolát a településsel együtt és a tantárgyaidat.');
+    if (/tul_sok_kerelem/.test(m)) return S.t('Naponta legfeljebb 5-ször küldheted be vagy módosíthatod a kérelmet. Próbáld újra holnap.');
+    if (/nincs_igazolva/.test(m)) return S.t('Előbb erősítsd meg az e-mail-címedet (a regisztráció után kapott levélben lévő linkkel).');
+    if (/nincs_kerelem/.test(m) || (ctx === 'admin' && /mar_elbiralt/.test(m))) return S.t('Ezt a kérelmet időközben már elbírálták vagy módosították. Töltsd újra az oldalt.');
+    if (ctx === 'admin' && (c === '42501' || /nincs_jog/.test(m))) return S.t('Ez az oldal csak a főadminnak érhető el (megerősített e-mail-címmel).');
     if (/tul_sok_osztaly/.test(m)) return S.t('Legfeljebb 30 saját osztályod lehet. Törölj vagy archiválj egy régit.');
     if (/tul_sok_diak/.test(m)) return S.t('Egy osztályban legfeljebb 80 diák lehet.');
     if (/tul_sok_tantargy/.test(m)) return S.t('Egy osztálynak legfeljebb 40 tantárgya lehet.');
@@ -188,7 +199,7 @@
     if (/tul_sok_igazolas/.test(m)) return S.t('Túl sok igazolás rövid idő alatt (naponta legfeljebb 10). Várj az elbírálásra.');
     if (/tul_sok_esemeny/.test(m)) return S.t('Túl sok esemény (óránként legfeljebb 60 új, osztályonként legfeljebb 1500). Várj egy kicsit, vagy törölj régieket.');
     if (/visszavonva/.test(m)) return S.t('Ezt az üzenetet már visszavontad.');
-    if (c === 'PGRST202' || c === '42P01' || c === '42883' || c === '42703' || /could not find the (function|table)|does not exist|schema cache/i.test(m)) return /naplo_notify/.test(m) ? S.t('Az e-mail-értesítések adatbázisa még nincs beállítva a szerveren (supabase/naplo-5.sql) – szólj a napló üzemeltetőjének.') : /naplo_(event|stats)/.test(m) ? S.t('A naptár és a kimutatások adatbázisa még nincs beállítva a szerveren (supabase/naplo-4.sql).') : /naplo_(thread|message|excuse|unread|class_contacts)|excuse_days/.test(m) ? S.t('Az üzenetek és a szülői igazolások adatbázisa még nincs beállítva a szerveren (supabase/naplo-3.sql).') : /naplo_grade/.test(m) ? S.t('A jegyek adatbázisa még nincs beállítva a szerveren (supabase/naplo-2.sql).') : S.t('A napló adatbázisa még nincs beállítva a szerveren (supabase/naplo.sql).');
+    if (c === 'PGRST202' || c === '42P01' || c === '42883' || c === '42703' || /could not find the (function|table)|does not exist|schema cache/i.test(m)) return /naplo_(teacher|admin|my_teacher)/.test(m) ? S.t('A tanári jogosultság adatbázisa még nincs beállítva a szerveren (supabase/naplo-7.sql) – szólj a napló üzemeltetőjének.') : /naplo_notify/.test(m) ? S.t('Az e-mail-értesítések adatbázisa még nincs beállítva a szerveren (supabase/naplo-5.sql) – szólj a napló üzemeltetőjének.') : /naplo_(event|stats)/.test(m) ? S.t('A naptár és a kimutatások adatbázisa még nincs beállítva a szerveren (supabase/naplo-4.sql).') : /naplo_(thread|message|excuse|unread|class_contacts)|excuse_days/.test(m) ? S.t('Az üzenetek és a szülői igazolások adatbázisa még nincs beállítva a szerveren (supabase/naplo-3.sql).') : /naplo_grade/.test(m) ? S.t('A jegyek adatbázisa még nincs beállítva a szerveren (supabase/naplo-2.sql).') : S.t('A napló adatbázisa még nincs beállítva a szerveren (supabase/naplo.sql).');
     return S.t('Hiba történt: ') + m;
   }
   function q(p) { return p.then(function (r) { if (r && r.error) throw r.error; return r ? r.data : null; }); }
@@ -388,6 +399,8 @@
     var code = clean((params && params.kod) || S.store.get('naplo.kod', ''), 20).toUpperCase().replace(/[^A-Z0-9-]/g, '');
     /* jelvények: olvasatlan üzenet, elbírálandó igazolás (tanárként) */
     var unr = {}, pend = {}, unrN = 0, pendN = 0, parentOnly = !tcls.length && (my.links || []).length > 0;
+    /* 🍎 tanári jogosultság (naplo-7.sql): osztályt létrehozni és szaktanári kódot beváltani csak jóváhagyott tanár tud */
+    var ts = my.ts, canTeach = !ts || !!ts.teacher, showCls = !parentOnly && (canTeach || tcls.length > 0);
     (my.unread || []).forEach(function (x) { if (myT[x.class_id]) { unr[x.class_id] = (unr[x.class_id] || 0) + x.unread; unrN += x.unread; } });
     (my.pending || []).forEach(function (x) { if (myT[x.class_id] === 'of') { pend[x.class_id] = (pend[x.class_id] || 0) + 1; pendN++; } });
     main.innerHTML = crumbs() + '<div class="nl-top"><h1>' + S.t('📒 Tanári napló') + '</h1><div class="nl-me"><span>👤 <b>' + esc(prof.display_name) + '</b> <small class="muted">' + esc(me.email || '') + '</small></span>' +
@@ -397,23 +410,24 @@
         tcls.filter(function (c) { return unr[c.id] || pend[c.id]; }).map(function (c) {
           return '<span class="nl-todoi"><b>' + esc(c.name) + ':</b> ' + (unr[c.id] ? '<a href="#/naplo/o/' + c.id + '/uzenetek">' + S.t('✉️ {n} olvasatlan üzenet', { n: unr[c.id] }) + '</a>' : '') + (unr[c.id] && pend[c.id] ? ' · ' : '') +
             (pend[c.id] ? '<a href="#/naplo/o/' + c.id + '/igazolasok">' + S.t('📨 {n} elbírálandó igazolás', { n: pend[c.id] }) + '</a>' : '') + '</span>';
-        }).join('') + '</div>' : '') +
+        }).join('') + '</div>' : '') + adminLink(ts) +
       ((my.links || []).length ? '<section class="nl-fam" id="nl-fam" aria-live="polite">' + loading() + '</section>' : '') +
       '<div class="nl-home">' +
-      (parentOnly ? '' : '<section class="card pad"><h2>' + S.t('👩‍🏫 Osztályaim') + '</h2>') + (parentOnly ? '' : tcls.length ? '<ul class="nl-list">' + tcls.map(function (c) {
+      (showCls ? '<section class="card pad"><h2>' + S.t('👩‍🏫 Osztályaim') + '</h2>' : '') + (!showCls ? '' : tcls.length ? '<ul class="nl-list">' + tcls.map(function (c) {
         return '<li><a class="nl-cls" href="#/naplo/o/' + c.id + '"><b>' + esc(c.name) + '</b> <small class="muted">' + esc([c.school_year, c.school].filter(Boolean).join(' · ')) + '</small></a> ' +
           '<span class="badge ' + (myT[c.id] === 'of' ? 'l1' : '') + '">' + (myT[c.id] === 'of' ? S.t('osztályfőnök') : S.t('szaktanár')) + '</span>' + (c.archived ? ' <span class="badge">' + S.t('archivált') + '</span>' : '') +
           (unr[c.id] ? ' <a class="nl-unb" href="#/naplo/o/' + c.id + '/uzenetek" title="' + esc(S.t('{n} olvasatlan üzenet', { n: unr[c.id] })) + '">✉️ ' + unr[c.id] + '</a>' : '') +
           (pend[c.id] ? ' <a class="nl-unb nl-unb2" href="#/naplo/o/' + c.id + '/igazolasok" title="' + esc(S.t('{n} elbírálandó igazolás', { n: pend[c.id] })) + '">📨 ' + pend[c.id] + '</a>' : '') + '</li>';
-      }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nincs osztályod. Hozz létre egyet lent, vagy ha szaktanárként hívtak meg, írd be a kapott kódot.') + '</p>') + (parentOnly ? '' : '</section>') +
+      }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nincs osztályod. Hozz létre egyet lent, vagy ha szaktanárként hívtak meg, írd be a kapott kódot.') + '</p>') + (showCls ? (canTeach ? '' : '<p class="muted">' + S.t('ℹ️ A tanári jogosultságodat visszavonták: ezeket az osztályokat továbbra is eléred, de újat nem hozhatsz létre, és új szaktanári meghívót nem fogadhatsz el.') + '</p>') + '</section>' : '') +
       '<section class="card pad"><h2>' + S.t('🔑 Meghívókód beváltása') + '</h2><p class="muted">' + S.t('Szülő, diák vagy szaktanár vagy? Írd be a tanártól kapott 12 jegyű kódot.') + '</p>' +
       '<form id="nl-rf" class="nl-inline"><input id="nl-code" class="nl-codein" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKLM" value="' + esc(code) + '" aria-label="' + esc(S.t('Meghívókód')) + '">' +
       '<button class="btn primary" type="submit">' + S.t('✔ Beváltás') + '</button></form>' + msgBox('nl-rm') + '</section>' +
+      (!canTeach ? teacherReqCard(ts, parentOnly || (my.links || []).length > 0) :
       (parentOnly ? '<details class="card pad"><summary><b>' + S.t('👩‍🏫 Tanár vagy? Új osztály létrehozása') + '</b></summary>' : '<section class="card pad"><h2>' + S.t('➕ Új osztály (osztályfőnökként)') + '</h2>') +
       '<form id="nl-cf"><label class="nl-f"><span>' + S.t('Az osztály neve') + '</span><input id="nl-cn" maxlength="60" placeholder="' + esc(S.t('pl. 9.B')) + '"></label>' +
       '<div class="nl-two"><label class="nl-f"><span>' + S.t('Tanév') + '</span><input id="nl-cy" maxlength="9" value="' + esc(schoolYear()) + '" placeholder="2026/2027"></label>' +
       '<label class="nl-f"><span>' + S.t('Iskola (nem kötelező)') + '</span><input id="nl-cs" maxlength="120"></label></div>' +
-      '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>') +
+      '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>')) +
       '<details class="card pad" id="nl-acc"' + (params && (params.ertesites || params.leiratkozas) ? ' open' : '') + '><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
       '<p class="muted nl-csinfo">' + S.t('🔔 Értesítések a fejlécben: a csengő az elmúlt 30 nap újdonságait mutatja (üzenet, igazolás, esemény, jegy …), a számjelvény az olvasatlanokat. Hogy mit olvastál el, azt a fiókodhoz mentjük, így kilépés után és másik eszközön is megmarad.') + '</p>' +
@@ -440,14 +454,16 @@
         var r = (rows || [])[0] || { status: 'ervenytelen' };
         if (r.status === 'ervenytelen') { setMsg(main, 'nl-rm', S.t('Ez a kód nem érvényes: elírás, lejárt, visszavonták vagy már felhasználták. Kérj újat a tanártól.')); return; }
         if (r.status === 'foglalt') { setMsg(main, 'nl-rm', S.t('Ehhez a diákhoz már tartozik diákfiók. Ha ez hiba, szólj az osztályfőnöknek.')); return; }
+        if (r.status === 'nem_tanar') { setMsg(main, 'nl-rm', S.t('Ez szaktanári meghívókód: az elfogadásához jóváhagyott tanári jogosultság kell. Kérd lent, a „🍎 Tanári jogosultság kérése” résznél – a jóváhagyás után írd be újra a kódot.')); openReq(main); return; }
         S.store.set('naplo.kod', '');
         flash = r.status === 'mar_kapcsolva' ? S.t('Ehhez már kapcsolódsz.') :
           r.kind === 'tanar' ? S.t('✔ Csatlakoztál szaktanárként: {c}. Vedd fel a tantárgyaidat a Tantárgyak fülön.', { c: r.class_name || '' }) :
           S.t('✔ Kapcsolódtál: {s} ({c}).', { s: r.student_name || '', c: r.class_name || '' });
         location.hash = r.kind === 'tanar' ? '#/naplo/o/' + r.class_id + (r.status === 'ok' ? '/tantargyak' : '') : '#/naplo/d/' + r.student_id;
-      }, function (e) { busy(btn, false); setMsg(main, 'nl-rm', errText(e)); });
+      }, function (e) { busy(btn, false); setMsg(main, 'nl-rm', errText(e)); if (/nem_tanar/.test(String(e && e.message))) openReq(main); });
     });
-    main.querySelector('#nl-cf').addEventListener('submit', function (ev) {
+    bindTeacherReq(main);
+    if (main.querySelector('#nl-cf')) main.querySelector('#nl-cf').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var n = clean(main.querySelector('#nl-cn').value, 60), y = main.querySelector('#nl-cy').value.trim(), s = clean(main.querySelector('#nl-cs').value, 120), btn = main.querySelector('#nl-cf button');
       if (!n) { setMsg(main, 'nl-cm', S.t('Add meg az osztály nevét.')); return; }
@@ -466,6 +482,119 @@
         prof.display_name = n; setMsg(main, 'nl-pnm', S.t('✔ Mentve.'), true);
         var b = main.querySelector('.nl-me b'); if (b) b.textContent = n;
       }, function (e) { setMsg(main, 'nl-pnm', errText(e)); });
+    });
+  }
+  /* ================= 🍎 tanári jogosultság kérése és 🛡 főadmin (supabase/naplo-7.sql) =================
+   * Osztályt létrehozni és szaktanári meghívót elfogadni csak jóváhagyott tanár tud (a szerver ellenőrzi). Aki még nem
+   * az, a kezdőlapon kérheti (név, iskola településsel, tantárgyak, megjegyzés); a főadmin (mitudi.hibak@gmail.com,
+   * megerősített címmel) a #/naplo/admin oldalon bírálja el. A szülői és a diák rész jóváhagyás nélkül működik. */
+  function cleanBody(v, n) { return String(v || '').replace(/[\u0000-\u0009\u000b-\u001f\u007f\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, n); }
+  var TR_ST = { pending: S.t('⏳ Elbírálásra vár'), approved: S.t('✅ Jóváhagyva'), rejected: S.t('❌ Nem hagytuk jóvá'), revoked: S.t('🚫 Visszavonva') };
+  function adminLink(ts) {
+    if (!ts || !ts.admin) return '';
+    var n = +ts.pending || 0;
+    return '<div class="card pad nl-admlink"><b>' + S.t('🛡 Főadmin') + '</b><a class="btn' + (n ? ' primary' : '') + '" href="#/naplo/admin">' + S.t('🍎 Tanári kérelmek') +
+      (n ? ' <span class="nl-unb" title="' + esc(S.t('{n} elbírálandó kérelem', { n: n })) + '">' + n + '</span>' : '') + '</a>' +
+      (n ? '<span class="muted">' + S.t('{n} elbírálandó kérelem', { n: n }) + '</span>' : '<span class="muted">' + S.t('nincs új kérelem') + '</span>') + '</div>';
+  }
+  function teacherReqCard(ts, collapsed) {
+    var r = (ts && ts.request) || null, st = r ? r.status : '';
+    var v = r || { full_name: prof ? prof.display_name : '', school: '', subjects: '', note: '' };
+    var status = !r ? '' : '<div class="nl-trst' + (st === 'pending' ? '' : ' bad') + '" role="status"><b>' + TR_ST[st] + '</b>' +
+      (st === 'pending' ? ' · ' + S.t('beküldve: {d}', { d: huTime(r.updated_at) }) + '<br><span class="muted">' + S.t('A döntésről e-mailt kapsz. Addig is használhatod a napló szülői és diák részét.') + '</span>' :
+        (r.decided_at ? ' · ' + huTime(r.decided_at) : '') + (r.reason ? '<br>' + S.t('Indoklás:') + ' ' + nlBody(r.reason) : '') +
+        '<br><span class="muted">' + (st === 'revoked' ? S.t('A meglévő osztályaidat továbbra is eléred. Ha szerinted tévedés, módosítsd és küldd be újra a kérelmet.') : S.t('Ha szerinted tévedés történt, módosítsd az adatokat, és küldd be újra.')) + '</span>') + '</div>';
+    var open = !collapsed || !!r;
+    return (open ? '<section class="card pad nl-treq" id="nl-treq"><h2>' + S.t('🍎 Tanári jogosultság kérése') + '</h2>' : '<details class="card pad nl-treq" id="nl-treq"><summary><b>' + S.t('🍎 Tanár vagy? Tanári jogosultság kérése') + '</b></summary>') + status +
+      '<p class="muted">' + S.t('Osztályt létrehozni és szaktanári meghívót elfogadni jóváhagyott tanári jogosultsággal lehet. A kérelmet a MiTudi főadminja bírálja el, a döntésről e-mailt kapsz. Szülőként vagy diákként nem kell kérned semmit: a kapott meghívókódot fent beválthatod.') + '</p>' +
+      (st === 'pending' ? '<details><summary>' + S.t('✏️ Kérelem módosítása') + '</summary>' : '') +
+      '<form id="nl-trf" novalidate><label class="nl-f"><span>' + S.t('Teljes név') + '</span><input id="nl-trn" maxlength="80" autocomplete="name" value="' + esc(v.full_name || '') + '"></label>' +
+      '<label class="nl-f"><span>' + S.t('Iskola neve, településsel') + '</span><input id="nl-trs" maxlength="160" placeholder="' + esc(S.t('pl. Petőfi Sándor Gimnázium, Pécs')) + '" value="' + esc(v.school || '') + '"></label>' +
+      '<label class="nl-f"><span>' + S.t('Tantárgy(ak)') + '</span><input id="nl-trt" maxlength="200" placeholder="' + esc(S.t('pl. matematika, fizika')) + '" value="' + esc(v.subjects || '') + '"></label>' +
+      '<label class="nl-f"><span>' + S.t('Megjegyzés (nem kötelező)') + '</span><textarea id="nl-tro" rows="2" maxlength="500" placeholder="' + esc(S.t('pl. osztályfőnök vagyok a 9.B-ben; az iskola honlapján szerepel a nevem')) + '">' + esc(v.note || '') + '</textarea></label>' +
+      '<p class="muted"><small>' + S.t('🔒 A kérelmet csak a MiTudi főadminja látja. Amíg a fiókod megvan, megőrizzük (a fiók törlésével törlődik).') + ' <a href="#/adatvedelem">' + S.t('Adatvédelem') + '</a></small></p>' +
+      '<p><button class="btn primary" type="submit">' + (st === 'pending' ? S.t('💾 Módosítás mentése') : r ? S.t('📨 Újra beküldöm') : S.t('📨 Kérelem beküldése')) + '</button></p></form>' + msgBox('nl-trm') +
+      (st === 'pending' ? '</details>' : '') + (open ? '</section>' : '</details>');
+  }
+  function openReq(main) {
+    var d = main.querySelector('#nl-treq'); if (!d) return;
+    if (d.tagName === 'DETAILS') d.open = true;
+    if (d.scrollIntoView) d.scrollIntoView({ block: 'nearest' });
+  }
+  function bindTeacherReq(main) {
+    var f = main.querySelector('#nl-trf'); if (!f) return;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var n = clean(f.querySelector('#nl-trn').value, 80), sc = clean(f.querySelector('#nl-trs').value, 160), t = clean(f.querySelector('#nl-trt').value, 200),
+        o = cleanBody(f.querySelector('#nl-tro').value, 500), btn = f.querySelector('button[type="submit"]');
+      if (n.length < 2) { setMsg(main, 'nl-trm', S.t('Add meg a teljes neved.')); f.querySelector('#nl-trn').focus(); return; }
+      if (sc.length < 3 || sc.indexOf(',') < 0 && sc.split(' ').length < 2) { setMsg(main, 'nl-trm', S.t('Add meg az iskola nevét a településsel együtt (pl. Petőfi Sándor Gimnázium, Pécs).')); f.querySelector('#nl-trs').focus(); return; }
+      if (t.length < 2) { setMsg(main, 'nl-trm', S.t('Add meg, milyen tantárgyakat tanítasz.')); f.querySelector('#nl-trt').focus(); return; }
+      busy(btn, true);
+      q(sb.rpc('naplo_teacher_request', { p_full_name: n, p_school: sc, p_subjects: t, p_note: o || null })).then(function () {
+        flash = S.t('✔ A kérelmedet elküldtük. A döntésről e-mailt kapsz.');
+        route(main, [], {});
+      }, function (e) { busy(btn, false); setMsg(main, 'nl-trm', errText(e)); });
+    });
+  }
+  function admLi(r, kind) {
+    var dl = '<dl><dt>' + S.t('E-mail') + '</dt><dd>' + esc(r.email || '–') + '</dd><dt>' + S.t('Iskola') + '</dt><dd>' + esc(r.school || '–') + '</dd>' +
+      '<dt>' + S.t('Tantárgyak') + '</dt><dd>' + esc(r.subjects || '–') + '</dd>' + (r.note ? '<dt>' + S.t('Megjegyzés') + '</dt><dd>' + esc(r.note) + '</dd>' : '') +
+      (r.classes ? '<dt>' + S.t('Napló-osztályai') + '</dt><dd>' + r.classes + '</dd>' : '') +
+      (r.reason ? '<dt>' + S.t('Indoklás') + '</dt><dd>' + esc(r.reason) + '</dd>' : '') + '</dl>';
+    var head = '<div class="nl-admhead"><b>' + esc(r.full_name) + '</b><span class="badge' + (r.status === 'approved' ? ' l1' : '') + '">' + TR_ST[r.status] + '</span>' +
+      (r.grandfathered ? '<span class="badge" title="' + esc(S.t('A tanári jog bevezetésekor már tanár volt, ezért automatikusan jóváhagytuk.')) + '">' + S.t('korábbi tanár') + '</span>' : '') +
+      '<small class="muted">' + (kind === 'p' ? S.t('beküldve: {d}', { d: huTime(r.updated_at) }) : r.decided_at ? huTime(r.decided_at) : '') + '</small></div>';
+    var act = kind === 'p' ? '<label class="nl-f"><span>' + S.t('Indoklás (nem kötelező – a kérelmező e-mailben megkapja)') + '</span><textarea rows="2" maxlength="500" data-reason="' + esc(r.id) + '"></textarea></label>' +
+        '<div class="nl-admact"><button type="button" class="btn primary" data-act="ok" data-id="' + esc(r.id) + '">' + S.t('✔ Jóváhagyás') + '</button><button type="button" class="btn" data-act="no" data-id="' + esc(r.id) + '">' + S.t('✖ Elutasítás') + '</button></div>'
+      : kind === 'a' ? '<div class="nl-admact"><button type="button" class="btn" data-act="revoke" data-user="' + esc(r.user_id) + '" data-name="' + esc(r.full_name) + '">' + S.t('🚫 Visszavonás') + '</button></div>'
+        : '<div class="nl-admact"><button type="button" class="btn" data-act="ok" data-id="' + esc(r.id) + '">' + S.t('✔ Mégis jóváhagyom') + '</button></div>';
+    return '<li>' + head + dl + act + '</li>';
+  }
+  function pageAdmin(main, params) {
+    var t0 = tok;
+    main.innerHTML = crumbs([[S.t('🛡 Főadmin')]]) + '<h1>' + S.t('🛡 Főadmin – tanári kérelmek') + '</h1>' + loading();
+    q(sb.rpc('naplo_admin_requests')).then(function (rows) {
+      if (t0 !== tok) return;
+      rows = rows || [];
+      var f = params.f === 'tanarok' || params.f === 'egyeb' ? params.f : 'fuggo', qs = clean(params.q || '', 60).toLowerCase();
+      var P = rows.filter(function (r) { return r.status === 'pending'; }), A = rows.filter(function (r) { return r.status === 'approved'; }),
+        O = rows.filter(function (r) { return r.status === 'rejected' || r.status === 'revoked'; });
+      var list = f === 'tanarok' ? A : f === 'egyeb' ? O : P;
+      if (qs) list = list.filter(function (r) { return [r.full_name, r.email, r.school, r.subjects].join(' ').toLowerCase().indexOf(qs) >= 0; });
+      if (f === 'tanarok') list.sort(function (a, b) { return huSort(a.full_name, b.full_name); });
+      function tab(id, label, n) { return '<a class="chip' + (f === id ? ' on' : '') + '" href="#/naplo/admin?f=' + id + '"' + (f === id ? ' aria-current="page"' : '') + '>' + label + ' <span class="nl-unb' + (id === 'fuggo' && n ? '' : ' nl-unb0') + '">' + n + '</span></a>'; }
+      main.innerHTML = crumbs([[S.t('🛡 Főadmin')]]) + '<h1>' + S.t('🛡 Főadmin – tanári kérelmek') + '</h1>' +
+        '<p class="muted">' + S.t('A jóváhagyott tanár osztályt hozhat létre és szaktanári meghívót fogadhat el. A visszavont tanár a meglévő osztályait továbbra is eléri, de újat nem hozhat létre. A döntésről a kérelmező e-mailt kap.') + '</p>' +
+        '<nav class="nl-tabs" aria-label="' + esc(S.t('Kérelmek')) + '">' + tab('fuggo', S.t('⏳ Függő'), P.length) + tab('tanarok', S.t('✅ Jóváhagyott tanárok'), A.length) + tab('egyeb', S.t('Elutasított / visszavont'), O.length) + '</nav>' +
+        (f !== 'fuggo' ? '<form class="nl-inline" id="nl-admq" role="search"><input id="nl-admqi" maxlength="60" value="' + esc(params.q || '') + '" placeholder="' + esc(S.t('Keresés: név, e-mail, iskola')) + '" aria-label="' + esc(S.t('Keresés')) + '"><button class="btn" type="submit">' + S.t('🔍 Keresés') + '</button></form>' : '') +
+        msgBox('nl-admm') +
+        (list.length ? '<ul class="nl-adm">' + list.map(function (r) { return admLi(r, f === 'fuggo' ? 'p' : f === 'tanarok' ? 'a' : 'o'); }).join('') + '</ul>'
+          : '<p class="card pad muted">' + (f === 'fuggo' ? S.t('Nincs elbírálandó kérelem. 🎉') : S.t('Nincs ilyen tétel.')) + '</p>') +
+        '<p><a class="btn" href="#/naplo">' + S.t('← Vissza a naplóba') + '</a></p>';
+      var sf = main.querySelector('#nl-admq');
+      if (sf) sf.addEventListener('submit', function (ev) { ev.preventDefault(); var v = clean(main.querySelector('#nl-admqi').value, 60); location.hash = '#/naplo/admin?f=' + f + (v ? '&q=' + encodeURIComponent(v) : ''); });
+      main.querySelector('.nl-adm') && main.querySelector('.nl-adm').addEventListener('click', function (ev) {
+        var b = ev.target.closest && ev.target.closest('button[data-act]'); if (!b) return;
+        var act = b.getAttribute('data-act'), p;
+        if (act === 'revoke') {
+          var why = prompt(S.t('{n} tanári jogának visszavonása. Indoklás (nem kötelező – a tanár e-mailben megkapja):', { n: b.getAttribute('data-name') }), '');
+          if (why === null) return;
+          p = sb.rpc('naplo_admin_revoke', { p_user: b.getAttribute('data-user'), p_reason: cleanBody(why, 500) || null });
+        } else {
+          var ta = main.querySelector('textarea[data-reason="' + b.getAttribute('data-id') + '"]'), rs = ta ? cleanBody(ta.value, 500) : '';
+          if (act === 'no' && !confirm(S.t('Elutasítod a kérelmet?'))) return;
+          p = sb.rpc('naplo_admin_decide', { p_id: b.getAttribute('data-id'), p_approve: act === 'ok', p_reason: rs || null });
+        }
+        busy(b, true);
+        q(p).then(function () {
+          if (S.toast) S.toast(act === 'ok' ? S.t('✔ Jóváhagyva – a kérelmező e-mailt kap.') : act === 'no' ? S.t('Elutasítva – a kérelmező e-mailt kap.') : S.t('Visszavonva – a tanár e-mailt kap.'));
+          pageAdmin(main, params);
+        }, function (e) { busy(b, false); setMsg(main, 'nl-admm', errText(e, 'admin')); });
+      });
+    }, function (e) {
+      if (t0 !== tok) return;
+      main.innerHTML = crumbs([[S.t('🛡 Főadmin')]]) + '<h1>' + S.t('🛡 Főadmin') + '</h1><div class="card pad nl-warn"><p>' + esc(errText(e, 'admin')) + '</p><p><a class="btn" href="#/naplo">' + S.t('← Vissza a naplóba') + '</a></p></div>';
     });
   }
   /* ================= e-mail-értesítés (supabase/naplo-5.sql + supabase/functions/naplo-ertesito) =================
@@ -602,9 +731,11 @@
         soft(q(sb.rpc('naplo_unread'))),
         (r[0] || []).some(function (t) { return t.role === 'of'; }) ? soft(q(sb.from('naplo_excuses').select('id,class_id,status').eq('status', 'bekuldve'))) : null,
         /* e-mail-értesítés beállítása (naplo-5.sql); ha a tábla nincs meg, a hibát a Fiókom blokk írja ki */
-        q(sb.from('naplo_notify_prefs').select(NTF_SEL).eq('user_id', me.id).maybeSingle()).then(function (p) { return { ok: true, p: p || null }; }, function (e) { return { ok: false, e: e }; })
+        q(sb.from('naplo_notify_prefs').select(NTF_SEL).eq('user_id', me.id).maybeSingle()).then(function (p) { return { ok: true, p: p || null }; }, function (e) { return { ok: false, e: e }; }),
+        /* 🍎 tanári jogosultság (naplo-7.sql); ha a függvény még nincs a szerveren: null → a régi viselkedés */
+        soft(q(sb.rpc('naplo_my_teacher_status')))
       ]).then(function (x) {
-        return { teach: r[0] || [], links: links, classes: r[2] || [], students: x[0] || [], unread: x[1] || [], pending: x[2] || [], unreadOk: !!x[1], notify: x[3] };
+        return { teach: r[0] || [], links: links, classes: r[2] || [], students: x[0] || [], unread: x[1] || [], pending: x[2] || [], unreadOk: !!x[1], notify: x[3], ts: x[4] || null };
       });
     });
   }
@@ -3300,17 +3431,6 @@
     state: function () { return { st: IB.st, unread: ibUnread(), items: IB.items.length }; }
   };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
-  /* 🏫 tanári jel az Osztályteremhez (supabase/osztaly-4.sql): a Tanári naplóba belépett tanár 10 percig érvényes,
-   * egyszer használható jelet kap, amellyel a saját (névtelen munkamenetű) csoportját tanárivá teheti. cb(hiba, { token, name }) */
-  S.naploTeacherToken = function (cb) {
-    loadLib(function (err) {
-      if (err || !sb) { cb({ code: 'offline', message: 'offline' }); return; }
-      start().then(function () {
-        if (!me) { cb({ code: '42501', message: 'nincs_tanari_fiok' }); return; }
-        sb.rpc('mitudi_teacher_token').then(function (r) { if (r.error) cb(r.error); else cb(null, r.data); }, function () { cb({ code: 'offline', message: 'offline' }); });
-      }, function () { cb({ code: 'offline', message: 'offline' }); });
-    });
-  };
   S.naploSignOut = function (cb) {
     function fin() { me = null; prof = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* */ } if (cb) cb(); }
     loadLib(function (err) {
@@ -3372,6 +3492,7 @@
         return loadProfile().then(function (p) {
           if (my !== tok) return;
           if (!p) { pageName(main); return; }
+          if (seg[0] === 'admin') { pageAdmin(main, params); return; }
           if (seg[0] === 'o' && UUID.test(seg[1] || '')) {
             return loadClass(seg[1]).then(function (ctx) {
               if (my !== tok) return;

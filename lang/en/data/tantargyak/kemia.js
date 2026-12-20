@@ -5,7 +5,6 @@ STUDIE.addLang('en', {
 "Magnézium": "Magnesium",
 "indikátor": "indicator",
 "poláris": "polar",
-"Kék": "Blue",
 "metán": "methane",
 "só": "salt",
 "egyensúly": "balance",

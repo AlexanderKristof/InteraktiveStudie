@@ -30,6 +30,9 @@
  *  - Válaszvédelem (supabase/szobak-6.sql): a megoldás nincs a rooms.questions-ben; kérdésenként a kör lezárása után
  *    jön a mitudi_room_keys RPC-ből. (A gazda gépe a kérdéssor összeállításakor látja – ő a kvízmester.)
  *  - Kilépés játék közben: a ✕ gomb, az appon belüli továbblépés és a lap bezárása is {q:-2} jelölőt küld.
+ *  - ▶ Visszatérés: amíg a szoba a lobbiban vár vagy fut, S.store 'szoba.aktiv' = { c, h, t } (h: 0 játékos, 1 gazda,
+ *    2 lobbimester); a többi oldalon lebegő „▶ Vissza” gomb (#szb-pill), a hubon „▶ Folytatás” kártya. Véget ért szobánál
+ *    és a ✕ Szoba elhagyása után törlődik. A gazdánál / lobbimesternél a szobakód ragadós sávban (.szb-cbar) másolható.
  *
  *  - 🎓 Lobbimester mód (rooms.settings.lm = 1; supabase/szobak-7.sql kell hozzá): Kahoot-szerű osztálykvíz. A gazda
  *    (bárki lehet) NEM játékos – nincs players-sora; a gépe a kivetítő (lmLobby → lmCount → lmPlay → lmFinal nézet,
@@ -153,9 +156,21 @@
     return HOME;
   }
   function inviteUrl(code) { return baseUrl() + '#/szoba/' + code; }
+  /* vágólapra másolás; a gomb 1,8 mp-ig „✓ Másolva”, aztán visszakapja az eredeti feliratát (inp nélkül ideiglenes mezővel) */
   function copyText(text, inp, btn) {
-    function ok() { if (btn) { btn.textContent = S.t('✓ Másolva'); setTimeout(function () { btn.textContent = S.t('🔗 Meghívó link másolása'); }, 1800); } }
-    function legacy() { if (inp) { inp.select(); try { document.execCommand('copy'); } catch (e) { /* nincs vágólap */ } } ok(); }
+    var lbl = btn ? btn.getAttribute('data-lbl') || btn.innerHTML : '';
+    function ok() {
+      if (!btn) return;
+      btn.setAttribute('data-lbl', lbl); btn.textContent = S.t('✓ Másolva'); btn.classList.add('szb-copied');
+      clearTimeout(btn._szbT); btn._szbT = setTimeout(function () { btn.innerHTML = lbl; btn.removeAttribute('data-lbl'); btn.classList.remove('szb-copied'); }, 1800);
+    }
+    function legacy() {
+      var tmp = null;
+      if (!inp) { tmp = inp = document.createElement('textarea'); tmp.value = text; tmp.setAttribute('readonly', ''); tmp.className = 'szb-cliptmp'; document.body.appendChild(tmp); }
+      inp.select(); try { document.execCommand('copy'); } catch (e) { /* nincs vágólap */ }
+      if (tmp && tmp.parentNode) tmp.parentNode.removeChild(tmp);
+      ok();
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, legacy); else legacy();
   }
   function remember(code, title, host) { /* host: 1 = gazda, 2 = lobbimester */
@@ -163,6 +178,28 @@
     l.unshift({ c: code, t: String(title || '').slice(0, 80), h: host === 2 ? 2 : host ? 1 : 0, d: Date.now() });
     S.store.set('szoba.lista', l.slice(0, 20));
   }
+  /* ▶ az a szoba, ahová vissza lehet térni: S.store 'szoba.aktiv' = { c: kód, h: 0 játékos / 1 gazda / 2 lobbimester,
+   * t: mikor láttuk utoljára aktívnak }. A szoba oldala írja, amíg a szoba a lobbiban vár vagy fut, és tagja (gazdája)
+   * vagyunk; törlődik, ha a szoba véget ért, vagy a „✕ Szoba elhagyása” gombbal kilépett. 24 óra után magától lejár. */
+  var AKT = 'szoba.aktiv';
+  function getActive() {
+    var a = S.store.get(AKT, null);
+    if (!a || typeof a !== 'object' || !/^[A-Z0-9]{4,8}$/.test(String(a.c || ''))) return null;
+    if (!(Date.now() - (+a.t || 0) < EXPIRE)) { S.store.set(AKT, null); return null; }
+    return a;
+  }
+  function setActive(c, h) {
+    var a = getActive();
+    if (!a || a.c !== c) { pillOff = ''; pillSt = ''; pillAt = 0; }
+    S.store.set(AKT, { c: c, h: h === 2 ? 2 : h ? 1 : 0, t: Date.now() });
+  }
+  function clearActive(c) {
+    var a = S.store.get(AKT, null);
+    if (a && (!c || a.c === c)) S.store.set(AKT, null);
+    pillPaint();
+  }
+  function roomTitle(c) { var x = S.store.get('szoba.lista', []).filter(function (y) { return y && y.c === c; })[0]; return (x && x.t) || ''; }
+  function actName(h) { return h === 2 ? S.t('🎓 Lobbimester-szoba') : S.t('🌐 Párbajszoba'); }
   function topicKey(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(0, i) : ''; }
   function topicLabel(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(i + 1) : (t || '🎲 Vegyes'); }
   function crumbs(last) {
@@ -434,7 +471,13 @@
     var list = S.store.get('szoba.lista', []), role = S.store.get('szoba.szerep', '') === 'lm' ? 'lm' : 'play';
     /* 🎓 a lobbimester saját beállításai (alapból a játékos-beállítások témája, száma, ideje) */
     var stLm = normCfg(Object.assign({}, st, S.store.get('szoba.lmbeall', null) || {}, { lm: 1 }));
+    var act = getActive();
     main.innerHTML = crumbs() + '<h1>' + S.t('🌐 Online párbajszoba') + '</h1><p class="lead">' + S.t('Hívd meg a barátaidat linkkel vagy kóddal, és versenyezzetek élőben – mindenki a saját telefonján vagy gépén.') + '</p>' +
+      /* ▶ folyamatban lévő szoba: egy koppintással vissza (ugyanazok a kérdések, ugyanaz a pontszám) */
+      (act ? '<div class="card pad szb-cont" id="szb-cont"><div class="szb-cont-t"><p class="szb-cont-h">' + S.t('▶ Folyamatban lévő szoba') + ' <i class="szb-st" data-c="' + esc(act.c) + '"></i></p>' +
+        '<p class="muted">' + esc(actName(act.h)) + (roomTitle(act.c) ? ' · ' + esc(roomTitle(act.c)) : '') + ' · ' + (act.h === 2 ? S.t('te vezeted (lobbimester)') : act.h ? S.t('te vagy a gazda') : S.t('játékosként vagy benne')) + '</p>' +
+        '<p class="muted szb-cont-s">' + S.t('Ha véletlenül kiléptél, innen folytathatod – a kérdések és a pontjaid megmaradtak.') + '</p></div>' +
+        '<a class="btn primary szb-cont-go" href="#/szoba/' + esc(act.c) + '">' + S.t('▶ Folytatás:') + ' <b class="szb-mono">' + esc(act.c) + '</b></a></div>' : '') +
       (online() ? '<div class="szb-hub">' +
         '<div class="card pad szb-new"><h2>' + S.t('➕ Szoba létrehozása') + '</h2>' +
           '<fieldset class="szb-role"><legend>' + S.t('A szereped') + '</legend>' +
@@ -499,10 +542,15 @@
     /* a Szobáim lista állapotai egyetlen lekérdezéssel */
     /* (a supabase/szobak-5.sql után csak a tagként olvasható szobák jönnek vissza – a többit a kukucskáló RPC-vel kérdezzük,
      *  de csak meglévő munkamenettel; ha így sem tudjuk, az állapot üres marad, nem „nem található”) */
-    if (list.length) loadLib(function (err) {
+    if (list.length || act) loadLib(function (err) {
       if (err) return;
       var codes = list.map(function (x) { return x.c; }), by = {}, unknown = {};
+      if (act && codes.indexOf(act.c) < 0) codes.push(act.c);
       function paintSt() {
+        /* a folytatható szoba közben véget ért / megszűnt → a kártya eltűnik, a lebegő gomb sem jelenik meg többé */
+        if (act && !unknown[act.c] && (by[act.c] === 'finished' || !by[act.c])) {
+          clearActive(act.c); var cc = main.querySelector('#szb-cont'); if (cc && cc.parentNode) cc.parentNode.removeChild(cc);
+        }
         main.querySelectorAll('.szb-st').forEach(function (el) {
           var s = by[el.dataset.c]; if (!s && unknown[el.dataset.c]) return;
           el.textContent = s === 'lobby' ? S.t('⏳ várakozik') : s === 'running' ? S.t('▶ folyik') : s === 'finished' ? S.t('🏁 vége') : S.t('✕ nem található');
@@ -813,6 +861,7 @@
       document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('webkitfullscreenchange', onFs);
       try { if (fsEl() === box) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* már nincs */ }
       window.removeEventListener('hashchange', onHash); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', pinTop);
     }
     function onHash() { if (location.hash.replace(/\?.*$/, '').toUpperCase() !== ('#/SZOBA/' + code)) { if (leaving()) marker(-2); destroy(); } }
     /* játék közben vagyok jelen (ilyenkor a távozás kilépés-jelölőt küld, hogy a többieknek ne kelljen rám várniuk) */
@@ -838,16 +887,22 @@
       if (room) poll();
     }
     window.addEventListener('hashchange', onHash); window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', pinTop); pinTop();
     cleanup = destroy;
     /* ✕ Szoba elhagyása (minden nézetben a fejlécben): időzítő, Realtime-csatorna, figyelők le, vissza a szobák listájához.
      * A játékos sora a szobában marad (a ranglistán látszik); a meghívó linkkel később visszaléphet. */
     box.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('#lm-fs')) { toggleFs(); return; }
+      var cp = e.target && e.target.closest && e.target.closest('[data-szcp]');
+      if (cp) { cpAt[cp.getAttribute('data-szid') || ''] = Date.now(); copyText(cp.getAttribute('data-szcp') === 'link' ? inviteUrl(code) : code, null, cp); return; }
       var b = e.target && e.target.closest && e.target.closest('#szb-leave'); if (!b) return;
       var playing = room && room.status === 'running' && me() && !(TL && TL.ph === 'done');
+      var lmRun = room && room.status === 'running' && lmHost() && !(TL && TL.ph === 'done');
       if (playing && !window.confirm(S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))) return;
+      if (lmRun && !window.confirm(S.t('Biztosan elhagyod a kivetítőt? A játék nem áll le – kézi léptetésnél a következő kérdésre vár. A Szobáim listából vagy a szobakóddal visszatérhetsz.'))) return;
       if (playing) marker(-2); /* kilépés-jelölő: a többieknek nem kell rád várniuk */
       destroy(); if (cleanup === destroy) cleanup = null;
+      clearActive(code); /* szándékos kilépés: a „▶ Vissza” gomb nem jelenik meg (a Szobáim listában megmarad) */
       location.hash = '#/szoba';
     });
 
@@ -1026,6 +1081,17 @@
     /* a saját beküldés állapota a felülethez: s = a szerveren, p = küldés alatt, f = hiba (újrapróbálás), l = véglegesítve, az ablak végén megy */
     function sendSt(q) { if (q == null) return ''; if (subOf(mine, q)) return srvHas(q) ? 's' : pushFail ? 'f' : 'p'; return selLock ? 'l' : ''; }
 
+    /* ▶ visszatérés: amíg a szoba a lobbiban vár vagy fut, és tagja / gazdája vagyunk, ez a „folytatható” szoba
+     * (a többi oldalon a lebegő „▶ Vissza” gomb, a hubon a „Folytatás” kártya mutatja); a végén törlődik */
+    var actK = '';
+    function syncActive(v) {
+      var done = room.status === 'finished' || (TL && TL.ph === 'done') || v.v === 'results' || v.v === 'lmFinal' || v.v === 'expired';
+      var on = !done && !room._peek && (!!mine || isHost()) && (room.status === 'lobby' || room.status === 'running');
+      var k = on ? 'on' : done ? 'done' : '';
+      if (k === actK) return;
+      actK = k;
+      if (on) setActive(code, lmHost() ? 2 : isHost() ? 1 : 0); else if (done) clearActive(code);
+    }
     /* --- a fő ciklus --- */
     function tick() {
       if (dead || !room) return;
@@ -1037,6 +1103,7 @@
       if (v3() && mine && !peek && pgm(mine) < gm() && room.status !== 'finished' && !resetting) resetMine();
       if (room.next_code && room.next_code !== nextSeen && !followed && (mine || isHost())) { follow(); return; }
       var v = view();
+      syncActive(v);
       if (TL && TL.nk) needKeys();
       /* félrekattintás-védelem: a kijelölés 2 mp után magától beküldődik; ha a határidő közeleg, minden kész kijelölés beküldődik */
       if (v.v === 'play' && TL && TL.ph === 'q' && sel != null && selQ === TL.q && mine && !subOf(mine, TL.q)) {
@@ -1167,8 +1234,35 @@
       return topicLabel(room) + ' · ' + qs().length + (isMixQ(qs()) ? S.t(' kör · ') : S.t(' kérdés · ')) + setTxt(room.seconds, room.after_first, isMixQ(qs()) && qs().some(function (x) { return x.sec > room.seconds; }));
     }
     function head(sub) {
-      return '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
-        '<div class="szb-headr"><span class="szb-mono szb-chip">' + esc(code) + '</span><span class="szb-live"></span>' + (lmHost() ? '<button type="button" class="btn sm lm-fsbtn" id="lm-fs">' + fsLabel() + '</button>' : '') + (mine ? '<button type="button" class="btn sm szb-leave" id="szb-leave">' + S.t('✕ Szoba elhagyása') + '</button>' : '') + '</div></div>';
+      return codeBar() + '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
+        '<div class="szb-headr">' + (isHost() ? '' : cpBtn('chip', 'code', 'szb-mono szb-chip szb-chipb', S.t('Szobakód: {c} – másolás', { c: code }), esc(code) + ' <span aria-hidden="true">📋</span>', S.t('Kód másolása'))) +
+        '<span class="szb-live"></span>' + (lmHost() ? '<button type="button" class="btn sm lm-fsbtn" id="lm-fs">' + fsLabel() + '</button>' : '') + (mine || lmHost() ? '<button type="button" class="btn sm szb-leave" id="szb-leave">' + S.t('✕ Szoba elhagyása') + '</button>' : '') + '</div></div>';
+    }
+    /* 🔑 a gazdánál / lobbimesternél a szobakód minden nézetben ragadós sávban, jobbra fent: nagy kód + másolás (kód / link) –
+     * ha nincs kivetítő, az egész osztály online játszik, a tanár csak bemásolja a kódot vagy a linket a csoportba */
+    /* másológomb; ha a nézet a „✓ Másolva” visszajelzés alatt újrarajzolódik (pl. jön a következő kérdés), az új gomb is
+     * „✓ Másolva”-t mutat a hátralévő ideig. id: a gomb azonosítója, k: 'code' / 'link' */
+    var cpAt = {};
+    function cpBtn(id, k, cls, aria, html, title) {
+      var left = 1800 - (Date.now() - (cpAt[id] || 0)), on = left > 0;
+      if (on) setTimeout(function () {
+        var e = box.querySelector('[data-szid="' + id + '"].szb-copied'), l = e && e.getAttribute('data-lbl');
+        if (l) { e.innerHTML = l; e.removeAttribute('data-lbl'); e.classList.remove('szb-copied'); }
+      }, left + 20);
+      return '<button type="button" class="' + cls + (on ? ' szb-copied' : '') + '" data-szcp="' + k + '" data-szid="' + id + '" aria-label="' + S.esc(aria) + '"' + (title ? ' title="' + S.esc(title) + '"' : '') +
+        (on ? ' data-lbl="' + S.esc(html) + '">' + esc(S.t('✓ Másolva')) : '>' + html) + '</button>';
+    }
+    function codeBar() {
+      if (!isHost()) return '';
+      function b(k, long, short) { return cpBtn(k, k, 'btn sm szb-cbtn', long, '<span class="szb-cbL">' + esc(long) + '</span><span class="szb-cbS" aria-hidden="true">' + esc(short) + '</span>'); }
+      return '<div class="szb-cbar" role="region" aria-label="' + S.esc(S.t('Szobakód')) + '"><span class="szb-cbar-l">' + S.t('🔑 Szobakód') + '</span><b class="szb-mono szb-cbar-c">' + esc(code) + '</b>' +
+        '<span class="szb-cbar-b">' + b('code', S.t('📋 Kód másolása'), S.t('📋 Kód')) + b('link', S.t('🔗 Link másolása'), S.t('🔗 Link')) + '</span></div>';
+    }
+    /* a ragadós sáv a (változó magasságú, szintén ragadós) felső menüsor alá kerül; teljes képernyőn a lap tetejére */
+    function pinTop() {
+      var t = document.querySelector('.topbar'), h = 0;
+      if (fsEl() !== box && t) { var cs = getComputedStyle(t); if (cs.position === 'sticky' || cs.position === 'fixed') h = Math.ceil(t.getBoundingClientRect().height); }
+      box.style.setProperty('--szb-cbtop', h + 'px');
     }
     function sorted() {
       return act().sort(function (a, b) { var x = scoreOf(a), y = scoreOf(b); return y.score - x.score || y.correct - x.correct || Date.parse(a.joined_at) - Date.parse(b.joined_at); });
@@ -1752,7 +1846,7 @@
         var el = box; (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
       } catch (e) { /* nem támogatott */ }
     }
-    function onFs() { var b = box.querySelector('#lm-fs'); if (b) b.textContent = fsLabel(); }
+    function onFs() { var b = box.querySelector('#lm-fs'); if (b) b.textContent = fsLabel(); pinTop(); }
     document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
     function lmUrlTxt() { var u = baseUrl().replace(/^https?:\/\//, '').replace(/\/(index\.html)?$/, ''); return u || 'mitudi.hu'; }
     function paintLmLobby() {
@@ -1884,6 +1978,76 @@
     }
 
     start();
+  }
+
+  /* ---------- ▶ lebegő „vissza a szobába” gomb az app többi oldalán ----------
+   * Ha a felhasználónak van folyamatban lévő szobája (S.store 'szoba.aktiv'; lobbi vagy játék), és épp nem a szobák
+   * oldalán van, a képernyő alján (telefonon az alsó menüsor fölött) egy kis gomb visz vissza: #/szoba/KOD.
+   * A szoba állapotát legfeljebb 30 mp-enként, csak online kérdezi (tagként közvetlenül, különben a mitudi_room_peek
+   * RPC-vel); ha a szoba véget ért vagy megszűnt, a gomb eltűnik. A ✕ csak erre a munkamenetre rejti el. */
+  var PILL_CHK = 30000, pillAt = 0, pillBusy = false, pillOff = '', pillSt = '', pillTmr = null;
+  function onRoomRoute() { return /^#\/szoba(?:[/?]|$)/i.test(location.hash || ''); }
+  /* → 'lobby' | 'running' | 'finished' | 'none' (nincs ilyen szoba) | '' (most nem tudjuk) */
+  function roomStatus(c) {
+    return getUid().then(function (id) {
+      if (!id) return '';
+      return sb.from('rooms').select('status').eq('code', c).maybeSingle().then(function (r) {
+        if (r && !r.error && r.data) return String(r.data.status || '');
+        if (r && r.error && !isDenied(r.error)) return '';
+        return sb.rpc('mitudi_room_peek', { p_code: c }).then(function (p) {
+          if (!p || p.error) return '';
+          var d = Array.isArray(p.data) ? p.data[0] : p.data;
+          if (d && typeof d === 'object' && d.status) return String(d.status);
+          return p.data == null || (Array.isArray(p.data) && !p.data.length) ? 'none' : '';
+        });
+      });
+    }).catch(function () { return ''; });
+  }
+  function pillCheck() {
+    var a = getActive();
+    if (!a || pillBusy || !online() || onRoomRoute() || Date.now() - pillAt < PILL_CHK - 1000) return;
+    pillAt = Date.now(); pillBusy = true;
+    var c = a.c;
+    loadLib(function (err) {
+      if (err) { pillBusy = false; return; }
+      roomStatus(c).then(function (st) {
+        pillBusy = false;
+        if (st === 'finished' || st === 'none') { clearActive(c); return; }
+        if (st && st !== pillSt) { pillSt = st; pillPaint(); }
+      });
+    });
+  }
+  function pillPaint() {
+    if (typeof document === 'undefined' || !document.body) return;
+    var a = getActive(), el = document.getElementById('szb-pill');
+    if (!a || onRoomRoute() || pillOff === a.c) {
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+      clearInterval(pillTmr); pillTmr = null; return;
+    }
+    var st = pillSt === 'running' ? S.t('folyik') : pillSt === 'lobby' ? S.t('⏳ lobbi') : '';
+    var sig = a.c + '|' + a.h + '|' + st;
+    if (!el) {
+      el = document.createElement('div'); el.id = 'szb-pill'; el.className = 'szb-pill szb-pill-new'; el.setAttribute('role', 'region'); el.setAttribute('aria-label', S.t('Visszatérés a szobába'));
+      document.body.appendChild(el);
+      setTimeout(function () { el.classList.remove('szb-pill-new'); }, 2600);
+    }
+    if (el.getAttribute('data-sig') !== sig) {
+      el.setAttribute('data-sig', sig);
+      var ttl = roomTitle(a.c);
+      el.innerHTML = '<a class="szb-pill-go" href="#/szoba/' + esc(a.c) + '" title="' + S.esc(S.t('Vissza a szobába – ugyanazok a kérdések, ugyanaz a pontszám') + (ttl ? ' · ' + ttl : '')) + '">' +
+        '<span class="szb-pill-t">' + esc(actName(a.h)) + ': <b class="szb-mono">' + esc(a.c) + '</b>' + (st ? ' <small class="szb-pill-st">' + (pillSt === 'running' ? '<i class="szb-pill-dot" aria-hidden="true"></i>' : '') + esc(st) + '</small>' : '') + '</span>' +
+        '<span class="szb-pill-btn">' + S.t('▶ Vissza') + '</span></a>' +
+        '<button type="button" class="szb-pill-x" aria-label="' + S.esc(S.t('Elrejtés')) + '" title="' + S.esc(S.t('Elrejtés (a Párbajszoba oldalán továbbra is folytathatod)')) + '">✕</button>';
+      el.querySelector('.szb-pill-x').addEventListener('click', function () { pillOff = a.c; pillPaint(); });
+    }
+    if (!pillTmr) pillTmr = setInterval(pillCheck, PILL_CHK);
+    pillCheck();
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('hashchange', pillPaint);
+    window.addEventListener('online', pillPaint);
+    window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf(AKT) >= 0) pillPaint(); }); /* másik lapon lépett be / ki */
+    pillPaint();
   }
 
   /* Az Osztályterem „Osztálytermi párbaj” gombja ezzel nyit szobát (ugyanaz a motor). */

@@ -10,6 +10,7 @@ Részei:
 |---|---|
 | `supabase/naplo-5.sql` | beállítástábla, küldési napló, a gyűjtő és lefoglaló függvények (csak a `service_role` hívhatja) |
 | `supabase/functions/naplo-ertesito/index.ts` | ez a függvény: 15 percenként lefut, leveleket küld Gmailen át, és kezeli a leiratkozó linket |
+| `supabase/naplo-7.sql` | 🍎 tanári kérelmek: a főadmin értesítése és a döntésről szóló levél (lefoglaló függvények, csak a `service_role`) |
 | Supabase Cron | 15 percenként meghívja a függvényt egy titkos fejléccel |
 
 A titkok (Gmail-jelszó, NOTIFY_SECRET) **soha nem kerülnek** a repóba: a Supabase felületén kell beírni őket.
@@ -141,3 +142,40 @@ Statisztika (tartalom nélkül): `select day, status, count(*) from naplo_notify
   `List-Unsubscribe-Post` fejléc miatt a Gmail / Outlook saját „Leiratkozás” gombja is működik.
 - **Port:** a Supabase Edge Functions a 25-ös és 587-es kimenő portot tiltja; a függvény a 465-öst használja (TLS).
 - SMTP-könyvtár: `npm:nodemailer@9.1.1` (a Supabase saját SMTP-példája is nodemailert használ).
+
+## 🍎 Tanári kérelmek levelei (frissítés a naplo-7.sql-hez)
+
+A függvény ugyanabban a 15 perces futásban a tanári jogosultság-kérelmek leveleit is elküldi:
+
+- **a főadminnak** (mitudi.hibak@gmail.com): ha új kérelem érkezett – futásonként EGY összesítő levél, benne csak a
+  kérelmező **neve és iskolája**, és egy gomb a `https://mitudi.hu/#/naplo/admin` oldalra (a tantárgyakat, a
+  megjegyzést és az e-mail-címet belépés után ott látod);
+- **a kérelmezőnek**: amikor a kérelmét jóváhagyod, elutasítod, vagy a jogát visszavonod – az indoklással, ha írtál.
+
+Korlát: naponta legfeljebb **60** ilyen levél, és a napló értesítőivel együtt legfeljebb **450** (Gmail-keret).
+Ha a levél nem megy el, a következő futás újra próbálja. Ha a `naplo-7.sql` még nincs lefuttatva, ez a rész csendben
+kimarad (az összefoglalók ettől még mennek).
+
+### Frissítés lépésről lépésre (ha a függvény már fut)
+
+1. **Előtte:** a Tanári naplóban (https://mitudi.hu/#/naplo) regisztrálj a **mitudi.hibak@gmail.com** címmel, és
+   kattints a megerősítő levél linkjére. A főadmin jog csak megerősített címmel él.
+2. Supabase → **SQL Editor** → New query → a teljes `supabase/naplo-7.sql` → **Run**.
+   (Ha az `osztaly-5.sql` még nincs lefuttatva, azt is: ugyanígy.)
+3. Supabase → **Edge Functions** → `naplo-ertesito` → **Code** (vagy *Edit*) → töröld a régi kódot, másold be a teljes
+   új `index.ts`-t → **Deploy**.
+4. Ellenőrizd, hogy a függvény beállításaiban a „Verify JWT” továbbra is **KI** van kapcsolva.
+   Új titok (Secret) **nem** kell: ugyanazt az `SMTP_USER`, `SMTP_PASS` és `NOTIFY_SECRET` értéket használja.
+5. Próba: egy másik (nem főadmin) fiókkal a naplóban kérj tanári jogot (🍎 Tanári jogosultság kérése). Legfeljebb
+   15 perc múlva (vagy a fenti „Próba” rész kézi indításával) megjön a levél a mitudi.hibak@gmail.com címre.
+   A kézi indítás válaszában a `"teacher":{"claimed":1,"sent":1,"failed":0}` mutatja a tanári leveleket.
+6. A Főadmin oldalon (Tanári napló → 🛡 Főadmin) hagyd jóvá vagy utasítsd el: a kérelmező a következő futásban kapja
+   meg a levelet.
+
+Statisztika (tartalom nélkül): `select day, kind, status, count(*) from naplo_teacher_mail_log group by 1, 2, 3 order by 1 desc;`
+
+| Válasz / napló | Ok |
+|---|---|
+| `"teacher":null` | a `naplo-7.sql` még nincs lefuttatva (vagy a lefoglalás hibát adott – lásd Logs) |
+| nem jön levél a főadminnak | a kérelem már nem függő (közben elbíráltad), vagy a napi keret betelt |
+| nem jön levél a kérelmezőnek | a kérelmező e-mail-címe nincs megerősítve |

@@ -7,7 +7,7 @@
   var S = window.STUDIE, esc = S.esc;
   /* a 'tudasmuhely' előtag / app-azonosító szándékosan marad a MiTudi-átnevezés után: így a régi linkek, kódok és mentett adatok is működnek */
   var PREFIX = 'tudasmuhely.', SITE = 'https://mitudi.hu/';
-  /* a hangulatnapló érzékeny, nem utazik linkben; az osztálytermi feltöltési sor az eredeti eszközről töltődik fel
+  /* a hangulatnapló érzékeny, nem utazik linkben; a tanulószobai feltöltési sor az eredeti eszközről töltődik fel
    * (ha utazna, a másik eszközön újrabelépés után duplán kerülne be) */
   var SKIP = { 'szinkron.last': 1, 'pszicho.hangulat': 1, 'osztaly.sor': 1 };
   var MAXRAW = 20 * 1024 * 1024; /* kicsomagolva legfeljebb 20 MB (dekompressziós bomba ellen) */
@@ -228,7 +228,7 @@
       return a.concat(b.filter(function (m) { return m && m.id && !have[m.id]; }).map(foreignMember));
     }
   };
-  /* máshonnan jött osztálytermi tagság: a munkamenet nem utazik → „lépj be újra a kóddal” (js/osztaly.js: ses) */
+  /* máshonnan jött tanulószobai tagság: a munkamenet nem utazik → „lépj be újra a kóddal” (js/osztaly.js: ses) */
   function foreignMember(m) { var o = {}; Object.keys(m).forEach(function (k) { if (!badProp(k)) o[k] = m[k]; }); o.u = o.u || 'masik-eszkoz'; o.ses = 1; return o; }
   function mergeKey(k, a, b) { return Object.prototype.hasOwnProperty.call(SPECIAL, k) ? SPECIAL[k](a, b) : merge(a, b); }
   function merge(a, b) {
@@ -254,7 +254,7 @@
     return { keys: Object.keys(d).length, done: done, ans: ans, notes: notes };
   }
   function baseUrl() { return /^https?:/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
-  var ONLINE_NOTE = S.t('🏫 Az online tagságok (osztálytermek, párbajszobák) belépése nem utazik: a listájuk átkerül, de a másik eszközön a kóddal újra be kell lépned. A még fel nem töltött osztálytermi eredmények az eredeti eszközről töltődnek fel.');
+  var ONLINE_NOTE = S.t('👥 Az online tagságok (tanulószobák, párbajszobák) belépése nem utazik: a listájuk átkerül, de a másik eszközön a kóddal újra be kell lépned. A még fel nem töltött tanulószobai eredmények az eredeti eszközről töltődnek fel.');
 
   /* ================= oldal ================= */
   function page(main, rest, params) {

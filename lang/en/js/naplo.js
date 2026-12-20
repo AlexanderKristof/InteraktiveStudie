@@ -14,7 +14,6 @@ STUDIE.addLang('en', {
 "✏️ Szerkesztés": "✏️ Edit",
 "Mégse": "Cancel",
 "Név": "Name",
-"🗑 Törlés": "🗑 Delete",
 "Állapot": "State",
 "Hét": "Week",
 "Átlag": "Average",

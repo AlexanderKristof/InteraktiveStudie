@@ -7,7 +7,7 @@
  * Pontok: helyes válasz 500, + gyorsasági bónusz (időlimitnél 0–500) vagy sorozatbónusz (100-asával, max. 500);
  *         joker használatakor a kérdés 300 + fél bónusz. A végén dobogó és nyomtatható oklevél.
  * Állapot: S.store 'kvizest.beall' (beállítások), 'kvizest.jatek' (folyamatban lévő játék – újratöltés után folytatható).
- * Osztályterem: a játék végén S.classEvent (ha van). */
+ * Tanulószoba: a játék végén S.classEvent (ha van). */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

@@ -136,7 +136,6 @@ STUDIE.addLang('en', {
 "%). A forgatókönyvben bármelyik mondatra koppintva máshonnan is indíthatsz.": "%). Tap any sentence in the script to start from somewhere else.",
 "🎧 Hangos tanulás": "🎧 Audio learning",
 "Hallgasd a leckéket, mint egy podcastot: útközben, edzés közben vagy elalvás előtt. A felolvasó elmondja a lecke lényegét, a végén pedig kérdez is: van időd gondolkodni, utána elhangzik a helyes válasz.": "Listen to the lessons like a podcast: on the go, while working out or before falling asleep. The reader tells you the essence of the lesson, and at the end it asks questions too: you have time to think, then the correct answer is given. 🇭🇺 Lessons not yet translated are read in Hungarian.",
-"Folytatás": "Continue",
 "· lejátszási lista:": "· playlist:",
 "\">▶ Folytatás": "\">▶ Continue",
 "lecke hallgatható meg": "lessons to listen to",

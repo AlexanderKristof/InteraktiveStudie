@@ -86,7 +86,6 @@ STUDIE.addLang('en', {
 "<div class=\"card pad\"><h2>Kész! ": "<div class=\"card pad\"><h2>Done! ",
 "🔁 Újrakezdés": "🔁 Start over",
 "Melyik fogalom?": "Which term?",
-"💡 Segítség": "💡 Hint",
 "A megoldás: ": "The answer: ",
 "részletek": "details",
 "Tovább →": "Next →",

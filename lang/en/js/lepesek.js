@@ -693,7 +693,6 @@ STUDIE.addLang('en', {
 "%-ot levonni!": "%!",
 "🔥 Sorozat:": "🔥 Streak:",
 "⭐ Pont:": "⭐ Points:",
-"Közepes": "Medium",
 "ÁFA": "VAT",
 "Tipp": "Tip",
 "arany": "gold",

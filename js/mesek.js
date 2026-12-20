@@ -3,7 +3,7 @@
  * Adat: data/mesek.js (S.MESEK). Jelenetenként saját SVG-illusztráció: az itt lévő kis „rajzkészlet” elemeiből áll össze
  * ('háttér|elem x y méret változat|…'). Döntések, kedves visszaterelés, 3–5 kis kérdés, a végén „Mit tanultál?” + matrica.
  * Tárolás: S.store 'mesek' { id: { n: hányszor olvasta végig, st: legjobb csillag, s: legjobb pont } }.
- * A mese végén: S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'mese-<id>', … }) – ha az osztályterem elérhető. */
+ * A mese végén: S.classEvent({ type: 'jatek', gid: 'kicsiknek', tid: 'mese-<id>', … }) – ha a tanulószoba elérhető. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

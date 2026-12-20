@@ -6,7 +6,7 @@
  *   STUDIE.addSzakmaFeladatok('tantárgy', [ { l: 'lecke-id', q, o: [...], e } | { l, q, steps: ['1. lépés', '2. lépés', …], e } ])
  *     – „gyakorlati vizsga”-szerű helyzetfeladatok; a steps a HELYES sorrend.
  * A kérdésbankos részhez a Tesztközpont (S.testGroups) kérdéseit használja.
- * Ha az osztályterem elérhető (S.classEvent), a vizsgák végén eseményt küld. */
+ * Ha a tanulószoba elérhető (S.classEvent), a vizsgák végén eseményt küld. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;

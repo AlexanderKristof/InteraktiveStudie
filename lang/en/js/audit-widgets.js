@@ -481,7 +481,6 @@ STUDIE.addLang('en', {
 "Alacsony termelés: a kihasználatlan kapacitás költsége (": "Low production: the cost of unused capacity (",
 ") nem növelheti a készlet értékét.": ") cannot increase the value of inventory.",
 "Szokatlanul magas termelésnél a tényleges mennyiséggel osztunk, hogy a készlet ne kerüljön a bekerülési érték fölé.": "With unusually high production we divide by the actual quantity, so that inventory is not measured above cost.",
-"Közepes": "Medium",
 "év": "year",
 "Összeg": "Amount",
 "Tétel": "Item",

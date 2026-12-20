@@ -92,7 +92,7 @@
         var gid = resolveGid(meta || {});
         edit(function (d) { d.q++; if (ok) d.ok++; var x = subj(d, gid); x.n++; if (ok) x.ok++; });
       };
-      if (la.ot) S.logAnswer.ot = la.ot;   /* az osztályterem-modul jelölése maradjon meg (különben újra csomagolna) */
+      if (la.ot) S.logAnswer.ot = la.ot;   /* a tanulószoba-modul jelölése maradjon meg (különben újra csomagolna) */
     }
     if (S.classEvent && !wrapped.ce) {
       wrapped.ce = 1;

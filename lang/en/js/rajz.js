@@ -1,9 +1,7 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/rajz.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
-"🗑 Törlés": "🗑 Delete",
 "zöld": "green",
 "sárga": "yellow",
-"↶ Vissza": "↶ Undo",
 "sárgás narancs": "yellow-orange",
 "vöröses narancs": "red-orange",
 "bíbor (vöröses lila)": "magenta (red-violet)",
@@ -164,7 +162,6 @@ STUDIE.addLang('en', {
 ". lépés:": ". step:",
 "Rajzeszközök": "Drawing tools",
 "🖌 Ecset": "🖌 Brush",
-"🧽 Radír": "🧽 Eraser",
 "Saját szín": "Custom colour",
 "\" aria-label=\"Színválasztó\">": "\" aria-label=\"Colour picker\">",
 "\" aria-label=\"Szín:": "\" aria-label=\"Colour:",

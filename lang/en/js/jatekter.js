@@ -138,7 +138,6 @@ STUDIE.addLang('en', {
 "pillér": "pier",
 "Eszköz": "Tool",
 "🔨 Építés": "🔨 Build",
-"↶ Vissza": "↶ Undo",
 "🧹 Új terv": "🧹 New design",
 "(Jármű:": "(Vehicle:",
 "Költség:": "Cost:",
@@ -312,6 +311,5 @@ STUDIE.addLang('en', {
 "Teljes energia:": "Total energy:",
 "minta:": "sample:",
 "↺ Újraindítás": "↺ Restart",
-"Közepes": "Medium",
 "kN, acél": "kN, steel"
 });

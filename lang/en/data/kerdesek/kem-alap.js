@@ -9,13 +9,10 @@ STUDIE.addLang('en', {
 "Klór": "Chlorine",
 "Kálium": "Potassium",
 "Ezüst": "Silver",
-"Kék": "Blue",
-"Zöld": "Green",
 "levegő": "air",
 "Fluor": "Fluorine",
 "Foszfor": "Phosphorus",
 "Kalcium": "Calcium",
-"Piros": "Red",
 "Víz": "Water",
 "Vas": "Iron"
 });

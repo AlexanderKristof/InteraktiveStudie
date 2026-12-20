@@ -2,10 +2,8 @@
 STUDIE.addLang('en', {
 "Teljesítmény": "Power",
 "Ohm-törvény": "Ohm’s law",
-"Kék": "Blue",
 "munkavédelem": "occupational safety",
 "Leválasztás (lekapcsolás)": "Disconnect (switch off)",
 "teljesítmény": "power",
-"Piros": "Red",
 "Fekete": "Black"
 });

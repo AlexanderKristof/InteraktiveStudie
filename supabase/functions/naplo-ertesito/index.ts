@@ -9,9 +9,15 @@
 //      átirányít a https://mitudi.hu/#/naplo?leiratkozas=ok oldalra (a Supabase alapdomainje HTML-t nem szolgál ki,
 //      ezért nem itt jelenítünk meg oldalt). POST ugyanerre a címre: „egy kattintásos” leiratkozás (RFC 8058,
 //      List-Unsubscribe-Post) – a levelezőprogramok „Leiratkozás” gombja.
+//   3) Tanári kérelmek (ugyanabban az időzített futásban, supabase/naplo-7.sql): a naplo_teacher_mail_claim lefoglalja
+//      a küldendő leveleket – a főadminnak EGY összesítő az új tanári kérelmekről (név, iskola, link a
+//      #/naplo/admin oldalra), a kérelmezőnek a döntés (jóváhagyva / elutasítva / visszavonva, az indoklással) –, és
+//      a naplo_teacher_mail_done zárja le őket. Ha a naplo-7.sql még nincs lefuttatva, ez a rész csendben kimarad.
 //
 // ADATVÉDELEM: a levélben csak darabszámok és az osztály neve szerepel (pl. „9.B: 2 új üzenet, 1 elfogadott
 //   igazolás”) – üzenetszöveg, jegy, feljegyzés, gyermeknév, tanárnév NEM. A naplóba (console) sem írunk e-mail-címet.
+//   A tanári kérelmek leveleiben: a főadminnak csak a kérelmező neve és iskolája (a többi adatot belépés után látja),
+//   a kérelmezőnek csak a döntés és a főadmin indoklása.
 //
 // TITKOK (Supabase → Edge Functions → Secrets; a kódban csak a nevük szerepel):
 //   SMTP_USER       – a Gmail-cím (pl. mitudi.hibak@gmail.com)
@@ -34,6 +40,8 @@ export const LIMITS = {
   maxFailStreak: 3,     // ennyi egymás utáni SMTP-hiba után a többit meg sem próbáljuk (pl. rossz jelszó)
 };
 export const APP_URL = 'https://mitudi.hu/#/naplo';
+export const ADMIN_URL = 'https://mitudi.hu/#/naplo/admin';
+export const TEACHER_LIMITS = { batch: 20, perDay: 60 }; // tanári kérelmek levelei (a napló értesítőivel együtt legfeljebb 450/nap)
 export const LOGO_URL = 'https://mitudi.hu/icons/maskable-192.png';
 
 // ============================================================ tiszta segédek (tesztelhetők)
@@ -245,6 +253,122 @@ export async function runDigest(deps: Deps): Promise<{ claimed: number; sent: nu
   return { claimed: rows.length, sent, failed };
 }
 
+// ============================================================ tanári kérelmek levelei (supabase/naplo-7.sql)
+
+export type TeacherMailRow = { r_log: number; r_kind: 'admin' | 'dontes'; r_to: string; r_data: Record<string, unknown> };
+
+// egyszerű levél a MiTudi-stílusban: cím, bekezdések (sima szöveg), opcionális tétellista és gomb
+export function simpleMail(o: { subject: string; title: string; paras: string[]; items?: string[]; button?: [string, string]; footer?: string }): Mail {
+  const items = (o.items || []).filter(Boolean);
+  const text = [
+    ...o.paras.flatMap((p) => [p, '']),
+    ...(items.length ? [...items.map((i) => '  - ' + i), ''] : []),
+    ...(o.button ? [o.button[0].replace(/^\S+ /, '') + ': ' + o.button[1], ''] : []),
+    ...(o.footer ? [o.footer, ''] : []),
+    '— MiTudi · https://mitudi.hu · Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi.hibak@gmail.com',
+  ].join('\n');
+  const ps = o.paras.map((p) => '<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#3a4566;">' + escHtml(p).replace(/\n/g, '<br>') + '</p>').join('');
+  const list = items.length ? '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 20px;border:1px solid #e3e8f5;border-radius:12px;border-collapse:separate;overflow:hidden;">' +
+    items.map((i, n) => '<tr><td style="padding:10px 12px;' + (n ? 'border-top:1px solid #e3e8f5;' : '') + 'font-size:15px;line-height:1.5;color:#1b2440;">' + escHtml(i) + '</td></tr>').join('') + '</table>' : '';
+  const btn = o.button ? '<table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:8px auto 0;"><tr><td align="center" style="border-radius:12px;background:#f2a516;">' +
+    '<a href="' + escHtml(o.button[1]) + '" style="display:inline-block;padding:14px 30px;font-size:16px;font-weight:700;color:#1b2440;text-decoration:none;border-radius:12px;">' + escHtml(o.button[0]) + '</a></td></tr></table>' : '';
+  const foot = o.footer ? '<p style="margin:20px 0 24px;font-size:12.5px;line-height:1.5;color:#7a84a3;">' + escHtml(o.footer) + '</p>' : '<div style="height:24px"></div>';
+  const html = `<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><title>${escHtml(o.subject)}</title></head>
+<body style="margin:0;padding:0;background:#eef2fb;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#eef2fb;">
+<tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(31,79,209,.12);font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+<tr><td align="center" style="background:#1f50d2;padding:26px 20px 22px;">
+<img src="${LOGO_URL}" width="64" height="64" alt="MiTudi" style="display:block;border:0;border-radius:14px;">
+<div style="color:#ffffff;font-size:22px;font-weight:700;margin-top:10px;letter-spacing:.3px;">MiTudi</div>
+<div style="color:#c9d6ff;font-size:13px;margin-top:2px;">Tanári napló</div>
+</td></tr>
+<tr><td style="padding:30px 30px 8px;color:#1b2440;">
+<h1 style="margin:0 0 12px;font-size:21px;line-height:1.3;color:#1b2440;">${escHtml(o.title)}</h1>
+${ps}${list}${btn}${foot}
+</td></tr>
+<tr><td align="center" style="background:#f6f8fd;padding:16px 20px;border-top:1px solid #e3e8f5;font-size:12px;line-height:1.5;color:#8a93ad;">
+<a href="https://mitudi.hu" style="color:#1f50d2;text-decoration:none;font-weight:600;">mitudi.hu</a> · Interaktív tanulás, ingyen<br>
+Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi.hibak@gmail.com
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+  return { subject: o.subject, text, html };
+}
+
+// a főadminnak: új tanári kérelmek (csak név és iskola; a többit belépés után látja)
+export function buildAdminMail(data: { n?: number; items?: { name?: string; school?: string }[] }, adminUrl = ADMIN_URL): Mail {
+  const items = (data?.items || []).map((x) => {
+    const nm = cleanName(x?.name) || '–', sc = cleanName(String(x?.school ?? '')).slice(0, 160);
+    return sc ? nm + ' – ' + sc : nm;
+  });
+  const n = Math.max(Math.floor(Number(data?.n) || 0), items.length);
+  const more = n > items.length ? ['… és még ' + (n - items.length) + ' kérelem'] : [];
+  return simpleMail({
+    subject: '🍎 ' + (n === 1 ? 'Új tanári kérelem' : n + ' új tanári kérelem') + ' – MiTudi',
+    title: '🍎 Új tanári jogosultság-kérelem',
+    paras: [n === 1 ? 'Új tanári jogosultság-kérelem érkezett a Tanári naplóban:' : n + ' új tanári jogosultság-kérelem érkezett a Tanári naplóban:'],
+    items: items.concat(more),
+    button: ['🛡 Kérelmek elbírálása', adminUrl],
+    footer: 'Azért kapod ezt a levelet, mert a MiTudi Tanári napló főadminja vagy. A kérelmek részleteit (tantárgyak, megjegyzés, e-mail-cím) belépés után a Főadmin oldalon látod.',
+  });
+}
+
+// a kérelmezőnek: a döntés (jóváhagyva / elutasítva / visszavonva) a főadmin indoklásával
+export function buildDecisionMail(data: { name?: string; status?: string; reason?: string | null }, appUrl = APP_URL): Mail {
+  const name = cleanName(data?.name);
+  const reason = String(data?.reason ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, 500);
+  const hello = name ? 'Kedves ' + name + '!' : 'Kedves Felhasználó!';
+  const st = data?.status;
+  const t = st === 'approved'
+    ? { s: '✅ Tanári jogosultság jóváhagyva – MiTudi', h: '✅ Jóváhagytuk a kérelmedet', p: 'A MiTudi Tanári naplóban kért tanári jogosultságodat jóváhagytuk. Mostantól létrehozhatsz osztályt, és elfogadhatsz szaktanári meghívót.' }
+    : st === 'revoked'
+      ? { s: 'Tanári jogosultság visszavonva – MiTudi', h: 'Tanári jogosultság visszavonva', p: 'A MiTudi Tanári naplóban a tanári jogosultságodat visszavontuk: új osztályt nem hozhatsz létre, és új szaktanári meghívót nem fogadhatsz el. A meglévő osztályaidat továbbra is eléred.' }
+      : { s: 'Tanári kérelmed elbírálva – MiTudi', h: 'A kérelmedet nem hagytuk jóvá', p: 'A MiTudi Tanári naplóban beküldött tanári jogosultság-kérelmedet most nem hagytuk jóvá. Ha szerinted tévedés történt, a naplóban módosíthatod és újra beküldheted.' };
+  return simpleMail({
+    subject: t.s, title: t.h,
+    paras: [hello, t.p, ...(reason ? ['Indoklás: ' + reason] : [])],
+    button: ['📒 Megnyitom a naplót', appUrl],
+    footer: 'Azért kapod ezt a levelet, mert a MiTudi Tanári naplóban tanári jogosultságot kértél.',
+  });
+}
+
+export async function runTeacherMails(deps: Deps): Promise<{ claimed: number; sent: number; failed: number }> {
+  const env = deps.env, now = deps.now || Date.now, t0 = now();
+  const user = env('SMTP_USER') || '';
+  const rows = (await rpc(deps, 'naplo_teacher_mail_claim', { p_limit: TEACHER_LIMITS.batch, p_global_cap: TEACHER_LIMITS.perDay }) || []) as TeacherMailRow[];
+  let sent = 0, failed = 0, streak = 0;
+  if (!rows.length) return { claimed: 0, sent, failed };
+  const fromName = cleanName(env('MAIL_FROM_NAME')).replace(/"/g, '') || 'MiTudi Tanári napló';
+  const sender = deps.makeSender();
+  try {
+    for (const row of rows) {
+      let ok = false;
+      if (streak < LIMITS.maxFailStreak && now() - t0 < LIMITS.timeBudgetMs && row.r_to) {
+        try {
+          const m = row.r_kind === 'admin' ? buildAdminMail(row.r_data as never) : buildDecisionMail(row.r_data as never);
+          await sender.send({
+            from: '"' + fromName + '" <' + user + '>', to: row.r_to, subject: m.subject, text: m.text, html: m.html,
+            headers: { 'Auto-Submitted': 'auto-generated', 'X-Auto-Response-Suppress': 'All' },
+          });
+          ok = true; streak = 0;
+        } catch (e) {
+          streak++;
+          console.error('küldési hiba (tanári log ' + row.r_log + '):', e instanceof Error ? e.message.slice(0, 200) : 'ismeretlen');
+        }
+      }
+      if (ok) sent++; else failed++;
+      try { await rpc(deps, 'naplo_teacher_mail_done', { p_log: row.r_log, p_ok: ok }); }
+      catch (e) { console.error('lezárási hiba (tanári log ' + row.r_log + '):', e instanceof Error ? e.message : 'ismeretlen'); }
+    }
+  } finally {
+    sender.close();
+  }
+  return { claimed: rows.length, sent, failed };
+}
+
 export async function handle(req: Request, deps: Deps): Promise<Response> {
   const env = deps.env, url = new URL(req.url);
   const secret = env('NOTIFY_SECRET') || '';
@@ -268,14 +392,24 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   if (req.method !== 'POST') return plain('Nem található.', 404);
   if (!safeEqual(req.headers.get('x-cron-secret') || '', secret)) return plain('Nincs jogosultság.', 401);
   if (!env('SMTP_USER') || !env('SMTP_PASS')) return json({ ok: false, error: 'SMTP_USER / SMTP_PASS nincs beállítva' }, 500);
+  let r: { claimed: number; sent: number; failed: number };
   try {
-    const r = await runDigest(deps);
+    r = await runDigest(deps);
     console.log('naplo-ertesito: lefoglalva ' + r.claimed + ', elküldve ' + r.sent + ', hiba ' + r.failed);
-    return json({ ok: true, ...r });
   } catch (e) {
     console.error('naplo-ertesito hiba:', e instanceof Error ? e.message : 'ismeretlen');
     return json({ ok: false, error: 'belső hiba' }, 500);
   }
+  // tanári kérelmek levelei: ha a naplo-7.sql még nincs fent (HTTP 404), csendben kimarad – az összefoglalókat nem zavarja
+  let teacher: { claimed: number; sent: number; failed: number } | null = null;
+  try {
+    teacher = await runTeacherMails(deps);
+    if (teacher.claimed) console.log('naplo-ertesito (tanári kérelmek): lefoglalva ' + teacher.claimed + ', elküldve ' + teacher.sent + ', hiba ' + teacher.failed);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : 'ismeretlen';
+    if (!/HTTP 404/.test(msg)) console.error('naplo-ertesito (tanári kérelmek) hiba:', msg);
+  }
+  return json({ ok: true, ...r, teacher });
 }
 
 // ============================================================ valódi futtatókörnyezet (Supabase Edge Runtime)

@@ -4,7 +4,6 @@ STUDIE.addLang('en', {
 "Mars": "Mars",
 "Jupiter": "Jupiter",
 "Hélium": "Helium",
-"Zöld": "Green",
 "Bármikor": "Any time",
 "Rádió": "Radio",
 "Merkúr": "Mercury",

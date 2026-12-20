@@ -1,4 +1,4 @@
-/* MiTudi – 🎚️ Kérdések forrása szint szerint (párbajszoba, Dühöngő, ⚔️ Párbaj, Osztályterem).
+/* MiTudi – 🎚️ Kérdések forrása szint szerint (párbajszoba, Dühöngő, ⚔️ Párbaj, Tanulószoba).
  *
  * Szintek – a besorolás a tantárgy saját metaadatából jön, nem kézi listából:
  *   isk    📚 Iskolai vegyes     – alt + koz együtt (a ⚔️ Párbaj és a 🌐 Párbajszoba alapértelmezése, lásd defaultSpec)
@@ -177,7 +177,7 @@
     });
     tree(root); sum(root);
   }
-  /* <option>-ök egy hagyományos <select>-hez (⚔️ Párbaj, Osztályterem) */
+  /* <option>-ök egy hagyományos <select>-hez (⚔️ Párbaj, Tanulószoba) */
   function levelOptions(cur, prefix) {
     return '<optgroup label="' + S.esc(S.t('Szint szerint – vegyesen az összes tantárgyból')) + '">' + LEVELS.map(function (l) {
       var v = (prefix || '') + 'L:' + l.id; return '<option value="' + v + '"' + (v === cur ? ' selected' : '') + '>' + l.ico + ' ' + esc(l.t) + '</option>';

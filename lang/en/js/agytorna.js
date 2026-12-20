@@ -178,7 +178,6 @@ STUDIE.addLang('en', {
 "Játék:": "Game:",
 "🃏 Párkereső": "🃏 Pair finder",
 "🔢 Számsor-memória": "🔢 Number-sequence memory",
-"Téma:": "Topic:",
 "Lépések:": "Moves:",
 "· Párok:": "· Pairs:",
 "Fordíts fel két kártyát: ha egyformák, ott maradnak.": "Turn over two cards: if they match, they stay face up.",

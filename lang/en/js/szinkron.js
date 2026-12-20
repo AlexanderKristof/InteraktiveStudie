@@ -27,7 +27,6 @@ STUDIE.addLang('en', {
 "♻️ Felülírás": "♻️ Overwrite",
 "Összefésülés: mindkét eszköz haladása megmarad. Felülírás: ezen az eszközön minden a kapott állapotra cserélődik.": "Merge: the progress of both devices is kept. Overwrite: everything on this device is replaced with the received state.",
 "Haladásom megnézése →": "See my progress →",
-"🏫 Az online tagságok (osztálytermek, párbajszobák) belépése nem utazik: a listájuk átkerül, de a másik eszközön a kóddal újra be kell lépned. A még fel nem töltött osztálytermi eredmények az eredeti eszközről töltődnek fel.": "🏫 Online memberships (classrooms, duel rooms) don't travel: their list is transferred, but on the other device you need to join again with the code. Classroom results not yet uploaded are uploaded from the original device.",
 "Ez a böngésző túl régi a tömörített kódhoz. Frissítsd, vagy használd a fájlba mentést.": "This browser is too old for the compressed code. Update it, or use saving to a file.",
 "Ez a kód kicsomagolva túl nagy (20 MB fölött), ezért nem töltjük be. Használd a fájlba mentést.": "Unpacked, this code is too large (over 20 MB), so it won't be loaded. Use saving to a file.",
 "Ez nem érvényes MiTudi-link vagy -kód (lehet, hogy nem másolódott ki teljesen).": "This is not a valid MiTudi link or code (it may not have been copied completely).",
@@ -38,5 +37,6 @@ STUDIE.addLang('en', {
 "Nem sikerült betölteni: ezen az eszközön nincs elég tárhely. Semmi nem változott – a korábbi haladásod megmaradt.": "Loading failed: there isn't enough storage on this device. Nothing changed – your earlier progress is kept.",
 "Nem sikerült betölteni, és a korábbi állapotot sem tudtuk teljesen visszaállítani (elfogyott a tárhely). Szabadíts fel helyet, és próbáld újra.": "Loading failed, and the earlier state couldn't be fully restored either (storage ran out). Free up some space and try again.",
 "✔ Kész! A haladásod betöltve (összefésülve).": "✔ Done! Your progress has been loaded (merged).",
-"✔ Kész! A haladásod betöltve (felülírva).": "✔ Done! Your progress has been loaded (overwritten)."
+"✔ Kész! A haladásod betöltve (felülírva).": "✔ Done! Your progress has been loaded (overwritten).",
+"👥 Az online tagságok (tanulószobák, párbajszobák) belépése nem utazik: a listájuk átkerül, de a másik eszközön a kóddal újra be kell lépned. A még fel nem töltött tanulószobai eredmények az eredeti eszközről töltődnek fel.": "👥 Online memberships (study rooms, duel rooms) don't travel: their list is transferred, but on the other device you need to join again with the code. Study room results not yet uploaded are uploaded from the original device."
 });

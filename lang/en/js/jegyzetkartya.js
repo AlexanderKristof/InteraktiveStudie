@@ -31,7 +31,6 @@ STUDIE.addLang('en', {
 "rossz válaszok": "wrong answers",
 "a teszthez kellenek (a „|” jel választja el őket).": "are needed for the test (separate them with “|”).",
 "Kártya törlése": "Delete card",
-"🗑 Törlés": "🗑 Delete",
 "Kérdés (eleje)": "Question (front)",
 "✓ Helyes válasz (hátoldal)": "✓ Correct answer (back)",
 "✗ Rossz válaszok": "✗ Wrong answers",

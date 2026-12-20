@@ -52,7 +52,6 @@ STUDIE.addLang('en', {
 "ONLINE": "ONLINE",
 "NINCS ÁRAM": "NO POWER",
 "KIJÁRAT": "EXIT",
-"Tábla": "Board",
 "A táblán Kvark professzor jegyzetei:": "Professor Quark's notes on the board:",
 "U = R · I &nbsp;(feszültség = ellenállás · áramerősség)": "U = R · I &nbsp;(voltage = resistance · current)",
 "Ellenállás-színkód:": "Resistor colour code:",

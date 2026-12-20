@@ -13,7 +13,6 @@ STUDIE.addLang('en', {
 "Klór": "Chlorine",
 "vöröskáposzta": "red cabbage",
 "indikátor": "indicator",
-"Zöld": "Green",
 "képlet": "formulas",
 "szén-dioxid": "carbon dioxide",
 "nátrium-hidroxid": "sodium hydroxide",
