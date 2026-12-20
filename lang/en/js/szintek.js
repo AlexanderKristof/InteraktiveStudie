@@ -6,6 +6,7 @@ STUDIE.addLang('en', {
 "kérdés": "questions",
 "Könnyű": "Easy",
 "Nehéz": "Hard",
+"Vegyes": "Mixed",
 "Általános iskola (1–8. osztály)": "Primary school (years 1–8)",
 "Középiskola (9–12. osztály)": "Secondary school (years 9–12)",
 "Felnőtt élet és sport": "Adult life and sport",

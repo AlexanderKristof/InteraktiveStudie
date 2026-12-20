@@ -243,7 +243,14 @@
     return { q: it.q.q, o: order.map(function (i) { return String(it.q.options[i]); }), a: order.indexOf(it.q.answer),
       x: String(it.q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title };
   }
-  function makeQuestions(key, n) { return balance(fresh(poolFor(key), n, function (it) { return it.q.q; }).map(mcQuestion)); }
+  function makeQuestions(key, n) { return balance(ladder(fresh(poolFor(key), n, function (it) { return it.q.q; }), key).map(mcQuestion)); }
+  /* 📈 „Vegyes” nehézség (N:L): a kiválasztott kérdések könnyűtől a nehézig sorban – mint a tévés kvízekben;
+   * egy szinten belül a sorrend véletlen marad (a fresh() már összekeverte) */
+  function ladder(list, key) {
+    if (!S.szintek.isLadder || !S.szintek.isLadder(key || '')) return list;
+    return list.map(function (it, i) { return { it: it, i: i, l: +(it.q && it.q.lv) || 2 }; })
+      .sort(function (a, b) { return a.l - b.l || a.i - b.i; }).map(function (x) { return x.it; });
+  }
 
   /* 👀 Ismétlődés ellen: ezen az eszközön látott kérdések (S.store 'szoba.latott' – a kérdésszöveg rövid kivonata,
    * a legrégebbitől a legújabbig, legfeljebb LAT_MAX). A gazda gépe a kérdéssort a még nem látott kérdésekből rakja
@@ -374,7 +381,7 @@
   }
   function cfgSig(c) { c = normCfg(c); return JSON.stringify([c.d, c.k, c.n, c.s, c.x, c.d ? c.ty.slice().sort() : 0, c.cup, c.man, c.rv].concat(c.lm ? [c.p, c.b, c.src, c.pk, c.pt] : [])); }
   function buildQs(c) {
-    if (c.lm) return balance(fresh(lmPool(c), c.n, function (it) { return it.q.q; }).map(function (it) { var x = mcQuestion(it); x.sec = c.s; return x; })); /* sec: 120 mp fölött is (a rooms.seconds legfeljebb 120) */
+    if (c.lm) return balance(ladder(fresh(lmPool(c), c.n, function (it) { return it.q.q; }), c.src === 'pakli' || c.src === 'kosar' ? '' : c.k).map(function (it) { var x = mcQuestion(it); x.sec = c.s; return x; })); /* sec: 120 mp fölött is (a rooms.seconds legfeljebb 120) */
     return c.d ? makeMix(c.k, c.n, c.ty, c.s) : makeQuestions(c.k, c.n);
   }
   /* a szerver változata (supabase/szobak-7/8.sql: mitudi_room_lm() = 7 / 8; 0 = egyik sem) – a szobak-8.sql nélkül
@@ -435,7 +442,7 @@
       '<small class="muted">' + S.t('Kézi léptetésnél a kérdés lejárta után az eredmény a kivetítőn marad, amíg meg nem nyomod a „▶ Következő kérdés” gombot (vagy a → / PageDown billentyűt – a prezentációs távirányító is jó).') + '</small></div>';
   }
   /* 📚 Kérdések forrása: 👨‍👩‍👧 Családi kvíz (témák + nehézség) vagy 📚 Teljes tananyag (szint / tantárgy / téma választó).
-   * A választás a kulcsban (spec, js/szintek.js) él: Családi = 'L:csal' (minden téma) vagy 't:csaladi/<téma>,…', + 'N:1|2|3'. */
+   * A választás a kulcsban (spec, js/szintek.js) él: Családi = 'L:csal' (minden téma) vagy 't:csaladi/<téma>,…', + 'N:1|2|3|L' (L = vegyes, könnyűtől a nehézig). */
   var srcSeq = 0;
   function famThemes() { return S.lang === 'hu' || !S.lang ? (S.csaladi || []).filter(function (t) { return t && t.questions && t.questions.length; }) : []; }
   function famOk() { return famThemes().length > 0; }
@@ -448,16 +455,14 @@
   function famDefault() { return 'L:csal,N:2'; }
   function srcBlock(k) {
     if (!famOk()) return S.szintek.picker(k);
-    var fam = isFam(k), sel = famSel(k), nd = S.szintek.parse(k || '').n || 2, nm = 'szs-srcm' + (++srcSeq);
+    var fam = isFam(k), sel = famSel(k), nd = S.szintek.parse(k || '').n || '2', nm = 'szs-srcm' + (++srcSeq);
     return '<div class="szs-src2"><div class="szs-srcm" role="radiogroup" aria-label="' + S.esc(S.t('Kérdések forrása')) + '">' +
         '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="fam"' + (fam ? ' checked' : '') + '><span><b>' + S.t('👨‍👩‍👧 Családi kvíz') + '</b><small class="muted">' + S.t('Érdekességek mindenkinek – előre összeválogatva, témánként') + '</small></span></label>' +
         '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="all"' + (fam ? '' : ' checked') + '><span><b>' + S.t('📚 Teljes tananyag') + '</b><small class="muted">' + S.t('Tantárgyak, szintek, témák – a tesztközpont kérdései') + '</small></span></label></div>' +
       '<div class="szs-fam" data-n="' + nd + '"' + (fam ? '' : ' hidden') + '><div class="szs-fth">' + famThemes().map(function (t) {
           return '<label class="szs-thc"><input type="checkbox" value="' + esc(t.id) + '"' + (sel.indexOf(t.id) >= 0 ? ' checked' : '') + '> ' + esc((t.icon ? t.icon + ' ' : '') + t.title) + '</label>';
         }).join('') + '</div><small class="muted">' + S.t('Ha egyet sem jelölsz, minden témából vegyesen jön.') + '</small>' +
-        '<div class="szs-fd" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + (S.szintek.DIFFS || []).map(function (d) {
-          return '<button type="button" class="szt-chip szs-dchip' + (d.id === nd ? ' on' : '') + '" role="radio" aria-checked="' + (d.id === nd) + '" data-n="' + d.id + '">' + d.ico + ' ' + esc(d.t) + '</button>';
-        }).join('') + '</div><p class="muted szs-fsum" aria-live="polite"></p></div>' +
+        '<div class="szs-fd" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + S.szintek.audChips(nd, 'szs-dchip') + '</div><p class="muted szs-fsum" aria-live="polite"></p></div>' +
       '<div class="szs-all"' + (fam ? ' hidden' : '') + '>' + S.szintek.picker(fam ? '' : k) + '</div></div>';
   }
   function readSrc(root) {
@@ -471,7 +476,7 @@
     function sync() {
       var fam = (root.querySelector('.szs-srcm input:checked') || {}).value === 'fam';
       root.querySelector('.szs-fam').hidden = !fam; root.querySelector('.szs-all').hidden = fam;
-      var fs = root.querySelector('.szs-fsum'); if (fs) { var k = readSrc(root); fs.textContent = fam ? S.t('{n} kérdés', { n: S.szintek.pool(k).length }) : ''; }
+      var fs = root.querySelector('.szs-fsum'); if (fs) { var k = readSrc(root); var au = S.szintek.aud(S.szintek.parse(k).n); fs.textContent = fam ? S.t('{n} kérdés', { n: S.szintek.pool(k).length }) + (au ? ' · ' + au.d : '') : ''; }
     }
     root.querySelectorAll('.szs-srcm input, .szs-fth input').forEach(function (i) { i.addEventListener('change', function () { sync(); ch(); }); });
     root.querySelectorAll('.szs-dchip').forEach(function (b) {

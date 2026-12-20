@@ -32,8 +32,18 @@
     { id: 'elet', ico: '🧭', t: S.t('Felnőtt élet és sport') },
     { id: 'csal', ico: '👨‍👩‍👧', t: S.t('Családi kvíz (érdekességek)') }
   ];
-  /* nehézség (csak a „lv” mezővel bíró – Családi kvíz – kérdésekre hat): 'N:1' könnyű · 'N:2' közepes · 'N:3' nehéz; nincs N: = mind */
-  var DIFFS = [{ id: 1, ico: '🟢', t: S.t('Könnyű') }, { id: 2, ico: '🟡', t: S.t('Közepes') }, { id: 3, ico: '🔴', t: S.t('Nehéz') }];
+  /* nehézség (csak a „lv” mezővel bíró – Családi kvíz – kérdésekre hat): 'N:1' könnyű (egy válasz egyértelmű) ·
+   * 'N:2' közepes (a 4-ből 2 hihető) · 'N:3' nehéz (mind a 4 hihető) · 'N:L' vegyes – minden szint, a meccsen könnyűtől
+   * egyre nehezebb; nincs N: = mind (keverve). ('N:12' / 'N:23' régebbi beállításokból is érvényes.) */
+  var DIFFS = [
+    { id: '1', ico: '🟢', t: S.t('Könnyű'), d: S.t('egy válasz egyértelmű'), lv: [1] },
+    { id: '2', ico: '🟡', t: S.t('Közepes'), d: S.t('a 4 válaszból általában 2 hihető'), lv: [2] },
+    { id: '3', ico: '🔴', t: S.t('Nehéz'), d: S.t('mind a 4 válasz hihető – gondolkodni kell'), lv: [3] },
+    { id: 'L', ico: '📈', t: S.t('Vegyes'), d: S.t('könnyűtől egyre nehezebb'), lv: [1, 2, 3] }
+  ];
+  var DX = { '12': [1, 2], '23': [2, 3] };
+  function aud(n) { return DIFFS.filter(function (x) { return x.id === String(n); })[0] || (DX[n] ? { id: String(n), ico: '', t: '', d: '', lv: DX[n] } : null); }
+  function lvOk(n, lv) { var a = aud(n); return !a || !lv || a.lv.indexOf(+lv) >= 0; }
   var STAGE = { altalanos: 'alt', kozep: 'koz', szakma: 'szakma', elet: 'elet', sport: 'elet' };
   var stageOf = null;
   function stages() {
@@ -54,7 +64,7 @@
     String(spec || '').split(',').forEach(function (k) {
       k = k.trim(); if (!k) return;
       if (k.indexOf('L:') === 0) o.lv = k.slice(2);
-      else if (/^N:[123]$/.test(k)) o.n = +k.slice(2);
+      else if (/^N:(1|2|3|12|23|L)$/.test(k)) o.n = k.slice(2);
       else if (k.indexOf('g:') === 0) { o.g[k.slice(2)] = 1; o.any = true; }
       else if (k.indexOf('t:') === 0) { o.t[k.slice(2)] = 1; o.any = true; }
     });
@@ -82,14 +92,14 @@
       else if (!inLevel(g, p.lv)) return;
       g.topics.forEach(function (t) {
         if (p.any && !p.g[g.id] && !p.t[g.id + '/' + t.id]) return;
-        t.questions.forEach(function (q) { if (!p.n || !q.lv || +q.lv === p.n) out.push({ q: q, g: g, t: t }); });
+        t.questions.forEach(function (q) { if (lvOk(p.n, q.lv)) out.push({ q: q, g: g, t: t }); });
       });
     });
     return out;
   }
   function gLabel(g) { return (g.icon ? g.icon + ' ' : '') + g.title; }
   /* rövid, emberi leírás: „🎒 Általános iskola (1–8. osztály) – vegyesen” · „📜 Történelem – Az ókor, A középkor” */
-  function diffLabel(n) { var d = DIFFS.filter(function (x) { return x.id === n; })[0]; return d ? d.ico + ' ' + d.t : ''; }
+  function diffLabel(n) { var d = aud(n); return d && d.t ? d.ico + ' ' + d.t + (d.id === 'L' ? ' (' + S.t('könnyűtől a nehézig') + ')' : '') : ''; }
   function label(spec) { var p = parse(spec), b = label0(spec); return p.n ? b + ' · ' + diffLabel(p.n) : b; }
   function label0(spec) {
     var p = parse(spec), G = groups(), L0 = lv(p.lv);
@@ -109,9 +119,9 @@
   function picker(spec, opts) {
     opts = opts || {};
     var p = parse(spec), cur = p.lv;
-    return '<div class="szt-pick" data-lv="' + esc(cur) + '" data-n="' + (p.n || 2) + '"><div class="szt-lv" role="radiogroup" aria-label="' + S.esc(S.t('Szint')) + '">' + CHIPS.map(function (c) {
+    return '<div class="szt-pick" data-lv="' + esc(cur) + '" data-n="' + (p.n || '2') + '"><div class="szt-lv" role="radiogroup" aria-label="' + S.esc(S.t('Szint')) + '">' + CHIPS.map(function (c) {
       return '<button type="button" class="szt-chip' + (c.id === cur ? ' on' : '') + '" role="radio" aria-checked="' + (c.id === cur) + '" data-lv="' + c.id + '">' + c.ico + ' ' + esc(c.t) + '</button>';
-    }).join('') + '</div>' + diffChips(p.n || 2) + '<p class="szt-sum muted" aria-live="polite"></p>' +
+    }).join('') + '</div>' + diffChips(p.n || '2') + '<p class="szt-sum muted" aria-live="polite"></p>' +
       '<details class="szt-more"' + (cur === 'x' || cur === 'uni' || p.any ? ' open' : '') + '><summary></summary>' +
       '<input type="search" class="szt-q" placeholder="' + S.esc(S.t('🔎 Keresd a tantárgyat vagy a témát (pl. tört, Ohm, IFRS)…')) + '" aria-label="' + S.esc(S.t('Keresés a tantárgyak között')) + '">' +
       '<div class="szt-tree" data-sel="' + esc(Object.keys(p.g).map(function (k) { return 'g:' + k; }).concat(Object.keys(p.t).map(function (k) { return 't:' + k; })).join(',')) + '"></div></details></div>';
@@ -142,7 +152,7 @@
     if (!root.querySelector('.szt-tree details')) { /* még nem rajzolt fa: a mentett kijelölés marad */
       var sel = root.querySelector('.szt-tree').getAttribute('data-sel'); if (sel) out = out.concat(sel.split(','));
     }
-    if (hasCsal(out.join(','))) out.push('N:' + (root.getAttribute('data-n') || 2));
+    if (hasCsal(out.join(','))) out.push('N:' + (root.getAttribute('data-n') || '2'));
     return out.join(',');
   }
   function sum(root) {
@@ -209,14 +219,19 @@
       if (p.g.csaladi) themes = null;
       else { themes = {}; var hit = false; Object.keys(p.t).forEach(function (k) { if (k.indexOf('csaladi/') === 0) { themes[k.slice(8)] = 1; hit = true; } }); if (!hit) return []; }
     } else if (p.lv && p.lv !== 'csal') return [];
-    return all.filter(function (x) { return x && typeof x.s === 'string' && typeof x.a === 'boolean' && (!themes || themes[x.t]) && (!p.n || !x.lv || +x.lv === p.n); });
+    return all.filter(function (x) { return x && typeof x.s === 'string' && typeof x.a === 'boolean' && (!themes || themes[x.t]) && lvOk(p.n, x.lv); });
   }
   function hasCsal(spec) { var p = parse(spec); return p.lv === 'csal' || !!p.g.csaladi || Object.keys(p.t).some(function (k) { return k.indexOf('csaladi/') === 0; }); }
   /* nehézség-választó (a picker alatt jelenik meg, ha Családi kvíz a forrás) */
   function diffChips(n) {
-    return '<div class="szt-diff" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + DIFFS.map(function (d) {
-      return '<button type="button" class="szt-chip szt-dchip' + (d.id === n ? ' on' : '') + '" role="radio" aria-checked="' + (d.id === n) + '" data-n="' + d.id + '">' + d.ico + ' ' + esc(d.t) + '</button>';
-    }).join('') + '</div>';
+    return '<div class="szt-diff" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + audChips(n, 'szt-dchip') + '</div>';
   }
-  S.szintek = { LEVELS: LEVELS, DIFFS: DIFFS, tfPool: tfPool, hasCsal: hasCsal, diffLabel: diffLabel, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel, defaultSpec: defaultSpec, kezdoSzint: kezdoSzint };
+  /* a nehézség-gombok (a szobaűrlap is ezt használja: cls = 'szs-dchip') */
+  function audChips(n, cls) {
+    n = String(n || '2');
+    return DIFFS.map(function (d) {
+      return '<button type="button" class="szt-chip ' + cls + (d.id === n ? ' on' : '') + '" role="radio" aria-checked="' + (d.id === n) + '" data-n="' + d.id + '" title="' + esc(d.d) + '">' + d.ico + ' ' + esc(d.t) + '</button>';
+    }).join('');
+  }
+  S.szintek = { LEVELS: LEVELS, DIFFS: DIFFS, aud: aud, audChips: audChips, isLadder: function (spec) { return parse(spec).n === 'L'; }, tfPool: tfPool, hasCsal: hasCsal, diffLabel: diffLabel, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel, defaultSpec: defaultSpec, kezdoSzint: kezdoSzint };
 })();

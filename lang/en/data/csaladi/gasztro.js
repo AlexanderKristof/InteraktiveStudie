@@ -24,5 +24,6 @@ STUDIE.addLang('en', {
 "Észak-Amerika": "North America",
 "Izland": "Iceland",
 "Afrika": "Africa",
+"Fekete": "Black",
 "Alma": "Apple"
 });

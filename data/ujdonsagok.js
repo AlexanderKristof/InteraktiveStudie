@@ -3,6 +3,17 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-csaladi-kviz-bovites', date: '2026-12-20', title: '👨‍👩‍👧 Családi kvíz: +3 téma, átnézett nehézségi szintek',
+    plus: [['+550', 'Családi kvíz-kérdés (1500 → 2050)'], ['+3', 'új téma: Suli – érdekesen, Kvízest – vegyes, Szólások, nyelv, furfang'], ['+110', 'igaz/hamis állítás (600 → 710)'], ['95', 'átnézett, javított kérdés'], ['+1', 'nehézség: 📈 Vegyes – könnyűtől egyre nehezebb']],
+    items: [
+      ['🏫 Suli – érdekesen: matek, nyelvtan, irodalom, fizika, kémia, biológia, földrajz, ének, informatika – érdekes oldalukról (200 kérdés)', '#/szoba'],
+      ['🎤 Kvízest – vegyes: mindenből egy kicsit, történelemtől a filmekig (200 kérdés)', '#/szoba'],
+      ['💬 Szólások, nyelv, furfang: közmondások, szófejtés, rövidítések, fejtörők (150 kérdés)', '#/szoba'],
+      ['🎚 Nehézségi szintek: könnyűnél egy válasz egyértelmű, közepesnél a 4-ből kettő hihető, nehéznél mind a 4 – ehhez igazítva átnéztük a meglévő kérdéseket is', '#/szoba'],
+      ['📈 Új „Vegyes” nehézség: minden szintről, a meccs során könnyűtől egyre nehezebb kérdésekkel', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-csaladi-kviz-szoba', date: '2026-12-20', title: '👨‍👩‍👧 Családi kvíz és jobb online szoba',
     plus: [['+1500', 'Családi kvíz-kérdés 10 témában (könnyű / közepes / nehéz)'], ['+600', 'valódi igaz/hamis állítás'], ['660', 'kérdés átfogalmazva általános formára („általában hogyan szokás…”)'], ['10 mp', 'eredményjelzés alapból (5–30 mp vagy a gazda lépteti)'], ['5–100', 'kérdés egy szobameccsben'], ['≈5×', 'gyorsabb belépés a szobába']],
     items: [
