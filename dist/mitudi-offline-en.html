@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>MiTudi – interaktív tanulás, ingyen és offline is</title>
   <meta name="description" content="MiTudi: ingyenes, magyar nyelvű interaktív tananyag iskolásoknak, szakmát tanulóknak, egyetemistáknak és felnőtteknek – leckék, kvízek, szimulációk, kísérletek és a „Mi miből áll?” felfedező. Regisztráció nélkül, offline is működik.">
   <meta name="theme-color" content="#1f4fd1">
@@ -6142,6 +6143,15 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
   .ns-num { width: 28px; height: 28px; font-size: .9rem; }
   .ns-start { width: 100%; text-align: center; }
 }
+
+/* 🏫 Tanári osztályterem / 👥 Baráti csoport (js/osztaly.js) */
+.ot-kindline { margin: 4px 0 6px; }
+.ot-kind { cursor: default; display: inline-block; white-space: normal; line-height: 1.35; }
+.ot-kind:hover { border-color: var(--line); color: var(--fg-2); }
+.ot-kind-t { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.ot-kind-t:hover { border-color: var(--ok); color: var(--ok); }
+.ot-kind-t b { color: inherit; }
+.ot-kindnote { margin-top: -4px; }
 
 </style>
 </head>
@@ -28860,10 +28870,10 @@ STUDIE.addStubs({
   function openPrint(title, body, css) {
     var html = '<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>' +
       'body{font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;margin:0;padding:20px}.noprint{margin-bottom:12px}' +
-      '@media print{.noprint{display:none}body{padding:0}}' + css + S.t('</style></head><body><p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>') + body + '</body></html>';
+      '@media print{.noprint{display:none}body{padding:0}}' + css + S.t('</style></head><body><p class="noprint"><button data-print="1">🖨 Nyomtatás</button></p>') + body + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
   function huDate(d) { var m = [S.t('január'), S.t('február'), S.t('március'), S.t('április'), S.t('május'), S.t('június'), S.t('július'), 'augusztus', 'szeptember', S.t('október'), 'november', 'december']; return d.getFullYear() + '. ' + m[d.getMonth()] + ' ' + d.getDate() + '.'; }
   function printCert(p, name, pr) {
@@ -29239,10 +29249,10 @@ STUDIE.addStubs({
         '.cert{border:6px double #d97706;padding:10px;max-width:980px;margin:0 auto 20px;break-after:page}.cert:last-child{break-after:auto}.in{border:2px solid #d97706;padding:30px 40px;text-align:center}' +
         '.ico{font-size:60px}h1{font:700 46px Georgia,serif;letter-spacing:8px;margin:6px 0;color:#b45309}.sub{margin:6px 0;color:#333;font-size:18px}.pts{font-size:16px;color:#444}' +
         '.nm{font:italic 700 36px Georgia,serif;margin:10px 0;border-bottom:1px solid #999;display:inline-block;min-width:60%;padding:0 20px 4px}.sig{display:flex;justify-content:space-around;margin-top:34px}.sig span{border-top:1px solid #555;min-width:200px;padding-top:4px}' +
-        S.t('</style></head><body><p class="noprint"><button onclick="window.print()">🖨 Nyomtatás</button></p>') + body + '</body></html>';
+        S.t('</style></head><body><p class="noprint"><button data-print="1">🖨 Nyomtatás</button></p>') + body + '</body></html>';
       var w = window.open('', '_blank');
       if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-      w.document.open(); w.document.write(html); w.document.close();
+      w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
     }
     /* indulás / folytatás */
     if (G.over) return finish();
@@ -51749,8 +51759,9 @@ STUDIE.addStubs({
  * Offline: az események az S.store 'osztaly.sor' sorában várnak, és internetkapcsolatkor feltöltődnek
  * (kliensazonosítóval – duplikáció nélkül).
  *
- * Ismert korlát: a pontokat és eredményeket a kliens küldi, ezért ügyes felhasználó meghamisíthatja (baráti / tanórai
- * motivációhoz elég, hivatalos értékeléshez nem). */
+ * Pontok: a kliens javasolt pontot küld, de a szerver (supabase/osztaly-3.sql) számolja újra / korlátozza fajtánként,
+ * szűri az ismétlést, és tagonként óránként 30 000, naponta 100 000 pont a keret. Az eredményt (helyes / összes)
+ * továbbra is a kliens jelenti, ezért hivatalos értékeléshez nem, tanórai motivációhoz igen. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -51815,8 +51826,23 @@ STUDIE.addStubs({
     nem_gazda: S.t('Ezt csak az osztályterem létrehozója teheti meg.'),
     napi_limit: S.t('Ma már nagyon sok eredményed érkezett – a többi holnap töltődik fel.'),
     tul_sok_proba: S.t('Túl sok hibás kódot próbáltál – várj egy órát, és utána próbáld újra (ellenőrizd a kódot a létrehozónál).'),
-    nincs_munkamenet: S.t('A névtelen belépés nem sikerült – frissítsd az oldalt, és próbáld újra.')
+    nincs_munkamenet: S.t('A névtelen belépés nem sikerült – frissítsd az oldalt, és próbáld újra.'),
+    nincs_tanari_fiok: S.t('Ehhez lépj be a Tanári naplóba a tanári fiókoddal (👤 a fejlécben, vagy a Tanári napló oldalán), majd próbáld újra.'),
+    nincs_igazolva: S.t('Előbb erősítsd meg a Tanári napló fiókod e-mail-címét (a regisztrációkor kapott levélben).'),
+    nincs_profil: S.t('Előbb add meg a neved a Tanári naplóban (👤 Fiókom).'),
+    nem_tanar: S.t('Tanári osztályterem csak olyan Tanári napló fiókkal jelölhető, amelyikhez tartozik napló-osztály: hozz létre egyet a Tanári naplóban, vagy fogadj el egy szaktanári meghívót.'),
+    lejart_jel: S.t('A tanári igazolás lejárt – próbáld újra.'),
+    offline: S.t('Nem sikerült elérni a szervert – ellenőrizd az internetkapcsolatot, és próbáld újra.')
   };
+  /* 👥 Baráti csoport / 🏫 Tanári osztályterem (supabase/osztaly-4.sql). A régi sémában nincs kind → nem jelölünk semmit. */
+  function isTeacherKind(c) { return !!c && c.kind === 'tanari' && !!c.teacher_name; }
+  function kindIcon(c) { return !c || !c.kind ? '🏫' : isTeacherKind(c) ? '🏫' : '👥'; }
+  function kindChip(c) {
+    if (!c || !c.kind) return '';
+    return isTeacherKind(c)
+      ? '<span class="chip ot-kind ot-kind-t" title="' + S.esc(S.t('A Tanári naplóba belépett, e-mail-címmel igazolt tanári fiók jelölte tanárinak.')) + '">' + S.t('🏫 Tanári osztályterem') + ' · ' + S.t('tanár:') + ' <b>' + esc(c.teacher_name) + '</b></span>'
+      : '<span class="chip ot-kind ot-kind-b" title="' + S.esc(S.t('Bárki létrehozhatja – nem tanári fiók hozta létre.')) + '">' + S.t('👥 Baráti csoport') + '</span>';
+  }
   var TIMEOUT = S.t('A szerver nem válaszolt időben. Ellenőrizd az internetkapcsolatot, és próbáld újra.');
   function errText(e) {
     var m = String((e && (e.message || e.code)) || e || '');
@@ -52193,7 +52219,7 @@ STUDIE.addStubs({
     var list = mlist(), nick = S.store.get(NK, '') || S.store.get('szoba.nick', ''), qn = queue().length;
     main.innerHTML = crumbs() + '<h1>' + S.t('🏫 Osztályterem') + '</h1><p class="lead">' + S.t('Hozz létre egy osztálytermet – például a 9.B-nek, az edzéscsoportnak vagy a barátaidnak. A tagok becenévvel lépnek be, és') + ' <b>' + S.t('mindenki látja mindenki eredményét') + '</b>' + S.t(': ranglista, tantárgyak, témák, heti és havi bontásban.') + '</p>' +
       (online() ? '<div class="ot-hub">' +
-        '<div class="card pad"><h2>' + S.t('➕ Új osztályterem') + '</h2>' +
+        '<div class="card pad"><h2>' + S.t('➕ Új csoport') + '</h2><p class="muted ot-kindnote">' + S.t('Az új csoport 👥 Baráti csoportként indul. Tanárként a létrehozás után a 👑 Kezelés fülön egy kattintással 🏫 Tanári osztályteremmé teheted – ehhez a Tanári naplóba is be kell lépned.') + '</p>' +
           '<label class="ot-f"><span>' + S.t('Az osztályterem neve') + '</span><input id="ot-name" maxlength="60" placeholder="' + S.esc(S.t('pl. 9.B fizika')) + '"></label>' +
           '<label class="ot-f"><span>' + S.t('Beceneved') + '</span><input id="ot-nick" maxlength="20" autocomplete="nickname" placeholder="' + S.esc(S.t('pl. Kovács tanár úr / Edző')) + '" value="' + esc(nick) + '"></label>' +
           '<p><button type="button" class="btn primary" id="ot-create">' + S.t('🏫 Létrehozás') + '</button></p><p class="ot-msg" id="ot-cmsg" role="alert"></p></div>' +
@@ -52202,7 +52228,7 @@ STUDIE.addStubs({
           '<p><button type="button" class="btn primary" id="ot-go">' + S.t('▶ Tovább') + '</button></p><p class="ot-msg" id="ot-jmsg" role="alert"></p></div>' +
         '</div>' : offlineCard()) +
       '<div class="card pad ot-mine"><h2>' + S.t('🗂 Osztálytermeim') + '</h2>' + (list.length ? '<ul class="ot-list">' + list.map(function (m) {
-        return '<li><a href="#/osztaly/' + esc(m.c) + '"><b>' + esc(m.n || m.c) + '</b> <span class="ot-mono">' + esc(m.c) + '</span></a> <small class="muted">' + (m.h ? S.t('👑 létrehozó · ') : '') + S.t('becenév: ') + esc(m.nick || '') +
+        return '<li><a href="#/osztaly/' + esc(m.c) + '">' + (m.k ? (m.k === 't' ? '🏫 ' : '👥 ') : '') + '<b>' + esc(m.n || m.c) + '</b> <span class="ot-mono">' + esc(m.c) + '</span></a> <small class="muted">' + (m.h ? S.t('👑 létrehozó · ') : '') + S.t('becenév: ') + esc(m.nick || '') +
           (m.on === false ? S.t(' · ⏸ küldés szünetel') : '') + '</small> <i class="ot-st" data-id="' + esc(m.id) + '">' + stTxt(m, null) + '</i></li>';
       }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nem vagy egy osztályteremben sem. Hozz létre egyet, vagy lépj be egy kóddal!') + '</p>') +
       (qn ? '<p class="muted">⏳ ' + S.t('{n} eredmény vár feltöltésre (internetkapcsolatkor automatikusan megy).', { n: qn }) + '</p>' : '') + '</div>' +
@@ -52240,13 +52266,13 @@ STUDIE.addStubs({
     });
     if (list.length) withDb(function (sb, uid) {
       /* nevek, kódok, állapotok frissítése egy-egy lekérdezéssel */
-      Promise.all([sb.from('classes').select('id,code,name,archived,locked,host_id').in('id', list.map(function (m) { return m.id; })),
+      Promise.all([sb.from('classes').select('*').in('id', list.map(function (m) { return m.id; })),
         sb.from('class_members').select('id,class_id,nick').eq('user_id', uid)]).then(function (r) {
         if (r[0].error || r[1].error) return;
         var by = {}, mem = {}; r[0].data.forEach(function (c) { by[c.id] = c; }); r[1].data.forEach(function (x) { mem[x.id] = x; });
         var l = mlist();
         l.forEach(function (m) {
-          var c = by[m.id]; if (c) { m.c = c.code; m.n = c.name; m.arch = c.archived ? 1 : 0; m.h = c.host_id === uid ? 1 : 0; }
+          var c = by[m.id]; if (c) { m.c = c.code; m.n = c.name; m.arch = c.archived ? 1 : 0; m.h = c.host_id === uid ? 1 : 0; if (c.kind) m.k = isTeacherKind(c) ? 't' : 'b'; }
           if (mem[m.m]) { m.gone = 0; m.ses = 0; m.u = uid; m.nick = mem[m.m].nick; }
           else if (sesLost(m, uid)) m.ses = 1;   /* más munkamenet tagsága: nem dobjuk el, újra kell lépni */
           else m.gone = 1;
@@ -52256,7 +52282,7 @@ STUDIE.addStubs({
           var m = l.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!m) return;
           var c = by[m.id];
           el.textContent = stTxt(m, c);
-          var a = el.parentNode.querySelector('a'); if (a) { a.href = '#/osztaly/' + m.c; a.innerHTML = '<b>' + esc(m.n) + '</b> <span class="ot-mono">' + esc(m.c) + '</span>'; }
+          var a = el.parentNode.querySelector('a'); if (a) { a.href = '#/osztaly/' + m.c; a.innerHTML = (m.k ? (m.k === 't' ? '🏫 ' : '👥 ') : '') + '<b>' + esc(m.n) + '</b> <span class="ot-mono">' + esc(m.c) + '</span>'; }
         });
       });
     }, function () {});
@@ -52370,7 +52396,8 @@ STUDIE.addStubs({
     function joinView(why) {
       var nick = S.store.get(NK, '') || S.store.get('szoba.nick', ''), qn = queue().filter(function (r) { return r.class_id === info.id; }).length;
       var can = !info.archived && !info.locked;
-      box.innerHTML = '<div class="card pad ot-join"><h1>🏫 ' + esc(info.name) + '</h1><p class="muted">' + S.t('Kód:') + ' <b class="ot-mono">' + esc(info.code) + '</b> · ' + S.t('{n} tag', { n: info.members }) + '</p>' +
+      box.innerHTML = '<div class="card pad ot-join"><h1>' + kindIcon(info) + ' ' + esc(info.name) + '</h1><p class="muted">' + S.t('Kód:') + ' <b class="ot-mono">' + esc(info.code) + '</b> · ' + S.t('{n} tag', { n: info.members }) + '</p>' +
+        (info.kind ? '<p class="ot-kindline">' + kindChip(info) + '</p>' + (isTeacherKind(info) ? '' : '<p class="ot-note ot-kindwarn">' + S.t('ℹ️ Ezt a csoportot nem tanári fiók hozta létre, akkor sem, ha a neve osztálynak hangzik. Csak akkor lépj be, ha ismered, akitől a kódot kaptad.') + '</p>') : '') +
         (why === 'ses' ? '<p class="ot-note">' + S.t('⚠️ Ezen az eszközön új munkamenet van (például törölted a böngészőadatokat, vagy lejárt a belépés), ezért a korábbi tagságod itt nem érhető el. Lépj be újra a kóddal.') +
             (qn ? ' ' + S.t('A még fel nem töltött {n} eredményed megmaradt, és a belépés után feltöltődik.', { n: qn }) : '') + ' ' +
             S.t('Ha a régi beceneved „foglalt”, az a régi tagságodé: válassz egy kicsit eltérőt, vagy kérd meg a létrehozót, hogy távolítsa el a régi tagságodat.') + '</p>'
@@ -52553,7 +52580,7 @@ STUDIE.addStubs({
       var tabs = [['rang', '🏆 Ranglista'], ['targy', S.t('📚 Tantárgyak')], ['tagok', '👥 Tagok'], ['ido', S.t('🕒 Idővonal')], ['parbaj', S.t('⚔️ Párbaj')], ['beall', isHost() ? S.t('👑 Kezelés') : S.t('⚙️ Beállítások')]];
       var sy = window.scrollY;
       main.querySelector('.crumbs').outerHTML = crumbs(cls.name);
-      box.innerHTML = '<div class="ot-head"><div><h1>🏫 ' + esc(cls.name) + '</h1><p class="muted">' + members.length + ' tag' + (me ? ' · te: <b>' + esc(me.nick) + '</b>' : '') + (isHost() ? S.t(' · 👑 te hoztad létre') : '') +
+      box.innerHTML = '<div class="ot-head"><div><h1>' + kindIcon(cls) + ' ' + esc(cls.name) + '</h1>' + (cls.kind ? '<p class="ot-kindline">' + kindChip(cls) + '</p>' : '') + '<p class="muted">' + members.length + ' tag' + (me ? ' · te: <b>' + esc(me.nick) + '</b>' : '') + (isHost() ? S.t(' · 👑 te hoztad létre') : '') +
           (cls.locked ? ' · <span class="chip">' + S.t('🔒 belépés lezárva') + '</span>' : '') + (cls.archived ? ' · <span class="chip">' + S.t('🗄 archivált') + '</span>' : '') + (lm.on === false ? ' · <span class="chip">' + S.t('⏸ küldés szünetel') + '</span>' : '') + '</p></div>' +
           '<div class="ot-codebox"><small>' + S.t('Belépési kód') + '</small><b class="ot-mono">' + esc(cls.code) + '</b></div></div>' +
         (cls.archived ? '<p class="ot-note">' + S.t('🗄 Ez az osztályterem archivált: az eredmények megmaradtak és megnézhetők, de új eredmény már nem kerül be.') + '</p>' : '') +
@@ -52691,6 +52718,11 @@ STUDIE.addStubs({
           '<button type="button" class="btn" id="ot-newcode">' + S.t('🔁 Új belépési kód') + '</button>' +
           '<button type="button" class="btn' + (cls.archived ? '' : ' ot-danger') + '" id="ot-arch">' + (cls.archived ? S.t('♻️ Visszaállítás az archívumból') : S.t('🗄 Archiválás')) + '</button></div>' +
           '<p class="muted">' + S.t('Lezárás: új tag nem léphet be, a meglévők maradnak. Új kód: a régi kód és link azonnal érvénytelen. Archiválás: az eredmények megmaradnak, de új eredmény és tag már nem kerül be.') + '</p>' +
+          (cls.kind ? '<h3>' + S.t('🏫 Tanári osztályterem vagy 👥 baráti csoport?') + '</h3><p>' + kindChip(cls) + '</p>' +
+            (isTeacherKind(cls)
+              ? '<p class="muted">' + S.t('A tagok a csoport fejlécében látják a tanár nevét (a Tanári napló profilnevét).') + '</p><p><button type="button" class="btn" id="ot-kindb">' + S.t('👥 Visszaállítás baráti csoportra') + '</button></p>'
+              : '<p class="muted">' + S.t('Tanár vagy? A Tanári naplóba belépett, e-mail-címmel igazolt fiókoddal (amelyikhez napló-osztály tartozik) tanárivá teheted ezt a csoportot. A neved (a napló profilneved) megjelenik a tagoknak.') + '</p><p><button type="button" class="btn primary" id="ot-kindt">' + S.t('🏫 Tanári osztályteremmé teszem') + '</button></p>') +
+            '<p class="ot-msg" id="ot-km" role="alert"></p>' : '') +
           '<h3>👥 Tagok (' + members.length + ')</h3><ul class="ot-mlist">' + members.map(function (m) {
             return '<li><span>' + esc(m.nick) + (m.user_id === uid ? ' (te)' : '') + '</span><small class="muted">' + new Date(m.joined_at).toLocaleDateString(S.locale || 'hu-HU') + '</small>' +
               (m.user_id !== uid ? '<button type="button" class="btn ot-danger ot-sm" data-kick="' + esc(m.id) + '">' + S.t('✕ Eltávolítás') + '</button>' : '') + '</li>';
@@ -52766,6 +52798,35 @@ STUDIE.addStubs({
         run(sb.rpc('mitudi_class_new_code', { p_class: info.id }), nc, '#ot-am', function (r) {
           cls.code = r.data; mput({ id: info.id, c: r.data }); destroy(); location.replace('#/osztaly/' + r.data);
         });
+      });
+      function setKind(token, btn) {
+        btn.disabled = true;
+        run(sb.rpc('mitudi_class_set_kind', { p_class: info.id, p_token: token }), btn, '#ot-km', function (r) {
+          var d = r.data && r.data[0]; if (!d) { msg('#ot-km', ERR.nem_gazda); return; }
+          cls.kind = d.kind; cls.teacher_name = d.teacher_name; mput({ id: info.id, k: isTeacherKind(cls) ? 't' : 'b' }); paint();
+          if (S.toast) S.toast(isTeacherKind(cls) ? S.t('🏫 Tanári osztályterem lett.') : S.t('👥 Baráti csoport lett.'));
+        });
+      }
+      var kt = box.querySelector('#ot-kindt');
+      if (kt) kt.addEventListener('click', function () {
+        if (!S.naploTeacherToken) { msg('#ot-km', ERR.nincs_tanari_fiok); return; }
+        kt.disabled = true; msg('#ot-km', S.t('⏳ Tanári fiók ellenőrzése…'));
+        S.naploTeacherToken(function (err, d) {
+          if (dead) return;
+          if (err || !d || !d.token) {
+            kt.disabled = false;
+            var el = box.querySelector('#ot-km');
+            if (el) el.innerHTML = esc(errText(err || {})) + (err && /nincs_tanari_fiok/.test(String(err.message || err.code || '')) ? ' <a href="#/naplo">' + S.t('📒 Belépés a Tanári naplóba →') + '</a>' : '');
+            return;
+          }
+          if (!confirm(S.t('Tanári osztályteremmé teszed a(z) „{c}” csoportot? A tagok látni fogják a nevedet: {n}.', { c: cls.name, n: d.name }))) { kt.disabled = false; msg('#ot-km', ''); return; }
+          setKind(d.token, kt);
+        });
+      });
+      var kb = box.querySelector('#ot-kindb');
+      if (kb) kb.addEventListener('click', function () {
+        if (!confirm(S.t('Visszaállítod baráti csoportra? A tanár neve eltűnik a csoportból.'))) return;
+        setKind(null, kb);
       });
       var nn = box.querySelector('#ot-nnb');
       if (nn) nn.addEventListener('click', function () {
@@ -55134,7 +55195,7 @@ STUDIE.addStubs({
 
       '<h2>' + S.t('🌐 Online funkciók: párbajszoba, heti kihívás, osztályterem') + '</h2>' +
       S.md(S.t('Ez a három funkció internetet használ, és a Supabase nevű felhőszolgáltatás adatbázisában tárol adatot. Csak akkor működnek, ha megnyitod őket – a többi oldal nem küld ide semmit.\n\n- **Belépés fiók nélkül:** az első használatkor a böngésző kap egy véletlen, névtelen azonosítót. Nincs e-mail-cím, jelszó vagy telefonszám. Az azonosító a böngésződben marad; ha törlöd az adatokat, újat kapsz.\n- **Becenév:** te választod. Ne a teljes neved legyen, és ne legyen sértő.\n- **🌐 Online párbajszoba (#/szoba):** a szoba neve, témája, a kérdések, a becenevek, a válaszok és a pontszámok. A szobában játszók látják egymás becenevét és pontját; a szoba kódjának ismeretében bárki megnézheti, ezért nyilvánosnak tekintendő.\n- **🏆 Heti kihívás (#/heti):** becenév, szint, pontszám, helyes válaszok száma és idő. A ranglista nyilvános.\n- **🏫 Osztályterem (#/osztaly):** az osztályterem neve, a tagok beceneve és eredményei (pl. teszt, lecke, játék). A tagok látják egymás eredményeit. A tag bármikor kiléphet – ilyenkor a tagsága és az eredményei törlődnek –, a küldést szüneteltetheti, és a saját eredményeit törölheti; a létrehozó eltávolíthat tagot.')) +
-      '<p>' + S.t('Meddig marad meg? Jelenleg nincs automatikus törlés: a szobák, a heti eredmények és az osztálytermek megmaradnak. Ha törölni szeretnéd a becenevedet vagy eredményedet, írj nekünk, és töröljük – add meg a becenevet és a szoba kódját, illetve a hetet vagy az osztályterem nevét:') + ' ' + mailLink(S.t('Adattörlési kérés')) + '.' + sbHely + '</p>' +
+      '<p>' + S.t('Meddig marad meg? A párbajszobák (a becenevekkel, válaszokkal és pontokkal együtt) a létrehozásuk után 30 nappal automatikusan törlődnek. A heti eredmények és az osztálytermek nem törlődnek automatikusan: az osztályteremből a tag bármikor kiléphet (az eredményei ilyenkor törlődnek). Ha törölni szeretnéd a becenevedet vagy eredményedet, írj nekünk, és töröljük – add meg a becenevet és a szoba kódját, illetve a hetet vagy az osztályterem nevét:') + ' ' + mailLink(S.t('Adattörlési kérés')) + '.' + sbHely + '</p>' +
 
       '<h2 id="naplo">' + S.t('📒 Tanári napló') + '</h2>' +
       S.md(S.t('A tanári napló (#/naplo) a tanár **kiegészítő, nem hivatalos** nyilvántartása a hivatalos iskolai napló (KRÉTA) mellett – azt nem helyettesíti. A többi online funkciótól eltérően itt **e-mail-címmel és jelszóval** kell belépni, és a diákok **valódi nevükkel** szerepelnek.\n\n- **Fiók:** e-mail-cím, jelszó (a Supabase belépési rendszere kezeli; a jelszót nem tároljuk olvasható formában) és a megadott név. A regisztrációhoz és az elfelejtett jelszóhoz a rendszer e-mailt küld.\n- **Amit a tanár rögzít:** az osztály neve, tanéve és (ha megadja) az iskola neve; a diákok teljes neve; a tantárgyak; az órák dátuma, óraszáma és témája; a jelenlét (jelen, hiányzik, késik és hány percet, valamint az igazolás állapota: igazolásra vár / igazolt / igazolatlan); a feljegyzések (felszerelés, házi feladat, felmentés, dicséret, figyelmeztetés, egyéb) a hozzájuk írt megjegyzéssel; a **jegyek** (osztályzat 1–5 vagy alsó tagozatos szöveges értékelés, dátum, típus – pl. felelet, dolgozat, témazáró –, súly, téma, valamint a félévi és az év végi jegy). Az átlagokat, a javasolt jegyet és a bukásveszély jelzését a böngésző számolja a jegyekből – ezek csak tájékoztató becslések, a jegyet mindig a tanár adja.\n- **Módosítási napló:** a rendszer feljegyzi, ki és mikor rögzítette, módosította vagy törölte az órát, a jelenlétet, a feljegyzést és a jegyet (a régi és az új értékkel). Ezt csak az osztály tanárai látják.\n- **Ki mit lát?** Az osztály tanárai (osztályfőnök és a meghívott szaktanárok) az osztály minden diákjának adatait látják; a szaktanár csak a saját tantárgyának óráit és jegyeit írhatja. A **szülő** és a **diák** csak meghívókóddal kapcsolódhat, és csak az adott diák mulasztásait, feljegyzéseit és jegyeit, az osztály óráinak dátumát, tantárgyát és témáját, valamint az osztály tanárainak nevét látja – más diák adatát nem. Ezt nem csak a felület, hanem az adatbázis jogosultsági szabályai is ellenőrzik. Fiók nélkül senki nem lát semmit.\n- **Üzenetek:** a tanár írhat egy diák szüleinek, körüzenetet az egész osztály szüleinek (a válaszadás tiltható), az osztályfőnök és a szaktanár pedig egymásnak. Tároljuk az üzenet szövegét, a feladót, az időpontot, a szerkesztés idejét, és hogy ki mikor olvasta el. Az üzenetet csak a beszélgetés résztvevői látják (a diák alapból nem látja a szüleinek szóló üzenetet, csak ha a tanár kifejezetten neki is szánja); a körüzenetet küldő tanár látja, hány szülő olvasta. Az üzenet 10 percig szerkeszthető, 24 óráig visszavonható – visszavonáskor a szövege törlődik, csak a „visszavonva” jelölés marad. Az üzenetek szövege **nem** kerül a módosítási naplóba. A tanár ehhez látja az osztály szüleinek és diákfiókjainak nevét, a szülők pedig a gyermekük tanárainak nevét.\n- **Szülői igazolás:** a szülő igazolást küldhet a gyermeke hiányzásáról (az órák vagy egy időszak, az ok kategóriája – betegség, családi ok, orvosi vizsgálat, egyéb – és rövid szöveg). Ezt csak a szülők és az osztályfőnök látják, a szaktanár és a diák nem. Az osztályfőnök elfogadja vagy indoklással elutasítja; elfogadáskor az érintett hiányzások „igazolt” állapotba kerülnek. A szülő által igazolható napok számát az iskola házirendje határozza meg (gyakori érték: 3 nap/tanév) – a napló ezt csak jelzi, nem tiltja. Az igazolásba se kerüljön diagnózis: elég például „betegség, orvosi igazolás leadva”. A módosítási napló az igazolásnak csak az állapotát és dátumait jegyzi fel, a szövegét nem.\n- **E-mail-értesítés (csak ha bekapcsolod):** alapból ki van kapcsolva; a „👤 Fiókom → 🔔 E-mail-értesítések” részben te kapcsolhatod be (negyedóránként legfeljebb egy, vagy naponta egy összefoglaló levél). A levél a fiókod e-mail-címére megy, és **csak darabszámokat** tartalmaz az osztály nevével (pl. „9.B: 2 új üzenet, 1 elfogadott igazolás, 1 új naptáresemény”) – üzenetszöveg, igazolási ok, jegy, feljegyzés, a gyermek vagy a tanár neve **nem** kerül bele. A jegyekről, feljegyzésekről és hiányzásokról szóló értesítés külön is kikapcsolt alapból (érzékeny adat). Ehhez tároljuk a beállításodat (gyakoriság, témák, a legutóbbi levél ideje) és egy tartalom nélküli küldési naplót (kinek, mikor, hány tétel); a küldési napló 90 nap után magától törlődik. A leveleket a MiTudi Gmail-fiókja küldi: így a Google (Gmail) **adatfeldolgozóként** megkapja a címzett e-mail-címét és a levél fenti tartalmát. Leiratkozás bármikor: a levél alján lévő linkkel egy kattintással, vagy a beállításban. A fiókod törlésekor a beállítás és a küldési napló is törlődik.\n- **A tanár és az iskola felelőssége:** a diákok adatait a tanár viszi fel, ezért neki (illetve az iskolájának) kell gondoskodnia arról, hogy ehhez jogalapja legyen (például az iskola engedélye, a szülők tájékoztatása, szükség esetén hozzájárulásuk). Ha bizonytalan vagy, kérdezd az iskola adatvédelmi tisztviselőjét. Csak a szükséges adatot írd be: a megjegyzésbe ne kerüljön egészségügyi vagy más különleges adat (felmentésnél elég például: „orvosi igazolással”).\n- **Törlés:** a tanár bármikor törölheti egy diák összes adatát, illetve az egész osztályt – az osztály törlésekor **minden** hozzá tartozó adat (diákok, órák, jelenlét, feljegyzések, jegyek, szülői és diák kapcsolatok, meghívókódok, üzenetek, igazolások, módosítási napló) végleg törlődik. A szülő és a diák maga is bonthatja a kapcsolatát. A fiókod törlését e-mailben kérheted; ekkor a fiókod, a neved és azok az osztályok is törlődnek, amelyeknek osztályfőnöke vagy.\n- **Meddig marad meg?** Nincs automatikus törlés: az adatok addig maradnak, amíg a tanár törli őket (javasoljuk, hogy a tanév végén, ha már nincs rájuk szükség, töröld az osztályt). A törölt adat a tárhelyszolgáltató esetleges biztonsági mentéseiből a mentések lejártakor tűnik el.\n- **Belépés a böngészőben:** a napló belépése külön tárolódik a párbajszoba névtelen azonosítójától. Közös vagy iskolai gépen mindig jelentkezz ki.\n\nAz adatokat semmi másra nem használjuk, nem adjuk el és nem adjuk tovább.')) +
@@ -58512,6 +58573,17 @@ STUDIE.addStubs({
     state: function () { return { st: IB.st, unread: ibUnread(), items: IB.items.length }; }
   };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
+  /* 🏫 tanári jel az Osztályteremhez (supabase/osztaly-4.sql): a Tanári naplóba belépett tanár 10 percig érvényes,
+   * egyszer használható jelet kap, amellyel a saját (névtelen munkamenetű) csoportját tanárivá teheti. cb(hiba, { token, name }) */
+  S.naploTeacherToken = function (cb) {
+    loadLib(function (err) {
+      if (err || !sb) { cb({ code: 'offline', message: 'offline' }); return; }
+      start().then(function () {
+        if (!me) { cb({ code: '42501', message: 'nincs_tanari_fiok' }); return; }
+        sb.rpc('mitudi_teacher_token').then(function (r) { if (r.error) cb(r.error); else cb(null, r.data); }, function () { cb({ code: 'offline', message: 'offline' }); });
+      }, function () { cb({ code: 'offline', message: 'offline' }); });
+    });
+  };
   S.naploSignOut = function (cb) {
     function fin() { me = null; prof = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* */ } if (cb) cb(); }
     loadLib(function (err) {
@@ -78004,11 +78076,11 @@ STUDIE.addStubs({
       '.meta{color:#555;font-size:12px;margin:2px 0 12px}section{break-inside:avoid;border-top:1px solid #ccc;padding-top:6px;margin-top:10px}' +
       'h2{font-size:15px;margin:0 0 4px}p{margin:3px 0}ul{margin:3px 0 3px 18px;padding:0}code{background:#f1f1f1;padding:0 4px;border-radius:3px;font-size:12px}' +
       '.sum{font-style:italic;color:#333}.notes{list-style:none;margin-left:0}@media print{.noprint{display:none}body{margin:0 auto}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + S.t('Összefoglaló:') + ' ' + esc(ex.title) + '</h1>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + S.t('Összefoglaló:') + ' ' + esc(ex.title) + '</h1>' +
       '<div class="meta">' + esc(kindOf(ex.kind)[1]) + ' · ' + esc(g ? g.title : '') + ' · ' + esc(ex.date) + ' · MiTudi</div>' + html + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(doc); w.document.close();
+    w.document.open(); w.document.write(doc); w.document.close(); if (S.printBind) S.printBind(w);
   }
 
   /* ---------- oldalak ---------- */
@@ -78232,8 +78304,10 @@ STUDIE.addStubs({
     if (pr) pr.addEventListener('click', function () {
       var w = window.open('', '_blank'); if (!w) return;
       w.document.write('<!doctype html><meta charset="utf-8"><title>Jegyzeteim</title><style>body{font:14px/1.5 system-ui,Arial;max-width:760px;margin:20px auto;padding:0 16px}h2{font-size:15px;margin:16px 0 4px;border-top:1px solid #ccc;padding-top:8px}</style><h1>Jegyzeteim</h1>' +
-        nk.map(function (k) { return '<h2>' + esc(notes[k].title) + ' <small>(' + esc(notes[k].kind || '') + ')</small></h2><div>' + esc(notes[k].text).replace(/\n/g, '<br>') + '</div>'; }).join('') + '<script>' + S.t('print()') + '<\/script>');
+        nk.map(function (k) { return '<h2>' + esc(notes[k].title) + ' <small>(' + esc(notes[k].kind || '') + ')</small></h2><div>' + esc(notes[k].text).replace(/\n/g, '<br>') + '</div>'; }).join(''));
       w.document.close();
+      // A nyomtatást innen indítjuk (a beágyazott <script>-et a biztonsági szabály – CSP – nem engedné).
+      setTimeout(function () { try { w.focus(); w.print(); } catch (e) { /* */ } }, 50);
     });
   };
 })();
@@ -146842,6 +146916,16 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-osztaly-biztonsag', date: '2026-12-20', title: '🏫 Osztályterem: tanári és baráti csoport, szerveren számolt pontok',
+    plus: [['+2', 'csoporttípus: 👥 Baráti csoport és 🏫 Tanári osztályterem'], ['+1', 'szerveroldali pontszámítás az osztálytermi eredményekhez'], ['30', 'nap után magától törlődik a párbajszoba'], ['+2', 'biztonsági szabály a böngészőnek (CSP, referrer)']],
+    items: [
+      ['👥 Minden új csoport Baráti csoportként indul; 🏫 Tanári osztályteremmé csak igazolt Tanári naplós tanári fiókkal lehet tenni – a diákok a belépéskor látják, melyik', '#/osztaly'],
+      ['🧮 Az osztályterem pontjait a szerver számolja és korlátozza, így kézzel küldött, felfújt pontszám nem kerül a ranglistára', '#/osztaly'],
+      ['🗑 A párbajszobák a becenevekkel és pontokkal együtt 30 nap után automatikusan törlődnek', '#/adatvedelem'],
+      ['🔒 Szigorúbb biztonsági szabályok: az oldal csak a saját és a szükséges szolgáltatások (Supabase, GoatCounter) szkriptjeit és kapcsolatait engedi', '#/adatvedelem']
+    ]
+  });
+
   N({ id: '2026-12-20-szoba-valaszvedelem', date: '2026-12-20', title: '🔒 Párbajszoba: a helyes válasz nem lesheti ki senki előre',
     plus: [['+1', 'szerveroldali válaszvédelem: a megoldás csak a kör végén érkezik'], ['3', 'módon jelzi a kilépést: ✕ gomb, továbblépés, lap bezárása']],
     items: [
@@ -152563,7 +152647,7 @@ STUDIE.addFacts([
         var n = 0; g.topics.forEach(function (t) { n += t.questions.length; });
         return '<details class="card ts-group" style="--tile:' + g.color + '"' + (S.lang !== 'hu' && !g._tr ? ' lang="hu"' : '') + (g.topics.some(function (t) { return sel[g.id + '/' + t.id]; }) ? ' open' : '') + '>' +
           '<summary><span class="ico">' + g.icon + '</span><span class="ts-gt"><b>' + esc(g.title) + (S.trBadge && g.id !== 'felfedezo' && !(S.courseById && S.courseById(g.id)) ? S.trBadge(g) : S.lang !== 'hu' && g.id !== 'felfedezo' ? S.trBadge({}) : '') + '</b><small>' + S.t('{n} téma', { n: g.topics.length }) + ' · ' + S.t('{n} kérdés', { n: n }) + '</small></span>' +
-          '<label class="ts-all" onclick="event.stopPropagation()"><input type="checkbox" data-group="' + g.id + '"> ' + S.t('mind') + '</label></summary>' +
+          '<label class="ts-all"><input type="checkbox" data-group="' + g.id + '"> ' + S.t('mind') + '</label></summary>' +
           '<div class="ts-list">' + g.topics.map(function (t) {
             var key = g.id + '/' + t.id, p = topicPct(st, key);
             return '<label class="ts-topic"><input type="checkbox" data-key="' + key + '"' + (sel[key] ? ' checked' : '') + '><span' + (t.hu ? ' lang="hu"' : '') + '>' + esc(t.title) + '</span>' +
@@ -152600,7 +152684,7 @@ STUDIE.addFacts([
         var any = gs.some(function (g) { return g.topics.some(function (t) { return sel[g.id + '/' + t.id]; }); });
         return '<details class="ts-section" data-sec="' + sec[0] + '"' + (any ? ' open' : '') + '><summary class="ts-sec-head"><span class="ts-sec-title">' + sec[1] + '</span>' +
           '<span class="ts-sec-meta">' + S.t(sec[0] === 'felfedezo' ? '{n} csoport' : sec[0] === 'egyetem' ? '{n} kurzus' : S.t('{n} tantárgy'), { n: gs.length }) + ' · ' + S.t('{n} kérdés', { n: qn }) + ' <b data-seccount="' + sec[0] + '"></b></span>' +
-          '<label class="ts-all" onclick="event.stopPropagation()"><input type="checkbox" data-section="' + sec[0] + '"> ' + S.t('mind') + '</label></summary><div class="ts-sec-body">' + gs.map(groupHtml).join('') + '</div></details>';
+          '<label class="ts-all"><input type="checkbox" data-section="' + sec[0] + '"> ' + S.t('mind') + '</label></summary><div class="ts-sec-body">' + gs.map(groupHtml).join('') + '</div></details>';
       }).join('') + '</div>' +
       '<aside class="card pad ts-side"><h3>' + S.t('Beállítások') + '</h3>' +
       '<p class="muted" style="margin:0 0 4px">' + S.t('Visszajelzés') + '</p><div class="ts-modes">' +
@@ -152675,6 +152759,7 @@ STUDIE.addFacts([
       main.querySelector('#ts-sum').innerHTML = avail ? S.t(mode === 'vizsga' ? S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, vizsga módban.') : S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, azonnali visszajelzéssel.'), { n: n, a: avail }) : S.t('Jelölj ki legalább egy témát!');
       main.querySelector('#ts-start').disabled = !avail;
     }
+    main.querySelectorAll('label.ts-all').forEach(function (l) { l.addEventListener('click', function (e) { e.stopPropagation(); }); }); /* a „mind” ne nyissa / zárja a lenyílót */
     main.querySelectorAll('[data-key]').forEach(function (i) { i.addEventListener('change', function () { if (i.checked) sel[i.dataset.key] = 1; else delete sel[i.dataset.key]; paint(); }); });
     main.querySelectorAll('[data-group]').forEach(function (i) {
       i.addEventListener('change', function () {
@@ -152743,7 +152828,7 @@ STUDIE.addFacts([
       '.o{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}.o div:before{content:"☐ ";}' +
       '.key{break-before:page}.key ol{columns:3;font-size:12px}.key li{break-inside:avoid;margin-bottom:4px}' +
       '@media print{.noprint{display:none}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p>' +
       '<h1>' + esc(title || S.t('Feladatlap')) + '</h1><div class="meta">' + (topics.length > 6 ? topics.slice(0, 6).map(esc).join(' · ') + ' · …' : topics.map(esc).join(' · ')) + '<br>' + S.t('{n} kérdés', { n: qs.length }) + ' · MiTudi</div>' +
       '<div class="name"><span>' + S.t('Név:') + '</span><span>' + S.t('Osztály:') + '</span><span>' + S.t('Dátum:') + '</span><span>Pont: &nbsp;&nbsp;&nbsp;/ ' + qs.length + '</span></div>' +
       '<ol class="q">' + qs.map(function (x) {
@@ -152755,7 +152840,7 @@ STUDIE.addFacts([
       }).join('') + '</ol></div></body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(S.t('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
 
   /* ---------- napi kihívás: dátumból kevert, mindenkinek ugyanaz az 5 kérdés ---------- */
@@ -174503,8 +174588,8 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
       w.document.write('<!doctype html><html lang="hu"><head><meta charset="utf-8"><title>Setup-lap</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}td:last-child{text-align:right}h1{margin:0}</style></head><body>' +
         '<h1>Setup-lap</h1><p>' + esc(TRACKS[trk].name) + S.t(' · becsült köridő: <b>') + lapStr(m.lap) + S.t('</b> · MiTudi setup-szimulátor (oktatási modell)</p>') +
         GROUPS.map(function (g) { return '<h3>' + g[1] + '</h3><table>' + P.filter(function (p) { return p[1] === g[0]; }).map(function (p) { return '<tr><td>' + esc(p[2]) + '</td><td>' + fmtv(v[p[0]], p[8]) + ' ' + esc(p[3]) + '</td></tr>'; }).join('') + '</table>'; }).join('') +
-        S.t('<h3>Megjegyzések a pilótától / mérnöktől</h3><div style="height:120px;border:1px solid #ccc"></div><p><button onclick="print()">🖨 Nyomtatás</button></p></body></html>'));
-      w.document.close();
+        S.t('<h3>Megjegyzések a pilótától / mérnöktől</h3><div style="height:120px;border:1px solid #ccc"></div><p><button data-print="1">🖨 Nyomtatás</button></p></body></html>'));
+      w.document.close(); if (S.printBind) S.printBind(w);
     });
     paint();
   });
@@ -175809,13 +175894,13 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
       'body{font:13px/1.45 system-ui,Segoe UI,Arial,sans-serif;color:#111;max-width:860px;margin:20px auto;padding:0 16px}h1{font-size:20px;margin:0}.meta{color:#555;margin:4px 0 14px}' +
       'table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:6px 6px;text-align:left;vertical-align:top}th{background:#f2f2f2;font-size:12px}' +
       'small{color:#444}.sec{font-size:12px;color:#333;margin-top:3px}.w{font-size:12px;color:#2357d9;margin-top:2px}@media print{.noprint{display:none}}</style></head><body>' +
-      '<p class="noprint"><button onclick="window.print()">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + T('Tanmenet') + ': ' + esc(s.icon + ' ' + s.title) + '</h1>' +
+      '<p class="noprint"><button data-print="1">' + S.t('🖨 Nyomtatás') + '</button></p><h1>' + T('Tanmenet') + ': ' + esc(s.icon + ' ' + s.title) + '</h1>' +
       '<div class="meta">' + esc(S.t(S.stageTitle(s.stage)).replace(/^\S+\s/, '')) + ' · ' + T('{n} lecke · kb. {m} perc önálló tanulás', { n: s.lessons.length, m: total }) + ' · MiTudi</div>' +
       (s.description ? '<p>' + esc(s.description) + '</p>' : '') +
       '<table><thead><tr><th>#</th><th>' + S.t('Lecke, részei, interaktív elemek') + '</th><th>' + T('Szint') + '</th><th>' + S.t('Idő') + '</th><th>' + T('Kvíz + bank') + '</th></tr></thead><tbody>' + rows + '</tbody></table></body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('A böngésző letiltotta az új ablakot. Engedélyezd a felugró ablakokat ehhez az oldalhoz.')); return; }
-    w.document.open(); w.document.write(html); w.document.close();
+    w.document.open(); w.document.write(html); w.document.close(); if (S.printBind) S.printBind(w);
   }
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'syllabus') {
@@ -175990,6 +176075,10 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
    * Csak napló-munkamenettel látszik (helyi tároló), és csak ekkor töltjük be a napló kódját (lustán) – a Supabase-t is
    * az S.naploInbox tölti be, csak ha kell. file://-ról (internet nélküli változat) rejtve marad. */
   var csBtn = document.getElementById('csengo');
+  /* új ablakban megnyitott nyomtatható lap: a [data-print] gomb (inline onclick helyett – a Content-Security-Policy tiltja) */
+  S.printBind = function (w) {
+    try { [].forEach.call(w.document.querySelectorAll('[data-print]'), function (b) { b.addEventListener('click', function () { w.focus(); w.print(); }); }); } catch (e) { /* bezárt ablak */ }
+  };
   function csNeed(cb) {
     if (S.naploInbox) { cb(); return; }
     if (!S.lazyRoute) { if (S.need) S.need(function () { if (S.naploInbox) cb(); }); return; }
