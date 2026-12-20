@@ -52858,14 +52858,16 @@ STUDIE.addStubs({
  *    Mindenki ugyanabból az adatból (started_at + players.answers) számolja – nincs külön „következő kérdés” üzenet.
  *  - Pontozás: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz (a hátralévő idő arányában, tízesekre kerekítve).
  *    A bajnoki pont (helyezés alapú) ettől független. A meccs végén „Ezeket rontottad el” lista + gyakorlás (S.hibalista).
- *  - Az adatbázis-séma: supabase/szobak.sql … szobak-3.sql (kötelező), szobak-4.sql és szobak-5.sql (ajánlott, a kliens
+ *  - Az adatbázis-séma: supabase/szobak.sql … szobak-3.sql (kötelező), szobak-4.sql … szobak-6.sql (ajánlott, a kliens
  *    mindkét állapotban működik): beszúráskor csak room_code / nick / game megy; frissítéskor csak answers (+ game);
  *    nem tagként a belépő nézet a mitudi_room_peek RPC-ből jön, ha a közvetlen olvasás nem ad szobát.
  *  - Jelenlét: a játszmába lépés ideje (players.game_at, régebben a {q:-1} jelölő), kilépéskor {q:-2} jelölő; aki 2
  *    kérdést egymás után kihagy, arra a következőnél nem várunk (determinisztikus – mindenki ugyanígy számolja).
  *  - Élő frissítés Realtime-mal; ha az kiesik, 3 másodpercenkénti lekérdezés (polling).
  *
- * Ismert korlát: a helyes válasz indexe a kliensnél van (baráti játékhoz elfogadható, versenyhez nem). */
+ *  - Válaszvédelem (supabase/szobak-6.sql): a megoldás nincs a rooms.questions-ben; kérdésenként a kör lezárása után
+ *    jön a mitudi_room_keys RPC-ből. (A gazda gépe a kérdéssor összeállításakor látja – ő a kvízmester.)
+ *  - Kilépés játék közben: a ✕ gomb, az appon belüli továbblépés és a lap bezárása is {q:-2} jelölőt küld. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -53385,6 +53387,10 @@ STUDIE.addStubs({
 
   function Room(main, box, code) {
     var room = null, players = [], mine = null, ch = null, rtOk = false, timer = null, lastPoll = 0, lastKey = '', lastBoard = '';
+    /* 🔒 válaszvédelem (supabase/szobak-6.sql): a rooms.questions-ből a szerver kiveszi a megoldást (a, p, real, x, i, d);
+     * egy kérdés megoldását a mitudi_room_keys RPC csak a kör lezárása után adja ki (a szerver ugyanígy számolja az
+     * idővonalat). A régi (megoldást még tartalmazó) szobák változatlanul működnek. */
+    var KEYS = {}, keysG = -1, keysVer = 0, qsRef = null, qsVer = -1, qsMemo = [], keysBusy = false, keysAt = 0, keysOff = false;
     var myAns = [], dirty = 0, pushing = false, retryAt = 0, finishing = false, logged = false, dead = false;
     var sel = null, selQ = -1, TL = null, selAt = 0, shownAt = 0, srsG = '';
     var lastGame = -1, resetting = false, nextSeen = null, followed = false, autoTried = false, localCfg = null, saveTmr = null, lastSet = '';
@@ -53510,15 +53516,32 @@ STUDIE.addStubs({
     function destroy() {
       dead = true; clearTimeout(saveTmr); stopLive();
       if (mapCtl) { try { mapCtl.destroy(); } catch (e) { /* már nincs */ } mapCtl = null; }
-      window.removeEventListener('hashchange', onHash); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('keydown', onKey);
+      window.removeEventListener('hashchange', onHash); window.removeEventListener('pagehide', onHide); document.removeEventListener('visibilitychange', onVis); document.removeEventListener('keydown', onKey);
     }
-    function onHash() { if (location.hash.replace(/\?.*$/, '').toUpperCase() !== ('#/SZOBA/' + code)) destroy(); }
+    function onHash() { if (location.hash.replace(/\?.*$/, '').toUpperCase() !== ('#/SZOBA/' + code)) { if (leaving()) marker(-2); destroy(); } }
+    /* játék közben vagyok jelen (ilyenkor a távozás kilépés-jelölőt küld, hogy a többieknek ne kelljen rám várniuk) */
+    function leaving() { return !dead && !!room && room.status === 'running' && !!me() && !(TL && TL.ph === 'done') && now() >= t0() && present(mine, now()); }
+    /* a lap bezárása / újratöltése: keepalive kéréssel megy el a jelölő (újratöltés után a {q:-1} visszaléptet) */
+    function onHide() {
+      if (!leaving()) return;
+      var m = me(); if (!m || !Array.isArray(m.answers) || m.answers.length > 50) return;
+      var body = m.answers.slice();
+      unsentList().forEach(function (a) { body.push({ q: a.q, k: a.k }); });
+      body.push({ q: -2, k: 0 });
+      try {
+        var ss = JSON.parse(localStorage.getItem('mitudi-szoba-auth') || 'null'), tok = ss && (ss.access_token || (ss.currentSession && ss.currentSession.access_token));
+        if (!tok || !window.fetch) return;
+        window.fetch(SB_URL + '/rest/v1/players?id=eq.' + encodeURIComponent(m.id), { method: 'PATCH', keepalive: true,
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ answers: body }) }).catch(function () {});
+      } catch (e) { /* nem baj: a 2 kihagyott kérdés után amúgy sem várnak rá */ }
+    }
     /* háttérbe tett telefonon az időzítő lelassulhat / megállhat: a kész kijelölés azonnal elmegy */
     function onVis() {
       if (document.hidden) { if (sel != null && TL && TL.ph === 'q' && me()) submit(true); return; }
       if (room) poll();
     }
-    window.addEventListener('hashchange', onHash); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
+    window.addEventListener('hashchange', onHash); window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
     cleanup = destroy;
     /* ✕ Szoba elhagyása (minden nézetben a fejlécben): időzítő, Realtime-csatorna, figyelők le, vissza a szobák listájához.
      * A játékos sora a szobában marad (a ranglistán látszik); a meghívó linkkel később visszaléphet. */
@@ -53532,7 +53555,30 @@ STUDIE.addStubs({
     });
 
     /* --- állapot --- */
-    function qs() { return Array.isArray(room.questions) ? room.questions : []; }
+    function qs() {
+      var Q = Array.isArray(room.questions) ? room.questions : [];
+      if (keysG !== gm()) { KEYS = {}; keysG = gm(); keysVer++; }
+      if (Q === qsRef && qsVer === keysVer) return qsMemo;
+      qsRef = Q; qsVer = keysVer;
+      qsMemo = Q.map(function (x, i) { return KEYS[i] && x && typeof x === 'object' ? Object.assign({}, x, KEYS[i]) : x; });
+      return qsMemo;
+    }
+    /* megvan-e a kérdés megoldása (régi szobában a kérdésben van; újban a mitudi_room_keys adja a kör végén) */
+    function hasKey(x) { return !x || typeof x !== 'object' || (qy(x) === 'map' ? x.p != null : x.a != null); }
+    function needKeys() {
+      if (keysOff || keysBusy || !sb || Date.now() - keysAt < 700) return;
+      keysBusy = true; keysAt = Date.now();
+      var g0 = gm();
+      sb.rpc('mitudi_room_keys', { p_code: code }).then(function (r) {
+        keysBusy = false; if (dead) return;
+        if (r.error) { if (r.error.code === 'PGRST202' || r.error.code === '42883') keysOff = true; return; }
+        if (gm() !== g0) return;
+        if (keysG !== g0) { KEYS = {}; keysG = g0; }
+        var k = r.data && Array.isArray(r.data.k) ? r.data.k : [], ch = false;
+        k.forEach(function (o, i) { if (o && typeof o === 'object' && !KEYS[i]) { KEYS[i] = o; ch = true; } });
+        if (ch) { keysVer++; lastKey = ''; tick(); }
+      }, function () { keysBusy = false; });
+    }
     function t0() { return room.started_at ? Date.parse(room.started_at) : 0; }
     function isHost() { return !!uid && room.host_id === uid; }
     /* a szobak-2.sql előtti szoba: nincs after_first, vagy lezárult úgy, hogy a pontok még nem a beküldésekből jöttek.
@@ -53560,7 +53606,7 @@ STUDIE.addStubs({
     var SKEW_TOL = 1000; /* ennyivel a kérdés kezdete előtti beküldést még elfogadunk (órakülönbség) */
     function timeline() {
       var Q = qs(), n = Q.length, s = t0(), T, X = (room.after_first || 0) * 1000, tn = now();
-      var AP = act(), tot = {}, miss = {};
+      var AP = act(), tot = {}, miss = {}, nk = false;
       AP.forEach(function (p) { tot[p.id] = { score: 0, correct: 0, answered: 0 }; miss[p.id] = 0; });
       for (var q = 0; q < n; q++) {
         T = ((Q[q] && Q[q].sec) || room.seconds) * 1000;
@@ -53575,10 +53621,11 @@ STUDIE.addStubs({
         Object.keys(cand).forEach(function (id) { if (+cand[id].t <= lim) { valid[id] = cand[id]; last = Math.max(last, +cand[id].t); } });
         var elig = AP.filter(function (p) { return here.indexOf(p) >= 0 || valid[p.id]; });
         var end = all ? last : tn >= dl + GRACE ? dl + GRACE : null;
-        var info = { q: q, s: s, dl: dl, T: T, valid: valid, elig: elig, end: end, tot: tot, n: n, sc: null, miss: miss };
+        var info = { q: q, s: s, dl: dl, T: T, valid: valid, elig: elig, end: end, tot: tot, n: n, sc: null, miss: miss, nk: nk };
         if (end == null) { info.ph = 'q'; return info; }
         AP.forEach(function (p) { if (valid[p.id]) miss[p.id] = 0; else if (present(p, s)) miss[p.id]++; });
-        var sc = info.sc = roundScores(Q[q], valid, s, T);
+        if (!hasKey(Q[q])) nk = info.nk = true; /* a megoldás még nem jött meg a szervertől: a kör pontjai később számolódnak */
+        var sc = info.sc = hasKey(Q[q]) ? roundScores(Q[q], valid, s, T) : {};
         Object.keys(sc).forEach(function (id) {
           if (!tot[id]) return;
           tot[id].answered++; if (sc[id].g.ok) tot[id].correct++; tot[id].score += sc[id].p;
@@ -53586,7 +53633,7 @@ STUDIE.addStubs({
         if (tn < end + REVEAL) { info.ph = 'r'; return info; }
         s = end + REVEAL;
       }
-      return { ph: 'done', tot: tot, n: n, endAt: s, miss: miss };
+      return { ph: 'done', tot: tot, n: n, endAt: s, miss: miss, nk: nk };
     }
     function scoreOf(p) { var t = TL && TL.tot && TL.tot[p.id]; return legacy() || !t ? { score: +p.score || 0, correct: +p.correct || 0 } : t; }
     /* helyezés holtversennyel: 1 + a több pontot szerzők száma */
@@ -53597,7 +53644,7 @@ STUDIE.addStubs({
       if (room._peek && mine) return { v: 'load' }; /* épp beléptünk: a teljes szoba betöltése folyik */
       /* nem tagként (kukucskáló) a futó szoba kérdéssorát nem látjuk – csak a belépő nézet */
       TL = room.status === 'lobby' || (room._peek && room.status === 'running') ? null : timeline();
-      if (room.status === 'finished' || (TL && TL.ph === 'done')) { if (!TL) TL = timeline(); return { v: 'results' }; }
+      if (room.status === 'finished' || (TL && TL.ph === 'done')) { if (!TL) TL = timeline(); if (TL.nk && !keysOff) return { v: 'load' }; return { v: 'results' }; }
       if (!mine) {
         if (count() >= MAXP) return { v: 'full' };
         if (room.status === 'lobby' && !gm() && now() - Date.parse(room.created_at) > EXPIRE) return { v: 'expired' };
@@ -53662,6 +53709,7 @@ STUDIE.addStubs({
       if (v3() && mine && !peek && pgm(mine) < gm() && room.status !== 'finished' && !resetting) resetMine();
       if (room.next_code && room.next_code !== nextSeen && !followed && (mine || isHost())) { follow(); return; }
       var v = view();
+      if (TL && TL.nk) needKeys();
       /* félrekattintás-védelem: a kijelölés 2 mp után magától beküldődik; ha a határidő közeleg, minden kész kijelölés beküldődik */
       if (v.v === 'play' && TL && TL.ph === 'q' && sel != null && selQ === TL.q && mine && !subOf(mine, TL.q)) {
         var xq = qs()[TL.q];
@@ -53696,7 +53744,7 @@ STUDIE.addStubs({
           });
         }).catch(retry);
       }
-      var key = v.v + ':' + (v.qi == null ? '' : v.qi) + ':' + (v.ph || '') + ':' + sendSt(v.qi) + ':' + room.status + ':' + (room.next_code || '') + ':' + gm() + ':' + cupKey() + ':' + (hostAway() ? 'h' : '') + (cupFail ? 'x' : '');
+      var key = v.v + ':' + (v.qi == null ? '' : v.qi) + ':' + (v.ph || '') + ':' + sendSt(v.qi) + ':' + room.status + ':' + (room.next_code || '') + ':' + gm() + ':' + cupKey() + ':' + (hostAway() ? 'h' : '') + (cupFail ? 'x' : '') + ':' + keysVer;
       if (key !== lastKey) { lastKey = key; lastBoard = ''; paint(v); }
       paintBoard(v); paintTimer(v);
       if (v.v === 'lobby') paintSet();
@@ -54217,7 +54265,7 @@ STUDIE.addStubs({
       part: S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.')
     };
     function paintPlay(v) {
-      var Q = qs(), x = Q[v.qi], n = Q.length, mySub = subOf(mine, v.qi), rev = v.ph === 'r', y = qy(x), D = S.duhongo;
+      var Q = qs(), x = Q[v.qi], n = Q.length, mySub = subOf(mine, v.qi), nokey = v.ph === 'r' && !hasKey(x), rev = v.ph === 'r' && !nokey, y = qy(x), D = S.duhongo;
       if (selQ !== v.qi) { sel = null; selQ = v.qi; pairAct = 0; selAt = 0; selLock = false; shownAt = Date.now(); }
       if (mapCtl) { try { mapCtl.destroy(); } catch (e) { /* már nincs */ } mapCtl = null; }
       if (y !== 'mc' && !D) { box.innerHTML = head('') + '<div class="card pad szb-warn"><p><b>' + S.t('Ehhez a körhöz frissítsd az oldalt.') + '</b></p></div>'; return paintLive(); }
@@ -54226,9 +54274,9 @@ STUDIE.addStubs({
         S.need(function () { if (!dead) { lastKey = ''; tick(); } });
         return paintLive();
       }
-      var chosen = mySub ? (D && y !== 'mc' && y !== 'tf' ? D.decode(x, mySub.k) : +mySub.k) : sel, locked = rev || !!mySub || (selLock && sel != null);
+      var chosen = mySub ? (D && y !== 'mc' && y !== 'tf' ? D.decode(x, mySub.k) : +mySub.k) : sel, locked = rev || nokey || !!mySub || (selLock && sel != null);
       var what = mySub && (y === 'mc' || y === 'tf') ? ': <b>' + (y === 'tf' ? (+mySub.k ? S.t('Hamis') : S.t('Igaz')) : L(x, +mySub.k)) + '</b>' : mySub && y === 'num' ? ': <b>' + esc(numTxt(x, chosen)) + '</b>' : '';
-      var st = sendSt(v.qi), fb = rev ? revealHtml(x, v, mySub)
+      var st = sendSt(v.qi), fb = nokey ? '<p class="szb-fb wait">' + S.t('⏳ Az eredmény betöltése…') + '</p>' : rev ? revealHtml(x, v, mySub)
         : st === 's' ? '<p class="szb-fb wait">' + S.t('📨 Véglegesítve') + what + '. ' + S.t('Várjuk a többieket…') + '</p>'
         : st === 'f' ? '<p class="szb-fb bad">' + S.t('⚠️ Nem sikerült elküldeni – újrapróbálom…') + '</p>'
         : st === 'p' ? '<p class="szb-fb wait">' + S.t('📤 Küldés…') + '</p>'
@@ -146793,6 +146841,15 @@ STUDIE.addLangCourse({
  * STUDIE.addNews({ id, date: 'ÉÉÉÉ-HH-NN', title, plus: [['+840', 'tesztkérdés'], …], items: [['szöveg', '#/link'], …] }) */
 (function () {
   var N = STUDIE.addNews;
+
+  N({ id: '2026-12-20-szoba-valaszvedelem', date: '2026-12-20', title: '🔒 Párbajszoba: a helyes válasz nem lesheti ki senki előre',
+    plus: [['+1', 'szerveroldali válaszvédelem: a megoldás csak a kör végén érkezik'], ['3', 'módon jelzi a kilépést: ✕ gomb, továbblépés, lap bezárása']],
+    items: [
+      ['🔒 A lobbiban és játék közben a böngészőben nincs ott a helyes válasz – a szerver kérdésenként, a kör lezárása után adja ki', '#/szoba'],
+      ['🚪 Ha valaki meccs közben elhagyja a szobát (máshova lép vagy bezárja a lapot), a többieknek nem kell rá várniuk', '#/szoba'],
+      ['🏆 A pontozás változatlan: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz', '#/szoba']
+    ]
+  });
 
   N({ id: '2026-12-20-modellek-fuzetek-2', date: '2026-12-20', title: '🚁 Újabb 6 szétszedhető modell és 4 képes füzet',
     plus: [['+6', 'szétszedhető modell (51 → 57)'], ['+83', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (24 → 28)'], ['+72', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
