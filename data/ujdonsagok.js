@@ -3,6 +3,22 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-modellek-fuzetek-4', date: '2026-12-20', title: '🐝 Újabb 6 szétszedhető modell és 4 képes füzet',
+    plus: [['+6', 'szétszedhető modell (63 → 69)'], ['+67', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (32 → 36)'], ['+56', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
+    items: [
+      ['🫃 Az emésztőrendszer – gyomor, máj, bélbolyhok', '#/felfedezo/emesztorendszer'],
+      ['🚜 Traktor – dízelmotor, hidraulika, hárompont-függesztés', '#/felfedezo/traktor'],
+      ['⚙️ Vízimalom – vízkerék, áttétel, malomkő', '#/felfedezo/vizimalom'],
+      ['🎈 Hőlégballon – miért emelkedik a meleg levegő?', '#/felfedezo/holegballon'],
+      ['🐝 A háziméh és a kaptár – királynő, dolgozó, here, beporzás', '#/felfedezo/meh'],
+      ['🏙️ Felhőkarcoló – vasbeton mag, acélváz, rezgéscsillapító', '#/felfedezo/felhokarcolo'],
+      ['🏜️ Képes füzet: Sivatagok', '#/fuzetek/sivatagok'],
+      ['🎊 Képes füzet: Ünnepek és népszokások', '#/fuzetek/unnepek-hagyomanyok'],
+      ['🚦 Képes füzet: Biztonságosan az utcán', '#/fuzetek/kozlekedes-biztonsag'],
+      ['🦣 Képes füzet: Az őskor', '#/fuzetek/oskor']
+    ]
+  });
+
   N({ id: '2026-12-20-lobbimester', date: '2026-12-20', title: '🎓 Lobbimester: kivetítős osztálykvíz, amit a tanár vezet',
     plus: [['+1', 'új szobatípus: 🎓 Lobbimester (a tanár vezet, nem játszik)'], ['100', 'diák egy szobában (eddig 50)'], ['3', 'kérdésforrás: kérdésbank, saját pakli, összeállító kosara'], ['+5', 'új beállítás: idő 5–240 mp, pont/helyes válasz, bónusz, léptetés, eredményjelzés ideje']],
     items: [
