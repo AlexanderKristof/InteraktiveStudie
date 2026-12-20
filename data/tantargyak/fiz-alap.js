@@ -82,7 +82,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'Mitől függ a nyomás, miért nő a mélységgel a víznyomás, mi a légnyomás, és miért úszik a hajó.',
       tags: ['nyomás', 'pascal', 'nyomott felület', 'hidrosztatikai nyomás', 'közlekedőedények', 'légnyomás', 'Torricelli', 'barométer', 'Arkhimédész', 'felhajtóerő', 'úszás', 'lebegés', 'elmerülés'],
-      models: ['vitorlashajo', 'tuzoltoauto'],
+      models: ['vitorlashajo', 'tuzoltoauto', 'traktor', 'holegballon'],
       sections: [
         {
           title: 'Nyomás szilárd testeknél',
@@ -116,7 +116,7 @@ STUDIE.addSubject({
       level: 2, minutes: 16,
       summary: 'Mit jelent fizikailag a munka, milyen energiafajták vannak, hogyan alakulnak egymásba, és hogyan segítenek az egyszerű gépek.',
       tags: ['munka', 'joule', 'energia', 'helyzeti energia', 'mozgási energia', 'rugalmas energia', 'belső energia', 'energiamegmaradás', 'energiaátalakulás', 'teljesítmény', 'watt', 'hatásfok', 'egyszerű gép', 'emelő', 'csiga', 'lejtő', 'forgatónyomaték'],
-      models: ['benzinmotor', 'napelempanel'],
+      models: ['benzinmotor', 'napelempanel', 'vizimalom'],
       sections: [
         {
           title: 'A munka',
@@ -149,7 +149,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'Mit mér a hőmérő, miért tágulnak a testek melegítéskor, milyen halmazállapot-változások vannak, és hogyan terjed a hő.',
       tags: ['hőmérséklet', 'Celsius', 'kelvin', 'hőmérő', 'hőtágulás', 'halmazállapot', 'olvadás', 'fagyás', 'párolgás', 'forrás', 'lecsapódás', 'szublimáció', 'hővezetés', 'hőáramlás', 'hősugárzás', 'hőszigetelés', 'fajhő'],
-      models: ['hoszivattyu', 'gozmozdony', 'klima'],
+      models: ['hoszivattyu', 'gozmozdony', 'klima', 'holegballon'],
       sections: [
         {
           title: 'Hőmérséklet és részecskék',

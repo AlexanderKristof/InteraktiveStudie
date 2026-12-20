@@ -130,6 +130,7 @@ STUDIE.addSubject({
       level: 1, minutes: 15,
       summary: 'Hűbérurak és jobbágyok, lovagok és várak, kolostorok és szerzetesek, városok és céhek: így éltek az emberek ezer éve.',
       tags: ['középkor', 'hűbériség', 'földesúr', 'jobbágy', 'lovag', 'apród', 'vár', 'felvonóhíd', 'kolostor', 'szerzetes', 'bencés', 'kódex', 'város', 'polgár', 'céh', 'mester', 'legény', 'inas', 'pestis', 'keresztes hadjárat'],
+      models: ['vizimalom'],
       sections: [
         {
           title: 'Ki kinek szolgált? A hűbériség',

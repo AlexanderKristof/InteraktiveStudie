@@ -14,6 +14,7 @@ STUDIE.addSubject({
       level: 1, minutes: 13,
       summary: 'Búza- és rozsliszt, a lisztek jelölése, a glutén (sikér) kialakulása, és a víz, só, cukor, zsiradék, tojás szerepe.',
       tags: ['liszt', 'búzaliszt', 'rozsliszt', 'BL55', 'BL80', 'BL112', 'teljes kiőrlésű', 'hamutartalom', 'glutén', 'sikér', 'gliadin', 'glutenin', 'keményítő', 'víz', 'só', 'cukor', 'zsiradék', 'tojás', 'lecitin'],
+      models: ['vizimalom'],
       sections: [
         {
           title: 'A liszt',

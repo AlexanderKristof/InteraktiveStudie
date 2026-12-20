@@ -105,6 +105,7 @@ STUDIE.addSubject({
       level: 1, minutes: 15,
       summary: 'Gerinctelenek és gerincesek: a medúzától a madarakig. Mitől lesz valami hal, kétéltű, hüllő, madár vagy emlős, és hogyan alkalmazkodnak az állatok.',
       tags: ['állatok', 'gerinctelenek', 'csalánozók', 'gyűrűsférgek', 'puhatestűek', 'ízeltlábúak', 'rovarok', 'pókok', 'rákok', 'átalakulás', 'gerincesek', 'halak', 'kétéltűek', 'hüllők', 'madarak', 'emlősök', 'testhőmérséklet', 'alkalmazkodás', 'téli álom', 'madárvonulás', 'rejtőszín'],
+      models: ['meh'],
       sections: [
         {
           title: 'A gerinctelenek: a csendes többség',
@@ -147,6 +148,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'Termelők, fogyasztók és lebontók; táplálékláncok; hazai életközösségek az erdőben, a mezőn és a vízparton; védett fajok és nemzeti parkok.',
       tags: ['ökológia', 'életközösség', 'élőhely', 'populáció', 'termelő', 'fogyasztó', 'lebontó', 'tápláléklánc', 'táplálékhálózat', 'erdő', 'tölgyes', 'mező', 'gyep', 'vízpart', 'nádas', 'védett faj', 'fokozottan védett', 'nemzeti park', 'Hortobágy', 'invazív faj'],
+      models: ['meh'],
       sections: [
         {
           title: 'Mindenki mindenkivel összefügg',
@@ -190,7 +192,7 @@ STUDIE.addSubject({
       level: 1, minutes: 16,
       summary: 'Csontok és izmok, a szív és a vérkeringés, a légzés útja, az emésztés lépései, és mit tehetsz az egészségedért.',
       tags: ['csontváz', 'csont', 'ízület', 'izom', 'gerinc', 'szív', 'vérkeringés', 'artéria', 'véna', 'hajszálér', 'vér', 'vörösvérsejt', 'fehérvérsejt', 'pulzus', 'légzés', 'tüdő', 'léghólyagocska', 'rekeszizom', 'emésztés', 'gyomor', 'vékonybél', 'máj', 'egészséges életmód', 'táplálkozás', 'alvás'],
-      models: ['sziv', 'fog'],
+      models: ['sziv', 'fog', 'emesztorendszer'],
       sections: [
         {
           title: 'A mozgás: csontok, ízületek, izmok',

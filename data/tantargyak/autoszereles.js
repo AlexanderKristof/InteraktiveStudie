@@ -108,6 +108,7 @@ STUDIE.addSubject({
       level: 2, minutes: 14,
       summary: 'Hogyan jut el a motor forgása a kerekekig, és miért kell hozzá sebességváltó.',
       tags: ['erőátvitel', 'kuplung', 'tengelykapcsoló', 'sebességváltó', 'áttétel', 'fogaskerék', 'nyomaték', 'differenciálmű', 'kettős tömegű lendkerék', 'automata váltó'],
+      models: ['traktor'],
       sections: [
         {
           title: 'Miért kell sebességváltó?',

@@ -55,6 +55,7 @@ STUDIE.addSubject({
       level: 1, minutes: 15,
       summary: 'Sávalap, lemezalap, fagyhatár; kötésrend, habarcshézag, vakolás; mérés vízmértékkel, lézerrel, zsinórral.',
       tags: ['alapozás', 'sávalap', 'lemezalap', 'pontalap', 'fagyhatár', 'falazás', 'kötésrend', 'habarcshézag', 'vakolás', 'vízmérték', 'libella', 'lézer', 'szintezés', 'zsinór', 'függőón', '3-4-5', 'derékszög'],
+      models: ['felhokarcolo'],
       sections: [
         {
           title: 'Az alap feladata',
@@ -87,6 +88,7 @@ STUDIE.addSubject({
       level: 2, minutes: 16,
       summary: 'Keverési arány, víz-cement tényező, bedolgozás, utókezelés, kizsaluzás, és az anyagszükséglet kiszámítása m³-ben.',
       tags: ['beton', 'vasbeton', 'keverési arány', 'víz-cement tényező', 'v/c', 'bedolgozás', 'tömörítés', 'vibrálás', 'utókezelés', 'zsaluzat', 'kizsaluzás', 'betonacél', 'betontakarás', 'köbméter', 'm³', 'anyagszükséglet', 'C20/25'],
+      models: ['felhokarcolo'],
       sections: [
         {
           title: 'Keverési arány és a víz-cement tényező',

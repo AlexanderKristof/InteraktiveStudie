@@ -106,6 +106,7 @@ STUDIE.addSubject({
       level: 2, minutes: 12,
       summary: 'Gerinctelenek és gerincesek: hogyan rendszerezzük az állatvilágot, és miről ismerjük fel a csoportokat.',
       tags: ['állatok', 'rendszerezés', 'gerinces', 'gerinctelen', 'hal', 'kétéltű', 'hüllő', 'madár', 'emlős', 'rovar', 'ízeltlábú', 'puhatestű', 'tápláléklánc'],
+      models: ['meh'],
       sections: [
         {
           title: 'Miért rendszerezünk?',
@@ -138,7 +139,7 @@ STUDIE.addSubject({
       level: 2, minutes: 14,
       summary: 'Szervrendszereink működése dióhéjban: mozgás, keringés, légzés, emésztés, és mit tehetsz az egészségedért.',
       tags: ['emberi test', 'szervrendszer', 'csontváz', 'izom', 'szív', 'vérkeringés', 'pulzus', 'tüdő', 'légzés', 'emésztés', 'egészség', 'táplálkozás', 'alvás'],
-      models: ['sziv', 'vese', 'fog'],
+      models: ['sziv', 'vese', 'fog', 'emesztorendszer'],
       sections: [
         {
           title: 'Sejttől a szervezetig',
