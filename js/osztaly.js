@@ -18,8 +18,9 @@
  * Offline: az események az S.store 'osztaly.sor' sorában várnak, és internetkapcsolatkor feltöltődnek
  * (kliensazonosítóval – duplikáció nélkül).
  *
- * Ismert korlát: a pontokat és eredményeket a kliens küldi, ezért ügyes felhasználó meghamisíthatja (baráti / tanórai
- * motivációhoz elég, hivatalos értékeléshez nem). */
+ * Pontok: a kliens javasolt pontot küld, de a szerver (supabase/osztaly-3.sql) számolja újra / korlátozza fajtánként,
+ * szűri az ismétlést, és tagonként óránként 30 000, naponta 100 000 pont a keret. Az eredményt (helyes / összes)
+ * továbbra is a kliens jelenti, ezért hivatalos értékeléshez nem, tanórai motivációhoz igen. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
