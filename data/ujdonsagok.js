@@ -3,6 +3,16 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-osztaly-biztonsag', date: '2026-12-20', title: '🏫 Osztályterem: tanári és baráti csoport, szerveren számolt pontok',
+    plus: [['+2', 'csoporttípus: 👥 Baráti csoport és 🏫 Tanári osztályterem'], ['+1', 'szerveroldali pontszámítás az osztálytermi eredményekhez'], ['30', 'nap után magától törlődik a párbajszoba'], ['+2', 'biztonsági szabály a böngészőnek (CSP, referrer)']],
+    items: [
+      ['👥 Minden új csoport Baráti csoportként indul; 🏫 Tanári osztályteremmé csak igazolt Tanári naplós tanári fiókkal lehet tenni – a diákok a belépéskor látják, melyik', '#/osztaly'],
+      ['🧮 Az osztályterem pontjait a szerver számolja és korlátozza, így kézzel küldött, felfújt pontszám nem kerül a ranglistára', '#/osztaly'],
+      ['🗑 A párbajszobák a becenevekkel és pontokkal együtt 30 nap után automatikusan törlődnek', '#/adatvedelem'],
+      ['🔒 Szigorúbb biztonsági szabályok: az oldal csak a saját és a szükséges szolgáltatások (Supabase, GoatCounter) szkriptjeit és kapcsolatait engedi', '#/adatvedelem']
+    ]
+  });
+
   N({ id: '2026-12-20-szoba-valaszvedelem', date: '2026-12-20', title: '🔒 Párbajszoba: a helyes válasz nem lesheti ki senki előre',
     plus: [['+1', 'szerveroldali válaszvédelem: a megoldás csak a kör végén érkezik'], ['3', 'módon jelzi a kilépést: ✕ gomb, továbblépés, lap bezárása']],
     items: [
