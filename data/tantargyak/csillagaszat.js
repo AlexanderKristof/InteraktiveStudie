@@ -183,6 +183,7 @@ STUDIE.addSubject({
     },
     {
       id: 'gravitacio-palyak',
+      models: ['muhold'],
       title: 'Gravitáció és pályák',
       level: 2, minutes: 16,
       summary: 'Newton ágyúgolyója, körpálya és ellipszis, Kepler három törvénye, első és második kozmikus sebesség – és miért lebegnek az űrhajósok.',
@@ -250,6 +251,7 @@ STUDIE.addSubject({
     },
     {
       id: 'szondak-tavcsovek',
+      models: ['muhold'],
       title: 'Űrszondák és űrtávcsövek',
       level: 2, minutes: 14,
       summary: 'Voyager, New Horizons, marsjárók, Hubble és James Webb: hogyan jutnak el a szondák a bolygókhoz, és miért visszük a távcsöveket a világűrbe.',

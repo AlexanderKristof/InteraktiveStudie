@@ -206,6 +206,7 @@ STUDIE.addSubject({
     /* ---------------------------------------------------------------- */
     {
       id: 'energiatakarekossag',
+      models: ['klima'],
       title: 'Energia- és víztakarékosság',
       level: 2, minutes: 13,
       summary: 'Hogyan olvasd a villanyszámlát, hogyan számolj kWh-t (`P · t`), mennyit fogyaszt a készenlét, miért ér sokat egy fokkal kevesebb fűtés, és hogyan spórolj vízzel.',

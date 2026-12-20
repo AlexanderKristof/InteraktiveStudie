@@ -148,7 +148,7 @@ STUDIE.addSubject({
       level: 2, minutes: 15,
       summary: 'Mit mér a hőmérő, miért tágulnak a testek melegítéskor, milyen halmazállapot-változások vannak, és hogyan terjed a hő.',
       tags: ['hőmérséklet', 'Celsius', 'kelvin', 'hőmérő', 'hőtágulás', 'halmazállapot', 'olvadás', 'fagyás', 'párolgás', 'forrás', 'lecsapódás', 'szublimáció', 'hővezetés', 'hőáramlás', 'hősugárzás', 'hőszigetelés', 'fajhő'],
-      models: ['hoszivattyu'],
+      models: ['hoszivattyu', 'gozmozdony', 'klima'],
       sections: [
         {
           title: 'Hőmérséklet és részecskék',

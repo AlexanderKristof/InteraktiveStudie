@@ -43,6 +43,7 @@ STUDIE.addSubject({
     },
     {
       id: 'newton',
+      models: ['helikopter'],
       title: 'Erő és Newton törvényei',
       level: 1, minutes: 14,
       summary: 'Mi az erő, mi a különbség tömeg és súly között, és mi a három Newton-törvény.',
@@ -72,6 +73,7 @@ STUDIE.addSubject({
     },
     {
       id: 'energia-munka',
+      models: ['gozmozdony'],
       title: 'Energia, munka, teljesítmény',
       level: 2, minutes: 13,
       summary: 'A mozgási és helyzeti energia, az energiamegmaradás, a teljesítmény és a hatásfok.',
@@ -171,6 +173,7 @@ STUDIE.addSubject({
     },
     {
       id: 'hullamok-feny',
+      models: ['zongora'],
       title: 'Hullámok, hang és fény',
       level: 3, minutes: 14,
       summary: 'Hullámhossz, frekvencia és terjedési sebesség, a hang és az elektromágneses spektrum.',

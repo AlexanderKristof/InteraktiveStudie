@@ -297,7 +297,6 @@ STUDIE.addLang('en', {
 "mm": "mm",
 "semleges": "neutral",
 "Kész!": "Done!",
-"Zongora": "Piano",
 "kis szekund": "minor second",
 "nagy szekund": "major second",
 "kis terc": "minor third",

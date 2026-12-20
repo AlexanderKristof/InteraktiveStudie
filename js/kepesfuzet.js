@@ -220,7 +220,7 @@
     for (var i = 0; i < 24; i++) { var a = i * Math.PI / 12; teeth += '<circle cx="' + (50 + 46 * Math.cos(a)).toFixed(1) + '" cy="' + (50 + 46 * Math.sin(a)).toFixed(1) + '" r="5" fill="#fff" stroke="' + col + '" stroke-width="1.5"/>'; }
     return '<span class="kf-stk' + (earned ? ' on' : '') + (big ? ' big' : '') + '"><svg viewBox="0 0 100 100" role="img" aria-label="' + xesc(s.name) + '">' + teeth +
       '<circle cx="50" cy="50" r="45" fill="#fff" stroke="' + col + '" stroke-width="3"/><g transform="translate(50 50) scale(.78) translate(-50 -50)">' + s.svg + '</g></svg>' +
-      '<b>' + esc(s.name) + '</b><small>' + (kind === 'read' ? '📖 végigolvasva' : '🧠 kvíz ≥ 4/5') + '</small></span>';
+      '<b>' + esc(s.name) + '</b><small>' + (kind === 'read' ? '📖 végigolvasva' : '🧠 kvízben ≥ 4 jó válasz') + '</small></span>';
   }
 
   function pageHtml(f, pages, i, ctx) {

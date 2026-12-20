@@ -3,6 +3,22 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-modellek-fuzetek-2', date: '2026-12-20', title: '🚁 Újabb 6 szétszedhető modell és 4 képes füzet',
+    plus: [['+6', 'szétszedhető modell (51 → 57)'], ['+83', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (24 → 28)'], ['+72', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
+    items: [
+      ['🫘 Az emberi vese és a kiválasztás – nefron, Henle-kacs', '#/felfedezo/vese'],
+      ['🚁 Helikopter – főrotor, farokrotor, billenőtárcsa', '#/felfedezo/helikopter'],
+      ['🚂 Gőzmozdony – kazán, henger, hajtórúd', '#/felfedezo/gozmozdony'],
+      ['🎹 Zongora – kalapácsmechanika, húrok', '#/felfedezo/zongora'],
+      ['🛰️ Műhold – napelemszárny, antenna, pályák', '#/felfedezo/muhold'],
+      ['❄️ Klímaberendezés – kompresszor, hűtőkör, inverter', '#/felfedezo/klima'],
+      ['🚒 Képes füzet: Tűzoltók, mentők és rendőrök', '#/fuzetek/tuzoltok-mentok'],
+      ['🍲 Képes füzet: Mit eszünk? Ételek és főzés', '#/fuzetek/etelek-fozes'],
+      ['🏛️ Képes füzet: Ókori görögök és rómaiak', '#/fuzetek/okori-gorogok-romaiak'],
+      ['🌈 Képes füzet: Színek és a fény', '#/fuzetek/szinek-feny']
+    ]
+  });
+
   N({ id: '2026-12-20-modellek-fuzetek', date: '2026-12-20', title: '🫁 6 új szétszedhető modell, 4 új képes füzet és csiszolt Tanári napló',
     plus: [['+6', 'szétszedhető modell (45 → 51)'], ['+77', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (20 → 24)'], ['+72', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica'], ['+10', 'javítás a naplóban']],
     items: [

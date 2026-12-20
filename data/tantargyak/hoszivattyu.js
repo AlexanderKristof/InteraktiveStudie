@@ -14,7 +14,7 @@ STUDIE.addSubject({
       level: 1, minutes: 12,
       summary: 'Kompresszor, kondenzátor, expanziós szelep, elpárologtató: a halmazállapot-változás, ami hőt visz.',
       tags: ['hűtőkör', 'kompresszor', 'kondenzátor', 'expanziós szelep', 'elpárologtató', 'párolgás', 'lecsapódás', 'négyutú szelep', 'túlhevítés', 'utóhűtés'],
-      models: ['hoszivattyu'],
+      models: ['hoszivattyu', 'klima'],
       sections: [
         {
           title: 'Hőt szivattyúzni? Hogyan?',

@@ -10,6 +10,7 @@ STUDIE.addSubject({
   lessons: [
     {
       id: 'hang-alapjai',
+      models: ['zongora'],
       title: 'A hang és a zene alapjai',
       level: 1, minutes: 12,
       summary: 'Mi a hang fizikailag? Hangmagasság, hangerő, hangszín, ritmus és tempó, valamint a 440 Hz-es zenei a¹.',
@@ -199,6 +200,7 @@ STUDIE.addSubject({
     },
     {
       id: 'hangszerek',
+      models: ['zongora'],
       title: 'Hangszerek és együttesek',
       level: 1, minutes: 12,
       summary: 'Hogyan szól a húr, a légoszlop és a dobbőr? Hangszercsoportok, a szimfonikus zenekar, a kórus szólamai és a magyar népi hangszerek.',

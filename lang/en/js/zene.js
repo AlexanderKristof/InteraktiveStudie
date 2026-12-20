@@ -217,7 +217,6 @@ STUDIE.addLang('en', {
 "🎨 Rajz műhely": "🎨 Art workshop",
 "📚 Kapcsolódó leckék": "📚 Related lessons",
 "Legjobb:": "Best:",
-"Zongora": "Piano",
 "🎹 Zongora": "🎹 Piano",
 "🪈 Fuvola": "🪈 Flute",
 "Nem ez volt": "That wasn’t it",
