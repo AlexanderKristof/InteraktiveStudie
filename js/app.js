@@ -1149,8 +1149,23 @@
     window.addEventListener('load', function () {
       var had = !!navigator.serviceWorker.controller, reloaded = false;
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () {});
-      /* ha új változat érkezett és átvette az irányítást, egyszer újratöltjük, hogy az új fájlok látszódjanak */
-      navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !reloaded) { reloaded = true; location.reload(); } });
+      /* ha új változat érkezett és átvette az irányítást: amíg a látogató még nem kezdett bele semmibe, egyszer
+       * újratöltjük; ha már kattintott / gépelt (pl. épp teszttémákat válogat vagy játszik), nem töltjük újra a feje
+       * fölött – egy sáv jelenik meg, és ő dönti el, mikor frissít */
+      var acted = false;
+      ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { acted = true; }, true); });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!had || reloaded) return;
+        if (!acted) { reloaded = true; location.reload(); return; }
+        if (document.getElementById('upd-bar')) return;
+        var bar = document.createElement('div');
+        bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
+        bar.style.cssText = 'position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
+        bar.innerHTML = '<span>' + T('🔄 Elérhető a MiTudi új változata.') + '</span><button type="button" class="btn sm primary" id="upd-go">' + T('Frissítés') + '</button><button type="button" class="btn sm" id="upd-x" aria-label="' + S.esc(T('Később')) + '">' + T('Később') + '</button>';
+        document.body.appendChild(bar);
+        bar.querySelector('#upd-go').addEventListener('click', function () { reloaded = true; location.reload(); });
+        bar.querySelector('#upd-x').addEventListener('click', function () { bar.remove(); });
+      });
     });
   }
 

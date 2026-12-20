@@ -214,7 +214,8 @@
       });
       (function () {
         var fi = main.querySelector('#ts-find'), cnt = main.querySelector('#ts-find-n'), qa = main.querySelector('#ts-find-q');
-        if (!fi) return;
+        if (!fi || fi.dataset.bound) return; /* a figyelő egyszer kerül fel (a paint() minden változáskor lefut) */
+        fi.dataset.bound = '1';
         function ws(x) { return ' ' + x.replace(/[^a-z0-9]+/g, ' ') + ' '; }
         function hit(x, w) { return x.indexOf(' ' + w) >= 0; }
         var qText = {};
@@ -255,6 +256,8 @@
       var avail = selected().length, n = count ? Math.min(count, avail) : avail;
       main.querySelector('#ts-sum').innerHTML = avail ? S.t(mode === 'vizsga' ? S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, vizsga módban.') : S.t('<b>{n}</b> kérdés a kiválasztott <b>{a}</b> közül, azonnali visszajelzéssel.'), { n: n, a: avail }) : S.t('Jelölj ki legalább egy témát!');
       main.querySelector('#ts-start').disabled = !avail;
+      /* a kijelölés minden változáskor mentődik (nem csak indításkor): így egy újratöltés / visszalépés sem hozza vissza a régit */
+      S.store.set('teszt.setup', { mode: mode, count: count, sel: Object.keys(sel) });
     }
     main.querySelectorAll('label.ts-all').forEach(function (l) { l.addEventListener('click', function (e) { e.stopPropagation(); }); }); /* a „mind” ne nyissa / zárja a lenyílót */
     main.querySelectorAll('[data-key]').forEach(function (i) { i.addEventListener('change', function () { if (i.checked) sel[i.dataset.key] = 1; else delete sel[i.dataset.key]; paint(); }); });
