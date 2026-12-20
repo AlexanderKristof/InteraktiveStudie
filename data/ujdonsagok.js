@@ -3,6 +3,15 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-szoba-valaszvedelem', date: '2026-12-20', title: '🔒 Párbajszoba: a helyes válasz nem lesheti ki senki előre',
+    plus: [['+1', 'szerveroldali válaszvédelem: a megoldás csak a kör végén érkezik'], ['3', 'módon jelzi a kilépést: ✕ gomb, továbblépés, lap bezárása']],
+    items: [
+      ['🔒 A lobbiban és játék közben a böngészőben nincs ott a helyes válasz – a szerver kérdésenként, a kör lezárása után adja ki', '#/szoba'],
+      ['🚪 Ha valaki meccs közben elhagyja a szobát (máshova lép vagy bezárja a lapot), a többieknek nem kell rá várniuk', '#/szoba'],
+      ['🏆 A pontozás változatlan: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-modellek-fuzetek-2', date: '2026-12-20', title: '🚁 Újabb 6 szétszedhető modell és 4 képes füzet',
     plus: [['+6', 'szétszedhető modell (51 → 57)'], ['+83', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (24 → 28)'], ['+72', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
     items: [
