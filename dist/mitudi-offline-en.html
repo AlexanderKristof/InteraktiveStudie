@@ -6245,7 +6245,7 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v73</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok">Újdonságok</a>
@@ -155737,6 +155737,14 @@ STUDIE.addLangCourse({
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-verzio-frissites', date: '2026-12-20', title: '🔖 Verziószám a logó mellett, nincs dupla betöltés',
+    plus: [['v73', 'a mostani változat – a bal felső sarokban, a MiTudi logó mellett mindig látszik'], ['0', 'automatikus újratöltés frissítéskor']],
+    items: [
+      ['🔖 A logó mellett látszik, melyik változatot használod (pl. v73) – így látod, hogy már a legfrissebb van-e előtted', '#/ujdonsagok'],
+      ['🔄 Új változat érkezésekor az oldal nem töltődik újra magától (eddig ilyenkor a tananyag kétszer töltődött be): alul egy „Frissítés” sáv jelenik meg, te döntöd el, mikor', '#/']
+    ]
+  });
+
   N({ id: '2026-12-20-modellek-fuzetek-4', date: '2026-12-20', title: '🐝 Újabb 6 szétszedhető modell és 4 képes füzet',
     plus: [['+6', 'szétszedhető modell (63 → 69)'], ['+67', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (32 → 36)'], ['+56', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
     items: [
@@ -184982,14 +184990,11 @@ STUDIE.addQTr('en', "apolas", { title: "Nursing and healthcare basics", topics: 
     window.addEventListener('load', function () {
       var had = !!navigator.serviceWorker.controller, reloaded = false;
       navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () {});
-      /* ha új változat érkezett és átvette az irányítást: amíg a látogató még nem kezdett bele semmibe, egyszer
-       * újratöltjük; ha már kattintott / gépelt (pl. épp teszttémákat válogat vagy játszik), nem töltjük újra a feje
-       * fölött – egy sáv jelenik meg, és ő dönti el, mikor frissít */
-      var acted = false;
-      ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { acted = true; }, true); });
+      /* új változat érkezett és átvette az irányítást: egy sáv jelenik meg, a látogató dönti el, mikor frissít
+       * (a verziószám a logó mellett látszik: index.html .brand-ver = sw.js CACHE) */
       navigator.serviceWorker.addEventListener('controllerchange', function () {
+        /* soha nem töltjük újra magától (az újratöltés a tananyagot is újra betöltené): csak egy „Frissítés” sáv jelenik meg */
         if (!had || reloaded) return;
-        if (!acted) { reloaded = true; location.reload(); return; }
         if (document.getElementById('upd-bar')) return;
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
