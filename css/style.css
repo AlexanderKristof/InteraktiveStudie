@@ -5557,6 +5557,7 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 .nl-cls { text-decoration: none; color: var(--fg); padding: 4px 0; }
 .nl-cls:hover b { color: var(--accent); }
 .nl-inline { display: flex; gap: 8px; flex-wrap: wrap; } .nl-inline input { flex: 1 1 180px; }
+.nl-inline { align-items: flex-end; } .nl-inline .nl-f input { flex: none; } /* címkés mező a sorban (pl. igazolási keret): ne nyúljon meg függőlegesen */
 .nl-codein, .nl-code, .nl-mono { font-family: var(--mono); letter-spacing: .06em; }
 .nl-code { font-size: 1.6rem; font-weight: 700; margin: 4px 0; color: var(--accent); overflow-wrap: anywhere; }
 .nl-invite { margin: 10px 0 0; padding: 12px; border: 2px dashed var(--accent); border-radius: 12px; background: var(--accent-soft); }
@@ -5565,6 +5566,12 @@ input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="
 .nl-tabs { display: flex; gap: 6px; margin: 12px 0 14px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
 .nl-tabs .chip { white-space: nowrap; flex: none; }
 .nl-tabs .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+/* görgethető fülsor: halványodó szél jelzi, hogy van még fül (js: tabsFix) */
+.nl-tabs.nl-tr { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+.nl-tabs.nl-tl { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }
+.nl-tabs.nl-tl.nl-tr { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+/* asztalon minden fül látszik (több sorban), nem kell vízszintesen görgetni */
+@media (min-width: 900px) { .nl-tabs { flex-wrap: wrap; overflow-x: visible; } .nl-tabs.nl-tl, .nl-tabs.nl-tr { -webkit-mask-image: none; mask-image: none; } }
 .nl-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin: 0 0 14px; }
 .nl-bar > p { margin: 0; flex: 1 1 100%; }
 .nl-lessons, .nl-slist, .nl-tline, .nl-audit, .nl-rows { list-style: none; margin: 0; padding: 0; }
@@ -5740,7 +5747,7 @@ a.nl-colk:hover { border-color: var(--accent); }
 .nl-atbl tfoot th, .nl-atbl tfoot td { border-top: 2px solid var(--line); }
 .nl-atbl thead a { color: inherit; }
 .nl-legend { font-size: .85rem; margin-top: 8px; }
-.nl-vsw { margin-top: 4px; }
+.nl-vsw { margin-top: 10px; }
 .nl-gsubs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
 .nl-gsub { display: grid; gap: 8px; min-width: 0; }
 .nl-gsh { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
@@ -5817,6 +5824,7 @@ a.nl-unb:hover { filter: brightness(1.1); }
 .nl-edta, .nl-compose textarea, .nl-lform textarea, .nl-exc textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; resize: vertical; }
 .nl-compose { margin: 0 0 12px; }
 .nl-cbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: -4px 0 8px; font-size: .82rem; }
+@media (hover: none) and (pointer: coarse) { .nl-kbh { display: none; } } /* érintőképernyőn nincs Ctrl+Enter */
 .nl-cc.nl-near { color: var(--warn); font-weight: 700; }
 .nl-cbar2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .nl-cbar2 .nl-msg { flex: 1 1 200px; margin: 0; }
@@ -5894,8 +5902,12 @@ a.nl-unb:hover { filter: brightness(1.1); }
   .nl-msgi { max-width: 100%; }
   .nl-who, .nl-reasons { grid-template-columns: 1fr; }
   .nl-reasons { grid-template-columns: 1fr 1fr; }
+  .nl-wot { overflow-wrap: break-word; }
   .nl-exb .btn { flex: 1 1 100%; }
   .nl-thr { gap: 8px; padding: 10px; }
+}
+@media (max-width: 420px) {
+  .nl-reasons { grid-template-columns: 1fr; } /* „Betegség”, „Orvosi vizsgálat”: két oszlopban betűnként tört */
 }
 
 /* tanári napló – 5. kör: naptár (nl-cal*, nl-ev*) és kimutatások (nl-st*, nl-cch*) */
@@ -5912,7 +5924,7 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
 .nl-calbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 0 0 10px; }
 .nl-calnav { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
 .nl-calnav .btn { min-width: 44px; justify-content: center; text-align: center; }
-.nl-calt { margin: 0 0 0 6px; font-size: 1.25rem; text-transform: capitalize; }
+.nl-calt { margin: 0 0 0 6px; font-size: 1.25rem; }
 .nl-vsw2 { margin: 0; }
 .nl-calopts { align-items: center; }
 .nl-calopts .nl-chk { margin: 0; font-weight: 600; font-size: .92rem; }

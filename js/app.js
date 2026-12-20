@@ -1054,13 +1054,13 @@
     }).join('') + '<button type="button" class="fk-role' + (szulo ? ' on' : '') + '" data-fk="szulo" aria-pressed="' + szulo + '">👪 ' + esc(T('Szülő vagyok')) + '</button>';
     var acc = u
       ? '<p class="fk-who">✅ ' + esc(T('Bejelentkezve:')) + ' <b>' + esc(u.name || u.email) + '</b>' + (u.name ? '<br><small>' + esc(u.email) + '</small>' : '') + '</p>' +
-        '<p class="fk-btns"><a class="btn primary" href="#/naplo">' + T('📒 Naplóm') + '</a><a class="btn" href="#/naplo/jelszo">' + T('🔑 Jelszó') + '</a></p>'
+        '<p class="fk-btns"><a class="btn primary" href="#/naplo">' + T('📒 Naplóm') + '</a><a class="btn" href="#/naplo/jelszo">' + T('🔑 Jelszó') + '</a><button type="button" class="btn" id="fk-out">' + T('🚪 Kilépés') + '</button></p>'
       : '<p class="muted fk-note">' + T('Fiók csak a 📒 Tanári naplóhoz kell (tanár, szülő, diák). Minden más fiók nélkül, ingyen működik.') + '</p>' +
         '<p class="fk-btns"><a class="btn primary" href="#/naplo?mod=login">' + T('🔑 Belépés') + '</a><a class="btn" href="#/naplo?mod=reg">' + T('✨ Regisztráció') + '</a></p>';
     return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
       '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
       '<div class="fk-roles">' + roles + '</div>' +
-      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Súgó') + '</a>' +
+      '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Napló súgó') + '</a>' +
       /* keskeny kijelzőn, ha a 🔔 is látszik, a ◐ gomb ide kerül (css: .fk-theme) */
       '<button type="button" class="linkish fk-theme" data-fkt="1">' + T('◐ Világos / sötét mód') + '</button></p>';
   }
@@ -1082,6 +1082,18 @@
         toast(v === 'szulo' ? T('👪 Szülőként: a Szülői felületen látod, mit gyakorolt a gyereked.') : T('Kiválasztva: {x}', { x: T(szintRow(v)[2]) }));
         var dest = v === 'szulo' ? '#/szulo' : '#/';
         if (location.hash === dest || (dest === '#/' && !location.hash)) route(); else location.hash = dest;
+        return;
+      }
+      if (e.target.closest && e.target.closest('#fk-out')) {
+        var ob = e.target.closest('#fk-out'); ob.disabled = true;
+        var done = function () {
+          fiokClose(false); if (csBtn) csBtn.hidden = true;
+          toast(T('🚪 Kijelentkeztél a Tanári naplóból.'));
+          if (/^#\/naplo/.test(location.hash)) { if (location.hash === '#/naplo') route(); else location.hash = '#/naplo'; }
+        };
+        var local = function () { try { localStorage.removeItem('mitudi-naplo-auth'); } catch (x) { /* */ } done(); };
+        if (/^https?:$/.test(location.protocol)) csNeed(function () { if (S.naploSignOut) S.naploSignOut(done); else local(); });
+        else local();
         return;
       }
       if (e.target.closest && e.target.closest('a')) fiokClose(false);
