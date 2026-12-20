@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-20-verzio-frissites', date: '2026-12-20', title: '🔖 Verziószám a logó mellett, nincs dupla betöltés',
+    plus: [['v73', 'a mostani változat – a bal felső sarokban, a MiTudi logó mellett mindig látszik'], ['0', 'automatikus újratöltés frissítéskor']],
+    items: [
+      ['🔖 A logó mellett látszik, melyik változatot használod (pl. v73) – így látod, hogy már a legfrissebb van-e előtted', '#/ujdonsagok'],
+      ['🔄 Új változat érkezésekor az oldal nem töltődik újra magától (eddig ilyenkor a tananyag kétszer töltődött be): alul egy „Frissítés” sáv jelenik meg, te döntöd el, mikor', '#/']
+    ]
+  });
+
   N({ id: '2026-12-20-modellek-fuzetek-4', date: '2026-12-20', title: '🐝 Újabb 6 szétszedhető modell és 4 képes füzet',
     plus: [['+6', 'szétszedhető modell (63 → 69)'], ['+67', 'új alkatrész-magyarázat'], ['+48', 'modellkvíz-kérdés'], ['+4', 'képes füzet (32 → 36)'], ['+56', 'füzetoldal'], ['+24', 'füzetkvíz-kérdés'], ['+8', 'matrica']],
     items: [
