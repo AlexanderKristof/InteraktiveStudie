@@ -1,6 +1,7 @@
 /* MiTudi – 🧩 Kérdés-összeállító: keresés az összes kérdés között (tantárgyak, kurzusok, modellek),
  * kiválogatás egy „kosárba”, majd gyakorló teszt, időre menő vizsga vagy nyomtatható dolgozat megoldókulccsal.
- * Útvonal: #/osszeallito?q=…  ·  A kosár: localStorage 'osszeallito.kosar' (kérdés-azonosítók). */
+ * Útvonal: #/osszeallito?q=…  ·  A kosár: localStorage 'osszeallito.kosar' (kérdés-azonosítók).
+ * S.kosarItems(): a kosár kérdései ({ q, g, t }) – a 🎓 lobbimester-szoba kérdésforrása (js/szobak.js). */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc;
@@ -22,6 +23,8 @@
   }
   function cart() { return S.store.get(KEY, []); }
   function setCart(c) { S.store.set(KEY, c); }
+  /* a kosár kérdései { q, g, t } alakban – a 🎓 lobbimester-szoba (js/szobak.js) is ebből állít össze kérdéssort */
+  S.kosarItems = function () { var c = cart(), IX; if (!Array.isArray(c) || !c.length) return []; IX = index(); return c.map(function (id) { return IX.byId[id]; }).filter(Boolean); };
 
   S.pageOsszeallito = function (main, params) {
     var IX = index(), q = params && params.q || '', kind = params && params.k || '', grp = params && params.g || '';

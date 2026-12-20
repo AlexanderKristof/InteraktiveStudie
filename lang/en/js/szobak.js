@@ -1,5 +1,6 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/szobak.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+"– válassz –": "– choose –",
 "▶ Indítás": "▶ Start",
 "mp": "s",
 "Az online szobákhoz internet kell – nyisd meg a https://mitudi.hu oldalon.": "Online rooms need an internet connection – open https://mitudi.hu.",
@@ -147,9 +148,13 @@ STUDIE.addLang('en', {
 "Hibás kód": "Invalid code",
 "<div class=\"card pad szb-warn\"><p><b>Ez nem szobakód: „": "<div class=\"card pad szb-warn\"><p><b>This is not a room code: “",
 "A kód 4–8 betűből vagy számból áll.": "A code consists of 4–8 letters or digits.",
+"Automatikus": "Automatic",
 "Összesen": "Total",
 "A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.": "The rounds mix the selected types in random order – every match is different. Map, drawing, ordering and matching rounds get at least 30 seconds.",
 "-ban/-ben": "(year)",
+"Pontozás": "Scoring",
+"🗗 Kilépés a teljes képernyőből": "🗗 Exit full screen",
+"⛶ Teljes képernyő": "⛶ Full screen",
 "Igaz": "True",
 "Hamis": "False",
 "Jobb oldal": "Left side",
@@ -184,7 +189,6 @@ STUDIE.addLang('en', {
 "Ne írd meg, hol laksz vagy melyik iskolába jársz.": "Don't share where you live or which school you go to.",
 "Ha valaki kellemetlenül viselkedik, lépj ki a szobából.": "If someone behaves unpleasantly, leave the room.",
 "Túl sok nem létező szobakód rövid idő alatt – próbáld újra egy óra múlva.": "Too many non-existent room codes in a short time – try again in an hour.",
-"Ez a szoba betelt (legfeljebb 50 játékos). Kérj új kódot a gazdától.": "This room is full (max. 50 players). Ask the host for a new code.",
 "Ehhez nincs jogosultságod.": "You don't have permission for this.",
 "▶ folyik": "▶ in progress",
 "Nincs ilyen szoba: ": "No such room: ",
