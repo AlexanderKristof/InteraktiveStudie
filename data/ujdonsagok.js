@@ -15,7 +15,8 @@
       ['🏜️ Képes füzet: Sivatagok', '#/fuzetek/sivatagok'],
       ['🎊 Képes füzet: Ünnepek és népszokások', '#/fuzetek/unnepek-hagyomanyok'],
       ['🚦 Képes füzet: Biztonságosan az utcán', '#/fuzetek/kozlekedes-biztonsag'],
-      ['🦣 Képes füzet: Az őskor', '#/fuzetek/oskor']
+      ['🦣 Képes füzet: Az őskor', '#/fuzetek/oskor'],
+      ['🐞 Javítás: a Tesztközpont témaválasztása azonnal mentődik, és új változat érkezésekor az oldal nem töltődik újra a fejed fölött (eddig egy frissítés visszahozhatta a korábban kivett témákat)', '#/teszt']
     ]
   });
 
