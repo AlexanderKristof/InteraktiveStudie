@@ -6115,3 +6115,12 @@ a.nl-evc:hover { background: color-mix(in srgb, var(--ec) 26%, var(--surface)); 
   .ns-num { width: 28px; height: 28px; font-size: .9rem; }
   .ns-start { width: 100%; text-align: center; }
 }
+
+/* 🏫 Tanári osztályterem / 👥 Baráti csoport (js/osztaly.js) */
+.ot-kindline { margin: 4px 0 6px; }
+.ot-kind { cursor: default; display: inline-block; white-space: normal; line-height: 1.35; }
+.ot-kind:hover { border-color: var(--line); color: var(--fg-2); }
+.ot-kind-t { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.ot-kind-t:hover { border-color: var(--ok); color: var(--ok); }
+.ot-kind-t b { color: inherit; }
+.ot-kindnote { margin-top: -4px; }

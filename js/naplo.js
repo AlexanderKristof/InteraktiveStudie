@@ -3300,6 +3300,17 @@
     state: function () { return { st: IB.st, unread: ibUnread(), items: IB.items.length }; }
   };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
+  /* 🏫 tanári jel az Osztályteremhez (supabase/osztaly-4.sql): a Tanári naplóba belépett tanár 10 percig érvényes,
+   * egyszer használható jelet kap, amellyel a saját (névtelen munkamenetű) csoportját tanárivá teheti. cb(hiba, { token, name }) */
+  S.naploTeacherToken = function (cb) {
+    loadLib(function (err) {
+      if (err || !sb) { cb({ code: 'offline', message: 'offline' }); return; }
+      start().then(function () {
+        if (!me) { cb({ code: '42501', message: 'nincs_tanari_fiok' }); return; }
+        sb.rpc('mitudi_teacher_token').then(function (r) { if (r.error) cb(r.error); else cb(null, r.data); }, function () { cb({ code: 'offline', message: 'offline' }); });
+      }, function () { cb({ code: 'offline', message: 'offline' }); });
+    });
+  };
   S.naploSignOut = function (cb) {
     function fin() { me = null; prof = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* */ } if (cb) cb(); }
     loadLib(function (err) {
