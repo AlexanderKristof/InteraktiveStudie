@@ -1157,7 +1157,7 @@
         if (document.getElementById('upd-bar')) return;
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
-        bar.style.cssText = 'position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
+        bar.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
         bar.innerHTML = '<span>' + T('🔄 Elérhető a MiTudi új változata.') + '</span><button type="button" class="btn sm primary" id="upd-go">' + T('Frissítés') + '</button><button type="button" class="btn sm" id="upd-x" aria-label="' + S.esc(T('Később')) + '">' + T('Később') + '</button>';
         document.body.appendChild(bar);
         bar.querySelector('#upd-go').addEventListener('click', function () { reloaded = true; location.reload(); });
