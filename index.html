@@ -29,7 +29,6 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="alternate" type="application/rss+xml" title="Újdonságok (RSS)" href="feed.xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -40,7 +39,7 @@
       <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v84</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
-      <a href="#/ujdonsagok" data-nav="ujdonsagok">Újdonságok</a>
+      <a href="#/ujdonsagok" data-nav="ujdonsagok" hidden>Újdonságok</a>
       <a href="#/" data-nav="home">Tantárgyak</a>
       <a href="#/felfedezo" data-nav="felfedezo">Mi miből áll?</a>
       <a href="#/egyetem" data-nav="egyetem">Egyetem</a>
@@ -456,7 +455,6 @@
   <script data-lazy="nyelvek" data-src="data/nyelvek/gorog.js"></script>
   <script data-lazy="adatok" data-src="data/palyak.js"></script>
   <script src="data/utvonalak.js"></script>
-  <script src="data/ujdonsagok.js"></script>
   <script data-lazy="terkep" data-src="data/terkep-geo.js"></script>
   <script data-lazy="tudtad" data-src="data/tudtad/vegyes.js"></script>
   <script data-lazy="tudtad" data-src="data/tudtad/elovilag.js"></script>

@@ -224,7 +224,6 @@ const CORE = [
   ['sport', '⚽', 'Sport és tudomány', 'A sport fizikája, edzéstudomány, rekordok és igaz történetek a kedvenc sportolóidról.'],
   ['nyelvek', '🗣️', 'Nyelvtanulás', 'Játékos, rövid gyakorlókörök: szavak, mondatok, kiejtés, napi cél és sorozat.'],
   ['utvonalak', '🧭', 'Tanulási útvonalak', 'Lépésről lépésre végigvezető tanulási tervek, tantárgyakon átívelve.'],
-  ['ujdonsagok', '🆕', 'Újdonságok', 'Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök.'],
   ['tanaroknak', '👩‍🏫', 'Tanároknak', 'Dolgozat-összeállító, osztálydolgozat-link, tanmenet és ötletek az órára.'],
   ['edzoknek', '🏋️', 'Edzőknek', 'Terhelés-kalkulátor, edzéstervezés és sérülésmegelőzés.'],
   ['setup', '🏁', 'Versenyautó setup-szimulátor', 'Légy versenymérnök: állítsd be az autót, és nézd meg, hogyan változik a köridő.'],

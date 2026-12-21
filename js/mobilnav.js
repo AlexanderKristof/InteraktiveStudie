@@ -5,7 +5,7 @@
   var S = window.STUDIE;
   var TABS = [['#/', '🏠', 'Kezdőlap', 'home'], ['#/kereses', '🔎', 'Keresés', 'kereses'], ['#/teszt', '📝', 'Teszt', 'teszt'], ['#/tanulas', '📚', 'Tanulás', 'tanulas']];
   var MENU = [
-    ['#/ujdonsagok', '🆕', 'Újdonságok'], ['#/', '📘', 'Tantárgyak'], ['#/felfedezo', '🔍', 'Mi miből áll?'], ['#/egyetem', '🎓', 'Egyetem'],
+    ['#/', '📘', 'Tantárgyak'], ['#/felfedezo', '🔍', 'Mi miből áll?'], ['#/egyetem', '🎓', 'Egyetem'],
     ['#/teszt', '📝', 'Tesztközpont'], ['#/ismetles', '🔁', 'Mai ismétlés'], ['#/parbaj', '⚔️', 'Párbaj'], ['#/sajat', '✏️', 'Saját kérdések'],
     ['#/tanulas', '📚', 'Tanulássegéd'], ['#/felkeszito', '📅', 'Vizsgára'], ['#/tudtad', '💡', 'Tudtad?'], ['#/sport', '⚽', 'Sport'],
     ['#/nyelvek', '🗣️', 'Nyelvek'], ['#/utvonalak', '🧭', 'Útvonalak'], ['#/tanaroknak', '🍎', 'Tanároknak'], ['#/edzoknek', '🏋️', 'Edzőknek'],
@@ -21,7 +21,7 @@
     ['📝 Teszt, ismétlés, vizsga', ['#/teszt', '#/ismetles', '#/gyengepontok', '#/sajat', '#/jegyzetkartya', '#/tanulas', '#/hangos', '#/magyarazd', '#/felkeszito', '#/erettsegi', '#/utvonalak']],
     ['🌐 Online és közösen', ['#/szoba', '#/heti', '#/parbaj', '#/tanuloszoba', '#/kvizest']],
     ['💼 Pálya, szakma, felnőtt élet', ['#/palya', '#/karrier', '#/vizsga', '#/szakmasim', '#/setup', '#/penzterv', '#/projektek']],
-    ['⚙️ Saját és egyéb', ['#/ujdonsagok', '#/haladas', '#/jegyzetek', '#/fuzet', '#/beallitasok', '#/szinkron', '#/tartalom', '#/tanaroknak', '#/edzoknek', '#/szulo']],
+    ['⚙️ Saját és egyéb', ['#/haladas', '#/jegyzetek', '#/fuzet', '#/beallitasok', '#/szinkron', '#/tartalom', '#/tanaroknak', '#/edzoknek', '#/szulo']],
     ['🎓 Egyetem', ['#/egyetem']]
   ];
   function groupsHtml() {

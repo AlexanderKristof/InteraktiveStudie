@@ -3430,6 +3430,18 @@
     refresh: function (cb) { ibFetch(cb); },
     state: function () { return { st: IB.st, unread: ibUnread(), items: IB.items.length }; }
   };
+  /* 🛡 főadmin-e a belépett felhasználó (supabase/naplo-7.sql: naplo_is_admin) – a csak főadminnak szóló oldalakhoz
+   * (pl. #/ujdonsagok). cb(true|false); belépés / internet nélkül false. */
+  S.naploIsAdmin = function (cb) {
+    loadLib(function (err) {
+      if (err || !sb) { cb(false); return; }
+      sb.auth.getSession().then(function (r) {
+        var ses = r && r.data && r.data.session;
+        if (!ses) { cb(false); return; }
+        return sb.rpc('naplo_is_admin').then(function (x) { cb(!x.error && x.data === true); });
+      }).catch(function () { cb(false); });
+    });
+  };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
   S.naploSignOut = function (cb) {
     function fin() { me = null; prof = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* */ } if (cb) cb(); }
