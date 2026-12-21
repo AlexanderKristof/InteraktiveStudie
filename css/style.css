@@ -6481,3 +6481,50 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
   .szp-big { font-size: 2.4rem; }
 }
 .szb-rb-me.wait { background: var(--warn-soft); color: var(--fg); }
+/* ✍️ szöveges módok: 🤥 Blöffölő, 💯 Száz emberből (js/szobak.js) – a színek a téma változóiból (világos / sötét) */
+.szs-mlist li.szs-off { opacity: .55; }
+.szs-txtno { margin: 0 0 10px; font-size: .86rem; }
+.szp-bq { font-size: 1.25rem; line-height: 1.5; }
+.szp-blank { display: inline-block; min-width: 3.2em; margin: 0 .15em; padding: 0 .4em; border-bottom: 3px dashed var(--accent); text-align: center; font-weight: 800; color: var(--accent); }
+.szp-blank.szp-fill { border-bottom-style: solid; border-bottom-color: var(--ok); color: var(--ok); background: var(--ok-soft); border-radius: 6px 6px 0 0; }
+.szp-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; font-size: .85rem; }
+.szp-steps span { padding: 2px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.szp-steps span.on { background: var(--accent-soft); color: var(--fg); font-weight: 700; }
+.szp-steps span.done { text-decoration: line-through; }
+.szp-txt { display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; }
+.szp-txt input { flex: 1; min-width: 0; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 1.15rem; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); }
+.szp-txt input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.szp-txt input:disabled { opacity: .75; }
+.szp-cnt { flex: none; font-variant-numeric: tabular-nums; }
+.szp-warn { min-height: 1.2em; margin: 0 0 6px; color: var(--bad); font-weight: 700; font-size: .95rem; }
+.szp-warn:empty { margin: 0; min-height: 0; }
+.szb-opts.szp-bopts { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.szp-bopts .szb-opt { min-height: 56px; font-size: 1.05rem; }
+.szp-ot { flex: 1; min-width: 0; }
+.szp-bopts .szb-opt.szp-own { opacity: .6; border-style: dashed; cursor: not-allowed; }
+.szp-ownt { flex: none; margin-left: auto; padding: 1px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); font-size: .8rem; }
+.szp-hitnote { padding: 10px 12px; border-radius: 10px; background: var(--ok-soft); }
+.szp-real { font-size: 1.2rem; margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--ok-soft); }
+.szp-blist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.szp-blist li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+.szp-blist li.real { border: 2px solid var(--ok); background: var(--ok-soft); }
+.szp-blist li.me { box-shadow: inset 3px 0 0 var(--accent); }
+.szp-bt { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.szp-bt small, .szp-blist .szp-bn small { color: var(--muted); font-size: .85rem; }
+.szp-blist .szp-bn { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-weight: 700; white-space: nowrap; }
+.szp-blist .szp-bn small { white-space: normal; font-weight: 400; }
+.szp-au { display: inline-block; margin-right: 6px; white-space: nowrap; }
+.szp-tab { width: 100%; border-collapse: collapse; margin: 8px 0 2px; font-size: .95rem; }
+.szp-tab th, .szp-tab td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.szp-tab th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+.szp-tab td:first-child, .szp-tab td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.szp-tab tr.hit td { background: var(--ok-soft); }
+.szp-tab tr.me td:nth-child(2) { color: var(--accent); }
+.szp-note { margin: 0 0 8px; font-size: .78rem; color: var(--muted); }
+.szp-miss { margin: 6px 0; }
+@media (max-width: 640px) {
+  .szb-opts.szp-bopts { grid-template-columns: minmax(0, 1fr); }
+  .szp-bq { font-size: 1.1rem; }
+  .szp-tab { font-size: .88rem; }
+  .szp-tab th, .szp-tab td { padding: 5px 4px; }
+}
