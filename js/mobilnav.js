@@ -24,19 +24,24 @@
     ['⚙️ Saját és egyéb', ['#/haladas', '#/jegyzetek', '#/fuzet', '#/beallitasok', '#/szinkron', '#/tartalom', '#/tanaroknak', '#/edzoknek', '#/szulo']],
     ['🎓 Egyetem', ['#/egyetem']]
   ];
+  var OPEN = {};
   function groupsHtml() {
     var T = S.t || function (x) { return x; }, by = {}, used = {};
     MENU.concat(EXTRA.filter(function (e) { return (S.routes && S.routes[e[0]]) || e[0] === 'setup'; }).map(function (e) { return ['#/' + e[0], e[1], e[2]]; }))
       .forEach(function (m) { if (!by[m[0]]) by[m[0]] = m; });
+    /* 📂 a csoportok összecsukva indulnak (kevesebb hely); a címre koppintva nyílnak ki – a nyitott állapot a munkamenetben megmarad */
+    function sec(name, items) {
+      return '<details class="msheet-sec" data-g="' + S.esc(name) + '"' + (OPEN[name] ? ' open' : '') + '><summary><h3>' + T(name) + '</h3><span class="msheet-n">' + items.length + '</span></summary><div class="msheet-g">' + items.join('') + '</div></details>';
+    }
     function item(m) { return '<a href="' + m[0] + '"><span>' + m[1] + '</span><small>' + T(m[2]) + '</small></a>'; }
     var html = GROUPS.map(function (g) {
       var items = g[1].filter(function (h) { return by[h]; }).map(function (h) { used[h] = 1; return item(by[h]); });
       /* az egyetemi kurzusok egyenként, a lap alján */
       if (g[1][0] === '#/egyetem') (S.courses || []).forEach(function (c) { items.push(item(['#/egyetem/' + c.id, c.icon || '🎓', c.title])); });
-      return items.length ? '<section class="msheet-sec"><h3>' + T(g[0]) + '</h3><div class="msheet-g">' + items.join('') + '</div></section>' : '';
+      return items.length ? sec(g[0], items) : '';
     });
     var rest = Object.keys(by).filter(function (h) { return !used[h]; }).map(function (h) { return item(by[h]); });
-    if (rest.length) html.splice(html.length - 2, 0, '<section class="msheet-sec"><h3>' + T('📂 További oldalak') + '</h3><div class="msheet-g">' + rest.join('') + '</div></section>');
+    if (rest.length) html.splice(html.length - 2, 0, sec('📂 További oldalak', rest));
     return html.join('');
   }
   function build() {
@@ -94,11 +99,12 @@
     sheet.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
       if (e.key !== 'Tab') return;
-      var f = Array.prototype.filter.call(sheet.querySelectorAll('a[href], button:not([disabled])'), function (x) { return x.offsetParent !== null; });
+      var f = Array.prototype.filter.call(sheet.querySelectorAll('a[href], button:not([disabled]), summary'), function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
+    sheet.addEventListener('toggle', function (e) { var d = e.target; if (d && d.dataset && d.dataset.g) OPEN[d.dataset.g] = d.open; }, true);
     sheet.addEventListener('click', function (e) { if (e.target === sheet || (e.target.closest('a') && !e.target.closest('.i18n-online')) || e.target.id === 'msheet-x') close(e.target.id === 'msheet-x'); });
     window.addEventListener('hashchange', function () { close(); mark(); });
     mark();

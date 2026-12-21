@@ -27,7 +27,7 @@
    * a menüben csak neki látszik, az oldal másnak „nem található”, az adat (data/hirek.js) titkosított, a feloldó kulcsot
    * pedig a Supabase csak neki adja ki (supabase/naplo-8.sql). */
   var ADM = 'ujdonsag.adm';
-  function navShow(on) { var a = document.querySelector('.topnav a[data-nav="ujdonsagok"]'); if (a) a.hidden = !on; }
+  function navShow(on) { var a = document.querySelector('.topnav a[data-nav="ujdonsagok"]'); if (a) a.classList.toggle('adm-off', !on); if (S.fitTopnav) S.fitTopnav(); }
   function b64(t) { var b = atob(t), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function decrypt(jwk, chunks) {
     var C = window.crypto && window.crypto.subtle, RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };

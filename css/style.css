@@ -6528,3 +6528,15 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
   .szp-tab { font-size: .88rem; }
   .szp-tab th, .szp-tab td { padding: 5px 4px; }
 }
+
+/* 📂 „Minden oldal”: összecsukható csoportok (js/mobilnav.js) */
+details.msheet-sec > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 8px 6px; margin: 0 -6px; border-radius: 10px; min-height: 40px; }
+details.msheet-sec > summary::-webkit-details-marker { display: none; }
+details.msheet-sec > summary:hover { background: var(--surface-2); }
+details.msheet-sec > summary h3 { margin: 0 !important; flex: 1; }
+details.msheet-sec > summary::after { content: '▸'; color: var(--fg-2); font-size: 1rem; transition: transform .15s; }
+details.msheet-sec[open] > summary::after { transform: rotate(90deg); }
+details.msheet-sec > summary .msheet-n { font-size: .75rem; font-weight: 700; color: var(--fg-2); background: var(--surface-2); border-radius: 999px; padding: 1px 8px; }
+details.msheet-sec[open] > summary { margin-bottom: 6px; }
+.msheet-sec + .msheet-sec { margin-top: 4px !important; padding-top: 4px !important; }
+.topnav a.adm-off { display: none !important; }
