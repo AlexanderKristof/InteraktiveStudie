@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-21-resztemak-feltoltes', date: '2026-12-21', title: '🧩 Családi kvíz: szétbontott résztémák, +456 új kérdés',
+    plus: [['+456', 'új Családi kvíz-kérdés (mind a 13 témában)'], ['+140', 'új igaz/hamis állítás'], ['+5', 'résztéma (pl. Küzdősportok, Időjárás és jelenségek, Fizika, Kémia, Mese, Film és zene)']],
+    items: [
+      ['🧩 Szétbontottuk az összevont résztémákat: Sportban külön a küzdősportok, a Suliban külön fizika, kémia, művészet és zene, a Kvízestben külön a mese és a film-zene', '#/szoba'],
+      ['📚 Minden résztémában legalább 6 könnyű, 6 közepes és 6 nehéz kérdés, valamint legalább 4 igaz/hamis állítás van, így egyetlen résztémával is lehet teljes kört játszani', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-21-csaladi-resztemak', date: '2026-12-21', title: '🎯 Családi kvíz: résztémák egyenként is választhatók',
     plus: [['+109', 'résztéma a 13 témában (pl. Sport → Labdarúgás, Kosárlabda, Vízi sportok …)'], ['2050', 'kérdés besorolva résztémába'], ['710', 'igaz/hamis állítás besorolva résztémába']],
     items: [

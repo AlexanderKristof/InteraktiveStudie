@@ -7,6 +7,7 @@ STUDIE.addLang('en', {
 "Norvégia": "Norway",
 "Finnország": "Finland",
 "Dánia": "Denmark",
+"Japán": "Japan",
 "Törökország": "Turkey",
 "Hegedű": "Violin",
 "Perszeusz": "Perseus"

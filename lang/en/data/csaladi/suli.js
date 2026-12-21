@@ -1,5 +1,6 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/csaladi/suli.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+"angolul": "in English",
 "igen": "yes",
 "hidrogén": "hydrogen",
 "hélium": "helium",
@@ -25,7 +26,6 @@ STUDIE.addLang('en', {
 "Oroszország": "Russia",
 "kén-hidrogén": "hydrogen sulfide",
 "nátrium-klorid": "sodium chloride",
-"Művészet és zene": "Art and music",
 "30 perc": "30 min",
 "60 perc": "60 min",
 "jég": "ice",
@@ -35,6 +35,7 @@ STUDIE.addLang('en', {
 "kén-dioxid": "sulfur dioxide",
 "só": "salt",
 "semleges": "neutral",
+"csúcs": "peak",
 "2 cm": "2 cm",
 "Pécs": "Pécs",
 "Hány versszakból áll Kölcsey Ferenc Himnusza?": "🇭🇺 How many stanzas are there in Ferenc Kölcsey's Himnusz (the Hungarian national anthem)?",

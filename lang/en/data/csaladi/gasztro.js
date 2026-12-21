@@ -21,6 +21,7 @@ STUDIE.addLang('en', {
 "Bulgária": "Bulgaria",
 "Ázsia": "Asia",
 "Dél-Amerika": "South America",
+"só": "salt",
 "Észak-Amerika": "North America",
 "Izland": "Iceland",
 "Afrika": "Africa",

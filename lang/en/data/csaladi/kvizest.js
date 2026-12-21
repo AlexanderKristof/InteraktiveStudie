@@ -5,6 +5,7 @@ STUDIE.addLang('en', {
 "szilárd": "solid",
 "zöld": "green",
 "Bécs": "Vienna",
+"Franciaország": "France",
 "Lengyelország": "Poland",
 "Varsó": "Warsaw",
 "Portugália": "Portugal",
