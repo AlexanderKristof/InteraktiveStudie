@@ -4,6 +4,7 @@ STUDIE.addLang('en', {
 "vas": "iron",
 "szó": "so",
 "nehéz": "hard",
+"Közmondások": "Proverbs",
 "A tehén": "The cow",
 "A ló": "The horse",
 "sót": "salt",

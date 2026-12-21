@@ -3,6 +3,14 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-21-csaladi-resztemak', date: '2026-12-21', title: '🎯 Családi kvíz: résztémák egyenként is választhatók',
+    plus: [['+109', 'résztéma a 13 témában (pl. Sport → Labdarúgás, Kosárlabda, Vízi sportok …)'], ['2050', 'kérdés besorolva résztémába'], ['710', 'igaz/hamis állítás besorolva résztémába']],
+    items: [
+      ['🎯 Szobában a Családi kvíz témáinál a „Résztémák” alatt egyenként válogathatsz – pl. csak foci és kosárlabda a Sportból, csak közlekedés a Hétköznapi tudásból, mellé az egész Történelem', '#/szoba'],
+      ['🏷️ A kérdés fölött a résztéma is látszik (pl. ⚽ Sport · Labdarúgás), és a szoba leírásában is ott vannak a kiválasztott résztémák', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-21-szoba-emoji', date: '2026-12-21', title: '🦊 Saját ikon a szobában, ⏭ átléptethető eredményjelzés, nagyobb igaz/hamis állítás',
     plus: [['+45', 'választható ikon a játékosnév mellé (👑 a gazdáé marad alapból)'], ['+13', 'témaleírás a Családi kvíznél (mi van a témában, hány kérdés)'], ['+1', 'gomb: ⏭ Tovább most – a gazda átléptetheti az eredményjelzést'], ['33', 'modell maradt a „Keresd meg a rajzon!” körben (69-ből) – csak síkban felismerhető alkatrészekkel'], ['154', 'jól felismerhető alkatrészrajz'], ['≈1,5×', 'nagyobb betűvel az igaz/hamis állítás']],
     items: [

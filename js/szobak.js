@@ -241,7 +241,7 @@
   function mcQuestion(it) {
     var order = S.shuffle(it.q.options.map(function (o, i) { return i; }));
     return { q: it.q.q, o: order.map(function (i) { return String(it.q.options[i]); }), a: order.indexOf(it.q.answer),
-      x: String(it.q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title };
+      x: String(it.q.explain || '').slice(0, 600), s: (it.g.icon ? it.g.icon + ' ' : '') + it.t.title + (it.q.st && S.szintek.subTitle && it.g.id === 'csaladi' ? ' · ' + S.szintek.subTitle(it.t.id, it.q.st).replace(/^\S+\s/, '') : '') };
   }
   function makeQuestions(key, n) { return balance(ladder(pick(poolFor(key), n, key, bankTxt), key).map(mcQuestion)); }
   /* 👀 egy bankkérdés kivonata az ismétlődés-szűréshez: a kérdés ÉS a helyes válasz (ugyanazzal a szöveggel több különböző
@@ -512,30 +512,41 @@
   function famThemes() { return S.lang === 'hu' || !S.lang ? (S.csaladi || []).filter(function (t) { return t && t.questions && t.questions.length; }) : []; }
   function famOk() { return famThemes().length > 0; }
   function isFam(k) {
-    var p = S.szintek.parse(k || ''), keys = Object.keys(p.g).map(function (g) { return 'g/' + g; }).concat(Object.keys(p.t));
+    var p = S.szintek.parse(k || ''), keys = Object.keys(p.g).map(function (g) { return 'g/' + g; }).concat(Object.keys(p.t), Object.keys(p.s || {}));
     if (!p.any) return p.lv === 'csal';
     return keys.every(function (x) { return x === 'g/csaladi' || x.indexOf('csaladi/') === 0; });
   }
+  /* résztémák: { téma: [résztéma-id, …] } a spec s:csaladi/TEMA/RESZ elemeiből */
+  function famSubSel(k) { var p = S.szintek.parse(k || ''), o = {}; Object.keys(p.s || {}).forEach(function (x) { if (x.indexOf('csaladi/') === 0) o[x.slice(8)] = Object.keys(p.s[x]); }); return o; }
+  function subCount(t, id) { return t.questions.filter(function (q) { return q.st === id; }).length; }
   function famSel(k) { var p = S.szintek.parse(k || ''); return Object.keys(p.t).filter(function (x) { return x.indexOf('csaladi/') === 0; }).map(function (x) { return x.slice(8); }); }
   function famDefault() { return 'L:csal,N:2'; }
   function srcBlock(k) {
     if (!famOk()) return S.szintek.picker(k);
-    var fam = isFam(k), sel = famSel(k), nd = S.szintek.parse(k || '').n || '2', nm = 'szs-srcm' + (++srcSeq);
+    var fam = isFam(k), sel = famSel(k), subSel = famSubSel(k), nd = S.szintek.parse(k || '').n || '2', nm = 'szs-srcm' + (++srcSeq);
     return '<div class="szs-src2"><div class="szs-srcm" role="radiogroup" aria-label="' + S.esc(S.t('Kérdések forrása')) + '">' +
         '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="fam"' + (fam ? ' checked' : '') + '><span><b>' + S.t('👨‍👩‍👧 Családi kvíz') + '</b><small class="muted">' + S.t('Érdekességek mindenkinek – előre összeválogatva, témánként') + '</small></span></label>' +
         '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="all"' + (fam ? '' : ' checked') + '><span><b>' + S.t('📚 Teljes tananyag') + '</b><small class="muted">' + S.t('Tantárgyak, szintek, témák – a tesztközpont kérdései') + '</small></span></label></div>' +
       '<div class="szs-fam" data-n="' + nd + '"' + (fam ? '' : ' hidden') + '><div class="szs-fth">' + famThemes().map(function (t) {
-          var ds = FAM_DESC[t.id] || t.desc || '';
-          return '<label class="szs-thc"><input type="checkbox" value="' + esc(t.id) + '"' + (sel.indexOf(t.id) >= 0 ? ' checked' : '') + '><span><b>' + esc((t.icon ? t.icon + ' ' : '') + t.title) + '</b>' + (ds ? '<small>' + esc(S.t(ds)) + ' · ' + S.t('{n} kérdés', { n: t.questions.length }) + '</small>' : '') + '</span></label>';
-        }).join('') + '</div><small class="muted">' + S.t('Ha egyet sem jelölsz, minden témából vegyesen jön.') + '</small>' +
+          var ds = FAM_DESC[t.id] || t.desc || '', subs = (t.subs || []).filter(function (u) { return subCount(t, u.id) > 0; }), ss = subSel[t.id] || [], full = sel.indexOf(t.id) >= 0;
+          return '<div class="szs-thw" data-th="' + esc(t.id) + '"><label class="szs-thc"><input type="checkbox" class="szs-thi" value="' + esc(t.id) + '"' + (full ? ' checked' : '') + '><span><b>' + esc((t.icon ? t.icon + ' ' : '') + t.title) + '</b>' + (ds ? '<small>' + esc(S.t(ds)) + ' · ' + S.t('{n} kérdés', { n: t.questions.length }) + '</small>' : '') + '</span></label>' +
+            (subs.length ? '<details class="szs-subd"' + (ss.length ? ' open' : '') + '><summary>' + S.t('Résztémák ({n})', { n: subs.length }) + '</summary><div class="szs-subs">' + subs.map(function (u) {
+              return '<label class="szs-subc"><input type="checkbox" class="szs-subi" data-th="' + esc(t.id) + '" value="' + esc(u.id) + '"' + (full || ss.indexOf(u.id) >= 0 ? ' checked' : '') + '> ' + esc((u.icon ? u.icon + ' ' : '') + S.t(u.title)) + ' <small class="muted">' + subCount(t, u.id) + '</small></label>';
+            }).join('') + '</div></details>' : '') + '</div>';
+        }).join('') + '</div><small class="muted">' + S.t('Ha egyet sem jelölsz, minden témából vegyesen jön. A „Résztémák” alatt egy témán belül is szűkíthetsz (pl. Sportból csak a focit).') + '</small>' +
         '<div class="szs-fd" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + S.szintek.audChips(nd, 'szs-dchip') + '</div><p class="muted szs-fsum" aria-live="polite"></p></div>' +
       '<div class="szs-all"' + (fam ? ' hidden' : '') + '>' + S.szintek.picker(fam ? '' : k) + '</div></div>';
   }
   function readSrc(root) {
     var m = root.querySelector('.szs-srcm input:checked');
     if (!m || m.value !== 'fam') return S.szintek.read(root.querySelector('.szt-pick'));
-    var fb = root.querySelector('.szs-fam'), all = famThemes().length, th = [].slice.call(root.querySelectorAll('.szs-fth input:checked')).map(function (i) { return 't:csaladi/' + i.value; });
-    return (th.length && th.length < all ? th.join(',') : 'L:csal') + ',N:' + ((fb && fb.getAttribute('data-n')) || 2);
+    var fb = root.querySelector('.szs-fam'), all = famThemes().length, full = 0, th = [];
+    [].forEach.call(root.querySelectorAll('.szs-thw'), function (w) {
+      var id = w.getAttribute('data-th'), ti = w.querySelector('.szs-thi');
+      if (ti && ti.checked) { th.push('t:csaladi/' + id); full++; return; }
+      [].forEach.call(w.querySelectorAll('.szs-subi:checked'), function (i) { th.push('s:csaladi/' + id + '/' + i.value); });
+    });
+    return (th.length && full < all ? th.join(',') : 'L:csal') + ',N:' + ((fb && fb.getAttribute('data-n')) || 2);
   }
   function bindSrc(root, ch) {
     var w = root.querySelector('.szs-src2'); if (!w) return;
@@ -544,6 +555,18 @@
       root.querySelector('.szs-fam').hidden = !fam; root.querySelector('.szs-all').hidden = fam;
       var fs = root.querySelector('.szs-fsum'); if (fs) { var k = readSrc(root); fs.textContent = fam ? S.t('{n} kérdés', { n: S.szintek.pool(k).length }) : ''; }
     }
+    /* téma ↔ résztémák: a téma pipája az összes résztémát ki-/bekapcsolja; részleges választásnál a téma „félig” jelölt */
+    function subState(w) {
+      var ti = w.querySelector('.szs-thi'), us = [].slice.call(w.querySelectorAll('.szs-subi')); if (!ti || !us.length) return;
+      var on = us.filter(function (u) { return u.checked; }).length;
+      ti.checked = on === us.length; ti.indeterminate = on > 0 && on < us.length;
+    }
+    root.querySelectorAll('.szs-thw').forEach(function (w) {
+      subState(w);
+      var ti = w.querySelector('.szs-thi');
+      if (ti) ti.addEventListener('change', function () { w.querySelectorAll('.szs-subi').forEach(function (u) { u.checked = ti.checked; }); ti.indeterminate = false; });
+      w.querySelectorAll('.szs-subi').forEach(function (u) { u.addEventListener('change', function () { subState(w); }); });
+    });
     root.querySelectorAll('.szs-srcm input, .szs-fth input').forEach(function (i) { i.addEventListener('change', function () { sync(); ch(); }); });
     /* nehézség: rádiócsoport – csak a kijelölt gomb Tab-megálló, a nyilak léptetnek */
     var chips = [].slice.call(root.querySelectorAll('.szs-dchip'));

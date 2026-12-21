@@ -31,6 +31,8 @@ STUDIE.addLang('en', {
 "Európa": "Europe",
 "Ázsia": "Asia",
 "Dél-Amerika": "South America",
+"Európa országai": "Countries of Europe",
+"Fővárosok": "Capitals",
 "Melyik folyó folyik át Budapesten?": "Which river flows through Budapest?",
 "Pécs": "Pécs",
 "Hány országgal határos Magyarország?": "How many countries does Hungary border?",

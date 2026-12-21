@@ -16,12 +16,14 @@
   };
   /* 👨‍👩‍👧 Családi kvíz (data/csaladi/*.js): előre összeállított, szórakoztató érdekesség-kérdések témánként,
    * három nehézséggel – lv: 1 könnyű (általános iskolás is), 2 közepes (alap), 3 nehéz (mind a négy válasz hihető).
-   *   STUDIE.addCsaladi({ id, title, icon, questions: [{ q, options: [4], answer, explain, lv }] })
-   *   STUDIE.addIgazHamis([{ s: 'önálló állítás', a: true|false, x: 'magyarázat', t: 'témaazonosító', lv }])  (a Dühöngő igaz/hamis köreihez) */
+   *   STUDIE.addCsaladi({ id, title, icon, subs: [{ id, title, icon }], questions: [{ q, options: [4], answer, explain, lv, st }] })
+   *     (subs: résztémák – a szobában egyenként is kiválaszthatók; st: a kérdés résztémája)
+   *   STUDIE.addIgazHamis([{ s: 'önálló állítás', a: true|false, x: 'magyarázat', t: 'témaazonosító', lv, st: 'résztéma' }])  (a Dühöngő igaz/hamis köreihez) */
   S.csaladi = S.csaladi || [];
   S.addCsaladi = function (th) {
     var cur = S.csaladi.filter(function (x) { return x.id === th.id; })[0];
-    if (cur) cur.questions = cur.questions.concat(th.questions || []); else S.csaladi.push({ id: th.id, title: th.title, icon: th.icon || '', questions: (th.questions || []).slice() });
+    if (cur) { cur.questions = cur.questions.concat(th.questions || []); if (th.subs) cur.subs = (cur.subs || []).concat(th.subs); }
+    else S.csaladi.push({ id: th.id, title: th.title, icon: th.icon || '', subs: (th.subs || []).slice(), questions: (th.questions || []).slice() });
   };
   S.igazHamis = S.igazHamis || [];
   S.addIgazHamis = function (arr) { S.igazHamis = S.igazHamis.concat(arr || []); };

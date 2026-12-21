@@ -25,6 +25,7 @@ STUDIE.addLang('en', {
 "Oroszország": "Russia",
 "kén-hidrogén": "hydrogen sulfide",
 "nátrium-klorid": "sodium chloride",
+"Művészet és zene": "Art and music",
 "30 perc": "30 min",
 "60 perc": "60 min",
 "jég": "ice",

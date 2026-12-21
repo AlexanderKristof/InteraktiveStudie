@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MiTudiv81 – Újdonságok</title>
+    <title>MiTudiv82 – Újdonságok</title>
     <link>https://mitudi.hu/#/ujdonsagok</link>
     <atom:link href="https://mitudi.hu/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök – ingyenes, offline is működő interaktív tananyag.</description>
@@ -9,10 +9,17 @@
     <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <item>
+      <title>🎯 Családi kvíz: résztémák egyenként is választhatók</title>
+      <link>https://mitudi.hu/#/szoba</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-21-csaladi-resztemak</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+109&lt;/b&gt; résztéma a 13 témában (pl. Sport → Labdarúgás, Kosárlabda, Vízi sportok …) · &lt;b&gt;2050&lt;/b&gt; kérdés besorolva résztémába · &lt;b&gt;710&lt;/b&gt; igaz/hamis állítás besorolva résztémába&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🎯 Szobában a Családi kvíz témáinál a „Résztémák” alatt egyenként válogathatsz – pl. csak foci és kosárlabda a Sportból, csak közlekedés a Hétköznapi tudásból, mellé az egész Történelem&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🏷️ A kérdés fölött a résztéma is látszik (pl. ⚽ Sport · Labdarúgás), és a szoba leírásában is ott vannak a kiválasztott résztémák&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
+    <item>
       <title>🦊 Saját ikon a szobában, ⏭ átléptethető eredményjelzés, nagyobb igaz/hamis állítás</title>
       <link>https://mitudi.hu/#/szoba</link>
       <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-21-szoba-emoji</guid>
-      <pubDate>Mon, 21 Dec 2026 12:00:00 +0000</pubDate>
+      <pubDate>Mon, 21 Dec 2026 11:59:00 +0000</pubDate>
       <description>&lt;p&gt;&lt;b&gt;+45&lt;/b&gt; választható ikon a játékosnév mellé (👑 a gazdáé marad alapból) · &lt;b&gt;+13&lt;/b&gt; témaleírás a Családi kvíznél (mi van a témában, hány kérdés) · &lt;b&gt;+1&lt;/b&gt; gomb: ⏭ Tovább most – a gazda átléptetheti az eredményjelzést · &lt;b&gt;33&lt;/b&gt; modell maradt a „Keresd meg a rajzon!” körben (69-ből) – csak síkban felismerhető alkatrészekkel · &lt;b&gt;154&lt;/b&gt; jól felismerhető alkatrészrajz · &lt;b&gt;≈1,5×&lt;/b&gt; nagyobb betűvel az igaz/hamis állítás&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🙂 A lobbiban a saját ikonodra bökve másikat választhatsz (állat, arc, tárgy) – a többiek is ezt látják a neved mellett, a ranglistán és a dobogón is&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;⚖️ Igaz vagy hamis: az állítás nagy, kiemelt sávban, a kérdés alatt jelenik meg (az eredménynél is felül), és rögtön alatta a magyarázat – pl. hogy mit jelent valójában a német „Gift”&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;⏭ Ha a kérdések között időzített az eredményjelzés, a gazda (vagy a lobbimester) egy gombbal azonnal továbbléptethet&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;👨‍👩‍👧 Családi kvíz: minden témánál leírás, mi van benne (pl. Sport: foci, olimpia, vízilabda, Forma–1 …)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;📱 Telefonon nem ugrik lejjebb a kérdés, amikor valaki más már válaszolt – a „⚡ Siess!” a számláló mellett jelenik meg; a számtippnél üres a beírómező&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🎯 Keresd meg a rajzon!: kimaradtak a térben elképzelendő, perspektivikus alkatrészrajzok (pl. a klímaberendezés hőcserélői) – csak az alakjukról felismerhető darabok maradtak&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
     </item>
     <item>

@@ -15,6 +15,8 @@
  *   'L:alt'       – egy szint összes tantárgya vegyesen (L:alt, L:koz, L:uni, L:szakma, L:elet; L:x = pontos választás)
  *   'g:ID'        – egy tantárgy / kurzus minden témája
  *   't:ID/TEMA'   – egy téma
+ *   's:ID/TEMA/RESZ' – egy téma egy résztémája (a Családi kvíz kérdéseinek „st” mezője, a téma „subs” listája szerint);
+ *                    ha egy témából csak s: elem van, csak a kijelölt résztémák kérdései jönnek
  * Ha van g:/t: elem, a kérdések ezek uniójából jönnek (az L: elem csak a felület állapota); különben az L: szintből.
  * A régi kulcsok ('', 'g:…', 't:…') változatlanul érvényesek.
  *
@@ -64,13 +66,14 @@
   function groups() { return S.testGroups ? S.testGroups() : []; }
 
   function parse(spec) {
-    var o = { lv: '', g: {}, t: {}, any: false, n: 0 };
+    var o = { lv: '', g: {}, t: {}, s: {}, any: false, n: 0 };
     String(spec || '').split(',').forEach(function (k) {
       k = k.trim(); if (!k) return;
       if (k.indexOf('L:') === 0) o.lv = k.slice(2);
       else if (/^N:(1|2|3|12|23|L)$/.test(k)) o.n = k.slice(2);
       else if (k.indexOf('g:') === 0) { o.g[k.slice(2)] = 1; o.any = true; }
       else if (k.indexOf('t:') === 0) { o.t[k.slice(2)] = 1; o.any = true; }
+      else if (k.indexOf('s:') === 0) { var m = /^(.+)\/([^/]+)$/.exec(k.slice(2)); if (m) { (o.s[m[1]] = o.s[m[1]] || {})[m[2]] = 1; o.any = true; } }
     });
     if (!o.lv && o.any) o.lv = 'x';
     return o;
@@ -92,15 +95,18 @@
   function pool(spec) {
     var p = parse(spec), out = [], G = groups();
     G.forEach(function (g) {
-      if (p.any) { if (!p.g[g.id] && !g.topics.some(function (t) { return p.t[g.id + '/' + t.id]; })) return; }
+      if (p.any) { if (!p.g[g.id] && !g.topics.some(function (t) { return p.t[g.id + '/' + t.id] || p.s[g.id + '/' + t.id]; })) return; }
       else if (!inLevel(g, p.lv)) return;
       g.topics.forEach(function (t) {
-        if (p.any && !p.g[g.id] && !p.t[g.id + '/' + t.id]) return;
-        t.questions.forEach(function (q) { if (lvOk(p.n, q.lv)) out.push({ q: q, g: g, t: t }); });
+        var key = g.id + '/' + t.id, sub = p.any && !p.g[g.id] && !p.t[key] ? p.s[key] : null;
+        if (p.any && !p.g[g.id] && !p.t[key] && !sub) return;
+        t.questions.forEach(function (q) { if (lvOk(p.n, q.lv) && (!sub || sub[q.st])) out.push({ q: q, g: g, t: t }); });
       });
     });
     return out;
   }
+  /* a Családi kvíz egy résztémájának neve (S.csaladi[].subs) */
+  function subTitle(th, id) { var T = (S.csaladi || []).filter(function (x) { return x.id === th; })[0], u = T && (T.subs || []).filter(function (x) { return x.id === id; })[0]; return u ? (u.icon ? u.icon + ' ' : '') + u.title : id; }
   function gLabel(g) { return (g.icon ? g.icon + ' ' : '') + g.title; }
   /* rövid, emberi leírás: „🎒 Általános iskola (1–8. osztály) – vegyesen” · „📜 Történelem – Az ókor, A középkor” */
   function diffLabel(n) { var d = aud(n); return d && d.t ? d.ico + ' ' + d.t + (d.id === 'L' ? ' (' + S.t('könnyűtől a nehézig') + ')' : '') : ''; }
@@ -111,8 +117,8 @@
     var parts = [];
     G.forEach(function (g) {
       if (p.g[g.id]) { parts.push(gLabel(g)); return; }
-      var ts = g.topics.filter(function (t) { return p.t[g.id + '/' + t.id]; });
-      if (ts.length) parts.push(gLabel(g) + ' – ' + ts.map(function (t) { return t.title; }).join(', '));
+      var ts = g.topics.filter(function (t) { return p.t[g.id + '/' + t.id] || p.s[g.id + '/' + t.id]; });
+      if (ts.length) parts.push(gLabel(g) + ' – ' + ts.map(function (t) { var sb = !p.t[g.id + '/' + t.id] && p.s[g.id + '/' + t.id]; return sb ? t.title + ' (' + Object.keys(sb).map(function (x) { return subTitle(t.id, x); }).join(', ') + ')' : t.title; }).join(', '));
     });
     if (!parts.length) return S.t('🎲 Vegyes – az egész tananyagból');
     return parts.length > 3 ? parts.slice(0, 3).join(' · ') + ' ' + S.t('és még {n}', { n: parts.length - 3 }) : parts.join(' · ');
@@ -221,11 +227,16 @@
     var themes = null;
     if (p.any) {
       if (p.g.csaladi) themes = null;
-      else { themes = {}; var hit = false; Object.keys(p.t).forEach(function (k) { if (k.indexOf('csaladi/') === 0) { themes[k.slice(8)] = 1; hit = true; } }); if (!hit) return []; }
+      else {
+        themes = {}; var hit = false;
+        Object.keys(p.s).forEach(function (k) { if (k.indexOf('csaladi/') === 0) { themes[k.slice(8)] = p.s[k]; hit = true; } });
+        Object.keys(p.t).forEach(function (k) { if (k.indexOf('csaladi/') === 0) { themes[k.slice(8)] = 1; hit = true; } });
+        if (!hit) return [];
+      }
     } else if (p.lv && p.lv !== 'csal') return [];
-    return all.filter(function (x) { return x && typeof x.s === 'string' && typeof x.a === 'boolean' && (!themes || themes[x.t]) && lvOk(p.n, x.lv); });
+    return all.filter(function (x) { var th = themes && themes[x.t]; return x && typeof x.s === 'string' && typeof x.a === 'boolean' && (!themes || th === 1 || (th && th[x.st])) && lvOk(p.n, x.lv); });
   }
-  function hasCsal(spec) { var p = parse(spec); return p.lv === 'csal' || !!p.g.csaladi || Object.keys(p.t).some(function (k) { return k.indexOf('csaladi/') === 0; }); }
+  function hasCsal(spec) { var p = parse(spec); return p.lv === 'csal' || !!p.g.csaladi || Object.keys(p.t).concat(Object.keys(p.s)).some(function (k) { return k.indexOf('csaladi/') === 0; }); }
   /* nehézség-választó (a picker alatt jelenik meg, ha Családi kvíz a forrás) */
   function diffChips(n) {
     return '<div class="szt-diff" role="radiogroup" aria-label="' + S.esc(S.t('Nehézség')) + '"><span class="muted">' + S.t('Nehézség:') + '</span> ' + audChips(n, 'szt-dchip') + '</div>';
@@ -237,5 +248,5 @@
       return '<button type="button" class="szt-chip ' + cls + (d.id === n ? ' on' : '') + '" role="radio" aria-checked="' + (d.id === n) + '" data-n="' + d.id + '" title="' + esc(d.d) + '">' + d.ico + ' ' + esc(d.t) + '</button>';
     }).join('');
   }
-  S.szintek = { LEVELS: LEVELS, DIFFS: DIFFS, aud: aud, audChips: audChips, isLadder: function (spec) { return parse(spec).n === 'L'; }, tfPool: tfPool, hasCsal: hasCsal, diffLabel: diffLabel, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel, defaultSpec: defaultSpec, kezdoSzint: kezdoSzint };
+  S.szintek = { subTitle: subTitle, LEVELS: LEVELS, DIFFS: DIFFS, aud: aud, audChips: audChips, isLadder: function (spec) { return parse(spec).n === 'L'; }, tfPool: tfPool, hasCsal: hasCsal, diffLabel: diffLabel, levelOf: levelOf, parse: parse, pool: pool, label: label, picker: picker, bind: bind, read: read, levelOptions: levelOptions, inLevel: inLevel, defaultSpec: defaultSpec, kezdoSzint: kezdoSzint };
 })();
