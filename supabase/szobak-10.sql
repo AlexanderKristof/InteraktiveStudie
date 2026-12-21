@@ -2,6 +2,7 @@
 --   1) saját emoji a játékoslistában (players.emo)
 --   2) ⏭ időzített eredményjelzésnél a gazda / lobbimester azonnal továbbléptethet (settings.st[q+1]) – az idővonal
 --      (mitudi_room_tl) ugyanazt számolja, mint a kliens timeline()-ja
+--   3) a véget ért szoba eredménylistájában (mitudi_room_peek) a játékosok ikonja is benne van
 -- Előfeltétel: szobak.sql … szobak-9.sql. Többször is futtatható.
 -- Futtatás: Supabase → SQL Editor → New query → ezt a teljes fájlt bemásolni → Run.
 
@@ -186,6 +187,47 @@ begin
   k := n; endat := s;
 end $$;
 revoke execute on function public.mitudi_room_tl(text) from public, anon, authenticated;
+
+-- ============================================================ eredménylista: + emo
+create or replace function public.mitudi_room_peek(p_code text)
+  returns table (code text, title text, topic text, status text, seconds int, after_first int, settings jsonb, game int,
+                 created_at timestamptz, started_at timestamptz, next_code text, n_questions int, players int,
+                 is_member boolean, is_host boolean, questions jsonb, results jsonb, closed int, nicks jsonb)
+  language plpgsql volatile security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'nincs_munkamenet' using errcode = '42501'; end if;
+  delete from public.room_peek_fails f where f.user_id = uid and f.at < now() - interval '1 day';
+  if (select count(*) from public.room_peek_fails f where f.user_id = uid and f.at > now() - interval '1 hour') >= 60 then
+    raise exception 'tul_sok_proba' using errcode = 'P0001', hint = 'Túl sok nem létező szobakód – próbáld újra egy óra múlva.';
+  end if;
+  return query
+    select r.code, r.title, r.topic, r.status, r.seconds, r.after_first, r.settings, r.game,
+           r.created_at, r.started_at, r.next_code,
+           case when jsonb_typeof(r.questions) = 'array' then jsonb_array_length(r.questions) else 0 end,
+           (select count(*)::int from public.players p where p.room_code = r.code),
+           exists (select 1 from public.players p where p.room_code = r.code and p.user_id = uid),
+           r.host_id = uid,
+           case when r.status = 'finished' then
+             public.mitudi_q_merge(r.questions, (select rk.keys from public.room_keys rk where rk.room_code = r.code and rk.game = r.game))
+           else null end,
+           case when r.status = 'finished' then (
+             select coalesce(jsonb_agg(jsonb_build_object('n', b.rn, 'nick', b.nick, 'score', b.score, 'correct', b.correct,
+                      'answered', b.answered, 'finished', b.finished, 'answers', b.answers, 'joined_at', b.joined_at,
+                      'game_at', b.game_at, 'game', b.game, 'h', b.user_id = r.host_id, 'emo', b.emo) order by b.rn), '[]'::jsonb)
+             from (select row_number() over (order by p.joined_at, p.id) as rn, p.* from public.players p
+                   where p.room_code = r.code and p.game = r.game order by p.joined_at, p.id limit 100) b)
+           else null end,
+           case when r.status = 'running' then public.mitudi_room_closed(r.code) else null end,
+           case when r.status <> 'finished' then (
+             select coalesce(jsonb_agg(b.nick order by b.joined_at, b.id), '[]'::jsonb)
+             from (select p.nick, p.joined_at, p.id from public.players p where p.room_code = r.code order by p.joined_at, p.id limit 100) b)
+           else null end
+    from public.rooms r where r.code = upper(btrim(coalesce(p_code, '')));
+  if not found then insert into public.room_peek_fails(user_id) values (uid); end if;
+end $$;
+revoke execute on function public.mitudi_room_peek(text) from public, anon;
+grant execute on function public.mitudi_room_peek(text) to authenticated;
 
 -- verziójelző: 10 = van emo oszlop
 create or replace function public.mitudi_room_lm() returns int
