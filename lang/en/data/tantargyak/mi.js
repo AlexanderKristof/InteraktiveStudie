@@ -2,6 +2,7 @@
 STUDIE.addLang('en', {
 "Párosítsd!": "Match them!",
 "gyakorlás": "practice sessions",
+"javítás": "repairs",
 "ellenőrzés": "checking",
 "adatvédelem": "data protection",
 "hőmérséklet": "temperature",

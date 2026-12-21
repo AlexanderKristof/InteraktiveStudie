@@ -3,6 +3,7 @@ STUDIE.addLang('en', {
 "igen": "yes",
 "nem": "no",
 "nincs": "none",
+"Az osztályterem": "The members of the classroom",
 "könnyű": "easy",
 "nehéz": "hard",
 "öt": "five",

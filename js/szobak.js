@@ -1056,8 +1056,19 @@
     }
     function keep(c) { cur = c; if (c.lm) { stLm = c; S.store.set('szoba.lmbeall', c); } else { st = c; S.store.set('szoba.beall3', c); } }
     /* a mentett beállítás elavult lehet (pl. megszűnt téma): az összefoglaló az űrlapon látható állapotot mutassa */
-    function bindSet() { bindForm(det, function (c) { keep(c); main.querySelector('#szb-cmsg').textContent = ''; line(); }); keep(readForm(det)); }
+    /* ⚡ a hub a teljes kérdésbank előtt is megjelenik (a Családi kvíz témáival, js/lazy.js: „szoba/” terv): amíg a bank
+     * töltődik, a mentett beállítást nem írjuk felül az űrlap (esetleg hiányos) állapotával; a betöltés végén az űrlap
+     * a teljes forráslistával újrarajzolódik (a közben választott beállítással) */
+    var part = function () { return S.need && !S.lazyReady; };
+    function bindSet() { bindForm(det, function (c) { keep(c); main.querySelector('#szb-cmsg').textContent = ''; line(); }); if (!part()) keep(readForm(det)); }
     bindSet(); line();
+    if (part()) S.need(function () {
+      var wrap = main.querySelector('#szs-wrap');
+      function redo() { if (wrap.isConnected) { wrap.innerHTML = setForm(cur); bindSet(); line(); } }
+      /* épp az űrlapon dolgozik: ha elhagyta (és nem marad benne), akkor */
+      if (wrap && document.activeElement && wrap.contains(document.activeElement)) wrap.addEventListener('focusout', function f() { setTimeout(function () { if (!wrap.contains(document.activeElement)) { wrap.removeEventListener('focusout', f); redo(); } }, 0); });
+      else if (wrap) redo();
+    });
     /* régi szerver (szobak-8.sql nélkül) – csak meglévő munkamenettel kérdezzük (új látogatót nem léptetünk be névtelenül) */
     loadLib(function (err) { if (err) return; getUid().then(function (id) { if (id) srvVer().then(function () { if (main.isConnected) { oldSrv(det); txtGate(det); line(); } }); }); });
     main.querySelectorAll('input[name="szb-role"]').forEach(function (r) {
@@ -3442,12 +3453,7 @@
     if (cleanup) { try { cleanup(); } catch (e) { /* már lezárva */ } cleanup = null; }
     var code = String((rest && rest[0]) || '').toUpperCase();
     if (!code) {
-      /* a hub szoba-létrehozó űrlapja a kérdésbankból dolgozik: a teljes tananyagot megvárjuk (a #/szoba/KÓD belépő nézet nem vár) */
-      if (S.need && !S.lazyReady) {
-        main.innerHTML = crumbs() + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + S.t('Tananyag betöltése…') + '</div>';
-        var at = location.hash; S.need(function () { if (location.hash === at && main.isConnected) hub(main); });
-        return true;
-      }
+      /* a hub azonnal megjelenik (a Családi kvíz témáival); a teljes kérdésbank a háttérben töltődik, és a szoba létrehozása megvárja */
       hub(main); return true;
     }
     if (!/^[A-Z0-9]{4,8}$/.test(code)) {

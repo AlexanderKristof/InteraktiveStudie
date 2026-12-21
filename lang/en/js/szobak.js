@@ -1,5 +1,6 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/szobak.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+"Osztályterem": "Classroom",
 "– válassz –": "– choose –",
 "▶ Indítás": "▶ Start",
 "mp": "s",
@@ -148,6 +149,7 @@ STUDIE.addLang('en', {
 "Automatikus": "Automatic",
 "Válasz": "Answer",
 "Összesen": "Total",
+"🏫 Osztályterem": "🏫 Classroom",
 "🔗 Link másolása": "🔗 Copy link",
 "A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.": "The rounds mix the selected types in random order – every match is different. Map, drawing, ordering and matching rounds get at least 30 seconds.",
 "-ban/-ben": "(year)",

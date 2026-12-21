@@ -15,6 +15,7 @@ STUDIE.addLang('en', {
 "Összesen:": "Total:",
 "Eltérés": "Difference",
 "✍️ Saját szöveg": "✍️ Your own text",
+"javítás": "repairs",
 "Legjobb eredményed:": "Your best result:",
 "Meséljen egy kicsit magáról!": "Tell me a little about yourself!",
 "önbemutatás, kommunikáció": "self-presentation, communication",

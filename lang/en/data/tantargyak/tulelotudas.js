@@ -2,6 +2,7 @@
 STUDIE.addLang('en', {
 "QR-kód": "QR code",
 "szén-monoxid": "carbon monoxide",
+"javítás": "repairs",
 "időgazdálkodás": "time management",
 "Fontos, de nem sürgős": "Important, but not urgent",
 "Sürgős, de nem fontos": "Urgent, but not important",

@@ -131,6 +131,7 @@ STUDIE.addLang('en', {
 "Pólós webshop": "T-shirt webshop",
 "póló": "T-shirts",
 "Saját tervezésű pólók online. A beszerzési ár a csomagolást és a szállítást is tartalmazza. Online a vevők könnyen összehasonlítják az árakat (nagy árrugalmasság). Karácsony előtt csúcsszezon.": "Self-designed T-shirts online. The purchase price includes packaging and shipping. Online, customers easily compare prices (high price elasticity). Peak season before Christmas.",
+"javítás": "repairs",
 "javítás (alkatrészcsomag)": "repair (parts kit)",
 "Kerékpárjavító műhely. Minden javításhoz egy alkatrészcsomag kell (ez a készlet). Tavasszal és nyáron sorban állnak, télen alig jön valaki.": "Bike repair workshop. Every repair needs a parts kit (this is the stock). In spring and summer people queue up, in winter hardly anyone comes.",
 "készlet": "stock",

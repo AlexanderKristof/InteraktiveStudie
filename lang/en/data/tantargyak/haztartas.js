@@ -3,6 +3,7 @@ STUDIE.addLang('en', {
 "klór": "chlorine",
 "5 perc": "5 min",
 "Százalékszámítás": "Percentages",
+"javítás": "repairs",
 "Kék Vonal": "Kék Vonal (Blue Line)",
 "teljesítmény": "power",
 "Semmit": "Nothing"

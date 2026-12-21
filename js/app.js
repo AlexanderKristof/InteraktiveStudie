@@ -673,7 +673,9 @@
     setNav(''); title(T('Keresés: {q}', { q: q }));
     var res = search(q);
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + T('Keresés') + '</span></nav>' +
-      '<h1>' + T('Keresés: „{q}”', { q: esc(q) }) + '</h1><p class="muted">' + T('{n} találat', { n: res.length }) + '</p>' +
+      '<h1>' + T('Keresés: „{q}”', { q: esc(q) }) + '</h1><p class="muted">' + T('{n} találat', { n: res.length }) +
+      /* ⚡ részbetöltés közben (a tantárgyak, leckék neve már megvan): a teljes tananyaggal az oldal magától frissül */
+      (S.lazyReady === false ? ' · <span class="spin"></span> ' + T('Tananyag betöltése…') : '') + '</p>' +
       (res.length ? '<div class="card results">' + res.slice(0, 60).map(function (it) { return resultRow(it, q); }).join('') + '</div>'
         : '<div class="card empty mt-empty">' + (S.kabala ? S.kabala('magyaraz', 84) : '') + '<p>' + T('Erre még nincs tananyag.') + '</p><p>' + T('Próbáld másképp: rövidebb szóval, vagy nézz körül a <a href="#/">tantárgyak</a> és a <a href="#/felfedezo">felfedező</a> között.') + '</p></div>');
     var input = document.getElementById('search');
@@ -766,8 +768,9 @@
       touched = false;
       /* csak a tananyag-oldalak hivatkoznak sok más fájlra; az oldal-modulok (füzet, labor …) és az Újdonságok saját
        * állapotot is írnak az első megjelenéskor (pl. „láttam”), ezért azokat nem rajzoljuk újra */
-      if (/^(lecke|tantargy|kartyak|felfedezo|egyetem|nyelv|nyelvek|fuzet)$/.test(seg[0])) S.afterLazy(function () {
+      if (/^(lecke|tantargy|kartyak|felfedezo|egyetem|nyelv|nyelvek|fuzet|kereses)$/.test(seg[0])) S.afterLazy(function () {
         if (location.hash !== want || tok !== routeTok || touched) return;
+        index = null; /* a kereső indexe a teljes tananyaggal épüljön újra */
         var y = window.scrollY, log = S.logActivity;
         S.logActivity = function () {}; /* ugyanaz az oldal: ne számoljuk kétszer */
         try { route(); } finally { S.logActivity = log; }
@@ -1174,12 +1177,18 @@
   });
   window.addEventListener('hashchange', route);
   route();
-  /* az első képernyő után a háttérben betöltjük a többi adatot, majd frissítjük a keresőt és a kezdőlapot */
-  if (S.need) setTimeout(function () {
+  /* az első képernyő után a háttérben betöltjük a többi adatot, majd frissítjük a keresőt és a kezdőlapot.
+   * ⚡ Csak az első kirajzolás és egy rövid tétlenség után indul (lassú telefonon se akassza a kezdőlap megjelenését);
+   * mélylinknél a js/lazy.js az oldal terve után amúgy is azonnal folytatja. */
+  function whenIdle(f) {
+    var idle = function () { if (window.requestIdleCallback) window.requestIdleCallback(f, { timeout: 1000 }); else setTimeout(f, 200); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { setTimeout(idle, 0); }); else setTimeout(idle, 30);
+  }
+  if (S.need) whenIdle(function () {
     S.need(function () {
       index = null;
       var a = document.activeElement;
       if (!(location.hash.slice(1) || '/').replace(/^\/+/, '') && !(a && main.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) { var y = window.scrollY; route(); window.scrollTo(0, y); }
     });
-  }, 30);
+  });
 })();

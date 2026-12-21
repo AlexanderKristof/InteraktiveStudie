@@ -30,6 +30,7 @@ STUDIE.addLang('en', {
 "🖨️ Nyomtatható képletlap": "🖨️ Printable formula sheet",
 "képlet": "formulas",
 "a szűrésnek megfelelően": "matching the filter",
+"kalkulátor": "calculator",
 "Még nincs kedvenc képleted. A ☆ csillaggal jelölheted meg őket.": "You have no favourite formulas yet. You can mark them with the ☆ star.",
 "Nincs ilyen képlet. Próbálj más szót (ékezet nélkül is jó).": "No such formula. Try another word (Hungarian words work without accents too).",
 "Jel": "Symbol",

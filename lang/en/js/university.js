@@ -37,5 +37,6 @@ STUDIE.addLang('en', {
 "📊 Gazdaság- és társadalomtudomány": "📊 Economics and social sciences",
 "📚 Egyéb": "📚 Other",
 "📘 BSc – alapképzés": "📘 BSc – bachelor’s level",
+"🎓 MSc – mesterképzés": "🎓 MSc – master’s level",
 "{n} képlet": {"one":"{n} formula","other":"{n} formulas"}
 });

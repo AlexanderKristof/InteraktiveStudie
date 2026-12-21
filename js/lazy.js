@@ -9,7 +9,8 @@
  * #/labor …) csak azt tölti be ELŐSZÖR, ami az oldalhoz kell (a terv a generált data/kezdolap.js „lazy” részében van,
  * lásd tools/kezdolap.js), az oldal megjelenik, a többi a háttérben jön tovább. A js/app.js a teljes betöltés végén
  * az oldalt egyszer újrarajzolja (ha a látogató addig nem kezdett bele), így a kereszthivatkozások (Tudtad?, egyetemi
- * fogalmak, kapcsolódó leckék) is megjelennek. Terv nélküli oldal (#/teszt, #/kereses …) a teljes betöltést várja.
+ * fogalmak, kapcsolódó leckék) is megjelennek. A #/kereses azonnal a kezdőlapi indexből (tantárgy- és leckenevek) keres,
+ * és a teljes betöltés után frissül. Terv nélküli oldal (#/teszt, #/tartalom …) a teljes betöltést várja.
  * Mivel így egyes fájlok a sorrendjük előtt futnak le, a betöltés végén a regiszterek (S.troubles, S.facts …) kulcsainak
  * sorrendjét visszaállítjuk a dokumentumbeli sorrendre – a végeredmény ugyanaz, mint a sima, sorrendi betöltésnél.
  *
@@ -25,7 +26,19 @@
   var state = 0, waiting = []; /* 0: nem indult, 1: folyamatban, 2: kész */
   var total = 0, loaded = 0;
   var list = null, bySrc = {}, next = 0, inflight = 0, inline = false;
-  var MAX = 24; /* egyszerre ennyi háttérkérés: így egy mélylink fájljai nem kerülnek a teljes sor végére */
+  /* egyszerre ennyi háttérkérés: így egy mélylink fájljai nem kerülnek a teljes sor végére; lassú (2G/3G) vagy
+   * adattakarékos kapcsolaton kevesebb, hogy a látogató kattintására kért fájlok ne a sok háttérkérés mögött álljanak */
+  var MAX = (function () {
+    var c = typeof navigator !== 'undefined' && navigator.connection;
+    return c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || '')) ? 6 : 24;
+  })();
+  /* 🔖 tartalom-hash szerinti cím (data/kezdolap.js: STUDIE.lazyVer, tools/kezdolap.js): „fájl.js?v=1a2b3c4d” – a
+   * service worker (sw.js) ezt hálózati ellenőrzés nélkül, a gyorsítótárból adja; új tartalom = új hash = új cím */
+  function ver(src) {
+    var h = S.lazyVer && S.lazyVer[src];
+    return h ? src + '?v=' + h : src;
+  }
+  S.lazyHash = function (src) { return (S.lazyVer && S.lazyVer[src]) || ''; };
   var goal = null; /* a „Tananyag betöltése…” jelző célja: egy terv elemei (vagy null: minden) */
   S.lazyReady = false;
   /* nyelvi csoportok (pl. data-lazy="en"): csak a választott nyelvé töltődik le (js/i18n.js) */
@@ -186,8 +199,8 @@
     if (inline) { runInline(it.el.textContent); done(it); return; }
     inflight++;
     /* 🌍 a modul szótárdarabja előtte fut le (a hibás / hiányzó darab sem akasztja meg a betöltést) */
-    if (it.chunk) insert(it.chunk, function () {});
-    insert(it.src, function () { inflight--; done(it); pump(); });
+    if (it.chunk) insert(ver(it.chunk), function () {});
+    insert(ver(it.src), function () { inflight--; done(it); pump(); });
   }
   /* háttérbetöltés dokumentumsorrendben, legfeljebb MAX függő kéréssel */
   var pending = 0; /* függő tervek: amíg egy mélylink fájljai úton vannak, a háttérsor nem kap új kérést (sávszélesség) */
@@ -235,7 +248,8 @@
     } else if (a === 'nyelv' && b) ids = P.sub['nyelv/' + b];
     else if (a === 'egyetem' && b) ids = P.sub['egyetem/' + b];
     else if (b && P.sub[a + '/' + b]) ids = P.sub[a + '/' + b];
-    else if (a === 'nyelvek' || a === 'ujdonsagok' || a === 'nevjegy' || (S.routes && S.routes[a])) ids = P.route[a];
+    else if (!b && P.route[a + '/']) ids = P.route[a + '/']; /* az oldal al-útvonal nélküli nézete (pl. #/szoba: a gazda hubja) */
+    else if (a === 'nyelvek' || a === 'ujdonsagok' || a === 'nevjegy' || a === 'kereses' || (S.routes && S.routes[a])) ids = P.route[a];
     if (!ids) return null;
     build();
     var out = [];
@@ -287,15 +301,23 @@
     var urls = [];
     function add(u) { if (u && urls.indexOf(u) < 0) urls.push(u); }
     [].forEach.call(document.querySelectorAll('script[src]'), function (el) { add(el.getAttribute('src')); });
-    items().forEach(function (el) { add(el.getAttribute('data-src')); });
+    items().forEach(function (el) { add(ver(el.getAttribute('data-src'))); });
     [].forEach.call(document.querySelectorAll('link[rel="stylesheet"]'), function (el) { add(el.getAttribute('href')); });
     if (S.lang && S.lang !== 'hu') {
       add('lang/' + S.lang + '/mag.js');
-      Object.keys(chunkSet()).forEach(function (src) { add('lang/' + S.lang + '/' + src); });
+      Object.keys(chunkSet()).forEach(function (src) { add(ver('lang/' + S.lang + '/' + src)); });
     }
     urls = urls.filter(function (u) { return !/^(https?:)?\/\//.test(u) || u.indexOf(location.origin) === 0; });
     navigator.serviceWorker.ready.then(function (reg) {
       if (reg.active) reg.active.postMessage({ type: 'warm', urls: urls });
+      /* 🔄 új kiadás (sw.js) települt és vár: most, a teljes betöltés utáni tétlen pillanatban léphet életbe (a sw.js
+       * telepítéskor szándékosan nem lép életbe magától – lásd ott); a következő megnyitáskor már az új változat fut */
+      function skip(w) { if (w && w.state === 'installed') w.postMessage({ type: 'skip' }); }
+      skip(reg.waiting);
+      reg.addEventListener('updatefound', function () {
+        var w = reg.installing;
+        if (w) w.addEventListener('statechange', function () { skip(w); });
+      });
     }).catch(function () {});
   }
 })();

@@ -8,16 +8,22 @@ const path = require('path');
 const vm = require('vm');
 
 const root = path.join(__dirname, '..');
-/* ⚡ a kezdőlap gyorsindító indexe (data/kezdolap.js) generált fájl: ha elavult, itt magától frissül */
-try { if (require('./kezdolap.js').update()) console.log('ℹ data/kezdolap.js (gyorsindító index) frissítve.'); }
-catch (e) { console.log('⚠ data/kezdolap.js frissítése nem sikerült: ' + e.message); }
 /* 🌍 a szótár darabjai (lang/en/mag.js + lang/en/<modul>) a lang/en.js-ből generálódnak: ha elavultak, itt frissülnek */
-try { const n = require('./en-split.js').update(); if (n) console.log('ℹ lang/en/ (szótár-darabok) frissítve: ' + n + ' fájl.'); }
+let staleGen = '';
+try { const n = require('./en-split.js').update(); if (n) { console.log('ℹ lang/en/ (szótár-darabok) frissítve: ' + n + ' fájl.'); staleGen += ' lang/en/'; } }
 catch (e) { console.log('⚠ lang/en/ szótár-darabolás nem sikerült: ' + e.message); }
+/* ⚡ a kezdőlap gyorsindító indexe (data/kezdolap.js) generált fájl: ha elavult, itt magától frissül. A szótárdarabok
+ * UTÁN, mert a lusta fájlok tartalom-hashe (🔖 STUDIE.lazyVer: a sw.js ez alapján tartja örökre a gyorsítótárban a
+ * „fájl?v=hash” címeket) a darabokét is tartalmazza: egy lusta fájl bármilyen módosítása után frissülnie kell. */
+try { if (require('./kezdolap.js').update()) { console.log('ℹ data/kezdolap.js (gyorsindító index, tartalom-hashek) frissítve – commitold!'); staleGen += ' data/kezdolap.js'; } }
+catch (e) { console.log('⚠ data/kezdolap.js frissítése nem sikerült: ' + e.message); }
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script (?:src|data-lazy="[^"]*" data-src)="([^"]+)"><\/script>/g)].map(m => m[1]);
 const errors = [], warns = [];
 const err = (where, msg) => errors.push(where + ': ' + msg);
+/* a CI-ban (GitHub Actions: CI=true) az elavult generált fájl hiba: a feltöltött oldalon a régi hash-ű lusta fájlt
+ * kapná a látogató (a sw.js a hash-t ellenőrzi, és eltérésnél nem tárolja örökre, de a gyors betöltés elvész) */
+if (staleGen && process.env.CI) err('generált fájlok', 'elavult volt:' + staleGen + ' – futtasd helyben a node tools/check.js-t, és commitold az eredményt');
 
 /* a logó melletti verziószám (index.html .brand-ver) egyezzen a service worker gyorsítótárának számával (sw.js CACHE) */
 (function () {

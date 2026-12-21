@@ -27,6 +27,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const crypto = require('crypto');
 
 const root = path.join(__dirname, '..');
 const OUT = 'data/kezdolap.js';
@@ -39,6 +40,9 @@ function entriesOf(html) {
 }
 const isLang = src => /^data\/[a-z]{2}\//.test(src);
 const stripComments = code => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+
+/* 🔖 a fájl tartalmának rövid hashe (SHA-1 első 8 hexa jegye – a sw.js ugyanígy ellenőrzi) */
+const hashOf = src => crypto.createHash('sha1').update(fs.readFileSync(path.join(root, src))).digest('hex').slice(0, 8);
 
 /* ---------- regiszterek pillanatképe: S minden tömb / sima objektum tulajdonságának kulcsai ---------- */
 function snapshot(S) {
@@ -135,6 +139,15 @@ function generate() {
     });
   });
 
+  /* 🔖 tartalom-hash a lusta fájlokhoz (és a nyelvi szótárdarabjaikhoz: lang/<nyelv>/<fájl>): a js/lazy.js „fájl?v=hash”
+   * címen kéri őket, a service worker (sw.js) pedig ezeket örökre a gyorsítótárában tartja (új tartalom = új hash = új cím) */
+  const ver = {};
+  const langDirs = fs.readdirSync(path.join(root, 'lang')).filter(d => /^[a-z]{2}$/.test(d) && fs.statSync(path.join(root, 'lang', d)).isDirectory());
+  entries.filter(e => e.lazy).forEach(e => {
+    ver[e.src] = hashOf(e.src);
+    langDirs.forEach(l => { const c = 'lang/' + l + '/' + e.src; if (fs.existsSync(path.join(root, c))) ver[c] = hashOf(c); });
+  });
+
   const line = x => '  ' + JSON.stringify(x);
   return '/* ⚡ GENERÁLT FÁJL – ne szerkeszd kézzel! Forrás: data/tantargyak/, data/modellek/, js/… – készíti: node tools/kezdolap.js\n' +
     ' * (a tools/check.js és a tools/build-single.js magától frissíti). Gyorsindító index a kezdőlaphoz: a tantárgyak, leckék,\n' +
@@ -142,7 +155,9 @@ function generate() {
     ' * terve (lazy: útvonal → az ELŐSZÖR betöltendő fájlok sorszáma a files listában). Lásd: tools/kezdolap.js. */\n' +
     'STUDIE.addStubs({\n subjects: [\n' + subjects.map(line).join(',\n') + '\n ],\n models: [\n' + models.map(line).join(',\n') +
     '\n ],\n routes: ' + JSON.stringify([...routes].sort()) + ',\n tr: ' + JSON.stringify(trs) + ',\n lazy: {\n' +
-    Object.keys(lazy).map(k => '  ' + k + ': ' + JSON.stringify(lazy[k])).join(',\n') + '\n }\n});\n';
+    Object.keys(lazy).map(k => '  ' + k + ': ' + JSON.stringify(lazy[k])).join(',\n') + '\n }\n});\n' +
+    '/* 🔖 a lusta fájlok tartalom-hashe (js/lazy.js: fájl?v=hash, sw.js: örökre gyorsítótárazható) */\n' +
+    'STUDIE.lazyVer = ' + JSON.stringify(ver).replace(/,"/g, ',\n"') + ';\n';
 }
 
 /* ---------- részbetöltési tervek ---------- */
@@ -243,6 +258,10 @@ function buildPlans(lazyEntries, regBy, S) {
    * #/szoba/KÓD: a belépő játékos azonnal látja a szobát; a bank csak a gazdának kell (űrlap, kérdéssor összeállítása).
    * A lista a modul nem-tananyag függőségei (a szintválasztó, a Dühöngő, a kattintásvédelem / hibalista, a QR-kód). */
   const PARTIAL = { szoba: ['js/szintek.js', 'js/duhongo.js', 'js/rajzkereso.js', 'js/parbaj.js', 'js/szinkron.js'] };
+  /* #/szoba (kód nélkül): a gazda szoba-létrehozó űrlapja azonnal megjelenhet a Családi kvíz témáival (data/csaladi/…,
+   * data/csaladi-parti.js, data/csaladi-blof.js); a „📚 Teljes tananyag” forrásokhoz kellő kérdésbankot a js/szobak.js
+   * maga kéri be (S.need), amikor kell. */
+  const HUB = { szoba: () => order.filter(f => /^data\/csaladi(\/|-|\.js$)/.test(f)) };
   const partial = (base, extra) => {
     const want = new Set(base.concat(extra).filter(f => idx.has(f)));
     /* csak a felsorolt modulok és a fordítócsomagjaik – a kérdésbankot / tananyagot NEM húzzuk be */
@@ -297,6 +316,8 @@ function buildPlans(lazyEntries, regBy, S) {
     const tr = base.some(f => rawUses(f).has('troubles')) ? SMALL : [];
     const set = PARTIAL[r] ? partial(base, PARTIAL[r]) : finalize(base.concat(widgetFiles(wnames), tr));
     if (set) out.route[r] = pack(set);
+    /* al-útvonal nélküli nézet (pl. #/szoba: a gazda hubja) külön tervvel – a js/lazy.js „<oldal>/” kulcson keresi */
+    if (HUB[r]) out.route[r + '/'] = pack(partial(base, PARTIAL[r].concat(HUB[r]())));
   });
   /* a mag (nem lusta) modulok oldalai (pl. #/naptar, #/szulo): azonnal megjelenhetnek, ha nem a teljes tananyagra épülnek */
   entriesOf(html).filter(e => !e.lazy && /^js\//.test(e.src) && fs.existsSync(path.join(root, e.src))).forEach(e => {
@@ -307,8 +328,9 @@ function buildPlans(lazyEntries, regBy, S) {
     const set = finalize([...depsOf(e.src)]);
     if (set && !needsAll(new Set([e.src]))) rs.forEach(r => { if (!out.route[r]) out.route[r] = pack(set); });
   });
-  /* a js/app.js egyszerű, tananyagot nem igénylő oldalai */
-  ['ujdonsagok', 'nevjegy'].forEach(r => { out.route[r] = []; });
+  /* a js/app.js egyszerű, tananyagot nem igénylő oldalai; a kereső (#/kereses) az indexből azonnal keres, a teljes
+   * betöltés után frissül (js/app.js) */
+  ['ujdonsagok', 'nevjegy', 'kereses'].forEach(r => { out.route[r] = []; });
   /* beépített oldalak lusta modullal: nyelvek, egyetemi kurzusok */
   const modOf = fn => order.filter(f => provides.get(f).has(fn));
   const nyelvek = modOf('pageNyelv');
