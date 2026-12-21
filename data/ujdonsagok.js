@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-21-szoba-emoji', date: '2026-12-21', title: '🦊 Saját ikon a szobában, ⏭ átléptethető eredményjelzés, nagyobb igaz/hamis állítás',
+    plus: [['+45', 'választható ikon a játékosnév mellé (👑 a gazdáé marad alapból)'], ['+13', 'témaleírás a Családi kvíznél (mi van a témában, hány kérdés)'], ['+1', 'gomb: ⏭ Tovább most – a gazda átléptetheti az eredményjelzést'], ['33', 'modell maradt a „Keresd meg a rajzon!” körben (69-ből) – csak síkban felismerhető alkatrészekkel'], ['154', 'jól felismerhető alkatrészrajz'], ['≈1,5×', 'nagyobb betűvel az igaz/hamis állítás']],
+    items: [
+      ['🙂 A lobbiban a saját ikonodra bökve másikat választhatsz (állat, arc, tárgy) – a többiek is ezt látják a neved mellett, a ranglistán és a dobogón is', '#/szoba'],
+      ['⚖️ Igaz vagy hamis: az állítás nagy, kiemelt sávban, a kérdés alatt jelenik meg (az eredménynél is felül), és rögtön alatta a magyarázat – pl. hogy mit jelent valójában a német „Gift”', '#/szoba'],
+      ['⏭ Ha a kérdések között időzített az eredményjelzés, a gazda (vagy a lobbimester) egy gombbal azonnal továbbléptethet', '#/szoba'],
+      ['👨‍👩‍👧 Családi kvíz: minden témánál leírás, mi van benne (pl. Sport: foci, olimpia, vízilabda, Forma–1 …)', '#/szoba'],
+      ['📱 Telefonon nem ugrik lejjebb a kérdés, amikor valaki más már válaszolt – a „⚡ Siess!” a számláló mellett jelenik meg; a számtippnél üres a beírómező', '#/szoba'],
+      ['🎯 Keresd meg a rajzon!: kimaradtak a térben elképzelendő, perspektivikus alkatrészrajzok (pl. a klímaberendezés hőcserélői) – csak az alakjukról felismerhető darabok maradtak', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-20-szoba-javitasok', date: '2026-12-20', title: '🛠️ Online szoba: logikai hibák javítása (időzítés, kérdések, pontozás)',
     plus: [['50+', 'javított hiba az online szobában (4 átnézésből)'], ['0', 'témán kívüli kérdés a témás Dühöngőben (előtte: 229 tesztmeccsből)'], ['0', 'elárult válasz egy meccsen belül (előtte: 84 / 300 meccs)'], ['10 mp', 'után indul a következő kérdés, ha a léptető gazda kilépett (előtte 2 perc)']],
     items: [

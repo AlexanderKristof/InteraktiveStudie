@@ -16,6 +16,7 @@
  *     darabok (a legnagyobb összefüggő folt < a rács 4%-a, vagy ritka rajzban < 12%); két szinte azonos kinézetű (a 16×16-os alakrács egyezése tükrözéssel,
  *     forgatással is ≥ 80%, hasonló oldalarány és szín) vagy csak oldalban/méretben különböző nevű (bal/jobb, felső/alsó,
  *     kis/nagy …) alkatrész nem kerül egy kérdésbe.
+ * Ezen felül csak a kézzel válogatott, sziluettjéről felismerhető alkatrészek (OK2D) játszhatnak – ld. lent.
  *
  * A kérdés minden adata a kérdésobjektumban van (a szoba gazdája generálja, mindenki ugyanazt kapja):
  *   { y: 'part', v: 2, lv, m: modell, p: a célalkatrész indexe, n: neve, sci, q, o: [{ p: alkatrész-index, b: [x, y, w, h] }],
@@ -31,6 +32,40 @@
   var N_BY_LV = { 1: 3, 2: 4, 3: 6 };
   var G = 16; /* alakrács */
   var LIM = { rel: 0.05, ar: 0.12, dens: 0.12, ink: 0.1, big: 0.04, dup: 0.8 };
+
+  /* 🖼️ Kézzel válogatott, „2D-ben felismerhető” alkatrészek (modell-azonosító → az alkatrészek id-i, szóközzel elválasztva).
+   * Csak olyan kivágott rajz kerülhet a kérdésbe, amelyet egy átlagos diák / felnőtt felirat és környezet nélkül, pusztán
+   * a lapos sziluettje, jellegzetes kinézete alapján felismer és megkülönböztet a modell többi részétől (fogaskerék, csont,
+   * kerék, szárny, tüdő, propeller …). NEM kerül be: amit szinte térben kellene „összerakni” fejben (izometrikus / perspektivikus
+   * dobozok, lemezek, metszetek – pl. a klíma beltéri háza, kondenzátora, elpárologtatója, inverteres vezérlése), az általános
+   * hasábok, csövek, rétegek, absztrakt tartományok, a csak az összeállításban értelmes darabok, és ami a modell egy másik
+   * részére hasonlít. A táblázatból kimaradt modell (vagy a 3-nál kevesebb jó részű) egyáltalán nem szerepel a játékban;
+   * a felsorolt rész is csak akkor, ha az automatikus szűrőn (measure) is átmegy. Egy szint (3/4/6 lehetőség) csak azokat a
+   * modelleket használja, amelyekben legalább ennyi engedélyezett rész van. A kulcs az alkatrész id-je (a sorrend változhat). */
+  var OK2D = {
+    agy: 'kisagy agytorzs hipofizis kergestest', alaplap: 'socket ram m2 cmos',
+    atomeromu: 'kontenment futoelemek szabalyozorudak turbina generator hutotorony', benzinmotor: 'belt valves pistons crank',
+    csontvaz: 'koponya gerinc mellkas vallov medence combcsont labszar labfej',
+    emesztorendszer: 'gyomor maj epeholyag hasnyalmirigy nyombel vekonybel bolyhok vastagbel',
+    'f1-auto': 'monocoque gumik halo hatso-szarny', ful: 'fulkagylo kalapacs ullo kengyel csiga ivjaratok',
+    gitar: 'hangolo fogolap hanglyuk fedolap', gozmozdony: 'tuzszekreny fustszekreny kerekek fulke szerkocsi',
+    halozat: 'tuzfal router switch ap adatkozpont', helikopter: 'farokrotor farok kabin ciklikus pedalok',
+    holegballon: 'burok egofej propan kosar', karora: 'szamlap kerekmu hajszalrugo billego rugohaz gatlokerek',
+    kerekpar: 'villa kormany nyereg hajtokar lanckerekek', level: 'oszlopos szivacsos kloroplasztisz klorofill sejtfal',
+    madar: 'evezotollak kormanytollak csor sziv', markolo: 'lanctalp fulke gem kanal', meh: 'szarny potroh lep kaptar kasztok',
+    mikroszkop: 'okular objektiv durva allvany', muhold: 'akku lendkerek antenna palya', okostelefon: 'kijelzo kamera hatlap',
+    raketa: 'hasznos-teher burkolat masodik-hajtomu', repulogep: 'torzs pilotafulke szarny fuggoleges hajtomu', sejt: 'mag der ser golgi',
+    tengeralattjaro: 'kulso torony periszkop csavar', tudo: 'legcso jobbtudo baltudo bordak alveolus',
+    tuzoltoauto: 'fulke alvaz tomlodob tomlo', varrogep: 'tu talp orso cerna vaz', vese: 'kereg hugyholyag glomerulus proximalis henle',
+    vitorlashajo: 'hajotest tokesuly kormany arboc orrvitorla', vizeromu: 'gat gephaz trafo hallepcso', vulkan: 'krater retegek hamufelho'
+  };
+  var okSet = {};
+  function okIds(m) {
+    if (!okSet[m.id]) { var o = {}; String(OK2D[m.id] || '').split(' ').forEach(function (k) { if (k) o[k] = 1; }); okSet[m.id] = o; }
+    return okSet[m.id];
+  }
+  function allowed(m, i) { var p = m.parts[i]; return !!(p && p.id && okIds(m)[p.id]); }
+  function nAllowed(m) { var n = 0; (m.parts || []).forEach(function (p, i) { if (allowed(m, i)) n++; }); return n; }
 
   function esc(s) { return S.esc(String(s == null ? '' : s)); }
   function rnd(n) { return Math.floor(Math.random() * n); }
@@ -262,7 +297,7 @@
   }
   function article(w) { w = String(w).replace(/^[^0-9A-Za-zÀ-ž]+/, ''); return /^[aáeéiíoóöőuúüű]/i.test(w) ? 'az' : /^[0-9]/.test(w) ? 'a(z)' : 'a'; }
   function pickOptions(m, M, t, lv, n) {
-    var pool = M.parts.filter(function (r) { return r.ok && r.i !== t && compatible(m, M, t, r.i); }).map(function (r) { return { i: r.i, s: sim(M.parts[t], r) }; });
+    var pool = M.parts.filter(function (r) { return r.ok && r.i !== t && allowed(m, r.i) && compatible(m, M, t, r.i); }).map(function (r) { return { i: r.i, s: sim(M.parts[t], r) }; });
     if (pool.length < n - 1) return null;
     pool = shuf(pool);
     if (lv === 1) pool.sort(function (a, b) { return a.s - b.s; });
@@ -286,11 +321,12 @@
   function make(used, cfg) {
     used = used || {};
     var lv = level(cfg), n = N_BY_LV[lv];
-    var ids = shuf(Object.keys(S.models || {}).filter(function (k) { var m = S.models[k]; return S.isTr(m) && m.parts && m.parts.length >= n; }));
+    var ids = shuf(Object.keys(S.models || {}).filter(function (k) { var m = S.models[k]; return S.isTr(m) && m.parts && nAllowed(m) >= n; }));
     ids.sort(function (a, b) { return (used[a] ? 1 : 0) - (used[b] ? 1 : 0); });
     for (var t = 0; t < ids.length && t < 12; t++) {
       var m = S.models[ids[t]], M = measure(m); if (!M) return null;
-      var targets = shuf(M.parts.filter(function (r) { return r.ok; }).map(function (r) { return r.i; }));
+      if (M.parts.filter(function (r) { return r.ok && allowed(m, r.i); }).length < n) continue;
+      var targets = shuf(M.parts.filter(function (r) { return r.ok && allowed(m, r.i); }).map(function (r) { return r.i; }));
       for (var k = 0; k < targets.length && k < 6; k++) {
         var opt = pickOptions(m, M, targets[k], lv, n); if (!opt) continue;
         var ti = targets[k], p = m.parts[ti], order = shuf(opt), nm = plain(p.name), sci = lv === 3 ? sciOf(p) : '';
@@ -430,5 +466,5 @@
   var HINT = S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.');
 
   S.rajzkereso = { make: make, body: body, mount: mount, ready: ready, encode: encode, decode: decode, grade: grade, ans: ans, fb: fb,
-    measure: measure, level: level, sim: sim, nearDup: nearDup, core: core, cardSvg: cardSvg, HINT: HINT, N: N_BY_LV, LIM: LIM };
+    measure: measure, level: level, sim: sim, nearDup: nearDup, core: core, cardSvg: cardSvg, HINT: HINT, N: N_BY_LV, LIM: LIM, OK2D: OK2D, allowed: allowed };
 })();
