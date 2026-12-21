@@ -630,7 +630,7 @@ STUDIE.addIgazHamis([
   { s: 'A bankjegyek vízjele a fény felé tartva válik láthatóvá.', a: true, x: 'A vízjel a papír gyártásakor készül, ezért nagyon nehéz hamisítani.', t: 'hetkoznapi', lv: 1, st: 'penz' },
   { s: 'Az 5 forintos érmén nagy kócsag látható.', a: true, x: 'A 20 forintoson például a magyar nőszirom szerepel.', t: 'hetkoznapi', lv: 2, st: 'penz' },
   { s: 'A bank telefonon bármikor elkérheti a bankkártya PIN-kódját.', a: false, x: 'A bank soha nem kéri el a PIN-kódot; aki ilyet kér, szinte biztosan csaló.', t: 'hetkoznapi', lv: 1, st: 'penz' },
-  { s: 'A 20 000 forintos bankjegyen Széchenyi István látható.', a: false, x: 'A 20 000 forintoson Deák Ferenc, a 10 000-esen Széchenyi István látható.', t: 'hetkoznapi', lv: 3, st: 'penz' },
+  { s: 'A 20 000 forintos bankjegyen Széchenyi István látható.', a: false, x: 'A 20 000 forintoson Deák Ferenc, Széchenyi István az 5000-esen, a 10 000-esen Szent István látható.', t: 'hetkoznapi', lv: 3, st: 'penz' },
   { s: 'A tengeri mérföld hosszabb, mint a szárazföldi mérföld.', a: true, x: 'A tengeri mérföld 1852 méter, a szárazföldi kb. 1609 méter.', t: 'hetkoznapi', lv: 2, st: 'mertek' },
   { s: 'Magyarországon a hagyomány szerint karácsonykor a Jézuska hozza az ajándékot.', a: true, x: 'Sok más országban a Mikulás vagy a Télapó hozza a karácsonyi ajándékot.', t: 'hetkoznapi', lv: 1, st: 'szokasok' },
   { s: 'Szilveszter az év első napja.', a: false, x: 'Szilveszter az év utolsó napja, december 31.; az év első napja újév.', t: 'hetkoznapi', lv: 1, st: 'szokasok' },

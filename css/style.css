@@ -6410,3 +6410,74 @@ html.ts-tb-lock, html.ts-tb-lock body { overflow: hidden; }
 .szb-emoo { font-size: 1.4rem; line-height: 1; padding: 6px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
 .szb-emoo.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
 .szb-emoo:hover, .szb-emoo:focus-visible { border-color: var(--accent); }
+
+/* ============ 🎉 Párbajszoba – külön játékmódok (js/szobak.js: 🗳️ Ki a legvalószínűbb?, 🎚️ Ráhangolódó, ❤️ Ki marad állva?, 💰 Licitkvíz) és 🏅 Különdíjak ============ */
+.szs-mlist { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 2px; font-size: .86rem; color: var(--muted); }
+.szs-mlist li { padding: 3px 8px; border-radius: 8px; border-left: 3px solid transparent; }
+.szs-mlist li.on { color: var(--fg); background: var(--accent-soft); border-left-color: var(--accent); }
+.szs-party { margin: 0 0 10px; }
+.szp-tag { background: var(--warn-soft); }
+.szp-lives { margin: 6px 0 2px; font-size: 1.6rem; letter-spacing: 2px; line-height: 1.2; }
+.szp-lives.out { font-size: 1.3rem; color: var(--bad); }
+.szp-lives small { font-size: .9rem; letter-spacing: 0; font-weight: 700; }
+.szp-hearts { font-size: .72rem; letter-spacing: 0; white-space: nowrap; }
+.szb-board li.szp-out { opacity: .6; }
+.szb-fb.szp-dead { background: var(--bad-soft); color: var(--bad); font-weight: 700; padding: 10px 12px; border-radius: 10px; }
+.szp-lost, .szp-surv { flex-basis: 100%; font-size: .95rem; font-weight: 700; }
+.szp-stake { margin: 6px 0; padding: 6px 12px; border-radius: 10px; background: var(--warn-soft); color: var(--fg); display: inline-block; }
+/* 🗳️ szavazás: nagy névgombok */
+.szp-vote { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.szp-vote .szb-opt { min-height: 56px; font-size: 1.05rem; font-weight: 600; }
+.szp-emo { font-size: 1.6rem; line-height: 1; flex: none; }
+.szp-vn { flex: 1; min-width: 0; }
+.szp-vcnt { margin-left: auto; font-size: 1.2rem; }
+.szp-crown { font-size: 1.2rem; margin: 8px 0; }
+.szp-bars { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.szp-bars li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 2em; gap: 10px; align-items: center; }
+.szp-bars li.top .szp-bn { font-weight: 700; }
+.szp-bn { overflow-wrap: anywhere; }
+.szp-bar { height: 16px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.szp-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.szp-bars li.top .szp-bar i { background: var(--brand-2); }
+.szp-bars b { text-align: right; }
+.szp-agree { margin: 6px 0; }
+/* 🎚️ skála: 1…10 gombsor + nagy számkijelző */
+.szp-scale { display: grid; gap: 8px; }
+.szp-big { justify-self: center; min-width: 2.2em; text-align: center; font-size: 3rem; font-weight: 800; line-height: 1.1; color: var(--accent); }
+.szb-opts.szp-btns { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.szp-btns .szb-opt { justify-content: center; text-align: center; padding: 6px 0; min-height: 52px; font-size: 1.2rem; font-weight: 700; }
+.szp-ends { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; color: var(--muted); }
+.szp-ends span:last-child { text-align: right; }
+.szp-avg { font-size: 1.2rem; margin: 8px 0; }
+.szp-track { position: relative; height: 40px; margin: 8px 14px 10px; border-bottom: 4px solid var(--line); }
+.szp-pin { position: absolute; bottom: 4px; transform: translateX(-50%); font-size: 1.4rem; line-height: 1; }
+.szp-pin.me { filter: drop-shadow(0 0 3px var(--accent)); }
+.szp-avgm { position: absolute; bottom: -8px; top: -4px; width: 4px; transform: translateX(-50%); background: var(--brand-2); border-radius: 2px; }
+/* 💰 licit */
+.szp-topic { font-size: 1.1rem; margin: 6px 0; }
+.szp-have { margin: 0 0 8px; }
+.szb-opts.szp-bets { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.szp-bets .szb-opt { flex-direction: column; justify-content: center; text-align: center; min-height: 64px; font-size: 1.15rem; gap: 2px; }
+.szp-bets .szp-all { border-color: var(--brand-2); }
+.szp-bets small { font-size: .85rem; color: var(--muted); }
+/* ❤️ dobogó: a túlélők */
+.szb-pod.szp-surv { box-shadow: 0 0 0 3px var(--ok) inset; }
+.szp-survt { color: var(--ok); font-weight: 700; }
+.szb-board li.szp-surv .szb-nm { font-weight: 700; }
+/* 🏅 Különdíjak – lefotózható kártyasor */
+.szp-awards { margin: 16px 0; }
+.szp-awards h3 { margin: 0 0 8px; }
+.szp-aw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.szp-aw { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 10px; border-radius: var(--radius); background: linear-gradient(160deg, var(--warn-soft), var(--surface-2)); border: 1px solid var(--line); min-width: 0; }
+.szp-aw-ico { font-size: 2.6rem; line-height: 1.1; }
+.szp-aw-t { font-size: 1.05rem; }
+.szp-aw-who { font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .szb-opts.szp-btns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .szb-opts.szp-bets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .szp-vote { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .szp-bars li { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) 2em; gap: 8px; }
+  .szp-aw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .szp-big { font-size: 2.4rem; }
+}
+.szb-rb-me.wait { background: var(--warn-soft); color: var(--fg); }

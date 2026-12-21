@@ -150,6 +150,8 @@ STUDIE.addLang('en', {
 "🔗 Link másolása": "🔗 Copy link",
 "A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.": "The rounds mix the selected types in random order – every match is different. Map, drawing, ordering and matching rounds get at least 30 seconds.",
 "-ban/-ben": "(year)",
+"könnyű": "easy",
+"nehéz": "hard",
 "Nehézség": "Difficulty",
 "pötty": "dot",
 "Pontozás": "Scoring",

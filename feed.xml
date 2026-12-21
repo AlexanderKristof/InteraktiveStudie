@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>MiTudiv83 – Újdonságok</title>
+    <title>MiTudiv84 – Újdonságok</title>
     <link>https://mitudi.hu/#/ujdonsagok</link>
     <atom:link href="https://mitudi.hu/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Mi került fel legutóbb: új tantárgyak, leckék, kvízek, játékok és eszközök – ingyenes, offline is működő interaktív tananyag.</description>
     <language>hu</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
     <docs>https://www.rssboard.org/rss-specification</docs>
+    <item>
+      <title>🎉 4 új családi játékmód, különdíjak és 13 új Családi kvíz-téma</title>
+      <link>https://mitudi.hu/#/szoba</link>
+      <guid isPermaLink="false">https://mitudi.hu/#/ujdonsagok?id=2026-12-22-parti-modok</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+      <description>&lt;p&gt;&lt;b&gt;+4&lt;/b&gt; új játékmód a szobában (Ki a legvalószínűbb?, Ráhangolódó, Ki marad állva?, Licitkvíz) · &lt;b&gt;+13&lt;/b&gt; új Családi kvíz-téma · &lt;b&gt;+1950&lt;/b&gt; új Családi kvíz-kérdés · &lt;b&gt;+540&lt;/b&gt; új igaz/hamis állítás · &lt;b&gt;+100&lt;/b&gt; új résztéma · &lt;b&gt;+270&lt;/b&gt; parti-kérdés a két új szavazós/skálás módhoz · &lt;b&gt;+47&lt;/b&gt; új számtipp-kérdés a Dühöngőben · &lt;b&gt;+6&lt;/b&gt; különdíj a meccsek végén&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🗳️ Ki a legvalószínűbb? – mindenki titokban rászavaz valakire a szobából („Ki felejti el leggyakrabban, hova tette a telefonját?”); aki a többséggel egyezik, pontot kap&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🎚️ Ráhangolódó – 1-től 10-ig jelölsz („Mennyire jó ötlet ananászt tenni a pizzára?”); az nyer, aki a család átlagához a legközelebb van&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;❤️ Ki marad állva? – gyors igaz/hamis 3 élettel; aki rontott, életet veszít, aki talpon marad, nagy bónuszt kap&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;💰 Licitkvíz – előbb csak a témát látod, és felteszed a tétet (akár mindent); jó válasznál nyersz, rossznál veszítesz&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🏅 Különdíjak minden meccs végén: ⚡ Villámgyors, 🔥 Hibátlan sorozat, 🎯 Mesterlövész, 🤝 Családi hangoló, 💥 Legbátrabb, 🦸 Talpon maradt&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mitudi.hu/#/szoba&quot;&gt;🧓 Új Családi kvíz-témák: Generációk harca (szleng és retró), Popkultúra, Régen és ma, Emoji-fejtörő, Tévhitek és rejtélyek, Állatok kontra emberek, Rekordok és extrém világ, Agy és viselkedés, Hétköznapi túlélés és praktikák, Pénz, munka és nagyvilág, Logók és márkák, Street food és ételek eredete, Jövő, sci-fi és technika&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+    </item>
     <item>
       <title>🧩 Családi kvíz: szétbontott résztémák, +456 új kérdés</title>
       <link>https://mitudi.hu/#/szoba</link>

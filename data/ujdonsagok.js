@@ -3,6 +3,18 @@
 (function () {
   var N = STUDIE.addNews;
 
+  N({ id: '2026-12-22-parti-modok', date: '2026-12-22', title: '🎉 4 új családi játékmód, különdíjak és 13 új Családi kvíz-téma',
+    plus: [['+4', 'új játékmód a szobában (Ki a legvalószínűbb?, Ráhangolódó, Ki marad állva?, Licitkvíz)'], ['+13', 'új Családi kvíz-téma'], ['+1950', 'új Családi kvíz-kérdés'], ['+540', 'új igaz/hamis állítás'], ['+100', 'új résztéma'], ['+270', 'parti-kérdés a két új szavazós/skálás módhoz'], ['+47', 'új számtipp-kérdés a Dühöngőben'], ['+6', 'különdíj a meccsek végén']],
+    items: [
+      ['🗳️ Ki a legvalószínűbb? – mindenki titokban rászavaz valakire a szobából („Ki felejti el leggyakrabban, hova tette a telefonját?”); aki a többséggel egyezik, pontot kap', '#/szoba'],
+      ['🎚️ Ráhangolódó – 1-től 10-ig jelölsz („Mennyire jó ötlet ananászt tenni a pizzára?”); az nyer, aki a család átlagához a legközelebb van', '#/szoba'],
+      ['❤️ Ki marad állva? – gyors igaz/hamis 3 élettel; aki rontott, életet veszít, aki talpon marad, nagy bónuszt kap', '#/szoba'],
+      ['💰 Licitkvíz – előbb csak a témát látod, és felteszed a tétet (akár mindent); jó válasznál nyersz, rossznál veszítesz', '#/szoba'],
+      ['🏅 Különdíjak minden meccs végén: ⚡ Villámgyors, 🔥 Hibátlan sorozat, 🎯 Mesterlövész, 🤝 Családi hangoló, 💥 Legbátrabb, 🦸 Talpon maradt', '#/szoba'],
+      ['🧓 Új Családi kvíz-témák: Generációk harca (szleng és retró), Popkultúra, Régen és ma, Emoji-fejtörő, Tévhitek és rejtélyek, Állatok kontra emberek, Rekordok és extrém világ, Agy és viselkedés, Hétköznapi túlélés és praktikák, Pénz, munka és nagyvilág, Logók és márkák, Street food és ételek eredete, Jövő, sci-fi és technika', '#/szoba']
+    ]
+  });
+
   N({ id: '2026-12-21-resztemak-feltoltes', date: '2026-12-21', title: '🧩 Családi kvíz: szétbontott résztémák, +456 új kérdés',
     plus: [['+456', 'új Családi kvíz-kérdés (mind a 13 témában)'], ['+140', 'új igaz/hamis állítás'], ['+5', 'résztéma (pl. Küzdősportok, Időjárás és jelenségek, Fizika, Kémia, Mese, Film és zene)']],
     items: [

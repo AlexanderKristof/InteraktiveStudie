@@ -296,6 +296,7 @@
     if (!x || typeof x !== 'object') return '';
     var y = x.y || 'mc';
     if (y === 'mc') return x.q + (Array.isArray(x.o) && typeof x.a === 'number' && x.o[x.a] != null ? '|' + String(x.o[x.a]) : ''); /* = bankTxt */
+    if (y === 'bet') return '';
     return y === 'tf' ? (x.dv ? x.q : x.st || x.q) : y === 'pair' ? x.q + ' ' + (x.l || []).join('|') : y === 'ord' ? x.q + ' ' + (x.o || []).slice().sort().join('|') : x.q;
   }
   /* n elem a listából: előbb a még nem látottak (véletlen sorrendben), aztán a legrégebben látottak */
@@ -350,7 +351,46 @@
     return balance(S.duhongo.make({ pool: poolFor(key), tfs: S.szintek.tfPool ? S.szintek.tfPool(key || '') : [], n: n, types: types, mcq: mcQuestion, seconds: sec, k: key || '',
       fresh: function (list, k, txt) { return fresh(list, k, isBank(list) ? bankTxt : txt); }, txt: qText }));
   }
-  function isMixQ(Q) { return Array.isArray(Q) && Q.some(function (x) { return x && x.y; }); }
+  function isMixQ(Q) { return Array.isArray(Q) && Q.some(function (x) { return x && x.y && !x.gm; }); }
+  /* 🎉 Külön játékmódok (cfg.gm; a kérdés „gm” mezője is jelzi – így a pontozás a kérdéssorból is tudja):
+   *   vote  – 🗳️ Ki a legvalószínűbb? (y: 'vote', o: a játékosok nevei, pid: a players.id-k – az indításkor töltve)
+   *   scale – 🎚️ Ráhangolódó (y: 'scale', lo / hi: a skála két végének felirata)
+   *   elet  – ❤️ Ki marad állva? (y: 'tf' a választott témából, 3 élet)
+   *   licit – 💰 Licitkvíz (minden kérdés két kör: y: 'bet' – a tét, majd a feleletválasztós kérdés)
+   * A vote / scale / bet körnek nincs megoldása: „a: 0” álmegoldás (a szerver ezt is a kulcsok közé teszi), a pontozás nem tőle függ.
+   * A kérdések a data/csaladi-parti.js-ből (S.partiKerdesek = { vote: [{q, k}], scale: [{q, lo, hi, k}] }) jönnek. */
+  var GMS = ['vote', 'scale', 'elet', 'licit'], LIC_N = 25, LIC0 = 1000, BETS = [100, 300, 500], LIVES = 3, SURV = 2000;
+  var GMI = {
+    vote: { ico: '🗳️', t: S.t('Ki a legvalószínűbb?'), d: S.t('Nincs jó válasz: titokban rászavazol valakire a szobából – aki a családdal egyezik, pontot kap.') },
+    scale: { ico: '🎚️', t: S.t('Ráhangolódó'), d: S.t('1–10-es skálán tippelsz – aki a legközelebb van a család átlagához, viszi a legtöbb pontot.') },
+    elet: { ico: '❤️', t: S.t('Ki marad állva?'), d: S.t('Gyors igaz/hamis sorozat 3 élettel – aki utoljára talpon marad, nagy bónuszt kap.') },
+    licit: { ico: '💰', t: S.t('Licitkvíz'), d: S.t('Minden kérdés előtt licitálsz a pontjaidból: jó válasz = +tét, rossz = −tét.') }
+  };
+  var MODE_D = { '': S.t('Feleletválasztós kérdések a választott témából – a gyors és pontos válasz ér a legtöbbet.'), d: S.t('Vegyes körök: térkép, számtipp, sorba rendezés, párosítás, igaz/hamis…') };
+  var LVN = { 1: S.t('könnyű'), 2: S.t('közepes'), 3: S.t('nehéz') };
+  function isParty(gm) { return gm === 'vote' || gm === 'scale'; }
+  function partiList(t) {
+    var P = S.partiKerdesek, a = P && Array.isArray(P[t]) ? P[t] : [];
+    return a.filter(function (x) { return x && typeof x.q === 'string' && x.q.trim(); });
+  }
+  /* a kör ideje: vote / scale legfeljebb 20 mp, a tét 15 mp, az igaz/hamis sorozat legfeljebb 15 mp – de sosem több a beállítottnál */
+  function gmSec(c, y) { return y === 'bet' || y === 'tf' ? Math.min(15, c.s) : y === 'vote' || y === 'scale' ? Math.min(20, c.s) : c.s; }
+  function gmName(gm) { return GMI[gm] ? GMI[gm].ico + ' ' + GMI[gm].t : ''; }
+  function buildGm(c) {
+    if (isParty(c.gm)) return fresh(partiList(c.gm), c.n, function (x) { return x.q; }).map(function (x) {
+      var o = { y: c.gm, gm: c.gm, q: String(x.q).slice(0, 300), a: 0, sec: gmSec(c, c.gm), s: gmName(c.gm) };
+      if (c.gm === 'vote') { o.o = []; o.pid = []; } else { o.lo = String(x.lo || '').slice(0, 60); o.hi = String(x.hi || '').slice(0, 60); }
+      return o;
+    });
+    if (c.gm === 'elet') return makeMix(c.k, c.n, ['tf'], gmSec(c, 'tf')).map(function (x) { x.gm = 'elet'; x.sec = gmSec(c, 'tf'); return x; });
+    var out = [];
+    balance(ladder(pick(poolFor(c.k), c.n, c.k, bankTxt), c.k).map(function (it) { var x = mcQuestion(it); x.lv = lvOf(it); return x; })).forEach(function (x) {
+      x.gm = 'licit'; x.sec = c.s;
+      out.push({ y: 'bet', gm: 'licit', q: S.t('💰 Mennyit teszel fel a következő kérdésre?'), s: x.s, lv: x.lv, a: 0, sec: gmSec(c, 'bet') });
+      out.push(x);
+    });
+    return out;
+  }
   function typesIn(Q) { var o = []; (Q || []).forEach(function (x) { var y = (x && x.y) || 'mc'; if (o.indexOf(y) < 0) o.push(y); }); return o; }
   /* c: a beállítás – a vendég gépén a teljes tananyag betöltése előtt (gyors belépés) a gazda által elmentett felirat (kl) */
   function labelFor(key, c) {
@@ -396,6 +436,9 @@
       s: Math.max(5, Math.min(lm ? 240 : 120, Math.round(+c.s) || 60)), x: c.x == null || !isFinite(+c.x) ? 20 : Math.max(0, Math.min(120, Math.round(+c.x))),
       ty: Array.isArray(c.ty) && (ty.length || !c.ty.length) ? ty : defTypes(c.k), /* a szándékosan üres választás üres marad (checkCfg jelzi) */
       cup: !lm && (+c.cup === 3 || +c.cup === 5) ? +c.cup : 0 }; /* cup: 0 = egyszeri meccs, 3 / 5 = bajnokság ennyi meccsből */
+    /* 🎉 gm: külön játékmód ('' | 'vote' | 'scale' | 'elet' | 'licit') – lobbimester-szobában nincs; mellette nincs Dühöngő */
+    o.gm = !lm && GMS.indexOf(c.gm) >= 0 ? c.gm : '';
+    if (o.gm) { o.d = 0; if (o.gm === 'licit') o.n = Math.min(o.n, LIC_N); } /* licit: n kérdés = 2n kör (players.answers, kérdéstömb) */
     if (c.kl) o.kl = String(c.kl).slice(0, 160);
     if (!lm) { o.rv = c.rv == null || c.rv === '' || !isFinite(+c.rv) ? 10 : Math.max(3, Math.min(30, Math.round(+c.rv))); o.man = +c.man ? 1 : 0; }
     if (lm) {
@@ -408,9 +451,10 @@
     }
     return o;
   }
-  function cfgSig(c) { c = normCfg(c); return JSON.stringify([c.d, c.k, c.n, c.s, c.x, c.d ? c.ty.slice().sort() : 0, c.cup, c.man, c.rv].concat(c.lm ? [c.p, c.b, c.src, c.pk, c.pt] : [])); }
+  function cfgSig(c) { c = normCfg(c); return JSON.stringify([c.d, c.k, c.n, c.s, c.x, c.d ? c.ty.slice().sort() : 0, c.cup, c.man, c.rv].concat(c.lm ? [c.p, c.b, c.src, c.pk, c.pt] : [], c.gm ? ['gm:' + c.gm] : [])); }
   function buildQs(c) {
     if (c.lm) { var lk = c.src === 'pakli' || c.src === 'kosar' ? '' : c.k; return balance(ladder(pick(lmPool(c), c.n, lk, bankTxt), lk).map(function (it) { var x = mcQuestion(it); x.sec = c.s; return x; })); } /* sec: 120 mp fölött is (a rooms.seconds legfeljebb 120) */
+    if (c.gm) return buildGm(c);
     return c.d ? makeMix(c.k, c.n, c.ty, c.s) : makeQuestions(c.k, c.n);
   }
   /* a szerver változata (supabase/szobak-7/8.sql: mitudi_room_lm() = 7 / 8; 0 = egyik sem) – a szobak-8.sql nélkül
@@ -433,7 +477,8 @@
   function topicOf(c) {
     var k = c.k.length <= 150 ? c.k : (c.k.split(',').filter(function (t) { return /^L:/.test(t); })[0] || '');
     if (c.lm) return ((c.src === 'bank' ? k : '') + '|🎓 ' + srcLabel(c)).slice(0, 200);
-    return (k + '|' + (c.d ? '🔥 ' + DH + ' · ' : '') + labelFor(c.k)).slice(0, 200);
+    if (isParty(c.gm)) return ('|' + gmName(c.gm)).slice(0, 200);
+    return (k + '|' + (c.d ? '🔥 ' + DH + ' · ' : c.gm ? gmName(c.gm) + ' · ' : '') + labelFor(c.k)).slice(0, 200);
   }
   function checkCfg(c) {
     if (c.lm) {
@@ -441,6 +486,8 @@
       if (lmPool(c).length) return '';
       return c.src === 'pakli' ? S.t('Ebben a pakliban nincs használható kérdés (legalább 2 válaszlehetőség kell).') : c.src === 'kosar' ? S.t('A Kérdés-összeállító kosara üres – előbb válogass bele kérdéseket.') : S.t('Ehhez a témához túl kevés a kérdés – válassz bővebb témát.');
     }
+    if (isParty(c.gm)) return partiList(c.gm).length >= 3 ? '' : S.t('A parti-kérdések még nem töltődtek be – próbáld újra pár másodperc múlva.');
+    if (c.gm === 'elet') { var ce = poolCap(c); return ce != null && ce < 3 ? S.t('Ehhez a témához túl kevés az igaz/hamis állítás – válassz bővebb témát.') : ''; }
     if (c.d && !c.ty.length) return S.t('Válassz legalább egy játékfajtát a Dühöngőhöz.');
     if (!c.d && poolFor(c.k).length < 3) return S.t('Ehhez a témához túl kevés a kérdés – válassz bővebb témát.');
     if (c.d) { var cp = poolCap(c); if (cp != null && cp < 1) return S.t('A kijelölt játékfajtákhoz ebben a témában nincs elég kérdés – válassz bővebb témát vagy több játékfajtát.'); }
@@ -450,6 +497,11 @@
    * Dühöngőnél a js/duhongo.js S.duhongo.capacity(cfg)-ja mondja meg (ha van). */
   function poolCap(c) {
     if (c.lm) return lmPool(c).length;
+    if (isParty(c.gm)) return partiList(c.gm).length;
+    if (c.gm === 'elet') {
+      var E = S.duhongo; if (!E || typeof E.capacity !== 'function') return null;
+      try { var ve = +E.capacity({ pool: poolFor(c.k), tfs: S.szintek.tfPool ? S.szintek.tfPool(c.k || '') : [], n: c.n, types: ['tf'], ty: ['tf'], k: c.k || '', s: c.s, seconds: c.s, d: 1 }); return isFinite(ve) ? Math.max(0, Math.floor(ve)) : null; } catch (e) { return null; }
+    }
     if (!c.d) return poolFor(c.k).length;
     var D = S.duhongo; if (!D || typeof D.capacity !== 'function') return null;
     try {
@@ -462,7 +514,7 @@
   function setTxt(s, x, longer) { return s + S.t(' mp gondolkodás') + (longer ? S.t(' (egyes körfajták több időt kapnak)') : '') + (x && x < s ? ' · ' + S.t('{n} mp, ha valaki már válaszolt', { n: x }) : ''); } /* x ≥ s: nincs hatása */
   function longer(c) { var D = S.duhongo; return !!(c.d && D && c.ty.some(function (t) { return D.TYPES[t].min > c.s; })); }
   function cupName(n) { return n ? S.t('🏆 Bajnokság {n} meccsből', { n: n }) : S.t('🎯 Egyszeri meccs'); }
-  function modeName(c) { return c.lm ? S.t('🎓 Lobbimester – kivetítős osztálykvíz') : c.d ? S.t('🔥 Dühöngő (vegyes játékfajták)') : S.t('📝 Klasszikus kvíz (feleletválasztós)'); }
+  function modeName(c) { return c.lm ? S.t('🎓 Lobbimester – kivetítős osztálykvíz') : c.gm ? gmName(c.gm) : c.d ? S.t('🔥 Dühöngő (vegyes játékfajták)') : S.t('📝 Klasszikus kvíz (feleletválasztós)'); }
   /* a beállítások űrlapja (hub és lobbi) – osztály-alapú mezők, több példány is lehet egy oldalon */
   /* o.lock: folyamatban lévő bajnokság (a formátum nem váltható) · o.noCup: régi séma, nincs bajnokság */
   function opts(list, cur, fmt) { return list.concat(list.indexOf(cur) < 0 ? [cur] : []).sort(function (a, b) { return a - b; }).map(function (n) { return '<option value="' + n + '"' + (n === cur ? ' selected' : '') + '>' + esc(fmt(n)) + '</option>'; }).join(''); }
@@ -507,7 +559,20 @@
     magyar: 'hungarikumok, magyar találmányok és feltalálók, épületek, hagyományok, ünnepek',
     kvizest: 'vegyes kvízkérdések mindenből: mesék, filmek, híres mondások, állatok, történelem',
     szolasok: 'közmondások és szólások jelentése, szavak eredete, rövidítések, nyelvi fejtörők',
-    suli: 'matek, nyelvtan, irodalom, fizika, kémia, biológia, földrajz, informatika – az érdekes oldalukról'
+    suli: 'matek, nyelvtan, irodalom, fizika, kémia, biológia, földrajz, informatika – az érdekes oldalukról',
+    generaciok: 'mai szleng és netes kifejezések kontra retró szavak, tárgyak, iskola és nasi régen',
+    popkultura: 'világsztárok, magyar zene és filmek, mozi, sorozatok, rajzfilmek, videojátékok',
+    'regen-ma': 'számítógép, telefon, tévé, közlekedés, pénz, iskola és háztartás – régen és ma',
+    emoji: 'emojikba rejtett mesék, filmek, közmondások, dalok, ételek és helyek – fejtsd meg!',
+    tevhitek: 'amit sokan rosszul tudnak: állatos és egészségügyi tévhitek, Mandela-effektus, városi legendák, rejtélyek',
+    'allat-ember': 'ki a gyorsabb, erősebb, okosabb? Állati szuperképességek az emberi teljesítmény mellett',
+    rekordok: 'legmagasabb, legmélyebb, leghidegebb – extrém helyek, csúcsteljesítmények, fura törvények',
+    pszichologia: 'alvás és álmok, emlékezet, érzékcsalódások, gondolkodási csapdák, testbeszéd, híres kísérletek',
+    praktikak: 'mosás, konyha, barkács, autó, pénzügyek, digitális alapok és netbiztonság – túlélési tudás',
+    penz: 'pénzügyi alapfogalmak, a pénz története, valuták, fura munkák, cégek és feltalálók',
+    markak: 'logók titkai, márkanevek eredete, autómárkák, magyar márkák, szlogenek, első termékek',
+    streetfood: 'utcai ételek a nagyvilágból, magyar vásári finomságok, italok és ételnevek eredete',
+    jovo: 'űrutazás, mesterséges intelligencia, robotok, sci-fi filmek és könyvek, valóra vált jóslatok'
   };
   function famThemes() { return S.lang === 'hu' || !S.lang ? (S.csaladi || []).filter(function (t) { return t && t.questions && t.questions.length; }) : []; }
   function famOk() { return famThemes().length > 0; }
@@ -598,14 +663,23 @@
     return '<div class="szs">' + (o.noCup ? '' : '<label class="szb-f"><span>' + S.t('Formátum') + '</span><select class="szs-cup"' + (o.lock ? ' disabled' : '') + '>' + [0, 3, 5].map(function (n) {
         return '<option value="' + n + '"' + (n === (o.lock || c.cup) ? ' selected' : '') + '>' + esc(cupName(n)) + '</option>'; }).join('') + '</select>' +
         (o.lock ? '<small class="muted">' + S.t('A bajnokság közben a formátum nem változtatható.') + '</small>' : '<small class="muted">' + S.t('Bajnokságban a meccsek között mindenki visszakerül ide, a lobbiba; a végén díjátadó.') + '</small>') + '</label>') +
-      (D ? '<label class="szb-f"><span>' + S.t('Játékmód') + '</span><select class="szs-mode"><option value="">' + S.t('📝 Klasszikus kvíz (feleletválasztós)') + '</option><option value="d"' + (c.d ? ' selected' : '') + '>' + S.t('🔥 Dühöngő (vegyes játékfajták)') + '</option></select></label>' +
+      (D ? '<label class="szb-f"><span>' + S.t('Játékmód') + '</span><select class="szs-mode"><option value="">' + S.t('📝 Klasszikus kvíz (feleletválasztós)') + '</option><option value="d"' + (c.d ? ' selected' : '') + '>' + S.t('🔥 Dühöngő (vegyes játékfajták)') + '</option>' +
+          GMS.map(function (g) { return '<option value="' + g + '"' + (c.gm === g ? ' selected' : '') + '>' + esc(gmName(g)) + '</option>'; }).join('') + '</select></label>' + modeList(c) +
         '<fieldset class="szbd-types"' + (c.d ? '' : ' hidden') + '><legend>' + S.t('Játékfajták a Dühöngőben') + '</legend><div class="szbd-tcs">' + D.ORDER.map(function (t) {
           return '<label class="szbd-tc' + (D.GENERAL && D.GENERAL[t] ? ' szbd-gen' : '') + '"><input type="checkbox" value="' + t + '"' + (c.ty.indexOf(t) >= 0 ? ' checked' : '') + '> ' + D.TYPES[t].ico + ' ' + esc(D.TYPES[t].t) + (D.GENERAL && D.GENERAL[t] ? ' <small class="muted">' + S.t('(általános műveltség)') + '</small>' : '') + '</label>';
         }).join('') + '</div><small class="muted">' + S.t('A 📝 feleletválasztós és a ⚖️ igaz/hamis körök a választott témából jönnek. A többi fajta (térkép, számtipp, sorba rendezés, párosítás, rajz) általános műveltségi kör – a témától független, ezért konkrét témánál alapból ki van kapcsolva.') + ' ' + S.t('A körök véletlen sorrendben keverik a kijelölt fajtákat – minden meccs más. A térképes, a rajzos, a sorba rendezős és a párosítós körök legalább 30 mp-et kapnak.') + '</small></fieldset>' : '') +
-      '<div class="szb-f"><span>' + S.t('Kérdések forrása') + ' <small class="muted szbd-only"' + (c.d ? '' : ' hidden') + '>' + S.t('(a feleletválasztós és az igaz/hamis körökhöz)') + '</small></span>' + srcBlock(c.k) + '</div>' +
+      '<div class="szb-f szs-srcw"' + (isParty(c.gm) ? ' hidden' : '') + '><span>' + S.t('Kérdések forrása') + ' <small class="muted szbd-only"' + (c.d ? '' : ' hidden') + '>' + S.t('(a feleletválasztós és az igaz/hamis körökhöz)') + '</small></span>' + srcBlock(c.k) + '</div>' +
+      '<p class="muted szs-party"' + (isParty(c.gm) ? '' : ' hidden') + '>' + S.t('🎉 A kérdések a családi parti-kérdések közül jönnek – témát nem kell választani.') + '</p>' +
       '<div class="szb-two"><label class="szb-f"><span>' + S.t('Kérdések / körök száma') + '</span><select class="szs-n">' + NS.concat(NS.indexOf(c.n) < 0 ? [c.n] : []).sort(function (a, b) { return a - b; }).map(function (n) { return '<option value="' + n + '"' + (n === c.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select><small class="muted szs-pool" aria-live="polite"></small></label>' +
       '<label class="szb-f"><span>' + S.t('Gondolkodási idő') + '</span><select class="szs-s">' + SS.concat(SS.indexOf(c.s) < 0 ? [c.s] : []).map(function (n) { return '<option value="' + n + '"' + (n === c.s ? ' selected' : '') + '>' + n + S.t(' mp / kérdés</option>'); }).join('') + '</select></label></div>' +
       '<label class="szb-f"><span>' + S.t('Ha valaki már válaszolt, a többieknek marad') + '</span><select class="szs-x">' + XS.concat(XS.indexOf(c.x) < 0 ? [c.x] : []).map(function (n) { return '<option value="' + n + '"' + (n === c.x ? ' selected' : '') + '>' + (n ? S.t('legfeljebb {n} mp', { n: n }) : S.t('ki – mindenki a teljes időt kapja')) + '</option>'; }).join('') + '</select></label>' + paceSel(c) + '</div>';
+  }
+  /* a játékmódok rövid leírása a választó alatt (a kiválasztott kiemelve) */
+  function modeList(c) {
+    var cur = c.gm || (c.d ? 'd' : '');
+    return '<ul class="szs-mlist" aria-label="' + S.esc(S.t('A játékmódok röviden')) + '">' + [['', S.t('📝 Klasszikus kvíz'), MODE_D['']], ['d', S.t('🔥 Dühöngő'), MODE_D.d]].concat(GMS.map(function (g) { return [g, gmName(g), GMI[g].d]; })).map(function (m) {
+      return '<li class="szs-mli' + (m[0] === cur ? ' on' : '') + '" data-m="' + m[0] + '"><b>' + esc(m[1]) + '</b> – ' + esc(m[2]) + '</li>';
+    }).join('') + '</ul>';
   }
   function readForm(root) {
     if (root.querySelector('.szs-lm')) {
@@ -617,7 +691,7 @@
     var m = root.querySelector('.szs-mode');
     var cu = root.querySelector('.szs-cup');
     var pc = root.querySelector('.szs-pace'), pv = pc ? pc.value : '10', k0 = readSrc(root);
-    return normCfg({ kl: labelFor(k0), cup: cu ? cu.value : 0, d: !!(m && m.value === 'd'), k: k0, n: root.querySelector('.szs-n').value, s: root.querySelector('.szs-s').value, x: root.querySelector('.szs-x').value,
+    return normCfg({ kl: labelFor(k0), cup: cu ? cu.value : 0, d: !!(m && m.value === 'd'), gm: m && GMS.indexOf(m.value) >= 0 ? m.value : '', k: k0, n: root.querySelector('.szs-n').value, s: root.querySelector('.szs-s').value, x: root.querySelector('.szs-x').value,
       ty: [].slice.call(root.querySelectorAll('.szbd-types input:checked')).map(function (i) { return i.value; }),
       rv: pv === 'm' ? +(pc.getAttribute('data-rv') || 10) : pv, man: pv === 'm' ? 1 : 0 });
   }
@@ -633,6 +707,12 @@
         c = readForm(root);
       }
       wasSpec = sp; root.querySelector('.szbd-types') && (root.querySelector('.szbd-types').hidden = !c.d); root.querySelectorAll('.szbd-only').forEach(function (e) { e.hidden = !c.d; });
+      /* 🎉 parti-módban (🗳️ / 🎚️) nincs témaválasztás; a licitkvíz legfeljebb LIC_N kérdés; a választott mód leírása kiemelve */
+      if (!c.lm) {
+        var sw = root.querySelector('.szs-srcw'), sp2 = root.querySelector('.szs-party'); if (sw) sw.hidden = isParty(c.gm); if (sp2) sp2.hidden = !isParty(c.gm);
+        root.querySelectorAll('.szs-mli').forEach(function (li) { var on = li.getAttribute('data-m') === (c.gm || (c.d ? 'd' : '')); li.classList.toggle('on', on); });
+        var nsel = root.querySelector('.szs-n'); if (nsel && c.gm === 'licit' && +nsel.value > LIC_N) { nsel.value = String(LIC_N); c = readForm(root); }
+      }
       if (c.lm) [['.szs-sb', c.src !== 'bank'], ['.szs-pkw', c.src !== 'pakli'], ['.szs-kw', c.src !== 'kosar'], ['.szs-rvw', !!c.man]].forEach(function (a) { var e = root.querySelector(a[0]); if (e) e.hidden = a[1]; });
       formAdj(root, c);
       if (onChange) onChange(c);
@@ -649,7 +729,7 @@
     root.querySelectorAll('.szs-x option').forEach(function (o) { var v = +o.value; o.disabled = v > 0 && v >= c.s; });
     var el = root.querySelector('.szs-pool'), ns = root.querySelector('.szs-n'); if (!el) return;
     var cp = poolCap(c), few = cp != null && cp >= (c.lm ? 1 : 3) && cp < c.n;
-    if (ns) [].forEach.call(ns.options, function (o) { var v = +o.value, t = cp != null && cp >= 1 && v > cp ? S.t('{n} (csak {m} van)', { n: v, m: cp }) : String(v); if (o.textContent !== t) o.textContent = t; });
+    if (ns) [].forEach.call(ns.options, function (o) { var v = +o.value, t = cp != null && cp >= 1 && v > cp ? S.t('{n} (csak {m} van)', { n: v, m: cp }) : String(v); if (o.textContent !== t) o.textContent = t; o.disabled = c.gm === 'licit' && v > LIC_N; });
     el.textContent = few ? (c.d ? S.t('⚠️ Ehhez a témához és játékfajtákhoz legfeljebb {m} kör jut – a meccs {m} körös lesz.', { m: cp }) : S.t('⚠️ Ebben a válogatásban csak {m} kérdés van – a meccs {m} kérdéses lesz.', { m: cp }))
       : cp != null && !c.d && cp >= 3 ? S.t('{m} kérdés közül válogatunk.', { m: fmtPts(cp) }) : '';
     el.classList.toggle('szs-warn', few);
@@ -674,7 +754,8 @@
       '<li><span>' + S.t('Pontozás') + '</span><b>' + esc(ptsTxt(c)) + '</b></li><li><span>' + S.t('Léptetés') + '</span><b>' + esc(paceTxt(c)) + '</b></li></ul>';
     return '<ul class="szs-ro">' + (noCup ? '' : '<li><span>' + S.t('Formátum') + '</span><b>' + esc(cupName(c.cup)) + '</b></li>') + '<li><span>' + S.t('Játékmód') + '</span><b>' + esc(modeName(c)) + '</b></li>' +
       (c.d && D ? '<li><span>' + S.t('Játékfajták') + '</span><b>' + c.ty.map(function (t) { return D.TYPES[t].ico + ' ' + esc(D.TYPES[t].t); }).join(', ') + '</b></li>' : '') +
-      '<li><span>' + S.t('Kérdések forrása') + '</span><b>' + esc(labelFor(c.k, c)) + '</b></li>' +
+      (c.gm ? '<li><span>' + S.t('Röviden') + '</span><b>' + esc(GMI[c.gm].d) + '</b></li>' : '') +
+      '<li><span>' + S.t('Kérdések forrása') + '</span><b>' + esc(isParty(c.gm) ? S.t('🎉 Családi parti-kérdések') : labelFor(c.k, c)) + '</b></li>' +
       '<li><span>' + S.t('Kérdések / körök száma') + '</span><b>' + shownN(c) + '</b></li>' +
       '<li><span>' + S.t('Gondolkodási idő') + '</span><b>' + esc(setTxt(c.s, c.x, longer(c))) + '</b></li>' +
       '<li><span>' + S.t('Léptetés') + '</span><b>' + esc(paceTxt2(c)) + '</b></li></ul>';
@@ -788,7 +869,7 @@
     function line() {
       var nn = shownN({ lm: cur.lm, n: capN(cur) });
       main.querySelector('#szs-line').innerHTML = cur.lm ? esc(modeName(cur)) + ' · ' + esc(srcLabel(cur)) + ' · ' + nn + S.t(' kérdés · ') + esc(setTxt(cur.s, cur.x)) + ' · ' + esc(ptsTxt(cur)) + ' · ' + esc(cur.man ? S.t('kézi léptetés') : S.t('automatikus léptetés'))
-        : (cur.cup ? esc(cupName(cur.cup)) + ' · ' : '') + esc(modeName(cur)) + ' · ' + esc(labelFor(cur.k)) + ' · ' + nn + (cur.d ? S.t(' kör · ') : S.t(' kérdés · ')) + esc(setTxt(cur.s, cur.x, longer(cur))) + ' · ' + esc(paceTxt2(cur));
+        : (cur.cup ? esc(cupName(cur.cup)) + ' · ' : '') + esc(modeName(cur)) + ' · ' + (isParty(cur.gm) ? '' : esc(labelFor(cur.k)) + ' · ') + nn + (cur.d || isParty(cur.gm) ? S.t(' kör · ') : S.t(' kérdés · ')) + esc(setTxt(cur.s, cur.x, longer(cur))) + ' · ' + esc(paceTxt2(cur));
     }
     function keep(c) { cur = c; if (c.lm) { stLm = c; S.store.set('szoba.lmbeall', c); } else { st = c; S.store.set('szoba.beall3', c); } }
     /* a mentett beállítás elavult lehet (pl. megszűnt téma): az összefoglaló az űrlapon látható állapotot mutassa */
@@ -923,8 +1004,38 @@
    *     (holtversenyben a korábbi beküldés); „helyes” válasznak (helyes-számláló, kitűzők) csak a pontos tipp számít
    *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 800 + legfeljebb 200 bónusz, rossz rajz 0 pont */
   /* lp: lobbimester-pontozás { p, b } (helyes = p + legfeljebb b bónusz) – null: a szokásos 800 + 200 */
+  /* 🎉 a külön játékmódok körei (x.gm):
+   *   🗳️ vote: k = a szavazott játékos indexe (x.o) – aki a legtöbb szavazatot kapó (holtversenyben bármelyik) játékosra szavazott: 1000
+   *   🎚️ scale: k = 1–10; átlag = az érvényes tippek átlaga; p = max(0, 1000 − round(|k − átlag| × 25) × 10); a legközelebbi(ek) „ok”
+   *   💰 bet: k = 0–3 (100 / 300 / 500 / mindent) – a kör maga 0 pont (a tétet a timeline() jegyzi fel)
+   *   💰 licitkvíz feleletválasztós köre: g mint az mc-nél, p-t a timeline() adja (±tét)
+   *   ❤️ Ki marad állva?: helyes igaz/hamis = 500 + legfeljebb 100 gyorsasági bónusz (az életeket a timeline() számolja) */
+  function partyScores(x, valid) {
+    var y = x.y, out = {}, ids = Object.keys(valid), ks = {}, n = Array.isArray(x.o) ? x.o.length : 0;
+    ids.forEach(function (id) { var k = Math.round(+valid[id].k); if (isFinite(k) && (y === 'vote' ? k >= 0 && k < n : y === 'scale' ? k >= 1 && k <= 10 : k >= 0 && k <= 3)) ks[id] = k; });
+    var good = Object.keys(ks);
+    if (y === 'bet') { ids.forEach(function (id) { out[id] = { g: { ok: false, c: 0, v: id in ks ? ks[id] : -1 }, p: 0, best: false }; }); return out; }
+    if (y === 'vote') {
+      var cnt = {}, mx = 0;
+      good.forEach(function (id) { var k = ks[id]; cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > mx) mx = cnt[k]; });
+      ids.forEach(function (id) { var hit = id in ks && cnt[ks[id]] === mx; out[id] = { g: { ok: hit, c: hit ? 1 : 0, v: id in ks ? ks[id] : -1 }, p: hit ? 1000 : 0, best: false }; });
+      return out;
+    }
+    var sum = 0, md = Infinity;
+    good.forEach(function (id) { sum += ks[id]; });
+    var avg = good.length ? sum / good.length : 0;
+    good.forEach(function (id) { md = Math.min(md, Math.abs(ks[id] - avg)); });
+    ids.forEach(function (id) {
+      if (!(id in ks)) { out[id] = { g: { ok: false, c: 0, v: -1, avg: avg }, p: 0, best: false }; return; }
+      var d = Math.abs(ks[id] - avg), p = Math.max(0, 1000 - Math.round(d * 25) * 10), cl = d - md < 1e-9;
+      out[id] = { g: { ok: cl, c: p / 1000, v: ks[id], d: d, avg: avg }, p: p, best: cl && good.length > 1 };
+    });
+    return out;
+  }
   function roundScores(x, valid, s, T, lp) {
     var y = (x && x.y) || 'mc', out = {}, D = S.duhongo, best = null;
+    if (y === 'vote' || y === 'scale' || y === 'bet') return partyScores(x, valid);
+    if (x && x.gm === 'elet') lp = { p: 500, b: 100 };
     Object.keys(valid).forEach(function (id) {
       var a = valid[id], g = D ? D.grade(x, a.k) : { ok: +a.k === x.a, c: +a.k === x.a ? 1 : 0 }, p;
       if (y === 'map' || y === 'num') {
@@ -963,6 +1074,8 @@
     var f = Math.max(0, Math.min(1, (s + T - t) / T));
     return lp ? lp.p + Math.min(lp.b, Math.round(lp.b / 10 * f) * 10) : 800 + Math.round(20 * f) * 10;
   }
+  /* egy tizedesre, mindig kiírt tizedessel (6,0 – a 🎚️ átlaghoz) */
+  function f1(v) { v = Math.round((+v || 0) * 10) / 10; return (v === 0 ? 0 : v).toLocaleString(S.locale || 'hu-HU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   function fmtPts(n) { return String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); } /* 7 250 – ezres tagolás már 4 jegytől */
 
   /* ---------- 🏆 Bajnokság (3 vagy 5 meccs ugyanabban a szobában) ----------
@@ -1307,7 +1420,12 @@
       if (ch) keysVer++;
     }
     /* megvan-e a kérdés megoldása (régi szobában a kérdésben van; újban a mitudi_room_keys adja a kör végén) */
-    function hasKey(x) { return !x || typeof x !== 'object' || (qy(x) === 'map' ? x.p != null : x.a != null); }
+    /* (a 🗳️ / 🎚️ / 💰 tét-körnek nincs megoldása – a pontozásuk nem vár a kulcsra) */
+    function hasKey(x) { return !x || typeof x !== 'object' || NOKEY[qy(x)] === 1 || (qy(x) === 'map' ? x.p != null : x.a != null); }
+    var NOKEY = { vote: 1, scale: 1, bet: 1 };
+    /* 🎉 a játszma külön játékmódja (a kérdéssorból; '' = klasszikus / Dühöngő) és a valódi kérdések száma (a licit tét-körei nélkül) */
+    function gmOf() { var Q = room && room.questions, x = Array.isArray(Q) ? Q[0] : null; return x && typeof x === 'object' && GMS.indexOf(x.gm) >= 0 ? x.gm : ''; }
+    function nReal() { return qs().filter(function (x) { return qy(x) !== 'bet'; }).length; }
     function needKeys() {
       if (keysOff || keysBusy || !sb || Date.now() - keysAt < 700) return;
       keysBusy = true; keysAt = Date.now();
@@ -1393,7 +1511,12 @@
       var LC = lmc(), P = paceOf(room.settings), man = !!(P && P.man), RV = P ? P.rv : REVEAL, T0 = s, STA = P && P.st, CEA = P && P.ce, lp = LC ? { p: LC.p, b: LC.b } : null;
       /* 👑 a gazda sora (szobak-9.sql: ha nincs jelen, a kézi léptetés rv mp után magától lép) */
       var HP = room.host_id ? AP.filter(function (p) { return p.user_id === room.host_id; })[0] || null : null;
-      AP.forEach(function (p) { tot[p.id] = { score: 0, correct: 0, answered: 0 }; miss[p.id] = 0; });
+      /* 🎉 külön játékmódok: ❤️ életek (lives), 💰 tétek (stake, licitkvízben mindenki LIC0 ponttal indul); 🏅 különdíjak gyűjtői (aw) */
+      var GMm = gmOf(), lives = GMm === 'elet' ? {} : null, stake = {}, aw = {};
+      AP.forEach(function (p) {
+        tot[p.id] = { score: GMm === 'licit' ? LIC0 : 0, correct: 0, answered: 0 }; miss[p.id] = 0; if (lives) lives[p.id] = LIVES;
+        aw[p.id] = { ft: 0, fn: 0, run: 0, st: 0, near: 0, sd: 0, sn: 0, ag: 0, risk: 0 };
+      });
       for (var q = 0; q < n; q++) {
         T = ((Q[q] && Q[q].sec) || room.seconds) * 1000;
         var here = AP.filter(function (p) { return miss[p.id] < 2 && present(p, s); });
@@ -1411,16 +1534,23 @@
         Object.keys(cand).forEach(function (id) { if (+cand[id].t <= lim) { valid[id] = cand[id]; last = Math.max(last, +cand[id].t); } });
         var elig = AP.filter(function (p) { return here.indexOf(p) >= 0 || valid[p.id]; });
         var end = all ? Math.max(last, mx) : due(dl + GRACE) ? dl + GRACE : null;
-        var info = { q: q, s: s, dl: dl, T: T, valid: valid, elig: elig, end: end, tot: tot, n: n, sc: null, miss: miss, nk: nk, qst: qst, ns: null, my: myR, hg: hg };
+        var info = { q: q, s: s, dl: dl, T: T, valid: valid, elig: elig, end: end, tot: tot, n: n, sc: null, miss: miss, nk: nk, qst: qst, ns: null, my: myR, hg: hg, lives: lives, stake: stake, aw: aw, lost: null };
         if (end == null) { info.ph = 'q'; return info; }
         AP.forEach(function (p) { if (valid[p.id]) miss[p.id] = 0; else if (present(p, s)) miss[p.id]++; });
         if (!hasKey(Q[q])) nk = info.nk = true; /* a megoldás még nem jött meg a szervertől: a kör pontjai később számolódnak */
-        var sc = info.sc = hasKey(Q[q]) ? roundScores(Q[q], valid, s, T, lp) : {}, okN = 0;
+        var xq = Q[q], yq = qy(xq), keyed = hasKey(xq), dead0 = {}, sv = valid;
+        /* ❤️ akinek a kör elején már nem volt élete, annak a válasza nem számít */
+        if (lives) { sv = {}; AP.forEach(function (p) { if (lives[p.id] <= 0) dead0[p.id] = 1; }); Object.keys(valid).forEach(function (id) { if (!dead0[id]) sv[id] = valid[id]; }); }
+        var sc = info.sc = keyed ? roundScores(xq, sv, s, T, lp) : {}, okN = 0;
+        if (keyed && (GMm === 'licit' || lives)) gmRound(xq, yq, q, n, s, AP, valid, sc, tot, lives, stake, dead0, aw, info);
         Object.keys(sc).forEach(function (id) {
-          if (sc[id].g.ok) okN++;
+          var e = sc[id];
+          if (e.g.ok) okN++;
           if (!tot[id]) return;
-          tot[id].answered++; if (sc[id].g.ok) tot[id].correct++; tot[id].score += sc[id].p;
+          if (!e.nov && yq !== 'bet') { tot[id].answered++; if (e.g.ok) tot[id].correct++; } /* (nov: nem válaszolt – csak a ±pont / bónusz miatt van sora) */
+          tot[id].score += e.p;
         });
+        if (keyed) awRound(yq, s, AP, valid, sc, dead0, aw);
         qst[q] = { ok: okN, a: Object.keys(valid).length, n: elig.length }; /* a kérdés statisztikája (a lobbimester végeredményéhez) */
         /* a saját eredményem (az „előző kérdés” sorhoz és a kimaradt eredményjelzéshez); e: a kérdés kezdetén jelen voltam
          * (menet közben belépőnek a korábbi kérdések nem „elrontott” kérdések) */
@@ -1455,7 +1585,59 @@
         if (!due(nx)) { info.ph = 'r'; return info; }
         s = nx;
       }
-      return { ph: 'done', tot: tot, n: n, endAt: s, miss: miss, nk: nk, qst: qst, my: myR, hg: hg };
+      return { ph: 'done', tot: tot, n: n, endAt: s, miss: miss, nk: nk, qst: qst, my: myR, hg: hg, lives: lives, stake: stake, aw: aw };
+    }
+    /* a kör elején jelen volt (vagy beküldött) – neki a hiányzó válasz is számít (−tét, −élet) */
+    function inRound(p, valid, s) { return !!valid[p.id] || present(p, s); }
+    /* 💰 / ❤️ a kör hatása (a pontok előtt): tét feljegyzése, ±tét, életvesztés, a végén a túlélők bónusza */
+    function gmRound(x, y, q, n, s, AP, valid, sc, tot, lives, stake, dead0, aw, info) {
+      if (y === 'bet') {
+        /* a tét a kör LEZÁRÁSAKOR érvényes pontszámból („💥 Mindent” = az addigi pont, legalább 500); aki nem licitált: 100 */
+        AP.forEach(function (p) {
+          var a = sc[p.id], k = a ? a.g.v : -1, cur = tot[p.id].score;
+          stake[p.id] = k === 3 ? Math.max(500, cur) : BETS[k] || BETS[0];
+          if (a) a.bet = stake[p.id];
+          if (inRound(p, valid, s)) aw[p.id].risk += stake[p.id];
+        });
+        return;
+      }
+      if (x.gm === 'licit') {
+        /* jó válasz: +tét (gyorsasági bónusz nélkül); rossz vagy hiányzó: −tét, de 0 alá nem mehet */
+        AP.forEach(function (p) {
+          var st = stake[p.id] || BETS[0], a = sc[p.id], cur = tot[p.id].score;
+          if (a && a.g.ok) a.p = st;
+          else if (a || inRound(p, valid, s)) { if (!a) a = sc[p.id] = { g: { ok: false, c: 0 }, p: 0, best: false, nov: 1 }; a.p = -Math.min(st, cur); }
+          if (a) a.stake = st;
+        });
+        return;
+      }
+      if (!lives) return;
+      var lost = info.lost = {};
+      AP.forEach(function (p) {
+        if (dead0[p.id] || !inRound(p, valid, s)) return;
+        var a = sc[p.id]; if (!(a && a.g.ok)) { lives[p.id]--; lost[p.id] = 1; }
+      });
+      /* 🏅 az utolsó kör után: aki még életben van, +SURV (az utolsó kör pontjaihoz adva) */
+      if (q === n - 1) AP.forEach(function (p) {
+        if (!(lives[p.id] > 0)) return;
+        var a = sc[p.id] || (sc[p.id] = { g: { ok: false, c: 0 }, p: 0, best: false, nov: 1 });
+        a.p += SURV; a.surv = 1;
+      });
+    }
+    /* 🏅 különdíjak gyűjtése körönként (mindenki ugyanígy számolja): helyes válaszok ideje, hibátlan sorozat, legközelebbi tippek,
+     * ráhangolódás (átlagtól való eltérés), egyezés a családdal, kockáztatott pont (a tétnél) */
+    function awRound(y, s, AP, valid, sc, dead0, aw) {
+      var right = y !== 'vote' && y !== 'scale' && y !== 'bet';
+      AP.forEach(function (p) {
+        if (dead0[p.id]) return;
+        var A = aw[p.id], a = sc[p.id], v = valid[p.id];
+        if (right && (v || present(p, s))) { if (a && a.g.ok && !a.nov) { A.run++; if (A.run > A.st) A.st = A.run; } else A.run = 0; }
+        if (!a || a.nov || !v) return;
+        if (a.g.ok && (y === 'mc' || y === 'tf' || y === 'part')) { A.ft += Math.max(0, +v.t - s - (y === 'part' ? 0 : WIN)); A.fn++; }
+        if (a.best && (y === 'num' || y === 'map')) A.near++;
+        if (y === 'scale') { A.sd += a.g.d; A.sn++; }
+        if (y === 'vote' && a.g.ok) A.ag++;
+      });
     }
     function scoreOf(p) { var t = TL && TL.tot && TL.tot[p.id]; return legacy() || !t ? { score: +p.score || 0, correct: +p.correct || 0 } : t; }
     /* helyezés holtversennyel: 1 + a több pontot szerzők száma */
@@ -1568,6 +1750,12 @@
         var xq = qs()[TL.q];
         if (xq && selReady(xq) && ((isWin(xq) && selAt && Date.now() - selAt >= WIN) || TL.dl - now() < 900)) { submit(true); return; }
       }
+      /* ❤️ kiestem (nincs életem): a válaszom nem számít – ha minden még élő, jelen lévő játékos beküldött, egy „passz” beküldéssel
+       * lezárom a kört, hogy ne a határidőig tartson (a szerver idővonala is így zárja: mindenki, akire vár, beküldött) */
+      if (v.v === 'play' && TL && TL.ph === 'q' && TL.lives && me() && TL.lives[mine.id] <= 0 && !subOf(mine, TL.q) &&
+          !TL.elig.some(function (p) { return p !== mine && !(TL.lives[p.id] <= 0) && !TL.valid[p.id]; })) {
+        myAns = myAns.concat([{ q: TL.q, k: 9, t: now() }]); S.store.set(aKey(), myAns); retryAt = 0;
+      }
       /* korábban kiléptem ({q:-2}), és most visszajöttem a futó meccsbe */
       /* (a lobbiból is: aki a lobbiból kilépett, arra az első kérdések nem várnak – amint visszajön, újra számítunk rá) */
       if ((v.v === 'play' || v.v === 'count' || v.v === 'lobby') && me() && Date.now() - rejoinAt > 5000 && pd(mine).ev.length && !present(mine, now())) { rejoinAt = Date.now(); marker(-1); }
@@ -1620,6 +1808,13 @@
       var x = qs()[q], r = TL && TL.my && TL.my[q]; if (!x || !r || !hasKey(x)) return null;
       if (!r.v && r.e === false && !subOf(mine, q)) return null; /* menet közben léptem be: ezt a kérdést nem is láttam */
       var y = qy(x), sc = r.s, p = sc ? sc.p : 0;
+      /* 🎉 külön játékmódok */
+      if (y === 'bet') return null;
+      if (y === 'vote' || y === 'scale') {
+        if (!r.v || !sc) return { ok: 0, t: S.t('⏰ Nem válaszoltál.') };
+        return { ok: sc.g.ok ? 1 : p ? 2 : 0, t: (y === 'vote' ? (sc.g.ok ? S.t('🤝 Egyetértettél a családdal!') : S.t('🗳️ A család másképp szavazott.')) : S.t('🎚️ A család átlaga: {a}', { a: f1(sc.g.avg) })) + ' +' + fmtPts(p) };
+      }
+      if (x.gm === 'licit' && sc && !sc.g.ok && sc.p < 0) return { ok: 0, t: (r.v ? '' : S.t('⏰ Nem válaszoltál. ')) + S.t('❌ A helyes: {l}) {o}', { l: L(x, x.a), o: plainTxt(x.o[x.a]) }) + ' ' + sgn(p) };
       if ((y === 'num' || y === 'map') && r.v && sc) { var ni = nearInfo(x, sc, r.all); return { ok: ni.c === 'ok' ? 1 : ni.c === 'part' ? 2 : 0, t: ni.t + (p ? ' +' + fmtPts(p) : '') + (y === 'num' ? ' · ' + S.t('A helyes: {v}', { v: numTxt(x, x.a) }) : '') }; }
       if (sc && sc.g.ok) return { ok: 1, t: S.t('✅ Eltaláltad! +{p}', { p: fmtPts(p) }) };
       var pre = r.v ? '' : (subOf(mine, q) ? S.t('⏰ Későn érkezett. ') : S.t('⏰ Nem válaszoltál. '));
@@ -1746,8 +1941,8 @@
     }
     function headLine() {
       if (isLm()) { var lc = room.status === 'lobby' ? lobbyCfg() : lmc(); return modeName(lc) + ' · ' + srcLabel(lc) + ' · ' + (room.status === 'lobby' ? lc.n : qs().length) + S.t(' kérdés · ') + setTxt(lc.s, lc.x) + ' · ' + (lc.man ? S.t('kézi léptetés') : S.t('automatikus léptetés')); }
-      if (room.status === 'lobby') { var c = lobbyCfg(), nn = shownN({ lm: 0, n: isHost() && (!S.need || S.lazyReady) ? capN(c) : c.n }); return (c.cup && v3() ? cupName(c.cup) + ' · ' : '') + (c.d ? '🔥 ' + DH + ' · ' : '') + labelFor(c.k, c) + ' · ' + nn + (c.d ? S.t(' kör · ') : S.t(' kérdés · ')) + setTxt(c.s, c.x, longer(c)) + ' · ' + paceTxt2(c); }
-      return topicLabel(room) + ' · ' + qs().length + (isMixQ(qs()) ? S.t(' kör · ') : S.t(' kérdés · ')) + setTxt(room.seconds, room.after_first, isMixQ(qs()) && qs().some(function (x) { return x.sec > room.seconds; }));
+      if (room.status === 'lobby') { var c = lobbyCfg(), nn = shownN({ lm: 0, n: isHost() && (!S.need || S.lazyReady) ? capN(c) : c.n }); return (c.cup && v3() ? cupName(c.cup) + ' · ' : '') + (c.d ? '🔥 ' + DH + ' · ' : c.gm ? gmName(c.gm) + ' · ' : '') + (isParty(c.gm) ? '' : labelFor(c.k, c) + ' · ') + nn + (c.d || isParty(c.gm) ? S.t(' kör · ') : S.t(' kérdés · ')) + setTxt(c.s, c.x, longer(c)) + ' · ' + paceTxt2(c); }
+      return topicLabel(room) + ' · ' + nReal() + (isMixQ(qs()) || isParty(gmOf()) ? S.t(' kör · ') : S.t(' kérdés · ')) + setTxt(room.seconds, room.after_first, isMixQ(qs()) && qs().some(function (x) { return x.sec > room.seconds; }));
     }
     function head(sub) {
       return codeBar() + '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
@@ -1810,9 +2005,26 @@
     function sorted() {
       return act().sort(function (a, b) { var x = scoreOf(a), y = scoreOf(b); return y.score - x.score || y.correct - x.correct || Date.parse(a.joined_at) - Date.parse(b.joined_at); });
     }
+    /* 🎉 segédek a külön játékmódokhoz */
+    function heartsHtml(n) { if (n <= 0) return '💀'; var h = ''; for (var i = 0; i < LIVES; i++) h += i < n ? '❤️' : '🖤'; return h; }
+    function sgn(p) { return p < 0 ? '−' + fmtPts(-p) : '+' + fmtPts(p); }
+    function stakeVal(k, cur) { return k === 3 ? Math.max(500, cur) : BETS[k] || BETS[0]; }
+    function myTot() { return TL && TL.tot && mine && TL.tot[mine.id] ? TL.tot[mine.id].score : gmOf() === 'licit' ? LIC0 : 0; }
+    /* 🗳️ a szavazható játékos (index → ikon + név; a ikon a players-sorból, ha még itt van) */
+    function voteWho(x, k) {
+      var id = Array.isArray(x.pid) ? x.pid[k] : null, p = id ? players.filter(function (pp) { return pp.id === id; })[0] : null;
+      return (p ? emoOf(p) : '🙂') + ' ' + esc((x.o && x.o[k]) || '?');
+    }
+    function voteCount(x) {
+      var c = (x.o || []).map(function () { return 0; }), mx = 0;
+      Object.keys(TL.valid || {}).forEach(function (id) { var e = TL.sc && TL.sc[id], k = e ? e.g.v : -1; if (k >= 0 && k < c.length) { c[k]++; if (c[k] > mx) mx = c[k]; } });
+      return { c: c, mx: mx };
+    }
+    /* ❤️ a kör elején már kiesett (a kör után: nincs élete, és nem most vesztette el az utolsót) */
+    function deadBefore(p) { return !!(TL && TL.lives && TL.lives[p.id] <= 0 && !(TL.ph === 'r' && TL.lost && TL.lost[p.id])); }
     function paintBoard(v) {
       var el = box.querySelector('#szb-board'); if (!el) return;
-      var n = qs().length, html, srt = room.status === 'lobby' ? null : sorted();
+      var n = room.status === 'lobby' ? 0 : nReal(), html, srt = room.status === 'lobby' ? null : sorted();
       if (peek && !players.length) html = '<li class="muted">' + S.t('👥 {n} játékos a szobában', { n: pcount }) + '</li>';
       else if (room.status === 'lobby') html = players.map(function (p) {
         /* ⏳ aki még nem tért vissza (visszavágó után), vagy kilépett a lobbiból – rá az első kérdések nem várnak */
@@ -1826,7 +2038,9 @@
           st = TL.ph === 'q' ? (done ? '<span class="szb-ps ok" title="' + S.esc(S.t('Beküldte a válaszát')) + '">' + S.t('✅ választott') + '</span>' : el2 || p === mine ? '<span class="szb-ps" title="' + S.esc(S.t('Még gondolkodik')) + '">' + S.t('⏳ gondolkodik') + '</span>' : '') : '';
         }
         var sc = scoreOf(p);
-        return '<li class="' + (p === mine ? 'me' : '') + '"><span class="szb-rk">' + rankIn(srt, p) + '.</span><span class="szb-nm">' + emoOf(p) + ' ' + esc(p.nick) + st + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span><small class="muted">' + sc.correct + '/' + n + '</small></li>';
+        var lv = TL && TL.lives ? TL.lives[p.id] : null; /* ❤️ Ki marad állva?: mindenki életei */
+        return '<li class="' + (p === mine ? 'me' : '') + (lv != null && lv <= 0 ? ' szp-out' : '') + '"><span class="szb-rk">' + rankIn(srt, p) + '.</span><span class="szb-nm">' + emoOf(p) + ' ' + esc(p.nick) + st + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span>' +
+          (lv != null ? '<small class="szp-hearts" title="' + S.esc(S.t('{n} élet', { n: Math.max(0, lv) })) + '">' + heartsHtml(lv) + '</small>' : '<small class="muted">' + sc.correct + '/' + n + '</small>') + '</li>';
       }).join('');
       if (!count()) html = '<li class="muted">' + S.t('Még senki sincs itt.') + '</li>';
       if (html !== lastBoard) { lastBoard = html; el.innerHTML = html; }
@@ -1956,6 +2170,12 @@
     function rulesHtml(c) {
       var af = c.x && c.x < c.s ? S.t('Amint valaki véglegesít, a többieknek legfeljebb <b>{n} mp</b> marad.', { n: c.x }) : '';
       if (c.d) return mixRules(c.ty, c.n) + af + '</p></div>';
+      if (c.gm) return '<div class="szb-rules szp-rules"><p><b>' + esc(gmName(c.gm)) + '</b> – ' + ({
+          vote: S.t('Minden körben egy kérdés a családról: titokban szavazz a szoba egyik játékosára (magadra is lehet). Aki a legtöbb szavazatot kapó játékosra szavazott (holtversenyben bármelyikre), <b>1000</b> pontot kap.'),
+          scale: S.t('Minden körben egy 1–10-es skála – nincs jó vagy rossz válasz. Aki a legközelebb tippel a család átlagához, több pontot kap: pontosan az átlag <b>1000</b>, 1 eltérés 750, 2 eltérés 500, 4 vagy több 0.'),
+          elet: S.t('Gyors igaz/hamis kérdések a választott témából – mindenkinek <b>3 élete</b> van. Rossz vagy hiányzó válasz = −1 élet; akinek elfogy, kiesik (tovább nézheti). Helyes válasz <b>500</b> + legfeljebb <b>100</b> gyorsasági bónusz; aki a végén talpon marad, <b>+2000</b>.'),
+          licit: S.t('Mindenki <b>1000</b> ponttal indul. Minden kérdés előtt látod a témát, és licitálsz: 100, 300, 500 vagy 💥 Mindent (az addigi pontod, legalább 500). Jó válasz = +tét, rossz vagy hiányzó = −tét (0 alá nem mehetsz). Aki nem licitál, 100-at tesz fel.')
+        })[c.gm] + ' ' + af + '</p></div>';
       if (c.lm) return '<p class="muted szb-rules">' + S.t('📏 Szabályok: a kérdés és a válaszok a kivetítőn és a saját eszközödön is látszanak; koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + S.t('Helyes válasz:') + ' <b>' + esc(ptsTxt(c)) + '</b>' + (c.b ? S.t(' – minél gyorsabb vagy, annál több a bónusz.') : '.') + ' ' + af + ' ' + (c.man ? S.t('A következő kérdést a lobbimester indítja.') : '') + '</p>';
       return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>200</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
     }
@@ -2063,6 +2283,11 @@
           c = forSrv(c, a[1]); c.n = capN(c); Q = buildQs(c);
           if (Q.length < (c.lm ? 1 : 3)) throw { message: checkCfg(c) || S.t('Ehhez a témához túl kevés a kérdés – válassz bővebb témát.') };
           if (Q.length < c.n) c.n = Q.length; /* a meccs valódi hossza (a Dühöngő is adhat kevesebb kört) */
+          /* 🗳️ a szavazható játékosok: a szoba aktív játékosai belépési sorrendben (név + players.id) */
+          if (c.gm === 'vote') {
+            var vp = act().slice().sort(function (p1, p2) { return Date.parse(p1.joined_at) - Date.parse(p2.joined_at) || String(p1.id).localeCompare(String(p2.id)); });
+            Q.forEach(function (x) { x.o = vp.map(function (p) { return String(p.nick || '').slice(0, 20); }); x.pid = vp.map(function (p) { return p.id; }); });
+          }
         }
         var upd = { status: 'running', started_at: new Date(now() + LEAD).toISOString() };
         if (Q) {
@@ -2121,6 +2346,7 @@
       if (win && sel === k && selQ === TL.q && selAt) { submit(); return; } /* ugyanarra újra: véglegesíti */
       sel = k; selQ = TL.q; selAt = win ? Date.now() : 0;
       box.querySelectorAll('.szb-opt').forEach(function (b) { var on = +b.dataset.k === k; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', String(on)); });
+      var big = box.querySelector('#szp-big'); if (big) big.textContent = k;
       if (win && S.kattintas) S.kattintas.mark(box.querySelectorAll('.szb-opt'), k, selAt);
       if (x.g && mapCtl) dotMarks(x, k, false);
       setFinal();
@@ -2167,6 +2393,35 @@
             return '<button type="button" class="szb-opt' + cls + (pend ? ' kv-sel' : '') + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '><span class="szb-l' + (y === 'mc' && isLm() ? ' lm-c' + k : '') + '">' + (y === 'mc' && isLm() ? '<i aria-hidden="true">' + SHAPE[k] + '</i>' : '') + L(x, k) + '</span><span>' + (y === 'tf' ? (k ? '❌ ' : '✅ ') : '') + S.inline(o) + '</span>' + (pend ? S.kattintas.tag(selAt) : '') + '</button>';
           }).join('') + '</div>';
       }
+      /* 🗳️ a szoba játékosai – nagy, ujjal jól nyomható gombok (ikon + név) */
+      if (y === 'vote') {
+        if (!x.o || !x.o.length) return '<p class="muted">' + S.t('Ebben a körben nincs kire szavazni.') + '</p>';
+        if (rev) return ''; /* az eredményt a szavazatlista mutatja (partyFb) */
+        var vc = rev ? voteCount(x) : null;
+        return '<div class="szb-opts szp-vote" role="group" aria-label="' + S.esc(S.t('Kire szavazol?')) + '">' + x.o.map(function (o, k) {
+          var cls = rev ? (vc.mx > 0 && vc.c[k] === vc.mx ? ' ok' : chosen === k ? ' sel dim' : ' dim') : chosen === k ? ' sel' : '';
+          return '<button type="button" class="szb-opt' + cls + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '><span class="szp-emo" aria-hidden="true">' + voteWho(x, k).split(' ')[0] + '</span><span class="szp-vn">' + esc(o) + '</span>' + (rev ? '<b class="szp-vcnt">' + vc.c[k] + '</b>' : '') + '</button>';
+        }).join('') + '</div>';
+      }
+      /* 🎚️ 1–10 gombsor, a választott szám nagyban, a két végén a felirat */
+      if (y === 'scale') {
+        if (rev) return ''; /* az eredmény a skálán (partyFb) */
+        var nums = []; for (var sk = 1; sk <= 10; sk++) nums.push(sk);
+        return '<div class="szp-scale"><div class="szp-big" id="szp-big" aria-live="polite">' + (chosen >= 1 ? chosen : '–') + '</div>' +
+          '<div class="szb-opts szp-btns" role="group" aria-label="' + S.esc(S.t('Válassz 1 és 10 között')) + '">' + nums.map(function (k) {
+            return '<button type="button" class="szb-opt' + (chosen === k ? ' sel' : '') + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '>' + k + '</button>';
+          }).join('') + '</div><div class="szp-ends"><span>1 · ' + esc(x.lo || '') + '</span><span>' + esc(x.hi || '') + ' · 10</span></div></div>';
+      }
+      /* 💰 tét: csak a következő kérdés témája és nehézsége látszik */
+      if (y === 'bet') {
+        var cur = myTot();
+        return '<p class="szp-topic">' + S.t('Következő kérdés témája:') + ' <b>' + esc(x.s || '') + '</b>' + (LVN[x.lv] ? ', ' + esc(LVN[x.lv]) : '') + '</p>' +
+          '<p class="muted szp-have">' + S.t('Pontjaid most: {p}', { p: '<b>' + fmtPts(cur) + '</b>' }) + '</p>' +
+          '<div class="szb-opts szp-bets" role="group" aria-label="' + S.esc(S.t('Tét')) + '">' + [0, 1, 2, 3].map(function (k) {
+            return '<button type="button" class="szb-opt' + (chosen === k ? ' sel' : '') + (k === 3 ? ' szp-all' : '') + '" data-k="' + k + '" aria-pressed="' + (chosen === k) + '"' + (locked ? ' disabled' : '') + '>' +
+              (k < 3 ? '<b>' + fmtPts(BETS[k]) + '</b>' : '<b>' + S.t('💥 Mindent') + '</b><small>' + fmtPts(stakeVal(3, cur)) + '</small>') + '</button>';
+          }).join('') + '</div>';
+      }
       if (y === 'num') {
         return '<div class="szbd-num"><button type="button" class="btn szbd-sign" id="szbd-sign" title="' + S.esc(S.t('Előjel váltása')) + '"' + (locked ? ' disabled' : '') + '>±</button>' +
           '<input id="szbd-in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="A tipped" value="' + (chosen != null && isFinite(chosen) ? esc(String(chosen)) : '') + '"' + (locked ? ' disabled' : '') + '>' +
@@ -2200,7 +2455,7 @@
     }
     function bindBody(x) {
       var y = qy(x);
-      if (y === 'mc' || y === 'tf') { box.querySelectorAll('.szb-opt').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.k); }); }); return; }
+      if (y === 'mc' || y === 'tf' || NOKEY[y]) { box.querySelectorAll('.szb-opt').forEach(function (b) { b.addEventListener('click', function () { choose(+b.dataset.k); }); }); return; }
       if (y === 'num') {
         var inp = box.querySelector('#szbd-in'), pv = box.querySelector('#szbd-prev');
         var upd = function () { var g = parseNum(inp.value); sel = isFinite(g) ? g : null; selQ = TL.q; pv.innerHTML = sel != null ? 'A tipped: <b>' + esc(numTxt(x, sel)) + '</b>' : inp.value ? S.t('⚠️ Csak egész számot írj (számjegyekkel).') : S.t('Írj be egy egész számot.'); setFinal(); };
@@ -2289,22 +2544,75 @@
     }
     /* a kör eredménye jól láthatóan, a kérdés alatt: a saját pontod nagyban + mindenki egy sorban (✅ / 🟡 / ❌, pont) */
     function roundBanner(x) {
-      var sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id];
+      var sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my0 = mine && sc[mine.id], my = my0 && (myV || my0.nov) ? my0 : null;
       function st(s) { return s && s.g && s.g.ok ? 'ok' : s && s.p > 0 ? 'part' : 'bad'; }
       var cls = my ? st(my) : 'bad', ico = { ok: '✅', part: '🟡', bad: '❌' }, yy = (x && x.y) || 'mc', ni = my && (yy === 'map' || yy === 'num') ? nearInfo(x, my, sc) : null;
       if (ni) cls = ni.c;
-      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + (ni ? (ni.c === 'ok' ? '🎯' : ni.c === 'part' ? '📏' : '❌') : ico[cls]) + '</span><span class="szb-rb-txt">' +
-        (ni ? ni.t.replace(/^\S+ /, '') : cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine ? S.t('Nem érkezett válaszod.') : !myV ? (subOf(mine, TL.q) ? S.t('Későn érkezett a válaszod.') : S.t('Nem érkezett válaszod.')) : S.t('Nem talált.')) +
-        '</span><b class="szb-rb-pt">+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont') + (isLm() && me() ? ' · ' + S.t('{n}. hely', { n: rankIn(sorted(), mine) }) : '') + '</b>' + (my && my.best && !ni ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + '</div>';
+      var txt = ni ? ni.t.replace(/^\S+ /, '') : cls === 'ok' ? S.t('Eltaláltad!') : cls === 'part' ? S.t('Részben jó!') : !mine ? S.t('Nem érkezett válaszod.') : !myV ? (subOf(mine, TL.q) ? S.t('Későn érkezett a válaszod.') : S.t('Nem érkezett válaszod.')) : S.t('Nem talált.');
+      var bi = ni ? (ni.c === 'ok' ? '🎯' : ni.c === 'part' ? '📏' : '❌') : ico[cls], pt = '+' + fmtPts(my ? my.p : 0) + ' ' + S.t('pont'), extra = '';
+      /* 🎉 a külön játékmódok saját szövegei */
+      if (yy === 'vote' && myV) { bi = my && my.g.ok ? '🤝' : '🗳️'; txt = my && my.g.ok ? S.t('Egyetértettél a családdal!') : S.t('A család másképp szavazott.'); }
+      if (yy === 'scale' && my) { bi = my.g.ok ? '🎯' : '🎚️'; txt = my.g.ok ? S.t('Te voltál a legközelebb!') : S.t('Eltérés az átlagtól: {d}', { d: f1(my.g.d) }); }
+      if (yy === 'bet') { cls = 'wait'; bi = '💰'; txt = S.t('A téted a következő kérdésre:'); pt = fmtPts(mine && TL.stake ? TL.stake[mine.id] || BETS[0] : BETS[0]) + ' ' + S.t('pont'); }
+      if (x && x.gm === 'licit' && yy === 'mc' && my) pt = sgn(my.p) + ' ' + S.t('pont') + ' <small>(' + S.t('tét: {p}', { p: fmtPts(my.stake || BETS[0]) }) + ')</small>';
+      if (TL.lives && mine) {
+        var lv = TL.lives[mine.id];
+        if (deadBefore(mine)) { cls = 'bad'; bi = '💀'; txt = S.t('Kiestél – nézd, ki marad állva!'); pt = ''; }
+        else if (TL.lost && TL.lost[mine.id]) extra = '<span class="szp-lost">' + (lv <= 0 ? S.t('💀 Elfogyott az életed – kiestél!') : S.t('💔 −1 élet · maradt: {h}', { h: heartsHtml(lv) })) + '</span>';
+        if (my && my.surv) extra += '<span class="szp-surv">' + S.t('🏅 Talpon maradtál! +{p}', { p: fmtPts(SURV) }) + '</span>';
+        if (my && my.nov && my.surv) { cls = 'ok'; bi = '🏅'; txt = S.t('Talpon maradtál!'); }
+      }
+      var big = '<div class="szb-rb-me ' + cls + '"><span class="szb-rb-ico">' + bi + '</span><span class="szb-rb-txt">' + txt +
+        '</span>' + (pt ? '<b class="szb-rb-pt">' + pt + (isLm() && me() ? ' · ' + S.t('{n}. hely', { n: rankIn(sorted(), mine) }) : '') + '</b>' : '') + (my && my.best && !ni && yy !== 'scale' ? '<span class="szb-rb-best">' + S.t('⭐ a kör legjobbja') + '</span>' : '') + extra + '</div>';
       if (isLm()) return '<div class="szb-rb" role="status">' + big + '</div>'; /* sok játékos: a többiek eredménye a kivetítőn */
+      if (yy === 'bet') return '<div class="szb-rb" role="status">' + big + '</div>'; /* a tétek listája lent */
       var others = TL.elig.filter(function (p) { return p !== mine; }).map(function (p) {
-        var s2 = TL.valid[p.id] && sc[p.id], n2 = s2 && (yy === 'map' || yy === 'num') ? nearInfo(x, s2, sc) : null, c = n2 ? n2.c : s2 ? st(s2) : 'bad';
-        return '<span class="szb-rb-p ' + c + '">' + (n2 ? (c === 'ok' ? '🎯' : c === 'part' ? '📏' : '❌') : ico[c]) + ' ' + esc(p.nick) + ' <b>+' + fmtPts(s2 ? s2.p : 0) + '</b></span>';
+        if (deadBefore(p)) return '<span class="szb-rb-p bad">💀 ' + esc(p.nick) + '</span>';
+        var e = sc[p.id], s2 = e && (TL.valid[p.id] || e.nov) ? e : null, n2 = s2 && TL.valid[p.id] && (yy === 'map' || yy === 'num') ? nearInfo(x, s2, sc) : null, c = n2 ? n2.c : s2 ? st(s2) : 'bad';
+        return '<span class="szb-rb-p ' + c + '">' + (n2 ? (c === 'ok' ? '🎯' : c === 'part' ? '📏' : '❌') : ico[c]) + ' ' + esc(p.nick) + ' <b>' + sgn(s2 ? s2.p : 0) + '</b></span>';
       });
       return '<div class="szb-rb" role="status">' + big + (others.length ? '<div class="szb-rb-others">' + others.join('') + '</div>' : '') + '</div>';
     }
+    /* 🎉 a 🗳️ / 🎚️ / 💰 tét-kör eredményjelzése (nincs „helyes válasz”) */
+    function stackMax(list) { var c = {}, m = 1; list.forEach(function (r) { c[r.e.g.v] = (c[r.e.g.v] || 0) + 1; if (c[r.e.g.v] > m) m = c[r.e.g.v]; }); return m; }
+    function partyFb(x) {
+      var y = qy(x), sc = TL.sc || {};
+      if (y === 'vote') {
+        var vc = voteCount(x), rows = (x.o || []).map(function (o, k) { return { k: k, n: vc.c[k] }; }).sort(function (a, b) { return b.n - a.n || a.k - b.k; });
+        var tops = rows.filter(function (r) { return vc.mx > 0 && r.n === vc.mx; }), agree = TL.elig.filter(function (p) { return sc[p.id] && sc[p.id].g.ok && TL.valid[p.id]; });
+        return (tops.length ? '<p class="szp-crown">' + S.t('👑 A család szerint:') + ' <b>' + tops.map(function (r) { return voteWho(x, r.k); }).join(', ') + '</b></p>' : '<p class="muted">' + S.t('Ebben a körben senki sem szavazott.') + '</p>') +
+          '<ul class="szp-bars">' + rows.map(function (r) {
+            return '<li class="' + (vc.mx > 0 && r.n === vc.mx ? 'top' : '') + '"><span class="szp-bn">' + voteWho(x, r.k) + '</span><span class="szp-bar"><i style="width:' + (vc.mx ? Math.round(r.n / vc.mx * 100) : 0) + '%"></i></span><b>' + r.n + '</b></li>';
+          }).join('') + '</ul>' +
+          (agree.length ? '<p class="szp-agree">' + S.t('🤝 Egyetértett a családdal (+1000):') + ' <b>' + agree.map(function (p) { return emoOf(p) + ' ' + esc(p.nick); }).join(', ') + '</b></p>' : '') +
+          '<p class="muted">' + S.t('A szavazás titkos – csak az eredmény látszik.') + '</p>';
+      }
+      var rows2 = TL.elig.map(function (p) { var a = TL.valid[p.id], e = a && sc[p.id]; return { p: p, a: a, e: e }; });
+      if (y === 'scale') {
+        var any = rows2.filter(function (r) { return r.e && r.e.g.v >= 1; }), avg = any.length ? any[0].e.g.avg : null;
+        rows2.sort(function (a, b) { return (b.e ? b.e.p : -1) - (a.e ? a.e.p : -1) || (a.e && b.e ? a.e.g.v - b.e.g.v : 0); });
+        var pos = function (v) { return Math.round((v - 1) / 9 * 1000) / 10; };
+        return (avg != null ? '<p class="szp-avg">' + S.t('🎚️ A család átlaga:') + ' <b>' + f1(avg) + '</b></p>' +
+            '<div class="szp-track" aria-hidden="true" style="height:' + (40 + 24 * (stackMax(any) - 1)) + 'px"><i class="szp-avgm" style="left:' + pos(avg) + '%"></i>' + any.map(function (r, i) {
+              var up = any.slice(0, i).filter(function (o) { return o.e.g.v === r.e.g.v; }).length; /* azonos tippek egymás fölött */
+              return '<span class="szp-pin' + (r.p === mine ? ' me' : '') + '" style="left:' + pos(r.e.g.v) + '%;bottom:' + (4 + 24 * up) + 'px" title="' + S.esc(r.p.nick + ': ' + r.e.g.v) + '">' + emoOf(r.p) + '</span>'; }).join('') + '</div>' +
+            '<div class="szp-ends"><span>1 · ' + esc(x.lo || '') + '</span><span>' + esc(x.hi || '') + ' · 10</span></div>'
+          : '<p class="muted">' + S.t('Ebben a körben senki sem tippelt.') + '</p>') +
+          '<ul class="szb-who">' + rows2.map(function (r) {
+            return '<li class="' + (r.p === mine ? 'me' : '') + '"><span class="szb-nm">' + (r.e && r.e.g.ok ? '🎯 ' : '') + emoOf(r.p) + ' ' + esc(r.p.nick) + '</span><span>' + (r.e && r.e.g.v >= 1 ? '<b>' + r.e.g.v + '</b> <small class="muted">' + S.t('eltérés: {d}', { d: f1(r.e.g.d) }) + '</small>' : '—') + '</span><small class="muted">' + (r.a ? '' : S.t('nem tippelt')) + '</small><span class="szb-pt">' + (r.e && r.e.p ? '+' + fmtPts(r.e.p) : '0') + '</span></li>';
+          }).join('') + '</ul>';
+      }
+      /* 💰 tét */
+      var cur = TL.stake || {};
+      return '<ul class="szb-who szp-betlist">' + TL.elig.map(function (p) {
+        var a = TL.valid[p.id], k = a && sc[p.id] ? sc[p.id].g.v : -1;
+        return '<li class="' + (p === mine ? 'me' : '') + '"><span class="szb-nm">' + emoOf(p) + ' ' + esc(p.nick) + '</span><span>' + (k === 3 ? S.t('💥 Mindent') : k >= 0 ? S.t('licitált') : S.t('nem licitált')) + '</span><small class="muted">' + S.t('tét') + '</small><span class="szb-pt">' + fmtPts(cur[p.id] || BETS[0]) + '</span></li>';
+      }).join('') + '</ul>';
+    }
     function revealHtml(x, v, mySub) {
       var y = qy(x), sc = TL.sc || {}, myV = mine && TL.valid[mine.id], my = myV && sc[mine.id], fb = '';
+      if (NOKEY[y]) return partyFb(x) + revTail(v);
+      if (mine && deadBefore(mine)) my = null;
       var plus = my ? ' <b>+' + fmtPts(my.p) + ' pont</b>' + (my.best ? S.t(' ⭐ a kör legjobbja') : '') : '';
       var late = !myV ? (mySub ? S.t('⏰ Későn érkezett a válaszod.') : S.t('⏰ Nem véglegesítettél időben.')) : '';
       if (y === 'mc') fb = my && my.g.ok ? '<p class="szb-fb ok">✅ Helyes!' + plus + '</p>' : '<p class="szb-fb bad">' + (late || S.t('❌ Nem talált.')) + S.t(' A helyes válasz: <b>') + (x.g ? L(x, x.a) + S.t(' pötty') : S.inline(x.o[x.a])) + '</b></p>';
@@ -2319,15 +2627,23 @@
       /* 💡 magyarázat rögtön az eredmény alatt (pl. mit jelent valójában a „Gift”) */
       var why = x.x || x.i; if (why) fb += '<div class="szb-why">' + (x.x ? S.md(x.x) : '<p>' + esc(x.i) + '</p>') + '</div>';
       /* ki mit tippelt, mennyi idő alatt */
-      var rows = TL.elig.map(function (p) { var a = TL.valid[p.id]; return { p: p, a: a, s: a && sc[p.id], dt: a ? Math.max(0, +a.t - TL.s) : Infinity }; });
+      var rows = TL.elig.map(function (p) {
+        if (deadBefore(p)) return { p: p, a: null, s: null, dt: Infinity, dead: 1 }; /* ❤️ már kiesett: a válasza nem számít */
+        var a = TL.valid[p.id], e = sc[p.id]; return { p: p, a: a, s: a ? e : e && e.nov ? e : null, dt: a ? Math.max(0, +a.t - TL.s) : Infinity };
+      });
       rows.sort(y === 'map' || y === 'num' ? function (a, b) { return ((b.s ? b.s.p : -1) - (a.s ? a.s.p : -1)) || a.dt - b.dt; } : function (a, b) { return a.dt - b.dt; });
       var fastest = (y === 'mc' || y === 'tf' || y === 'part') ? rows.filter(function (r) { return r.s && r.s.g.ok; })[0] : null;
       if (!isLm()) fb += '<ul class="szb-who">' + rows.map(function (r) {
         var p = r.s ? r.s.p : 0;
         return '<li class="' + (r.p === mine ? 'me' : '') + '"><span class="szb-nm">' + (r === fastest ? '⚡ ' : r.s && r.s.best ? '⭐ ' : '') + esc(r.p.nick) + '</span><span>' + ansTxt(x, r) + '</span><small class="muted">' +
-          (r.a ? S.fmt(r.dt / 1000, 1) + ' mp' : S.t('nem válaszolt')) + '</small><span class="szb-pt">' + (p ? '+' + fmtPts(p) : '0') + '</span></li>';
+          (r.dead ? S.t('💀 kiesett') : r.a ? S.fmt(r.dt / 1000, 1) + ' mp' : S.t('nem válaszolt')) + '</small><span class="szb-pt">' + (p ? sgn(p) : '0') + (r.s && r.s.stake ? ' <small class="muted">(' + S.t('tét: {p}', { p: fmtPts(r.s.stake) }) + ')</small>' : '') + '</span></li>';
       }).join('') + '</ul>';
       if (fastest) fb += '<p class="muted">' + S.t('⚡ Leggyorsabb helyes válasz:') + ' <b>' + esc(fastest.p.nick) + '</b> (' + S.fmt(fastest.dt / 1000, 1) + ' mp)</p>';
+      return fb + revTail(v);
+    }
+    /* az eredményjelzés vége: utolsó kérdés / ⏭ Tovább most / ▶ Tovább (gazda) / várakozás */
+    function revTail(v) {
+      var fb = '';
       if (v.qi === TL.n - 1) fb += '<p class="muted">' + (isLm() && TL.ns == null ? S.t('🏁 Ez volt az utolsó kérdés – a lobbimester mindjárt megmutatja a végeredményt.') : S.t('🏁 Ez volt az utolsó kérdés – mindjárt jön a végeredmény.')) + '</p>';
       else if (canSkip()) fb += '<p class="szb-nextp"><button type="button" class="btn" id="szb-skip">' + S.t('⏭ Tovább most') + '</button><small class="muted">' + S.t('Nem kell kivárni az eredményjelzést – mindenkinek indul a következő kérdés.') + '</small></p><p class="szb-msg" id="szb-nm" role="alert"></p>';
       else if (isLm() && TL.ns == null) fb += '<p class="szb-wait">' + S.t('⏳ Várakozás a következő kérdésre… (a lobbimester indítja)') + '</p>';
@@ -2346,7 +2662,10 @@
       mapdot: S.t('Bökj a szerinted helyes pöttyre a térképen (nagyíthatsz is), vagy válaszd a betűjét alul, majd véglegesítsd.'),
       ord: S.t('Koppints az elemekre a helyes sorrendben, majd véglegesítsd.'),
       pair: S.t('Párosíts minden elemet, majd véglegesítsd.'),
-      part: S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.')
+      part: S.t('Bökj arra a rajzra, amelyik szerinted a megnevezett alkatrész (↻ forgatja, 🔍 nagyítja), majd véglegesítsd.'),
+      vote: S.t('Szavazz titokban arra, akire szerinted a legjobban illik (magadra is lehet), majd add le a szavazatod.'),
+      scale: S.t('Válassz egy számot 1 és 10 között – a család átlagához kell ráhangolódnod –, majd véglegesítsd.'),
+      bet: S.t('Mennyit teszel fel? Jó válasznál ennyit nyersz, rossznál ennyit veszítesz. Ha nem választasz, 100 a tét.')
     };
     function paintPlay(v) {
       var Q = qs(), x = Q[v.qi], n = Q.length, mySub = subOf(mine, v.qi), nokey = v.ph === 'r' && !hasKey(x), rev = v.ph === 'r' && !nokey, y = qy(x), D = S.duhongo;
@@ -2358,21 +2677,30 @@
         S.need(function () { if (!dead) { lastKey = ''; tick(); } });
         return paintLive();
       }
-      var chosen = mySub ? (D && y !== 'mc' && y !== 'tf' ? D.decode(x, mySub.k) : +mySub.k) : sel, locked = rev || nokey || !!mySub || (selLock && sel != null);
-      var what = mySub && (y === 'mc' || y === 'tf') ? ': <b>' + (y === 'tf' ? (+mySub.k ? S.t('Hamis') : S.t('Igaz')) : L(x, +mySub.k)) + '</b>' : mySub && y === 'num' ? ': <b>' + esc(numTxt(x, chosen)) + '</b>' : '';
+      /* ❤️ Ki marad állva?: aki a kör elején már kiesett, nem választhat (a kliense „passzt” küld, ld. tick) */
+      var out = !!mine && v.ph === 'q' && deadBefore(mine), myL = TL && TL.lives && mine ? TL.lives[mine.id] : null;
+      var chosen = mySub ? (D && y !== 'mc' && y !== 'tf' ? D.decode(x, mySub.k) : +mySub.k) : sel, locked = rev || nokey || !!mySub || (selLock && sel != null) || out;
+      if (out) chosen = null;
+      var what = mySub && (y === 'mc' || y === 'tf') ? ': <b>' + (y === 'tf' ? (+mySub.k ? S.t('Hamis') : S.t('Igaz')) : L(x, +mySub.k)) + '</b>' : mySub && y === 'num' ? ': <b>' + esc(numTxt(x, chosen)) + '</b>'
+        : mySub && y === 'vote' ? ': <b>' + voteWho(x, +mySub.k) + '</b>' : mySub && y === 'scale' ? ': <b>' + (+mySub.k) + '</b>' : mySub && y === 'bet' ? ': <b>' + fmtPts(stakeVal(+mySub.k, myTot())) + '</b>' : '';
       var st = sendSt(v.qi), fb = nokey ? '<p class="szb-fb wait">' + S.t('⏳ Az eredmény betöltése…') + '</p>' : rev ? revealHtml(x, v, mySub)
+        : out ? '<p class="szb-fb szp-dead">' + S.t('💀 Kiestél – nézd, ki marad állva!') + '</p>'
         : st === 's' ? '<p class="szb-fb wait">' + S.t('📨 Véglegesítve') + what + '. ' + S.t('Várjuk a többieket…') + '</p>'
         : st === 'f' ? '<p class="szb-fb bad">' + S.t('⚠️ Nem sikerült elküldeni – újrapróbálom…') + '</p>'
         : st === 'p' ? '<p class="szb-fb wait">' + S.t('📤 Küldés…') + '</p>'
         : st === 'l' ? '<p class="szb-fb wait">' + S.t('🔒 Véglegesítve: <b>{v}</b> – a 2 mp-es ablak végén elküldjük.', { v: y === 'tf' ? (sel ? S.t('Hamis') : S.t('Igaz')) : L(x, sel) }) + '</p>' : '';
       if (rev) { if (fbQ[v.qi] !== 3 && !document.hidden) fbQ[v.qi] = 2; seen([qText(x)]); } /* háttérben kirajzolva: nem látta → felugró üzenet */
-      var ty = x.g ? 'map' : y, tag = D && D.TYPES[ty] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[ty].ico + ' ' + esc(D.TYPES[ty].t) + '</span>' : '';
+      var ty = x.g ? 'map' : y, tag = GMI[x.gm] ? '<span class="szbd-tag szp-tag">' + esc(gmName(x.gm)) + '</span>' : D && D.TYPES[ty] && isMixQ(Q) ? '<span class="szbd-tag">' + D.TYPES[ty].ico + ' ' + esc(D.TYPES[ty].t) + '</span>' : '';
+      /* 💰 licitkvízben a tét és a kérdés egy „kérdés”: 1 / 5 (a data-q a kör indexe) */
+      var lic = x.gm === 'licit', qno = lic ? Math.floor(v.qi / 2) + 1 + ' / ' + Math.ceil(n / 2) : (v.qi + 1) + ' / ' + n;
+      var livesBar = myL != null ? '<div class="szp-lives' + (myL <= 0 ? ' out' : '') + '" role="status" aria-label="' + S.esc(S.t('Életeid: {n}', { n: Math.max(0, myL) })) + '">' + heartsHtml(myL) + (myL <= 0 ? ' <small>' + S.t('kiestél') + '</small>' : '') + '</div>' : '';
+      var stakeLine = lic && y === 'mc' && v.ph === 'q' && mine && TL.stake ? '<p class="szp-stake">' + S.t('💰 A téted: {p} pont', { p: '<b>' + fmtPts(TL.stake[mine.id] || BETS[0]) + '</b>' }) + '</p>' : '';
       box.innerHTML = head(S.t('▶ játék')) + '<div class="szb-play"><div class="card pad szb-main szbd-k-' + y + '">' +
-        '<div class="szb-qhead"><b>' + (v.qi + 1) + ' / ' + n + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
-        '<div class="szb-bar" title="' + S.esc(S.t('Ha valaki már válaszolt, a többieknek kevesebb idő marad.')) + '"><i id="szb-barfill"></i></div>' +
+        '<div class="szb-qhead"><b data-q="' + v.qi + '">' + qno + '</b>' + tag + '<small class="muted">' + esc(y === 'mc' || y === 'tf' ? x.s || '' : '') + '</small><span id="szb-left" class="szb-left"></span></div>' +
+        '<div class="szb-bar" title="' + S.esc(S.t('Ha valaki már válaszolt, a többieknek kevesebb idő marad.')) + '"><i id="szb-barfill"></i></div>' + livesBar + stakeLine +
         '<p class="szb-idle muted" id="szb-idle" hidden>' + S.t('💤 Két kérdést kihagytál, ezért nem várunk rád – de most is válaszolhatsz.') + '</p>' + hostNoteHtml() + (v.ph === 'q' ? prevLine(v.qi) : '') + '<p class="szb-q' + (qy(x) === 'tf' && !x.dv ? ' szb-qtf' : '') + '">' + S.inline(x.q) + '</p>' + (qy(x) === 'tf' ? '<p class="szbd-st">' + S.inline(x.st) + '</p>' : '') + (rev ? roundBanner(x) : '') +
         '<div id="szbd-body">' + bodyHtml(x, chosen, locked, rev) + '</div>' +
-        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + S.t('✔ Véglegesítem') + '</button><small class="muted">' + esc(HINT[x.g ? 'mapdot' : y] || HINT.mc) + '</small></p>') +
+        (locked ? '' : '<p class="szb-final"><button type="button" class="btn primary" id="szb-final" disabled>' + (y === 'bet' ? S.t('✔ Ezt teszem fel') : y === 'vote' ? S.t('✔ Leadom a szavazatom') : S.t('✔ Véglegesítem')) + '</button><small class="muted">' + esc(HINT[x.g ? 'mapdot' : y] || HINT.mc) + '</small></p>') +
         '<div aria-live="polite">' + fb + '</div></div>' + side() + '</div>';
       paintLive();
       if (y === 'map') mountMap(x, chosen, rev);
@@ -2401,11 +2729,44 @@
       if (rec) { srsG = g; S.store.set('szoba.srs', g); }
       return out;
     }
+    /* 🏅 Finálé-különdíjak (minden játékmód végén, legalább 2 játékosnál) – a timeline() gyűjtőiből (TL.aw), mindenkinél ugyanaz.
+     * Csak az a díj jelenik meg, amelynek van értelmes nyertese (nem mindenki holtversenyben, és teljesül a minimum). */
+    function awardsHtml(list) {
+      if (!TL || !TL.aw || legacy() || isLm() || list.length < 2) return '';
+      var A = TL.aw, out = [];
+      function add(ico, t, cand, val, better, why) {
+        cand = cand.filter(function (p) { return A[p.id]; });
+        if (!cand.length) return;
+        var best = null; cand.forEach(function (p) { var v = val(p); if (best == null || better(v, best)) best = v; });
+        var win = cand.filter(function (p) { var v = val(p); return Math.abs(v - best) < 1e-9; });
+        if (win.length >= list.length) return; /* mindenki „nyert” – nincs értelme */
+        out.push('<div class="szp-aw"><span class="szp-aw-ico" aria-hidden="true">' + ico + '</span><b class="szp-aw-t">' + esc(t) + '</b><span class="szp-aw-who">' + win.map(function (p) { return emoOf(p) + ' ' + esc(p.nick); }).join(', ') + '</span><small class="muted">' + esc(why(best)) + '</small></div>');
+      }
+      var lo = function (a, b) { return a < b; }, hi = function (a, b) { return a > b; };
+      add('⚡', S.t('Villámgyors'), list.filter(function (p) { return A[p.id] && A[p.id].fn >= 3; }), function (p) { return A[p.id].ft / A[p.id].fn; }, lo,
+        function (v) { return S.t('a helyes válaszai átlagosan {t} mp alatt', { t: S.fmt(v / 1000, 1) }); });
+      add('🔥', S.t('Hibátlan sorozat'), list.filter(function (p) { return A[p.id] && A[p.id].st >= 3; }), function (p) { return A[p.id].st; }, hi,
+        function (v) { return S.t('{n} helyes válasz egymás után', { n: v }); });
+      add('🎯', S.t('Mesterlövész'), list.filter(function (p) { return A[p.id] && A[p.id].near >= 2; }), function (p) { return A[p.id].near; }, hi,
+        function (v) { return S.t('{n}× az övé volt a legközelebbi tipp', { n: v }); });
+      add('🤝', S.t('Családi hangoló'), list.filter(function (p) { return A[p.id] && A[p.id].sn >= 2; }), function (p) { return A[p.id].sd / A[p.id].sn; }, lo,
+        function (v) { return S.t('átlagosan {d} eltérés a család átlagától', { d: f1(v) }); });
+      add('🤝', S.t('Családi hangoló'), list.filter(function (p) { return A[p.id] && A[p.id].ag >= 1; }), function (p) { return A[p.id].ag; }, hi,
+        function (v) { return S.t('{n}× egyezett a család szavazatával', { n: v }); });
+      add('💥', S.t('Legbátrabb'), list.filter(function (p) { return A[p.id] && A[p.id].risk > 0; }), function (p) { return A[p.id].risk; }, hi,
+        function (v) { return S.t('összesen {p} pontot tett fel', { p: fmtPts(v) }); });
+      if (TL.lives) add('🦸', S.t('Talpon maradt'), list.filter(function (p) { return TL.lives[p.id] > 0; }), function (p) { return 1; }, hi,
+        function () { return S.t('az utolsó kérdésig kitartott'); });
+      return out.length ? '<section class="szp-awards" aria-label="' + S.esc(S.t('Különdíjak')) + '"><h3>' + S.t('🏅 Különdíjak') + '</h3><div class="szp-aw-grid">' + out.join('') + '</div></section>' : '';
+    }
     function paintResults() {
       /* mm: a saját sor, ha EBBEN a játszmában játszottunk (egy régi játszmából visszanéző nem kap eredményt / kitűzőt) */
-      var list = sorted(), n = qs().length, medal = ['🥇', '🥈', '🥉'], mm = me(), ms = mm ? scoreOf(mm) : null;
+      var list = sorted(), n = nReal(), medal = ['🥇', '🥈', '🥉'], mm = me(), ms = mm ? scoreOf(mm) : null;
       if (!logged && mm) { logged = true; if (S.logActivity) S.logActivity('game', 'szoba'); }
-      var pod = list.slice(0, 3).map(function (p, i) { var sc = scoreOf(p), rk = rankIn(list, p); return '<div class="szb-pod szb-pod' + (i + 1) + (p === mine ? ' me' : '') + '"><div class="szb-medal">' + (medal[rk - 1] || rk + '.') + '</div><b>' + emoOf(p) + ' ' + esc(p.nick) + '</b><span>' + fmtPts(sc.score) + ' ' + S.t('pont') + '</span><small>' + sc.correct + '/' + n + ' ' + S.t('helyes') + '</small></div>'; }).join('');
+      /* ❤️ Ki marad állva?: a túlélők kiemelve */
+      var surv = TL && TL.lives && !legacy() ? function (p) { return TL.lives[p.id] > 0; } : function () { return false; };
+      var survTag = '<small class="szp-survt">' + S.t('🏅 Talpon maradt') + '</small>';
+      var pod = list.slice(0, 3).map(function (p, i) { var sc = scoreOf(p), rk = rankIn(list, p); return '<div class="szb-pod szb-pod' + (i + 1) + (p === mine ? ' me' : '') + (surv(p) ? ' szp-surv' : '') + '"><div class="szb-medal">' + (medal[rk - 1] || rk + '.') + '</div><b>' + emoOf(p) + ' ' + esc(p.nick) + '</b><span>' + fmtPts(sc.score) + ' ' + S.t('pont') + '</span><small>' + sc.correct + '/' + n + ' ' + S.t('helyes') + '</small>' + (surv(p) ? survTag : '') + '</div>'; }).join('');
       var myRank = mm ? rankIn(list, mm) : 0;
       var ok2 = 'szoba.oszt.' + code + (gm() ? '.' + gm() : '');
       if (mm && S.classEvent && !S.store.get(ok2, 0)) { S.store.set(ok2, 1); S.classEvent({ type: 'szoba', room: code, key: topicKey(room), label: S.t('⚔️ Párbajszoba: ') + topicLabel(room), href: '#/szoba/' + code, correct: ms.correct, total: n, rank: myRank, players: list.length, raw: ms.score }); }
@@ -2425,8 +2786,8 @@
         (list.length ? '<div class="szb-podium">' + pod + '</div>' : '<p class="muted">' + S.t('Ebben a szobában senki sem játszott.') + '</p>') +
         '<ol class="szb-board szb-full">' + list.map(function (p) {
           var sc = scoreOf(p);
-          return '<li class="' + (p === mine ? 'me' : '') + '"><span class="szb-rk">' + rankIn(list, p) + '.</span><span class="szb-nm">' + emoOf(p) + ' ' + esc(p.nick) + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span><small class="muted">' + sc.correct + '/' + n + '</small></li>';
-        }).join('') + '</ol>';
+          return '<li class="' + (p === mine ? 'me' : '') + (surv(p) ? ' szp-surv' : '') + '"><span class="szb-rk">' + rankIn(list, p) + '.</span><span class="szb-nm">' + emoOf(p) + ' ' + esc(p.nick) + (surv(p) ? ' 🏅' : TL && TL.lives ? ' 💀' : '') + '</span><span class="szb-pt">' + fmtPts(sc.score) + '</span><small class="muted">' + sc.correct + '/' + n + '</small></li>';
+        }).join('') + '</ol>' + awardsHtml(list);
       var againTxt = fin ? S.t('🏆 Új bajnokság') : cs ? S.t('▶ Következő meccs ({k}/{n})', { k: cs.m.length + 1, n: cs.n }) : S.t('🔁 Visszavágó');
       var hostNote = fin ? S.t('Az új bajnokság ugyanebben a szobában indul: mindenki visszakerül a lobbiba, ahol a beállításokat módosíthatod.')
         : cs ? S.t('A következő meccs ugyanebben a szobában indul: mindenki automatikusan visszakerül a lobbiba, a bajnoki állás megmarad. A beállításokat (téma, idő) a meccsek között is módosíthatod.')
