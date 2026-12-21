@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Az Újdonságok (data/ujdonsagok.js) csak a főadminnak szól (js/ujdonsagok.js) – ezért NINCS nyilvános RSS-csatorna.
+/* Az Újdonságok (data/hirek.js, titkosítva) csak a főadminnak szól (js/ujdonsagok.js) – ezért NINCS nyilvános RSS-csatorna.
  * Ez a szkript csak eltávolítja a régi feed.xml-t, ha még megvan (a kiadási lépések között maradhat).
  * Használat:  node tools/rss.js */
 'use strict';

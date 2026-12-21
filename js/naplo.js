@@ -3443,6 +3443,13 @@
     });
   };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
+  /* 🔒 az Újdonságok feloldó kulcsa (supabase/naplo-8.sql) – csak a főadmin kapja meg, mindenki más null-t */
+  S.naploNewsKey = function (cb) {
+    loadLib(function (err) {
+      if (err || !sb) { cb(null); return; }
+      sb.rpc('mitudi_hirek_kulcs').then(function (x) { cb(!x.error && typeof x.data === 'string' ? x.data : null); }, function () { cb(null); });
+    });
+  };
   S.naploSignOut = function (cb) {
     function fin() { me = null; prof = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* */ } if (cb) cb(); }
     loadLib(function (err) {
