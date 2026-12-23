@@ -4,7 +4,6 @@ STUDIE.addLang('en', {
 "Szalmabáb": "Straw man",
 "Csúszós lejtő": "Slippery slope",
 "Körkörös érvelés": "Circular reasoning",
-"Tömegre hivatkozás": "Appeal to popularity",
 "Elhamarkodott általánosítás": "Hasty generalisation",
 "Természetességre hivatkozás": "Appeal to nature",
 "Tudatlanságra hivatkozás": "Appeal to ignorance",

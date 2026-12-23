@@ -33,7 +33,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi az első lépés az öt biztonsági szabály közül?', options: ['Leválasztás (lekapcsolás)', 'Feszültségmentesség ellenőrzése', 'Letakarás', 'Földelés'], answer: 0, explain: 'Először le kell kapcsolni az áramkört, utána jön a biztosítás, majd a mérés.' },
         { q: 'Kb. mekkora testáram felett áll fenn a szívkamra-remegés veszélye?', options: ['30 mA', '1 mA', '0,1 mA', '5 A'], answer: 0, explain: 'Ezért 30 mA-es az áram-védőkapcsoló (FI relé) érzékenysége lakásokban.' },
-        { q: 'Mivel ellenőrizzük biztosan a feszültségmentességet?', options: ['Kétpólusú feszültségvizsgálóval', 'Fázisceruzával', 'Megérintéssel', 'A lámpa nem világít, ez elég'], answer: 0, explain: 'A fázisceruza megbízhatatlan, a lámpa pedig lehet egyszerűen kiégve.' }
+        { q: 'Mivel ellenőrizzük biztosan a feszültségmentességet?', options: ['Kétpólusú feszültségvizsgálóval', 'Fázisceruzával', 'Megérintéssel', 'Ha a lámpa nem világít, az elég bizonyíték'], answer: 0, explain: 'A fázisceruza megbízhatatlan, a lámpa pedig lehet egyszerűen kiégve.' }
       ]
     },
     {
@@ -67,7 +67,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora az áram, ha U = 12 V és R = 4 Ω?', options: ['3 A', '48 A', '0,33 A', '16 A'], answer: 0, explain: 'I = U / R = 12 / 4 = 3 A.' },
         { q: 'Mi a teljesítmény mértékegysége?', options: ['watt (W)', 'volt (V)', 'amper (A)', 'ohm (Ω)'], answer: 0, explain: 'P = U · I, mértékegysége a watt.' },
-        { q: 'Mit fizetünk a villanyszámlán?', options: ['Elfogyasztott energiát (kWh)', 'A feszültséget (V)', 'Az áramerősséget (A)', 'Az ellenállást (Ω)'], answer: 0, explain: 'Az energia = teljesítmény × idő, kilowattórában mérve.' }
+        { q: 'Mit fizetünk a villanyszámlán?', options: ['Elfogyasztott energiát (kWh)', 'A feszültséget (V)', 'A pillanatnyi teljesítményt (W)', 'Az ellenállást (Ω)'], answer: 0, explain: 'Az energia = teljesítmény × idő, kilowattórában mérve.' }
       ]
     },
     {
@@ -115,9 +115,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen színű a védővezető (PE)?', options: ['Zöld-sárga', 'Kék', 'Barna', 'Fekete'], answer: 0, explain: 'A zöld-sárga kizárólag védővezetőként használható.' },
+        { q: 'Milyen színű a védővezető (PE)?', options: ['Zöld-sárga', 'Világoskék', 'Barna', 'Fekete'], answer: 0, explain: 'A zöld-sárga kizárólag védővezetőként használható.' },
         { q: 'Milyen színű a nullavezető (N)?', options: ['Kék', 'Zöld-sárga', 'Barna', 'Piros'], answer: 0, explain: 'A kék a nullavezető színe.' },
-        { q: 'Mi történik, ha túl vékony a vezeték a terheléshez képest?', options: ['Melegszik, és túl sok feszültség esik rajta', 'Semmi, csak drágább lesz', 'Nagyobb lesz a feszültség a fogyasztón', 'Gyorsabban folyik az áram'], answer: 0, explain: 'A vékony vezeték ellenállása nagyobb, ezért több hő termelődik benne (P = I²·R).' }
+        { q: 'Mi történik, ha túl vékony a vezeték a terheléshez képest?', options: ['Melegszik, és túl sok feszültség esik rajta', 'Semmi, csak drágább lesz', 'Nagyobb lesz a feszültség a fogyasztón, és erősebben működik', 'Gyorsabban folyik az áram'], answer: 0, explain: 'A vékony vezeték ellenállása nagyobb, ezért több hő termelődik benne (P = I²·R).' }
       ]
     },
     {
@@ -143,8 +143,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a „B16” felirat egy kismegszakítón?', options: ['B jelleggörbe, 16 A névleges áram', '16 darab B típusú vezeték', '16 V feszültség', 'Bekapcsolva 16 másodpercig'], answer: 0, explain: 'A betű a jelleggörbe, a szám a névleges áram.' },
-        { q: 'Mit figyel a FI relé?', options: ['A kimenő és visszatérő áram különbségét', 'A feszültség nagyságát', 'A vezeték hőmérsékletét', 'Az elfogyasztott kWh-t'], answer: 0, explain: 'Ha a különbség eléri a 30 mA-t, lekapcsol.' },
+        { q: 'Mit jelent a „B16” felirat egy kismegszakítón?', options: ['B jelleggörbe, 16 A névleges áram', '16 darab B típusú vezeték', '16 V feszültség', 'B osztályú, 16 kA zárlati szilárdság'], answer: 0, explain: 'A betű a jelleggörbe, a szám a névleges áram.' },
+        { q: 'Mit figyel a FI relé?', options: ['A kimenő és visszatérő áram különbségét', 'A feszültség nagyságát', 'A vezeték hőmérsékletét és a túlterhelést', 'Az elfogyasztott kWh-t'], answer: 0, explain: 'Ha a különbség eléri a 30 mA-t, lekapcsol.' },
         { q: 'Melyik véd az áramütéstől?', options: ['FI relé (ÁVK)', 'Kismegszakító', 'Villanyóra', 'Csillárkapocs'], answer: 0, explain: 'A kismegszakító a vezetéket védi a túlmelegedéstől, a FI relé az embert.' }
       ]
     }

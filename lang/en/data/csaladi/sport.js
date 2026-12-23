@@ -11,6 +11,7 @@ STUDIE.addLang('en', {
 "Portugália": "Portugal",
 "Svédország": "Sweden",
 "Norvégia": "Norway",
+"Egyesült Királyság": "United Kingdom",
 "Japán": "Japan",
 "Tokió": "Tokyo",
 "Kína": "China",

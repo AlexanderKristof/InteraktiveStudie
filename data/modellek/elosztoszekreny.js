@@ -267,8 +267,8 @@
       { year: 'ma', text: 'Megjelennek az **okos elosztók**: távolról lekérdezhető fogyasztásmérők, ívhiba-érzékelők (AFDD) és napelemes rendszerek bekötése.' }
     ],
     quiz: [
-      { q: 'Mit véd elsősorban a kismegszakító?', options: ['A vezetéket a túlmelegedéstől', 'Az embert az áramütéstől', 'A tévét a villámcsapástól', 'A mérőórát'], answer: 0, explain: 'A kismegszakító túlterhelésnél és rövidzárnál old le. Az embert elsősorban az FI relé védi.' },
-      { q: 'Mikor old le a 30 mA-es FI relé?', options: ['Ha a bemenő és a visszajövő áram különbsége 30 mA fölött van', 'Ha a lakás áramfelvétele egyszerre 30 A fölé emelkedik', 'Ha 30 percig egyetlen áramkört sem használnak', 'Minden este automatikusan, a biztonság kedvéért'], answer: 0, explain: 'A különbség azt jelenti, hogy az áram egy része máshol (pl. egy emberen át) folyik el.' },
+      { q: 'Mit véd elsősorban a kismegszakító?', options: ['A vezetéket a túlmelegedéstől', 'Az embert az áramütéstől', 'A készülékeket a villámcsapástól', 'A mérőórát a túlfogyasztástól'], answer: 0, explain: 'A kismegszakító túlterhelésnél és rövidzárnál old le. Az embert elsősorban az FI relé védi.' },
+      { q: 'Mikor old le a 30 mA-es FI relé?', options: ['Ha a bemenő és a visszajövő áram különbsége 30 mA fölött van', 'Ha a lakás áramfelvétele egyszerre 30 A fölé emelkedik, és túlterhelés van', 'Ha 30 percig egyetlen áramkört sem használnak', 'Minden este automatikusan, a biztonság kedvéért'], answer: 0, explain: 'A különbség azt jelenti, hogy az áram egy része máshol (pl. egy emberen át) folyik el.' },
       { q: 'Milyen színű a védővezető?', options: ['Zöld-sárga', 'Világoskék', 'Barna', 'Fekete'], answer: 0, explain: 'A zöld-sárga szín kizárólag a védővezetőé. A kék a nulla, a barna, fekete, szürke a fázis.' },
       { q: 'Ki dolgozhat az elosztószekrény belsejében?', options: ['Csak szakképzett villanyszerelő', 'Bárki, ha lekapcsolta a kismegszakítót', 'Bárki, aki 18 éves elmúlt', 'Bárki, ha gumikesztyűt húz'], answer: 0, explain: 'A 230 V életveszélyes. Visszakapcsolni egy leoldott kismegszakítót szabad, de szerelni csak szakember.' }
     ]

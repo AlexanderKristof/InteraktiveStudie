@@ -40,7 +40,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kb. mekkora egy szilícium napelemcella feszültsége?', options: ['0,5–0,7 V', '12 V', '230 V', '37 V'], answer: 0, explain: 'Egy cella csak kb. 0,6 V-ot ad, ezért kötnek sok cellát sorba egy modulban.' },
         { q: 'Mi történik a feszültséggel, ha 10 db 37,5 V-os modult sorba kötnek?', options: ['375 V lesz', '37,5 V marad', '3,75 V lesz', '750 V lesz'], answer: 0, explain: 'Soros kötésnél a feszültségek összeadódnak: 10 · 37,5 = 375 V.' },
-        { q: 'Mit jelent a Wp?', options: ['A szabványos vizsgálati feltételek (STC) melletti csúcsteljesítményt', 'Az éves termelést wattórában', 'A modul tömegét', 'A modul feszültségét'], answer: 0, explain: '1000 W/m² besugárzás, 25 °C cellahőmérséklet mellett mért teljesítmény.' },
+        { q: 'Mit jelent a Wp?', options: ['Szabványos vizsgálati feltételek (STC) melletti csúcsteljesítményt', 'Az átlagos éves termelést, a helyi napsütéses órák számával súlyozva', 'A modul tömegét', 'A modul feszültségét'], answer: 0, explain: '1000 W/m² besugárzás, 25 °C cellahőmérséklet mellett mért teljesítmény.' },
         { q: 'Mikor termel jobban ugyanaz a napelem, azonos besugárzásnál?', options: ['Hidegben', 'Kánikulában', 'Nincs különbség', 'Éjszaka'], answer: 0, explain: 'A hőmérséklet emelkedésével csökken a cella feszültsége és teljesítménye.' }
       ]
     },
@@ -88,7 +88,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mit csinál a hálózatra tápláló inverter áramszünetkor?', options: ['Azonnal lekapcsol', 'Tovább táplálja a hálózatot', 'Akkuról üzemel tovább', 'Megnöveli a feszültséget'], answer: 0, explain: 'A szigetüzem elleni védelem miatt lekapcsol, hogy ne kerüljön feszültség a hálózatra.' },
-        { q: 'Mire szolgál az MPPT?', options: ['A maximális teljesítményű munkapont követésére', 'A villámvédelemre', 'Az akkumulátor hűtésére', 'A modulok tisztítására'], answer: 0, explain: 'Folyamatosan megkeresi azt a feszültséget, ahol U · I a legnagyobb.' },
+        { q: 'Mire szolgál az MPPT?', options: ['A maximális teljesítményű munkapont követésére', 'A villámvédelemre', 'Az akkumulátor maximális töltöttségének követésére', 'A modulok tisztítására'], answer: 0, explain: 'Folyamatosan megkeresi azt a feszültséget, ahol U · I a legnagyobb.' },
         { q: 'Hány kWh hasznos energiát ad egy 10 kWh-s akku 90%-os kisütési mélységnél?', options: ['9 kWh', '10 kWh', '1 kWh', '11 kWh'], answer: 0, explain: '10 · 0,9 = 9 kWh.' }
       ]
     },
@@ -122,7 +122,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kb. mennyit termel évente Magyarországon 1 kWp jól tájolt napelem?', options: ['1100–1300 kWh', '100–130 kWh', '11 000–13 000 kWh', '500 kWh'], answer: 0, explain: 'A fajlagos hozam hazánkban kb. 1100–1300 kWh/kWp évente.' },
         { q: 'Mennyi egy 5 kWp-os rendszer éves termelése 1200 kWh/kWp hozammal?', options: ['6000 kWh', '1200 kWh', '600 kWh', '240 kWh'], answer: 0, explain: '5 · 1200 = 6000 kWh/év.' },
-        { q: 'Mi a legjobb tájolás és dőlésszög Magyarországon az éves hozamhoz?', options: ['Dél, kb. 30–35°', 'Észak, 60°', 'Kelet, 0°', 'Nyugat, 90°'], answer: 0, explain: 'Déli tájolás, 30–35° körüli dőlésszög adja a legtöbb éves energiát.' },
+        { q: 'Mi a legjobb tájolás és dőlésszög Magyarországon az éves hozamhoz?', options: ['Dél, kb. 30–35°', 'Délkelet, kb. 60°', 'Kelet, 0°', 'Nyugat, 90°'], answer: 0, explain: 'Déli tájolás, 30–35° körüli dőlésszög adja a legtöbb éves energiát.' },
         { q: 'Hány év a megtérülés, ha a rendszer 3 000 000 Ft, és évente 300 000 Ft-ot spórol?', options: ['10 év', '3 év', '30 év', '1 év'], answer: 0, explain: '3 000 000 / 300 000 = 10 év.' }
       ]
     },
@@ -156,9 +156,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért veszélyesebb az egyenáramú ív, mint a váltakozó áramú?', options: ['Mert nincs nullátmenet, ezért nem alszik ki magától', 'Mert kisebb a feszültsége', 'Mert csak éjjel keletkezik', 'Mert az egyenáram hideg'], answer: 0, explain: 'A váltakozó áram 50 Hz-en 100-szor megy át nullán másodpercenként, az egyenáram soha.' },
+        { q: 'Miért veszélyesebb az egyenáramú ív, mint a váltakozó áramú?', options: ['Mert nincs nullátmenet, ezért nem alszik ki magától', 'Mert kisebb a feszültsége', 'Mert az egyenáram nagyobb frekvenciájú, ezért nehezebb megszakítani', 'Mert az egyenáram hideg'], answer: 0, explain: 'A váltakozó áram 50 Hz-en 100-szor megy át nullán másodpercenként, az egyenáram soha.' },
         { q: 'Hogyan változik a modul feszültsége hidegben?', options: ['Nő', 'Csökken', 'Nem változik', 'Nullára esik'], answer: 0, explain: 'Hidegben nő a cellák feszültsége, ezért a stringet a leghidegebb napra kell méretezni.' },
-        { q: 'Mikor kell stringbiztosíték?', options: ['Ha három vagy több string kapcsolódik párhuzamosan', 'Mindig, minden modulhoz', 'Soha', 'Csak szigetüzemben'], answer: 0, explain: 'Három vagy több párhuzamos stringnél egy zárlatos stringbe a többi árama visszafolyhatna.' }
+        { q: 'Mikor kell stringbiztosíték?', options: ['Ha három vagy több string kapcsolódik párhuzamosan', 'Mindig, minden egyes stringhez, a számuktól függetlenül', 'Ha két string kapcsolódik párhuzamosan', 'Csak szigetüzemben'], answer: 0, explain: 'Három vagy több párhuzamos stringnél egy zárlatos stringbe a többi árama visszafolyhatna.' }
       ]
     },
     {
@@ -189,8 +189,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi okozza a legtöbb súlyos balesetet napelemszerelés közben?', options: ['A leesés', 'A napégés', 'Az inverter zaja', 'A modulok súlya a földön'], answer: 0, explain: 'A tetőn végzett munkánál a leesés a legnagyobb veszély.' },
-        { q: 'Mi az elsődleges leesés elleni védelem?', options: ['Kollektív védelem (állvány, korlát, háló)', 'Csak a jó egyensúlyérzék', 'A gyors munka', 'Egy segítő a földön'], answer: 0, explain: 'A kollektív védelem mindenkit véd; egyéni hevederzet akkor kell, ha ez nem oldható meg.' },
-        { q: 'Miért nem szabad a modulra lépni?', options: ['Mert mikrorepedéseket okozhat a cellákban', 'Mert áramütést okoz', 'Mert az üveg mindig betörik', 'Mert a garancia csak ezt nem fedezi'], answer: 0, explain: 'A láthatatlan mikrorepedések később forró pontokat és teljesítményvesztést okoznak.' }
+        { q: 'Mi az elsődleges leesés elleni védelem?', options: ['Kollektív védelem (állvány, korlát, háló)', 'Csak a jó egyensúlyérzék', 'Egyéni védelem (testheveder, kötél) mindenekelőtt', 'Egy segítő a földön'], answer: 0, explain: 'A kollektív védelem mindenkit véd; egyéni hevederzet akkor kell, ha ez nem oldható meg.' },
+        { q: 'Miért nem szabad a modulra lépni?', options: ['Mert mikrorepedéseket okozhat a cellákban', 'Mert áramütést okoz', 'Mert az üveg mindig betörik', 'Mert a cipőtalp megkarcolja a tükröződésmentes réteget'], answer: 0, explain: 'A láthatatlan mikrorepedések később forró pontokat és teljesítményvesztést okoznak.' }
       ]
     },
     {
@@ -221,9 +221,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mivel tisztítják a napelemet?', options: ['Puha kefével és lágy vízzel, hűvösben', 'Magasnyomású mosóval', 'Súrolószerrel', 'Drótkefével'], answer: 0, explain: 'A magasnyomású mosó és a súrolás károsíthatja az üveg bevonatát és a tömítéseket.' },
-        { q: 'Mit mutat meg a hőkamerás vizsgálat?', options: ['A forró pontokat (hibás cellák, csatlakozók)', 'A modulok tömegét', 'A tető dőlésszögét', 'Az áramárakat'], answer: 0, explain: 'A hibás cellák és rossz csatlakozások melegebbek a környezetüknél.' },
-        { q: 'Miért kapcsolhat le az inverter nyári délben „hálózati túlfeszültség” hibával?', options: ['Mert a hálózat feszültsége a megengedett határ fölé emelkedett', 'Mert túl hideg van', 'Mert kevés a fény', 'Mert lemerült az akku'], answer: 0, explain: 'Sok betápláló inverter megemeli a helyi hálózat feszültségét; 253 V fölött az inverter lekapcsol.' }
+        { q: 'Mivel tisztítják a napelemet?', options: ['Puha kefével és lágy vízzel, hűvösben', 'Magasnyomású mosóval, a déli napsütésben', 'Súrolószerrel', 'Drótkefével'], answer: 0, explain: 'A magasnyomású mosó és a súrolás károsíthatja az üveg bevonatát és a tömítéseket.' },
+        { q: 'Mit mutat meg a hőkamerás vizsgálat?', options: ['A forró pontokat (hibás cellák, csatlakozók)', 'A modulok tömegét', 'A tető dőlésszögét', 'A modulok szigetelési ellenállását megaohmban'], answer: 0, explain: 'A hibás cellák és rossz csatlakozások melegebbek a környezetüknél.' },
+        { q: 'Miért kapcsolhat le az inverter nyári délben „hálózati túlfeszültség” hibával?', options: ['Mert a hálózat feszültsége a megengedett határ fölé emelkedett', 'Mert a modulok a nyári hőségben túlmelegedtek, és leállt a termelés', 'Mert kevés a fény', 'Mert lemerült az akku'], answer: 0, explain: 'Sok betápláló inverter megemeli a helyi hálózat feszültségét; 253 V fölött az inverter lekapcsol.' }
       ]
     }
   ]

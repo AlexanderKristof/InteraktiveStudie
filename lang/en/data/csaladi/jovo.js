@@ -1,8 +1,8 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/csaladi/jovo.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
 "lítium": "lithium",
+"nátrium": "sodium",
 "nikkel": "nickel",
-"cink": "zinc",
 "zöld": "green",
 "Norvégia": "Norway",
 "Japán": "Japan",

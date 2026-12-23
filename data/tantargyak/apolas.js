@@ -47,7 +47,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért nem hüvelykujjal tapintják a beteg pulzusát?', options: ['Mert túl erősen nyomná az eret', 'A vizsgáló saját hüvelykujjában is van pulzus, azt érezné', 'Mert a hüvelykujj ügyetlen és lassú', 'Mert a hüvelykujj túl hideg a bőrhöz'], answer: 1, explain: 'A hüvelykujjban erős a saját pulzusod, ezért mutató- és középső ujjal tapintunk.' },
+        { q: 'Miért nem hüvelykujjal tapintják a beteg pulzusát?', options: ['Mert túl erősen nyomná az eret', 'A vizsgáló saját hüvelykujjában is van pulzus, azt érezné', 'Mert a hüvelykujj kevésbé érzékeny, és túl erősen nyomná az eret', 'Mert a hüvelykujj túl hideg a bőrhöz'], answer: 1, explain: 'A hüvelykujjban erős a saját pulzusod, ezért mutató- és középső ujjal tapintunk.' },
         { q: 'Mi a hatása a túl kicsi vérnyomásmérő mandzsettának?', options: ['Hamisan alacsony érték', 'Hamisan magas érték', 'Nincs hatása', 'Nem lehet vele mérni'], answer: 1, explain: 'A keskeny mandzsetta nagyobb nyomással szorítja el az artériát, ezért magasabb értéket mutat.' },
         { q: 'A beteg csak akkor nyitja ki a szemét és válaszol, ha megszólítják. Melyik AVPU-kategória?', options: ['A', 'V', 'P', 'U'], answer: 1, explain: 'V (voice): csak hangra, megszólításra reagál. Ez újonnan kialakulva sürgős jelzést igényel.' }
       ]
@@ -85,8 +85,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mennyi ideig tart a WHO szerinti alkoholos kézfertőtlenítés teljes folyamata?', options: ['3–5 másodperc', 'Kb. 20–30 másodperc', 'Kb. 5 perc', 'Amíg nedves'], answer: 1, explain: 'A WHO szerint a bedörzsölés kb. 20–30 másodperc, a szappanos kézmosás kb. 40–60 másodperc.' },
-        { q: 'Melyik kórokozónál nem elég az alkoholos kézfertőtlenítő?', options: ['Clostridioides difficile (spórái miatt)', 'Influenzavírus (burkos vírus)', 'Staphylococcus aureus (baktérium)', 'A nátha vírusa (rhinovírus)'], answer: 0, explain: 'A C. difficile spóráit az alkohol nem pusztítja el, szappanos kézmosás kell.' },
+        { q: 'Mennyi ideig tart a WHO szerinti alkoholos kézfertőtlenítés teljes folyamata?', options: ['Kb. 5–10 másodperc', 'Kb. 20–30 másodperc', 'Kb. 5 perc', 'Kb. 40–60 másodperc'], answer: 1, explain: 'A WHO szerint a bedörzsölés kb. 20–30 másodperc, a szappanos kézmosás kb. 40–60 másodperc.' },
+        { q: 'Melyik kórokozónál nem elég az alkoholos kézfertőtlenítő?', options: ['Clostridioides difficile (spórái miatt)', 'Influenzavírus (burkos vírus)', 'Staphylococcus aureus (baktérium, MRSA is)', 'A nátha vírusa (rhinovírus)'], answer: 0, explain: 'A C. difficile spóráit az alkohol nem pusztítja el, szappanos kézmosás kell.' },
         { q: 'Mit NE tegyél a használt injekciós tűvel?', options: ['Ne dobd szúrásbiztos gyűjtőbe', 'Ne kupakold vissza két kézzel', 'Ne a használat helyén dobd el', 'Ne nézd meg'], answer: 1, explain: 'A visszakupakolás a tűszúrásos sérülések egyik fő oka.' }
       ]
     },
@@ -125,8 +125,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hogyan helyes megfordulni egy teherrel?', options: ['A derekat elcsavarva, a láb helyben marad', 'A lábbal lépve, egész testtel fordulva', 'Gyorsan, egy mozdulattal megrántva', 'Előrehajolva fordulni'], answer: 1, explain: 'A csavarodó emelés a porckorong-sérülések egyik fő oka.' },
-        { q: 'Miért vonjuk be a beteget a mozgatásba, amennyire tudja?', options: ['Hogy kevesebb munkánk legyen, más oka nincs', 'Kíméli a gerincünket, és megőrzi a beteg erejét, önállóságát', 'Mert így gyorsabban végzünk a műszakban', 'Nem kell bevonni, az ápoló dolga a mozgatás'], answer: 1, explain: 'A mobilizálás az ápolás része: a tartós fekvés gyorsan gyengít.' },
-        { q: 'Mely területeken a legnagyobb a felfekvés veszélye?', options: ['Ahol vastag az izom és a bőr alatti zsír', 'Csontok fölött: keresztcsont, sarok, csípő, könyök', 'A has puha, párnázott részein', 'A comb elülső, izmos oldalán'], answer: 1, explain: 'A csontkiemelkedések felett a bőr és a csont közé szorult szövetek gyorsan vérellátás nélkül maradnak.' }
+        { q: 'Miért vonjuk be a beteget a mozgatásba, amennyire tudja?', options: ['Hogy kevesebb munkánk legyen, és hamarabb végezzünk a műszakban', 'Kíméli a gerincünket, és megőrzi a beteg erejét, önállóságát', 'Mert így gyorsabban végzünk a műszakban', 'Nem kell bevonni, az ápoló dolga a mozgatás'], answer: 1, explain: 'A mobilizálás az ápolás része: a tartós fekvés gyorsan gyengít.' },
+        { q: 'Mely területeken a legnagyobb a felfekvés veszélye?', options: ['Ahol vastag az izom és a bőr alatti zsírréteg, pl. a fenék közepén', 'Csontok fölött: keresztcsont, sarok, csípő, könyök', 'A has puha, párnázott részein', 'A comb elülső, izmos oldalán'], answer: 1, explain: 'A csontkiemelkedések felett a bőr és a csont közé szorult szövetek gyorsan vérellátás nélkül maradnak.' }
       ]
     },
     {
@@ -156,8 +156,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan azonosítják a beteget gyógyszerbeadás előtt?', options: ['A kórterem és az ágy száma alapján, gyorsan', 'Legalább két azonosítóval (pl. név, születési dátum), karszalag', 'Megkérdezik: „Ön Kovács úr, ugye?”, és bólint', 'Az ágy fölötti névtábla alapján, ránézésre'], answer: 1, explain: 'A kórterem és az ágy nem azonosít; a beteg mondja a nevét, és két azonosítót ellenőrzünk.' },
-        { q: 'Melyik tablettát nem szabad összetörni?', options: ['Bármelyiket szabad összetörni', 'A retard (elnyújtott hatású) és a bélben oldódó tablettát', 'A bemetszett tablettát soha, semmilyen módon', 'Csak a vitaminokat nem szabad'], answer: 1, explain: 'Összetörve a retard tabletta egyszerre szabadítaná fel a hatóanyagot, a bélben oldódó pedig elveszítené védelmét.' },
+        { q: 'Hogyan azonosítják a beteget gyógyszerbeadás előtt?', options: ['A kórterem és az ágy száma alapján, gyorsan', 'Legalább két azonosítóval (pl. név, születési dátum), karszalag', 'Megkérdezik: „Ön Kovács úr, ugye?”, és bólint', 'Az ágy fölötti névtábla és a kórlap alapján, ránézésre ellenőrizve'], answer: 1, explain: 'A kórterem és az ágy nem azonosít; a beteg mondja a nevét, és két azonosítót ellenőrzünk.' },
+        { q: 'Melyik tablettát nem szabad összetörni?', options: ['Bármelyiket szabad összetörni', 'A retard (elnyújtott hatású) és a bélben oldódó tablettát', 'A bemetszett (felezővonalas) tablettát soha, semmilyen módon', 'Csak a vitaminokat nem szabad'], answer: 1, explain: 'Összetörve a retard tabletta egyszerre szabadítaná fel a hatóanyagot, a bélben oldódó pedig elveszítené védelmét.' },
         { q: 'Rendelés: 100 mg, az oldat 50 mg/ml. Hány ml?', options: ['0,5 ml', '2 ml', '5 ml', '50 ml'], answer: 1, explain: '100 mg / 50 mg/ml = 2 ml. A valóságban mindig kettős ellenőrzéssel.' }
       ]
     },
@@ -206,7 +206,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik a sebgyógyulás első szakasza?', options: ['Hegesedés (átépülés)', 'Sarjadzás (proliferáció)', 'Vérzéscsillapítás', 'Gyulladás (tisztulás)'], answer: 2, explain: 'Sorrend: vérzéscsillapítás → gyulladás → sarjadzás → érés, átépülés.' },
-        { q: 'Mi utal a seb fertőzésére?', options: ['Élénkpiros, szemcsés, tiszta sebalap', 'Fokozódó pír, duzzanat, fájdalom, gennyes váladék, láz', 'Halványodó, lapos heg', 'Enyhe viszketés gyógyulás közben'], answer: 1, explain: 'A gyulladás jeleinek fokozódása, a genny, a bűz és a láz fertőzésre utal.' },
+        { q: 'Mi utal a seb fertőzésére?', options: ['Élénkpiros, szemcsés, tiszta sebalap, kevés savós váladékkal', 'Fokozódó pír, duzzanat, fájdalom, gennyes váladék, láz', 'Halványodó, lapos heg', 'Enyhe viszketés gyógyulás közben'], answer: 1, explain: 'A gyulladás jeleinek fokozódása, a genny, a bűz és a láz fertőzésre utal.' },
         { q: 'Ép bőr, ujjnyomásra nem elhalványuló bőrpír a sarkon. Melyik stádium?', options: ['1. stádium', '2. stádium', '3. stádium', '4. stádium'], answer: 0, explain: 'Ez a nyomási sérülés első stádiuma: azonnali tehermentesítés és jelzés kell.' }
       ]
     },
@@ -241,9 +241,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan érdemes beszélni egy nagyothalló beteggel?', options: ['Kiabálva, hogy biztosan hallja', 'Szemben, jó fényben, lassan és tagoltan', 'Hátulról, a füléhez hajolva', 'Csak írásban, papíron'], answer: 1, explain: 'A szájról olvasás sokat segít; a kiabálás torzítja a hangot.' },
-        { q: 'Mit jelent az SBAR „R” betűje?', options: ['Rendelés (az orvosé)', 'Recommendation: javaslat, kérés', 'Riasztás (vészjelzés)', 'Ritmus (a szívé)'], answer: 1, explain: 'Helyzet, háttér, értékelés, javaslat/kérés.' },
-        { q: 'Ki mondja meg, mennyire fáj valami?', options: ['Az ápoló, aki a sebből látja', 'A beteg, mert a fájdalom szubjektív', 'Az orvos a vizsgálat alapján', 'A laboreredmény, objektíven'], answer: 1, explain: 'A fájdalom szubjektív; ha a beteg nem tud beszélni, a viselkedéséből következtetünk.' }
+        { q: 'Hogyan érdemes beszélni egy nagyothalló beteggel?', options: ['Hangosan kiabálva, hogy biztosan hallja', 'Szemben, jó fényben, lassan és tagoltan', 'Hátulról, a füléhez hajolva', 'Csak írásban, papíron'], answer: 1, explain: 'A szájról olvasás sokat segít; a kiabálás torzítja a hangot.' },
+        { q: 'Mit jelent az SBAR „R” betűje?', options: ['Rendelés (az orvosé)', 'Recommendation: javaslat, kérés', 'Response: a beteg válasza a kezelésre', 'Ritmus (a szívé)'], answer: 1, explain: 'Helyzet, háttér, értékelés, javaslat/kérés.' },
+        { q: 'Ki mondja meg, mennyire fáj valami?', options: ['Az ápoló, aki a sebből látja', 'A beteg, mert a fájdalom szubjektív', 'Az orvos a vizsgálat és a leletek alapján', 'A laboreredmény, objektíven'], answer: 1, explain: 'A fájdalom szubjektív; ha a beteg nem tud beszélni, a viselkedéséből következtetünk.' }
       ]
     },
     {
@@ -280,9 +280,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik törvény sorolja fel a betegjogokat Magyarországon?', options: ['A Munka törvénykönyve (2012. évi I. tv.)', 'Az egészségügyről szóló 1997. évi CLIV. törvény', 'A Polgári Törvénykönyv (2013. évi V. tv.)', 'A KRESZ (1/1975. KPM–BM rendelet)'], answer: 1, explain: 'Az Eütv. tartalmazza a betegjogok katalógusát.' },
-        { q: 'Egy ismeretlen telefonáló a beteg állapotáról kérdez, és azt mondja, a fia. Hogyan jár el helyesen az ápoló?', options: ['Mindent elmond, hiszen ő a beteg fia, joga van tudni', 'Ellenőrzés nélkül nem ad ki információt, protokoll szerint jár el', 'Leteszi a telefont szó nélkül, köszönés és magyarázat nélkül', 'Megadja a beteg mobilszámát, hogy maga hívja fel a beteget'], answer: 1, explain: 'A titoktartás a telefonra is vonatkozik; a hívó személyazonossága telefonon nem ellenőrizhető. Csak a beteg által megnevezett személyek kaphatnak tájékoztatást.' },
-        { q: 'Mit jelent a tájékozott beleegyezés?', options: ['A beteg aláír egy papírt, amit nem olvasott el', 'Érthető tájékoztatás után, kérdezhetve, kényszer nélkül dönt', 'Az orvos dönt a beteg helyett, a legjobb tudása szerint', 'A család dönt, a beteg csak aláír'], answer: 1, explain: 'A beleegyezés csak akkor érvényes, ha a beteg valóban érti, mibe egyezik bele.' }
+        { q: 'Melyik törvény sorolja fel a betegjogokat Magyarországon?', options: ['A Munka törvénykönyve (2012. évi I. tv.)', 'Az egészségügyről szóló 1997. évi CLIV. törvény', 'A Polgári Törvénykönyvről szóló 2013. évi V. törvény', 'Az Alaptörvény (2011. április 25.)'], answer: 1, explain: 'Az Eütv. tartalmazza a betegjogok katalógusát.' },
+        { q: 'Egy ismeretlen telefonáló a beteg állapotáról kérdez, és azt mondja, a fia. Hogyan jár el helyesen az ápoló?', options: ['Mindent elmond, hiszen ő a beteg fia, joga van tudni', 'Ellenőrzés nélkül nem ad ki információt, protokoll szerint jár el', 'Leteszi a telefont szó nélkül, köszönés és magyarázat nélkül', 'Megadja a beteg mobilszámát, hogy a fia maga hívhassa fel a beteget'], answer: 1, explain: 'A titoktartás a telefonra is vonatkozik; a hívó személyazonossága telefonon nem ellenőrizhető. Csak a beteg által megnevezett személyek kaphatnak tájékoztatást.' },
+        { q: 'Mit jelent a tájékozott beleegyezés?', options: ['A beteg aláír egy papírt, amit nem olvasott el', 'Érthető tájékoztatás után, kérdezhetve, kényszer nélkül dönt', 'Az orvos dönt a beteg helyett, a legjobb szakmai tudása szerint', 'A család dönt, a beteg csak aláír'], answer: 1, explain: 'A beleegyezés csak akkor érvényes, ha a beteg valóban érti, mibe egyezik bele.' }
       ]
     },
     {
@@ -323,9 +323,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért száradnak ki könnyebben az idősek?', options: ['Mert sokkal többet izzadnak a fiataloknál', 'Csökken a szomjúságérzet, és a vese kevésbé tartja a vizet', 'Mert túl sok vizet isznak, és kimossa őket', 'Nem száradnak ki könnyebben, mint a fiatalok'], answer: 1, explain: 'A csökkent szomjúságérzet miatt rendszeresen kínálni kell őket itallal.' },
-        { q: 'Egy ismert demens lakó egyik napról a másikra sokkal zavartabb lett. Mi a helyes teendő?', options: ['Semmit, a demencia ilyen', 'Jelezni az orvosnak: delírium lehet, kezelhető okkal', 'Saját döntésből nyugtatót adni neki', 'Az ágyhoz kötni, hogy ne essen el'], answer: 1, explain: 'A hirtelen romlás delíriumra utalhat (fertőzés, kiszáradás, gyógyszer stb.), ami sürgős orvosi kivizsgálást igényel.' },
-        { q: 'Mi az inkontinenciás beteg bőrápolásának alapja?', options: ['Erős szappanos, alapos dörzsölés naponta többször', 'Kíméletes tisztítás, szárítás, bőrvédő krém, időben cserélt betét', 'Ritka csere, hogy kíméljük a beteg bőrét', 'Hintőpor sok rétegben, naponta többször, vastagon'], answer: 1, explain: 'A tartósan nedves, irritált bőr kisebesedik, és nő a felfekvés kockázata.' }
+        { q: 'Miért száradnak ki könnyebben az idősek?', options: ['Mert sokkal többet izzadnak a fiataloknál, főleg éjszaka, alvás közben', 'Csökken a szomjúságérzet, és a vese kevésbé tartja a vizet', 'Mert túl sok vizet isznak, és kimossa őket', 'Nem száradnak ki könnyebben, mint a fiatalok'], answer: 1, explain: 'A csökkent szomjúságérzet miatt rendszeresen kínálni kell őket itallal.' },
+        { q: 'Egy ismert demens lakó egyik napról a másikra sokkal zavartabb lett. Mi a helyes teendő?', options: ['Semmit, a demencia ilyen', 'Jelezni az orvosnak: delírium lehet, kezelhető okkal', 'Saját döntésből nyugtatót adni neki, hogy pihenni tudjon', 'Az ágyhoz kötni, hogy ne essen el'], answer: 1, explain: 'A hirtelen romlás delíriumra utalhat (fertőzés, kiszáradás, gyógyszer stb.), ami sürgős orvosi kivizsgálást igényel.' },
+        { q: 'Mi az inkontinenciás beteg bőrápolásának alapja?', options: ['Erős szappanos, alapos dörzsölés és fertőtlenítés naponta többször', 'Kíméletes tisztítás, szárítás, bőrvédő krém, időben cserélt betét', 'Ritka csere, hogy kíméljük a beteg bőrét', 'Hintőpor sok rétegben, naponta többször, vastagon'], answer: 1, explain: 'A tartósan nedves, irritált bőr kisebesedik, és nő a felfekvés kockázata.' }
       ]
     }
   ]

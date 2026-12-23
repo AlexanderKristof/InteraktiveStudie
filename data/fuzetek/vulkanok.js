@@ -485,7 +485,7 @@
     quiz: [
       { q: 'Hogyan nevezzük a magmát, amikor kiömlik a Föld felszínére?', options: ['Kőzetlemez', 'Láva', 'Kéreg', 'Kráter'], answer: 1, explain: 'A felszínre kiömlő olvadt kőzet neve láva; a mélyben magmának hívjuk.' },
       { q: 'Mi a neve annak a pontnak a felszínen, amely közvetlenül a földrengés fészke fölött van?', options: ['Epicentrum', 'Kürtő', 'Magmakamra', 'Mélytengeri árok'], answer: 0, explain: 'Az epicentrum a fészek fölötti pont a felszínen; ott a legerősebb a rengés.' },
-      { q: 'Melyik műszer rögzíti a föld rezgését egy görbe formájában?', options: ['Barométer', 'Hőmérő', 'Szeizmográf', 'Távcső'], answer: 2, explain: 'A szeizmográf rajzolja meg a rengés görbéjét, a szeizmogramot.' },
+      { q: 'Melyik műszer rögzíti a föld rezgését egy görbe formájában?', options: ['Higrométer', 'Hőmérő', 'Szeizmográf', 'Magnetométer'], answer: 2, explain: 'A szeizmográf rajzolja meg a rengés görbéjét, a szeizmogramot.' },
       { q: 'Melyik ókori várost temette be hamuval a Vezúv kitörése i. sz. 79-ben?', options: ['Athént', 'Pompejit', 'Alexandriát', 'Spártát'], answer: 1, explain: 'A Vezúv hamuja temette be Pompejit, ezért maradt meg olyan jól.' },
       { q: 'Mi történik a cunamival, amikor a mély óceánból a part menti sekély vízbe ér?', options: ['Lelassul és magasra nő', 'Felgyorsul és eltűnik', 'Megfordul és visszamegy', 'Semmi sem változik'], answer: 0, explain: 'A sekély vízben a cunami lelassul, és az energiája miatt magasra tornyosul.' }
     ],

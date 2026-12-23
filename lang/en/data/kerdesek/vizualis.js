@@ -3,7 +3,6 @@ STUDIE.addLang('en', {
 "Automatikus": "Automatic",
 "zöld": "green",
 "sárga": "yellow",
-"Bécs": "Vienna",
 "Párizs": "Paris",
 "fehér": "white",
 "Pécs": "Pécs",

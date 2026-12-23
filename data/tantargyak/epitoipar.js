@@ -78,7 +78,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. milyen mély a fagyhatár Magyarországon?', options: ['80 cm', '20 cm', '2 m', '5 m'], answer: 0, explain: 'Az alapot a kb. 80 cm-es fagyhatár alá kell vinni.' },
-        { q: 'Mikor használnak lemezalapot?', options: ['Gyenge vagy egyenlőtlen talajon, pincés háznál', 'Csak kerítéshez', 'Ha nagyon jó a talaj', 'Fából készült házaknál soha'], answer: 0, explain: 'A lemezalap nagy felületen osztja el a terhet.' },
+        { q: 'Mikor használnak lemezalapot?', options: ['Gyenge vagy egyenlőtlen talajon, pincés háznál', 'Csak kerítéshez', 'Ha nagyon jó, sziklás a talaj, és kicsi a terhelés', 'Fából készült házaknál soha'], answer: 0, explain: 'A lemezalap nagy felületen osztja el a terhet.' },
         { q: 'Egy derékszög kitűzésekor 3 m-t és 4 m-t mérnek ki. Mekkora legyen az átló?', options: ['5 m', '7 m', '6 m', '4,5 m'], answer: 0, explain: '3² + 4² = 25, √25 = 5 m.' }
       ]
     },
@@ -113,7 +113,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi történik, ha több vizet kevernek a betonba?', options: ['Gyengébb és jobban repedezik', 'Erősebb lesz', 'Gyorsabban eléri a végső szilárdságát', 'Nem változik semmi'], answer: 0, explain: 'A többletvíz pórusokat hagy, és nő a zsugorodás.' },
         { q: 'Hány m³ beton kell egy 6 m × 5 m-es, 10 cm vastag aljzatba (veszteség nélkül)?', options: ['3 m³', '30 m³', '0,3 m³', '300 m³'], answer: 0, explain: '6 · 5 · 0,1 = 3 m³.' },
-        { q: 'Miért kell a friss betont nedvesen tartani?', options: ['Mert a kötéshez víz kell, és a gyors kiszáradás repedést okoz', 'Hogy könnyebb legyen kizsaluzni', 'Hogy szebb színe legyen', 'Nem kell, a beton száradással szilárdul'], answer: 0, explain: 'A cement a vízzel kémiai reakcióban szilárdul.' }
+        { q: 'Miért kell a friss betont nedvesen tartani?', options: ['Mert a kötéshez víz kell, és a gyors kiszáradás repedést okoz', 'Hogy könnyebb legyen kizsaluzni, és ne tapadjon a zsaluhoz', 'Hogy szebb színe legyen', 'Nem kell, a beton a benne lévő víz elpárolgásával szilárdul meg'], answer: 0, explain: 'A cement a vízzel kémiai reakcióban szilárdul.' }
       ]
     },
     {
@@ -144,8 +144,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik fal szigetel jobban?', options: ['Amelyiknek kisebb az U-értéke', 'Amelyiknek nagyobb az U-értéke', 'Amelyik vékonyabb', 'Amelyik betonból van'], answer: 0, explain: 'Az U-érték a hőáramot mutatja: minél kisebb, annál kevesebb hő megy át.' },
-        { q: 'Mi a hőhíd?', options: ['Olyan rész, ahol a hő könnyebben távozik', 'Fűtőcső a falban', 'Kéményseprő-járda', 'Hőszigetelő lap'], answer: 0, explain: 'Pl. vasbeton koszorú, erkélylemez, sarok.' },
-        { q: 'Mire való a vízszintes szigetelés a fal alatt?', options: ['Megakadályozza, hogy a fal felszívja a talajnedvességet', 'A hőt tartja bent', 'A hangot szigeteli', 'A falat díszíti'], answer: 0, explain: 'A kapilláris felszívódást szakítja meg.' }
+        { q: 'Mi a hőhíd?', options: ['Olyan rész, ahol a hő könnyebben távozik', 'Fűtőcső a falban, a padló alatt', 'Az a rész, ahol a hőszigetelés a legvastagabb', 'Hőszigetelő lap'], answer: 0, explain: 'Pl. vasbeton koszorú, erkélylemez, sarok.' },
+        { q: 'Mire való a vízszintes szigetelés a fal alatt?', options: ['Megakadályozza, hogy a fal felszívja a talajnedvességet', 'A hőt tartja bent a lakásban', 'A lépészajt és a hangot szigeteli', 'Megakadályozza, hogy a csapadékvíz a homlokzat felől a falba jusson'], answer: 0, explain: 'A kapilláris felszívódást szakítja meg.' }
       ]
     },
     {
@@ -176,9 +176,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a leesés elleni védelem helyes sorrendje?', options: ['Előbb kollektív (korlát, háló), utána egyéni (heveder)', 'Csak heveder kell, korlát soha', 'Elég a figyelmes munka', 'Előbb heveder, korlát csak ha marad idő'], answer: 0, explain: 'A kollektív védelem mindenkit véd, nem függ attól, hogy valaki beakasztja-e a hevedert.' },
+        { q: 'Mi a leesés elleni védelem helyes sorrendje?', options: ['Előbb kollektív (korlát, háló), utána egyéni (heveder)', 'Csak heveder kell, korlát soha', 'Elég a figyelmes munka', 'Előbb egyéni (heveder), utána kollektív (korlát), ha marad idő'], answer: 0, explain: 'A kollektív védelem mindenkit véd, nem függ attól, hogy valaki beakasztja-e a hevedert.' },
         { q: 'Milyen betegséget okozhat a kvarcpor?', options: ['Szilikózist', 'Ízületi gyulladást', 'Bőrrákot', 'Hallásvesztést'], answer: 0, explain: 'A kvarcpor a tüdő gyógyíthatatlan hegesedését okozza.' },
-        { q: 'Régi palatetőt kell bontani. Mi a helyes?', options: ['Engedéllyel rendelkező szakcégre bízni, mert azbesztes lehet', 'Sarokcsiszolóval feldarabolni', 'Kalapáccsal összetörni és konténerbe dobni', 'Benzinnel lemosni és újrafesteni'], answer: 0, explain: 'Az azbeszt belélegezve halálos betegséget okoz.' }
+        { q: 'Régi palatetőt kell bontani. Mi a helyes?', options: ['Engedéllyel rendelkező szakcégre bízni, mert azbesztes lehet', 'Sarokcsiszolóval feldarabolni', 'Kalapáccsal összetörni, és a vegyes építési törmelékkel elszállíttatni', 'Benzinnel lemosni és újrafesteni'], answer: 0, explain: 'Az azbeszt belélegezve halálos betegséget okoz.' }
       ]
     },
     {
@@ -210,7 +210,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent az M 1:100 méretarány?', options: ['1 cm a rajzon 1 m a valóságban', '1 m a rajzon 100 m a valóságban', '1 cm a rajzon 100 m a valóságban', '1 mm a rajzon 1 m a valóságban'], answer: 0, explain: '1 cm · 100 = 100 cm = 1 m.' },
         { q: 'Mit jelent egy ajtó mellett a 90/210 jelölés?', options: ['90 cm széles, 210 cm magas', '90 cm magas, 210 cm széles', '90° nyitási szög, 210 mm tok', '90 kg, 210 cm'], answer: 0, explain: 'A nyílászáró jelölése: szélesség / magasság cm-ben.' },
-        { q: 'Mit ábrázol a metszet?', options: ['Az épület függőleges „elvágását”, a magasságokat', 'A telket felülről', 'Csak a homlokzat színét', 'A villanyhálózatot'], answer: 0, explain: 'A metszeten látszanak a szintek, födémek, tetőrétegek.' }
+        { q: 'Mit ábrázol a metszet?', options: ['Az épület függőleges „elvágását”, a magasságokat', 'A telket és az épületet felülről, a tető nélkül', 'Csak a homlokzat színét', 'Az épület egy szintjének vízszintes „elvágását”, a falakkal'], answer: 0, explain: 'A metszeten látszanak a szintek, födémek, tetőrétegek.' }
       ]
     }
   ]

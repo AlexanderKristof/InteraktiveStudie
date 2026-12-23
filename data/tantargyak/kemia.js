@@ -36,7 +36,7 @@ STUDIE.addSubject({
         { q: 'Hány neutron van a ³⁵Cl (klór-35) atommagjában? (Z = 17)', options: ['17', '35', '18', '52'], answer: 2, explain: 'Neutronok = tömegszám − rendszám = 35 − 17 = 18.' },
         { q: 'Mit mutat meg egy főcsoportbeli elem periódusának száma?', options: ['A vegyértékelektronok számát', 'Az elektronhéjak számát', 'A neutronok számát', 'Az atom töltését'], answer: 1, explain: 'A periódus száma = az elektronhéjak száma. A vegyértékelektronok számát a csoport árulja el.' },
         { q: 'Melyik elem tartozik a halogének közé?', options: ['Nátrium', 'Argon', 'Magnézium', 'Bróm'], answer: 3, explain: 'A halogének a 17. csoport elemei: F, Cl, Br, I. A nátrium alkálifém, a magnézium alkáliföldfém, az argon nemesgáz.' },
-        { q: 'Miért reagál nehezen a neon?', options: ['Mert telített (8 elektronos) a külső héja', 'Mert nincs neutronja', 'Mert fém', 'Mert nagyon nagy az atomja'], answer: 0, explain: 'A nemesgázok külső elektronhéja telített, ezért sem leadni, sem felvenni nem „akarnak” elektront.' }
+        { q: 'Miért reagál nehezen a neon?', options: ['Mert telített (8 elektronos) a külső héja', 'Mert nincs neutronja', 'Mert fém', 'Mert az atommagja túl sok protont tartalmaz'], answer: 0, explain: 'A nemesgázok külső elektronhéja telített, ezért sem leadni, sem felvenni nem „akarnak” elektront.' }
       ]
     },
     {
@@ -63,7 +63,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Milyen kötés alakul ki a nátrium és a klór között a konyhasóban?', options: ['Apoláris kovalens', 'Fémes', 'Ionos', 'Hidrogénkötés'], answer: 2, explain: 'Fém és nemfém, nagy EN-különbséggel (2,1): a Na elektront ad a Cl-nak, Na⁺ és Cl⁻ ionok jönnek létre.' },
         { q: 'Melyik molekula apoláris, pedig poláris kötései vannak?', options: ['H₂O', 'CO₂', 'NH₃', 'HCl'], answer: 1, explain: 'A CO₂ lineáris, a két C=O kötés polaritása kioltja egymást.' },
-        { q: 'Miért vezetik a fémek az elektromos áramot?', options: ['Mert szabadon mozgó elektronjaik vannak', 'Mert ionrácsuk van', 'Mert molekulákból állnak', 'Mert nagy az elektronegativitásuk'], answer: 0, explain: 'A fémes kötésben a külső elektronok delokalizáltak, szabadon elmozdulhatnak.' },
+        { q: 'Miért vezetik a fémek az elektromos áramot?', options: ['Mert szabadon mozgó elektronjaik vannak', 'Mert ionrácsuk van', 'Mert molekulákból állnak', 'Mert nagy az elektronegativitásuk és az ionizációs energiájuk'], answer: 0, explain: 'A fémes kötésben a külső elektronok delokalizáltak, szabadon elmozdulhatnak.' },
         { q: 'Milyen a vízmolekula alakja (az atomok térbeli elhelyezkedése)?', options: ['Lineáris', 'Tetraéderes', 'Síkháromszög', 'V alakú'], answer: 3, explain: 'Az oxigén két nemkötő elektronpárja „összenyomja” a kötésszöget kb. 104,5°-ra.' }
       ]
     },
@@ -92,7 +92,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mennyi a kénsav (H₂SO₄) moláris tömege? (H = 1, S = 32, O = 16)', options: ['49 g/mol', '98 g/mol', '96 g/mol', '66 g/mol'], answer: 1, explain: '2 · 1 + 32 + 4 · 16 = 2 + 32 + 64 = 98 g/mol.' },
         { q: 'Hány mol 11 g szén-dioxid? (M = 44 g/mol)', options: ['4 mol', '0,25 mol', '484 mol', '0,5 mol'], answer: 1, explain: 'n = m / M = 11 / 44 = 0,25 mol.' },
-        { q: 'Hány molekula van 2 mol vízben?', options: ['6,02 · 10²³', '18', '1,204 · 10²⁴', '36'], answer: 2, explain: 'N = n · N_A = 2 · 6,02 · 10²³ = 12,04 · 10²³ = 1,204 · 10²⁴.' },
+        { q: 'Hány molekula van 2 mol vízben?', options: ['6,02 · 10²³', '18', '1,204 · 10²⁴', '1,204 · 10²³'], answer: 2, explain: 'N = n · N_A = 2 · 6,02 · 10²³ = 12,04 · 10²³ = 1,204 · 10²⁴.' },
         { q: 'A 2 H₂ + O₂ → 2 H₂O reakcióban hány mol víz keletkezik 3 mol hidrogénből?', options: ['1,5 mol', '6 mol', '2 mol', '3 mol'], answer: 3, explain: 'A H₂ és a H₂O aránya 2 : 2 = 1 : 1, tehát 3 mol H₂-ből 3 mol víz lesz.' }
       ]
     },
@@ -122,9 +122,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a helyesen rendezett egyenlet? Al + O₂ → Al₂O₃', options: ['2 Al + 3 O₂ → Al₂O₃', '4 Al + 3 O₂ → 2 Al₂O₃', 'Al + O₂ → AlO₂', '2 Al + O₂ → Al₂O₃'], answer: 1, explain: 'Bal oldalon 4 Al és 6 O, jobb oldalon 2 · 2 = 4 Al és 2 · 3 = 6 O. A képletet (Al₂O₃) nem szabad megváltoztatni.' },
+        { q: 'Mi a helyesen rendezett egyenlet? Al + O₂ → Al₂O₃', options: ['2 Al + 3 O₂ → 2 Al₂O₃', '4 Al + 3 O₂ → 2 Al₂O₃', 'Al + O₂ → AlO₂', '2 Al + O₂ → Al₂O₃'], answer: 1, explain: 'Bal oldalon 4 Al és 6 O, jobb oldalon 2 · 2 = 4 Al és 2 · 3 = 6 O. A képletet (Al₂O₃) nem szabad megváltoztatni.' },
         { q: 'Mit csinál a katalizátor?', options: ['Csökkenti az aktiválási energiát', 'Növeli a termék mennyiségét az egyensúlyban', 'Elfogy a reakcióban', 'Hőt termel'], answer: 0, explain: 'A katalizátor gyorsítja a reakciót, de az egyensúlyi összetételt nem változtatja meg, és nem fogy el.' },
-        { q: 'Az N₂ + 3 H₂ ⇌ 2 NH₃ egyensúlynál mi történik nyomásnöveléskor?', options: ['Semmi', 'Több N₂ képződik', 'Több NH₃ képződik', 'A reakció leáll'], answer: 2, explain: 'A rendszer a kevesebb gázmolekula (4 → 2) irányába tolódik, ez az ammónia képződése.' },
+        { q: 'Az N₂ + 3 H₂ ⇌ 2 NH₃ egyensúlynál mi történik nyomásnöveléskor?', options: ['Semmi', 'Több N₂ és H₂ képződik', 'Több NH₃ képződik', 'A reakció leáll'], answer: 2, explain: 'A rendszer a kevesebb gázmolekula (4 → 2) irányába tolódik, ez az ammónia képződése.' },
         { q: 'Mi az oxidáció?', options: ['Elektronfelvétel', 'Protonfelvétel', 'Neutronleadás', 'Elektronleadás'], answer: 3, explain: 'Oxidáció = elektronleadás, redukció = elektronfelvétel.' }
       ]
     },
@@ -152,8 +152,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Brønsted szerint mi a sav?', options: ['Protonfelvevő anyag', 'Protonleadó anyag', 'Elektronleadó anyag', 'Bármely savanyú ízű anyag'], answer: 1, explain: 'A sav protont (H⁺) ad le, a bázis protont vesz fel.' },
         { q: 'Mennyi a pH-ja a 0,001 mol/dm³-es sósavnak?', options: ['3', '1', '0,001', '11'], answer: 0, explain: '[H₃O⁺] = 10⁻³ mol/dm³, tehát pH = −lg 10⁻³ = 3.' },
-        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Színtelen', 'Sárga', 'Lila (rózsaszín)', 'Kék'], answer: 2, explain: 'A fenolftalein savas és semleges közegben színtelen, lúgos közegben lila.' },
-        { q: 'Hogyan hígítunk tömény kénsavat?', options: ['A vizet öntjük a savba', 'Egyszerre öntjük össze', 'Felforraljuk előtte', 'A savat öntjük lassan a vízbe'], answer: 3, explain: 'Így a felszabaduló hőt a sok víz elnyeli, és nem fröccsen ki a sav.' }
+        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Színtelen', 'Narancssárga (piros)', 'Lila (rózsaszín)', 'Kék'], answer: 2, explain: 'A fenolftalein savas és semleges közegben színtelen, lúgos közegben lila.' },
+        { q: 'Hogyan hígítunk tömény kénsavat?', options: ['A vizet öntjük a savba', 'Egyszerre öntjük össze', 'Felforraljuk a vizet, és gyorsan összeöntjük', 'A savat öntjük lassan a vízbe'], answer: 3, explain: 'Így a felszabaduló hőt a sok víz elnyeli, és nem fröccsen ki a sav.' }
       ]
     },
     {
@@ -181,7 +181,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi az általános képlete az alkánoknak?', options: ['CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙH₂ₙ₊₂', 'CₙHₙ'], answer: 2, explain: 'Az alkánok telített szénhidrogének: CₙH₂ₙ₊₂, pl. metán CH₄ (n = 1), propán C₃H₈ (n = 3).' },
         { q: 'Milyen csoport jellemzi az alkoholokat?', options: ['–OH (hidroxilcsoport)', '–COOH (karboxilcsoport)', 'C=C kettős kötés', '–NH₂ (aminocsoport)'], answer: 0, explain: 'Pl. az etanol: C₂H₅OH. A –COOH a karbonsavaké, az –NH₂ az aminoké.' },
-        { q: 'Mi történik a Daniell-elem cinkelektródján?', options: ['Réz válik ki', 'Redukció', 'Hidrogén fejlődik', 'Oxidáció, a cink oldódik'], answer: 3, explain: 'A cink az anód: Zn → Zn²⁺ + 2 e⁻, elektronokat ad le, ez oxidáció.' },
+        { q: 'Mi történik a Daniell-elem cinkelektródján?', options: ['Réz válik ki', 'Redukció, cinkionok válnak ki', 'Hidrogén fejlődik', 'Oxidáció, a cink oldódik'], answer: 3, explain: 'A cink az anód: Zn → Zn²⁺ + 2 e⁻, elektronokat ad le, ez oxidáció.' },
         { q: 'Miből épülnek fel a fehérjék?', options: ['Glükózból', 'Zsírsavakból', 'Aminosavakból', 'Nukleotidokból'], answer: 2, explain: 'Az aminosavakat peptidkötés kapcsolja össze. A glükózból szénhidrátok, nukleotidokból nukleinsavak (DNS, RNS) épülnek.' }
       ]
     }

@@ -52,10 +52,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mitől függ a hang magassága?', options: ['A rezgés kitérésétől', 'A rezgés frekvenciájától', 'A hangszer anyagától', 'A terem méretétől'], answer: 1, explain: 'Minél többször rezeg a hangforrás másodpercenként, annál magasabb a hang.' },
+        { q: 'Mitől függ a hang magassága?', options: ['A rezgés kitérésétől (amplitúdójától)', 'A rezgés frekvenciájától', 'A hangszer anyagától', 'A terem méretétől'], answer: 1, explain: 'Minél többször rezeg a hangforrás másodpercenként, annál magasabb a hang.' },
         { q: 'Mekkora a zenei a¹ frekvenciája?', options: ['220 Hz', '1000 Hz', '440 Hz', '20 Hz'], answer: 2, explain: 'A nemzetközi hangolási alaphang az a¹ = 440 Hz. A 220 Hz egy oktávval mélyebb.' },
-        { q: 'Mit jelent az „allegro”?', options: ['gyorsan, élénken', 'halkan', 'nagyon lassan', 'erősödve'], answer: 0, explain: 'Az allegro gyors tempót jelöl. A halkan a piano, a nagyon lassan a largo.' },
-        { q: 'Miért nincs hang a világűrben?', options: ['Mert túl hideg van', 'Mert nincs gravitáció', 'Mert nincs levegő, ami továbbvinné a rezgést', 'Mert túl sötét van'], answer: 2, explain: 'A hang rugalmas közegben (levegő, víz, szilárd anyag) terjed. Légüres térben nincs ilyen közeg.' }
+        { q: 'Mit jelent az „allegro”?', options: ['gyorsan, élénken', 'halkan', 'lassan, méltóságteljesen', 'erősödve'], answer: 0, explain: 'Az allegro gyors tempót jelöl. A halkan a piano, a lassú, méltóságteljes tempó a largo.' },
+        { q: 'Miért nincs hang a világűrben?', options: ['Mert túl hideg van', 'Mert a sugárzás elnyeli a hanghullámokat, mielőtt terjednének', 'Mert nincs levegő, ami továbbvinné a rezgést', 'Mert túl sötét van'], answer: 2, explain: 'A hang rugalmas közegben (levegő, víz, szilárd anyag) terjed. Légüres térben nincs ilyen közeg.' }
       ]
     },
     {
@@ -145,7 +145,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a relatív szolmizáció?', options: ['A dó mindig a C hang', 'Bármelyik hang lehet dó, a nevek a hangok egymáshoz való viszonyát mutatják', 'Csak kézjelekkel énekelünk', 'A hangokat számokkal jelöljük'], answer: 1, explain: 'Relatív szolmizációnál a dó „vándorol”. Ettől lesz könnyű bármilyen magasságban énekelni.' },
+        { q: 'Mit jelent a relatív szolmizáció?', options: ['A dó mindig a C hang, és a többi szótag ehhez képest rögzített', 'Bármelyik hang lehet dó, a nevek a hangok viszonyát mutatják', 'Csak kézjelekkel énekelünk', 'A hangokat számokkal jelöljük'], answer: 1, explain: 'Relatív szolmizációnál a dó „vándorol”. Ettől lesz könnyű bármilyen magasságban énekelni.' },
         { q: 'Mely hangok maradnak ki a pentaton hangsorból?', options: ['dó és ré', 'szó és lá', 'mi és lá', 'fá és ti'], answer: 3, explain: 'A pentatónia öt hangja: dó, ré, mi, szó, lá. A fá és a ti hiányzik, így nincs benne félhanglépés.' },
         { q: 'Melyik két szolmizációs hang között van félhang?', options: ['mi–fá', 'dó–ré', 'szó–lá', 'ré–mi'], answer: 0, explain: 'A dúr hangsorban a mi–fá és a ti–dó’ között van félhang.' },
         { q: 'Mi a negyed hang ritmusneve?', options: ['ti-ti', 'tá', 'szün', 'tá-á'], answer: 1, explain: 'A negyed: tá, két nyolcad: ti-ti, a fél: tá-á, a negyed szünet: szün.' }
@@ -192,7 +192,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen hangköz a C–G?', options: ['terc', 'kvart', 'tiszta kvint', 'szext'], answer: 2, explain: 'C, D, E, F, G: öt hang, tehát kvint. 7 félhangból áll, ez a tiszta kvint.' },
+        { q: 'Milyen hangköz a C–G?', options: ['nagy terc', 'tiszta kvart', 'tiszta kvint', 'nagy szext'], answer: 2, explain: 'C, D, E, F, G: öt hang, tehát kvint. 7 félhangból áll, ez a tiszta kvint.' },
         { q: 'Melyik a dúr skála lépéssora?', options: ['egész–egész–fél–egész–egész–egész–fél', 'egész–fél–egész–egész–fél–egész–egész', 'fél–fél–egész–fél–fél–egész–egész', 'mindegyik lépés egészhang'], answer: 0, explain: 'A dúrban a 3–4. és a 7–8. fok között van félhang (mi–fá, ti–dó).' },
         { q: 'Milyen hármashangzat a C–E–G?', options: ['moll', 'dúr', 'szűkített', 'bővített'], answer: 1, explain: 'Alul nagy terc (C–E), felül kis terc (E–G): ez dúr hármashangzat.' },
         { q: 'Melyik a C-dúr párhuzamos mollja?', options: ['c-moll', 'e-moll', 'd-moll', 'a-moll'], answer: 3, explain: 'Az a-moll ugyanazokból a hangokból áll (a fehér billentyűkből), csak az A-tól indul.' }
@@ -239,7 +239,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan lesz magasabb a húr hangja?', options: ['Ha hosszabb és lazább', 'Ha rövidebb és feszesebb', 'Ha vastagabb', 'Ha erősebben pengetjük'], answer: 1, explain: 'A rövidebb, vékonyabb, feszesebb húr gyorsabban rezeg, ezért magasabb a hangja. Az erősebb pengetés csak hangosabb lesz.' },
+        { q: 'Hogyan lesz magasabb a húr hangja?', options: ['Ha hosszabb és lazább', 'Ha rövidebb és feszesebb', 'Ha vastagabb', 'Ha erősebben és gyorsabban pengetjük'], answer: 1, explain: 'A rövidebb, vékonyabb, feszesebb húr gyorsabban rezeg, ezért magasabb a hangja. Az erősebb pengetés csak hangosabb lesz.' },
         { q: 'Melyik hangszer NEM vonós?', options: ['brácsa', 'cselló', 'nagybőgő', 'harsona'], answer: 3, explain: 'A harsona rézfúvós hangszer, a hangmagasságot a tolócsővel változtatják.' },
         { q: 'Milyen hangszerekből áll a vonósnégyes?', options: ['2 hegedű, brácsa, cselló', '4 hegedű', 'hegedű, gitár, cselló, nagybőgő', 'zongora és 3 hegedű'], answer: 0, explain: 'A klasszikus vonósnégyes két hegedű, egy brácsa és egy cselló. Haydn tette népszerűvé.' },
         { q: 'Melyik a mély női hang a kórusban?', options: ['szoprán', 'tenor', 'alt', 'basszus'], answer: 2, explain: 'Női szólamok: szoprán (magas), alt (mély). Férfi szólamok: tenor (magas), basszus (mély).' }
@@ -313,7 +313,7 @@ STUDIE.addSubject({
         { q: 'Ki zenésítette meg a magyar Himnuszt?', options: ['Liszt Ferenc', 'Kodály Zoltán', 'Erkel Ferenc', 'Bartók Béla'], answer: 2, explain: 'Erkel Ferenc 1844-ben pályázaton nyert Kölcsey Ferenc versének megzenésítésével.' },
         { q: 'Melyik zeneszerző a bécsi klasszika képviselője?', options: ['Bach', 'Mozart', 'Liszt', 'Bartók'], answer: 1, explain: 'A bécsi klasszikusok: Haydn, Mozart és Beethoven. Bach barokk, Liszt romantikus, Bartók 20. századi.' },
         { q: 'Mivel rögzítették Bartók és Kodály a népdalokat?', options: ['Magnókazettával', 'Okostelefonnal', 'Hanglemezvágóval a stúdióban', 'Fonográffal, viaszhengerre'], answer: 3, explain: 'A fonográf viaszhengerre rögzítette a hangot, így a falvakban is lehetett felvételt készíteni.' },
-        { q: 'Melyik Beethoven-mű dallama az Európai Unió himnusza?', options: ['A IX. szimfónia „Örömódája”', 'Az Egmont-nyitány', 'A Holdfény-szonáta', 'Az V. szimfónia'], answer: 0, explain: 'A IX. szimfónia zárótételében Schiller „Örömódája” szól, ennek dallama az EU himnusza.' }
+        { q: 'Melyik Beethoven-mű dallama az Európai Unió himnusza?', options: ['A IX. szimfónia „Örömódája”', 'Az Egmont-nyitány', 'A Holdfény-szonáta', 'Az V. szimfónia „Sors-motívuma”'], answer: 0, explain: 'A IX. szimfónia zárótételében Schiller „Örömódája” szól, ennek dallama az EU himnusza.' }
       ]
     }
   ]

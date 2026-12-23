@@ -41,8 +41,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik két fehérjéből alakul ki a sikér (glutén)?', options: ['Kazein és albumin', 'Gliadin és glutenin', 'Kollagén és keratin', 'Amiláz és proteáz'], answer: 1, explain: 'A gliadin és a glutenin vízzel és dagasztással rugalmas, nyújtható hálót képez.' },
-        { q: 'Miért ne kerüljön a só közvetlenül az élesztőre?', options: ['Mert megfesti', 'Mert a sok só gátolja az élesztő működését', 'Mert felrobban', 'Mert elolvad'], answer: 1, explain: 'A só vizet von el az élesztősejtektől, és lassítja, nagy koncentrációban gátolja az erjedést.' },
-        { q: 'Mit mutat az ablakpróba?', options: ['A tészta hőmérsékletét', 'Hogy kellően kifejlődött-e a sikérháló', 'A tészta sótartalmát', 'Hogy megsült-e a kenyér'], answer: 1, explain: 'A jól kidolgozott tészta vékony, áttetsző hártyává nyújtható szakadás nélkül.' }
+        { q: 'Miért ne kerüljön a só közvetlenül az élesztőre?', options: ['Mert megfesti', 'Mert a sok só gátolja az élesztő működését', 'Mert a só megköti a vizet, és a tészta kiszárad', 'Mert elolvad'], answer: 1, explain: 'A só vizet von el az élesztősejtektől, és lassítja, nagy koncentrációban gátolja az erjedést.' },
+        { q: 'Mit mutat az ablakpróba?', options: ['A tészta hőmérsékletét', 'Hogy kellően kifejlődött-e a sikérháló', 'A tészta sótartalmát', 'Hogy kellően megkelt-e a tészta a formában'], answer: 1, explain: 'A jól kidolgozott tészta vékony, áttetsző hártyává nyújtható szakadás nélkül.' }
       ]
     },
     {
@@ -78,9 +78,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mely anyagok reagálnak a Maillard-reakcióban?', options: ['Zsírok és víz', 'Aminosavak és redukáló cukrok', 'Só és élesztő', 'Keményítő és oxigén'], answer: 1, explain: 'A Maillard-reakció aminosavak és redukáló cukrok reakciója, ez adja a héj színét és illatát.' },
-        { q: 'Miért szikkad gyorsabban a kenyér a hűtőben?', options: ['Mert hideg van', 'Mert a keményítő visszarendeződése (retrogradációja) hűtőhőmérsékleten a leggyorsabb', 'Mert a hűtő penészes', 'Nem szikkad gyorsabban'], answer: 1, explain: 'A keményítő kristályosodása 0–10 °C körül gyors, fagyasztva szinte leáll.' },
-        { q: 'Mit ajánlott tenni az akrilamid csökkentésére?', options: ['Sötétbarnára sütni', 'Aranysárgára sütni, kerülni a túlsütést', 'Több cukrot adni', 'Magasabb hőmérsékleten rövidebben'], answer: 1, explain: 'Az akrilamid a sötét, túlsütött felületen keletkezik a legnagyobb mennyiségben.' }
+        { q: 'Mely anyagok reagálnak a Maillard-reakcióban?', options: ['Zsírok és víz', 'Aminosavak és redukáló cukrok', 'Szacharóz és légköri oxigén', 'Keményítő és vízben oldott sók'], answer: 1, explain: 'A Maillard-reakció aminosavak és redukáló cukrok reakciója, ez adja a héj színét és illatát.' },
+        { q: 'Miért szikkad gyorsabban a kenyér a hűtőben?', options: ['Mert hideg van', 'Mert a keményítő visszarendeződése (retrogradáció) hűtőben a leggyorsabb', 'Mert a hűtő ventilátora a héjon keresztül kiszívja a nedvességet a bélből', 'Nem szikkad gyorsabban'], answer: 1, explain: 'A keményítő kristályosodása 0–10 °C körül gyors, fagyasztva szinte leáll.' },
+        { q: 'Mit ajánlott tenni az akrilamid csökkentésére?', options: ['Sötétbarnára sütni', 'Aranysárgára sütni, kerülni a túlsütést', 'Több cukrot adni', 'Magasabb hőmérsékleten, rövidebb ideig sütni'], answer: 1, explain: 'Az akrilamid a sötét, túlsütött felületen keletkezik a legnagyobb mennyiségben.' }
       ]
     },
     {
@@ -119,8 +119,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi keletkezik az élesztő erjedésekor a cukorból?', options: ['Oxigén és víz', 'Szén-dioxid és alkohol', 'Tejsav és só', 'Keményítő'], answer: 1, explain: 'Glükóz → 2 etanol + 2 szén-dioxid. A gáz kelesztik, az alkohol sütéskor elpárolog.' },
-        { q: 'Miért tartósabb a kovászos kenyér?', options: ['Mert több benne a só', 'Mert a tejsav és az ecetsav savas közege lassítja a penészedést', 'Mert keményebb', 'Mert nincs benne víz'], answer: 1, explain: 'A kovász savai természetes tartósítóként hatnak.' },
+        { q: 'Mi keletkezik az élesztő erjedésekor a cukorból?', options: ['Oxigén és víz', 'Szén-dioxid és alkohol', 'Szén-dioxid és ecetsav', 'Keményítő'], answer: 1, explain: 'Glükóz → 2 etanol + 2 szén-dioxid. A gáz kelesztik, az alkohol sütéskor elpárolog.' },
+        { q: 'Miért tartósabb a kovászos kenyér?', options: ['Mert több benne a só, és a só elvonja a vizet a penészgombáktól', 'Mert a tejsav és az ecetsav savas közege lassítja a penészedést', 'Mert keményebb', 'Mert nincs benne víz'], answer: 1, explain: 'A kovász savai természetes tartósítóként hatnak.' },
         { q: '1000 g lisztre 2% sót adunk. Hány gramm só?', options: ['2 g', '20 g', '200 g', '0,2 g'], answer: 1, explain: '1000 · 2 / 100 = 20 g. A sütőipari százalék a liszt tömegéhez viszonyít.' }
       ]
     },
@@ -158,9 +158,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért kell a leveles tésztát hidegen dolgozni?', options: ['Hogy gyorsabban keljen', 'Hogy a vaj ne olvadjon bele a tésztába, és megmaradjanak a rétegek', 'Hogy ne ragadjon', 'Mert a sütő hideg'], answer: 1, explain: 'Ha a vaj összekeveredik a tésztával, nem lesz réteg, ami közé a gőz behatolhat.' },
-        { q: 'Mit jelent az omlós tészta „1-2-3” aránya?', options: ['1 tojás, 2 bögre tej, 3 bögre liszt', '1 rész cukor, 2 rész zsiradék, 3 rész liszt', '1 perc, 2 óra, 3 nap', '1 rész só, 2 rész víz, 3 rész liszt'], answer: 1, explain: 'Tömeg szerint: 1 rész cukor, 2 rész zsiradék, 3 rész liszt.' },
-        { q: 'Mi emeli meg az égetett tésztát sütés közben?', options: ['Az élesztő', 'A sütőpor', 'A belőle képződő gőz', 'A felvert tejszín'], answer: 2, explain: 'A sok víz gőzzé válik és felfújja a tésztát, a tojás és a csirízesedett keményítő üreges héjjá szilárdul.' }
+        { q: 'Miért kell a leveles tésztát hidegen dolgozni?', options: ['Hogy a tészta lassabban keljen, és a sikér ne szakadjon el a nyújtáskor', 'Hogy a vaj ne olvadjon bele a tésztába, és megmaradjanak a rétegek', 'Hogy ne ragadjon', 'Mert a sütő hideg'], answer: 1, explain: 'Ha a vaj összekeveredik a tésztával, nem lesz réteg, ami közé a gőz behatolhat.' },
+        { q: 'Mit jelent az omlós tészta „1-2-3” aránya?', options: ['1 tojás, 2 bögre tej, 3 bögre liszt', '1 rész cukor, 2 rész zsiradék, 3 rész liszt', '1 perc, 2 óra, 3 nap', '1 rész zsiradék, 2 rész cukor, 3 rész liszt'], answer: 1, explain: 'Tömeg szerint: 1 rész cukor, 2 rész zsiradék, 3 rész liszt.' },
+        { q: 'Mi emeli meg az égetett tésztát sütés közben?', options: ['Az élesztő', 'A sütőporból felszabaduló gáz', 'A belőle képződő gőz', 'A felvert tejszín'], answer: 2, explain: 'A sok víz gőzzé válik és felfújja a tésztát, a tojás és a csirízesedett keményítő üreges héjjá szilárdul.' }
       ]
     },
     {
@@ -197,9 +197,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért nem szabad az angolkrémet forralni?', options: ['Mert megég', 'Mert a keményítő nélküli tojássárgája kicsapódik, a krém darabos lesz', 'Mert elpárolog', 'Mert megsavanyodik'], answer: 1, explain: 'Az angolkrémet csak kb. 82–85 °C-ig melegítik, amíg rózsára sűrűsödik.' },
-        { q: 'Miért kell a főzött vaníliakrémet felforralni?', options: ['Hogy a keményítő teljesen bekössön, és a kórokozók elpusztuljanak', 'Hogy hideg maradjon', 'Hogy habos legyen', 'Nem kell felforralni'], answer: 0, explain: 'A keményítő csak forralva köt be teljesen; a forralás az élelmiszer-biztonságot is szolgálja.' },
-        { q: 'Mi történik a túlvert tejszínnel?', options: ['Még keményebb hab lesz', 'Vaj és író válik ki belőle', 'Folyékony lesz', 'Megsavanyodik'], answer: 1, explain: 'A zsírgolyócskák összecsomósodnak: így készül a vaj.' }
+        { q: 'Miért nem szabad az angolkrémet forralni?', options: ['Mert megég', 'Mert a keményítő nélküli tojássárgája kicsapódik, a krém darabos lesz', 'Mert a tejcukor karamellizál, a krém megbarnul, és kesernyés ízű lesz', 'Mert megsavanyodik'], answer: 1, explain: 'Az angolkrémet csak kb. 82–85 °C-ig melegítik, amíg rózsára sűrűsödik.' },
+        { q: 'Miért kell a főzött vaníliakrémet felforralni?', options: ['Hogy a keményítő teljesen bekössön, és a kórokozók elpusztuljanak', 'Hogy hideg maradjon', 'Hogy a tojásfehérje felhabosodjon, és könnyedebb, levegősebb legyen a krém', 'Nem kell felforralni'], answer: 0, explain: 'A keményítő csak forralva köt be teljesen; a forralás az élelmiszer-biztonságot is szolgálja.' },
+        { q: 'Mi történik a túlvert tejszínnel?', options: ['Még keményebb, tartósabb hab lesz', 'Vaj és író válik ki belőle', 'Folyékony lesz', 'Megsavanyodik'], answer: 1, explain: 'A zsírgolyócskák összecsomósodnak: így készül a vaj.' }
       ]
     },
     {
@@ -232,9 +232,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért nő a szirup forráspontja főzés közben?', options: ['Mert több cukrot adunk hozzá', 'Mert a víz elpárolog, a szirup egyre töményebb lesz', 'Mert az edény melegszik', 'Nem nő'], answer: 1, explain: 'A töményebb oldat forráspontja magasabb, ezért a hőmérséklet jelzi a víztartalmat.' },
-        { q: 'Kb. milyen hőmérsékletű szirup kell az olasz habhoz?', options: ['Kb. 100 °C', 'Kb. 118–121 °C', 'Kb. 150 °C', 'Kb. 180 °C'], answer: 1, explain: 'A szilárd gömb fok kb. 118–121 °C körül van.' },
-        { q: 'Mi akadályozza meg a szirup visszakristályosodását?', options: ['Erős keverés forrás közben', 'Glükózszirup vagy kevés sav, és az edény falának vizes ecsettel lemosása', 'Sok kristálycukor utólagos hozzáadása', 'Hideg edény'], answer: 1, explain: 'Az invertcukor és a glükózszirup gátolja a kristályosodást, a falon maradt kristály pedig elindítaná.' }
+        { q: 'Miért nő a szirup forráspontja főzés közben?', options: ['Mert több cukrot adunk hozzá', 'Mert a víz elpárolog, a szirup egyre töményebb lesz', 'Mert a forrástól a cukor karamellizál, és sűrűbb lesz', 'Nem nő'], answer: 1, explain: 'A töményebb oldat forráspontja magasabb, ezért a hőmérséklet jelzi a víztartalmat.' },
+        { q: 'Kb. milyen hőmérsékletű szirup kell az olasz habhoz?', options: ['Kb. 100 °C', 'Kb. 118–121 °C', 'Kb. 140–145 °C', 'Kb. 160–170 °C'], answer: 1, explain: 'A szilárd gömb fok kb. 118–121 °C körül van.' },
+        { q: 'Mi akadályozza meg a szirup visszakristályosodását?', options: ['Erős keverés forrás közben', 'Glükózszirup vagy kevés sav, és az edény falának vizes ecsettel lemosása', 'Sok kristálycukor utólagos hozzáadása és erős, folyamatos keverés forrás közben', 'Hideg edény'], answer: 1, explain: 'Az invertcukor és a glükózszirup gátolja a kristályosodást, a falon maradt kristály pedig elindítaná.' }
       ]
     },
     {
@@ -277,8 +277,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi a HACCP első alapelve?', options: ['Dokumentáció', 'Veszélyelemzés', 'Helyesbítő tevékenység', 'Igazolás'], answer: 1, explain: 'Először fel kell tárni, milyen veszélyek léphetnek fel az egyes lépésekben.' },
-        { q: 'Miért dobjuk ki az egész penészes kenyeret, nem csak a látható foltot?', options: ['Mert csúnya', 'Mert a gombafonalak és a toxinok a látható résznél mélyebbre hatolhatnak', 'Mert drága', 'Nem kell kidobni'], answer: 1, explain: 'A puha, lyukacsos kenyérbélben a penész láthatatlanul is továbbterjed.' },
-        { q: 'Miért nem kóstoljuk a nyers tésztát?', options: ['Mert nem finom', 'Mert a nyers liszt és a nyers tojás kórokozókat hordozhat', 'Mert elfogy', 'Mert túl édes'], answer: 1, explain: 'A liszt nem hőkezelt alapanyag, a nyers tojás pedig Salmonellát hordozhat.' }
+        { q: 'Miért dobjuk ki az egész penészes kenyeret, nem csak a látható foltot?', options: ['Mert csúnya', 'Mert a gombafonalak és a toxinok a látható résznél mélyebbre hatolhatnak', 'Mert a penész szaga és keserű íze az egész vekniben szétterjed, élvezhetetlen', 'Nem kell kidobni'], answer: 1, explain: 'A puha, lyukacsos kenyérbélben a penész láthatatlanul is továbbterjed.' },
+        { q: 'Miért nem kóstoljuk a nyers tésztát?', options: ['Mert nem finom', 'Mert a nyers liszt és a nyers tojás kórokozókat hordozhat', 'Mert a nyers tészta a gyomorban megkel, és puffadást okoz', 'Mert túl édes'], answer: 1, explain: 'A liszt nem hőkezelt alapanyag, a nyers tojás pedig Salmonellát hordozhat.' }
       ]
     },
     {
@@ -316,8 +316,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány allergént sorol fel az uniós 1169/2011 rendelet?', options: ['7', '10', '14', '20'], answer: 2, explain: 'A rendelet 14 allergént (illetve allergéncsoportot) sorol fel.' },
-        { q: 'Mehet-e laktózmentes tej egy tejfehérje-allergiás vásárlónak?', options: ['Igen', 'Nem, mert a tejfehérje benne van', 'Csak kis mennyiségben', 'Csak forralva'], answer: 1, explain: 'A laktózmentes tejből csak a tejcukrot bontják le, a fehérjék megmaradnak.' },
-        { q: 'Hogyan csökkenthető a lisztpor belégzése?', options: ['Magasról szórva a lisztet', 'Lassú dagasztógép-indítás, elszívás, nedves takarítás, szükség esetén maszk', 'Száraz söpréssel', 'Sűrűbb porolással'], answer: 1, explain: 'A porképződés csökkentése a pékasztma megelőzésének alapja.' }
+        { q: 'Mehet-e laktózmentes tej egy tejfehérje-allergiás vásárlónak?', options: ['Igen, mert a laktózt eltávolították belőle', 'Nem, mert a tejfehérje benne van', 'Csak kis mennyiségben', 'Csak forralva'], answer: 1, explain: 'A laktózmentes tejből csak a tejcukrot bontják le, a fehérjék megmaradnak.' },
+        { q: 'Hogyan csökkenthető a lisztpor belégzése?', options: ['Magasról szórva a lisztet', 'Lassú dagasztóindítás, elszívás, nedves takarítás, szükség esetén maszk', 'Gyakori száraz söprés és sűrített levegős lefúvás minden egyes műszak végén', 'Sűrűbb porolással'], answer: 1, explain: 'A porképződés csökkentése a pékasztma megelőzésének alapja.' }
       ]
     }
   ]

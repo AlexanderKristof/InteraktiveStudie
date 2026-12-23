@@ -4,8 +4,9 @@ STUDIE.addLang('en', {
 "Franciaország": "France",
 "Olaszország": "Italy",
 "Spanyolország": "Spain",
+"Lengyelország": "Poland",
 "Athén": "Athens",
-"Japán": "Japan",
+"Egyesült Királyság": "United Kingdom",
 "Melyik évben kötötték a Rákóczi-szabadságharcot lezáró szatmári békét?": "🇭🇺 In which year was the Peace of Szatmár, ending Rákóczi's War of Independence, concluded?",
 "Melyik évben omlott le a berlini fal?": "In which year did the Berlin Wall fall?",
 "Kanada": "Canada"

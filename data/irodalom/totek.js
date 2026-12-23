@@ -81,16 +81,16 @@
     'Örkény Egyperces novellái – rövid, csattanós, groteszk írások – a műfaj legismertebb magyar példái.'
   ],
   kviz: [
-    { q: 'Mi Tót Lajos foglalkozása, illetve tisztsége a faluban?', options: ['Tűzoltóparancsnok', 'Postás', 'Polgármester', 'Plébános'], answer: 0, explain: 'A tűzoltóság Tót büszkesége.' },
-    { q: 'Ki érkezik Tótékhoz vendégségbe?', options: ['Fiuk frontparancsnoka, az őrnagy', 'Egy orosz tiszt', 'Gyula maga, szabadságra', 'A megyei főispán'], answer: 0, explain: 'A család azt reméli, ezzel Gyulát védi.' },
+    { q: 'Mi Tót Lajos foglalkozása, illetve tisztsége a faluban?', options: ['Tűzoltóparancsnok', 'Községi bíró és postamester', 'Polgármester', 'Plébános'], answer: 0, explain: 'A tűzoltóság Tót büszkesége.' },
+    { q: 'Ki érkezik Tótékhoz vendégségbe?', options: ['Fiuk frontparancsnoka, az őrnagy', 'Egy orosz tiszt', 'Gyula maga, sebesülten szabadságra', 'A megyei főispán'], answer: 0, explain: 'A család azt reméli, ezzel Gyulát védi.' },
     { q: 'Hol szolgál Tót Gyula?', options: ['A keleti fronton', 'Budapesten, a minisztériumban', 'Az olasz fronton', 'A falu tűzoltóságán'], answer: 0, explain: 'A második világháború keleti frontján.' },
     { q: 'Mit tud az olvasó, amit a Tót család nem?', options: ['Hogy Gyula már elesett', 'Hogy az őrnagy Gyula apja', 'Hogy Ágika férjhez ment', 'Hogy a háború már véget ért'], answer: 0, explain: 'A hír nem jut el a családhoz – ez a dramaturgiai irónia alapja.' },
-    { q: 'Milyen éjszakai munkába vonja be az őrnagy a családot?', options: ['Dobozok hajtogatásába', 'Kötésbe', 'Levélírásba', 'Kenyérsütésbe'], answer: 0, explain: 'A dobozolás az értelmetlen, gépies munka jelképe.' },
-    { q: 'Melyik faluban játszódik a történet?', options: ['Mátraszentannán', 'Glogován', 'Nagyfaluban', 'Árkodon'], answer: 0, explain: 'Kis mátrai falu, távol a fronttól.' },
-    { q: 'Mi a Tóték műfaja drámaként?', options: ['Groteszk dráma (tragikomédia)', 'Történelmi tragédia', 'Romantikus vígjáték', 'Népszínmű'], answer: 0, explain: 'A komikus és a tragikus elválaszthatatlanul keveredik.' },
+    { q: 'Milyen éjszakai munkába vonja be az őrnagy a családot?', options: ['Dobozok hajtogatásába', 'Kötésbe', 'Levelek másolásába a frontra', 'Kenyérsütésbe'], answer: 0, explain: 'A dobozolás az értelmetlen, gépies munka jelképe.' },
+    { q: 'Melyik faluban játszódik a történet?', options: ['Mátraszentannán', 'Szentkirályszabadján', 'Nagyfaluban', 'Árkodon'], answer: 0, explain: 'Kis mátrai falu, távol a fronttól.' },
+    { q: 'Mi a Tóték műfaja drámaként?', options: ['Groteszk dráma (tragikomédia)', 'Történelmi tragédia (verses dráma)', 'Romantikus vígjáték', 'Népszínmű'], answer: 0, explain: 'A komikus és a tragikus elválaszthatatlanul keveredik.' },
     { q: 'Ki Tót Lajos felesége?', options: ['Mariska', 'Ágika', 'Iluska', 'Melinda'], answer: 0, explain: 'Ágika a lányuk.' },
-    { q: 'Mi a Tóték alapján készült film címe?', options: ['Isten hozta, őrnagy úr!', 'Macskajáték', 'A tanú', 'Egri csillagok'], answer: 0, explain: 'Fábri Zoltán rendezte 1969-ben.' },
-    { q: 'Melyik műfaj fűződik még szorosan Örkény nevéhez?', options: ['Az egyperces novella', 'Az eposz', 'A ballada', 'A szonett'], answer: 0, explain: 'Az Egyperces novellák a rövidpróza megújítói.' }
+    { q: 'Mi a Tóték alapján készült film címe?', options: ['Isten hozta, őrnagy úr!', 'Macskajáték', 'A tanú', 'A Pál utcai fiúk című film'], answer: 0, explain: 'Fábri Zoltán rendezte 1969-ben.' },
+    { q: 'Melyik műfaj fűződik még szorosan Örkény nevéhez?', options: ['Az egyperces novella', 'A verses történelmi eposz', 'A ballada', 'A szonett'], answer: 0, explain: 'Az Egyperces novellák a rövidpróza megújítói.' }
   ],
   lk: ['tortenelem/huszadik-szazad', 'magyar/irodalom-alapok'],
   iv: 'Magyarország belép a háborúba'

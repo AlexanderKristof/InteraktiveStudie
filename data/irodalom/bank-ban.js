@@ -97,8 +97,8 @@
     { q: 'Ki a békétlenek vezetője?', options: ['Petur bán', 'Tiborc', 'Biberach', 'Simon bán'], answer: 0, explain: 'Petur az idegen udvar ellen szervezkedik.' },
     { q: 'Ki panaszolja el Bánknak a nép nyomorát?', options: ['Tiborc', 'Petur', 'Mikhál bán', 'Endre király'], answer: 0, explain: 'Az öreg paraszt a nép szószólója.' },
     { q: 'Ki öli meg Gertrudist?', options: ['Bánk', 'Petur', 'Tiborc', 'Ottó'], answer: 0, explain: 'A szóváltás után, miután a királyné tőrt rántott.' },
-    { q: 'Hol volt Endre király a dráma cselekménye idején?', options: ['Hadjáraton, az országon kívül', 'A palotában, betegen', 'Bécsben, tárgyalásokon', 'Erdélyben, vadászaton'], answer: 0, explain: 'Csak az utolsó szakaszban tér haza.' },
-    { q: 'Milyen versformában írta Katona a Bánk bánt?', options: ['Rímtelen ötödfeles jambusban', 'Felező tizenkettesben', 'Hexameterben', 'Prózában'], answer: 0, explain: 'Shakespeare nyomán a blank verse formát választotta.' },
+    { q: 'Hol volt Endre király a dráma cselekménye idején?', options: ['Hadjáraton, az országon kívül', 'Otthon, a visegrádi palotában', 'Bécsben, tárgyalásokon', 'Erdélyben, vadászaton'], answer: 0, explain: 'Csak az utolsó szakaszban tér haza.' },
+    { q: 'Milyen versformában írta Katona a Bánk bánt?', options: ['Rímtelen ötödfeles jambusban', 'Páros rímű felező tizenkettesben', 'Hexameterben', 'Prózában'], answer: 0, explain: 'Shakespeare nyomán a blank verse formát választotta.' },
     { q: 'Melyik városban mutatták be először a drámát?', options: ['Kassán', 'Pesten', 'Kecskeméten', 'Kolozsváron'], answer: 0, explain: '1833-ban Kassán; Pesten csak 1845-ben.' },
     { q: 'Ki írt operát a Bánk bánból?', options: ['Erkel Ferenc', 'Liszt Ferenc', 'Bartók Béla', 'Kodály Zoltán'], answer: 0, explain: 'Erkel operáját 1861-ben mutatták be.' }
   ],

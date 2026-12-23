@@ -90,16 +90,16 @@
     'A regényt több tucat nyelvre lefordították, Olaszországban különösen népszerű.'
   ],
   kviz: [
-    { q: 'Mi a grund?', options: ['Egy üres telek, ahol a fiúk játszanak', 'A vörösingesek tava', 'A gimnázium udvara', 'Egy budai kert'], answer: 0, explain: 'A Pál utca és a Mária utca közötti telek a fatelep mellett.' },
+    { q: 'Mi a grund?', options: ['Egy üres telek, ahol a fiúk játszanak', 'A vörösingesek tava', 'A gimnázium udvara', 'A Füvészkert hátsó része, a tó mellett'], answer: 0, explain: 'A Pál utca és a Mária utca közötti telek a fatelep mellett.' },
     { q: 'Ki a Pál utcai fiúk vezére?', options: ['Boka János', 'Geréb Dezső', 'Csónakos', 'Áts Feri'], answer: 0, explain: 'Boka a csapat elnöke, tábornoka.' },
-    { q: 'Milyen rangja van Nemecsek Ernőnek a csapatban?', options: ['Ő az egyetlen közlegény', 'Hadnagy', 'Főhadnagy', 'Kapitány'], answer: 0, explain: 'Mindenki tiszt, csak ő közlegény.' },
-    { q: 'Ki árulja el a Pál utcai fiúkat?', options: ['Geréb Dezső', 'Csónakos', 'Kolnay', 'Barabás'], answer: 0, explain: 'Geréb irigyli Bokát, és átáll a vörösingesekhez.' },
+    { q: 'Milyen rangja van Nemecsek Ernőnek a csapatban?', options: ['Közlegény', 'Hadnagy', 'Főhadnagy', 'Kapitány'], answer: 0, explain: 'Mindenki tiszt, csak ő közlegény.' },
+    { q: 'Ki árulja el a Pál utcai fiúkat?', options: ['Geréb', 'Csónakos', 'Kolnay', 'Barabás'], answer: 0, explain: 'Geréb irigyli Bokát, és átáll a vörösingesekhez.' },
     { q: 'Hol van a vörösingesek területe?', options: ['A Füvészkertben', 'A Városligetben', 'A Margitszigeten', 'A Múzeumkertben'], answer: 0, explain: 'A Füvészkert tavának szigetén gyűlnek.' },
     { q: 'Ki a vörösingesek vezére?', options: ['Áts Feri', 'Az idősebb Pásztor', 'Geréb Dezső', 'Janó'], answer: 0, explain: 'Áts Feri lovagias vezér.' },
-    { q: 'Hogyan bünteti meg a gittegylet először Nemecseket?', options: ['Kisbetűvel írja be a nevét a könyvbe', 'Kizárja a grundról', 'Elveszi a gittjét', 'Lefokozza'], answer: 0, explain: 'Később a nevét csupa nagybetűvel írják be.' },
-    { q: 'Mit tesz Nemecsek a nagy csata döntő pillanatában?', options: ['Lázasan kiszökik, és a vízbe löki Áts Ferit', 'Elfogja a Pásztorokat', 'Ellopja a vörösingesek zászlaját', 'Elárulja a haditervet'], answer: 0, explain: 'Ezzel eldől a csata a Pál utcaiak javára.' },
+    { q: 'Hogyan bünteti meg a gittegylet először Nemecseket?', options: ['Kisbetűvel írja be a nevét a könyvbe', 'Ideiglenesen kizárja a gittegyletből', 'Elveszi a gittjét', 'Lefokozza'], answer: 0, explain: 'Később a nevét csupa nagybetűvel írják be.' },
+    { q: 'Mit tesz Nemecsek a nagy csata döntő pillanatában?', options: ['Lázasan kiszökik, és a vízbe löki Áts Ferit', 'Elfogja a Pásztorokat', 'Ellopja a vörösingesek zászlaját', 'Felmászik a farakásra, és onnan ad jelet Bokának'], answer: 0, explain: 'Ezzel eldől a csata a Pál utcaiak javára.' },
     { q: 'Mi lesz a grunddal a regény végén?', options: ['Bérház épül rá', 'Park lesz belőle', 'A vörösingeseké lesz', 'Iskolát építenek rá'], answer: 0, explain: 'A győzelem után a grund mégis elvész.' },
-    { q: 'Mi a „einstand” jelentése a regényben?', options: ['Az erősebb elveszi a gyengébb játékát', 'Hadüzenet', 'Fegyverszünet', 'A gittegylet jelszava'], answer: 0, explain: 'A Pásztorok így veszik el Nemecsek golyóit.' }
+    { q: 'Mi a „einstand” jelentése a regényben?', options: ['Az erősebb elveszi a gyengébb játékát', 'Hadüzenet', 'Fegyverszünet', 'A gittegylet titkos jelszava a gyűlésen'], answer: 0, explain: 'A Pásztorok így veszik el Nemecsek golyóit.' }
   ],
   lk: ['magyar/irodalom-alapok'],
   iv: 'Budapest születése'

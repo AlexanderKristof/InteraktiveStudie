@@ -282,9 +282,14 @@
     s = s.replace(/\b(nagy|kis|alacsony|magas|low|high)(?=[a-záéíóöőúüű]{4})/g, '');
     return s.replace(/[^a-z0-9áéíóöőúüű]+/g, ' ').trim();
   }
+  /* ugyanaz a fajta alkatrész más jelzővel („befolyó tömlő” / „leeresztő tömlő”): a kártyán csak két tömlő látszik –
+   * élő tesztben két szinte azonos tömlőrajz közül kellett választani */
+  var KIND = /(tömlő|tömlők|cső|csöve|csövek|vezeték|kábel|huzal|csavar|anya|alátét|rugó|tömítés|szelep|bilincs|szíj|lapát|fogaskerék|hose|pipe|tube|cable|wire|screw|bolt|nut|washer|spring|valve|seal|clamp|belt|gear)$/;
+  function kindOf(n) { var w = core(n).split(' '), l = w[w.length - 1] || '', m = l.match(KIND); return m ? m[1].replace(/^(csöve|csövek)$/, 'cső').replace(/^tömlők$/, 'tömlő') : ''; }
   function nameClash(a, b) {
     var x = core(a), y = core(b);
-    return !x || !y || x === y;
+    if (!x || !y || x === y) return true;
+    var ka = kindOf(a); return !!ka && ka === kindOf(b);
   }
   function compatible(m, M, i, j) {
     return !nearDup(M.parts[i], M.parts[j]) && !nameClash(m.parts[i].name, m.parts[j].name);

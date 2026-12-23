@@ -6,5 +6,7 @@ STUDIE.addLang('en', {
 "iskolapszichológus": "the school psychologist",
 "háziorvos": "your GP",
 "4-7-8 légzés": "4-7-8 breathing",
-"Túláltalánosítás": "Overgeneralisation"
+"Túláltalánosítás": "Overgeneralisation",
+"Katasztrofizálás": "Catastrophising",
+"Gondolatolvasás": "Mind reading"
 });

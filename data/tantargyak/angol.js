@@ -133,7 +133,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Egészítsd ki: „She ___ to school every day.”', options: ['go', 'goes', 'is going', 'going'], answer: 1, explain: 'Every day = szokás, tehát Present Simple. She után -s kell, a go helyesírása: goes.' },
-        { q: 'Egészítsd ki: „Be quiet! The baby ___.”', options: ['sleeps', 'sleep', 'is sleeping', 'does sleep'], answer: 2, explain: 'A felszólítás (Be quiet!) azt jelzi, hogy most zajlik a dolog: Present Continuous.' },
+        { q: 'Egészítsd ki: „Be quiet! The baby ___.”', options: ['sleeps', 'sleep', 'is sleeping', 'would sleep'], answer: 2, explain: 'A felszólítás (Be quiet!) azt jelzi, hogy most zajlik a dolog: Present Continuous.' },
         { q: 'Melyik a helyes tagadás?', options: ['He don’t like fish.', 'He doesn’t likes fish.', 'He not likes fish.', 'He doesn’t like fish.'], answer: 3, explain: 'He után doesn’t kell, utána a főige alapalakban marad: like.' },
         { q: 'Mi a „swim” -ing alakja?', options: ['swiming', 'swimming', 'swimeing', 'swimmming'], answer: 1, explain: 'Rövid magánhangzó + mássalhangzó a végén: a mássalhangzót megduplázzuk: swimming.' }
       ]
@@ -338,7 +338,7 @@ STUDIE.addSubject({
         { q: 'Mit jelent: „my younger sister”?', options: ['a nővérem', 'a húgom', 'az unokatestvérem', 'a nagynéném'], answer: 1, explain: 'Younger sister = fiatalabb lánytestvér, vagyis húg. A nővér older sister.' },
         { q: 'Melyik a helyes? „I have to ___ my homework.”', options: ['make', 'do', 'write up', 'take'], answer: 1, explain: 'A házi feladatot angolul do-val csináljuk: do my homework.' },
         { q: 'Hogyan mondják angolul: „Busszal megyek iskolába.”?', options: ['I go to school with the bus.', 'I go to school by bus.', 'I go to the school by a bus.', 'I go to school on bus.'], answer: 1, explain: 'Járműnél by + jármű névelő nélkül: by bus. A go to school is névelő nélküli állandó kifejezés.' },
-        { q: 'Mit jelent az „electrician”?', options: ['villanyszerelő', 'elektronika', 'villanyáram', 'mérnök'], answer: 0, explain: 'Az electrician szakmát jelöl: villanyszerelő. A mérnök engineer.' }
+        { q: 'Mit jelent az „electrician”?', options: ['villanyszerelő', 'elektronika', 'villanyáram', 'áramszolgáltató'], answer: 0, explain: 'Az electrician szakmát jelöl: villanyszerelő. Az áramszolgáltató angolul electricity supplier.' }
       ]
     }
   ]

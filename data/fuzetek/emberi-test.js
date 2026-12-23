@@ -376,7 +376,7 @@
     ],
     quiz: [
       { q: 'Hány csontból áll egy felnőtt ember csontváza?', options: ['106', '206', '306', '1006'], answer: 1, explain: 'Felnőttkorban 206 csontunk van; az újszülöttnek több, mert sok csont később összenő.' },
-      { q: 'Melyik a test legkisebb csontja?', options: ['A kengyel a fülben', 'A kisujj körme', 'A térdkalács', 'A kulcscsont'], answer: 0, explain: 'A kengyel kb. 3 mm-es hallócsont a középfülben. (A köröm nem csont.)' },
+      { q: 'Melyik a test legkisebb csontja?', options: ['A kengyel a fülben', 'Az utolsó ujjperc a kisujjon', 'A térdkalács', 'A kulcscsont'], answer: 0, explain: 'A kengyel kb. 3 mm-es hallócsont a középfülben. (A köröm nem csont.)' },
       { q: 'Melyik szerv veszi fel a levegőből az oxigént?', options: ['A gyomor', 'A máj', 'A tüdő', 'A vese'], answer: 2, explain: 'A tüdő léghólyagocskáiban jut át az oxigén a vérbe.' },
       { q: 'Mit csinál a bicepsz, amikor behajlítod a karodat?', options: ['Elernyed', 'Összehúzódik', 'Eltörik', 'Semmit, a csont mozog magától'], answer: 1, explain: 'Az izom csak húzni tud: a bicepsz összehúzódik, a tricepsz elernyed.' },
       { q: 'Hány tejfoga van egy kisgyereknek, amikor mind kinőtt?', options: ['10', '20', '32', '44'], answer: 1, explain: '20 tejfog van; a felnőttnek legfeljebb 32 maradó foga lehet.' }

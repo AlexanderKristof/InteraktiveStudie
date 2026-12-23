@@ -5,6 +5,5 @@ STUDIE.addLang('en', {
 "Kína": "China",
 "Ázsia": "Asia",
 "Észak-Amerika": "North America",
-"Afrika": "Africa",
 "Vas": "Iron"
 });

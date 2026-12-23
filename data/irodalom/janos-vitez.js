@@ -104,15 +104,15 @@
   ],
   kviz: [
     { q: 'Hol találták meg csecsemőként Kukorica Jancsit?', options: ['Egy kukoricásban', 'Az erdőben', 'A patakparton', 'A templom lépcsőjén'], answer: 0, explain: 'Innen kapta a Kukorica nevet.' },
-    { q: 'Miért kergeti el a gazda Jancsit a faluból?', options: ['Mert elkóborolt a nyáj, amire vigyáznia kellett', 'Mert lopáson kapta', 'Mert huszárnak akart állni', 'Mert Iluska mostohája ezt kérte'], answer: 0, explain: 'Amíg Iluskával beszélgetett, a nyáj nagy része elkóborolt.' },
+    { q: 'Miért kergeti el a gazda Jancsit a faluból?', options: ['Mert elkóborolt a nyáj, amire vigyáznia kellett', 'Mert lopáson kapta', 'Mert huszárnak akart állni', 'Mert Iluska gonosz mostohája ezt követelte tőle'], answer: 0, explain: 'Amíg Iluskával beszélgetett, a nyáj nagy része elkóborolt.' },
     { q: 'Mit tesz Jancsi a zsiványokkal az erdei tanyán?', options: ['Rájuk gyújtja a házat', 'Beáll közéjük', 'Feljelenti őket a bírónál', 'Elszökik előlük a kincsükkel'], answer: 0, explain: 'Nem lesz rabló: a házzal együtt a rablók is elpusztulnak.' },
     { q: 'Melyik ország megsegítésére vonulnak a huszárok?', options: ['Franciaország', 'Lengyelország', 'India', 'Tatárország'], answer: 0, explain: 'Franciaországot a törökök szállták meg.' },
     { q: 'Miért utasítja vissza Jancsi a francia királylány kezét?', options: ['Mert Iluskához hű akar maradni', 'Mert a királylány nem szereti', 'Mert a király nem engedi', 'Mert haza kell mennie katonának'], answer: 0, explain: 'A hűség a mű egyik fő témája.' },
-    { q: 'Mi lesz a francia királytól kapott kinccsel?', options: ['A tengerbe vész, amikor a hajó elsüllyed', 'Ellopják a zsiványok', 'Odaadja a gazdának', 'Elveszik tőle a boszorkányok'], answer: 0, explain: 'A vihar elpusztítja a hajót, így Jancsi szegényen ér haza.' },
+    { q: 'Mi lesz a francia királytól kapott kinccsel?', options: ['A tengerbe vész, amikor a hajó elsüllyed', 'Útközben ellopják tőle a vándorló zsiványok', 'Odaadja a gazdának', 'Elveszik tőle a boszorkányok'], answer: 0, explain: 'A vihar elpusztítja a hajót, így Jancsi szegényen ér haza.' },
     { q: 'Mit vesz magához Jancsi Iluska sírjáról?', options: ['Egy rózsát', 'Egy fürt hajat', 'Egy keresztet', 'Egy marék földet'], answer: 0, explain: 'A rózsából támad fel Iluska Tündérországban.' },
     { q: 'Mit kap Jancsi az óriásoktól, hogy bármikor hívhassa őket?', options: ['Egy sípot', 'Egy gyűrűt', 'Egy kardot', 'Egy tükröt'], answer: 0, explain: 'A síppal hívja elő őket Sötétországban.' },
-    { q: 'Hogyan támad fel Iluska?', options: ['Jancsi az élet vizét jelentő tóba dobja a sírjáról hozott rózsát', 'A tündérek királynője varázsolja vissza', 'A francia király orvosa gyógyítja meg', 'Az óriások hozzák vissza Sötétországból'], answer: 0, explain: 'A rózsa és az élet vize együtt hozza el a csodát.' },
-    { q: 'Milyen sorfajtában írta Petőfi a János vitézt?', options: ['Felező tizenkettesben (6 + 6 szótag)', 'Hexameterben', 'Nyolcszótagos sorokban', 'Rímtelen ötödfeles jambusban'], answer: 0, explain: 'Felező tizenkettes, négysoros versszakokban, páros rímmel.' }
+    { q: 'Hogyan támad fel Iluska?', options: ['Jancsi a sírjáról hozott rózsát az élet vizébe dobja', 'A tündérek királynője varázslattal visszahozza az életbe', 'A francia király orvosa gyógyítja meg', 'Az óriások hozzák vissza Sötétországból'], answer: 0, explain: 'A rózsa és az élet vize együtt hozza el a csodát.' },
+    { q: 'Milyen sorfajtában írta Petőfi a János vitézt?', options: ['Felező tizenkettesben', 'Hexameterben', 'Nyolcszótagos sorokban', 'Rímtelen ötödfeles jambusban'], answer: 0, explain: 'Felező tizenkettes, négysoros versszakokban, páros rímmel.' }
   ],
   lk: ['magyar/petofi-arany', 'magyar/irodalom-alapok'],
   iv: 'Petőfi Sándor halála'

@@ -412,10 +412,10 @@
       }
     ],
     quiz: [
-      { q: 'Melyik eszközt találták fel a Ganz gyár mérnökei – Bláthy Ottó, Déri Miksa és Zipernowsky Károly – 1885-ben?', options: ['A telefont', 'A zárt vasmagos transzformátort', 'A golyóstollat', 'A villanykörtét'], answer: 1, explain: 'A transzformátorral lehet a feszültséget átalakítani, ezért vezethető az áram messzire.' },
+      { q: 'Melyik eszközt találták fel a Ganz gyár mérnökei – Bláthy Ottó, Déri Miksa és Zipernowsky Károly – 1885-ben?', options: ['A telefont', 'A zárt vasmagos transzformátort', 'A golyóstollat', 'Az egyenáramú dinamót és generátort'], answer: 1, explain: 'A transzformátorral lehet a feszültséget átalakítani, ezért vezethető az áram messzire.' },
       { q: 'Ki találta fel a golyóstollat?', options: ['Rubik Ernő', 'Kandó Kálmán', 'Bíró László', 'Puskás Tivadar'], answer: 2, explain: 'Bíró László újságíró 1938-ban szabadalmaztatta a golyóstollat.' },
       { q: 'Szent-Györgyi Albert melyik vitamint ismerte fel, és ezért 1937-ben Nobel-díjat kapott?', options: ['A-vitamin', 'C-vitamin', 'D-vitamin', 'B12-vitamin'], answer: 1, explain: 'A C-vitamint vizsgálta, és szegedi paprikából állított elő belőle sokat.' },
-      { q: 'Mi Puskás Tivadar egyik legismertebb ötlete?', options: ['A telefonközpont', 'A gőzgép', 'A bűvös kocka', 'A dinamó'], answer: 0, explain: 'A telefonközpontban minden vonal egy helyre fut be, és ott kötik össze a hívót a hívottal.' },
+      { q: 'Mi Puskás Tivadar egyik legismertebb ötlete?', options: ['A telefonközpont', 'A színes televízió', 'A bűvös kocka', 'A dinamó'], answer: 0, explain: 'A telefonközpontban minden vonal egy helyre fut be, és ott kötik össze a hívót a hívottal.' },
       { q: 'Kinek a nevéhez fűződik a világ egyik első villanymotorja (1827–28 körül)?', options: ['Jedlik Ányos', 'Thomas Edison', 'Johannes Gutenberg', 'Neumann János'], answer: 0, explain: 'Jedlik Ányos bencés szerzetes motorja ma is működőképes, Budapesten őrzik.' }
     ],
     stickers: {

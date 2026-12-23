@@ -6,6 +6,5 @@ STUDIE.addLang('en', {
 "megbízhatóság": "reliability",
 "Szalmabáb": "Straw man",
 "Körkörös érvelés": "Circular reasoning",
-"Tudatlanságra hivatkozás": "Appeal to ignorance",
-"Soha": "Never"
+"Tudatlanságra hivatkozás": "Appeal to ignorance"
 });

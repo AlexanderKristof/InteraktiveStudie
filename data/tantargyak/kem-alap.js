@@ -44,7 +44,7 @@ STUDIE.addSubject({
         { q: 'Melyik keverék homogén?', options: ['Homokos víz', 'Müzli', 'Sós víz', 'Olaj és víz'], answer: 2, explain: 'A sós vízben a só teljesen feloldódik, a részei nem különböztethetők meg – ez homogén keverék (oldat).' },
         { q: '30 g cukrot 120 g vízben oldunk. Hány tömegszázalékos az oldat?', options: ['20%', '25%', '30%', '4%'], answer: 0, explain: 'Oldat tömege: 30 + 120 = 150 g. Tömegszázalék: 30 / 150 · 100 = 20%. A 25% akkor jön ki, ha tévesen a vízzel osztasz.' },
         { q: 'Hogyan változik általában a gázok oldhatósága vízben, ha melegítjük a vizet?', options: ['Nő', 'Megduplázódik', 'Nem változik', 'Csökken'], answer: 3, explain: 'Melegítéskor a gázok oldhatósága csökken: ezért pezseg ki a meleg üdítőből gyorsan a szén-dioxid.' },
-        { q: 'Melyik módszerrel kapunk tiszta vizet a sós vízből?', options: ['Szűréssel', 'Desztillációval', 'Mágnessel', 'Ülepítéssel'], answer: 1, explain: 'A víz elforr, a gőzt lehűtve tiszta vizet kapunk, a só visszamarad. Szűréssel nem megy, mert a só fel van oldva.' }
+        { q: 'Melyik módszerrel kapunk tiszta vizet a sós vízből?', options: ['Szűrőpapíros szűréssel', 'Desztillációval', 'Mágnessel', 'Ülepítéssel'], answer: 1, explain: 'A víz elforr, a gőzt lehűtve tiszta vizet kapunk, a só visszamarad. Szűréssel nem megy, mert a só fel van oldva.' }
       ]
     },
     {
@@ -76,8 +76,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik kémiai változás?', options: ['A jég megolvad', 'A cukor feloldódik a teában', 'Az üveg összetörik', 'A gyertyakanóc elég'], answer: 3, explain: 'Égéskor új anyagok (szén-dioxid, víz) keletkeznek. A többi esetben az anyag ugyanaz marad, csak az állapota vagy alakja változik.' },
-        { q: 'Miért alszik ki a gyertya, ha üvegpoharat borítunk rá?', options: ['Mert lehűl', 'Mert elfogy a pohár alatt az oxigén', 'Mert elfogy a viasz', 'Mert az üveg elnyeli a hőt'], answer: 1, explain: 'Az égéshez oxigén kell. A pohár alatt lévő kevés oxigén elfogy, és a láng kialszik.' },
-        { q: 'Mit tegyél, ha meggyullad az olaj a serpenyőben?', options: ['Takard le fedővel, és zárd el a tűzhelyet', 'Önts rá egy pohár vizet', 'Fújd el', 'Vidd ki gyorsan a serpenyőt'], answer: 0, explain: 'A fedő elzárja az oxigént. Víztől az égő olaj szétfröccsenne, a serpenyő cipelésével pedig megégetheted magad és szétszórhatod a tüzet.' },
+        { q: 'Miért alszik ki a gyertya, ha üvegpoharat borítunk rá?', options: ['Mert lehűl', 'Mert elfogy a pohár alatt az oxigén', 'Mert elfogy a viasz', 'Mert az üveg elnyeli a láng hőjét, és lehűti'], answer: 1, explain: 'Az égéshez oxigén kell. A pohár alatt lévő kevés oxigén elfogy, és a láng kialszik.' },
+        { q: 'Mit tegyél, ha meggyullad az olaj a serpenyőben?', options: ['Takard le fedővel, és zárd el a tűzhelyet', 'Önts rá egy pohár vizet', 'Fújd el', 'Vidd ki gyorsan a serpenyőt az erkélyre vagy a kertbe'], answer: 0, explain: 'A fedő elzárja az oxigént. Víztől az égő olaj szétfröccsenne, a serpenyő cipelésével pedig megégetheted magad és szétszórhatod a tüzet.' },
         { q: 'Melyik NEM az égés feltétele?', options: ['Éghető anyag', 'Oxigén', 'Napfény', 'A gyulladási hőmérséklet elérése'], answer: 2, explain: 'A tűzháromszög: éghető anyag, oxigén és megfelelő hőmérséklet. Napfény nem kell, sötétben is ég a tűz.' }
       ]
     },
@@ -141,7 +141,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány oxigénatom van a 3 CO₂ jelölésben?', options: ['2', '3', '5', '6'], answer: 3, explain: 'Három molekula, mindegyikben 2 oxigénatom: 3 · 2 = 6.' },
-        { q: 'Mit jelent az O₂?', options: ['Két különálló oxigénatomot', 'Egy oxigénmolekulát, amely 2 atomból áll', 'Két oxigénmolekulát', 'Egy oxigénatomot, kétszeres töltéssel'], answer: 1, explain: 'Az index (kis szám alul) a molekulán belüli atomok számát mutatja. Két különálló atom jele 2 O lenne.' },
+        { q: 'Mit jelent az O₂?', options: ['Két különálló oxigénatomot', 'Egy oxigénmolekulát, amely 2 atomból áll', 'Két oxigénmolekulát', 'Egy oxigénatomot, kétszeres negatív töltéssel'], answer: 1, explain: 'Az index (kis szám alul) a molekulán belüli atomok számát mutatja. Két különálló atom jele 2 O lenne.' },
         { q: 'Melyik a rendezett egyenlet?', options: ['2 H₂ + O₂ → 2 H₂O', 'H₂ + O₂ → H₂O', 'H₂ + O₂ → H₂O₂ + H', '2 H + O → H₂O₂'], answer: 0, explain: 'Bal oldalon 4 H és 2 O, jobb oldalon 2 · 2 = 4 H és 2 · 1 = 2 O. Az atomok száma mindkét oldalon egyenlő.' },
         { q: 'Mekkora a szén-dioxid (CO₂) moláris tömege? (C = 12, O = 16 g/mol)', options: ['28 g/mol', '40 g/mol', '44 g/mol', '32 g/mol'], answer: 2, explain: 'M = 12 + 2 · 16 = 12 + 32 = 44 g/mol.' }
       ]
@@ -176,9 +176,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen kémhatású az az oldat, amelynek pH-ja 10?', options: ['Erősen savas', 'Semleges', 'Lúgos', 'Gyengén savas'], answer: 2, explain: '7 felett lúgos a kémhatás. A pH = 10 például a szappanos vízre jellemző.' },
-        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Lila (ciklámen)', 'Színtelen', 'Sárga', 'Zöld'], answer: 0, explain: 'A fenolftalein savban és semleges oldatban színtelen, lúgban lila.' },
+        { q: 'Milyen színű a fenolftalein lúgos oldatban?', options: ['Lila (ciklámen)', 'Színtelen', 'Sárga (citromsárga)', 'Zöld'], answer: 0, explain: 'A fenolftalein savban és semleges oldatban színtelen, lúgban lila.' },
         { q: 'Mi keletkezik közömbösítéskor?', options: ['Lúg és szén-dioxid', 'Sav és oxigén', 'Csak hidrogéngáz', 'Só és víz'], answer: 3, explain: 'Sav + lúg → só + víz. Például HCl + NaOH → NaCl + H₂O.' },
-        { q: 'Hogyan hígítjuk helyesen a tömény savat?', options: ['A vizet öntjük gyorsan a savba', 'A savat öntjük lassan, kevergetve a vízbe', 'Mindegy, csak gyorsan', 'Előbb felforraljuk'], answer: 1, explain: 'A savat öntjük a vízbe, lassan. Fordítva a kevés víz a tömény savban hirtelen felforrhat, és a sav kifröccsenhet.' }
+        { q: 'Hogyan hígítjuk helyesen a tömény savat?', options: ['A vizet öntjük gyorsan, egyszerre a savba, kevergetve', 'A savat öntjük lassan, kevergetve a vízbe', 'Mindegy, csak gyorsan', 'Előbb felforraljuk'], answer: 1, explain: 'A savat öntjük a vízbe, lassan. Fordítva a kevés víz a tömény savban hirtelen felforrhat, és a sav kifröccsenhet.' }
       ]
     },
     {
@@ -214,8 +214,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik gáz van a legnagyobb mennyiségben a levegőben?', options: ['Oxigén', 'Szén-dioxid', 'Argon', 'Nitrogén'], answer: 3, explain: 'A levegő kb. 78%-a nitrogén, 21%-a oxigén. A szén-dioxid csak kb. 0,04%.' },
-        { q: 'Mi okozza a savas esőt?', options: ['Az oxigén', 'A kén-dioxid és a nitrogén-oxidok', 'A nitrogéngáz', 'A vízgőz önmagában'], answer: 1, explain: 'A fosszilis tüzelőanyagok égéséből származó kén-dioxid és nitrogén-oxidok a vízzel savakat képeznek.' },
-        { q: 'Hová kell vinni a lemerült elemet?', options: ['Elemgyűjtő dobozba (pl. boltban)', 'A kommunális szemétbe', 'A sárga kukába', 'A komposztba'], answer: 0, explain: 'Az elem veszélyes hulladék: nehézfémeket és vegyszereket tartalmaz, ezért külön gyűjtik.' },
+        { q: 'Mi okozza a savas esőt?', options: ['Az oxigén', 'A kén-dioxid és a nitrogén-oxidok', 'A nitrogéngáz', 'A légköri vízgőz és a szén-monoxid'], answer: 1, explain: 'A fosszilis tüzelőanyagok égéséből származó kén-dioxid és nitrogén-oxidok a vízzel savakat képeznek.' },
+        { q: 'Hová kell vinni a lemerült elemet?', options: ['Elemgyűjtő dobozba (pl. boltban)', 'A háztartási, kommunális szemétbe', 'A sárga kukába', 'A komposztba'], answer: 0, explain: 'Az elem veszélyes hulladék: nehézfémeket és vegyszereket tartalmaz, ezért külön gyűjtik.' },
         { q: 'Miből áll a bronz?', options: ['Vasból és szénből', 'Rézből és cinkből', 'Rézből és ónból', 'Alumíniumból és vasból'], answer: 2, explain: 'A bronz a réz és az ón ötvözete. A réz és a cink ötvözete a sárgaréz, a vas és a szén az acél.' }
       ]
     }

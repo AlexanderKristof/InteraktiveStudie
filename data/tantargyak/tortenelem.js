@@ -45,9 +45,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik esemény történt korábban?', options: ['Az első olimpia (Kr. e. 776)', 'Caesar meggyilkolása (Kr. e. 44)', 'Augustus császárrá válása (Kr. e. 27)', 'Róma bukása (Kr. u. 476)'], answer: 0, explain: 'Kr. e. visszafelé számolunk: minél nagyobb a szám, annál régebbi az esemény.' },
-        { q: 'Hol jött létre az első írás?', options: ['Mezopotámiában (sumer ékírás)', 'Rómában', 'Athénban', 'Pannóniában'], answer: 0, explain: 'Kr. e. 3200 körül a sumerok agyagtáblákra írtak ékírással.' },
-        { q: 'Mi volt Pannónia?', options: ['Római tartomány, többek között a mai Dunántúl területén', 'Egy görög városállam', 'Egyiptomi fáraó', 'Egy ókori olimpiai sportág'], answer: 0, explain: 'Pannónia római tartomány volt, egyik központja Aquincum, a mai Óbuda.' },
-        { q: 'Kik szavazhattak az ókori athéni népgyűlésen?', options: ['A szabad, felnőtt férfi polgárok', 'Mindenki, a rabszolgák is', 'Csak a király', 'A nők és a férfiak egyaránt'], answer: 0, explain: 'Az athéni demokrácia csak a szabad férfi polgárokat vonta be; a nők, a rabszolgák és az idegenek kimaradtak.' }
+        { q: 'Hol jött létre az első írás?', options: ['Mezopotámiában (sumer ékírás)', 'Rómában', 'Athénban', 'Egyiptomban (képírás, hieroglifák)'], answer: 0, explain: 'Kr. e. 3200 körül a sumerok agyagtáblákra írtak ékírással.' },
+        { q: 'Mi volt Pannónia?', options: ['Római tartomány, többek között a mai Dunántúl területén', 'Egy kelta királyság a Duna mentén, a rómaiak érkezése előtt', 'Egyiptomi fáraó', 'Egy ókori olimpiai sportág'], answer: 0, explain: 'Pannónia római tartomány volt, egyik központja Aquincum, a mai Óbuda.' },
+        { q: 'Kik szavazhattak az ókori athéni népgyűlésen?', options: ['A szabad, felnőtt férfi polgárok', 'Mindenki, a rabszolgák is', 'Csak a király', 'Csak a gazdag földbirtokos arisztokraták'], answer: 0, explain: 'Az athéni demokrácia csak a szabad férfi polgárokat vonta be; a nők, a rabszolgák és az idegenek kimaradtak.' }
       ]
     },
     {
@@ -83,8 +83,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Ki vezette a honfoglaló magyarokat?', options: ['Árpád', 'Szent István', 'Géza', 'IV. Béla'], answer: 0, explain: 'A honfoglalás (895 körül) Árpád nevéhez fűződik; az Árpád-ház az ő leszármazottairól kapta nevét.' },
-        { q: 'Mi történt 955-ben?', options: ['Augsburgnál (a Lech-mezőn) vereséget szenvedett a magyar sereg', 'Istvánt királlyá koronázták', 'Megtörtént a honfoglalás', 'Kitört a tatárjárás'], answer: 0, explain: 'Az augsburgi vereség után véget értek a nyugati kalandozások.' },
-        { q: 'Kivel harcolt István a trónért Géza halála után?', options: ['Koppánnyal', 'Árpáddal', 'Mátyással', 'Ottóval'], answer: 0, explain: 'Koppány a régi öröklési rend (a legidősebb rokon) alapján követelte a hatalmat.' },
+        { q: 'Mi történt 955-ben?', options: ['Augsburgnál (Lech-mező) vereséget szenvedett a magyar sereg', 'Istvánt királlyá koronázták', 'Pozsonynál győzelmet aratott a magyar sereg a bajorok felett', 'Kitört a tatárjárás'], answer: 0, explain: 'Az augsburgi vereség után véget értek a nyugati kalandozások.' },
+        { q: 'Kivel harcolt István a trónért Géza halála után?', options: ['Koppánnyal', 'Árpáddal', 'Gyula vezérrel', 'Ottóval'], answer: 0, explain: 'Koppány a régi öröklési rend (a legidősebb rokon) alapján követelte a hatalmat.' },
         { q: 'Mi NEM István intézkedése?', options: ['Az Aranybulla kiadása', 'Vármegyék szervezése', 'Püspökségek alapítása', 'Írott törvények'], answer: 0, explain: 'Az Aranybullát II. András adta ki 1222-ben, kétszáz évvel később.' }
       ]
     },
@@ -121,8 +121,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik csatában verték meg a mongolok IV. Béla seregét 1241-ben?', options: ['Muhi csata', 'Mohácsi csata', 'Nándorfehérvári csata', 'Pozsonyi csata'], answer: 0, explain: 'A Muhi csata 1241. április 11-én volt; utána a mongolok végigpusztították az országot.' },
-        { q: 'Miért nevezik IV. Bélát „második honalapítónak”?', options: ['Mert a tatárjárás után újjáépítette az országot', 'Mert ő vezette a honfoglalást', 'Mert ő alapította a fekete sereget', 'Mert legyőzte a törököket Mohácsnál'], answer: 0, explain: 'Várépítéssel, telepítéssel és városfejlesztéssel újjászervezte az elpusztult országot.' },
-        { q: 'Mi volt a fekete sereg?', options: ['Mátyás király állandó zsoldoshadserege', 'A tatár sereg neve', 'Egy reneszánsz festőiskola', 'A honfoglaló törzsek szövetsége'], answer: 0, explain: 'Mátyás a királyi adókból fizette ezt a jól képzett, állandó hadsereget.' },
+        { q: 'Miért nevezik IV. Bélát „második honalapítónak”?', options: ['Mert a tatárjárás után újjáépítette az országot', 'Mert ő vezette a honfoglalást', 'Mert ő alapította a fekete sereget', 'Mert a muhi csatában legyőzte és kiűzte a tatárokat'], answer: 0, explain: 'Várépítéssel, telepítéssel és városfejlesztéssel újjászervezte az elpusztult országot.' },
+        { q: 'Mi volt a fekete sereg?', options: ['Mátyás király állandó zsoldoshadserege', 'A tatár sereg neve', 'Egy reneszánsz festőiskola', 'II. Lajos király állandó zsoldoshadserege'], answer: 0, explain: 'Mátyás a királyi adókból fizette ezt a jól képzett, állandó hadsereget.' },
         { q: 'Ki győzött 1456-ban Nándorfehérvárnál?', options: ['Hunyadi János', 'Mátyás király', 'II. András', 'Dobó István'], answer: 0, explain: 'Hunyadi János és Kapisztrán János seregei megállították az oszmán támadást.' }
       ]
     },
@@ -200,8 +200,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Ki vezette az első felelős magyar kormányt 1848-ban?', options: ['Batthyány Lajos', 'Kossuth Lajos', 'Széchenyi István', 'Görgei Artúr'], answer: 0, explain: 'Batthyány Lajos volt az első miniszterelnök; Kossuth pénzügyminiszter, Széchenyi közlekedési miniszter lett a kormányában.' },
         { q: 'Mi volt a 12 pont első követelése?', options: ['Sajtószabadság', 'Függetlenség', 'Köztársaság', 'Új király választása'], answer: 0, explain: '„Kívánjuk a sajtó szabadságát, cenzúra eltörlését.” Ezt rögtön meg is valósították.' },
-        { q: 'Mi történt 1849. október 6-án?', options: ['Kivégezték az aradi vértanúkat', 'Kitört a forradalom', 'Kimondták a függetlenséget', 'Megkötötték a kiegyezést'], answer: 0, explain: 'Aradon 13 honvédtábornokot, Pesten Batthyány Lajost végezték ki. Ez ma nemzeti gyásznap.' },
-        { q: 'Mi jött létre 1867-ben?', options: ['Az Osztrák–Magyar Monarchia', 'A Magyar Köztársaság', 'Az Erdélyi Fejedelemség', 'Az első felelős kormány'], answer: 0, explain: 'A kiegyezéssel Ausztria és Magyarország közös uralkodóval, de saját kormánnyal működött tovább.' }
+        { q: 'Mi történt 1849. október 6-án?', options: ['Kivégezték az aradi vértanúkat', 'Kitört a forradalom', 'Kimondták a Habsburg-ház trónfosztását', 'Megkötötték a kiegyezést'], answer: 0, explain: 'Aradon 13 honvédtábornokot, Pesten Batthyány Lajost végezték ki. Ez ma nemzeti gyásznap.' },
+        { q: 'Mi jött létre 1867-ben?', options: ['Az Osztrák–Magyar Monarchia', 'A Magyar Köztársaság', 'Az Erdélyi Fejedelemség', 'Az első független felelős kormány'], answer: 0, explain: 'A kiegyezéssel Ausztria és Magyarország közös uralkodóval, de saját kormánnyal működött tovább.' }
       ]
     },
     {
@@ -245,7 +245,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mikor írták alá a trianoni békeszerződést?', options: ['1920', '1918', '1945', '1956'], answer: 0, explain: '1920. június 4-én. Ez a nap ma a nemzeti összetartozás napja.' },
         { q: 'Mikor tört ki az 1956-os forradalom?', options: ['Október 23-án', 'Március 15-én', 'Október 6-án', 'Augusztus 20-án'], answer: 0, explain: 'Október 23. ma nemzeti ünnep; 1989-ben ugyanezen a napon kiáltották ki a köztársaságot.' },
-        { q: 'Mi történt 1944. március 19-én?', options: ['Németország megszállta Magyarországot', 'Véget ért a háború', 'Aláírták a trianoni békét', 'Kitört a forradalom'], answer: 0, explain: 'A megszállás után kezdődtek a tömeges deportálások.' },
+        { q: 'Mi történt 1944. március 19-én?', options: ['Németország megszállta Magyarországot', 'Véget ért a háború', 'Horthy bejelentette a kiugrási kísérletet', 'Kitört a forradalom'], answer: 0, explain: 'A megszállás után kezdődtek a tömeges deportálások.' },
         { q: 'Mikor lett Magyarország az Európai Unió tagja?', options: ['2004', '1990', '1999', '2010'], answer: 0, explain: '2004. május 1-jén. 1999-ben a NATO-hoz csatlakozott.' },
         { q: 'Melyik találmány tette lehetővé a modern elektronikát és a processzorokat?', options: ['A tranzisztor', 'A gőzgép', 'A porlasztó', 'A könyvnyomtatás'], answer: 0, explain: 'Az 1947-ben feltalált tranzisztor az alapja minden mai számítógépnek és telefonnak.' }
       ]

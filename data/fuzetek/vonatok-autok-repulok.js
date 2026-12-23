@@ -538,7 +538,7 @@
     ],
     quiz: [
       { q: 'Melyik két település között indult el 1846-ban az első magyar gőzvasút?', options: ['Budapest és Győr', 'Pest és Vác', 'Szeged és Makó', 'Buda és Esztergom'], answer: 1, explain: '1846. július 15-én indult az első gőzvonat Pest és Vác között.' },
-      { q: 'Melyik magyar születésű mérnök volt a Ford T-modell főtervezője?', options: ['Galamb József', 'Kandó Kálmán', 'Bánki Donát', 'Ganz Ábrahám'], answer: 0, explain: 'A makói Galamb József Henry Ford gyárában lett főtervező.' },
+      { q: 'Melyik magyar születésű mérnök volt a Ford T-modell főtervezője?', options: ['Galamb József', 'Kandó Kálmán', 'Bánki Donát', 'Jendrassik György'], answer: 0, explain: 'A makói Galamb József Henry Ford gyárában lett főtervező.' },
       { q: 'A négyütemű benzinmotor melyik ütemében lobbantja be a gyújtógyertya szikrája a keveréket, és nyomja le a dugattyút?', options: ['Szívás', 'Sűrítés', 'Munka', 'Kipufogás'], answer: 2, explain: 'A munkaütemben ég el a keverék, és a forró gáz lenyomja a dugattyút.' },
       { q: 'Melyik erő emeli fel a repülőgépet a levegőbe?', options: ['A légellenállás', 'A súly', 'A felhajtóerő', 'A súrlódás'], answer: 2, explain: 'A szárny körül áramló levegő hozza létre a felfelé ható felhajtóerőt.' },
       { q: 'Mit talált fel 1893-ban Bánki Donát és Csonka János?', options: ['A porlasztót', 'A villanymozdonyt', 'A csuklós buszt', 'A sugárhajtóművet'], answer: 0, explain: 'A porlasztó keveri össze a benzint a levegővel a motorban.' }

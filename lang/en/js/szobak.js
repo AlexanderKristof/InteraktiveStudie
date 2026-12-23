@@ -123,6 +123,7 @@ STUDIE.addLang('en', {
 "nem válaszolt": "didn’t answer",
 "⚡ Leggyorsabb helyes válasz:": "⚡ Fastest correct answer:",
 "🏁 Ez volt az utolsó kérdés – mindjárt jön a végeredmény.": "🏁 That was the last question – the final result is coming.",
+"🏁 Ez volt az utolsó kérdés – a végeredmény {n} mp múlva magától megjelenik.": "🏁 That was the last question – the final result appears automatically in {n} s.",
 "Írd be a tipped (egész szám), majd véglegesítsd (Enter). Aki közelebb van, több pontot kap.": "Type your guess (a whole number), then lock it in (Enter). The closer you are, the more points you get.",
 "Bökj a térképre (nagyíthatsz is), egy pin jelenik meg – áthelyezheted –, majd véglegesítsd. A távolság számít.": "Tap the map (you can zoom in); a pin appears – you can move it – then lock it in. Distance is what counts.",
 "Koppints az elemekre a helyes sorrendben, majd véglegesítsd.": "Tap the items in the right order, then lock in.",

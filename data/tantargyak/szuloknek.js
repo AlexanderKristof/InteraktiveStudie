@@ -53,8 +53,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mutatnak jellemzően a fejlődési mérföldkövek táblázatai?', options: ['Azt az életkort, amikorra a gyerekek nagy többsége megszerez egy készséget', 'Pontos határidőt, amit minden gyereknek teljesítenie kell', 'Az intelligencia mértékét', 'Hogy melyik gyerek lesz tehetséges'], answer: 0, explain: 'A mérföldkövek tájékozódási pontok; az egészséges gyerekek között is hónapos eltérések lehetnek.' },
-        { q: 'Mit jelent leginkább a 2–3 éves kori dackorszak?', options: ['Nevelési hibát', 'Hogy a gyereknek már önálló akarata van, de érzelemszabályozása még kezdetleges', 'Biztos jele egy betegségnek', 'Hogy a gyerek nem szereti a szüleit'], answer: 1, explain: 'A dühroham ebben a korban fejlődési jelenség.' },
+        { q: 'Mit mutatnak jellemzően a fejlődési mérföldkövek táblázatai?', options: ['Azt az életkort, amikorra a gyerekek nagy többsége megszerez egy készséget', 'Pontos határidőt, amit minden gyereknek teljesítenie kell, különben fejlesztés kell', 'Az intelligencia várható mértékét az adott életkorban', 'Hogy melyik gyerek lesz tehetséges'], answer: 0, explain: 'A mérföldkövek tájékozódási pontok; az egészséges gyerekek között is hónapos eltérések lehetnek.' },
+        { q: 'Mit jelent leginkább a 2–3 éves kori dackorszak?', options: ['Nevelési hibát, mert a szülők túl engedékenyek voltak az első két évben', 'Hogy már van önálló akarata, de az érzelemszabályozása még kezdetleges', 'Egy fejlődési zavar korai jelét, amelyet szakemberrel érdemes kivizsgáltatni', 'Hogy a gyerek szándékosan próbálja ki, meddig mehet el a szülővel szemben'], answer: 1, explain: 'A dühroham ebben a korban fejlődési jelenség.' },
         { q: 'Melyik jelzés miatt érdemes mindenképp szakemberhez fordulni?', options: ['A gyerek a testvérénél két hónappal később kezdett járni', 'A gyerek szeret szerepjátékot játszani', 'Egy már megszerzett készség (pl. a beszéd) eltűnik', 'A gyerek 4 évesen nehezen ül sokáig egy helyben'], answer: 2, explain: 'A készség elvesztése (regresszió) mindig megérdemli a szakember figyelmét. A többi a normális szóráson belül van.' }
       ]
     },
@@ -91,8 +91,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Az AASM ajánlása szerint 24 óra alatt mennyi alvás kell egy 6–12 éves gyereknek?', options: ['6–7 óra', '9–12 óra', '14–17 óra', '7–8 óra'], answer: 1, explain: 'A 6–12 évesek ajánlott alvásideje 9–12 óra.' },
-        { q: 'Melyik a biztonságos csecsemőalvás egyik alapelve?', options: ['Hason altatás', 'Puha párna a fej alá', 'Háton altatás kemény, sima matracon', 'Sok plüss a kiságyban'], answer: 2, explain: 'A háton altatás és az üres, kemény fekhely csökkenti a hirtelen csecsemőhalál kockázatát.' },
-        { q: 'Miért nehezebb sok kamasznak korán elaludni?', options: ['Mert a belső óra (a melatonin esti termelődése) kamaszkorban később indul', 'Mert lusták', 'Mert kevesebb alvás kell nekik, mint a felnőtteknek', 'Mert túl sokat mozognak'], answer: 0, explain: 'A cirkadián ritmus kamaszkori eltolódása biológiai jelenség; a kamaszoknak 8–10 óra alvás kellene.' }
+        { q: 'Melyik a biztonságos csecsemőalvás egyik alapelve?', options: ['Hason altatás a fulladás ellen', 'Puha párna a fej alá', 'Háton altatás kemény, sima matracon', 'Oldalt fektetés, hengerrel kitámasztva'], answer: 2, explain: 'A háton altatás és az üres, kemény fekhely csökkenti a hirtelen csecsemőhalál kockázatát.' },
+        { q: 'Miért nehezebb sok kamasznak korán elaludni?', options: ['Mert a belső óra (a melatonin esti termelődése) kamaszkorban később indul', 'Mert a sok cukros ital miatt este túl sok az energiájuk', 'Mert a kamaszoknak kevesebb alvás kell, mint a felnőtteknek, így este nem fáradnak el', 'Mert a növekedési hormon éjjel ébren tartja őket'], answer: 0, explain: 'A cirkadián ritmus kamaszkori eltolódása biológiai jelenség; a kamaszoknak 8–10 óra alvás kellene.' }
       ]
     },
     /* ------------------------------------------------------------------ 3 */
@@ -126,9 +126,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mennyi ülő képernyőidőt ajánl legfeljebb a WHO 2019-es irányelve 2–4 éves gyerekeknek?', options: ['Napi 3 órát', 'Napi 1 órát, és a kevesebb jobb', 'Bármennyit, ha oktató tartalom', 'Napi 2 órát'], answer: 1, explain: 'A WHO szerint 2–4 éveseknek legfeljebb napi 1 óra ülő képernyőidő ajánlott.' },
-        { q: 'Mi a lényeges változás az AAP 2026. januári digitálismédia-irányelvében a korábbihoz képest?', options: ['Teljesen betiltja a képernyőt 18 éves korig', 'Napi 4 órát enged meg', 'Csak a tévéről szól', 'Merev percszámok helyett a minőségre, a környezetre és arra figyel, mit szorít ki a képernyő'], answer: 3, explain: 'Az új irányelv nem ad merev percszámot; az alvás, a mozgás, a játék és a családi idő védelmét hangsúlyozza.' },
-        { q: 'Melyik összefüggést találták a kutatások a legkövetkezetesebben?', options: ['A lefekvés előtti, éjszakai eszközhasználat rövidebb, rosszabb alvással jár együtt', 'Minden videójáték agresszívvé tesz', 'A képernyő mindig javítja a nyelvi fejlődést', 'A videóhívás károsabb, mint a háttértévé'], answer: 0, explain: 'Az alvásra gyakorolt hatás az egyik legjobban dokumentált eredmény.' }
+        { q: 'Mennyi ülő képernyőidőt ajánl legfeljebb a WHO 2019-es irányelve 2–4 éves gyerekeknek?', options: ['Napi 3 órát, ha van közben mozgás', 'Napi 1 órát, és a kevesebb jobb', 'Bármennyit, ha oktató tartalom', 'Napi 2 órát, szünetekkel'], answer: 1, explain: 'A WHO szerint 2–4 éveseknek legfeljebb napi 1 óra ülő képernyőidő ajánlott.' },
+        { q: 'Mi a lényeges változás az AAP 2026. januári digitálismédia-irányelvében a korábbihoz képest?', options: ['Szigorúbb, korcsoportonként percre pontos napi képernyőidő-korlátot ír elő minden 18 év alatti gyereknek', 'Teljesen betiltja a képernyőt 2 éves kor alatt, utána napi 4 órát enged', 'Csak a közösségi médiára vonatkozik, a tévére és a játékokra nem', 'Merev percszámok helyett a minőségre, a környezetre és arra figyel, mit szorít ki a képernyő'], answer: 3, explain: 'Az új irányelv nem ad merev percszámot; az alvás, a mozgás, a játék és a családi idő védelmét hangsúlyozza.' },
+        { q: 'Melyik összefüggést találták a kutatások a legkövetkezetesebben?', options: ['Az esti, lefekvés előtti eszközhasználat rövidebb, rosszabb alvással jár', 'A videójátékok egyértelműen és tartósan agresszívvé teszik a gyerekeket', 'A napi képernyőidő minden gyereknél egyenesen arányos a tanulmányi romlással', 'A képernyő mindig javítja a nyelvi fejlődést'], answer: 0, explain: 'Az alvásra gyakorolt hatás az egyik legjobban dokumentált eredmény.' }
       ]
     },
     /* ------------------------------------------------------------------ 4 */
@@ -162,9 +162,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hill és Tyson (2009) összefoglaló elemzése szerint középiskolás korban milyen szülői részvétel függ össze legerősebben a jobb tanulmányi eredménnyel?', options: ['A házi feladat elkészítése a gyerek helyett', 'A tanulás értelméről, célokról való beszélgetés és a keretek megadása', 'A jó jegyekért adott pénz', 'A gyakori büntetés'], answer: 1, explain: 'A „tanulási szocializáció” (célok, elvárások, a tanulás értelme) mutatta a legerősebb kapcsolatot.' },
-        { q: 'Melyik dicséret segít jobban a kitartásban a kutatások szerint?', options: ['„Milyen okos vagy!”', '„Te vagy a legjobb az osztályban!”', '„Látom, mennyit gyakoroltál, és jó ötlet volt ábrát rajzolni.”', '„Ez neked könnyű, mert tehetséges vagy.”'], answer: 2, explain: 'Az erőfeszítésre és a módszerre vonatkozó dicséret után a gyerekek kitartóbbak voltak (Mueller és Dweck, 1998).' },
-        { q: 'Ugyanannyi tanulási idő mellett melyik ad tartósabb tudást?', options: ['Több rövid alkalom napokra elosztva, fejből való felidézéssel', 'Egyetlen hosszú alkalom a dolgozat előtti este', 'A tankönyv többszöri újraolvasása', 'A szöveg kiemelése szövegkiemelővel'], answer: 0, explain: 'Az elosztott ismétlés és a felidézés a legjobban alátámasztott tanulási módszerek közé tartozik.' }
+        { q: 'Hill és Tyson (2009) összefoglaló elemzése szerint középiskolás korban milyen szülői részvétel függ össze legerősebben a jobb tanulmányi eredménnyel?', options: ['A házi feladat rendszeres ellenőrzése és a hibák közös kijavítása este', 'A tanulás értelméről, célokról való beszélgetés és a keretek megadása', 'A jó jegyekért adott pénz vagy más tárgyi jutalom', 'A gyakori iskolalátogatás és a tanórák megfigyelése'], answer: 1, explain: 'A „tanulási szocializáció” (célok, elvárások, a tanulás értelme) mutatta a legerősebb kapcsolatot.' },
+        { q: 'Melyik dicséret segít jobban a kitartásban a kutatások szerint?', options: ['„Milyen okos vagy, mindig tudtam, hogy menni fog!”', '„Ügyes vagy, látszik, hogy neked ez a tantárgy egyszerűen jól megy!”', '„Látom, mennyit gyakoroltál, és jó ötlet volt ábrát rajzolni.”', '„Ez neked könnyű, mert tehetséges vagy.”'], answer: 2, explain: 'Az erőfeszítésre és a módszerre vonatkozó dicséret után a gyerekek kitartóbbak voltak (Mueller és Dweck, 1998).' },
+        { q: 'Ugyanannyi tanulási idő mellett melyik ad tartósabb tudást?', options: ['Több rövid alkalom napokra elosztva, fejből való felidézéssel', 'Egyetlen hosszú alkalom a dolgozat előtti este, sok ismétléssel', 'A tankönyv többszöri újraolvasása', 'A szöveg kiemelése szövegkiemelővel'], answer: 0, explain: 'Az elosztott ismétlés és a felidézés a legjobban alátámasztott tanulási módszerek közé tartozik.' }
       ]
     },
     /* ------------------------------------------------------------------ 5 */
@@ -198,9 +198,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Baumrind leírása szerint melyik nevelési stílus jár együtt a legtöbb kedvező kimenettel?', options: ['A tekintélyelvű (hideg és szigorú)', 'Az engedékeny (meleg, kevés keret)', 'Az elhanyagoló', 'A mérvadó (meleg és világos keretek)'], answer: 3, explain: 'A melegség és a magyarázott, következetes keretek együtt jelentik a mérvadó stílust.' },
-        { q: 'Mi az érzelmi coaching egyik fő gondolata?', options: ['Az érzés lehet elfogadható akkor is, ha a viselkedés nem az – az érzést megnevezzük, a viselkedésnek határt szabunk', 'Minden negatív érzést azonnal le kell tiltani', 'A gyereket dühroham közben kell hosszan kioktatni', 'Az érzelmekről nem kell beszélni'], answer: 0, explain: '„Dühösnek lenni szabad, ütni nem.” – az érzés elfogadása és a határ egyszerre van jelen.' },
-        { q: 'Mit mutatott Gershoff és Grogan-Kaylor 2016-os összefoglaló elemzése a fenekelésről?', options: ['Tartósan javította a viselkedést', 'Semmilyen összefüggést nem találtak', 'Nem javította tartósan a viselkedést, és több problémával járt együtt', 'Csak kamaszoknál volt hatása'], answer: 2, explain: 'A fenekelés több agresszióval és rosszabb kapcsolattal járt együtt; Magyarországon 2005 óta tilos a testi fenyítés.' }
+        { q: 'Baumrind leírása szerint melyik nevelési stílus jár együtt a legtöbb kedvező kimenettel?', options: ['A tekintélyelvű (hideg és szigorú)', 'Az engedékeny (meleg, kevés keret)', 'Az elhanyagoló (kevés figyelem és keret)', 'A mérvadó (meleg és világos keretek)'], answer: 3, explain: 'A melegség és a magyarázott, következetes keretek együtt jelentik a mérvadó stílust.' },
+        { q: 'Mi az érzelmi coaching egyik fő gondolata?', options: ['Az érzés elfogadható akkor is, ha a viselkedés nem: az érzést megnevezzük, a viselkedésnek határt szabunk', 'Minden érzést és minden belőle fakadó viselkedést el kell fogadni, határok nélkül, hogy a gyerek ne sérüljön', 'A negatív érzéseket el kell terelni, hogy a gyerek minél hamarabb megnyugodjon', 'A gyereket dühroham közben kell hosszan kioktatni'], answer: 0, explain: '„Dühösnek lenni szabad, ütni nem.” – az érzés elfogadása és a határ egyszerre van jelen.' },
+        { q: 'Mit mutatott Gershoff és Grogan-Kaylor 2016-os összefoglaló elemzése a fenekelésről?', options: ['Rövid távon engedelmességet hozott, hosszabb távon javította a viselkedést', 'Semmilyen összefüggést nem találtak a viselkedéssel', 'Nem javította tartósan a viselkedést, és több problémával járt együtt', 'Csak kamaszoknál volt kedvezőtlen hatása, kisebbeknél nem'], answer: 2, explain: 'A fenekelés több agresszióval és rosszabb kapcsolattal járt együtt; Magyarországon 2005 óta tilos a testi fenyítés.' }
       ]
     },
     /* ------------------------------------------------------------------ 6 */
@@ -235,9 +235,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mutatott Gardner és Steinberg 2005-ös kísérlete?', options: ['A kamaszok mindig kockázatkerülők', 'A kamaszok több kockázatot vállaltak, ha kortársak nézték őket', 'A felnőttek több kockázatot vállaltak a kamaszoknál', 'A kortársak jelenléte senkire nem hatott'], answer: 1, explain: 'A kortársak jelenléte a kamaszoknál jelentősen növelte a kockázatvállalást, a felnőtteknél sokkal kevésbé.' },
-        { q: 'Nagyjából meddig érik az önkontrollért, tervezésért felelős homloklebeny?', options: ['A húszas évek közepéig', '6 éves korig', '12 éves korig', 'Születéskor már kész'], answer: 0, explain: 'A homloklebeny érése a húszas évek közepéig tart.' },
-        { q: 'Mit mondanak a kutatások arról, ha egy aggódó felnőtt egyenesen rákérdez a kamasz öngyilkossági gondolataira?', options: ['Elülteti a gondolatot, ezért tilos', 'Mindig rontja a helyzetet', 'Csak orvos kérdezheti meg', 'Nem növeli a kockázatot, és megkönnyebbülést is hozhat'], answer: 3, explain: 'A rákérdezés nem ülteti el a gondolatot; lehetőséget ad a segítségkérésre.' }
+        { q: 'Mit mutatott Gardner és Steinberg 2005-ös kísérlete?', options: ['A kamaszok mindig kockázatkerülők', 'A kamaszok több kockázatot vállaltak, ha kortársak nézték őket', 'A felnőttek több kockázatot vállaltak a kamaszoknál, ha nézték őket', 'A kortársak jelenléte senkire nem hatott'], answer: 1, explain: 'A kortársak jelenléte a kamaszoknál jelentősen növelte a kockázatvállalást, a felnőtteknél sokkal kevésbé.' },
+        { q: 'Nagyjából meddig érik az önkontrollért, tervezésért felelős homloklebeny?', options: ['A húszas évek közepéig', 'Az óvodáskor végéig', 'A kamaszkor elejéig, kb. 12 éves korig', 'Születéskor már kész'], answer: 0, explain: 'A homloklebeny érése a húszas évek közepéig tart.' },
+        { q: 'Mit mondanak a kutatások arról, ha egy aggódó felnőtt egyenesen rákérdez a kamasz öngyilkossági gondolataira?', options: ['Elülteti a gondolatot a kamaszban, ezért kerülni kell a kérdést', 'Csak akkor segít, ha pszichológus teszi fel, szülőként ártalmas', 'Csak orvos kérdezheti meg', 'Nem növeli a kockázatot, és megkönnyebbülést is hozhat'], answer: 3, explain: 'A rákérdezés nem ülteti el a gondolatot; lehetőséget ad a segítségkérésre.' }
       ]
     },
     /* ------------------------------------------------------------------ 7 */
@@ -272,8 +272,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi a legtöbb nagy közösségi platform felhasználási feltételeiben szereplő minimális életkor?', options: ['8 év', '18 év', '13 év', 'Nincs korhatár'], answer: 2, explain: 'A legtöbb nagy platform 13 évet ír elő, főként adatvédelmi okból.' },
-        { q: 'Mi a teendő, ha valaki intim képpel zsarolja a gyereket (szextorzió)?', options: ['Fizetni, hogy töröljék', 'A beszélgetést azonnal törölni', 'Újabb képet küldeni, hogy békén hagyják', 'Nem fizetni, a bizonyítékot elmenteni, az elkövetőt letiltani és bejelentést tenni'], answer: 3, explain: 'A fizetés vagy újabb kép általában csak további zsarolást hoz; a bizonyíték a bejelentéshez kell.' },
-        { q: 'Miért nem jó ötlet azonnal elvenni a telefont, ha a gyerek online zaklatásról számol be?', options: ['Mert így a gyerek legközelebb nem fog szólni, mert fél, hogy elveszíti az eszközét', 'Mert a telefon elvétele tilos', 'Mert a zaklatás magától megszűnik', 'Mert a telefon a bizonyíték eltüntetésére kell'], answer: 0, explain: 'A cél, hogy a gyerek bizalommal forduljon a szülőhöz; a büntetésnek érzett reakció ezt rontja.' }
+        { q: 'Mi a teendő, ha valaki intim képpel zsarolja a gyereket (szextorzió)?', options: ['Egyszer fizetni, de csak ha írásban megígérik, hogy a képeket véglegesen törlik', 'A beszélgetést és a képeket azonnal törölni, hogy senki ne lássa őket', 'Titokban tartani, és a zsarolóval tárgyalni, amíg fel nem adja', 'Nem fizetni, bizonyítékot menteni, az elkövetőt letiltani, bejelentést tenni'], answer: 3, explain: 'A fizetés vagy újabb kép általában csak további zsarolást hoz; a bizonyíték a bejelentéshez kell.' },
+        { q: 'Miért nem jó ötlet azonnal elvenni a telefont, ha a gyerek online zaklatásról számol be?', options: ['Mert legközelebb nem fog szólni, attól félve, hogy elveszíti az eszközét', 'Mert a telefon elvétele jogszabály szerint a szülőnek sem megengedett', 'Mert a zaklató így megtudja, hogy a gyerek szólt a szüleinek, és bosszút áll', 'Mert a zaklatás magától megszűnik, ha a gyerek nem reagál rá'], answer: 0, explain: 'A cél, hogy a gyerek bizalommal forduljon a szülőhöz; a büntetésnek érzett reakció ezt rontja.' }
       ]
     },
     /* ------------------------------------------------------------------ 8 */
@@ -309,8 +309,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'A WHO 2020-as ajánlása szerint mennyi közepes vagy nagy intenzitású mozgás ajánlott naponta átlagosan az 5–17 éveseknek?', options: ['10 perc', 'Legalább 60 perc', '3 óra', 'Csak hétvégén 2 óra'], answer: 1, explain: 'Az 5–17 éveseknek napi átlagosan legalább 60 perc közepes vagy nagy intenzitású mozgás ajánlott.' },
-        { q: 'A WHO szerint a hozzáadott (szabad) cukor a napi energiabevitel legfeljebb hány százaléka legyen?', options: ['30%', '25%', '10% alatt, ideálisan 5% alatt', 'Nincs ilyen ajánlás'], answer: 2, explain: 'A WHO ajánlása: 10% alatt, ideálisan 5% alatt.' },
-        { q: 'Satter felelősségmegosztási modellje szerint miről dönt a gyerek?', options: ['Arról, hogy eszik-e a felkínált ételből, és mennyit', 'Arról, hogy mi legyen a vacsora minden nap', 'Arról, hogy mikor van étkezés', 'Semmiről, mindent a szülő dönt el'], answer: 0, explain: 'A szülő dönti el, mi, mikor és hol; a gyerek, hogy eszik-e és mennyit.' }
+        { q: 'A WHO szerint a hozzáadott (szabad) cukor a napi energiabevitel legfeljebb hány százaléka legyen?', options: ['30% alatt', '25% alatt, ideálisan 15% alatt', '10% alatt, ideálisan 5% alatt', 'Nincs ilyen ajánlás'], answer: 2, explain: 'A WHO ajánlása: 10% alatt, ideálisan 5% alatt.' },
+        { q: 'Satter felelősségmegosztási modellje szerint miről dönt a gyerek?', options: ['Arról, hogy eszik-e a felkínált ételből, és mennyit', 'Arról, hogy mi legyen a vacsora a hét minden napján', 'Arról, hogy mikor és hol legyen az étkezés', 'Semmiről, mindent a szülő dönt el'], answer: 0, explain: 'A szülő dönti el, mi, mikor és hol; a gyerek, hogy eszik-e és mennyit.' }
       ]
     },
     /* ------------------------------------------------------------------ 9 */
@@ -345,9 +345,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'A magyar szabályok szerint melyik évben válik tankötelessé a gyerek?', options: ['Amelyikben bármikor betölti a 7. életévét', 'Amelynek augusztus 31-ig betölti a 6. életévét', 'Amelyikben januárban betölti az 5. életévét', 'Amikor a szülő úgy dönt'], answer: 1, explain: 'Tanköteles az a gyerek, aki az adott év augusztus 31-ig betölti a 6. életévét.' },
-        { q: 'Kitől kell kérni az iskolakezdés halasztását („plusz egy év óvoda”)?', options: ['Az óvodavezetőtől', 'A háziorvostól', 'A polgármestertől', 'Az Oktatási Hivataltól'], answer: 3, explain: 'A halasztásról az Oktatási Hivatal dönt, szükség esetén a pedagógiai szakszolgálat szakvéleménye alapján.' },
-        { q: 'Hány évfolyamos a technikum Magyarországon, és mit ad?', options: ['5 évfolyamos, érettségit és szakmát ad', '3 évfolyamos, csak szakmát ad', '8 évfolyamos, csak érettségit ad', '2 évfolyamos, csak szakmát ad'], answer: 0, explain: 'A technikum 5 éves, és érettségit, valamint szakmát is ad; a szakképző iskola 3 éves.' }
+        { q: 'A magyar szabályok szerint melyik évben válik tankötelessé a gyerek?', options: ['Amelyikben bármikor betölti a 7. életévét', 'Amelynek augusztus 31-ig betölti a 6. életévét', 'Amelynek december 31-éig betölti a 6. életévét', 'Amikor a szülő úgy dönt'], answer: 1, explain: 'Tanköteles az a gyerek, aki az adott év augusztus 31-ig betölti a 6. életévét.' },
+        { q: 'Kitől kell kérni az iskolakezdés halasztását („plusz egy év óvoda”)?', options: ['Az óvodavezetőtől', 'A gyermek háziorvosától', 'A területileg illetékes kormányhivataltól', 'Az Oktatási Hivataltól'], answer: 3, explain: 'A halasztásról az Oktatási Hivatal dönt, szükség esetén a pedagógiai szakszolgálat szakvéleménye alapján.' },
+        { q: 'Hány évfolyamos a technikum Magyarországon, és mit ad?', options: ['5 évfolyamos, érettségit és szakmát ad', '3 évfolyamos, csak szakmát ad', '4 évfolyamos, érettségit és szakmát ad', '5 évfolyamos, csak szakmai érettségit ad'], answer: 0, explain: 'A technikum 5 éves, és érettségit, valamint szakmát is ad; a szakképző iskola 3 éves.' }
       ]
     },
     /* ------------------------------------------------------------------ 10 */
@@ -382,7 +382,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik számon hívhatják ingyen, névtelenül, éjjel-nappal a gyerekek és fiatalok a Kék Vonalat?', options: ['104', '107', '1830', '116-111'], answer: 3, explain: 'A Kék Vonal gyerekeknek és fiataloknak szóló száma a 116-111.' },
-        { q: 'Kihez fordulhat a szülő elsősorban egy 4 éves gyerek beszédfejlődése miatti aggodalommal az óvodán és a gyermekorvoson kívül?', options: ['A pedagógiai szakszolgálathoz (logopédia)', 'A rendőrséghez', 'Az Internet Hotline-hoz', 'A Lelki Elsősegély Telefonszolgálathoz'], answer: 0, explain: 'A pedagógiai szakszolgálat ingyenes logopédiai ellátást és vizsgálatot is nyújt.' },
+        { q: 'Kihez fordulhat a szülő elsősorban egy 4 éves gyerek beszédfejlődése miatti aggodalommal az óvodán és a gyermekorvoson kívül?', options: ['A pedagógiai szakszolgálathoz (logopédia)', 'A gyermekjóléti szolgálat családgondozójához', 'Az Internet Hotline-hoz', 'A Lelki Elsősegély Telefonszolgálathoz (116-123)'], answer: 0, explain: 'A pedagógiai szakszolgálat ingyenes logopédiai ellátást és vizsgálatot is nyújt.' },
         { q: 'Melyik számot kell hívni rendelési időn kívül, NEM életveszélyes gyermekbetegség esetén?', options: ['112', '1830', '116-123', '116-111'], answer: 1, explain: 'Az 1830 az egységes orvosi ügyeleti szám; életveszélyben a 112-t kell hívni.' }
       ]
     }

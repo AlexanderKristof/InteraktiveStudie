@@ -6540,3 +6540,4 @@ details.msheet-sec > summary .msheet-n { font-size: .75rem; font-weight: 700; co
 details.msheet-sec[open] > summary { margin-bottom: 6px; }
 .msheet-sec + .msheet-sec { margin-top: 4px !important; padding-top: 4px !important; }
 .topnav a.adm-off { display: none !important; }
+.szb-f[hidden], .szs-box [hidden], .szb-lobby [hidden] { display: none !important; }

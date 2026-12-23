@@ -91,13 +91,13 @@
     'A mű első sorai a magyar tájköltészet egyik legismertebb nyári képét festik meg a tikkadt pusztáról.'
   ],
   kviz: [
-    { q: 'Mivel mutat utat Toldi Miklós Laczfi nádor seregének?', options: ['Egy kézzel feltartott nehéz szekérrúddal', 'Egy lándzsával', 'A kardjával', 'Egy faággal'], answer: 0, explain: 'Ezzel az erőmutatvánnyal kezdődik a mű.' },
+    { q: 'Mivel mutat utat Toldi Miklós Laczfi nádor seregének?', options: ['Egy kézzel feltartott nehéz szekérrúddal', 'Egy lándzsával', 'A kardjával, magasra emelve mutatja az irányt', 'Egy faággal'], answer: 0, explain: 'Ezzel az erőmutatvánnyal kezdődik a mű.' },
     { q: 'Ki Toldi Miklós bátyja?', options: ['Toldi György', 'Toldi Lőrinc', 'Laczfi Endre', 'Toldi Bence'], answer: 0, explain: 'György irigy és kapzsi; az udvarban forgolódik.' },
-    { q: 'Mivel öli meg Miklós véletlenül György egyik legényét?', options: ['Egy elhajított malomkővel', 'A szekérrúddal', 'Egy nyílvesszővel', 'Puszta ököllel'], answer: 0, explain: 'A csúfolódás feldühítette, a malomkő egyiküket halálra sújtotta.' },
+    { q: 'Mivel öli meg Miklós véletlenül György egyik legényét?', options: ['Egy elhajított malomkővel', 'A szekérrúddal', 'Egy hosszú, nehéz vasvillával', 'Puszta ököllel'], answer: 0, explain: 'A csúfolódás feldühítette, a malomkő egyiküket halálra sújtotta.' },
     { q: 'Hol rejtőzik el Miklós a gyilkosság után?', options: ['A nádasban', 'A templomban', 'Egy barlangban', 'A pesti temetőben'], answer: 0, explain: 'A nádasban bujdosik, ide visz neki élelmet Bence.' },
-    { q: 'Ki Bence a műben?', options: ['A Toldi család öreg, hű szolgája', 'György egyik katonája', 'A király hírnöke', 'Az özvegy asszony fia'], answer: 0, explain: 'Bence hűségesen kitart Miklós mellett.' },
+    { q: 'Ki Bence a műben?', options: ['A Toldi család öreg, hű szolgája', 'György egyik katonája', 'A király hírnöke', 'Az özvegyasszony egyik életben maradt fia'], answer: 0, explain: 'Bence hűségesen kitart Miklós mellett.' },
     { q: 'Milyen állatot fékez meg Miklós Pesten?', options: ['Egy megvadult bikát', 'Egy medvét', 'Egy elszabadult lovat', 'Egy oroszlánt'], answer: 0, explain: 'A vágóhídról szabadult el a bika.' },
-    { q: 'Kinek a fiait ölte meg a cseh vitéz?', options: ['Az özvegy asszonyét, akivel Miklós a temetőben találkozik', 'Laczfi nádorét', 'Bencéét', 'Miklós anyjáét'], answer: 0, explain: 'Az asszony két fiát gyászolja; Miklós bosszút ígér.' },
+    { q: 'Kinek a fiait ölte meg a cseh vitéz?', options: ['Az özvegy asszonyét, akivel Miklós a temetőben találkozik', 'Laczfi nádorét, akinek seregét Miklós a Rákos mezején megtalálja', 'Bencéét', 'Miklós anyjáét'], answer: 0, explain: 'Az asszony két fiát gyászolja; Miklós bosszút ígér.' },
     { q: 'Ki uralkodik Magyarországon a Toldi történetében?', options: ['Nagy Lajos', 'Mátyás király', 'Szent István', 'IV. Béla'], answer: 0, explain: 'A történet a 14. században, Nagy Lajos korában játszódik.' },
     { q: 'Melyik 16. századi szerző históriája volt Arany forrása?', options: ['Ilosvai Selymes Péter', 'Tinódi Lantos Sebestyén', 'Balassi Bálint', 'Zrínyi Miklós'], answer: 0, explain: 'Ilosvai Selymes Péter írt históriát Toldi Miklósról.' },
     { q: 'Hány énekből áll a Toldi (az Előhangot nem számítva)?', options: ['12', '10', '15', '27'], answer: 0, explain: 'Előhang és 12 ének.' }

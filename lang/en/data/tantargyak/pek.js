@@ -4,6 +4,5 @@ STUDIE.addLang('en', {
 "só": "salt",
 "szódabikarbóna": "baking soda",
 "Kenyér": "Bread",
-"friss élesztő": "fresh yeast",
-"Igen": "Yes"
+"friss élesztő": "fresh yeast"
 });

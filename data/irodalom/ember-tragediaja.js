@@ -102,12 +102,12 @@
   kviz: [
     { q: 'Hány színből áll Az ember tragédiája?', options: ['15', '12', '10', '20'], answer: 0, explain: 'Három bibliai keretszín, tizenegy álomszín és a záró szín.' },
     { q: 'Ki kíséri Ádámot a történelmi színekben?', options: ['Lucifer', 'Gábriel arkangyal', 'A Föld szelleme', 'Az Úr'], answer: 0, explain: 'Lucifer kíséri és kísérti Ádámot.' },
-    { q: 'Melyik alakban jelenik meg Ádám az athéni színben?', options: ['Miltiádész', 'Tankréd', 'Kepler', 'Danton'], answer: 0, explain: 'A népért harcoló hadvezért a tömeg elítéli.' },
+    { q: 'Melyik alakban jelenik meg Ádám az athéni színben?', options: ['Miltiádész', 'Tankréd', 'Arisztidész', 'Danton'], answer: 0, explain: 'A népért harcoló hadvezért a tömeg elítéli.' },
     { q: 'Melyik színben Kepler csillagász Ádám?', options: ['Prága', 'London', 'Róma', 'Párizs'], answer: 0, explain: 'Kepler Prágában, a császári udvarban él.' },
     { q: 'Melyik színben Danton Ádám?', options: ['Párizs', 'Prága', 'Konstantinápoly', 'London'], answer: 0, explain: 'A francia forradalom vezére.' },
     { q: 'Melyik szín ábrázolja a tudomány által megszervezett, egyéniség nélküli jövőt?', options: ['A falanszter', 'Az eszkimó-szín', 'London', 'Az űr-szín'], answer: 0, explain: 'A falanszterben még Michelangelót és Platónt is munkára fogják.' },
-    { q: 'Mi akadályozza meg Ádámot a mű végén abban, hogy véget vessen életének?', options: ['Éva bejelenti, hogy anya lesz', 'Lucifer lebeszéli', 'Egy angyal lefogja', 'A Föld szelleme elrejti'], answer: 0, explain: 'Az élet folytatódik, ezzel értelmet nyer a küzdelem.' },
-    { q: 'Melyik mondattal zárul a mű?', options: ['„Mondottam ember: küzdj és bízva bízzál!”', '„Légy hű mindhalálig!”', '„Csak a teste.”', '„Isten áldd meg a magyart!”'], answer: 0, explain: 'Az Úr szavai Ádámhoz.' },
+    { q: 'Mi akadályozza meg Ádámot a mű végén abban, hogy véget vessen életének?', options: ['Éva bejelenti, hogy anya lesz', 'Lucifer lebeszéli', 'Egy angyal lefogja és visszarántja', 'A Föld szelleme elrejti'], answer: 0, explain: 'Az élet folytatódik, ezzel értelmet nyer a küzdelem.' },
+    { q: 'Melyik mondattal zárul a mű?', options: ['„Mondottam ember: küzdj és bízva bízzál!”', '„Légy hű mindhalálig!”', '„Csak a teste.”', '„Hazádnak rendületlenül légy híve, oh magyar!”'], answer: 0, explain: 'Az Úr szavai Ádámhoz.' },
     { q: 'Ki nézte át és javította Madách kéziratát?', options: ['Arany János', 'Petőfi Sándor', 'Vörösmarty Mihály', 'Jókai Mór'], answer: 0, explain: 'Arany támogatásával jelent meg a Kisfaludy Társaság kiadásában.' },
     { q: 'Melyik évben volt a mű ősbemutatója a Nemzeti Színházban?', options: ['1883', '1862', '1864', '1900'], answer: 0, explain: 'Paulay Ede rendezte, 1883. szeptember 21-én.' }
   ],

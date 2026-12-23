@@ -541,8 +541,8 @@
     ],
     quiz: [
       { q: 'Melyik folyó mentén alakult ki az ókori egyiptomi civilizáció?', options: ['A Duna mentén', 'A Nílus mentén', 'A Tigris mentén', 'Az Amazonas mentén'], answer: 1, explain: 'Egyiptom élete a Nílushoz kötődött: a folyó áradása tette termékennyé a földet.' },
-      { q: 'Melyik fáraó sírjaként épült a gízai Nagy Piramis?', options: ['Tutanhamoné', 'Kleopátráé', 'Kheopszé (Hufué)', 'II. Ramszeszé'], answer: 2, explain: 'A Nagy Piramis Kheopsz (Hufu) fáraó sírja, kb. i. e. 2560 körül készült el.' },
-      { q: 'Mit tettek a kanópuszedényekbe a mumifikálás során?', options: ['Ételt', 'A halott belső szerveit', 'Ékszereket', 'Papirusztekercseket'], answer: 1, explain: 'A négy kanópuszedénybe a kivett belső szervek kerültek.' },
+      { q: 'Melyik fáraó sírjaként épült a gízai Nagy Piramis?', options: ['Tutanhamoné', 'Kleopátráé', 'Kheopszé (Hufué)', 'Dzsószeré (Zoszer)'], answer: 2, explain: 'A Nagy Piramis Kheopsz (Hufu) fáraó sírja, kb. i. e. 2560 körül készült el.' },
+      { q: 'Mit tettek a kanópuszedényekbe a mumifikálás során?', options: ['Ételt', 'A halott belső szerveit', 'A halott ékszereit és amulettjeit', 'Papirusztekercseket'], answer: 1, explain: 'A négy kanópuszedénybe a kivett belső szervek kerültek.' },
       { q: 'Melyik lelet segítségével fejtette meg Champollion a hieroglifákat?', options: ['A rosette-i kő', 'Tutanhamon maszkja', 'A Nagy Szfinx', 'A Kheopsz-piramis'], answer: 0, explain: 'A rosette-i kövön ugyanaz a szöveg hieroglifákkal és görögül is szerepel.' },
       { q: 'Ki fedezte fel 1922-ben Tutanhamon szinte érintetlen sírját?', options: ['Howard Carter', 'Jean-François Champollion', 'Napóleon', 'Kolumbusz Kristóf'], answer: 0, explain: 'Howard Carter angol régész találta meg a sírt a Királyok völgyében.' }
     ],

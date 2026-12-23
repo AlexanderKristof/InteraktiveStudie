@@ -32,10 +32,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mire való a tengelytámasz (bak)?', options: ['A megemelt autó biztonságos megtartására', 'Az autó megemelésére', 'A kerékcsavarok meghúzására', 'A motor kiemelésére'], answer: 0, explain: 'Az emelővel emelünk, de az autót bakra kell leengedni, mert az emelő engedhet.' },
-        { q: 'Miért veszélyes a járó motor zárt garázsban?', options: ['A kipufogógáz szén-monoxidja színtelen, szagtalan és halálos', 'Mert túl hangos', 'Mert elfogy az üzemanyag', 'Mert lemerül az akkumulátor'], answer: 0, explain: 'A CO a vér oxigénszállítását gátolja; zárt térben csak elszívással szabad motort járatni.' },
-        { q: 'Hol szabad emelővel megemelni az autót?', options: ['A gyártó által kijelölt emelési pontokon', 'Bárhol a padlólemezen', 'Az olajteknőnél', 'A kipufogócsőnél'], answer: 0, explain: 'Csak ezek a pontok vannak megerősítve, máshol a karosszéria behorpadhat és az autó lecsúszhat.' },
-        { q: 'Mi fejlődhet az akkumulátor töltésekor?', options: ['Robbanásveszélyes hidrogéngáz', 'Szén-monoxid', 'Oxigénhiány a motorban', 'Fékfolyadék'], answer: 0, explain: 'Ezért tilos szikrát okozni vagy dohányozni töltés közben az akkumulátor közelében.' }
+        { q: 'Mire való a tengelytámasz (bak)?', options: ['A megemelt autó biztonságos megtartására', 'Az autó megemelésére kerékcseréhez, emelő helyett', 'A kerékcsavarok meghúzására', 'A motor kiemelésére'], answer: 0, explain: 'Az emelővel emelünk, de az autót bakra kell leengedni, mert az emelő engedhet.' },
+        { q: 'Miért veszélyes a járó motor zárt garázsban?', options: ['A kipufogógáz szén-monoxidja színtelen, szagtalan és halálos', 'Mert túl hangos', 'Mert elfogy az üzemanyag', 'Mert a motor túlmelegszik a zárt térben, és kigyulladhat a garázs'], answer: 0, explain: 'A CO a vér oxigénszállítását gátolja; zárt térben csak elszívással szabad motort járatni.' },
+        { q: 'Hol szabad emelővel megemelni az autót?', options: ['A gyártó által kijelölt emelési pontokon', 'Bárhol a padlólemezen, ahol elég széles az emelőtalp', 'Az olajteknőnél', 'A kipufogócsőnél'], answer: 0, explain: 'Csak ezek a pontok vannak megerősítve, máshol a karosszéria behorpadhat és az autó lecsúszhat.' },
+        { q: 'Mi fejlődhet az akkumulátor töltésekor?', options: ['Robbanásveszélyes hidrogéngáz', 'Mérgező, szagtalan szén-monoxid gáz', 'Oxigénhiány a motorban', 'Nitrogén-dioxid'], answer: 0, explain: 'Ezért tilos szikrát okozni vagy dohányozni töltés közben az akkumulátor közelében.' }
       ]
     },
     {
@@ -66,10 +66,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hányat fordul a főtengely egy teljes négyütemű ciklus alatt?', options: ['Kettőt (720°)', 'Egyet (360°)', 'Négyet', 'Felet'], answer: 0, explain: 'Minden ütem egy fél fordulat, négy ütem tehát két fordulat.' },
-        { q: 'Melyik ütem végez munkát?', options: ['A munkaütem (égés)', 'A szívás', 'A sűrítés', 'A kipufogás'], answer: 0, explain: 'Csak az égés tolja le a dugattyút, a többi ütem energiát fogyaszt.' },
-        { q: 'Mi gyújtja meg az üzemanyagot a dízelmotorban?', options: ['Az erősen összesűrített, forró levegő', 'A gyújtógyertya szikrája', 'Az izzítógyertya menet közben', 'A kipufogógáz'], answer: 0, explain: 'Kompressziós gyújtás: a sűrítéstől felforrósodott levegőben a befecskendezett gázolaj magától meggyullad.' },
-        { q: 'Mi a vezérműtengely feladata?', options: ['A szelepek nyitása a megfelelő pillanatban', 'A kerekek hajtása', 'Az olaj szivattyúzása a kerekekhez', 'A szikra előállítása'], answer: 0, explain: 'A bütykök nyomják le a szelepeket; a vezérműtengelyt a főtengely hajtja szíjjal vagy lánccal.' }
+        { q: 'Hányat fordul a főtengely egy teljes négyütemű ciklus alatt?', options: ['Kettőt (720°)', 'Egyet (360°)', 'Négyet (1440°)', 'Felet (180°)'], answer: 0, explain: 'Minden ütem egy fél fordulat, négy ütem tehát két fordulat.' },
+        { q: 'Melyik ütem végez munkát?', options: ['A munkaütem (égés)', 'A szívás (töltet beszívása)', 'A sűrítés', 'A kipufogás'], answer: 0, explain: 'Csak az égés tolja le a dugattyút, a többi ütem energiát fogyaszt.' },
+        { q: 'Mi gyújtja meg az üzemanyagot a dízelmotorban?', options: ['Az erősen összesűrített, forró levegő', 'A gyújtógyertya szikrája', 'Az izzítógyertya, folyamatosan izzva menet közben is', 'A kipufogógáz'], answer: 0, explain: 'Kompressziós gyújtás: a sűrítéstől felforrósodott levegőben a befecskendezett gázolaj magától meggyullad.' },
+        { q: 'Mi a vezérműtengely feladata?', options: ['A szelepek nyitása a megfelelő pillanatban', 'A kerekek hajtása', 'A dugattyúk egyenes vonalú mozgásának forgássá alakítása', 'A szikra előállítása'], answer: 0, explain: 'A bütykök nyomják le a szelepeket; a vezérműtengelyt a főtengely hajtja szíjjal vagy lánccal.' }
       ]
     },
     {
@@ -96,10 +96,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent az 5W-30 jelölésben az 5W?', options: ['A hideg (téli) folyóképességet', 'Az olaj színét', 'Hogy 5 literes a kiszerelés', 'Hogy 5 évig jó'], answer: 0, explain: 'A W a winter rövidítése; minél kisebb a szám, annál folyósabb az olaj hidegen.' },
-        { q: 'Mi a termosztát feladata?', options: ['Hidegen zárva tartja a nagy kört, hogy a motor gyorsan felmelegedjen', 'Ez hajtja a hűtőfolyadékot', 'Ez méri az olajszintet', 'Ez hűti a klímát'], answer: 0, explain: 'Kb. 85–95 °C-nál nyit ki, ekkor a folyadék már a hűtőn keresztül is kering.' },
-        { q: 'Mit kell tenni, ha menet közben kigyullad a piros olajnyomás-lámpa?', options: ['Azonnal biztonságosan megállni és leállítani a motort', 'Gyorsítani, hogy jobban pörögjön az olaj', 'Elég a következő szervizben megnézetni', 'Hűtőfolyadékot kell utántölteni'], answer: 0, explain: 'Olajnyomás nélkül a csapágyak percek alatt tönkremehetnek.' },
-        { q: 'Miért nem szabad forró motornál kinyitni a hűtősapkát?', options: ['Mert a rendszer nyomás alatt van, és a forró folyadék kicsaphat', 'Mert elpárolog a fagyálló', 'Mert a motor azonnal leáll', 'Mert levegő kerül a fékrendszerbe'], answer: 0, explain: 'A nyomás miatt a folyadék 100 °C felett is folyékony; nyitáskor hirtelen felforr és kispriccel.' }
+        { q: 'Mit jelent az 5W-30 jelölésben az 5W?', options: ['A hideg (téli) folyóképességet', 'Az olaj színét', 'A meleg (üzemi) hőmérsékleten mért viszkozitást', 'Hogy 5 évig jó'], answer: 0, explain: 'A W a winter rövidítése; minél kisebb a szám, annál folyósabb az olaj hidegen.' },
+        { q: 'Mi a termosztát feladata?', options: ['Hidegen zárja a nagy kört, hogy a motor gyorsan felmelegedjen', 'Folyamatosan keringeti a hűtőfolyadékot a motor és a hűtő között', 'Ez méri az olajszintet', 'Ez hűti a klímát'], answer: 0, explain: 'Kb. 85–95 °C-nál nyit ki, ekkor a folyadék már a hűtőn keresztül is kering.' },
+        { q: 'Mit kell tenni, ha menet közben kigyullad a piros olajnyomás-lámpa?', options: ['Azonnal biztonságosan megállni és leállítani a motort', 'Óvatosan továbbhajtani a legközelebbi szervizig, és ott megnézetni', 'Elég a következő szervizben megnézetni', 'Hűtőfolyadékot kell utántölteni'], answer: 0, explain: 'Olajnyomás nélkül a csapágyak percek alatt tönkremehetnek.' },
+        { q: 'Miért nem szabad forró motornál kinyitni a hűtősapkát?', options: ['Mert a rendszer nyomás alatt van, és a forró folyadék kicsaphat', 'Mert elpárolog a fagyálló', 'Mert a motor azonnal leáll', 'Mert levegő kerül a hűtőrendszerbe, és a vízpumpa azonnal tönkremegy'], answer: 0, explain: 'A nyomás miatt a folyadék 100 °C felett is folyékony; nyitáskor hirtelen felforr és kispriccel.' }
       ]
     },
     {
@@ -131,9 +131,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mekkora az áttétel, ha a hajtó kerék 12, a hajtott 36 fogú?', options: ['3 : 1', '1 : 3', '24 : 1', '48 : 1'], answer: 0, explain: 'i = z2 / z1 = 36 / 12 = 3. A kimenet háromszor lassabb, a nyomaték háromszoros.' },
-        { q: 'Mit változtat meg a sebességváltó?', options: ['A fordulatszám és a nyomaték arányát', 'A motor teljesítményét', 'A motor lökettérfogatát', 'Az üzemanyag fajtáját'], answer: 0, explain: 'A teljesítmény (veszteségektől eltekintve) ugyanaz marad, csak fordulat és nyomaték cserélődik.' },
-        { q: 'Mi történik, ha lenyomják a kuplungpedált?', options: ['Megszakad a kapcsolat a motor és a váltó között', 'Az autó fékez', 'A motor nagyobb fordulatra kapcsol', 'Bekapcsol az első fokozat'], answer: 0, explain: 'A kinyomócsapágy elhúzza a nyomólapot, a kuplungtárcsa felszabadul.' },
-        { q: 'Miért kell a differenciálmű?', options: ['Mert kanyarban a két hajtott kerék eltérő sebességgel forog', 'Hogy több üzemanyagot spóroljon', 'Hogy hűtse a váltót', 'Hogy a motor gyorsabban induljon'], answer: 0, explain: 'A külső kerék hosszabb ívet fut be, mint a belső, ezt a differenciálmű kiegyenlíti.' }
+        { q: 'Mit változtat meg a sebességváltó?', options: ['A fordulatszám és a nyomaték arányát', 'A motor által leadott maximális teljesítményt', 'A motor lökettérfogatát', 'Az üzemanyag fajtáját'], answer: 0, explain: 'A teljesítmény (veszteségektől eltekintve) ugyanaz marad, csak fordulat és nyomaték cserélődik.' },
+        { q: 'Mi történik, ha lenyomják a kuplungpedált?', options: ['Megszakad a kapcsolat a motor és a váltó között', 'Az autó fékez', 'A motor nagyobb fordulatra kapcsol, és nő a nyomaték a kerekeken', 'Bekapcsol az első fokozat'], answer: 0, explain: 'A kinyomócsapágy elhúzza a nyomólapot, a kuplungtárcsa felszabadul.' },
+        { q: 'Miért kell a differenciálmű?', options: ['Mert kanyarban a két hajtott kerék eltérő sebességgel forog', 'Hogy több üzemanyagot spóroljon', 'Hogy hűtse a váltót', 'Hogy a motor fordulatszámát a kerekek sebességéhez igazítsa'], answer: 0, explain: 'A külső kerék hosszabb ívet fut be, mint a belső, ezt a differenciálmű kiegyenlíti.' }
       ]
     },
     {
@@ -163,8 +163,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik fizikai törvényen alapul a hidraulikus fék?', options: ['Pascal törvényén', 'Az Ohm-törvényen', 'Newton gravitációs törvényén', 'Archimédész törvényén'], answer: 0, explain: 'A zárt folyadékban a nyomás minden irányban egyformán terjed.' },
-        { q: 'Miért kell rendszeresen cserélni a fékfolyadékot?', options: ['Mert vizet szív magába, és csökken a forráspontja', 'Mert elpárolog', 'Mert megváltozik a színe', 'Mert elhasználja a motor'], answer: 0, explain: 'A higroszkópos folyadékban a víz felforrhat, a gőzbuborék miatt a fék hatástalanná válik.' },
-        { q: 'Mit csinál az ABS, ha egy kerék blokkolni készül?', options: ['Rövid időre csökkenti annál a keréknél a féknyomást', 'Kikapcsolja a motort', 'Növeli a féknyomást', 'Lekapcsolja a fékrásegítőt'], answer: 0, explain: 'Így a kerék tovább forog, és az autó kormányozható marad.' },
+        { q: 'Miért kell rendszeresen cserélni a fékfolyadékot?', options: ['Mert vizet szív magába, és csökken a forráspontja', 'Mert elpárolog', 'Mert megváltozik a színe', 'Mert a fékbetétek kopásával a folyadék is fokozatosan elfogy'], answer: 0, explain: 'A higroszkópos folyadékban a víz felforrhat, a gőzbuborék miatt a fék hatástalanná válik.' },
+        { q: 'Mit csinál az ABS, ha egy kerék blokkolni készül?', options: ['Rövid időre csökkenti annál a keréknél a féknyomást', 'Kikapcsolja a motort', 'Megnöveli annál a keréknél a féknyomást, hogy gyorsabban álljon meg', 'Lekapcsolja a fékrásegítőt'], answer: 0, explain: 'Így a kerék tovább forog, és az autó kormányozható marad.' },
         { q: 'Ha a főfékhenger dugattyúja 1 cm², a munkahengeré 10 cm², és a főhengerre 300 N hat, mekkora erő hat a munkahengeren?', options: ['3000 N', '300 N', '30 N', '3 N'], answer: 0, explain: 'A nyomás ugyanaz, az erő a felülettel arányos: 300 · 10 / 1 = 3000 N.' }
       ]
     },
@@ -198,8 +198,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent a P0301 hibakód?', options: ['Égéskimaradás az 1. hengerben', 'Hibás ABS-érzékelő', 'Alacsony az olajszint', 'Kommunikációs hiba a CAN-buszon'], answer: 0, explain: 'P = hajtáslánc, 0 = szabványos, 3 = gyújtás/égéskimaradás, 01 = 1. henger.' },
         { q: 'Hány pólusú a szabványos OBD-II csatlakozó?', options: ['16', '4', '9', '32'], answer: 0, explain: 'A 16 pólusú csatlakozó általában a kormány alatt található.' },
-        { q: 'Mit jelent a hibakód elején az U betű?', options: ['Hálózati kommunikációs hibát', 'Üzemanyag-rendszer hibát', 'Utastér-hibát', 'Ultrahangos érzékelő hibát'], answer: 0, explain: 'P = hajtáslánc, B = karosszéria, C = futómű, U = hálózat (network).' },
-        { q: 'Elég-e kitörölni a hibakódot a javításhoz?', options: ['Nem, a hiba okát meg kell találni és meg kell szüntetni', 'Igen, utána a hiba megszűnik', 'Igen, ha utána újraindítjuk a motort', 'Csak dízelautóknál'], answer: 0, explain: 'A kód csak tünetet jelez; ha az ok megmarad, a vezérlő újra eltárolja.' }
+        { q: 'Mit jelent a hibakód elején az U betű?', options: ['Hálózati kommunikációs hibát', 'Üzemanyag-rendszer hibát', 'Utastér-hibát', 'Ultrahangos parkolóérzékelő hibát'], answer: 0, explain: 'P = hajtáslánc, B = karosszéria, C = futómű, U = hálózat (network).' },
+        { q: 'Elég-e kitörölni a hibakódot a javításhoz?', options: ['Nem, a hiba okát meg kell találni és meg kell szüntetni', 'Igen, utána a hiba megszűnik', 'Igen, ha utána újraindítjuk a motort, és a lámpa nem gyullad ki', 'Csak dízelautóknál'], answer: 0, explain: 'A kód csak tünetet jelez; ha az ok megmarad, a vezérlő újra eltárolja.' }
       ]
     }
   ]

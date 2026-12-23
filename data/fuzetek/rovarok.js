@@ -630,9 +630,9 @@
     ],
     quiz: [
       { q: 'Hány lába van egy kifejlett rovarnak?', options: ['4', '6', '8', '10'], answer: 1, explain: 'Minden kifejlett rovarnak 6 lába van, 3 pár.' },
-      { q: 'A felsorolt állatok közül melyik NEM rovar?', options: ['Méh', 'Katica', 'Keresztes pók', 'Hangya'], answer: 2, explain: 'A póknak 8 lába és 2 testrésze van – ő pókszabású, nem rovar.' },
+      { q: 'A felsorolt állatok közül melyik NEM rovar?', options: ['Méh', 'Hétpettyes katica', 'Keresztes pók', 'Hangya'], answer: 2, explain: 'A póknak 8 lába és 2 testrésze van – ő pókszabású, nem rovar.' },
       { q: 'Mi a helyes sorrend a lepke teljes átalakulásában?', options: ['pete → hernyó → báb → lepke', 'pete → báb → hernyó → lepke', 'hernyó → pete → báb → lepke', 'báb → pete → hernyó → lepke'], answer: 0, explain: 'A petéből hernyó kel ki, ebből báb lesz, a bábból bújik elő a lepke.' },
-      { q: 'Min keresztül jut a levegő a rovar testébe?', options: ['A tüdején', 'A kopoltyúján', 'A test oldalán lévő légzőnyílásokon', 'A csápjain'], answer: 2, explain: 'A légzőnyílásokból légcsövek viszik a levegőt a test minden részébe.' },
+      { q: 'Min keresztül jut a levegő a rovar testébe?', options: ['A tüdején', 'A kopoltyúján', 'A légzőnyílásokon', 'A bőrén keresztül'], answer: 2, explain: 'A légzőnyílásokból légcsövek viszik a levegőt a test minden részébe.' },
       { q: 'Mit szív ki a méh a virágból, amiből aztán mézet készít?', options: ['Virágport', 'Nektárt', 'Gyantát', 'Harmatot'], answer: 1, explain: 'A mézet a virágok édes nektárjából készítik a méhek.' }
     ],
     stickers: {

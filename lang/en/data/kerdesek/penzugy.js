@@ -2,6 +2,5 @@
 STUDIE.addLang('en', {
 "Egyformák": "They are the same",
 "150 000 Ft": "150 000 HUF",
-"100 000 Ft": "100 000 HUF",
-"Semmi": "Nothing"
+"100 000 Ft": "100 000 HUF"
 });

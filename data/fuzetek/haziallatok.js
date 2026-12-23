@@ -632,11 +632,11 @@
       }
     ],
     quiz: [
-      { q: 'Melyik vadállattól származik a kutya?', options: ['Farkas', 'Róka', 'Medve', 'Hiéna'], answer: 0, explain: 'Minden kutya ősapja a farkas; sok ezer év alatt szelídült kutyává.' },
+      { q: 'Melyik vadállattól származik a kutya?', options: ['Farkas', 'Róka', 'Prérifarkas', 'Hiéna'], answer: 0, explain: 'Minden kutya ősapja a farkas; sok ezer év alatt szelídült kutyává.' },
       { q: 'Hány részből áll a tehén gyomra?', options: ['2', '3', '4', '6'], answer: 2, explain: 'Négy része van: bendő, recésgyomor, százrétű gyomor és oltógyomor.' },
       { q: 'Hány nap alatt kel ki a csibe a tyúktojásból, ha a kotlós végig melegen tartja?', options: ['7 nap', '21 nap', '60 nap', '100 nap'], answer: 1, explain: 'A tyúktojásban kb. 21 nap alatt fejlődik ki a csibe.' },
-      { q: 'Miért kell a nyúlnak minden nap sok szénát rágnia?', options: ['Mert a széna édes', 'Mert a metszőfogai egész életében nőnek, és a rágás koptatja őket', 'Mert a széna puhává teszi a bundáját', 'Mert így tanul meg ugrálni'], answer: 1, explain: 'A nyúl metszőfogai folyton nőnek; a sok rágás tartja őket megfelelő hosszon.' },
-      { q: 'Mit tegyél először, ha egy idegen kutyát szeretnél megsimogatni?', options: ['Odaszaladok és megölelem', 'Megkérdezem a gazdáját, hogy szabad-e', 'Megfogom a farkát', 'Evés közben simogatom meg'], answer: 1, explain: 'Mindig a gazdit kérdezd meg először: ő tudja, hogy a kutya szereti-e a simogatást.' }
+      { q: 'Miért kell a nyúlnak minden nap sok szénát rágnia?', options: ['Mert a széna édes', 'Mert a fogai egész életében nőnek, és a rágás koptatja őket', 'Mert a szénából kapja meg az összes vizet, amire szüksége van', 'Mert így tanul meg ugrálni'], answer: 1, explain: 'A nyúl metszőfogai folyton nőnek; a sok rágás tartja őket megfelelő hosszon.' },
+      { q: 'Mit tegyél először, ha egy idegen kutyát szeretnél megsimogatni?', options: ['Odaszaladok és megölelem', 'Megkérdezem a gazdáját, hogy szabad-e', 'Lassan odamegyek, és megsimogatom a fejét', 'Evés közben simogatom meg'], answer: 1, explain: 'Mindig a gazdit kérdezd meg először: ő tudja, hogy a kutya szereti-e a simogatást.' }
     ],
     stickers: {
       read: { name: 'Hűséges kutya', svg: '<g stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"><path d="M22 30 C10 34 8 58 16 66 C24 64 28 50 30 38 Z" fill="#8a5a2a"/><path d="M78 30 C90 34 92 58 84 66 C76 64 72 50 70 38 Z" fill="#8a5a2a"/><ellipse cx="50" cy="50" rx="28" ry="30" fill="#d9a060"/><ellipse cx="50" cy="66" rx="16" ry="12" fill="#f6e2c4"/><ellipse cx="50" cy="59" rx="7" ry="5" fill="#1d1d1d"/><circle cx="39" cy="44" r="4" fill="#1d1d1d" stroke="none"/><circle cx="61" cy="44" r="4" fill="#1d1d1d" stroke="none"/><path d="M50 64 V70 M42 70 Q50 76 58 70" fill="none"/><path d="M46 73 C46 82 54 82 54 73 Z" fill="#e8707a" stroke-width="1.8"/></g>' },

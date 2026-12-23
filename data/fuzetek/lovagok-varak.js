@@ -351,7 +351,7 @@
       { q: 'Ki volt Eger várkapitánya az 1552-es török ostrom idején?', options: ['Zrínyi Miklós', 'Dobó István', 'Jurisics Miklós', 'Hunyadi János'], answer: 1, explain: 'Dobó István kb. 2000 védővel tartotta meg a várat.' },
       { q: 'Melyik évben védték meg sikerrel Eger várát a török sereg ellen?', options: ['1241', '1456', '1552', '1848'], answer: 2, explain: '1552 őszén; a török sereg október 18-án vonult el.' },
       { q: 'Mi volt a lovaggá válás ELSŐ lépése?', options: ['Apród', 'Fegyverhordozó', 'Király', 'Huszár'], answer: 0, explain: 'Apród → fegyverhordozó → lovag.' },
-      { q: 'Mire való a felvonóhíd?', options: ['Ezen húzták fel a lovakat a toronyba', 'Felhúzva elzárja a várárok feletti utat a kapuhoz', 'Ezen mosták a ruhákat', 'Ezen gurultak le az ágyúgolyók'], answer: 1, explain: 'Ha felhúzták, az árok fölött nem lehetett a kapuhoz jutni.' },
+      { q: 'Mire való a felvonóhíd?', options: ['Ezen húzták fel a lovakat és a terheket a toronyba', 'Felhúzva elzárja a várárok feletti utat a kapuhoz', 'Ezen mosták a ruhákat', 'Ezen gurultak le az ágyúgolyók'], answer: 1, explain: 'Ha felhúzták, az árok fölött nem lehetett a kapuhoz jutni.' },
       { q: 'Melyik király biztatta kővárak építésére a nemeseket a tatárjárás után?', options: ['Mátyás király', 'Szent István', 'IV. Béla', 'Nagy Lajos'], answer: 2, explain: 'IV. Béla a tatárjárás (1241–1242) tanulságai alapján.' }
     ],
     stickers: { read: { name: 'Lovagi pajzs', svg: stickerRead }, quiz: { name: 'Vártorony', svg: stickerQuiz } }

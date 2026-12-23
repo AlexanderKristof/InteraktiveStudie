@@ -45,9 +45,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a gépi tanulás lényege?', options: ['A programozó minden szabályt kézzel leír', 'A gép sok példából maga keresi meg a szabályszerűséget', 'A gép az interneten bármit megnéz', 'A gép véletlenszerűen válaszol'], answer: 1, explain: 'A gép a megcímkézett példákból tanulja meg, mi jellemző az egyes csoportokra.' },
-        { q: 'Melyik állítás IGAZ a mai MI-re?', options: ['Bizonyítottan érzései vannak', 'Mindig igazat mond', 'Abból tud, amiből tanult, és tévedhet', 'Minden MI egy robot'], answer: 2, explain: 'A mai MI a tanítóadataiból dolgozik, és gyakran magabiztosan téved.' },
-        { q: 'Miért nehéz szabályokkal leírni, mitől macska egy macska a képen?', options: ['A macskák nagyon különbözőek, a szabályok sosem érnének véget', 'Mert a számítógép egyáltalán nem lát színeket', 'Mert a macska túl kicsi a képen a felismeréshez', 'Mert ez tilos, a szerzői jog miatt nem szabad'], answer: 0, explain: 'Szín, testhelyzet, takarás, fény: túl sok a lehetőség. Ezért tanítjuk példákkal.' }
+        { q: 'Mi a gépi tanulás lényege?', options: ['A programozó minden szabályt kézzel leír', 'A gép sok példából maga keresi meg a szabályszerűséget', 'A gép az interneten bármit megnéz, és ott kikeresi a választ', 'A gép véletlenszerűen válaszol'], answer: 1, explain: 'A gép a megcímkézett példákból tanulja meg, mi jellemző az egyes csoportokra.' },
+        { q: 'Melyik állítás IGAZ a mai MI-re?', options: ['Bizonyítottan érzései és tudata vannak', 'Mindig igazat mond', 'Abból tud, amiből tanult, és tévedhet', 'Minden MI egy robot, amely mozogni is tud'], answer: 2, explain: 'A mai MI a tanítóadataiból dolgozik, és gyakran magabiztosan téved.' },
+        { q: 'Miért nehéz szabályokkal leírni, mitől macska egy macska a képen?', options: ['A macskák nagyon különbözőek, a szabályok sosem érnének véget', 'Mert a számítógép egyáltalán nem lát színeket, csak szürkeárnyalatot', 'Mert a macska túl kicsi a képen a felismeréshez', 'Mert ez tilos, a szerzői jog miatt nem szabad'], answer: 0, explain: 'Szín, testhelyzet, takarás, fény: túl sok a lehetőség. Ezért tanítjuk példákkal.' }
       ]
     },
 
@@ -81,9 +81,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a „címke” a gépi tanulásban?', options: ['A program neve, amit a fejlesztő adott', 'A helyes válasz, amit egy példához odaírunk', 'A számítógép márkája és típusa', 'A hiba mértéke egy tipp után'], answer: 1, explain: 'Például egy képhez odaírt „macska” szó a címke.' },
-        { q: 'A gép a tanítópéldákon hibátlan, de az új példákon sokat téved. Mi történt?', options: ['Túl kevés ideig tanult, ezért nem tud semmit', 'Bemagolta a példákat, általános szabály helyett', 'Elromlott a processzor tanítás közben', 'Túl sok új példát kapott egyszerre'], answer: 1, explain: 'Ezt túltanulásnak hívják: a gép a tanítópéldák apró részleteit is megjegyezte.' },
-        { q: 'Miért teszünk félre példákat, amiket a gép tanítás közben nem lát?', options: ['Hogy gyorsabb legyen a tanítás folyamata', 'Hogy a végén ellenőrizzük, új esetekben is jól dönt-e', 'Mert azok a példák rosszak, hibásak', 'Hogy kevesebb áramot fogyasszon a gép'], answer: 1, explain: 'Ez a tesztelés: csak új példán derül ki, hogy tényleg tanult-e.' }
+        { q: 'Mi a „címke” a gépi tanulásban?', options: ['A program neve, amit a fejlesztő adott neki', 'A helyes válasz, amit egy példához odaírunk', 'A számítógép márkája és típusa', 'A hiba mértéke egy tipp után'], answer: 1, explain: 'Például egy képhez odaírt „macska” szó a címke.' },
+        { q: 'A gép a tanítópéldákon hibátlan, de az új példákon sokat téved. Mi történt?', options: ['Túl kevés ideig tanult, ezért még nem tud semmit', 'Bemagolta a példákat, általános szabály helyett', 'Elromlott a processzor tanítás közben', 'Túl sok új példát kapott egyszerre'], answer: 1, explain: 'Ezt túltanulásnak hívják: a gép a tanítópéldák apró részleteit is megjegyezte.' },
+        { q: 'Miért teszünk félre példákat, amiket a gép tanítás közben nem lát?', options: ['Hogy gyorsabb legyen a tanítás folyamata, kevesebb adattal', 'Hogy a végén ellenőrizzük, új esetekben is jól dönt-e', 'Mert azok a példák rosszak, hibásak', 'Hogy kevesebb áramot fogyasszon a gép a tanítás során'], answer: 1, explain: 'Ez a tesztelés: csak új példán derül ki, hogy tényleg tanult-e.' }
       ]
     },
 
@@ -117,9 +117,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit csinál egy mesterséges neuron?', options: ['Súlyokkal szorozza és összeadja a bemeneteit, majd „bekapcsol” vagy sem', 'Elektromos jelet küld közvetlenül az emberi agyba', 'Képeket és videókat tárol a saját memóriájában', 'Szavakat fordít egyik nyelvről a másikra, szótárral'], answer: 0, explain: 'Súlyozott összeg, majd egy egyszerű „kapcsoló”: ennyi egy mesterséges neuron.' },
-        { q: 'Miért kellenek rejtett rétegek?', options: ['Hogy a háló működése titkos, rejtett maradjon', 'Hogy bonyolult, nem egyenessel elválasztható mintákat is felismerjen', 'Hogy a háló kevesebb áramot fogyasszon tanításkor', 'Csak díszítésnek, hogy a háló rajza szebb legyen'], answer: 1, explain: 'Egy neuron csak egyenes határt tud húzni, a rétegek egymásra épülve bonyolult határokat is.' },
-        { q: 'Honnan kerülnek a háló súlyai a helyükre?', options: ['A programozó egyenként beírja őket', 'A tanulás során, a hiba csökkentésével alakulnak ki', 'Az internetről töltődnek le', 'Mindig véletlenek maradnak'], answer: 1, explain: 'Véletlen kezdőértékekből indulnak, és a tanulás során lépésről lépésre igazodnak.' }
+        { q: 'Mit csinál egy mesterséges neuron?', options: ['Súlyokkal szorozza és összeadja a bemeneteit, majd „bekapcsol” vagy sem', 'Elektromos jelet küld közvetlenül az emberi agyba', 'Képeket és videókat tárol a saját memóriájában', 'Szavakat fordít egyik nyelvről a másikra, egy beépített szótár segítségével'], answer: 0, explain: 'Súlyozott összeg, majd egy egyszerű „kapcsoló”: ennyi egy mesterséges neuron.' },
+        { q: 'Miért kellenek rejtett rétegek?', options: ['Hogy a háló működése titkos, rejtett maradjon', 'Hogy bonyolult, nem egyenessel elválasztható mintákat is felismerjen', 'Hogy a háló kevesebb áramot fogyasszon tanításkor és használat közben', 'Csak díszítésnek, hogy a háló rajza szebb legyen'], answer: 1, explain: 'Egy neuron csak egyenes határt tud húzni, a rétegek egymásra épülve bonyolult határokat is.' },
+        { q: 'Honnan kerülnek a háló súlyai a helyükre?', options: ['A programozó egyenként, kézzel beírja őket a kódba', 'A tanulás során, a hiba csökkentésével alakulnak ki', 'Az internetről töltődnek le', 'Mindig véletlenek maradnak, a tanulás alatt sem változnak'], answer: 1, explain: 'Véletlen kezdőértékekből indulnak, és a tanulás során lépésről lépésre igazodnak.' }
       ]
     },
 
@@ -157,9 +157,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a nagy nyelvi modellek alapfeladata?', options: ['Egy szöveg alapján megbecsülni, mi jön következőnek', 'Kész válaszokat kikeresni egy adatbázisból', 'Képeket nagyítani', 'Számokat rendezni'], answer: 0, explain: 'Darabról darabra, a következő token valószínűségei alapján építik a választ.' },
-        { q: 'Mi a hallucináció egy nyelvi modellnél?', options: ['Amikor a modell nagyon lassan válaszol', 'Amikor magabiztosan, meggyőzően állít valótlant', 'Amikor kérésre képet rajzol a szöveghez', 'Amikor elfelejti a felhasználó jelszavát'], answer: 1, explain: 'A modell jól hangzó szöveget ír, ami nem mindig igaz, például nem létező forrást talál ki.' },
-        { q: 'Mit csinál a „hőmérséklet” beállítás?', options: ['Hűti a számítógépet nagy terhelésnél, ventilátorral', 'Mennyire válasszon a kevésbé valószínű folytatások közül is', 'Megváltoztatja a válasz nyelvét és stílusát', 'Megmondja a mai időjárást és hőmérsékletet'], answer: 1, explain: 'Alacsony hőmérsékleten óvatosabb és ismétlődőbb, magason változatosabb, de több hibát is ejt.' }
+        { q: 'Mi a nagy nyelvi modellek alapfeladata?', options: ['Egy szöveg alapján megbecsülni, mi jön következőnek', 'Kész válaszokat kikeresni egy hatalmas, előre megírt adatbázisból', 'Képeket nagyítani', 'Számokat rendezni'], answer: 0, explain: 'Darabról darabra, a következő token valószínűségei alapján építik a választ.' },
+        { q: 'Mi a hallucináció egy nyelvi modellnél?', options: ['Amikor a modell nagyon lassan válaszol', 'Amikor magabiztosan, meggyőzően állít valótlant', 'Amikor kérésre képet rajzol a szöveghez', 'Amikor a beszélgetés hosszabb részeit elfelejti, és ismétel'], answer: 1, explain: 'A modell jól hangzó szöveget ír, ami nem mindig igaz, például nem létező forrást talál ki.' },
+        { q: 'Mit csinál a „hőmérséklet” beállítás?', options: ['Hűti a számítógépet nagy terhelésnél, egy külön ventilátorral', 'Mennyire válasszon a kevésbé valószínű folytatások közül is', 'Megváltoztatja a válasz nyelvét és stílusát', 'Megmondja a mai időjárást és hőmérsékletet'], answer: 1, explain: 'Alacsony hőmérsékleten óvatosabb és ismétlődőbb, magason változatosabb, de több hibát is ejt.' }
       ]
     },
 
@@ -201,9 +201,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a kép a számítógép számára?', options: ['Egy rajz, amit a gép szemmel néz', 'Pixelek színét leíró számok óriási táblázata', 'Egy hangfájl, amit a gép meghallgat', 'Egy szöveg, ami leírja a képet'], answer: 1, explain: 'Minden pixel néhány szám; a gép ezekkel a számokkal dolgozik.' },
-        { q: 'Hogyan működik egyszerűsítve egy elterjedt képgeneráló módszer?', options: ['Kikeres egy kész képet az internetről, és megmutatja', 'Zajból indulva lépésenként „kitisztít” egy új képet a leírás szerint', 'Lefényképezi a képernyőt, és átszínezi a képet', 'Összevág két létező fotót egyetlen új képpé'], answer: 1, explain: 'A gép megtanulta, hogyan lehet zajos képből kevésbé zajosat csinálni, és ezt sokszor ismétli.' },
-        { q: 'Miért ellenőrzi ember az orvosi képeken a gép javaslatát?', options: ['A gép hibázhat, főleg szokatlan esetben, és a döntésért ember felel', 'Mert a gép egyáltalán nem lát színeket', 'Mert a törvény tiltja a számítógépet a kórházban', 'Mert a gép sokkal lassabb az orvosnál'], answer: 0, explain: 'A gép jó segítség lehet, de tévedhet, és a felelősség az orvosé.' }
+        { q: 'Mi a kép a számítógép számára?', options: ['Egy rajz, amit a gép szemmel néz', 'Pixelek színét leíró számok óriási táblázata', 'Egy hangfájl, amit a gép meghallgat', 'Egy szöveg, ami részletesen leírja, mi látható a képen'], answer: 1, explain: 'Minden pixel néhány szám; a gép ezekkel a számokkal dolgozik.' },
+        { q: 'Hogyan működik egyszerűsítve egy elterjedt képgeneráló módszer?', options: ['Kikeres egy kész képet az internetről, és megmutatja, mintha az övé lenne', 'Zajból indulva lépésenként „kitisztít” egy új képet a leírás szerint', 'Lefényképezi a képernyőt, és átszínezi a képet', 'Összevág két létező fotót egyetlen új képpé'], answer: 1, explain: 'A gép megtanulta, hogyan lehet zajos képből kevésbé zajosat csinálni, és ezt sokszor ismétli.' },
+        { q: 'Miért ellenőrzi ember az orvosi képeken a gép javaslatát?', options: ['A gép hibázhat, főleg szokatlan esetben, és a döntésért ember felel', 'Mert a gép egyáltalán nem lát színeket', 'Mert a törvény tiltja a számítógépes diagnózist a kórházakban, mindenhol', 'Mert a gép sokkal lassabb az orvosnál'], answer: 0, explain: 'A gép jó segítség lehet, de tévedhet, és a felelősség az orvosé.' }
       ]
     },
 
@@ -231,9 +231,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi alapján dönti el egy ajánlórendszer, mit mutasson a felhasználónak?', options: ['Teljesen véletlenszerűen, sorsolással választ', 'Mit nézett, kedvelt, és mit szerettek a hozzá hasonlók', 'A telefon színe és típusa alapján dönt', 'Csak a videók címének ábécérendje alapján'], answer: 1, explain: 'A korábbi viselkedésedből és a hasonló felhasználókéból jósol.' },
-        { q: 'Mit jelent a „buborék” a közösségi médiában?', options: ['Egy szappanbuborék-fújós ügyességi játékot', 'Az ajánlások miatt főleg a véleményedet erősítő tartalmat látod', 'Egy új, buborékos értesítési telefonfunkciót', 'Hogy lassú és akadozik az internetkapcsolat'], answer: 1, explain: 'Az ajánló azt mutatja, amire valószínűleg kattintasz, így beszűkülhet, amit a világból látsz.' },
-        { q: 'Mire használja a gépi tanulást egy útvonaltervező leginkább?', options: ['A forgalom és a menetidő előrejelzésére', 'Az utak megépítésére', 'A benzin árának beállítására', 'A KRESZ megírására'], answer: 0, explain: 'A forgalmi adatok alapján jósolja, hol lesz dugó és mikor érsz oda.' }
+        { q: 'Mi alapján dönti el egy ajánlórendszer, mit mutasson a felhasználónak?', options: ['Teljesen véletlenszerűen, sorsolással választ a videók közül', 'Mit nézett, kedvelt, és mit szerettek a hozzá hasonlók', 'A telefon színe és típusa alapján dönt', 'Csak a videók címének ábécérendje alapján'], answer: 1, explain: 'A korábbi viselkedésedből és a hasonló felhasználókéból jósol.' },
+        { q: 'Mit jelent a „buborék” a közösségi médiában?', options: ['Egy szappanbuborék-fújós ügyességi játékot', 'Az ajánlások miatt főleg a véleményedet erősítő tartalmat látod', 'Egy új, buborékos értesítési telefonfunkciót a csevegőalkalmazásokban', 'Hogy lassú és akadozik az internetkapcsolat'], answer: 1, explain: 'Az ajánló azt mutatja, amire valószínűleg kattintasz, így beszűkülhet, amit a világból látsz.' },
+        { q: 'Mire használja a gépi tanulást egy útvonaltervező leginkább?', options: ['A forgalom és a menetidő előrejelzésére', 'Az utak sebességkorlátainak beállítására', 'A benzin árának beállítására', 'A KRESZ megírására'], answer: 0, explain: 'A forgalmi adatok alapján jósolja, hol lesz dugó és mikor érsz oda.' }
       ]
     },
 
@@ -269,9 +269,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit NE írj be egy online csevegőrobotba?', options: ['Egy matekfeladat szövegét a házi feladathoz', 'A jelszavadat vagy egy osztálytársad személyes adatait', 'Egy kérdést a holnapi történelemórához', 'Egy egyszerű receptkérést a vacsorához'], answer: 1, explain: 'A beírt adatok a szolgáltatóhoz kerülnek; jelszó és mások adatai nem valók oda.' },
-        { q: 'Miért lehet egy MI-rendszer előítéletes?', options: ['Mert a gépeknek saját véleményük és ízlésük van', 'Mert a tanítóadatokban lévő igazságtalanságot is megtanulhatja', 'Mert túl gyorsan számol', 'Mert kevés áramot kap a működéshez'], answer: 1, explain: 'A gép a példákból tanul, a példák hibáival együtt.' },
-        { q: 'Mi a legmegbízhatóbb módja egy gyanús videó ellenőrzésének?', options: ['Megnézni, hány like-ot és megosztást kapott', 'Az eredeti forrás és független, megbízható források keresése', 'Minél gyorsabban továbbküldeni másoknak', 'Csak a videó képminőségét és hangját nézni'], answer: 1, explain: 'A képi hibák egyre ritkábbak; a forrás ellenőrzése a legbiztosabb.' }
+        { q: 'Mit NE írj be egy online csevegőrobotba?', options: ['Egy matekfeladat szövegét a házi feladathoz, a füzetből lemásolva', 'A jelszavadat vagy egy osztálytársad személyes adatait', 'Egy kérdést a holnapi történelemórához', 'Egy egyszerű receptkérést a vacsorához'], answer: 1, explain: 'A beírt adatok a szolgáltatóhoz kerülnek; jelszó és mások adatai nem valók oda.' },
+        { q: 'Miért lehet egy MI-rendszer előítéletes?', options: ['Mert a gépeknek saját véleményük, ízlésük és érzelmeik is vannak', 'Mert a tanítóadatokban lévő igazságtalanságot is megtanulhatja', 'Mert túl gyorsan számol', 'Mert kevés áramot kap a működéshez'], answer: 1, explain: 'A gép a példákból tanul, a példák hibáival együtt.' },
+        { q: 'Mi a legmegbízhatóbb módja egy gyanús videó ellenőrzésének?', options: ['Megnézni, hány like-ot és megosztást kapott', 'Az eredeti forrás és független, megbízható források keresése', 'Minél gyorsabban továbbküldeni másoknak', 'Csak a videó képminőségét, hangját és a szereplők szájmozgását nézni'], answer: 1, explain: 'A képi hibák egyre ritkábbak; a forrás ellenőrzése a legbiztosabb.' }
       ]
     },
 
@@ -307,9 +307,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik a legjobb módja annak, hogy egy diák MI-vel tanuljon egy témazáróra?', options: ['Megíratja vele a jegyzetet, és egyszer elolvassa', 'Kikérdezteti magát, és csak a saját válasza után nézi meg a megoldást', 'Dolgozat közben titokban használja', 'Semmiképp nem használja, mert mindig téved'], answer: 1, explain: 'A felidézés (kikérdezés) az egyik leghatékonyabb tanulási módszer; a gép ebben jó partner.' },
+        { q: 'Melyik a legjobb módja annak, hogy egy diák MI-vel tanuljon egy témazáróra?', options: ['Megíratja vele a jegyzetet, és egyszer figyelmesen elolvassa az egészet', 'Kikérdezteti magát, és csak a saját válasza után nézi meg a megoldást', 'Dolgozat közben titokban használja', 'Semmiképp nem használja, mert mindig téved'], answer: 1, explain: 'A felidézés (kikérdezés) az egyik leghatékonyabb tanulási módszer; a gép ebben jó partner.' },
         { q: 'Egy diák nem tudja, szabad-e MI-t használni egy beadandóhoz. Mi a helyes lépés?', options: ['Használni, és nem szólni', 'Előre megkérdezni a tanárt', 'Megkérdezni a gépet, szabad-e', 'Egy barát beadandóját lemásolni'], answer: 1, explain: 'A szabályt a tanár és az iskola határozza meg.' },
-        { q: 'Miért nem elég a kész megoldást bemásolni, még ha helyes is?', options: ['Mert a gép mindig hibás megoldást ad, akármit kérdezel', 'A tanulás a saját gondolkodásodban történik, a dolgozatnál nincs gép', 'Mert a bemásolás lassú, körülményes és fárasztó', 'Mert a kész megoldás drága, fizetős szolgáltatás'], answer: 1, explain: 'A tudás attól épül, hogy te oldod meg, idézed fel, fogalmazod meg.' }
+        { q: 'Miért nem elég a kész megoldást bemásolni, még ha helyes is?', options: ['Mert a gép mindig hibás megoldást ad, akármit is kérdezel tőle', 'A tanulás a saját gondolkodásodban történik, a dolgozatnál nincs gép', 'Mert a bemásolás lassú, körülményes és fárasztó', 'Mert a kész megoldás drága, fizetős szolgáltatás, amit nem mindenki enged meg'], answer: 1, explain: 'A tudás attól épül, hogy te oldod meg, idézed fel, fogalmazod meg.' }
       ]
     },
 
@@ -337,8 +337,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik feladatot veheti át leginkább az MI?', options: ['Egy beteg megnyugtatását egy nehéz diagnózis után', 'Sok számla adatainak átvezetését egy táblázatba', 'Egy régi ház váratlan villanyszerelési hibájának javítását', 'A felelősségvállalást egy fontos döntésért'], answer: 1, explain: 'Az ismétlődő, szabályos adatfeldolgozás jól automatizálható.' },
-        { q: 'Miért fontos a szakmai tudás akkor is, ha MI-vel dolgozunk?', options: ['Mert nélküle nem vesszük észre, ha a gép téved', 'Mert az MI csak szakembereknek működik', 'Mert a törvény előírja', 'Nem fontos'], answer: 0, explain: 'Az MI eredményét ellenőrizni kell, ehhez érteni kell a területhez.' },
-        { q: 'Mit mondhatunk biztosan az MI munkaerőpiaci hatásáról?', options: ['Minden munka megszűnik öt éven belül', 'Semmi nem fog változni a munkában', 'Sok munka tartalma változik; a mértékről vita van', 'Csak az informatikusokat érinti'], answer: 2, explain: 'A pontos előrejelzés bizonytalan, de a feladatok átalakulása sok területen már látszik.' }
+        { q: 'Miért fontos a szakmai tudás akkor is, ha MI-vel dolgozunk?', options: ['Mert nélküle nem vesszük észre, ha a gép téved', 'Mert az MI csak szakembereknek működik, laikusoknak nem', 'Mert a törvény előírja', 'Nem fontos'], answer: 0, explain: 'Az MI eredményét ellenőrizni kell, ehhez érteni kell a területhez.' },
+        { q: 'Mit mondhatunk biztosan az MI munkaerőpiaci hatásáról?', options: ['Minden munka megszűnik öt éven belül', 'Semmi nem fog változni a munkában', 'Sok munka tartalma változik; a mértékről vita van', 'Csak az informatikusokat érinti, más szakmákat egyáltalán nem'], answer: 2, explain: 'A pontos előrejelzés bizonytalan, de a feladatok átalakulása sok területen már látszik.' }
       ]
     },
 
@@ -376,9 +376,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit javasolt Alan Turing 1950-ben?', options: ['Egy játékot: beszélgetésből eldönthető-e, géppel vagy emberrel beszélünk', 'Az első zsebben hordható okostelefon megépítését 1950-ben', 'Az internet megépítését az amerikai egyetemek között', 'A kettes számrendszer bevezetését a gépi számításban'], answer: 0, explain: 'Ezt az „utánzási játékot” hívjuk ma Turing-tesztnek.' },
-        { q: 'Mit jelent az „MI-tél”?', options: ['A téli olimpiai játékok rövid, népszerű neve', 'Időszak, amikor a csalódás miatt elapadt a lelkesedés és a pénz', 'Egy szerverhűtő rendszer a hideg téli hónapokra', 'Egy havas, téli kalandos videójáték címe'], answer: 1, explain: 'A túlzott várakozásokat csalódás követte, ez többször is megtörtént. Ez az MI-kutatás történetében többször is megtörtént.' },
-        { q: 'Mire épülnek a mai nagy nyelvi modellek?', options: ['Szakértői rendszerek „ha… akkor…” szabályaira', 'A 2017-ben bemutatott, „figyelem” alapú transformer hálótípusra', 'Egyetlen perceptronra', 'Lyukkártyákra'], answer: 1, explain: 'A transformerben minden szó „figyelhet” a többire.' }
+        { q: 'Mit javasolt Alan Turing 1950-ben?', options: ['Egy játékot: beszélgetésből eldönthető-e, géppel vagy emberrel beszélünk', 'Az első zsebben hordható okostelefon megépítését 1950-ben', 'Egy gépet, amely a háborús titkosított üzeneteket automatikusan, emberi segítség nélkül feltöri', 'A kettes számrendszer bevezetését a gépi számításban'], answer: 0, explain: 'Ezt az „utánzási játékot” hívjuk ma Turing-tesztnek.' },
+        { q: 'Mit jelent az „MI-tél”?', options: ['A téli olimpiai játékok rövid, népszerű neve', 'Időszak, amikor a csalódás miatt elapadt a lelkesedés és a pénz', 'Egy szerverhűtő rendszer, amely a hideg téli levegőt használja hűtésre', 'Egy havas, téli kalandos videójáték címe'], answer: 1, explain: 'A túlzott várakozásokat csalódás követte, ez többször is megtörtént. Ez az MI-kutatás történetében többször is megtörtént.' },
+        { q: 'Mire épülnek a mai nagy nyelvi modellek?', options: ['Szakértői rendszerek „ha… akkor…” szabályaira, amiket emberek írtak', 'A 2017-ben bemutatott, „figyelem” alapú transformer hálótípusra', 'Egyetlen perceptronra', 'Lyukkártyákra'], answer: 1, explain: 'A transformerben minden szó „figyelhet” a többire.' }
       ]
     }
   ]

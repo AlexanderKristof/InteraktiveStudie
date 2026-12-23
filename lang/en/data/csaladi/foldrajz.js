@@ -25,7 +25,6 @@ STUDIE.addLang('en', {
 "Japán": "Japan",
 "Tokió": "Tokyo",
 "Kína": "China",
-"Kairó": "Cairo",
 "Ausztrália": "Australia",
 "Argentína": "Argentina",
 "Oroszország": "Russia",

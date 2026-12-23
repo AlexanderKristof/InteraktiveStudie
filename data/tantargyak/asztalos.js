@@ -48,7 +48,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik irányban zsugorodik a legtöbbet a fa?', options: ['Hosszirányban', 'Húrirányban', 'Sugárirányban', 'Mindhárom irányban egyformán'], answer: 1, explain: 'Húrirányban kb. kétszer annyit zsugorodik, mint sugárirányban, hosszirányban pedig alig.' },
         { q: 'Mekkora legyen kb. a beltéri bútorfa nedvességtartalma?', options: ['30–40%', '18–25%', '8–10%', '0%'], answer: 2, explain: 'A fűtött lakás levegőjéhez a 8–10% körüli nedvességtartalom illik, így a fa már alig mozog.' },
-        { q: 'Mi a geszt?', options: ['A fa belső, idősebb, elhalt része', 'A kéreg alatti osztódó réteg', 'A tavaszi évgyűrű-rész', 'A göcs körüli rész'], answer: 0, explain: 'A geszt a törzs belseje: sok fafajnál sötétebb és tartósabb, mint a szijács.' }
+        { q: 'Mi a geszt?', options: ['A fa belső, idősebb, elhalt része', 'A kéreg alatti osztódó réteg', 'A tavaszi évgyűrű-rész', 'A fa külső, fiatalabb, élő, világos része'], answer: 0, explain: 'A geszt a törzs belseje: sok fafajnál sötétebb és tartósabb, mint a szijács.' }
       ]
     },
     {
@@ -97,7 +97,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért páratlan a rétegek száma a rétegelt lemezben?', options: ['Mert így olcsóbb', 'Hogy a két külső réteg rostiránya azonos legyen, és ne vetemedjen', 'Mert a gép csak így tudja préselni', 'Hogy könnyebb legyen'], answer: 1, explain: 'Páratlan rétegszámnál a lemez a középső rétegre szimmetrikus, ezért kiegyensúlyozott.' },
+        { q: 'Miért páratlan a rétegek száma a rétegelt lemezben?', options: ['Mert így olcsóbb', 'Hogy a két külső réteg rostiránya azonos legyen, és ne vetemedjen', 'Mert a préselőgép csak páratlan számú réteget tud egyszerre préselni', 'Hogy könnyebb legyen'], answer: 1, explain: 'Páratlan rétegszámnál a lemez a középső rétegre szimmetrikus, ezért kiegyensúlyozott.' },
         { q: 'Mekkora egy 2 m × 0,5 m × 0,04 m-es palló térfogata?', options: ['0,4 m³', '0,004 m³', '0,04 m³', '4 m³'], answer: 2, explain: '2 · 0,5 · 0,04 = 0,04 m³.' },
         { q: 'Melyik lapot szokták választani profilmarású, festett ajtófronthoz?', options: ['MDF', 'OSB', 'Forgácslap', 'Szélezetlen deszka'], answer: 0, explain: 'Az MDF homogén, a belseje is tömör, ezért szépen marható és festhető.' }
       ]
@@ -134,8 +134,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen irányban gyalulnak, hogy ne szakadjon ki a fa?', options: ['Mindig a rostiránnyal (a szálak mentén)', 'Mindig rostiránnyal szemben', 'Keresztben a rostokra', 'Mindegy'], answer: 0, explain: 'Szemben gyalulva a vas befeszül a rostok alá és kiszakítja őket.' },
-        { q: 'Hogyan ellenőrizhető egy keret derékszöge a legegyszerűbben?', options: ['Ránézéssel', 'A két átló megmérésével: egyenlők legyenek', 'A súlya megmérésével', 'Vízmértékkel'], answer: 1, explain: 'Ha egy négyszög két átlója egyenlő, és a szemközti oldalai is, akkor téglalap, tehát minden sarka derékszögű.' },
+        { q: 'Milyen irányban gyalulnak, hogy ne szakadjon ki a fa?', options: ['Mindig a rostiránnyal (a szálak mentén)', 'Mindig rostiránnyal szemben, hogy simább legyen', 'Keresztben a rostokra', 'Mindegy'], answer: 0, explain: 'Szemben gyalulva a vas befeszül a rostok alá és kiszakítja őket.' },
+        { q: 'Hogyan ellenőrizhető egy keret derékszöge a legegyszerűbben?', options: ['Ránézéssel', 'A két átló megmérésével: egyenlők legyenek', 'A két szemközti oldal összemérésével: egyenlők legyenek', 'Vízmértékkel'], answer: 1, explain: 'Ha egy négyszög két átlója egyenlő, és a szemközti oldalai is, akkor téglalap, tehát minden sarka derékszögű.' },
         { q: 'Mit mutat a tolómérő, ha a nóniusz 0-ja 12 és 13 mm között van, és a 4. vonala egyezik?', options: ['12,04 mm', '16 mm', '12,4 mm', '13,4 mm'], answer: 2, explain: '12 mm + 4 · 0,1 mm = 12,4 mm.' }
       ]
     },
@@ -172,9 +172,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi akadályozza meg a körfűrésznél, hogy a vágat összezáródjon a fűrészlap mögött?', options: ['A tolófa', 'A hasítóék (résnyitó ék)', 'A szögvezető', 'A porelszívó'], answer: 1, explain: 'A hasítóék a lap mögött nyitva tartja a vágatot, így a hátsó fogak nem kapják el a fát.' },
+        { q: 'Mi akadályozza meg a körfűrésznél, hogy a vágat összezáródjon a fűrészlap mögött?', options: ['A tolófa', 'A hasítóék (résnyitó ék)', 'A párhuzamvezető (ütköző)', 'A porelszívó'], answer: 1, explain: 'A hasítóék a lap mögött nyitva tartja a vágatot, így a hátsó fogak nem kapják el a fát.' },
         { q: 'Mikor kötelező a hallásvédő viselése?', options: ['70 dB(A) felett', '85 dB(A) felett', 'Csak 120 dB(A) felett', 'Soha, csak ajánlott'], answer: 1, explain: '80 dB(A) felett biztosítani kell a hallásvédőt, 85 dB(A) felett viselni is kötelező.' },
-        { q: 'Miért nem szabad kesztyűt viselni forgó szerszámú gépnél?', options: ['Mert csúszik', 'Mert a forgó szerszám elkaphatja és behúzhatja a kezet', 'Mert a kesztyű drága', 'Mert a gép nem indul el'], answer: 1, explain: 'A kesztyű anyagát megragadja a kés vagy a fűrészlap, és a kezed a szerszámba rántja.' }
+        { q: 'Miért nem szabad kesztyűt viselni forgó szerszámú gépnél?', options: ['Mert csúszik', 'Mert a forgó szerszám elkaphatja és behúzhatja a kezet', 'Mert a kesztyűben izzad a kéz, és rosszabb lesz a fogás a munkadarabon', 'Mert a gép nem indul el'], answer: 1, explain: 'A kesztyű anyagát megragadja a kés vagy a fűrészlap, és a kezed a szerszámba rántja.' }
       ]
     },
     {
@@ -220,8 +220,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért erős húzásra is a fecskefarkas kötés?', options: ['Mert csavarral rögzítik', 'Mert a ferde fogak csak egy irányban húzhatók ki', 'Mert különleges ragasztó kell hozzá', 'Mert mindig keményfából készül'], answer: 1, explain: 'A fecskefarok alak miatt a kötés a húzás irányában mechanikusan is reteszel.' },
-        { q: 'Melyik ragasztót érdemes választani konyhai, időnként nedves helyre kerülő bútorhoz?', options: ['D1-es papírragasztó', 'D3-as PVAc faragasztó', 'Ragasztószalag', 'Csontenyv'], answer: 1, explain: 'A D3-as faenyv időnként nedves beltéri környezetet is kibír.' },
+        { q: 'Miért erős húzásra is a fecskefarkas kötés?', options: ['Mert csavarral rögzítik', 'Mert a ferde fogak csak egy irányban húzhatók ki', 'Mert különleges, vízálló ragasztó kell hozzá, ami erősebb', 'Mert mindig keményfából készül'], answer: 1, explain: 'A fecskefarok alak miatt a kötés a húzás irányában mechanikusan is reteszel.' },
+        { q: 'Melyik ragasztót érdemes választani konyhai, időnként nedves helyre kerülő bútorhoz?', options: ['D1-es papírragasztó', 'D3-as PVAc faragasztó', 'D1-es PVAc faragasztó', 'Csontenyv'], answer: 1, explain: 'A D3-as faenyv időnként nedves beltéri környezetet is kibír.' },
         { q: 'Miért nem fog a pác azon a helyen, ahol a ragasztó kifolyt és beszáradt?', options: ['Mert a ragasztó lezárja a fa pórusait', 'Mert a ragasztó kifehéríti a fát', 'Mert a pác reagál a ragasztóval és elpárolog', 'Fog, ez csak tévhit'], answer: 0, explain: 'A beszáradt ragasztóréteg nem szívja be a pácot, ezért ott világos folt marad. Ezért kell a kifolyó ragasztót gondosan eltávolítani.' }
       ]
     },
@@ -258,7 +258,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik a legfinomabb csiszolópapír a felsoroltak közül?', options: ['P80', 'P120', 'P180', 'P320'], answer: 3, explain: 'Minél nagyobb a P-szám, annál finomabb a szemcse.' },
-        { q: 'Hogyan tárolják a lenolajos rongyot munka után?', options: ['Összegyűrve a szemetesben', 'Kiterítve kültéren szárítva, vagy vízzel teli, zárt fémdobozban', 'Műanyag zacskóban a polcon', 'A radiátoron'], answer: 1, explain: 'Az olajos rongy száradás közben melegszik, és összegyűrve magától meggyulladhat.' },
+        { q: 'Hogyan tárolják a lenolajos rongyot munka után?', options: ['Összegyűrve a szemetesben', 'Kiterítve kültéren szárítva, vagy vízzel teli, zárt fémdobozban', 'Összehajtva, egy jól lezárt műanyag zacskóban a műhely polcán, száraz helyen', 'A radiátoron'], answer: 1, explain: 'Az olajos rongy száradás közben melegszik, és összegyűrve magától meggyulladhat.' },
         { q: 'Miért kell a magas szekrényt a falhoz rögzíteni?', options: ['Hogy ne kopjon a padló', 'Felborulás ellen', 'Hogy jobban záródjanak az ajtók', 'Csak esztétikai okból'], answer: 1, explain: 'A kihúzott fiókok vagy egy felmászó gyerek súlya alatt a szabadon álló magas bútor felborulhat.' }
       ]
     }

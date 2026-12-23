@@ -32,9 +32,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik sejtalkotóban zajlik a sejtlégzés?', options: ['Riboszóma', 'Golgi-készülék', 'Mitokondrium', 'Sejtmag'], answer: 2, explain: 'A mitokondrium a sejt „erőműve”: itt bomlik le a glükóz oxigén segítségével, és ATP keletkezik.' },
-        { q: 'Mi hiányzik a prokarióta sejtből?', options: ['Sejtmembrán', 'Riboszóma', 'DNS', 'Valódi sejtmag'], answer: 3, explain: 'A baktériumok DNS-e nincs maghártyával körülvéve. Riboszómájuk és membránjuk viszont van.' },
-        { q: 'Melyik sejtalkotó csak a növényi sejtben található meg?', options: ['Zöld színtest', 'Mitokondrium', 'Riboszóma', 'Sejtmembrán'], answer: 0, explain: 'A zöld színtest (és a sejtfal) növényi sajátosság. Mitokondriuma a növényi sejtnek is van!' },
-        { q: 'Mit nevezünk ozmózisnak?', options: ['Az oldott anyag aktív szállítását', 'A víz diffúzióját féligáteresztő hártyán át', 'A fehérjék csomagolását', 'A sejt osztódását'], answer: 1, explain: 'Az ozmózis során a víz a hígabb oldat felől a töményebb felé áramlik a hártyán keresztül.' }
+        { q: 'Mi hiányzik a prokarióta sejtből?', options: ['Sejtmembrán', 'Riboszóma', 'Örökítőanyag (DNS)', 'Valódi sejtmag'], answer: 3, explain: 'A baktériumok DNS-e nincs maghártyával körülvéve. Riboszómájuk és membránjuk viszont van.' },
+        { q: 'Melyik sejtalkotó csak a növényi sejtben található meg?', options: ['Zöld színtest', 'Mitokondrium', 'Golgi-készülék', 'Sejtmembrán'], answer: 0, explain: 'A zöld színtest (és a sejtfal) növényi sajátosság. Mitokondriuma a növényi sejtnek is van!' },
+        { q: 'Mit nevezünk ozmózisnak?', options: ['Az oldott anyag aktív szállítását ATP felhasználásával', 'A víz diffúzióját féligáteresztő hártyán át', 'A fehérjék csomagolását', 'A sejt osztódását'], answer: 1, explain: 'Az ozmózis során a víz a hígabb oldat felől a töményebb felé áramlik a hártyán keresztül.' }
       ]
     },
     {
@@ -62,7 +62,7 @@ STUDIE.addSubject({
         { q: 'Hány sejt keletkezik egy sejtből a meiózis végén?', options: ['2 diploid', '4 diploid', '4 haploid', '2 haploid'], answer: 2, explain: 'Két osztódás követi egymást, és közben felére csökken a kromoszómaszám: 4 haploid sejt lesz.' },
         { q: 'Melyik szakaszban rendeződnek a kromoszómák a sejt középsíkjába?', options: ['Profázis', 'Metafázis', 'Anafázis', 'Telofázis'], answer: 1, explain: 'A metafázisban a kromoszómák az egyenlítői síkban sorakoznak fel, ilyenkor a legjobban láthatók.' },
         { q: 'Hány kromoszóma van egy emberi hímivarsejtben?', options: ['23', '46', '92', '22'], answer: 0, explain: 'Az ivarsejtek haploidok: n = 23 kromoszóma (22 testi + 1 ivari kromoszóma).' },
-        { q: 'Mikor kettőződik meg a DNS?', options: ['A metafázisban', 'A megtermékenyítéskor', 'A telofázisban', 'Az interfázis S-szakaszában'], answer: 3, explain: 'A replikáció az osztódás előtt, az interfázisban történik, így mindkét utódsejt teljes DNS-készletet kap.' }
+        { q: 'Mikor kettőződik meg a DNS?', options: ['A sejtosztódás profázisában', 'A megtermékenyítéskor', 'A telofázisban', 'Az interfázis S-szakaszában'], answer: 3, explain: 'A replikáció az osztódás előtt, az interfázisban történik, így mindkét utódsejt teljes DNS-készletet kap.' }
       ]
     },
     {
@@ -119,8 +119,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik szívüregből indul ki az aorta?', options: ['Jobb pitvar', 'Bal kamra', 'Jobb kamra', 'Bal pitvar'], answer: 1, explain: 'A bal kamra pumpálja a vért az aortába, a nagy vérkörbe.' },
         { q: 'Milyen vér folyik a tüdőartériában?', options: ['Oxigénszegény', 'Oxigéndús', 'Nincs benne vér', 'Csak vérplazma'], answer: 0, explain: 'A tüdőartéria a jobb kamrából viszi az oxigénszegény vért a tüdőbe. Az „artéria” az irányt jelöli: a szívtől elfelé.' },
-        { q: 'Hol történik a gázcsere a tüdőben?', options: ['A légcsőben', 'A gégében', 'A hörgőkben', 'A léghólyagocskákban'], answer: 3, explain: 'A léghólyagocskák vékony falán és a hajszálereken át diffundál az O₂ és a CO₂.' },
-        { q: 'Mi szállítja az oxigént a vérben?', options: ['A fehérvérsejtek', 'A vérlemezkék', 'A vörösvérsejtek hemoglobinja', 'A vérplazma glükóza'], answer: 2, explain: 'A hemoglobin vasat tartalmazó fehérje, ez köti meg az oxigént.' }
+        { q: 'Hol történik a gázcsere a tüdőben?', options: ['A légcsőben', 'A gégében', 'A mellhártya üregében', 'A léghólyagocskákban'], answer: 3, explain: 'A léghólyagocskák vékony falán és a hajszálereken át diffundál az O₂ és a CO₂.' },
+        { q: 'Mi szállítja az oxigént a vérben?', options: ['A vérplazma oldott fehérjéi', 'A vérlemezkék', 'A vörösvérsejtek hemoglobinja', 'A fehérvérsejtek hemoglobinja'], answer: 2, explain: 'A hemoglobin vasat tartalmazó fehérje, ez köti meg az oxigént.' }
       ]
     },
     {
@@ -146,9 +146,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a reflexív helyes sorrendje?', options: ['Receptor → mozgatóneuron → központ → érzőneuron → izom', 'Izom → érzőneuron → központ → receptor', 'Receptor → érzőneuron → központ → mozgatóneuron → végrehajtó szerv', 'Központ → receptor → izom'], answer: 2, explain: 'Az inger a receptorból érzőneuronon jut a központba, onnan mozgatóneuronon a végrehajtó szervhez.' },
+        { q: 'Mi a reflexív helyes sorrendje?', options: ['Receptor → mozgatóneuron → központ → érzőneuron → végrehajtó szerv', 'Izom → érzőneuron → központ → receptor', 'Receptor → érzőneuron → központ → mozgatóneuron → végrehajtó szerv', 'Központ → receptor → izom'], answer: 2, explain: 'Az inger a receptorból érzőneuronon jut a központba, onnan mozgatóneuronon a végrehajtó szervhez.' },
         { q: 'Melyik hormon csökkenti a vércukorszintet?', options: ['Inzulin', 'Adrenalin', 'Glukagon', 'Tiroxin'], answer: 0, explain: 'Az inzulin segíti a glükóz felvételét a sejtekbe. A glukagon és az adrenalin emeli a vércukrot.' },
-        { q: 'Mi az epe szerepe?', options: ['Fehérjét bont', 'Keményítőt bont', 'Vizet szív vissza', 'Emulgeálja a zsírokat'], answer: 3, explain: 'Az epében nincs emésztőenzim; apró cseppekre oszlatja a zsírt, így a hasnyál lipáza könnyebben bontja.' },
+        { q: 'Mi az epe szerepe?', options: ['Fehérjét bont', 'Keményítőt bont', 'Felszívja a zsírsavakat', 'Emulgeálja a zsírokat'], answer: 3, explain: 'Az epében nincs emésztőenzim; apró cseppekre oszlatja a zsírt, így a hasnyál lipáza könnyebben bontja.' },
         { q: 'Hol szívódik fel a tápanyagok nagy része?', options: ['A gyomorban', 'A vékonybélben', 'A vastagbélben', 'A nyelőcsőben'], answer: 1, explain: 'A vékonybél bolyhai és mikrobolyhai hatalmas felszívó felületet biztosítanak.' }
       ]
     },
@@ -176,10 +176,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a természetes szelekció lényege?', options: ['Az élőlények szándékosan alkalmazkodnak', 'A jobban alkalmazkodott egyedek többet szaporodnak', 'Minden utód életben marad', 'A szerzett tulajdonságok öröklődnek'], answer: 1, explain: 'A szelekció a meglévő változatosságból válogat: a sikeresebb egyedek adják tovább a génjeiket. A szerzett tulajdonságok (pl. edzett izom) nem öröklődnek.' },
-        { q: 'Melyik szervezet lebontó?', options: ['Tölgyfa', 'Őz', 'Farkas', 'Penészgomba'], answer: 3, explain: 'A gombák és baktériumok bontják le az elhalt szerves anyagot. A tölgy termelő, az őz növényevő, a farkas ragadozó.' },
+        { q: 'Mi a természetes szelekció lényege?', options: ['Az élőlények szándékosan, akaratlagosan alkalmazkodnak a környezethez', 'A jobban alkalmazkodott egyedek többet szaporodnak', 'Minden utód életben marad', 'A szerzett tulajdonságok öröklődnek'], answer: 1, explain: 'A szelekció a meglévő változatosságból válogat: a sikeresebb egyedek adják tovább a génjeiket. A szerzett tulajdonságok (pl. edzett izom) nem öröklődnek.' },
+        { q: 'Melyik szervezet lebontó?', options: ['Fenyőcincér', 'Őz', 'Farkas', 'Penészgomba'], answer: 3, explain: 'A gombák és baktériumok bontják le az elhalt szerves anyagot. A tölgy termelő, az őz növényevő, a farkas ragadozó.' },
         { q: 'Egy táplálékláncban a termelők 10 000 kJ energiát kötnek meg. Nagyjából mennyi jut a másodlagos fogyasztókhoz?', options: ['1000 kJ', '10 000 kJ', '100 kJ', '10 kJ'], answer: 2, explain: 'Szintenként kb. 10% adódik tovább: 10 000 → 1000 (elsődleges) → 100 kJ (másodlagos fogyasztók).' },
-        { q: 'Mi az ökoszisztéma?', options: ['Egy faj összes egyede', 'Az életközösség és élettelen környezete együtt', 'Csak a növények egy területen', 'Egy tápláléklánc'], answer: 1, explain: 'Az ökoszisztéma az élő (biotikus) és élettelen (abiotikus) tényezők egységes rendszere.' }
+        { q: 'Mi az ökoszisztéma?', options: ['Egy faj összes egyede', 'Az életközösség és élettelen környezete együtt', 'Egy terület összes élőlénye, a környezet nélkül', 'Egy tápláléklánc'], answer: 1, explain: 'Az ökoszisztéma az élő (biotikus) és élettelen (abiotikus) tényezők egységes rendszere.' }
       ]
     }
   ]

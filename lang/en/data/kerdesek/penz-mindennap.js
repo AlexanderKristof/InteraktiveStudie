@@ -8,8 +8,6 @@ STUDIE.addLang('en', {
 "65 év": "65 years",
 "150 000 Ft": "150 000 HUF",
 "100 000 Ft": "100 000 HUF",
-"Soha": "Never",
-"Egyik sem": "All",
 "Nem": "No",
 "Nincs": "No",
 "Semmit": "Nothing",

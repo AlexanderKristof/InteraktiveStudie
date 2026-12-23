@@ -60,10 +60,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik két folyó között terült el Mezopotámia?', options: ['A Duna és a Tisza', 'A Tigris és az Eufrátesz', 'A Nílus és a Jordán', 'A Rajna és a Rhône'], answer: 1, explain: 'A név jelentése „folyóköz”: a Tigris és az Eufrátesz vize táplálta a földeket.' },
-        { q: 'Melyik esemény történt korábban?', options: ['Kheopsz piramisának elkészülte (Kr. e. 2560 körül)', 'Hammurapi törvényei (Kr. e. 1750 körül)', 'Tutanhamon halála (Kr. e. 1323 körül)', 'Mindhárom egyszerre'], answer: 0, explain: 'Kr. e. visszafelé számolunk: a nagyobb szám a régebbi időpont.' },
-        { q: 'Miért volt olyan fontos a Nílus Egyiptomnak?', options: ['Mert sós vize volt', 'Mert áradása termékeny iszapot hagyott a földeken', 'Mert elválasztotta az országot Mezopotámiától', 'Mert rajta szállították a jeget'], answer: 1, explain: 'Az esőtlen országban a Nílus áradása tette lehetővé a földművelést.' },
-        { q: 'Mit jelent az, hogy az őskori ember gyűjtögető volt?', options: ['Pénzérméket gyűjtött', 'Vadon termő növényeket, bogyókat, gyökereket gyűjtött élelemnek', 'Kincseket gyűjtött a sírokba', 'Agyagtáblákat gyűjtött'], answer: 1, explain: 'A vadászat mellett a vadon termő növények gyűjtése adta az élelem nagy részét.' }
+        { q: 'Melyik két folyó között terült el Mezopotámia?', options: ['Az Orontész és a Jordán', 'A Tigris és az Eufrátesz', 'A Nílus és a Jordán', 'Az Amu-darja és a Szir-darja'], answer: 1, explain: 'A név jelentése „folyóköz”: a Tigris és az Eufrátesz vize táplálta a földeket.' },
+        { q: 'Melyik esemény történt korábban?', options: ['Kheopsz piramisa (Kr. e. 2560 körül)', 'Hammurapi törvényei (Kr. e. 1750 körül)', 'Tutanhamon halála (Kr. e. 1323 körül)', 'A trójai háború (Kr. e. 1200 körül)'], answer: 0, explain: 'Kr. e. visszafelé számolunk: a nagyobb szám a régebbi időpont.' },
+        { q: 'Miért volt olyan fontos a Nílus Egyiptomnak?', options: ['Mert sós vize volt', 'Mert áradása termékeny iszapot hagyott', 'Mert elválasztotta az országot Mezopotámiától', 'Mert a homokviharok ellen védőfalként szolgált'], answer: 1, explain: 'Az esőtlen országban a Nílus áradása tette lehetővé a földművelést.' },
+        { q: 'Mit jelent az, hogy az őskori ember gyűjtögető volt?', options: ['Pénzérméket gyűjtött', 'Vadon termő növényeket gyűjtött élelemnek', 'Kincseket gyűjtött a sírokba', 'Kagylókat és csigaházakat gyűjtött fizetőeszköznek'], answer: 1, explain: 'A vadászat mellett a vadon termő növények gyűjtése adta az élelem nagy részét.' }
       ]
     },
     {
@@ -118,10 +118,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miben különbözött Spárta Athéntól?', options: ['Spártában a katonai nevelés volt a legfontosabb', 'Spártában született a demokrácia', 'Spárta római város volt', 'Spártában nem voltak katonák'], answer: 0, explain: 'A spártai fiúkat 7 éves koruktól katonának nevelték. A demokrácia Athénban született.' },
+        { q: 'Miben különbözött Spárta Athéntól?', options: ['Spártában a katonai nevelés volt a legfontosabb', 'Spártában született meg a demokrácia és a színház', 'Spárta római város volt', 'Spártában nem voltak katonák'], answer: 0, explain: 'A spártai fiúkat 7 éves koruktól katonának nevelték. A demokrácia Athénban született.' },
         { q: 'Ki volt az első római császár?', options: ['Romulus', 'Julius Caesar', 'Nagy Sándor', 'Augustus'], answer: 3, explain: 'Augustus Kr. e. 27-ben lett az első császár. Caesart megölték, mielőtt uralma állandósult volna.' },
         { q: 'Mi Szombathely római neve?', options: ['Sopianae', 'Savaria', 'Aquincum', 'Scarbantia'], answer: 1, explain: 'Savaria = Szombathely, Sopianae = Pécs, Aquincum = Óbuda, Scarbantia = Sopron.' },
-        { q: 'Milyen esemény emlékét őrzi a maratoni futás?', options: ['Egy görög győzelmet a perzsák felett', 'Róma alapítását', 'Az első olimpiát', 'A Colosseum megnyitását'], answer: 0, explain: 'Kr. e. 490-ben Marathónnál az athéniak legyőzték a perzsákat; a legenda szerint egy futár vitte a hírt Athénba.' }
+        { q: 'Milyen esemény emlékét őrzi a maratoni futás?', options: ['Egy görög győzelmet a perzsák felett', 'Róma alapítását', 'Az első olimpiát', 'Egy spártai győzelmet az athéniak felett'], answer: 0, explain: 'Kr. e. 490-ben Marathónnál az athéniak legyőzték a perzsákat; a legenda szerint egy futár vitte a hírt Athénba.' }
       ]
     },
     {
@@ -175,9 +175,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen sorrendben lett valaki lovag?', options: ['Fegyverhordozó → apród → lovag', 'Apród → fegyverhordozó → lovag', 'Inas → legény → lovag', 'Lovag → apród → fegyverhordozó'], answer: 1, explain: 'Kb. 7 évesen apród, 14 évesen fegyverhordozó, 21 évesen lovaggá ütötték.' },
-        { q: 'Mi volt Szent Benedek szabályzatának jelmondata?', options: ['„Imádkozzál és dolgozzál!”', '„Minden út Rómába vezet.”', '„Isten, haza, szabadság”', '„Szemet szemért”'], answer: 0, explain: 'A bencések az imát és a munkát egyaránt fontosnak tartották.' },
-        { q: 'Ki készíthetett mesterremeket?', options: ['A jobbágy', 'Az apród', 'A céhbe tartozó legény, aki mester akart lenni', 'A szerzetes'], answer: 2, explain: 'A legény a mesterremek elkészítésével bizonyította tudását, és utána nyithatott saját műhelyt.' },
-        { q: 'Miért másolták kézzel a könyveket a középkori kolostorokban?', options: ['Mert úgy szebb volt', 'Mert a pápa megtiltotta a nyomtatást', 'Mert a gépek túl drágák voltak', 'Mert a könyvnyomtatást még nem találták fel'], answer: 3, explain: 'A könyvnyomtatás Európában csak az 1450-es években terjedt el.' }
+        { q: 'Mi volt Szent Benedek szabályzatának jelmondata?', options: ['„Imádkozzál és dolgozzál!”', '„Minden út Rómába vezet.”', '„Szegénység, tisztaság, engedelmesség”', '„Szemet szemért”'], answer: 0, explain: 'A bencések az imát és a munkát egyaránt fontosnak tartották.' },
+        { q: 'Ki készíthetett mesterremeket?', options: ['A jobbágy', 'A céhmester tanítványa, az inas', 'A céhbe tartozó legény', 'A szerzetes'], answer: 2, explain: 'A legény a mesterremek elkészítésével bizonyította tudását, és utána nyithatott saját műhelyt.' },
+        { q: 'Miért másolták kézzel a könyveket a középkori kolostorokban?', options: ['Mert úgy szebb volt', 'Mert a pápa megtiltotta a könyvek nyomtatását', 'Mert a gépek túl drágák voltak', 'Mert a könyvnyomtatást még nem találták fel'], answer: 3, explain: 'A könyvnyomtatás Európában csak az 1450-es években terjedt el.' }
       ]
     },
     {
@@ -234,9 +234,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hová akart eljutni Kolumbusz, amikor nyugatra hajózott?', options: ['Amerikába', 'Indiába', 'Ausztráliába', 'Az Északi-sarkra'], answer: 1, explain: 'Kolumbusz Indiát kereste; haláláig nem tudta, hogy egy új földrészre jutott.' },
-        { q: 'Mit bizonyított Magellán expedíciója?', options: ['Hogy a Föld lapos', 'Hogy Amerika Ázsia része', 'Hogy a Föld körbehajózható, tehát gömb alakú', 'Hogy Indiába nincs tengeri út'], answer: 2, explain: 'A Victoria nyugat felé indulva keletről érkezett vissza Spanyolországba.' },
+        { q: 'Mit bizonyított Magellán expedíciója?', options: ['Hogy Indiába nyugat felé rövidebb az út, mint keletre', 'Hogy Amerika Ázsia része', 'Hogy a Föld körbehajózható, tehát gömb alakú', 'Hogy Indiába nincs tengeri út'], answer: 2, explain: 'A Victoria nyugat felé indulva keletről érkezett vissza Spanyolországba.' },
         { q: 'Melyik növény NEM Amerikából került Európába?', options: ['Burgonya', 'Paprika', 'Kukorica', 'Búza'], answer: 3, explain: 'A búzát már az ókor óta termesztették Európában; a burgonya, a paprika és a kukorica amerikai eredetű.' },
-        { q: 'Mi volt Luther Márton egyik fő tanítása?', options: ['Az üdvösség alapja a hit, és a hit forrása a Biblia', 'A búcsúcédulák vásárlása a legfontosabb', 'A Bibliát csak latinul szabad olvasni', 'A templomokat le kell rombolni'], answer: 0, explain: 'Luther ezért fordította le a Bibliát németre: mindenki maga olvashassa.' }
+        { q: 'Mi volt Luther Márton egyik fő tanítása?', options: ['Az üdvösség alapja a hit, és a hit forrása a Biblia', 'A búcsúcédulák vásárlása a legfontosabb az üdvösséghez', 'A Bibliát csak latinul szabad olvasni', 'A templomokat le kell rombolni'], answer: 0, explain: 'Luther ezért fordította le a Bibliát németre: mindenki maga olvashassa.' }
       ]
     },
     {
@@ -296,9 +296,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kit nevezünk második honalapítónak?', options: ['Árpádot', 'IV. Bélát', 'Hunyadi Mátyást', 'Kossuth Lajost'], answer: 1, explain: 'IV. Béla a tatárjárás után újjáépítette az országot, kővárakat építtetett és telepeseket hívott be.' },
-        { q: 'Minek az emlékére szól a déli harangszó?', options: ['A honfoglalásnak', 'A muhi csatának', 'A nándorfehérvári diadalnak (1456)', 'Mátyás koronázásának'], answer: 2, explain: 'Hunyadi János 1456-ban győzött Nándorfehérvárnál.' },
+        { q: 'Minek az emlékére szól a déli harangszó?', options: ['A honfoglalásnak', 'A mohácsi csata hőseinek (1526)', 'A nándorfehérvári diadalnak', 'Mátyás koronázásának'], answer: 2, explain: 'Hunyadi János 1456-ban győzött Nándorfehérvárnál.' },
         { q: 'Kinek a nevéhez fűződik a Magyar Tudományos Akadémia alapítása?', options: ['Petőfi Sándor', 'II. Rákóczi Ferenc', 'Szent István', 'Széchenyi István'], answer: 3, explain: 'Széchenyi 1825-ben egyévi jövedelmét ajánlotta fel az Akadémia alapítására.' },
-        { q: 'Mit nyomtattak ki 1848. március 15-én cenzúra nélkül?', options: ['A 12 pontot és a Nemzeti dalt', 'A Hitel című könyvet', 'A Budai Krónikát', 'Szent István Intelmeit'], answer: 0, explain: 'Ezzel a nap jelképévé vált a sajtószabadság és a forradalom.' }
+        { q: 'Mit nyomtattak ki 1848. március 15-én cenzúra nélkül?', options: ['A 12 pontot és a Nemzeti dalt', 'A Hitel című könyvet és a Szózatot', 'A Budai Krónikát', 'Szent István Intelmeit'], answer: 0, explain: 'Ezzel a nap jelképévé vált a sajtószabadság és a forradalom.' }
       ]
     },
     {
@@ -355,10 +355,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi indította el az első világháborút?', options: ['A berlini fal leomlása', 'A szarajevói merénylet 1914-ben', 'Lengyelország megtámadása', 'A trianoni békeszerződés'], answer: 1, explain: 'Ferenc Ferdinánd trónörökös meggyilkolása után néhány hét alatt kitört a háború.' },
-        { q: 'Mit nevezünk holokausztnak?', options: ['Egy első világháborús csatát', 'A berlini fal építését', 'A zsidók és más csoportok tömeges meggyilkolását a nácik által', 'Az 1956-os forradalmat'], answer: 2, explain: 'A holokausztban kb. 6 millió zsidó embert gyilkoltak meg; áldozatai lettek romák és mások is.' },
+        { q: 'Mi indította el az első világháborút?', options: ['A berlini fal leomlása', 'A szarajevói merénylet 1914-ben', 'Lengyelország megtámadása 1939-ben', 'A trianoni békeszerződés'], answer: 1, explain: 'Ferenc Ferdinánd trónörökös meggyilkolása után néhány hét alatt kitört a háború.' },
+        { q: 'Mit nevezünk holokausztnak?', options: ['A második világháború utáni kitelepítéseket', 'A berlini fal építését', 'A zsidók és más csoportok náci népirtását', 'Az 1956-os forradalmat'], answer: 2, explain: 'A holokausztban kb. 6 millió zsidó embert gyilkoltak meg; áldozatai lettek romák és mások is.' },
         { q: 'Mikor tört ki az 1956-os forradalom?', options: ['Március 15-én', 'Augusztus 20-án', 'November 4-én', 'Október 23-án'], answer: 3, explain: 'Október 23-a nemzeti ünnep. November 4-én a szovjet hadsereg leverte a forradalmat.' },
-        { q: 'Mit jelent a rendszerváltás?', options: ['Az átmenetet a diktatúrából a demokráciába', 'A királyság visszaállítását', 'A Szovjetunióhoz való csatlakozást', 'Az első világháború végét'], answer: 0, explain: '1989–1990-ben Magyarországon békésen, szabad választásokkal valósult meg a demokrácia.' }
+        { q: 'Mit jelent a rendszerváltás?', options: ['Az átmenetet a diktatúrából a demokráciába', 'A királyság visszaállítását', 'A Szovjetunióhoz való csatlakozást 1945-ben', 'Az első világháború végét'], answer: 0, explain: '1989–1990-ben Magyarországon békésen, szabad választásokkal valósult meg a demokrácia.' }
       ]
     }
   ]

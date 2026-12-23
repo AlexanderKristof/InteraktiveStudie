@@ -35,7 +35,7 @@ STUDIE.addQuestions('matematika', {
     { q: 'Hogyan fejezhető ki a gyorsulás az s = a · t²/2 képletből?', options: ['a = s/(2t²)', 'a = 2s/t²', 'a = 2s · t²', 'a = s · t²/2'], answer: 1, explain: 'Szorozz 2-vel: 2s = a · t², majd ossz t²-tel: a = 2s/t².' },
     { q: 'Egy szám háromszorosánál 8-cal kisebb szám 31. Melyik ez a szám?', options: ['39', '11', '7,67', '13'], answer: 3, explain: 'Az egyenlet: 3x − 8 = 31. Adj hozzá 8-at: 3x = 39, ossz 3-mal: x = 13.' },
     { q: 'Anna háromszor annyi idős, mint az öccse, és együtt 24 évesek. Hány éves Anna?', options: ['6', '8', '21', '18'], answer: 3, explain: 'Ha az öcs x éves, Anna 3x: x + 3x = 24, tehát 4x = 24, x = 6. Anna 3 · 6 = 18 éves.' },
-    { q: 'Melyik egyenletnek nincs megoldása?', options: ['2x + 1 = x + 5', '2(x + 1) = 2x + 5', '3x = 0', 'x + 2 = 2 + x'], answer: 1, explain: 'A zárójelbontás után 2x + 2 = 2x + 5, azaz 2 = 5, ami sosem igaz. A 3x = 0 megoldása x = 0, az x + 2 = 2 + x pedig minden x-re igaz.' }
+    { q: 'Melyik egyenletnek nincs megoldása?', options: ['2(x + 1) = 3x + 5', '2(x + 1) = 2x + 5', '3x = 0', 'x + 2 = 2 + x'], answer: 1, explain: 'A zárójelbontás után 2x + 2 = 2x + 5, azaz 2 = 5, ami sosem igaz. A 3x = 0 megoldása x = 0, az x + 2 = 2 + x pedig minden x-re igaz.' }
   ],
   'linearis-fuggveny': [
     { q: 'Mi a zérushelye az y = −3x + 6 függvénynek?', options: ['x = −2', 'x = 6', 'x = 2', 'x = −3'], answer: 2, explain: '−3x + 6 = 0, tehát −3x = −6, x = 2.' },

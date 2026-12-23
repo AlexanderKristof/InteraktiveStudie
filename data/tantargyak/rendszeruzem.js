@@ -60,8 +60,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mire való az antisztatikus csuklópánt?', options: ['Hogy ne csússzon ki a csavarhúzó', 'Hogy a testedben felgyűlt töltés ne az alkatrészeken át süljön ki', 'Hogy ne rázzon meg a 230 V', 'Hogy ne fázzon a kezed'], answer: 1, explain: 'A csuklópánt a gép vázához köti a testedet, így a sztatikus töltés lassan, veszélytelenül kiegyenlítődik.' },
-        { q: 'Mit csinál a POST?', options: ['Elküldi az e-maileket', 'Telepíti az operációs rendszert', 'Bekapcsoláskor ellenőrzi a fő hardverelemeket', 'Formázza a lemezt'], answer: 2, explain: 'A Power-On Self-Test önellenőrzés: hiba esetén sípkóddal vagy LED-kóddal jelez.' },
+        { q: 'Mire való az antisztatikus csuklópánt?', options: ['Hogy ne csússzon ki a csavarhúzó', 'Hogy a sztatikus töltés ne az alkatrészen át süljön ki', 'Hogy ne rázzon meg a 230 V, ha véletlenül hozzáérsz a táphoz', 'Hogy ne fázzon a kezed'], answer: 1, explain: 'A csuklópánt a gép vázához köti a testedet, így a sztatikus töltés lassan, veszélytelenül kiegyenlítődik.' },
+        { q: 'Mit csinál a POST?', options: ['Elküldi az e-maileket', 'Telepíti az operációs rendszer hiányzó illesztőprogramjait', 'Bekapcsoláskor ellenőrzi a fő hardverelemeket', 'Formázza a lemezt'], answer: 2, explain: 'A Power-On Self-Test önellenőrzés: hiba esetén sípkóddal vagy LED-kóddal jelez.' },
         { q: 'Melyik meghajtó a leggyorsabb általában?', options: ['HDD', 'SATA SSD', 'DVD', 'NVMe SSD'], answer: 3, explain: 'Az NVMe SSD a PCIe buszt használja, így jóval gyorsabb a SATA-korlátos SSD-nél.' }
       ]
     },
@@ -109,8 +109,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mekkora lehet legfeljebb egy fájl FAT32 fájlrendszeren?', options: ['4 MB', '4 GB', '2 TB', 'Nincs korlát'], answer: 1, explain: 'A FAT32 fájlonként 4 GB-ot enged, ezért nagy videókhoz exFAT vagy NTFS kell.' },
-        { q: 'Mit jelent a `chmod 640` jogosultság?', options: ['Mindenki mindent tehet', 'Tulajdonos: olvas, ír; csoport: olvas; mások: semmi', 'Tulajdonos: semmi; mások: minden', 'Csak futtatni lehet'], answer: 1, explain: '6 = 4 + 2 (rw-), 4 = r--, 0 = ---.' },
-        { q: 'Melyik paranccsal nézhető meg Linuxon a gép IP-címét?', options: ['`ls`', '`cd`', '`ip a`', '`pwd`'], answer: 2, explain: 'Az `ip a` (ip address) kiírja az összes hálózati csatoló címeit. Windowson ennek az `ipconfig` felel meg.' }
+        { q: 'Mit jelent a `chmod 640` jogosultság?', options: ['Mindenki mindent tehet', 'Tulajdonos: olvas, ír; csoport: olvas; mások: semmi', 'Tulajdonos: olvas; csoport: olvas, ír; mások: futtat', 'Csak futtatni lehet'], answer: 1, explain: '6 = 4 + 2 (rw-), 4 = r--, 0 = ---.' },
+        { q: 'Melyik paranccsal nézhető meg Linuxon a gép IP-címét?', options: ['`ls`', '`cd`', '`ip a`', '`ipconfig`'], answer: 2, explain: 'Az `ip a` (ip address) kiírja az összes hálózati csatoló címeit. Windowson ennek az `ipconfig` felel meg.' }
       ]
     },
     {
@@ -152,7 +152,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány kiosztható gépcím van egy /24-es alhálózatban?', options: ['256', '255', '254', '24'], answer: 2, explain: '2⁸ = 256 cím, ebből a hálózatcím és a szórási cím nem osztható ki: 254.' },
-        { q: 'Mit jelent, ha egy Windows gép címe 169.254.12.7?', options: ['Kapcsolódott az internethez', 'Nem kapott címet a DHCP-szervertől', 'Ez a router címe', 'IPv6-cím'], answer: 1, explain: 'A 169.254.x.x (APIPA) címet a gép magának adja, ha nem érte el a DHCP-szervert.' },
+        { q: 'Mit jelent, ha egy Windows gép címe 169.254.12.7?', options: ['Sikeresen kapcsolódott az internethez', 'Nem kapott címet a DHCP-szervertől', 'Ez a router címe', 'IPv6-cím'], answer: 1, explain: 'A 169.254.x.x (APIPA) címet a gép magának adja, ha nem érte el a DHCP-szervert.' },
         { q: 'Melyik szolgáltatás fordítja a domainneveket IP-címre?', options: ['DHCP', 'NAT', 'DNS', 'VPN'], answer: 2, explain: 'A DNS a hálózat „telefonkönyve”.' }
       ]
     },
@@ -199,7 +199,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a T568B szabvány szerinti első ér színe?', options: ['fehér-zöld', 'fehér-narancs', 'kék', 'barna'], answer: 1, explain: 'T568B: fehér-narancs, narancs, fehér-zöld, kék, fehér-kék, zöld, fehér-barna, barna.' },
+        { q: 'Mi a T568B szabvány szerinti első ér színe?', options: ['fehér-zöld', 'fehér-narancs', 'egyszínű narancs', 'barna'], answer: 1, explain: 'T568B: fehér-narancs, narancs, fehér-zöld, kék, fehér-kék, zöld, fehér-barna, barna.' },
         { q: 'Milyen hosszú lehet legfeljebb egy UTP-szakasz?', options: ['10 m', '50 m', '100 m', '1 km'], answer: 2, explain: 'A rézalapú Ethernet szakaszhossza 100 m. Ennél nagyobb távra optikai kábel kell.' },
         { q: 'Melyik eszköz köti össze a helyi hálózatot az internettel?', options: ['Switch', 'Hub', 'Router', 'Kábelteszter'], answer: 2, explain: 'A router különböző hálózatok között irányítja a csomagokat, IP-cím alapján.' }
       ]
@@ -237,8 +237,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik RAID-szint nem nyújt semmilyen hibatűrést?', options: ['RAID 0', 'RAID 1', 'RAID 5', 'Mindegyik nyújt'], answer: 0, explain: 'A RAID 0 csak csíkoz: gyors, de egy lemez kiesésekor minden adat elvész.' },
-        { q: 'Mit jelent a 3-2-1 mentési szabályban az „1”?', options: ['Naponta egy mentés', 'Egy példány másik helyszínen', 'Egy lemezből álló RAID', 'Egy rendszergazda'], answer: 1, explain: 'Egy másolat legyen fizikailag máshol, hogy egy tűz vagy betörés se vigyen el mindent.' },
-        { q: 'Mi a hypervisor?', options: ['Egy vírusirtó', 'A virtuális gépeket futtató és felügyelő szoftver', 'Egy gyors SSD', 'A szerverterem vezetője'], answer: 1, explain: 'A hypervisor osztja szét a fizikai gép erőforrásait a virtuális gépek között.' }
+        { q: 'Mit jelent a 3-2-1 mentési szabályban az „1”?', options: ['Naponta egy mentés', 'Egy példány másik helyszínen', 'Egy lemezből álló RAID', 'Egy rendszergazda felel a mentésért'], answer: 1, explain: 'Egy másolat legyen fizikailag máshol, hogy egy tűz vagy betörés se vigyen el mindent.' },
+        { q: 'Mi a hypervisor?', options: ['Egy vírusirtó', 'A virtuális gépeket futtató szoftver', 'Egy gyors SSD', 'A szerverek hőmérsékletét figyelő szoftver'], answer: 1, explain: 'A hypervisor osztja szét a fizikai gép erőforrásait a virtuális gépek között.' }
       ]
     },
     {
@@ -290,9 +290,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik a legerősebb jelszó?', options: ['Jelszo123', 'qwerty', 'kek-bicikli-hajnal-tarsasjatek', 'P@ss1'], answer: 2, explain: 'A hossz számít leginkább: egy négyszavas jelmondat sokkal nehezebben törhető, mint egy rövid, „bonyolultnak látszó” jelszó.' },
-        { q: 'Mi a többfaktoros hitelesítés lényege?', options: ['Kétszer kell beírni a jelszót', 'A jelszó mellé egy másik típusú tényező is kell, pl. telefonos kód', 'Két felhasználónév kell', 'A jelszó kétszer olyan hosszú'], answer: 1, explain: 'Két különböző típusú tényező kell (tudás + birtok vagy biometria), így egy ellopott jelszó nem elég.' },
-        { q: 'Mi véd leginkább a zsarolóvírus okozta adatvesztés ellen?', options: ['RAID 1', 'Erősebb processzor', 'Offline, rendszeresen tesztelt mentés', 'Nagyobb monitor'], answer: 2, explain: 'A RAID a titkosított fájlokat is tükrözi. Csak egy elérhetetlen, visszaállítható mentés segít.' }
+        { q: 'Melyik a legerősebb jelszó?', options: ['Jelszo123', 'qwerty', 'kek-bicikli-hajnal-tea', 'P@ssw0rd2024!Jelszo123'], answer: 2, explain: 'A hossz számít leginkább: egy négyszavas jelmondat sokkal nehezebben törhető, mint egy rövid, „bonyolultnak látszó” jelszó.' },
+        { q: 'Mi a többfaktoros hitelesítés lényege?', options: ['Kétszer kell beírni a jelszót', 'A jelszó mellé egy másik típusú tényező is kell', 'Két különböző jelszó kell, két külön oldalon beírva', 'A jelszó kétszer olyan hosszú'], answer: 1, explain: 'Két különböző típusú tényező kell (tudás + birtok vagy biometria), így egy ellopott jelszó nem elég.' },
+        { q: 'Mi véd leginkább a zsarolóvírus okozta adatvesztés ellen?', options: ['RAID 1', 'Naprakész vírusirtó és tűzfal', 'Offline, rendszeresen tesztelt mentés', 'Folyamatosan csatolt külső mentőlemez'], answer: 2, explain: 'A RAID a titkosított fájlokat is tükrözi. Csak egy elérhetetlen, visszaállítható mentés segít.' }
       ]
     }
   ]

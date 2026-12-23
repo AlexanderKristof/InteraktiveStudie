@@ -84,14 +84,14 @@
     'Kosztolányi 1936-ban halt meg, ezért művei 2007 óta közkincsek.'
   ],
   kviz: [
-    { q: 'Milyen történelmi esemény idején kezdődik a regény?', options: ['A Tanácsköztársaság bukásakor, 1919-ben', 'Az első világháború kitörésekor', 'Az 1848-as forradalom idején', 'A második világháború végén'], answer: 0, explain: 'A nyitány a Tanácsköztársaság bukását ábrázolja.' },
-    { q: 'Ki ajánlja Annát cselédnek Vizyékhez?', options: ['Ficsor, a házmester', 'Moviszter doktor', 'Patikárius Jancsi', 'Katica'], answer: 0, explain: 'Ficsor Anna rokona.' },
-    { q: 'Mi Vizy Kornél foglalkozása?', options: ['Miniszteri tanácsos', 'Orvos', 'Ügyvéd', 'Gyáros'], answer: 0, explain: 'Köpönyegforgató hivatalnok.' },
-    { q: 'Ki csábítja el Annát?', options: ['Patikárius Jancsi', 'Ficsor', 'Vizy Kornél', 'Moviszter doktor'], answer: 0, explain: 'Vizyné léha unokaöccse.' },
+    { q: 'Milyen történelmi esemény idején kezdődik a regény?', options: ['A Tanácsköztársaság bukásakor, 1919-ben', 'Az első világháború kitörésekor, 1914-ben', 'Az 1848-as forradalom idején', 'A második világháború végén'], answer: 0, explain: 'A nyitány a Tanácsköztársaság bukását ábrázolja.' },
+    { q: 'Ki ajánlja Annát cselédnek Vizyékhez?', options: ['Ficsor, a házmester', 'Moviszter doktor', 'Patikárius Jancsi', 'Drumáné, a szomszéd'], answer: 0, explain: 'Ficsor Anna rokona.' },
+    { q: 'Mi Vizy Kornél foglalkozása?', options: ['Miniszteri tanácsos', 'Orvos', 'Egyetemi magántanár', 'Gyáros'], answer: 0, explain: 'Köpönyegforgató hivatalnok.' },
+    { q: 'Ki csábítja el Annát?', options: ['Patikárius Jancsi', 'Ficsor, a házmester', 'Vizy Kornél', 'Moviszter doktor'], answer: 0, explain: 'Vizyné léha unokaöccse.' },
     { q: 'Ki áll ki egyedül Anna mellett a tárgyaláson?', options: ['Moviszter doktor', 'Ficsor', 'Patikárius Jancsi', 'A plébános'], answer: 0, explain: 'Szerinte Annát nem kezelték emberként.' },
-    { q: 'Mikor követi el Anna a gyilkosságot?', options: ['Egy estély éjszakáján, a vendégek távozása után', 'Vasárnap délelőtt, mise idején', 'Karácsony estéjén, ajándékozás közben', 'Rögtön a megérkezése napján'], answer: 0, explain: 'Egész éjjel kiszolgált, aztán a hálószobában tette.' },
-    { q: 'Ki volt Piroska?', options: ['Vizyék kisgyermekként elhunyt lánya', 'Az előző cseléd', 'Anna húga', 'Ficsor felesége'], answer: 0, explain: 'Emléke beárnyékolja Vizyné életét.' },
-    { q: 'Ki tűnik fel a regény utolsó fejezetében, a szomszédok beszélgetésében?', options: ['Maga Kosztolányi Dezső', 'Esti Kornél', 'Babits Mihály', 'Ady Endre'], answer: 0, explain: 'Az író önreflexív gesztusa.' },
+    { q: 'Mikor követi el Anna a gyilkosságot?', options: ['Egy estély éjszakáján', 'Vasárnap délelőtt, mise idején', 'Karácsony estéjén, ajándékozás közben', 'Rögtön a megérkezése napján'], answer: 0, explain: 'Egész éjjel kiszolgált, aztán a hálószobában tette.' },
+    { q: 'Ki volt Piroska?', options: ['Vizyék korán elhunyt kislánya', 'Vizyék előző, elbocsátott cselédje', 'Anna falun maradt húga', 'Ficsor házmester felesége'], answer: 0, explain: 'Emléke beárnyékolja Vizyné életét.' },
+    { q: 'Ki tűnik fel a regény utolsó fejezetében, a szomszédok beszélgetésében?', options: ['Kosztolányi Dezső', 'Esti Kornél', 'Babits Mihály', 'Tersánszky Józsi Jenő'], answer: 0, explain: 'Az író önreflexív gesztusa.' },
     { q: 'Melyik folyóiratban jelent meg először a regény?', options: ['A Nyugatban', 'A Kortársban', 'A Pesti Hírlapban', 'A Holnapban'], answer: 0, explain: '1926-ban, folytatásokban.' },
     { q: 'Melyik városban született Kosztolányi Dezső?', options: ['Szabadkán', 'Budapesten', 'Debrecenben', 'Kecskeméten'], answer: 0, explain: 'A mai Szerbia területén, 1885-ben.' }
   ],

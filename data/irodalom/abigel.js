@@ -88,15 +88,15 @@
   ],
   kviz: [
     { q: 'Mi Gina teljes neve a regényben?', options: ['Vitay Georgina', 'Torma Georgina', 'Kőnig Georgina', 'Horn Georgina'], answer: 0, explain: 'Gina Vitay tábornok lánya.' },
-    { q: 'Mi a Matula?', options: ['A vidéki református leánynevelő intézet beceneve', 'Gina budapesti iskolája', 'Az igazgató kutyája', 'A kerti szobor neve'], answer: 0, explain: 'Árkodon működő zárt leányintézet.' },
-    { q: 'Ki Abigél a lányok hagyománya szerint?', options: ['Egy kerti szobor, amelynek bajban üzenni lehet', 'Az igazgató felesége', 'Egy titokzatos osztálytárs', 'A kapus'], answer: 0, explain: 'A szoborhoz fordulnak, aki segítséget kér.' },
-    { q: 'Miért viszi Gina apja a lányát a Matulába?', options: ['Hogy elrejtse, mert maga veszélyes ügyön dolgozik', 'Büntetésből, rossz jegyei miatt', 'Mert külföldre költözik', 'Mert Gina beteg'], answer: 0, explain: 'Az apa a háborúból való kiugrásért dolgozik; lánya élete veszélyben van.' },
+    { q: 'Mi a Matula?', options: ['A vidéki református leánynevelő intézet beceneve', 'Gina budapesti iskolájának gúnyneve a diákok között', 'Az igazgató kutyája', 'A tanári kar szigorú házirendjének neve'], answer: 0, explain: 'Árkodon működő zárt leányintézet.' },
+    { q: 'Ki Abigél a lányok hagyománya szerint?', options: ['Egy kerti szobor, amelynek bajban üzenni lehet', 'Az igazgató felesége', 'Egy titokzatos osztálytárs, aki álnéven segít', 'Egy régi diáklány szelleme, aki éjjel a folyosón jár'], answer: 0, explain: 'A szoborhoz fordulnak, aki segítséget kér.' },
+    { q: 'Miért viszi Gina apja a lányát a Matulába?', options: ['Hogy elrejtse, mert maga veszélyes ügyön dolgozik', 'Büntetésből, mert az iskolában rosszul tanult és lázadozott', 'Mert ő maga hosszabb időre külföldre költözik', 'Mert Gina beteg'], answer: 0, explain: 'Az apa a háborúból való kiugrásért dolgozik; lánya élete veszélyben van.' },
     { q: 'Melyik háború idején játszódik a regény?', options: ['A második világháború idején', 'Az első világháború idején', 'Az 1848–49-es szabadságharc idején', 'A török háborúk idején'], answer: 0, explain: '1943–1944-ben játszódik.' },
     { q: 'Ki a Matula igazgatója?', options: ['Torma Gedeon', 'Kőnig tanár úr', 'Vitay tábornok', 'Horn Mici'], answer: 0, explain: 'A tekintélyes igazgató ismeri Gina helyzetét.' },
     { q: 'Kiről derül ki a regény végén, hogy ő Abigél?', options: ['Kőnig tanár úrról', 'Torma Gedeonról', 'Zsuzsánna testvérről', 'Horn Miciről'], answer: 0, explain: 'A látszólag gyenge tanár a legbátrabb segítő.' },
     { q: 'Mit tesznek az osztálytársak Ginával egy meggondolatlan lépése után?', options: ['Kiközösítik', 'Megválasztják osztálytitkárnak', 'Feljelentik az igazgatónál', 'Segítenek neki megszökni'], answer: 0, explain: 'Csak később nyeri vissza a bizalmukat.' },
     { q: 'Melyik évben jelent meg az Abigél?', options: ['1970', '1945', '1956', '1989'], answer: 0, explain: 'Szabó Magda 1970-ben adta ki.' },
-    { q: 'Melyik városban született Szabó Magda?', options: ['Debrecenben', 'Budapesten', 'Szegeden', 'Pécsen'], answer: 0, explain: 'A debreceni református iskolai élmények a regényben is megjelennek.' }
+    { q: 'Melyik városban született Szabó Magda?', options: ['Debrecenben', 'Budapesten', 'Szegeden', 'Nyíregyházán'], answer: 0, explain: 'A debreceni református iskolai élmények a regényben is megjelennek.' }
   ],
   lk: ['tortenelem/huszadik-szazad', 'magyar/irodalom-alapok'],
   iv: 'Német megszállás'

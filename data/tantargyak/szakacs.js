@@ -51,7 +51,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent a CCP a HACCP-rendszerben?', options: ['Kritikus szabályozási pont', 'Központi konyhai pult', 'Cégvezetői ellenőrzési pont', 'Csomagolt cikkek polca'], answer: 0, explain: 'Olyan lépés, ahol a veszélyt meg lehet és meg kell szüntetni, pl. a hőkezelés.' },
         { q: 'Hol tárolják a nyers húst a hűtőben?', options: ['Az alsó polcon, lefedve', 'A legfelső polcon', 'A kész ételek mellett, hogy könnyen elérhető legyen', 'Az ajtóban'], answer: 0, explain: 'Így a leve nem csöpöghet a kész ételre.' },
-        { q: 'Mi a teendő, ha egy konyhai dolgozónak reggel hasmenése van?', options: ['Szólni a vezetőnek, és nem dolgozhat élelmiszerrel', 'Gyógyszert bevenni és dolgozni', 'Csak kesztyűben dolgozni', 'Nem szólni, ha nem lázas'], answer: 0, explain: 'A hasmenés fertőző betegség jele lehet, ezért jelenteni kell.' }
+        { q: 'Mi a teendő, ha egy konyhai dolgozónak reggel hasmenése van?', options: ['Szólni a vezetőnek, és nem dolgozhat élelmiszerrel', 'Gyógyszert bevenni és dolgozni', 'Csak kesztyűben és maszkban dolgozni, a mosogatóban', 'Nem szólni, ha nem lázas'], answer: 0, explain: 'A hasmenés fertőző betegség jele lehet, ezért jelenteni kell.' }
       ]
     },
     {
@@ -91,7 +91,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Kb. melyik hőmérséklet-tartomány a veszélyes zóna?', options: ['5–63 °C', '−18–0 °C', '63–100 °C', '0–2 °C'], answer: 0, explain: 'Ebben a tartományban szaporodnak a baktériumok.' },
         { q: 'Mi a legbiztonságosabb módja a fagyasztott hús felolvasztásának?', options: ['Hűtőben, az alsó polcon', 'A pulton, szobahőmérsékleten', 'Meleg vízben áztatva egy éjszakán át', 'A radiátoron'], answer: 0, explain: 'A hűtőben a hús mindvégig 5 °C alatt marad.' },
-        { q: 'Mit jelent a FIFO?', options: ['Ami először érkezett, az megy ki először', 'Ami utoljára jött, az megy ki először', 'Fagyasztott termékek külön polcon', 'Fertőtlenítés minden óra után'], answer: 0, explain: 'First In, First Out: a régebbi árut használod fel előbb.' }
+        { q: 'Mit jelent a FIFO?', options: ['Ami először érkezett, az megy ki először', 'Ami utoljára jött, az megy ki először', 'Fagyasztott termékek külön polcon tárolása', 'Fertőtlenítés minden óra után'], answer: 0, explain: 'First In, First Out: a régebbi árut használod fel előbb.' }
       ]
     },
     {
@@ -133,7 +133,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Hány fő allergénről kell az EU-ban kötelezően tájékoztatni?', options: ['14', '7', '10', '20'], answer: 0, explain: 'Az 1169/2011/EU rendelet 14 allergént sorol fel.' },
         { q: 'Melyik az EU 14 allergénje közül?', options: ['Zeller', 'Paradicsom', 'Burgonya', 'Rizs'], answer: 0, explain: 'A zeller gyakran rejtőzik levesalapban, ételízesítőben.' },
-        { q: 'Megszünteti-e a fertőtlenítés az allergént a felületen?', options: ['Nem, alapos tisztítás kell', 'Igen, mindig', 'Csak a glutént', 'Csak forró vízzel igen'], answer: 0, explain: 'Az allergén fehérje, amit fizikailag el kell távolítani.' }
+        { q: 'Megszünteti-e a fertőtlenítés az allergént a felületen?', options: ['Nem, alapos tisztítás kell', 'Igen, mindig', 'Csak a glutént', 'Csak forró vízzel igen, 60 °C felett'], answer: 0, explain: 'Az allergén fehérje, amit fizikailag el kell távolítani.' }
       ]
     },
     {
@@ -164,9 +164,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen hőmérsékletű folyadékban buggyantunk?', options: ['Forráspont alatt, kb. 70–90 °C', 'Erősen forrásban lévő vízben', 'Jeges vízben', '180 °C-os olajban'], answer: 0, explain: 'A buggyantás kíméletes, gyöngyöző folyadékban történik.' },
+        { q: 'Milyen hőmérsékletű folyadékban buggyantunk?', options: ['Forráspont alatt, kb. 70–90 °C', 'Erősen, lobogva forrásban lévő vízben', 'Langyos, kb. 40 °C-os vízben', '180 °C-os olajban'], answer: 0, explain: 'A buggyantás kíméletes, gyöngyöző folyadékban történik.' },
         { q: 'A recept 4 adagra 200 g lisztet ír. Mennyi kell 10 adaghoz?', options: ['500 g', '800 g', '2000 g', '400 g'], answer: 0, explain: 'Szorzó: 10 / 4 = 2,5, tehát 200 · 2,5 = 500 g.' },
-        { q: 'Mi a bruttó tömeg?', options: ['A tisztítás előtti, megvásárolt tömeg', 'A tisztítás utáni tömeg', 'A sütés utáni tömeg', 'A csomagolás tömege'], answer: 0, explain: 'A nettó a tisztítás után felhasználható rész.' }
+        { q: 'Mi a bruttó tömeg?', options: ['A tisztítás előtti, megvásárolt tömeg', 'A tisztítás utáni, felhasználható tömeg', 'A sütés utáni tömeg', 'A csomagolás tömege'], answer: 0, explain: 'A nettó a tisztítás után felhasználható rész.' }
       ]
     },
     {
@@ -232,9 +232,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hova kerül a kés az alapterítéknél?', options: ['A tányértól jobbra, éllel a tányér felé', 'A tányértól balra', 'A tányér fölé', 'A tányértól jobbra, éllel kifelé'], answer: 0, explain: 'A kés jobbra kerül, éle a tányér felé néz.' },
+        { q: 'Hova kerül a kés az alapterítéknél?', options: ['A tányértól jobbra, éllel a tányér felé', 'A tányértól balra', 'A tányér fölé', 'A tányértól jobbra, éllel kifelé fordítva'], answer: 0, explain: 'A kés jobbra kerül, éle a tányér felé néz.' },
         { q: 'Az anyagköltség 900 Ft, a cél anyaghányad 30%. Mennyi a nettó eladási ár?', options: ['3000 Ft', '1170 Ft', '2700 Ft', '270 Ft'], answer: 0, explain: '900 / 0,30 = 3000 Ft.' },
-        { q: 'Mit tegyél, ha a vendég panaszt tesz?', options: ['Végighallgatod, elnézést kérsz, megoldást ajánlasz', 'Elmagyarázod, hogy nincs igaza', 'Nem reagálsz, majd elmúlik', 'Azonnal felszámolod a számlát'], answer: 0, explain: 'A panaszt nyugodtan, vitatkozás nélkül kell kezelni.' }
+        { q: 'Mit tegyél, ha a vendég panaszt tesz?', options: ['Végighallgatod, elnézést kérsz, megoldást ajánlasz', 'Elmagyarázod neki udvariasan, hogy miért nincs igaza', 'Nem reagálsz, majd elmúlik', 'Azonnal felszámolod a számlát'], answer: 0, explain: 'A panaszt nyugodtan, vitatkozás nélkül kell kezelni.' }
       ]
     }
   ]

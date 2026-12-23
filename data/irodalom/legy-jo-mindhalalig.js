@@ -81,15 +81,15 @@
   ],
   kviz: [
     { q: 'Ki a Légy jó mindhalálig főhőse?', options: ['Nyilas Misi', 'Nemecsek Ernő', 'Boka János', 'Bornemissza Gergely'], answer: 0, explain: 'Nyilas Misi a debreceni Kollégium kisdiákja.' },
-    { q: 'Melyik iskolában tanul Nyilas Misi?', options: ['A debreceni Református Kollégiumban', 'A sárospataki kollégiumban', 'Egy pesti gimnáziumban', 'A Matulában'], answer: 0, explain: 'A regény Debrecenben játszódik.' },
+    { q: 'Melyik iskolában tanul Nyilas Misi?', options: ['A debreceni Református Kollégiumban', 'A sárospataki Református Kollégiumban', 'Egy pesti gimnáziumban', 'A Matulában'], answer: 0, explain: 'A regény Debrecenben játszódik.' },
     { q: 'Kinek olvassa fel Misi az újságot?', options: ['Pósalaky úrnak', 'A Kollégium igazgatójának', 'Doroghy Bellának', 'Orczynak'], answer: 0, explain: 'Az öreg úr bízza meg később a lottózással is.' },
     { q: 'Mi a reskontó?', options: ['A lottószelvény', 'Egy titkos levél', 'A kollégiumi bizonyítvány', 'Egy diákegyesület'], answer: 0, explain: 'Misi elveszíti a szelvényt.' },
     { q: 'Mi történik, miután Misi elveszíti a szelvényt?', options: ['Kiderül, hogy a számok nyertek', 'Kiderül, hogy a szelvény hamis volt', 'Pósalaky úr megbocsát és elfelejti', 'A szelvény a tanárokhoz kerül, és nyernek vele'], answer: 0, explain: 'Ettől kezdve gyanakodnak rá.' },
     { q: 'Ki bíz titkos levelet Misire?', options: ['Doroghy Bella', 'Pósalaky úr', 'Misi édesanyja', 'Gimesi'], answer: 0, explain: 'Bella hamarosan megszökik otthonról.' },
-    { q: 'Miért nem tisztázza magát Misi azonnal a levél ügyében?', options: ['Mert megígérte, hogy megőrzi a titkot', 'Mert nem emlékszik semmire', 'Mert pénzt kapott a hallgatásért', 'Mert haza akar menni'], answer: 0, explain: 'A titoktartást becsületbeli ügynek tekinti.' },
+    { q: 'Miért nem tisztázza magát Misi azonnal a levél ügyében?', options: ['Mert megígérte, hogy megőrzi a titkot', 'Mert nem emlékszik semmire', 'Mert pénzt kapott a hallgatásért', 'Mert fél, hogy az igazgató nem hinne neki'], answer: 0, explain: 'A titoktartást becsületbeli ügynek tekinti.' },
     { q: 'Melyik folyóiratban jelent meg először a regény?', options: ['A Nyugatban', 'A Pesti Hírlapban', 'A Tanulók Lapjában', 'A Kortársban'], answer: 0, explain: '1920-ban, folytatásokban.' },
     { q: 'Melyik Móricz-regénnyel együtt kínálja választásra a mai kerettanterv?', options: ['A Pillangóval', 'A Rokonokkal', 'Az Úri murival', 'A Barbárokkal'], answer: 0, explain: 'A 7–8. évfolyamon a Pillangó vagy a Légy jó mindhalálig olvasandó.' },
-    { q: 'Hogyan zárul Misi története?', options: ['Ártatlansága kiderül, de a felnőttekben csalódik', 'Kicsapják az iskolából', 'Megnyeri a lottót, és gazdag lesz', 'Feleségül veszi Bellát'], answer: 0, explain: 'A tisztázás ellenére a kiábrándulás marad.' }
+    { q: 'Hogyan zárul Misi története?', options: ['Kiderül az ártatlansága, de csalódik', 'Kicsapják az iskolából', 'Megnyeri a lottót, és gazdag ember lesz', 'Feleségül veszi Bellát'], answer: 0, explain: 'A tisztázás ellenére a kiábrándulás marad.' }
   ],
   lk: ['magyar/irodalom-alapok'],
   iv: 'A Nyugat folyóirat'

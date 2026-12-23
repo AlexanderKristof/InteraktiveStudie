@@ -4,8 +4,6 @@ STUDIE.addLang('en', {
 "Nátrium": "Sodium",
 "Klór": "Chlorine",
 "Kálium": "Potassium",
-"10 perc": "10 min",
-"30 perc": "30 min",
 "60 perc": "60 min",
 "Könnyű": "Easy",
 "Hét": "Week",

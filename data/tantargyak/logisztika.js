@@ -40,9 +40,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi áramlik az ellátási láncban a vevő felől a beszállítók felé?', options: ['Csak az áru', 'Pénz és információ (rendelések)', 'Semmi', 'Csak a göngyöleg'], answer: 1, explain: 'Az áru jellemzően a vevő felé, a pénz a beszállítók felé, az információ mindkét irányba áramlik.' },
-        { q: 'Mi a just-in-time elv lényege?', options: ['Nagy biztonsági készlet mindenből', 'Az anyag akkor és annyi érkezzen, amikor és amennyi kell', 'Mindig a legolcsóbb fuvar', 'Csak éjszakai szállítás'], answer: 1, explain: 'A JIT minimális készlettel dolgozik, ezért nagyon megbízható utánpótlást igényel.' },
-        { q: 'Mi segít leginkább az ostorcsapás-hatás ellen?', options: ['Nagyobb tételekben rendelni', 'A valós keresleti adatok megosztása a láncban', 'Gyakoribb akciók', 'Hosszabb szállítási idő'], answer: 1, explain: 'Ha mindenki a valós végső keresletet látja, nem kell „biztonságból” túlrendelni.' }
+        { q: 'Mi áramlik az ellátási láncban a vevő felől a beszállítók felé?', options: ['Csak az áru', 'Pénz és információ (rendelések)', 'Áru és félkész termékek (alkatrészek)', 'Csak a göngyöleg és a visszáru'], answer: 1, explain: 'Az áru jellemzően a vevő felé, a pénz a beszállítók felé, az információ mindkét irányba áramlik.' },
+        { q: 'Mi a just-in-time elv lényege?', options: ['Nagy biztonsági készlet mindenből, hogy soha ne legyen hiány', 'Az anyag akkor és annyi érkezzen, amikor és amennyi kell', 'Mindig a legolcsóbb fuvar', 'Csak éjszakai szállítás'], answer: 1, explain: 'A JIT minimális készlettel dolgozik, ezért nagyon megbízható utánpótlást igényel.' },
+        { q: 'Mi segít leginkább az ostorcsapás-hatás ellen?', options: ['Nagyobb tételekben, ritkábban rendelni', 'A valós keresleti adatok megosztása a láncban', 'Gyakoribb akciók és árengedmények a boltokban', 'Hosszabb szállítási idő'], answer: 1, explain: 'Ha mindenki a valós végső keresletet látja, nem kell „biztonságból” túlrendelni.' }
       ]
     },
     {
@@ -77,7 +77,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Napi 30 db fogy, az utánpótlási idő 4 nap, a biztonsági készlet 50 db. Mennyi a rendelési pont?', options: ['84 db', '120 db', '170 db', '200 db'], answer: 2, explain: '30 · 4 + 50 = 170 db.' },
-        { q: 'Mit jelent a FEFO?', options: ['Ami először jött, az megy először', 'Ami leghamarabb lejár, az megy először', 'Ami utoljára jött, az megy először', 'Ami a legdrágább, az megy először'], answer: 1, explain: 'First expired, first out: élelmiszernél, gyógyszernél ez a fontos.' },
+        { q: 'Mit jelent a FEFO?', options: ['Ami először jött, az megy először', 'Ami leghamarabb lejár, az megy először', 'Ami utoljára jött, az megy először', 'Ami legkésőbb lejár, az megy legelőször'], answer: 1, explain: 'First expired, first out: élelmiszernél, gyógyszernél ez a fontos.' },
         { q: 'Melyik cikkcsoportot figyeljük a legszorosabban az ABC-elemzés szerint?', options: ['A', 'B', 'C', 'Egyiket sem'], answer: 0, explain: 'Az A-cikkek adják az érték nagy részét.' }
       ]
     },
@@ -114,8 +114,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a teendő, ha átvételkor sérült raklap kerül elő?', options: ['Szó nélkül átvenni', 'A fuvarozó jelenlétében jegyzőkönyvet felvenni, és a szállítólevélre is rávezetni', 'Később szólni a főnöknek', 'Elrejteni'], answer: 1, explain: 'A szállítási kárt az átvételkor kell rögzíteni, utólag nehéz bizonyítani.' },
-        { q: 'Melyik tárolási mód biztosít természetes FIFO-t?', options: ['Behajtós állvány', 'Átfolyós (gravitációs) állvány', 'Blokktárolás', 'Halomtárolás'], answer: 1, explain: 'Az átfolyós állványban az áru az egyik oldalon kerül be, a másikon jön ki.' },
+        { q: 'Mi a teendő, ha átvételkor sérült raklap kerül elő?', options: ['Átvenni, majd a fuvarozó távozása után telefonon reklamálni a feladónál, fotóval', 'A fuvarozó jelenlétében jegyzőkönyvet felvenni, és a szállítólevélre rávezetni', 'Később szólni a főnöknek', 'Elrejteni'], answer: 1, explain: 'A szállítási kárt az átvételkor kell rögzíteni, utólag nehéz bizonyítani.' },
+        { q: 'Melyik tárolási mód biztosít természetes FIFO-t?', options: ['Behajtós (drive-in) állványrendszer', 'Átfolyós (gravitációs) állvány', 'Blokktárolás a padlón', 'Halomtárolás'], answer: 1, explain: 'Az átfolyós állványban az áru az egyik oldalon kerül be, a másikon jön ki.' },
         { q: 'Mekkora az EUR-raklap?', options: ['1000 × 1000 mm', '1200 × 800 mm', '1200 × 1000 mm', '800 × 600 mm'], answer: 1, explain: 'Az EUR (EPAL) raklap mérete 1200 × 800 mm.' }
       ]
     },
@@ -155,8 +155,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi történik a targonca teherbírásával, ha a teher súlypontja messzebb van a villa tövétől, mint az adattáblán?', options: ['Nő', 'Csökken', 'Nem változik', 'Megduplázódik'], answer: 1, explain: 'Hosszabb erőkar → nagyobb billentőnyomaték, ezért kevesebb teher emelhető.' },
-        { q: 'Mit kell tennie a vezetőnek, ha a targonca oldalra borul?', options: ['Kiugrani', 'Bent maradni bekapcsolt övvel, kapaszkodni, és a borulással ellentétes irányba dőlni', 'Elengedni a kormányt', 'Felállni'], answer: 1, explain: 'A kiugró vezetőt gyakran a gép vagy a vezetővédő tető zúzza össze.' },
-        { q: 'Miért kell az akkumulátoros targoncát jól szellőző helyen tölteni?', options: ['Mert meleg lesz', 'Mert töltés közben robbanásveszélyes hidrogéngáz keletkezhet', 'Mert zajos', 'Mert így gyorsabb'], answer: 1, explain: 'A savas ólomakkumulátor töltésekor hidrogén és oxigén fejlődhet.' }
+        { q: 'Mit kell tennie a vezetőnek, ha a targonca oldalra borul?', options: ['Kiugrani a borulás irányával ellentétes oldalon, minél hamarabb, a géptől távolodva', 'Bent maradni bekapcsolt övvel, kapaszkodni, és a borulással szemben dőlni', 'Elengedni a kormányt, és a karokkal a padlónak támaszkodni', 'Felállni'], answer: 1, explain: 'A kiugró vezetőt gyakran a gép vagy a vezetővédő tető zúzza össze.' },
+        { q: 'Miért kell az akkumulátoros targoncát jól szellőző helyen tölteni?', options: ['Mert töltés közben erősen melegszik, és a hő károsítja az akkut', 'Mert töltés közben robbanásveszélyes hidrogéngáz keletkezhet', 'Mert zajos', 'Mert így gyorsabban töltődik fel'], answer: 1, explain: 'A savas ólomakkumulátor töltésekor hidrogén és oxigén fejlődhet.' }
       ]
     },
     {
@@ -194,8 +194,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a 599-cel kezdődő EAN-kód?', options: ['Hogy a termék Magyarországon készült', 'Hogy a kódot a magyar GS1-szervezet adta ki', 'Hogy a termék bio', 'Hogy a termék akciós'], answer: 1, explain: 'Az előtag a kódot kiadó GS1-szervezet országát jelöli, nem a gyártás helyét.' },
-        { q: 'Mi az RFID egyik fő előnye a vonalkóddal szemben?', options: ['Mindig olcsóbb', 'Nem kell rálátás, és egyszerre sok címke olvasható', 'Fém mellett jobban működik', 'Nem kell hozzá olvasó'], answer: 1, explain: 'Az RFID rádióhullámmal olvas, így dobozon belüli, tömeges olvasás is lehetséges.' },
+        { q: 'Mit jelent a 599-cel kezdődő EAN-kód?', options: ['Hogy a termék Magyarországon, magyar alapanyagból készült', 'Hogy a kódot a magyar GS1-szervezet adta ki', 'Hogy a termék bio', 'Hogy a termék akciós'], answer: 1, explain: 'Az előtag a kódot kiadó GS1-szervezet országát jelöli, nem a gyártás helyét.' },
+        { q: 'Mi az RFID egyik fő előnye a vonalkóddal szemben?', options: ['Mindig olcsóbb a címke, mint a nyomtatott vonalkód', 'Nem kell rálátás, és egyszerre sok címke olvasható', 'Fém és folyadék mellett is jobban működik', 'Nem kell hozzá olvasó'], answer: 1, explain: 'Az RFID rádióhullámmal olvas, így dobozon belüli, tömeges olvasás is lehetséges.' },
         { q: 'Mire szolgál az EAN-kód utolsó számjegye?', options: ['A gyártás évét jelzi', 'Ellenőrző számjegy', 'Az árat jelzi', 'A súlyt jelzi'], answer: 1, explain: 'Az ellenőrző számjegyet az első 12 számjegyből számítják, és kiszűri a hibák nagy részét.' }
       ]
     },
@@ -233,9 +233,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik szállítási mód a legolcsóbb egységnyi tömegre nagy távolságon?', options: ['Légi', 'Közúti', 'Tengeri', 'Futár'], answer: 2, explain: 'A tengeri hajók óriási mennyiséget visznek, ezért tonnánként a legolcsóbbak, de lassúak.' },
+        { q: 'Melyik szállítási mód a legolcsóbb egységnyi tömegre nagy távolságon?', options: ['Légi', 'Közúti (kamion)', 'Tengeri', 'Vasúti'], answer: 2, explain: 'A tengeri hajók óriási mennyiséget visznek, ezért tonnánként a legolcsóbbak, de lassúak.' },
         { q: 'Hány TEU egy 40 lábas konténer?', options: ['1', '2', '4', '40'], answer: 1, explain: 'A TEU a 20 lábas egyenérték; a 40 lábas konténer 2 TEU.' },
-        { q: 'Legfeljebb hány óra vezetés után kötelező legalább 45 perc szünet?', options: ['2 óra', '4,5 óra', '6 óra', '9 óra'], answer: 1, explain: 'Az 561/2006/EK rendelet szerint 4,5 óra vezetés után legalább 45 perc szünet jár.' }
+        { q: 'Legfeljebb hány óra vezetés után kötelező legalább 45 perc szünet?', options: ['3,5 óra', '4,5 óra', '5,5 óra', '6,5 óra'], answer: 1, explain: 'Az 561/2006/EK rendelet szerint 4,5 óra vezetés után legalább 45 perc szünet jár.' }
       ]
     },
     {
@@ -269,7 +269,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik Incoterms szabály jelenti az eladó számára a legkevesebb kötelezettséget?', options: ['DDP', 'EXW', 'CIF', 'DAP'], answer: 1, explain: 'EXW (gyárból): az eladó csak a telephelyén rendelkezésre bocsátja az árut.' },
-        { q: 'Mit NEM szabályoz az Incoterms?', options: ['A kockázat átszállását', 'A költségek megosztását', 'A tulajdonjog átszállását és a fizetést', 'A vámkezelés intézését'], answer: 2, explain: 'A tulajdonjogot és a fizetési feltételeket a szerződésben külön kell rendezni.' },
+        { q: 'Mit NEM szabályoz az Incoterms?', options: ['A kockázat átszállásának helyét és idejét', 'A költségek megosztását', 'A tulajdonjog átszállását és a fizetést', 'Az export- és importvámkezelés intézését'], answer: 2, explain: 'A tulajdonjogot és a fizetési feltételeket a szerződésben külön kell rendezni.' },
         { q: 'Melyik szabály használható CSAK tengeri és belvízi szállításra?', options: ['FCA', 'DAP', 'FOB', 'CPT'], answer: 2, explain: 'A FAS, FOB, CFR és CIF csak tengeri és belvízi szállításra való.' }
       ]
     },
@@ -307,9 +307,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a teendő, ha meghajlott állványoszlopot vesznek észre?', options: ['Semmit, még bírja', 'Azonnal jelezni, és a sérült részt ki kell üríteni, le kell zárni', 'Kalapáccsal visszahajlítani', 'Még egy raklapot rátenni'], answer: 1, explain: 'A sérült állvány váratlanul összeomolhat.' },
-        { q: 'Hogyan helyes felemelni egy nehéz dobozt?', options: ['Egyenes lábbal, előrehajolva', 'Térdből, egyenes háttal, a testhez közel', 'Hirtelen rántással', 'Egy kézzel, oldalra fordulva'], answer: 1, explain: 'A lábizmok erősebbek, és így a gerincet kevésbé terheled.' },
-        { q: 'Hova nem szabad soha árut tenni?', options: ['A kijelölt tárhelyre', 'A menekülési útra, vészkijárat és tűzoltó készülék elé', 'Raklapra', 'Állványra a terhelhetőség határán belül'], answer: 1, explain: 'Vészhelyzetben a szabad menekülési út életeket ment.' }
+        { q: 'Mi a teendő, ha meghajlott állványoszlopot vesznek észre?', options: ['Megfigyelni, és majd a következő éves állványvizsgálaton jelezni a hibát', 'Azonnal jelezni, és a sérült részt ki kell üríteni, le kell zárni', 'Kalapáccsal visszahajlítani, majd tovább használni', 'A terhet áttenni a szomszédos polcra, és a hibát a műszak végén jelezni'], answer: 1, explain: 'A sérült állvány váratlanul összeomolhat.' },
+        { q: 'Hogyan helyes felemelni egy nehéz dobozt?', options: ['Egyenes lábbal, előrehajolva, a hátat behajlítva', 'Térdből, egyenes háttal, a testhez közel', 'Gyors, lendületes rántással, hogy kevesebb erő kelljen', 'Egy kézzel, oldalra fordulva'], answer: 1, explain: 'A lábizmok erősebbek, és így a gerincet kevésbé terheled.' },
+        { q: 'Hova nem szabad soha árut tenni?', options: ['A kijelölt tárhelyre', 'A menekülési útra, vészkijárat és tűzoltó készülék elé', 'Raklapra, a kijelölt tárolóterületen', 'Állványra, a táblán megadott terhelhetőség határán belül maradva'], answer: 1, explain: 'Vészhelyzetben a szabad menekülési út életeket ment.' }
       ]
     }
   ]

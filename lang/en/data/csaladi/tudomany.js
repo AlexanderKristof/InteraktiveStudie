@@ -9,7 +9,6 @@ STUDIE.addLang('en', {
 "szilícium": "silicon",
 "argon": "argon",
 "vanádium": "vanadium",
-"réz": "copper",
 "germánium": "germanium",
 "zöld": "green",
 "Kína": "China",

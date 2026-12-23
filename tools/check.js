@@ -330,6 +330,13 @@ Object.keys(S.tr || {}).forEach(kind => {
 console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount + ', családi kvíz: ' + csalCount + ', igaz/hamis állítás: ' + (S.igazHamis || []).length);
 console.log('Modellek: ' + Object.keys(S.models).length + ', egyetemi kurzusok: ' + (S.courses || []).length + ', szakszavak: ' + termCount + ', hibakeresők: ' + Object.keys(S.troubles || {}).length + ', tények: ' + (S.facts || []).length + ', nyelvek: ' + (S.langCourses || []).length);
 console.log('Fordítások: felületi kulcsok ' + trCount.dict + ', tantárgyak ' + trCount.subjects + ', leckék ' + trCount.lessons + ', leckekvíz ' + trCount.quiz + ', modellek ' + trCount.models + ' (' + trCount.parts + ' alkatrész), tények ' + trCount.facts);
+/* 📏 válaszhossz: a helyes válasz soha ne legyen szigorúan a leghosszabb (tools/valaszhossz.js; tudatos kivétel: hl: 1) */
+try {
+  var vh = require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'valaszhossz.js'), '--json', path.join(require('os').tmpdir(), 'mitudi-vh.json')], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  var vj = JSON.parse(fs.readFileSync(path.join(require('os').tmpdir(), 'mitudi-vh.json'), 'utf8'));
+  vj.strict.forEach(function (x) { errors.push((x.f || '?') + ': a helyes válasz a leghosszabb – „' + String(x.q).slice(0, 80) + '”'); });
+  vj.tie.filter(function (x) { return /csaladi\//.test(x.f || ''); }).forEach(function (x) { warns.push('családi kvíz ' + x.f + ': a helyes válasz holtversenyben a leghosszabb – „' + String(x.q).slice(0, 70) + '”'); });
+} catch (e) { errors.push('valaszhossz.js: ' + e.message.slice(0, 200)); }
 if (warns.length) console.log('\nFigyelmeztetések (' + warns.length + '):\n  ' + warns.slice(0, 40).join('\n  ') + (warns.length > 40 ? '\n  …' : ''));
 if (errors.length) { console.log('\nHIBÁK (' + errors.length + '):\n  ' + errors.join('\n  ')); process.exit(1); }
 console.log('\n✔ Nincs hiba.');

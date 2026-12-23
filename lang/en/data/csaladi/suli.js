@@ -1,9 +1,7 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/csaladi/suli.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
 "angolul": "in English",
-"igen": "yes",
 "hidrogén": "hydrogen",
-"hélium": "helium",
 "lítium": "lithium",
 "szén": "carbon",
 "nitrogén": "nitrogen",
@@ -28,12 +26,9 @@ STUDIE.addLang('en', {
 "nátrium-klorid": "sodium chloride",
 "30 perc": "30 min",
 "60 perc": "60 min",
-"jég": "ice",
 "szén-dioxid": "carbon dioxide",
-"metán": "methane",
 "ammónia": "ammonia",
 "kén-dioxid": "sulfur dioxide",
-"só": "salt",
 "semleges": "neutral",
 "csúcs": "peak",
 "2 cm": "2 cm",

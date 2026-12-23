@@ -81,13 +81,13 @@
   ],
   kviz: [
     { q: 'Ki hozta a falu hite szerint az esernyőt Veronka fölé?', options: ['Szent Péter', 'Szent Pál', 'Gregorics Pál', 'Bélyi János'], answer: 0, explain: 'Adameczné hirdette, hogy Szent Péter hozta.' },
-    { q: 'Mi Bélyi János foglalkozása?', options: ['Falusi pap', 'Ügyvéd', 'Tanító', 'Kereskedő'], answer: 0, explain: 'Glogova szegény plébánosa.' },
+    { q: 'Mi Bélyi János foglalkozása?', options: ['Falusi pap', 'Városi ügyvéd', 'Falusi tanító', 'Gabonakereskedő'], answer: 0, explain: 'Glogova szegény plébánosa.' },
     { q: 'Ki Veronka bátyja?', options: ['Bélyi János', 'Wibra Gyuri', 'Gregorics Pál', 'Gregorics Gáspár'], answer: 0, explain: 'A pap neveli fel árván maradt húgát.' },
     { q: 'Hol rejtette el Gregorics Pál a vagyonát?', options: ['Az esernyő nyelében', 'A templom oltára alatt', 'Egy bankban', 'A kertben elásva'], answer: 0, explain: 'Ezért nem vált meg soha az esernyőtől.' },
     { q: 'Ki Wibra Gyuri apja?', options: ['Gregorics Pál', 'Bélyi János', 'Mikszáth Kálmán', 'Az egyik glogovai gazda'], answer: 0, explain: 'Törvénytelen fiúként nem viselhette apja nevét.' },
     { q: 'Mi Wibra Gyuri foglalkozása?', options: ['Ügyvéd', 'Pap', 'Orvos', 'Katona'], answer: 0, explain: 'Fiatal ügyvédként nyomoz az esernyő után.' },
     { q: 'Milyen színű az esernyő?', options: ['Piros', 'Fekete', 'Kék', 'Zöld'], answer: 0, explain: 'A piros esernyő a regény központi tárgya.' },
-    { q: 'Miért nem jut hozzá Gyuri az örökséghez?', options: ['Mert az esernyő nyele már nem az eredeti', 'Mert a rokonok megtalálták', 'Mert az esernyő elégett', 'Mert Bélyi János nem adja oda'], answer: 0, explain: 'A vagyon a régi nyéllel együtt elveszett.' },
+    { q: 'Miért nem jut hozzá Gyuri az örökséghez?', options: ['Mert az esernyő nyele már nem az eredeti', 'Mert a rokonok előbb megtalálták a pénzt', 'Mert az esernyő a tűzben elégett', 'Mert Bélyi János nem adja oda neki'], answer: 0, explain: 'A vagyon a régi nyéllel együtt elveszett.' },
     { q: 'Hogyan ér véget Gyuri és Veronka története?', options: ['Összeházasodnak', 'Gyuri elhagyja Veronkát', 'Veronka zárdába vonul', 'Gyuri visszatér Besztercebányára egyedül'], answer: 0, explain: 'Gyuri a szerelmet választja a pénz helyett.' },
     { q: 'Hol született Mikszáth Kálmán?', options: ['Szklabonyán', 'Kecskeméten', 'Nagyszalontán', 'Kiskőrösön'], answer: 0, explain: 'A felvidéki Szklabonyán, 1847-ben.' }
   ],

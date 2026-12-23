@@ -37,8 +37,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. mekkora vízoszlop nyomásának felel meg 1 bar?', options: ['1 méter', '10 méter', '100 méter', '0,1 méter'], answer: 1, explain: '1 bar ≈ 10 m vízoszlop. Egy 3 bar-os hálózat tehát kb. 30 méter magasra tudná felnyomni a vizet.' },
-        { q: 'Mi a nyomáscsökkentő feladata?', options: ['Méri az elfogyasztott vizet', 'Felmelegíti a vizet', 'A túl nagy hálózati nyomást egy beállított, állandó értékre csökkenti', 'Megakadályozza a vízkő lerakódását'], answer: 2, explain: 'A nyomáscsökkentő védi a házi szerelvényeket a túl nagy nyomástól.' },
-        { q: 'Miért csöpöghet a bojler biztonsági szelepe felfűtés közben?', options: ['Mert a melegedő víz tágul, és a szelep leengedi a többletnyomást', 'Mert biztosan elromlott', 'Mert túl hideg a víz', 'Mert kevés a hálózati nyomás'], answer: 0, explain: 'A víz melegítéskor tágul. Kis csöpögés felfűtéskor normális, folyamatos folyás viszont hibát jelez.' }
+        { q: 'Mi a nyomáscsökkentő feladata?', options: ['Méri az elfogyasztott vizet', 'Megakadályozza, hogy a lakásból a szennyezett víz visszafolyjon a közhálózatba', 'A túl nagy hálózati nyomást egy beállított, állandó értékre csökkenti', 'Megakadályozza a vízkő lerakódását a csövekben'], answer: 2, explain: 'A nyomáscsökkentő védi a házi szerelvényeket a túl nagy nyomástól.' },
+        { q: 'Miért csöpöghet a bojler biztonsági szelepe felfűtés közben?', options: ['Mert a melegedő víz tágul, és a szelep leengedi a többletnyomást', 'Mert a szelep elromlott, és cserélni kell', 'Mert a fűtőszál vízköves, és túlhevül körülötte a víz', 'Mert a hálózati víznyomás túl alacsony, ezért a szelep nem tud rendesen zárni'], answer: 0, explain: 'A víz melegítéskor tágul. Kis csöpögés felfűtéskor normális, folyamatos folyás viszont hibát jelez.' }
       ]
     },
     {
@@ -64,7 +64,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan kötik a PPR csöveket?', options: ['Forrasztással', 'Polifúziós hegesztéssel', 'Ragasztással', 'Kenderkócos menettel'], answer: 1, explain: 'A PPR csövet és idomot hegesztőtüskén megolvasztják és egybeolvasztják.' },
+        { q: 'Hogyan kötik a PPR csöveket?', options: ['Keményforrasztással, ezüstforraszzal', 'Polifúziós hegesztéssel', 'Oldószeres ragasztással', 'Kenderkócos menetes kötéssel'], answer: 1, explain: 'A PPR csövet és idomot hegesztőtüskén megolvasztják és egybeolvasztják.' },
         { q: 'Mivel tömítenek hagyományosan menetes kötést?', options: ['Szilikonnal', 'Kenderkóccal és tömítőpasztával', 'Ragasztószalaggal', 'Semmivel, a menet magától tömít'], answer: 1, explain: 'A kenderkóc + paszta vagy a teflonszalag tölti ki a menetek közti rést.' },
         { q: 'Melyik cső jellemzően földbe fektetett, kék csíkos fekete cső?', options: ['Rézcső', 'Ötrétegű cső', 'KPE cső', 'PPR cső'], answer: 2, explain: 'A KPE (kemény polietilén) cső jól bírja a földbe fektetést, ezért bekötővezetéknek és kerti vezetéknek használják.' }
       ]
@@ -97,8 +97,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mekkora szintkülönbség 4 méteren a 2%-os lejtés?', options: ['2 cm', '4 cm', '8 cm', '20 cm'], answer: 2, explain: '4 m · 0,02 = 0,08 m = 8 cm.' },
-        { q: 'Mi a bűzzár (szifon) feladata?', options: ['Lassítja a víz folyását', 'Az álló vízzárral megakadályozza, hogy a csatornaszag a lakásba jusson', 'Kiszűri a hajszálakat', 'Növeli a víznyomást'], answer: 1, explain: 'A szifonban álló víz elzárja a csatornagázok útját.' },
-        { q: 'Mi okozza, hogy WC-lehúzáskor gurgulázik a mosdó lefolyója?', options: ['Túl nagy víznyomás', 'Hiányzó vagy elégtelen strangszellőzés', 'Túl nagy csőátmérő', 'Hideg víz'], answer: 1, explain: 'Szellőzés nélkül a lezúduló víz kiszívja a többi szifon vizét.' },
+        { q: 'Mi a bűzzár (szifon) feladata?', options: ['Lassítja a víz folyását, hogy a lefolyó ne zúgjon', 'Az álló vízzárral megakadályozza, hogy a csatornaszag a lakásba jusson', 'Kiszűri a hajszálakat és a szennyeződést, mielőtt a csatornába jutnának', 'Növeli a víznyomást'], answer: 1, explain: 'A szifonban álló víz elzárja a csatornagázok útját.' },
+        { q: 'Mi okozza, hogy WC-lehúzáskor gurgulázik a mosdó lefolyója?', options: ['Túl nagy víznyomás a WC-tartályban', 'Hiányzó vagy elégtelen strangszellőzés', 'Túl nagy átmérőjű a lefolyócső a mosdó alatt', 'Kiszáradt a WC bűzzárja'], answer: 1, explain: 'Szellőzés nélkül a lezúduló víz kiszívja a többi szifon vizét.' },
         { q: 'Jellemzően mekkora a WC lefolyócsövének átmérője?', options: ['32 mm', '50 mm', '100–110 mm', '200 mm'], answer: 2, explain: 'A WC-hez 100–110 mm-es lefolyó kell a szilárd anyag miatt.' }
       ]
     },
@@ -134,9 +134,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Kb. mekkora egy családi ház zárt fűtési rendszerének nyomása hidegen?', options: ['0,1–0,2 bar', '1–2 bar', '6–8 bar', '10 bar felett'], answer: 1, explain: 'Hidegen jellemzően 1–2 bar, a pontos értéket a kazán leírása és az épület magassága határozza meg.' },
-        { q: 'Mit jelez, ha a radiátor felül hideg, alul meleg?', options: ['Levegős, légteleníteni kell', 'Túl nagy a nyomás', 'Eldugult a szifon', 'Kiégett a kazán'], answer: 0, explain: 'A levegő a radiátor tetején gyűlik össze, ott nem tud a meleg víz keringeni.' },
-        { q: 'Mi a tágulási tartály feladata?', options: ['Melegvizet tárol', 'Felveszi a fűtővíz hőtágulását, így a nyomás nem ugrik meg', 'Szűri a vizet', 'Gázt tárol a kazánnak'], answer: 1, explain: 'A membrán mögötti gázpárna összenyomódik, és helyet ad a táguló víznek.' },
-        { q: 'Miért elég padlófűtéshez alacsony előremenő hőmérséklet?', options: ['Mert nagy felületen adja le a hőt', 'Mert a padló jobban szigetel', 'Mert gyorsabban kering a víz', 'Mert nincs benne levegő'], answer: 0, explain: 'Nagy felület kis hőmérsékletkülönbséggel is sok hőt ad le.' }
+        { q: 'Mit jelez, ha a radiátor felül hideg, alul meleg?', options: ['Levegős, légteleníteni kell', 'Túl nagy a nyomás a rendszerben', 'Eldugult a radiátor szelepe', 'Túl alacsony a kazán hőfoka'], answer: 0, explain: 'A levegő a radiátor tetején gyűlik össze, ott nem tud a meleg víz keringeni.' },
+        { q: 'Mi a tágulási tartály feladata?', options: ['Melegvizet tárol a fürdőszobai csapok számára, mint egy bojler', 'Felveszi a fűtővíz hőtágulását, így a nyomás nem ugrik meg', 'Szűri a vizet, és kiválasztja belőle a vízkövet', 'Gázt tárol a kazánnak'], answer: 1, explain: 'A membrán mögötti gázpárna összenyomódik, és helyet ad a táguló víznek.' },
+        { q: 'Miért elég padlófűtéshez alacsony előremenő hőmérséklet?', options: ['Mert nagy felületen adja le a hőt', 'Mert a padlóburkolat jobban szigetel, mint a fal', 'Mert gyorsabban kering a víz a vékony csövekben', 'Mert nincs benne levegő'], answer: 0, explain: 'Nagy felület kis hőmérsékletkülönbséggel is sok hőt ad le.' }
       ]
     },
     {
@@ -167,10 +167,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi az első teendő, ha gázszag érezhető a lakásban?', options: ['Felkapcsolni a villanyt, hogy látszódjon a szivárgás', 'Semmit nem kapcsolni, lángot nem gyújtani, szellőztetni és elhagyni a lakást', 'Öngyújtóval megkeresni a szivárgást', 'A lakásból felhívni a szolgáltatót'], answer: 1, explain: 'Bármilyen szikra berobbanthatja a gáz–levegő elegyet. Telefonálni is csak kint, biztonságos helyen szabad.' },
-        { q: 'Miért veszélyes különösen a szén-monoxid?', options: ['Mert erős, szúrós szaga van', 'Mert színtelen és szagtalan, nem veszed észre', 'Mert csak nyáron keletkezik', 'Mert könnyen felrobban'], answer: 1, explain: 'Érzékszervekkel nem észlelhető, ezért kell CO-érzékelő.' },
-        { q: 'Ki szerelhet gázvezetéket?', options: ['Bárki, aki ügyes', 'A villanyszerelő', 'Kizárólag jogosultsággal rendelkező gázszerelő', 'A kéményseprő'], answer: 2, explain: 'A gázszerelés engedélyhez kötött tevékenység.' },
-        { q: 'Hol gyűlik össze a szivárgó PB-gáz?', options: ['A mennyezet alatt', 'A padlón, pincében, mélyedésekben', 'Egyenletesen eloszlik', 'Sehol, azonnal elillan'], answer: 1, explain: 'A propán-bután nehezebb a levegőnél, ezért lefelé áramlik.' }
+        { q: 'Mi az első teendő, ha gázszag érezhető a lakásban?', options: ['Felkapcsolni a villanyt, hogy látszódjon, honnan szivárog a gáz', 'Semmit nem kapcsolni, nem gyújtani lángot, szellőztetni, elhagyni a lakást', 'Öngyújtóval megkeresni a szivárgást', 'Még a lakásban, a vezetékes telefonról azonnal felhívni a gázszolgáltató ügyeletét'], answer: 1, explain: 'Bármilyen szikra berobbanthatja a gáz–levegő elegyet. Telefonálni is csak kint, biztonságos helyen szabad.' },
+        { q: 'Miért veszélyes különösen a szén-monoxid?', options: ['Mert erős, szúrós szaga van', 'Mert színtelen és szagtalan, nem veszed észre', 'Mert csak nyáron keletkezik', 'Mert könnyen felrobban, ha szikra vagy nyílt láng éri'], answer: 1, explain: 'Érzékszervekkel nem észlelhető, ezért kell CO-érzékelő.' },
+        { q: 'Ki szerelhet gázvezetéket?', options: ['Bárki, aki ügyes', 'A villanyszerelő', 'Kizárólag jogosultsággal rendelkező gázszerelő', 'A kéményseprő, a kéményvizsgálattal egy időben'], answer: 2, explain: 'A gázszerelés engedélyhez kötött tevékenység.' },
+        { q: 'Hol gyűlik össze a szivárgó PB-gáz?', options: ['A mennyezet alatt, a szoba felső sarkaiban', 'A padlón, pincében, mélyedésekben', 'Egyenletesen eloszlik', 'Sehol, azonnal elillan'], answer: 1, explain: 'A propán-bután nehezebb a levegőnél, ezért lefelé áramlik.' }
       ]
     },
     {
@@ -196,9 +196,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi az első lépés egy csaptelep cseréje előtt?', options: ['Lecsavarni a csapot', 'Elzárni a vizet és nyomásmentesíteni a vezetéket', 'Felhívni a szolgáltatót', 'Kikapcsolni a gázt'], answer: 1, explain: 'Elzárás és nyomásmentesítés nélkül a víz azonnal kifolyna.' },
-        { q: 'Mi okozza leggyakrabban, hogy egy csapból gyenge a sugár?', options: ['Kevés a víz a hálózatban', 'Vízköves, eltömődött perlátor', 'Túl nagy a nyomás', 'Levegős a radiátor'], answer: 1, explain: 'A perlátor szűrőjén megáll a vízkő és a szennyeződés. Tisztítás után rendszerint megjavul.' },
-        { q: 'Hogyan lehet ellenőrizni, hogy van-e rejtett szivárgás?', options: ['Mindent elzárva figyelni, hogy forog-e a vízóra', 'Megnézni a gázórát', 'Lehúzni a WC-t', 'Megmérni a fűtés nyomását'], answer: 0, explain: 'Ha minden fogyasztó zárva van, a vízórának állnia kell.' }
+        { q: 'Mi az első lépés egy csaptelep cseréje előtt?', options: ['Lecsavarni a csapot, és megnézni a menetet', 'Elzárni a vizet és nyomásmentesíteni a vezetéket', 'Felhívni a szolgáltatót, és bejelenteni a cserét', 'Kikapcsolni a gázt'], answer: 1, explain: 'Elzárás és nyomásmentesítés nélkül a víz azonnal kifolyna.' },
+        { q: 'Mi okozza leggyakrabban, hogy egy csapból gyenge a sugár?', options: ['Kevés a víz a hálózatban', 'Vízköves, eltömődött perlátor', 'Túl nagy a nyomás a vezetékben', 'Levegős a radiátor'], answer: 1, explain: 'A perlátor szűrőjén megáll a vízkő és a szennyeződés. Tisztítás után rendszerint megjavul.' },
+        { q: 'Hogyan lehet ellenőrizni, hogy van-e rejtett szivárgás?', options: ['Mindent elzárva figyelni, hogy forog-e a vízóra', 'Megnézni a gázórát', 'Lehúzni a WC-t, és figyelni a tartályt', 'Megmérni a fűtés nyomását a kazán nyomásmérő óráján'], answer: 0, explain: 'Ha minden fogyasztó zárva van, a vízórának állnia kell.' }
       ]
     }
   ]

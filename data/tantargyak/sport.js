@@ -50,11 +50,11 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Egy 0,43 kg-os labda 0,01 s alatt 0-ról 30 m/s-ra gyorsul. Mekkora az átlagos erő?', options: ['12 900 N', '129 N', '13 N', '1290 N'], answer: 3, explain: 'F = m · Δv / Δt = 0,43 · 30 / 0,01 = 1290 N.' },
         { q: 'Mi okozza a csavart labda oldalirányú elkanyarodását?', options: ['A gravitáció', 'A Magnus-erő', 'A labda rugalmassága', 'A Föld forgása'], answer: 1, explain: 'A pörgő labda eltéríti a körülötte áramló levegőt, és ennek ellenereje, a Magnus-erő oldalra téríti a labdát.' },
-        { q: 'Hogyan változik a légellenállás, ha a labda sebessége kétszeresére nő (minden más változatlan)?', options: ['Négyszeresére', 'Felére', 'Nem változik', 'Kétszeresére'], answer: 0, explain: 'F_d = ½ρv²c_wA: a sebesség négyzetével arányos, így 2² = 4-szeres lesz.' },
+        { q: 'Hogyan változik a légellenállás, ha a labda sebessége kétszeresére nő (minden más változatlan)?', options: ['Négyszeresére', 'Nyolcszorosára', 'Nem változik', 'Kétszeresére'], answer: 0, explain: 'F_d = ½ρv²c_wA: a sebesség négyzetével arányos, így 2² = 4-szeres lesz.' },
         { q: 'Légellenállás nélkül, ha a labda ugyanarra a magasságra érkezik vissza, ahonnan elrúgták (talajról talajra), melyik kilövési szög adja a legnagyobb vízszintes távolságot?', options: ['45°', '30°', '60°', '90°'], answer: 0, explain: 'R = v²·sin(2α)/g, és sin(2α) 2α = 90°-nál, azaz α = 45°-nál maximális.' },
         { q: 'Kb. mennyi idő alatt ér a gólvonalra egy 100 km/h-s tizenegyes?', options: ['1,1 s', '0,4 s', '0,04 s', '4 s'], answer: 1, explain: '100 km/h ≈ 27,8 m/s; 11 m / 27,8 m/s ≈ 0,4 s.' },
         { q: 'Merre mutat a Magnus-erő egy felülpörgetett (topspin) labdánál?', options: ['Hátrafelé', 'Lefelé', 'Nincs ilyen erő', 'Felfelé'], answer: 1, explain: 'Topspinnél a Magnus-erő lefelé hat, ezért „bebukik” a labda.' },
-        { q: 'Mi a teendő, ha egy játékosnál agyrázkódás gyanúja merül fel?', options: ['Azonnal ki kell állnia, csak orvosi engedéllyel térhet vissza', 'Igyon vizet, és játsszon tovább, ha jól van', 'A félidőben maga döntse el, folytatja-e', 'Fejeljen kevesebbet, de maradjon a pályán'], answer: 0, explain: '„Ha kétséges, állj ki!” – agyrázkódás után azonnali kiállás és orvosi vizsgálat kell.' },
+        { q: 'Mi a teendő, ha egy játékosnál agyrázkódás gyanúja merül fel?', options: ['Azonnal ki kell állnia, csak orvosi engedéllyel térhet vissza', 'Igyon vizet, pihenjen öt percet, és játsszon tovább, ha jól van', 'A félidőben maga döntse el, folytatja-e', 'Fejeljen kevesebbet, de maradjon a pályán'], answer: 0, explain: '„Ha kétséges, állj ki!” – agyrázkódás után azonnali kiállás és orvosi vizsgálat kell.' },
         { q: 'Hány gólt szerzett Puskás Ferenc a magyar válogatottban?', options: ['65 gólt 70 meccsen', '48 gólt 52 meccsen', '101 gólt 90 meccsen', '84 gólt 85 meccsen'], answer: 3, explain: 'Puskás 85 válogatott mérkőzésen 84 gólt szerzett – ez elképesztő gólátlag.' }
       ]
     },
@@ -97,14 +97,14 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a szárnyak fő feladata egy F1-es autón?', options: ['Felemelni az autót a bukkanókon', 'Hűteni a motort és a fékeket', 'Csökkenteni az autó tömegét', 'Lefelé nyomni az autót a jobb tapadásért'], answer: 3, explain: 'A fordított szárnyprofil leszorítóerőt termel, ami nagyobb tapadást és gyorsabb kanyarodást ad.' },
-        { q: 'Hogyan függ a leszorítóerő a sebességtől?', options: ['A sebesség négyzetével arányos', 'Független tőle', 'Egyenesen arányos vele', 'A sebesség köbével arányos'], answer: 0, explain: 'F = ½·ρ·v²·c_L·A – a sebesség négyzetével nő.' },
+        { q: 'Mi a szárnyak fő feladata egy F1-es autón?', options: ['Felemelni az autót a bukkanókon és a padkákon', 'Hűteni a motort és a fékeket', 'Csökkenteni az autó tömegét', 'Lefelé nyomni az autót a jobb tapadásért'], answer: 3, explain: 'A fordított szárnyprofil leszorítóerőt termel, ami nagyobb tapadást és gyorsabb kanyarodást ad.' },
+        { q: 'Hogyan függ a leszorítóerő a sebességtől?', options: ['A sebesség négyzetével arányos', 'Független tőle', 'Egyenesen arányos vele', 'A sebesség köbével arányosan nő'], answer: 0, explain: 'F = ½·ρ·v²·c_L·A – a sebesség négyzetével nő.' },
         { q: 'Mekkora a centripetális gyorsulás 50 m/s-nál egy 100 m sugarú kanyarban?', options: ['5 m/s²', '25 m/s²', '0,5 m/s²', '2500 m/s²'], answer: 1, explain: 'a = v²/r = 2500/100 = 25 m/s² ≈ 2,5 g.' },
-        { q: 'Mit csinál az MGU-K fékezéskor?', options: ['Befecskendezi az üzemanyagot', 'Kinyitja a hátsó szárnylapot', 'Hűti a fékeket a levegővel', 'Generátorként energiát nyer vissza'], answer: 3, explain: 'Rekuperáció: a mozgási energia egy része elektromos energiaként az akkuba kerül. A visszanyert energia az akkumulátorba kerül.' },
-        { q: 'Mi a halo?', options: ['Egy gumikeverék', 'Egy aerodinamikai elem a padlón', 'A pilóta feje fölötti titán védőkeret', 'A kormány kijelzője'], answer: 2, explain: 'A 2018 óta kötelező halo a pilóta fejét védi; Grosjean 2020-as balesetében is életet mentett.' },
+        { q: 'Mit csinál az MGU-K fékezéskor?', options: ['Befecskendezi az üzemanyagot', 'Kinyitja a hátsó szárnylapot', 'Hűti a fékeket a beáramló levegővel', 'Generátorként energiát nyer vissza'], answer: 3, explain: 'Rekuperáció: a mozgási energia egy része elektromos energiaként az akkuba kerül. A visszanyert energia az akkumulátorba kerül.' },
+        { q: 'Mi a halo?', options: ['Egy gumikeverék', 'Egy aerodinamikai elem a padlón, a kerekek előtt', 'A pilóta feje fölötti titán védőkeret', 'A kormány kijelzője'], answer: 2, explain: 'A 2018 óta kötelező halo a pilóta fejét védi; Grosjean 2020-as balesetében is életet mentett.' },
         { q: 'A légellenállás leküzdéséhez szükséges teljesítmény hogyan függ a sebességtől?', options: ['Nem függ tőle', 'v³-nel', 'v²-tel', 'v-vel'], answer: 1, explain: 'P = F·v = ½·ρ·c_w·A·v³ – ezért kell nagyon sok plusz teljesítmény kevés végsebesség-növeléshez.' },
         { q: 'Mióta rendeznek F1-es futamot a Hungaroringen?', options: ['1996', '1986', '1966', '2006'], answer: 1, explain: '1986 óta – ez volt az első F1-es nagydíj a vasfüggöny mögött.' },
-        { q: 'Mi változott 2026-ban az F1 erőforrásában?', options: ['Kikerült az MGU-H, a teljesítmény kb. fele elektromos lett', 'Visszatértek a régi V10-es szívómotorok', 'Teljesen elektromos lett az autó, motor nélkül', 'Megszűnt a turbó, és nőtt a lökettérfogat'], answer: 0, explain: 'Az MGU-H kikerült, az MGU-K 350 kW-os lett, a belső égésű motor kb. 400 kW-ot ad, fenntartható üzemanyaggal.' }
+        { q: 'Mi változott 2026-ban az F1 erőforrásában?', options: ['Kikerült az MGU-H, a teljesítmény kb. fele elektromos lett', 'Visszatértek a régi V10-es szívómotorok', 'Teljesen elektromos lett az autó, belső égésű motor nélkül', 'Megszűnt a turbó, és nőtt a lökettérfogat'], answer: 0, explain: 'Az MGU-H kikerült, az MGU-K 350 kW-os lett, a belső égésű motor kb. 400 kW-ot ad, fenntartható üzemanyaggal.' }
       ]
     },
     {
@@ -145,12 +145,12 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen magasan van a kosárlabda-gyűrű?', options: ['3,50 m', '3,05 m', '2,75 m', '3,35 m'], answer: 1, explain: 'A gyűrű 3,05 m (10 láb) magasan van.' },
-        { q: 'Miért jobb a meredekebben érkező labda?', options: ['Mert így egyáltalán nem pörög', 'Mert így gyorsabban repül', 'Mert így könnyebb lesz a labda', 'Mert a gyűrű nyílása nagyobbnak „látszik”'], answer: 3, explain: 'A hatásos nyílás 45 cm·sin θ: minél meredekebb a beesés, annál nagyobb a hibahatár.' },
+        { q: 'Miért jobb a meredekebben érkező labda?', options: ['Mert így egyáltalán nem pörög', 'Mert így gyorsabban repül, és kevésbé fékezi a levegő', 'Mert így könnyebb lesz a labda', 'Mert a gyűrű nyílása nagyobbnak „látszik”'], answer: 3, explain: 'A hatásos nyílás 45 cm·sin θ: minél meredekebb a beesés, annál nagyobb a hibahatár.' },
         { q: 'Ha tan α = 1,2, h = 1 m és d = 5 m, mennyi a beesési szög tangense (tan β = tan α − 2h/d)?', options: ['1,4', '0,2', '1,6', '0,8'], answer: 3, explain: '1,2 − 2·1/5 = 1,2 − 0,4 = 0,8.' },
-        { q: 'Mit ad a hátrapörgetés a dobásnál?', options: ['Magasabb ugrást ad a dobónak', 'Gyorsabb, laposabb repülésű labdát', 'A gyűrűről lefékezve nagyobb eséllyel esik be', 'Semmit, csak látványos, felesleges trükk'], answer: 2, explain: 'Ütközéskor a pörgés miatti súrlódás fékezi a labdát, ezért „puhább” a dobás.' },
+        { q: 'Mit ad a hátrapörgetés a dobásnál?', options: ['Magasabb ugrást ad a dobónak', 'Gyorsabb, laposabb repülésű labdát a gyűrű felé', 'A gyűrűről lefékezve nagyobb eséllyel esik be', 'Semmit, csak látványos, felesleges trükk'], answer: 2, explain: 'Ütközéskor a pörgés miatti súrlódás fékezi a labdát, ezért „puhább” a dobás.' },
         { q: 'Melyik ér többet átlagosan: 2 pontos 50%-kal vagy 3 pontos 36%-kal?', options: ['Egyformák', 'Nem lehet kiszámolni', 'A 2 pontos (1,00)', 'A 3 pontos (1,08)'], answer: 3, explain: 'Várható érték: 2·0,5 = 1,00, illetve 3·0,36 = 1,08 pont dobásonként.' },
         { q: 'Az ugrás repülési idejének mekkora részét tölti a játékos a legfelső negyedében?', options: ['Kb. harmadát', 'Kb. felét', 'Kb. tizedét', 'Kb. negyedét'], answer: 1, explain: 'Mivel az esési idő a magasság négyzetgyökével arányos, h/4-et feleannyi idő alatt esik, mint h-t – így a repülési idő fele a felső negyedben telik.' },
-        { q: 'Mi igaz Michael Jordan középiskolai történetére?', options: ['Soha nem kosarazott a középiskolában', 'Rögtön az első csapat kapitánya lett', 'Kizárták a sportból a jegyei miatt', 'Másodévesként a JV-csapatba sorolták, nem az elsőbe'], answer: 3, explain: 'A „kirúgták” mítosz; valójában a junior varsity csapatba került, és ezt motivációként használta.' }
+        { q: 'Mi igaz Michael Jordan középiskolai történetére?', options: ['Soha nem kosarazott a középiskolában', 'Rögtön az első csapat kapitánya lett, már elsősként', 'Kizárták a sportból a jegyei miatt', 'Másodévesként a JV-csapatba sorolták, nem az elsőbe'], answer: 3, explain: 'A „kirúgták” mítosz; valójában a junior varsity csapatba került, és ezt motivációként használta.' }
       ]
     },
     {
@@ -199,13 +199,13 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Kb. meddig elég az izomban tárolt ATP maximális erőkifejtéshez?', options: ['Kb. 2–3 másodpercig', 'Kb. 10 percig', 'Kb. 1 óráig', 'Kb. 1 percig'], answer: 0, explain: 'A tárolt ATP csak 2–3 s-ra elég, ezért kell folyamatosan újratermelni.' },
-        { q: 'Melyik energiarendszer dominál egy 100 m-es sprintben?', options: ['Zsírégetés', 'Oxidatív rendszer', 'Fehérjebontás', 'Kreatin-foszfát rendszer'], answer: 3, explain: 'A kreatin-foszfát rendszer azonnali, és kb. 6–10 s-ig bírja.' },
+        { q: 'Kb. meddig elég az izomban tárolt ATP maximális erőkifejtéshez?', options: ['Kb. 2–3 másodpercig', 'Kb. 10 percig', 'Kb. 1 óráig', 'Kb. 20–30 másodpercig'], answer: 0, explain: 'A tárolt ATP csak 2–3 s-ra elég, ezért kell folyamatosan újratermelni.' },
+        { q: 'Melyik energiarendszer dominál egy 100 m-es sprintben?', options: ['Zsírégetés', 'Aerob (oxidatív) rendszer', 'Fehérjebontás', 'Kreatin-foszfát rendszer'], answer: 3, explain: 'A kreatin-foszfát rendszer azonnali, és kb. 6–10 s-ig bírja.' },
         { q: 'Hány ATP keletkezik glükózonként az anaerob glikolízisben?', options: ['2', '106', '12', '30–32'], answer: 0, explain: 'Az anaerob glikolízis gyors, de csak nettó 2 ATP-t ad glükózonként.' },
-        { q: 'Mi igaz a laktátra?', options: ['Haszontalan salakanyag', 'Csak betegeknél keletkezik', 'Ez okozza a másnapi izomlázat', 'Üzemanyag: a szív és a máj is felhasználja'], answer: 3, explain: 'A laktát értékes üzemanyag; az izomláz oka a rostok mikrosérülése.' },
+        { q: 'Mi igaz a laktátra?', options: ['Haszontalan salakanyag', 'Csak betegeknél keletkezik', 'Ez okozza a másnapi izomlázat és merevséget', 'Üzemanyag: a szív és a máj is felhasználja'], answer: 3, explain: 'A laktát értékes üzemanyag; az izomláz oka a rostok mikrosérülése.' },
         { q: 'Mi a perctérfogat képlete?', options: ['verőtérfogat / pulzus', 'pulzus · verőtérfogat', 'pulzus + verőtérfogat', 'VO₂max · pulzus'], answer: 1, explain: 'Perctérfogat = pulzus · verőtérfogat, nyugalomban kb. 5 l/perc.' },
         { q: 'Melyik izomrosttípus jellemző az állóképességi sportolókra?', options: ['Simaizom', 'II-es (gyors) rostok', 'I-es (lassú) rostok', 'Szívizom'], answer: 2, explain: 'A lassú, sok mitokondriumot tartalmazó I-es rostok nehezen fáradnak.' },
-        { q: 'Mi a teendő, ha egy csapattárson hőguta jelei látszanak?', options: ['Megvárni, míg magától elmúlik', 'Folytassa az edzést lassabban', 'Segítséget hívni, árnyékba vinni, hűteni', 'Energiaitalt adni neki'], answer: 2, explain: 'A hőguta életveszélyes: 112, árnyék, hűtés.' }
+        { q: 'Mi a teendő, ha egy csapattárson hőguta jelei látszanak?', options: ['Megvárni, míg magától elmúlik', 'Folytassa az edzést lassabban, sok vízzel', 'Segítséget hívni, árnyékba vinni, hűteni', 'Energiaitalt adni neki'], answer: 2, explain: 'A hőguta életveszélyes: 112, árnyék, hűtés.' }
       ]
     },
     {
@@ -241,14 +241,14 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mikor történik a tényleges erősödés az edzés során?', options: ['A pihenés, regeneráció alatt', 'Az edzés közben', 'Csak versenyen', 'Soha, csak a technika javul'], answer: 0, explain: 'A szuperkompenzáció a pihenési szakaszban történik.' },
+        { q: 'Mikor történik a tényleges erősödés az edzés során?', options: ['A pihenés, regeneráció alatt', 'Az edzés közben', 'Csak versenyen', 'Az edzés legintenzívebb szakaszában'], answer: 0, explain: 'A szuperkompenzáció a pihenési szakaszban történik.' },
         { q: 'Mi történik, ha a következő edzés mindig túl korán jön?', options: ['Túledzés, lefelé csúszó forma', 'Gyorsabb, folyamatos fejlődés', 'Semmi különös nem történik', 'Nő a VO₂max és az erő'], answer: 0, explain: 'A fáradt állapotban jövő újabb terhelés lefelé viszi a formát.' },
         { q: 'Mit jelent a specifikusság elve?', options: ['A pihenés felesleges', 'Mindig maximumon kell edzeni', 'Azt fejleszted, amit edzel', 'Mindenki egyformán fejlődik'], answer: 2, explain: 'A test az adott terheléshez alkalmazkodik.' },
         { q: 'Hány óra alvás ajánlott 13–18 éveseknek?', options: ['5–6', '8–10', '6–7', '11–13'], answer: 1, explain: 'Az AASM ajánlása 8–10 óra.' },
-        { q: 'Mit érdemes inkább edzés után végezni, mint közvetlenül robbanékony sport előtt?', options: ['Hosszan kitartott statikus nyújtást', 'Robbanékony ugrásokat', 'Könnyű, laza futást', 'Rövid dinamikus nyújtást'], answer: 0, explain: 'A hosszú statikus nyújtás közvetlenül előtte kissé csökkentheti az erőt.' },
-        { q: 'Mennyi napi mozgást ajánl a WHO az 5–17 éveseknek?', options: ['Napi 3 órát kötelezően', 'Napi 10 percet', 'Heti 60 percet összesen', 'Napi átlag legalább 60 percet'], answer: 3, explain: 'Átlagosan naponta legalább 60 perc közepes vagy nagy intenzitású mozgás.' },
-        { q: 'Melyik a túledzés tipikus jele?', options: ['Nagyobb étvágy, jókedv, sok energia', 'Csökkenő nyugalmi pulzus és jó alvás', 'Gyorsuló fejlődés és új egyéni csúcsok', 'Tartósan rossz teljesítmény, magas reggeli pulzus'], answer: 3, explain: 'Ilyenkor pihenés kell, nem több edzés. Gyakran rossz alvás is kíséri.' },
-        { q: 'Mi a FITT betűszó első betűje?', options: ['Fitness – erőnlét', 'Force – erő', 'Frequency – gyakoriság', 'Focus – fókusz'], answer: 2, explain: 'Frequency, Intensity, Time, Type – gyakoriság, intenzitás, időtartam, típus.' }
+        { q: 'Mit érdemes inkább edzés után végezni, mint közvetlenül robbanékony sport előtt?', options: ['Hosszan kitartott statikus nyújtást', 'Robbanékony ugrásokat', 'Könnyű, laza futást', 'Rövid, dinamikus nyújtást és lendítéseket'], answer: 0, explain: 'A hosszú statikus nyújtás közvetlenül előtte kissé csökkentheti az erőt.' },
+        { q: 'Mennyi napi mozgást ajánl a WHO az 5–17 éveseknek?', options: ['Napi 3 órát kötelezően', 'Napi 10 percet', 'Heti 150 percet, mint a felnőtteknek', 'Napi átlag legalább 60 percet'], answer: 3, explain: 'Átlagosan naponta legalább 60 perc közepes vagy nagy intenzitású mozgás.' },
+        { q: 'Melyik a túledzés tipikus jele?', options: ['Nagyobb étvágy, jókedv, sok energia', 'Csökkenő nyugalmi pulzus és jó alvás', 'Gyorsuló fejlődés és új egyéni csúcsok minden héten', 'Tartósan rossz teljesítmény, magas reggeli pulzus'], answer: 3, explain: 'Ilyenkor pihenés kell, nem több edzés. Gyakran rossz alvás is kíséri.' },
+        { q: 'Mi a FITT betűszó első betűje?', options: ['Fitness – általános erőnlét', 'Force – erő', 'Frequency – gyakoriság', 'Focus – fókusz'], answer: 2, explain: 'Frequency, Intensity, Time, Type – gyakoriság, intenzitás, időtartam, típus.' }
       ]
     },
     {
@@ -290,8 +290,8 @@ STUDIE.addSubject({
         { q: 'Mekkora folyadékvesztéstől romlik érezhetően az állóképességi teljesítmény?', options: ['A testtömeg kb. 2%-ától', 'A testtömeg kb. 0,1%-ától', 'Soha', 'A testtömeg kb. 20%-ától'], answer: 0, explain: 'Kb. 2%-os testtömeg-csökkenés már rontja a teljesítményt.' },
         { q: 'Egy sportoló edzés előtt 52 kg volt, utána 51,4 kg, és közben 0,4 l vizet ivott. Kb. mennyi folyadékot vesztett?', options: ['1,0 l', '0,6 l', '1,4 l', '0,2 l'], answer: 0, explain: '0,6 kg csökkenés + 0,4 l ital ≈ 1,0 l izzadság.' },
         { q: 'Mennyi fehérjét ajánlanak naponta sportolóknak?', options: ['0,2–0,4 g/kg', '1,2–2,0 g/kg', '10 g/kg', '5–7 g/kg'], answer: 1, explain: 'Sportolóknak kb. 1,2–2,0 g/kg/nap, több étkezésre elosztva.' },
-        { q: 'Miért kockázatosak az étrend-kiegészítők versenysportolóknak?', options: ['Mert drágák a családnak', 'Mert túl finomak, és sokat esznek belőle', 'Mert nincs bennük semmi hatóanyag', 'Szennyezettek lehetnek tiltott szerrel, és a sportoló felel'], answer: 3, explain: 'A doppingszabályok szerint a sportoló felel a szervezetében talált tiltott anyagért.' },
-        { q: 'Mi a RED-S?', options: ['Egy vérvizsgálat neve a sportorvosi rendelőben', 'Tartósan alacsony energia-hozzáférhetőség, ha túl keveset eszik', 'Egy izotóniás sportital márkaneve a boltban', 'Egy intervallumos, magaslati edzésmódszer neve'], answer: 1, explain: 'A tartós energiahiány rontja a növekedést, a csontokat, a hormonrendszert és a teljesítményt.' }
+        { q: 'Miért kockázatosak az étrend-kiegészítők versenysportolóknak?', options: ['Mert drágák a családnak', 'Mert túl finomak, és sokat esznek belőle', 'Mert nincs bennük semmilyen hatóanyag, csak drága cukor és aroma', 'Szennyezettek lehetnek tiltott szerrel, és a sportoló felel'], answer: 3, explain: 'A doppingszabályok szerint a sportoló felel a szervezetében talált tiltott anyagért.' },
+        { q: 'Mi a RED-S?', options: ['Egy vérvizsgálat neve a sportorvosi rendelőben', 'Tartósan alacsony energia-hozzáférhetőség, ha túl keveset eszik', 'Egy izotóniás sportital márkaneve a boltban', 'Egy intervallumos, magaslati edzésmódszer neve az állóképességi sportokban'], answer: 1, explain: 'A tartós energiahiány rontja a növekedést, a csontokat, a hormonrendszert és a teljesítményt.' }
       ]
     },
     {
@@ -335,12 +335,12 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mekkora Usain Bolt átlagsebessége a 9,58 s-os 100 m-en?', options: ['Kb. 10,4 m/s', 'Kb. 15 m/s', 'Kb. 12,4 m/s', 'Kb. 9,6 m/s'], answer: 0, explain: '100 / 9,58 ≈ 10,4 m/s ≈ 37,6 km/h.' },
-        { q: 'Miért ugranak el a távolugrók 45°-nál jóval laposabban?', options: ['Mert úgy kényelmesebb és biztonságosabb érkezni', 'Mert a szabály kifejezetten tiltja a 45° feletti elugrást', 'Mert a levegő ellenállása ennél meredekebbet nem enged', 'Nem tudnak elég függőleges sebességet szerezni vízszintes veszteség nélkül'], answer: 3, explain: 'Az elugrás rövid ideje alatt kevés függőleges sebesség szerezhető; a vízszintes sebesség megtartása fontosabb.' },
+        { q: 'Miért ugranak el a távolugrók 45°-nál jóval laposabban?', options: ['Mert úgy kényelmesebb és biztonságosabb érkezni', 'Mert a szabály kifejezetten tiltja a 45° feletti elugrást', 'Mert a levegő ellenállása meredekebb elugrásnál túl nagy lenne a lendülethez', 'Nem tudnak elég függőleges sebességet szerezni vízszintes veszteség nélkül'], answer: 3, explain: 'Az elugrás rövid ideje alatt kevés függőleges sebesség szerezhető; a vízszintes sebesség megtartása fontosabb.' },
         { q: 'Mekkora magasságra elég elméletben 9 m/s sebesség (h = v²/2g, g ≈ 10)?', options: ['81 m', '8,1 m', '0,9 m', '4,05 m'], answer: 3, explain: 'h = 81 / 20 = 4,05 m.' },
         { q: 'Ki futott először hivatalos versenyen 2 órán belül maratont?', options: ['Usain Bolt', 'Sabastian Sawe', 'Kelvin Kiptum', 'Eliud Kipchoge'], answer: 1, explain: 'Sawe 2026. április 26-án Londonban 1:59:30-at futott. Kipchoge 1:59:40-e nem hivatalos kísérlet volt.' },
-        { q: 'Miért gyors a víz alatti delfinrúgás rajt és fordulás után?', options: ['Mert ott melegebb a víz', 'Mert ott nem kell levegőt venni', 'Mert a víz alatt nincs hullámellenállás', 'Mert a víz alatt kisebb a gravitáció'], answer: 2, explain: 'A felszíni hullámkeltés energiát visz el; a víz alatt ez elmarad. Legfeljebb 15 m engedélyezett.' },
-        { q: 'Mi a Fosbury-flop titka?', options: ['A hajlított test súlypontja a léc alatt is maradhat', 'Egy rövid rúd használata az elugráshoz', 'Ollózó, oldalt átlépő ugrás', 'Sokkal nagyobb nekifutási sebesség'], answer: 0, explain: 'A test részei egymás után bújnak át, a súlypont akár a léc alatt marad.' },
-        { q: 'Miért tiltották be 2010-től a poliuretán úszódresszeket?', options: ['Mert mérgező anyagokat tartalmaztak', 'Mert túl nehezek voltak úszáshoz', 'Mert túl drágák voltak a csapatoknak', 'Túl nagy előnyt adtak, rengeteg rekord dőlt meg'], answer: 3, explain: 'Azt akarták, hogy a sportoló teljesítménye és ne a dressz döntsön.' },
+        { q: 'Miért gyors a víz alatti delfinrúgás rajt és fordulás után?', options: ['Mert ott melegebb a víz', 'Mert ott nem kell levegőt venni', 'Mert a víz alatt nincs hullámellenállás', 'Mert a víz alatt kisebb a gravitáció hatása'], answer: 2, explain: 'A felszíni hullámkeltés energiát visz el; a víz alatt ez elmarad. Legfeljebb 15 m engedélyezett.' },
+        { q: 'Mi a Fosbury-flop titka?', options: ['A hajlított test súlypontja a léc alatt is maradhat', 'Egy rövid rúd használata az elugráshoz', 'Ollózó, oldalt átlépő ugrás', 'Sokkal nagyobb nekifutási sebesség és hosszabb elrugaszkodás'], answer: 0, explain: 'A test részei egymás után bújnak át, a súlypont akár a léc alatt marad.' },
+        { q: 'Miért tiltották be 2010-től a poliuretán úszódresszeket?', options: ['Mert mérgező, bőrirritáló anyagokat tartalmaztak', 'Mert túl nehezek voltak úszáshoz', 'Mert túl drágák voltak a csapatoknak', 'Túl nagy előnyt adtak, rengeteg rekord dőlt meg'], answer: 3, explain: 'Azt akarták, hogy a sportoló teljesítménye és ne a dressz döntsön.' },
         { q: 'Mekkora hátszél fölött nem hitelesíthető a sprintrekord?', options: ['2,0 m/s', '5,0 m/s', '0,5 m/s', '1,0 m/s'], answer: 0, explain: '2,0 m/s fölötti hátszélben elért idő nem lehet rekord.' }
       ]
     },
@@ -380,11 +380,11 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi a belső motiváció?', options: ['Az érmek és kupák gyűjtése', 'A szülők kérése miatt sportolni', 'Pénzért, díjakért sportolni', 'Azért csinálni, mert élvezed'], answer: 3, explain: 'Belső motiváció: a tevékenység öröme, érdeklődés, a fejlődés élménye.' },
         { q: 'Melyik egy folyamatcél?', options: ['Minden rajtnál aktívan hajtom a karom', 'Bekerülök a korosztályos válogatottba', 'Legyőzöm a legnagyobb riválisomat', 'Megnyerem az országos bajnokságot'], answer: 0, explain: 'A folyamatcél a végrehajtásra vonatkozik, és minden nap rajtad múlik.' },
-        { q: 'Mit állít a „fordított U” összefüggés?', options: ['A közepes izgalmi szintnél a legjobb a teljesítmény', 'Minél izgatottabb vagy, annál jobb', 'Az izgalom nem számít', 'Az izgalom mindig árt'], answer: 0, explain: 'Túl kevés és túl sok izgalom is ront; az optimum közepes és egyéni.' },
-        { q: 'Mi segít leginkább lenyugodni versenyhelyzetben gyorsan?', options: ['A hibák felsorolása', 'Energiaital', 'Gyors, kapkodó légzés', 'Lassú, hosszú kilégzés'], answer: 3, explain: 'A hosszú kilégzés a paraszimpatikus idegrendszeren keresztül lassítja a szívverést.' },
+        { q: 'Mit állít a „fordított U” összefüggés?', options: ['A közepes izgalmi szintnél a legjobb a teljesítmény', 'Minél izgatottabb vagy, annál jobb lesz a teljesítményed', 'Az izgalom nem számít', 'Az izgalom mindig árt'], answer: 0, explain: 'Túl kevés és túl sok izgalom is ront; az optimum közepes és egyéni.' },
+        { q: 'Mi segít leginkább lenyugodni versenyhelyzetben gyorsan?', options: ['A hibák felsorolása', 'Energiaital', 'Gyors, mély belégzések', 'Lassú, hosszú kilégzés'], answer: 3, explain: 'A hosszú kilégzés a paraszimpatikus idegrendszeren keresztül lassítja a szívverést.' },
         { q: 'Kb. mennyi egy ember egyszerű reakcióideje hangjelre?', options: ['1,5 s', '3 s', '0,015 s', '0,15 s'], answer: 3, explain: 'Hangra kb. 0,15–0,17 s, fényre kb. 0,2–0,25 s.' },
-        { q: 'Mit jelent a fejlődési szemlélet?', options: ['Edzés nélkül is lehet fejlődni', 'A tehetség születéskor eldől', 'Csak a győzelem számít igazán', 'Erőfeszítéssel, jó módszerrel fejleszthető'], answer: 3, explain: 'Dweck fejlődési szemlélete szerint a képességek fejleszthetők; a hiba tanulási lehetőség.' },
-        { q: 'Miért nem helyettesíti a vizualizáció a valódi edzést, mégis hasznos?', options: ['Mert a reakcióidőt 0,1 s alá gyorsítja', 'Mert edzés nélkül is izmot épít', 'Részben ugyanazok a mozgatóterületek aktiválódnak', 'Mert csak álmodozás, ami pihentet'], answer: 2, explain: 'A mentális gyakorlás kiegészíti, de nem pótolja a fizikai gyakorlást. Ezért jól kiegészíti a valódi gyakorlást.' }
+        { q: 'Mit jelent a fejlődési szemlélet?', options: ['Edzés nélkül is lehet fejlődni', 'A tehetség születéskor eldől, a munka csak csiszol rajta', 'Csak a győzelem számít igazán', 'Erőfeszítéssel, jó módszerrel fejleszthető'], answer: 3, explain: 'Dweck fejlődési szemlélete szerint a képességek fejleszthetők; a hiba tanulási lehetőség.' },
+        { q: 'Miért nem helyettesíti a vizualizáció a valódi edzést, mégis hasznos?', options: ['Mert a reakcióidőt 0,1 s alá gyorsítja', 'Mert edzés nélkül is izmot épít, ha elég gyakran végzik', 'Részben ugyanazok a mozgatóterületek aktiválódnak', 'Mert csak álmodozás, ami pihentet'], answer: 2, explain: 'A mentális gyakorlás kiegészíti, de nem pótolja a fizikai gyakorlást. Ezért jól kiegészíti a valódi gyakorlást.' }
       ]
     },
     {
@@ -431,7 +431,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mikor rendezték a hagyomány szerint az első feljegyzett ókori olimpiát?', options: ['i. sz. 393', 'i. e. 1200', 'i. e. 490', 'i. e. 776'], answer: 3, explain: 'I. e. 776-ban, Olümpiában.' },
-        { q: 'Ki kezdeményezte az újkori olimpiák felélesztését?', options: ['Hajós Alfréd', 'Pierre de Coubertin', 'Kemény Ferenc', 'I. Theodosius'], answer: 1, explain: 'Pierre de Coubertin; a NOB 1894-ben alakult meg Párizsban.' },
+        { q: 'Ki kezdeményezte az újkori olimpiák felélesztését?', options: ['Hajós Alfréd', 'Pierre de Coubertin', 'Kemény Ferenc', 'Demetriosz Vikelasz'], answer: 1, explain: 'Pierre de Coubertin; a NOB 1894-ben alakult meg Párizsban.' },
         { q: 'Ki volt az első magyar olimpiai bajnok?', options: ['Papp László', 'Gerevich Aladár', 'Puskás Ferenc', 'Hajós Alfréd'], answer: 3, explain: 'Hajós Alfréd 1896-ban két úszószámban nyert.' },
         { q: 'Hány aranyérmet nyert Magyarország az 1952-es helsinki olimpián?', options: ['10', '26', '6', '16'], answer: 3, explain: '16 aranyéremmel a harmadik helyen végzett – ez a legsikeresebb magyar olimpia.' },
         { q: 'Melyik sportágban nyerték a magyarok a legtöbb olimpiai aranyat?', options: ['Vívás', 'Atlétika', 'Labdarúgás', 'Tenisz'], answer: 0, explain: 'A vívás a legeredményesebb magyar olimpiai sportág.' },

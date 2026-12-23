@@ -32,8 +32,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Havi 240 000 Ft nettó jövedelemnél mennyi a megtakarításra szánt rész az 50/30/20 szabály szerint?', options: ['24 000 Ft', '48 000 Ft', '72 000 Ft', '120 000 Ft'], answer: 1, explain: '240 000 · 0,20 = 48 000 Ft.' },
-        { q: 'Melyik fix kiadás?', options: ['Mozijegy', 'Havi bérlet', 'Ajándék', 'Étterem'], answer: 1, explain: 'A bérlet ára minden hónapban ugyanannyi.' },
-        { q: 'Mekkora vésztartalékot javasolnak általában?', options: ['Egy heti költést', 'Kb. 3–6 havi kiadásnyi összeget', 'Egy évi fizetést', 'Nem kell vésztartalék'], answer: 1, explain: '3–6 havi kiadás általában elég egy váratlan helyzet áthidalására.' }
+        { q: 'Melyik fix kiadás?', options: ['Mozijegy', 'Havi bérlet', 'Születésnapi ajándék', 'Étterem'], answer: 1, explain: 'A bérlet ára minden hónapban ugyanannyi.' },
+        { q: 'Mekkora vésztartalékot javasolnak általában?', options: ['Egy havi fizetésnek megfelelő összeget', 'Kb. 3–6 havi kiadásnyi összeget', 'Egy évi fizetést', 'Nem kell vésztartalék'], answer: 1, explain: '3–6 havi kiadás általában elég egy váratlan helyzet áthidalására.' }
       ]
     },
     {
@@ -60,9 +60,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit tegyél, ha a „bank biztonsági osztálya” felhív, és kéri az SMS-ben kapott kódot?', options: ['Megadod, hiszen a bank hív', 'Leteszed, és a kártyád hátoldalán lévő számon felhívod a bankot', 'Megadod, de csak a felét', 'Megkérdezed a nevét, és utána megadod'], answer: 1, explain: 'A bank soha nem kéri a megerősítő kódot. Ez tipikus csalás.' },
-        { q: 'Mi a különbség a betéti és a hitelkártya között?', options: ['Nincs különbség', 'A betéti kártyával a saját pénzedet, a hitelkártyával a bank pénzét költöd', 'A hitelkártya csak külföldön használható', 'A betéti kártyával csak készpénzt lehet felvenni'], answer: 1, explain: 'A hitelkártya hitel: amit elköltesz, azt vissza kell fizetni, késve kamattal.' },
-        { q: 'Visszavonható-e egy már elküldött azonnali átutalás?', options: ['Igen, bármikor', 'Igen, 24 órán belül', 'Nem, ezért utalás előtt alaposan ellenőrizd', 'Csak hétvégén'], answer: 2, explain: 'Az azonnali utalás másodpercek alatt megérkezik, és nem lehet egyszerűen visszahívni.' }
+        { q: 'Mit tegyél, ha a „bank biztonsági osztálya” felhív, és kéri az SMS-ben kapott kódot?', options: ['Megadod, hiszen a bank hív', 'Leteszed, és a bank hivatalos számán visszahívod', 'Megadod, de csak a felét', 'Megkérdezed a nevét és a beosztását, és utána megadod'], answer: 1, explain: 'A bank soha nem kéri a megerősítő kódot. Ez tipikus csalás.' },
+        { q: 'Mi a különbség a betéti és a hitelkártya között?', options: ['Nincs különbség', 'Betétivel a saját pénzed, hitelkártyával a bankét költöd', 'A hitelkártya csak külföldön használható', 'A betéti kártyával csak készpénzt lehet felvenni, fizetni nem'], answer: 1, explain: 'A hitelkártya hitel: amit elköltesz, azt vissza kell fizetni, késve kamattal.' },
+        { q: 'Visszavonható-e egy már elküldött azonnali átutalás?', options: ['Igen, bármikor', 'Igen, 24 órán belül, a netbankban egy kattintással', 'Nem, ezért utalás előtt alaposan ellenőrizd', 'Csak hétvégén'], answer: 2, explain: 'Az azonnali utalás másodpercek alatt megérkezik, és nem lehet egyszerűen visszahívni.' }
       ]
     },
     {
@@ -104,8 +104,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mennyi lesz 100 000 Ft 2 év múlva évi 5%-os kamatos kamattal?', options: ['105 000 Ft', '110 000 Ft', '110 250 Ft', '125 000 Ft'], answer: 2, explain: '100 000 · 1,05 · 1,05 = 110 250 Ft. Az első év után 105 000, a második évben ennek az 5%-a, 5 250 Ft jön hozzá.' },
-        { q: 'Mit mutat a THM?', options: ['Csak a kamatot', 'A hitel összes költségét éves százalékban', 'A betét hozamát', 'Az inflációt'], answer: 1, explain: 'A THM a kamaton kívül a díjakat és költségeket is tartalmazza.' },
-        { q: 'A betét kamata 3%, az infláció 5%. Mi történik a betétben tartott pénz vásárlóerejével?', options: ['Nő kb. 8%-kal', 'Nő kb. 2%-kal', 'Csökken kb. 2%-kal', 'Nem változik'], answer: 2, explain: 'Reálkamat ≈ 3% − 5% = −2%, a pénzed kevesebbet ér.' },
+        { q: 'Mit mutat a THM?', options: ['Csak a hitel éves kamatát, a díjak nélkül', 'A hitel összes költségét éves százalékban', 'A betét hozamát', 'Az inflációt'], answer: 1, explain: 'A THM a kamaton kívül a díjakat és költségeket is tartalmazza.' },
+        { q: 'A betét kamata 3%, az infláció 5%. Mi történik a betétben tartott pénz vásárlóerejével?', options: ['Nő kb. 8%-kal', 'Csökken kb. 8%-kal', 'Csökken kb. 2%-kal', 'Nem változik'], answer: 2, explain: 'Reálkamat ≈ 3% − 5% = −2%, a pénzed kevesebbet ér.' },
         { q: 'A 72-es szabály szerint kb. hány év alatt duplázódik meg a pénz évi 8%-kal?', options: ['6 év', '9 év', '12 év', '18 év'], answer: 1, explain: '72 / 8 = 9 év. (Pontosan számolva kb. 9,01 év.)' }
       ]
     },
@@ -145,9 +145,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik, ha ugyanazt a hitelt hosszabb futamidőre veszik fel?', options: ['Nagyobb a részlet és olcsóbb a hitel', 'Kisebb a részlet, de összesen többet kell visszafizetni', 'Semmi nem változik', 'Kisebb a részlet és kevesebbet kell visszafizetni'], answer: 1, explain: 'Hosszabb ideig fizetsz kamatot, így a hitel teljes költsége nő.' },
-        { q: 'Mi a KHR?', options: ['Egy hitelkártya-típus', 'A Központi Hitelinformációs Rendszer, ami a hiteladatokat nyilvántartja', 'Egy állampapír', 'A kamat rövidítése'], answer: 1, explain: 'Késedelmes tartozás esetén az adatok a KHR-be kerülnek.' },
-        { q: 'Melyik hitelforma a legdrágább tartósan használva?', options: ['Jelzáloghitel', 'Hitelkártya és folyószámlahitel', 'Diákhitel', '0% THM-es áruhitel'], answer: 1, explain: 'A hitelkártya és a hitelkeret kamata jellemzően magas.' }
+        { q: 'Mi történik, ha ugyanazt a hitelt hosszabb futamidőre veszik fel?', options: ['Nagyobb a részlet és olcsóbb a hitel', 'Kisebb a részlet, de összesen többet kell visszafizetni', 'Semmi nem változik', 'Kisebb a részlet, és összesen kevesebbet kell visszafizetni'], answer: 1, explain: 'Hosszabb ideig fizetsz kamatot, így a hitel teljes költsége nő.' },
+        { q: 'Mi a KHR?', options: ['A Kötelező Hitelbiztosítási Rendszer', 'A Központi Hitelinformációs Rendszer', 'Egy állampapír', 'A kamat rövidítése'], answer: 1, explain: 'Késedelmes tartozás esetén az adatok a KHR-be kerülnek.' },
+        { q: 'Melyik hitelforma a legdrágább tartósan használva?', options: ['Személyi kölcsön fix kamattal', 'Hitelkártya és folyószámlahitel', 'Diákhitel', 'Szabad felhasználású jelzáloghitel'], answer: 1, explain: 'A hitelkártya és a hitelkeret kamata jellemzően magas.' }
       ]
     },
     {
@@ -177,8 +177,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a diverzifikáció?', options: ['Minden pénzt egyetlen, legjobbnak tűnő részvénybe teszel', 'A pénzt több különböző befektetés között osztod meg a kockázat csökkentésére', 'Csak készpénzben tartod a megtakarítást', 'Hitelből fektetsz be'], answer: 1, explain: 'Ne tegyél minden tojást egy kosárba.' },
-        { q: 'Mi a gond egy „garantált havi 10%-os hozamot” ígérő ajánlattal?', options: ['Semmi, ez jó lehetőség', 'Ilyen magas, biztos hozam nem létezik, valószínűleg csalás', 'Csak az, hogy adózni kell utána', 'Túl alacsony a hozam'], answer: 1, explain: 'A magas hozam mindig magas kockázattal jár. A „garantált” magas hozam tipikus csalás.' },
+        { q: 'Mit jelent a diverzifikáció?', options: ['Minden pénzt egyetlen, legjobbnak tűnő részvénybe teszel', 'A pénzt több befektetés között osztod meg', 'Csak készpénzben tartod a megtakarítást', 'Hitelből fektetsz be'], answer: 1, explain: 'Ne tegyél minden tojást egy kosárba.' },
+        { q: 'Mi a gond egy „garantált havi 10%-os hozamot” ígérő ajánlattal?', options: ['Semmi, ez jó lehetőség', 'Ilyen magas, biztos hozam nincs, valószínűleg csalás', 'Csak az, hogy a hozam után 15% kamatadót kell fizetni', 'Túl alacsony a hozam'], answer: 1, explain: 'A magas hozam mindig magas kockázattal jár. A „garantált” magas hozam tipikus csalás.' },
         { q: 'Ha egy befektetés 20%-ot esik, hány százalékos emelkedés kell, hogy visszaérjen az eredeti értékre?', options: ['20%', '25%', '40%', '15%'], answer: 1, explain: 'Például 100 → 80, és 80 · 1,25 = 100. A visszaemelkedéshez 20 / 80 = 25% kell.' }
       ]
     },
@@ -209,9 +209,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a nettó bér?', options: ['A szerződésben szereplő összeg', 'Amit ténylegesen kézhez kapsz a levonások után', 'Amennyibe a munkáltatónak kerülsz', 'Az éves fizetés'], answer: 1, explain: 'A nettó bér a bruttóból az adó és a járulékok levonása után marad.' },
+        { q: 'Mi a nettó bér?', options: ['A szerződésben szereplő összeg', 'Amit ténylegesen kézhez kapsz a levonások után', 'Amennyibe a munkáltatónak összesen kerülsz járulékokkal', 'Az éves fizetés'], answer: 1, explain: 'A nettó bér a bruttóból az adó és a járulékok levonása után marad.' },
         { q: 'Mennyi az SZJA bruttó 300 000 Ft után 15%-os kulccsal (kedvezmény nélkül)?', options: ['15 000 Ft', '30 000 Ft', '45 000 Ft', '55 500 Ft'], answer: 2, explain: '300 000 · 0,15 = 45 000 Ft.' },
-        { q: 'Miért veszélyes a bejelentés nélküli („feketén” végzett) munka?', options: ['Mert több a nettó', 'Mert nem jár utána nyugdíj, táppénz és biztosítás', 'Mert rövidebb a munkaidő', 'Nem veszélyes'], answer: 1, explain: 'Járulékfizetés nélkül nem szerzel jogosultságot a társadalombiztosítási ellátásokra.' }
+        { q: 'Miért veszélyes a bejelentés nélküli („feketén” végzett) munka?', options: ['Mert csak a munkáltatót büntetik meg érte, téged nem', 'Mert nem jár utána nyugdíj, táppénz és biztosítás', 'Mert rövidebb a munkaidő', 'Nem veszélyes'], answer: 1, explain: 'Járulékfizetés nélkül nem szerzel jogosultságot a társadalombiztosítási ellátásokra.' }
       ]
     }
   ]

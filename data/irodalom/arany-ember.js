@@ -103,7 +103,7 @@
     { q: 'Ki zsarolja Tímárt a kincs titkával?', options: ['Krisztyán Tódor', 'Kacsuka Imre', 'Fabula János', 'Brazovics Athanáz'], answer: 0, explain: 'A gátlástalan kalandor ismeri a kincs eredetét.' },
     { q: 'Mi Tímár és Noémi kisfiának a neve?', options: ['Dodi', 'Miska', 'Imre', 'Jancsi'], answer: 0, explain: 'Dodi a szigeti boldogság gyermeke.' },
     { q: 'Kihez megy feleségül Timéa a regény végén?', options: ['Kacsuka Imréhez', 'Krisztyán Tódorhoz', 'Fabula Jánoshoz', 'Senkihez, zárdába vonul'], answer: 0, explain: 'Tímár „halála” után Timéa szabaddá válik.' },
-    { q: 'Mi lesz Tímárral a regény végén?', options: ['Eltűnik a világ elől, és a szigeten él tovább Noémival', 'A Dunába fullad', 'Börtönbe kerül', 'Komáromban marad Timéával'], answer: 0, explain: 'Halottnak hiszik, ő pedig a Senki szigetét választja.' },
+    { q: 'Mi lesz Tímárral a regény végén?', options: ['Eltűnik, és a szigeten él Noémival', 'A Dunába fullad', 'Börtönbe kerül', 'Visszatér Komáromba, és Timéával él tovább'], answer: 0, explain: 'Halottnak hiszik, ő pedig a Senki szigetét választja.' },
     { q: 'Melyik a Duna veszedelmes szorosa, ahol a regény kezdődik?', options: ['A Vaskapu', 'A Dunakanyar', 'A Szigetköz', 'A Csepel-sziget'], answer: 0, explain: 'Az Al-Duna sziklás, örvénylő szakasza.' }
   ],
   lk: ['magyar/irodalom-alapok'],

@@ -4,6 +4,5 @@ STUDIE.addLang('en', {
 "vas": "iron",
 "Alumínium": "Aluminium",
 "Réz": "Copper",
-"fenyőfa": "pine wood",
-"Vas": "Iron"
+"fenyőfa": "pine wood"
 });

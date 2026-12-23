@@ -44,9 +44,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik rétegben zajlik a festés és a szőkítés kémiája?', options: ['A kutikulában', 'A kéregben (cortex)', 'A velőben', 'A hajpapillában'], answer: 1, explain: 'A kéregben vannak a keratinrostok és a melanin, ide jut be a festék és itt dolgozik az oxidálószer.' },
-        { q: 'Miért esik ki a beszárított frizura párás időben?', options: ['Mert a pára a diszulfidkötéseket bontja', 'Mert a víz felbontja a hidrogénkötéseket, amelyek a formát tartották', 'Mert a pára lúgos', 'Mert kihullik a haj'], answer: 1, explain: 'A beszárítás csak a gyenge hidrogénkötéseket rendezi át, ezeket a nedvesség újra felbontja.' },
-        { q: 'Mennyi hajszál elvesztése számít naponta még normálisnak?', options: ['Kb. 5–10', 'Kb. 50–100', 'Kb. 1000', 'Egy sem'], answer: 1, explain: 'A telogén szakasz végén a hajszálak folyamatosan cserélődnek; napi 50–100 kihullása normális.' }
+        { q: 'Melyik rétegben zajlik a festés és a szőkítés kémiája?', options: ['A kutikulában (pikkely)', 'A kéregben (cortex)', 'A velőben (medulla)', 'A hajhagymában'], answer: 1, explain: 'A kéregben vannak a keratinrostok és a melanin, ide jut be a festék és itt dolgozik az oxidálószer.' },
+        { q: 'Miért esik ki a beszárított frizura párás időben?', options: ['Mert a pára a diszulfidkötéseket bontja fel, amelyek a formát tartották', 'Mert a víz felbontja a hidrogénkötéseket, amelyek a formát tartották', 'Mert a pára lúgos', 'Mert kihullik a haj'], answer: 1, explain: 'A beszárítás csak a gyenge hidrogénkötéseket rendezi át, ezeket a nedvesség újra felbontja.' },
+        { q: 'Mennyi hajszál elvesztése számít naponta még normálisnak?', options: ['Kb. 5–10', 'Kb. 50–100', 'Kb. 500–1000', 'Kb. 200–300'], answer: 1, explain: 'A telogén szakasz végén a hajszálak folyamatosan cserélődnek; napi 50–100 kihullása normális.' }
       ]
     },
     {
@@ -87,9 +87,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a lúgosító anyag (ammónia, MEA) szerepe a tartós festékben?', options: ['Illatosít', 'Felnyitja a kutikulát, hogy a festékmolekulák bejussanak', 'Színt ad', 'Zárja a kutikulát'], answer: 1, explain: 'A lúgos közeg megduzzasztja a hajat, és felnyitja a pikkelyeket.' },
+        { q: 'Mi a lúgosító anyag (ammónia, MEA) szerepe a tartós festékben?', options: ['Illatosít', 'Felnyitja a kutikulát, hogy a festékmolekulák bejussanak', 'Színt ad', 'Lezárja a kutikulát, hogy a szín később ne mosódjon ki a hajból'], answer: 1, explain: 'A lúgos közeg megduzzasztja a hajat, és felnyitja a pikkelyeket.' },
         { q: 'Hány %-os a 20 vol erősségű oxidálószer?', options: ['3%', '6%', '9%', '12%'], answer: 1, explain: '10 vol = 3%, 20 vol = 6%, 30 vol = 9%, 40 vol = 12%.' },
-        { q: 'Szőkítés után sárgás maradt a haj. Milyen tónussal semlegesítik?', options: ['Ibolya (lila)', 'Arany', 'Réz', 'Vörös'], answer: 0, explain: 'A színkörön a sárgával szemben az ibolya áll.' }
+        { q: 'Szőkítés után sárgás maradt a haj. Milyen tónussal semlegesítik?', options: ['Ibolya (lila)', 'Kék (azúr)', 'Zöld (menta)', 'Narancs (réz)'], answer: 0, explain: 'A színkörön a sárgával szemben az ibolya áll.' }
       ]
     },
     {
@@ -127,9 +127,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent, hogy az allergiás bőrreakció „késleltetett”?', options: ['Csak évek múlva jelentkezik', 'Jellemzően 1–3 nappal az érintkezés után jelentkezik', 'Csak a második hajmosáskor jelentkezik', 'Azonnal, másodperceken belül jelentkezik'], answer: 1, explain: 'A kontakt allergia T-sejtes, késleltetett típusú reakció, ezért kell a bőrpróbát napokkal a festés előtt végezni.' },
-        { q: 'A vendég bőrpróbája pozitív lett (viszket, piros). Mi a teendő?', options: ['Gyengébb oxidálóval megfested', 'Nem végzed el a festést, és dokumentálod', 'Rövidebb hatóidővel megfested', 'Antiallergiás tablettát adsz neki'], answer: 1, explain: 'Pozitív próba esetén a terméket nem szabad használni. Gyógyszert a fodrász nem adhat.' },
-        { q: 'Miért kérdez rá a fodrász a „fekete henna” tetoválásra?', options: ['Mert a henna kifakítja a festéket', 'Mert gyakran nagy koncentrációjú PPD-t tartalmaz, ami allergiássá tehette a vendéget', 'Mert a tetoválás miatt nem lehet hajat vágni', 'Divatból'], answer: 1, explain: 'A bőrre kent PPD erős szenzibilizációt okozhat, és utána a hajfesték is súlyos reakciót válthat ki.' }
+        { q: 'Mit jelent, hogy az allergiás bőrreakció „késleltetett”?', options: ['Csak évek múlva jelentkezik', 'Jellemzően 1–3 nappal az érintkezés után jelentkezik', 'Csak a második hajmosáskor, a festék kioldódásakor jelentkezik', 'Azonnal, másodperceken belül jelentkezik'], answer: 1, explain: 'A kontakt allergia T-sejtes, késleltetett típusú reakció, ezért kell a bőrpróbát napokkal a festés előtt végezni.' },
+        { q: 'A vendég bőrpróbája pozitív lett (viszket, piros). Mi a teendő?', options: ['Gyengébb oxidálóval megfested', 'Nem végzed el a festést, és dokumentálod', 'Rövidebb hatóidővel, védőkrémmel megfested', 'Antiallergiás tablettát adsz neki'], answer: 1, explain: 'Pozitív próba esetén a terméket nem szabad használni. Gyógyszert a fodrász nem adhat.' },
+        { q: 'Miért kérdez rá a fodrász a „fekete henna” tetoválásra?', options: ['Mert a henna kifakítja a festéket', 'Mert gyakran sok PPD-t tartalmaz, ami allergiássá tehette a vendéget', 'Mert a tetoválás miatt nem lehet hajat vágni', 'Mert a henna növényi anyaga lassítja az oxidálószer hatását a hajszálon'], answer: 1, explain: 'A bőrre kent PPD erős szenzibilizációt okozhat, és utána a hajfesték is súlyos reakciót válthat ki.' }
       ]
     },
     {
@@ -163,8 +163,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik bőrrétegben vannak a faggyúmirigyek és a hajtüszők?', options: ['A hámban', 'Az irhában', 'A bőraljában', 'A szaruréteg felszínén'], answer: 1, explain: 'Az irha (dermisz) tartalmazza a mirigyeket, a tüszőket, az ereket és a kollagénrostokat.' },
-        { q: 'Mi jellemzi a kombinált bőrt?', options: ['Mindenhol zsíros', 'Zsíros T-zóna (homlok, orr, áll), máshol normál vagy száraz', 'Mindig érzékeny', 'Mindig leég a napon'], answer: 1, explain: 'A T-zónában több a faggyúmirigy.' },
-        { q: 'Mit tesz a kozmetikus, ha gyanús, változó anyajegyet lát?', options: ['Lefagyasztja', 'Kinyomja', 'Bőrgyógyászhoz irányítja a vendéget', 'Lefesti'], answer: 2, explain: 'Diagnózist csak orvos állíthat fel; az anyajegyhez a kozmetikus nem nyúl.' }
+        { q: 'Mi jellemzi a kombinált bőrt?', options: ['Mindenhol zsíros', 'Zsíros T-zóna (homlok, orr, áll), máshol normál vagy száraz', 'Mindig érzékeny', 'Száraz T-zóna (homlok, orr, áll), máshol zsíros és tág pórusú'], answer: 1, explain: 'A T-zónában több a faggyúmirigy.' },
+        { q: 'Mit tesz a kozmetikus, ha gyanús, változó anyajegyet lát?', options: ['Lefagyasztja', 'Kinyomja', 'Bőrgyógyászhoz irányítja a vendéget', 'Fényvédő krémet ajánl, és fél év múlva újra megnézi'], answer: 2, explain: 'Diagnózist csak orvos állíthat fel; az anyajegyhez a kozmetikus nem nyúl.' }
       ]
     },
     {
@@ -212,8 +212,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen emelési szöggel kapható súlyos, egy vonalban végződő vágást?', options: ['0°', '90°', '180°', 'Mindegy'], answer: 0, explain: 'A tompa vágást lefésült, 0°-os tincsekkel készítik.' },
-        { q: 'Mire szolgál a keresztellenőrzés?', options: ['A haj színének ellenőrzésére', 'Arra, hogy az ellenkező irányú tincsekkel ellenőrizd a vágás egyenletességét', 'A fejbőr ellenőrzésére', 'Az olló élességének ellenőrzésére'], answer: 1, explain: 'Az ellenkező irányból emelt tincsekben kiderülnek a lépcsők, hibák, aszimmetria.' },
-        { q: 'Miért a szék magasságát állítja a fodrász, ahelyett hogy lehajolna?', options: ['Mert így gyorsabb', 'A gerinc és a váll védelme miatt (ergonómia)', 'Mert a vendég kéri', 'Mert az olló így élesebb'], answer: 1, explain: 'Egész napos munkában a görnyedt testtartás tartós mozgásszervi panaszokat okoz.' }
+        { q: 'Mire szolgál a keresztellenőrzés?', options: ['A haj színének ellenőrzésére', 'Hogy az ellenkező irányú tincsekkel ellenőrizd a vágás egyenletességét', 'A fejbőr ellenőrzésére', 'Hogy a tükörben, a vendég szemszögéből ellenőrizd a frizura szimmetriáját'], answer: 1, explain: 'Az ellenkező irányból emelt tincsekben kiderülnek a lépcsők, hibák, aszimmetria.' },
+        { q: 'Miért a szék magasságát állítja a fodrász, ahelyett hogy lehajolna?', options: ['Mert így gyorsabban elkészül a vágás', 'A gerinc és a váll védelme miatt (ergonómia)', 'Mert a vendég kéri', 'Mert így jobban látja a tükörben a frizura szimmetriáját'], answer: 1, explain: 'Egész napos munkában a görnyedt testtartás tartós mozgásszervi panaszokat okoz.' }
       ]
     },
     {
@@ -250,9 +250,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miért kell a fertőtlenítés ELŐTT megtisztítani az eszközt?', options: ['Hogy szebb legyen', 'Mert a szennyeződés megvédi a kórokozókat a fertőtlenítőtől', 'Mert a fertőtlenítő drága', 'Nem kell, elég a fertőtlenítés'], answer: 1, explain: 'A haj, zsír, vér réteg alatt a kórokozók túlélhetik a fertőtlenítést.' },
-        { q: 'Mi a behatási idő?', options: ['Amennyi ideig a vendég a székben ül', 'Az az idő, ameddig a fertőtlenítőnek érintkeznie kell a felülettel, hogy hasson', 'A festék hatóideje', 'A mosógép programjának hossza'], answer: 1, explain: 'A szer csak a gyártó szerinti koncentrációban és behatási idő alatt éri el a megadott hatást.' },
-        { q: 'Melyik kórokozó terjedhet egy apró vérnyommal egy borotván?', options: ['Csak a fejtetű', 'Hepatitisz B és C vírus, HIV', 'Csak a nátha vírusa', 'Egyik sem'], answer: 1, explain: 'A vérrel terjedő vírusok miatt egyszer használatos a borotvapenge.' }
+        { q: 'Miért kell a fertőtlenítés ELŐTT megtisztítani az eszközt?', options: ['Hogy szebb legyen', 'Mert a szennyeződés megvédi a kórokozókat a fertőtlenítőtől', 'Mert a fertőtlenítő drága, és így jóval kevesebb fogy belőle', 'Nem kell, elég a fertőtlenítés'], answer: 1, explain: 'A haj, zsír, vér réteg alatt a kórokozók túlélhetik a fertőtlenítést.' },
+        { q: 'Mi a behatási idő?', options: ['Amennyi ideig a vendég a székben ül', 'Az az idő, ameddig a fertőtlenítőnek érintkeznie kell a felülettel', 'A festék hatóideje a hajon, a felvitel után', 'Az az idő, ameddig a fertőtlenítőt hígítás után fel kell használni'], answer: 1, explain: 'A szer csak a gyártó szerinti koncentrációban és behatási idő alatt éri el a megadott hatást.' },
+        { q: 'Melyik kórokozó terjedhet egy apró vérnyommal egy borotván?', options: ['Csak a fejtetű', 'Hepatitisz B és C vírus, HIV', 'Csak a nátha és az influenza vírusa', 'Egyik sem'], answer: 1, explain: 'A vérrel terjedő vírusok miatt egyszer használatos a borotvapenge.' }
       ]
     },
     {
@@ -288,9 +288,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik nyitott kérdés?', options: ['Festette hennával?', 'Rövidebbet szeretne?', 'Mit szeretne másképp, mint most?', 'Jó így a víz?'], answer: 2, explain: 'A nyitott kérdésre nem lehet igennel vagy nemmel felelni, ezért több információt ad.' },
-        { q: 'Mikor kell egyeztetni az árat?', options: ['A munka után', 'A konzultáción, a munka előtt', 'Csak ha a vendég kérdezi', 'Soha'], answer: 1, explain: 'Az előre egyeztetett ár megelőzi a vitát.' },
-        { q: 'Miért különleges adat az allergia a vendégkartonon?', options: ['Mert hosszú', 'Mert egészségügyi adat, ezért fokozott védelem jár neki', 'Mert titkos recept', 'Nem különleges'], answer: 1, explain: 'Az egészségügyi adatok a GDPR szerint különleges kategóriába tartoznak.' }
+        { q: 'Melyik nyitott kérdés?', options: ['Festette hennával?', 'Rövidebbet szeretne, mint legutóbb?', 'Mit szeretne másképp, mint most?', 'Jó így a víz?'], answer: 2, explain: 'A nyitott kérdésre nem lehet igennel vagy nemmel felelni, ezért több információt ad.' },
+        { q: 'Mikor kell egyeztetni az árat?', options: ['A munka után, a végeredmény alapján', 'A konzultáción, a munka előtt', 'Csak ha a vendég kérdezi', 'A számla kiállításakor'], answer: 1, explain: 'Az előre egyeztetett ár megelőzi a vitát.' },
+        { q: 'Miért különleges adat az allergia a vendégkartonon?', options: ['Mert a vendégkarton jogszabály szerint nyilvános', 'Mert egészségügyi adat, ezért fokozott védelem jár neki', 'Mert üzleti titok, a szalon saját festékreceptúrájához tartozik', 'Mert a GDPR szerint a vendég neve sem rögzíthető'], answer: 1, explain: 'Az egészségügyi adatok a GDPR szerint különleges kategóriába tartoznak.' }
       ]
     },
     {
@@ -315,8 +315,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi tartozik a rezsibe?', options: ['Csak a festék ára', 'Bérleti díj, áram, víz, eszközök kopása, könyvelés', 'A vendég borravalója', 'Csak a bér'], answer: 1, explain: 'A rezsi a működés általános költsége, amelyet a munkaórákra kell elosztani.' },
-        { q: 'Miért érdemes grammra mérni a felhasznált festéket?', options: ['Mert így pontos az anyagköltség, és kevesebb a pazarlás', 'Mert a vendég kéri', 'Mert a festék így tartósabb', 'Nem érdemes'], answer: 0, explain: 'A mérés pontosabb színt és pontosabb árképzést ad.' },
+        { q: 'Mi tartozik a rezsibe?', options: ['Csak a festék és a samponok ára', 'Bérleti díj, áram, víz, eszközök kopása, könyvelés', 'A vendég borravalója és a kiszámlázott szolgáltatások díja', 'Csak a bér'], answer: 1, explain: 'A rezsi a működés általános költsége, amelyet a munkaórákra kell elosztani.' },
+        { q: 'Miért érdemes grammra mérni a felhasznált festéket?', options: ['Mert így pontos az anyagköltség, és kevesebb a pazarlás', 'Mert a vendég kéri', 'Mert a festék így tartósabb, és szebben fedi az ősz hajat', 'Nem érdemes'], answer: 0, explain: 'A mérés pontosabb színt és pontosabb árképzést ad.' },
         { q: 'Mit kell tenni, mielőtt egy vendégről készült fotót kitesznek a szalon közösségi oldalára?', options: ['Semmit', 'Kérni a hozzájárulását', 'Levágni a fejét a képről', 'Elég, ha nem írják ki a nevét'], answer: 1, explain: 'A fénykép személyes adat; a felhasználásához a vendég hozzájárulása kell.' }
       ]
     }

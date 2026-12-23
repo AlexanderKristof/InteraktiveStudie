@@ -82,8 +82,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik gömbhéj folyékony halmazállapotú?', options: ['A külső mag', 'A belső mag', 'A földkéreg', 'Egyik sem'], answer: 0, explain: 'A külső mag olvadt vas és nikkel. A belső mag a hatalmas nyomás miatt szilárd.' },
-        { q: 'Hogyan keletkezett a Himalája?', options: ['Vulkánkitörésekből', 'Két kontinentális lemez ütközésével', 'Két lemez távolodásával', 'Folyók hordalékából'], answer: 1, explain: 'Az Indiai-lemez az Eurázsiai-lemeznek ütközött, a kőzetek felgyűrődtek.' },
-        { q: 'Mi az epicentrum?', options: ['A rengésfészek a mélyben', 'A vulkán krátere', 'A rengésfészek fölötti felszíni pont', 'A lemezhatár'], answer: 2, explain: 'Az epicentrum (rengésközpont) a felszínen, közvetlenül a hipocentrum fölött van.' },
+        { q: 'Hogyan keletkezett a Himalája?', options: ['Vulkáni tevékenységből, lávarétegek felhalmozódásával', 'Két kontinentális lemez ütközésével', 'Két óceáni lemez távolodásával', 'Jégkorszaki gleccserek hordalékából'], answer: 1, explain: 'Az Indiai-lemez az Eurázsiai-lemeznek ütközött, a kőzetek felgyűrődtek.' },
+        { q: 'Mi az epicentrum?', options: ['A rengésfészek a földkéreg mélyén, ahol a kőzet elmozdul', 'A legnagyobb kárt szenvedett település', 'A rengésfészek fölötti felszíni pont', 'A két kőzetlemez találkozási vonala'], answer: 2, explain: 'Az epicentrum (rengésközpont) a felszínen, közvetlenül a hipocentrum fölött van.' },
         { q: 'Milyen kőzet a gránit?', options: ['Üledékes', 'Átalakult', 'Szerves eredetű', 'Magmás'], answer: 3, explain: 'A gránit a mélyben lassan megszilárdult magmából keletkezett.' }
       ]
     },
@@ -115,8 +115,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik gáz van a legnagyobb arányban a levegőben?', options: ['Oxigén', 'Szén-dioxid', 'Nitrogén', 'Argon'], answer: 2, explain: 'A levegő kb. 78%-a nitrogén, 21%-a oxigén.' },
         { q: 'A légkör melyik rétegében zajlik az időjárás?', options: ['Troposzféra', 'Sztratoszféra', 'Mezoszféra', 'Termoszféra'], answer: 0, explain: 'A legalsó, kb. 10–12 km vastag rétegben van a vízgőz szinte teljes mennyisége, itt képződnek a felhők.' },
-        { q: 'Mi jellemző a mediterrán éghajlatra?', options: ['Egész évben csapadékos és meleg', 'Száraz, forró nyár és enyhe, csapadékos tél', 'Hideg, hosszú tél, rövid nyár', 'Állandó jég'], answer: 1, explain: 'A Földközi-tenger vidékén a nyár száraz és forró, a csapadék télen hullik.' },
-        { q: 'Mi a különbség az időjárás és az éghajlat között?', options: ['Nincs különbség', 'Az éghajlat csak a hőmérséklettel foglalkozik', 'Az időjárás csak a csapadékkal foglalkozik', 'Az időjárás pillanatnyi állapot, az éghajlat hosszú távú jellemző'], answer: 3, explain: 'Az éghajlatot legalább 30 év adataiból állapítjuk meg.' }
+        { q: 'Mi jellemző a mediterrán éghajlatra?', options: ['Egész évben csapadékos, meleg és párás, évszakok nélkül', 'Száraz, forró nyár és enyhe, csapadékos tél', 'Hideg, hosszú tél, rövid nyár', 'Forró, száraz nyár és hideg, havas tél'], answer: 1, explain: 'A Földközi-tenger vidékén a nyár száraz és forró, a csapadék télen hullik.' },
+        { q: 'Mi a különbség az időjárás és az éghajlat között?', options: ['Az időjárás egy egész évszak átlaga, az éghajlat egy napé', 'Az éghajlat csak a hőmérséklettel foglalkozik, a csapadékkal viszont nem', 'Az időjárás csak a csapadékkal foglalkozik', 'Az időjárás pillanatnyi állapot, az éghajlat hosszú távú jellemző'], answer: 3, explain: 'Az éghajlatot legalább 30 év adataiból állapítjuk meg.' }
       ]
     },
     {
@@ -147,7 +147,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'A Föld vizének kb. hány százaléka sós víz?', options: ['50%', '71%', '97%', '3%'], answer: 2, explain: 'A víz kb. 97%-a az óceánokban és tengerekben van. A 71% a vízzel borított felszín aránya.' },
         { q: 'Hová torkollik a Duna?', options: ['Az Adriai-tengerbe', 'A Fekete-tengerbe', 'Az Északi-tengerbe', 'A Tiszába'], answer: 1, explain: 'A Duna Romániánál, deltatorkolattal ömlik a Fekete-tengerbe. Fordítva igaz: a Tisza ömlik a Dunába.' },
-        { q: 'Mi jellemző a folyó felső szakaszára?', options: ['Lassú folyás, meanderek', 'Delta építése', 'Hordaléklerakás', 'Gyors folyás, mélyítő munka, V alakú völgy'], answer: 3, explain: 'A nagy esés miatt a folyó gyors, és bevágódik a medrébe.' },
+        { q: 'Mi jellemző a folyó felső szakaszára?', options: ['Lassú folyás, meanderek, széles ártér', 'Hordaléklerakás, zátonyok és szigetek képződése', 'Delta építése', 'Gyors folyás, mélyítő munka, V alakú völgy'], answer: 3, explain: 'A nagy esés miatt a folyó gyors, és bevágódik a medrébe.' },
         { q: 'Melyik a Föld legmélyebb pontja?', options: ['A Mariana-árok', 'A Balaton', 'A Holt-tenger partja', 'A Bajkál-tó'], answer: 0, explain: 'A Csendes-óceánban lévő Mariana-árok közel 11 000 m mély.' }
       ]
     },
@@ -179,7 +179,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik Magyarország legmagasabb pontja?', options: ['Írott-kő', 'Kékes', 'Istállós-kő', 'Dobogókő'], answer: 1, explain: 'A Mátrában lévő Kékes 1014 m magas.' },
         { q: 'Melyik ásványkincs bányászatáról volt híres a Bakony?', options: ['Bauxit', 'Kőolaj', 'Lignit', 'Feketeszén'], answer: 0, explain: 'A Bakony és a Vértes bauxitja volt a hazai alumíniumgyártás nyersanyaga; a kitermelés mára megszűnt.' },
-        { q: 'Milyen az ország éghajlata?', options: ['Mediterrán', 'Óceáni', 'Mérsékelten szárazföldi', 'Sarkköri'], answer: 2, explain: 'Mérsékelten szárazföldi, óceáni, szárazföldi és mediterrán hatásokkal.' },
+        { q: 'Milyen az ország éghajlata?', options: ['Mediterrán, száraz nyárral', 'Óceáni, csapadékos téllel', 'Mérsékelten szárazföldi', 'Szélsőségesen szárazföldi'], answer: 2, explain: 'Mérsékelten szárazföldi, óceáni, szárazföldi és mediterrán hatásokkal.' },
         { q: 'Melyik nagytáj a legnagyobb kiterjedésű?', options: ['Dunántúli-középhegység', 'Kisalföld', 'Alpokalja', 'Alföld'], answer: 3, explain: 'Az Alföld az ország területének több mint a felét foglalja el.' }
       ]
     },
@@ -210,10 +210,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mutat meg a népsűrűség?', options: ['Hány ember él egy országban', 'Hány ember él átlagosan 1 km²-en', 'Hány gyerek születik évente', 'Hányan élnek városokban'], answer: 1, explain: 'Népsűrűség = népesség / terület, mértékegysége fő/km².' },
+        { q: 'Mit mutat meg a népsűrűség?', options: ['Hány ember él egy országban összesen', 'Hány ember él átlagosan 1 km²-en', 'Hány gyerek születik évente', 'Hányan élnek városokban'], answer: 1, explain: 'Népsűrűség = népesség / terület, mértékegysége fő/km².' },
         { q: 'Melyik a tercier (harmadlagos) szektorhoz tartozik?', options: ['Búzatermesztés', 'Autógyártás', 'Turizmus', 'Szénbányászat'], answer: 2, explain: 'A turizmus szolgáltatás. A búza és a bányászat primer, az autógyártás szekunder.' },
         { q: 'Melyik NEM megújuló energiaforrás?', options: ['Napenergia', 'Szélenergia', 'Geotermikus energia', 'Földgáz'], answer: 3, explain: 'A földgáz fosszilis energiahordozó: évmilliók alatt keletkezett, emberi léptékkel nem pótlódik.' },
-        { q: 'Mit jelent az urbanizáció?', options: ['Városiasodást: egyre többen élnek városokban', 'Az erdők telepítését', 'A falvak növekedését', 'A népesség csökkenését'], answer: 0, explain: 'Ma a világ népességének több mint fele városlakó.' }
+        { q: 'Mit jelent az urbanizáció?', options: ['Városiasodást: egyre többen élnek városokban', 'A mezőgazdaság gépesítését és a falusi ipar fejlődését', 'A falvak lélekszámának növekedését', 'A népesség természetes fogyását'], answer: 0, explain: 'Ma a világ népességének több mint fele városlakó.' }
       ]
     }
   ]

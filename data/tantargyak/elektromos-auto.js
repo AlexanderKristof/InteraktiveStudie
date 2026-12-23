@@ -31,9 +31,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi az inverter feladata?', options: ['Az akku egyenáramából háromfázisú váltakozó áramot készít a motornak', 'A 12 V-os akkut tölti a hálózatról', 'A kerekeket fékezi', 'Hűti az akkumulátort'], answer: 0, explain: 'Az inverter szabályozza a motor fordulatát és nyomatékát a kimenő váltakozó áram frekvenciájával és nagyságával.' },
-        { q: 'Miért nincs többfokozatú váltó a legtöbb villanyautóban?', options: ['Mert a villanymotor nagyon széles fordulattartományban jól működik', 'Mert túl drága lenne', 'Mert a villanymotor csak egy fordulaton tud forogni', 'Mert tilos'], answer: 0, explain: 'A villanymotor már álló helyzetből nagy nyomatékot ad, és akár 15–20 ezres fordulatig is pöröghet, így elég egy fix áttételű reduktor.' },
-        { q: 'Mire való a DC/DC átalakító?', options: ['A HV akkuból táplálja a 12 V-os fedélzeti hálózatot', 'Gyorstöltéskor a hálózati áramot alakítja át', 'A motor fordulatát méri', 'A fékfolyadékot melegíti'], answer: 0, explain: 'A világítás, a vezérlők és a kis 12 V-os akku a DC/DC átalakítón keresztül kap energiát.' },
+        { q: 'Mi az inverter feladata?', options: ['Az akku egyenáramából háromfázisú váltakozó áramot készít a motornak', 'A 12 V-os akkut tölti a hálózatról', 'A kerekeket fékezi', 'A töltőkábel váltakozó áramából egyenáramot készít az akkumulátor számára'], answer: 0, explain: 'Az inverter szabályozza a motor fordulatát és nyomatékát a kimenő váltakozó áram frekvenciájával és nagyságával.' },
+        { q: 'Miért nincs többfokozatú váltó a legtöbb villanyautóban?', options: ['Mert a villanymotor nagyon széles fordulattartományban jól működik', 'Mert túl drága lenne', 'Mert a villanymotor csak egy állandó fordulaton tud hatékonyan forogni', 'Mert tilos'], answer: 0, explain: 'A villanymotor már álló helyzetből nagy nyomatékot ad, és akár 15–20 ezres fordulatig is pöröghet, így elég egy fix áttételű reduktor.' },
+        { q: 'Mire való a DC/DC átalakító?', options: ['A HV akkuból táplálja a 12 V-os fedélzeti hálózatot', 'Gyorstöltéskor a hálózati áramot alakítja át egyenárammá', 'A motor fordulatát méri', 'A fékfolyadékot melegíti'], answer: 0, explain: 'A világítás, a vezérlők és a kis 12 V-os akku a DC/DC átalakítón keresztül kap energiát.' },
         { q: 'Kb. mekkora egy villanymotor és inverter együttes hatásfoka?', options: ['85–95%', '25–35%', '50%', '10%'], answer: 0, explain: 'A 25–35% a benzinmotorra jellemző.' }
       ]
     },
@@ -65,10 +65,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Milyen színűek a villanyautó nagyfeszültségű kábelei?', options: ['Narancssárgák', 'Zöld-sárgák', 'Kékek', 'Feketék'], answer: 0, explain: 'A narancssárga szín egyértelműen jelzi a HV-rendszer részeit.' },
+        { q: 'Milyen színűek a villanyautó nagyfeszültségű kábelei?', options: ['Narancssárgák', 'Zöld-sárgák', 'Kékek', 'Piros-feketék'], answer: 0, explain: 'A narancssárga szín egyértelműen jelzi a HV-rendszer részeit.' },
         { q: 'Mekkora áram folyna át a testen 400 V-on, ha a test ellenállása 1000 Ω?', options: ['400 mA', '4 mA', '40 mA', '4 A'], answer: 0, explain: 'I = U / R = 400 / 1000 = 0,4 A = 400 mA. Ez sokszorosan életveszélyes.' },
-        { q: 'Miért kell várni a szervizdugó kihúzása után?', options: ['Hogy az inverter kondenzátorai kisüljenek', 'Hogy kihűljön a motor', 'Hogy a fékfolyadék leülepedjen', 'Hogy a 12 V-os akku feltöltődjön'], answer: 0, explain: 'A kondenzátorokban a leválasztás után is veszélyes feszültség maradhat egy ideig.' },
-        { q: 'Ki dolgozhat feszültségmentesített HV-rendszeren?', options: ['Csak HV-szakképzéssel rendelkező, kijelölt szakember', 'Bárki, aki kihúzta a szervizdugót', 'Bárki, akinek van gumikesztyűje', 'Bármelyik autószerelő tanuló egyedül'], answer: 0, explain: 'A HV-munkákhoz külön képzés és kijelölés kell.' },
+        { q: 'Miért kell várni a szervizdugó kihúzása után?', options: ['Hogy az inverter kondenzátorai kisüljenek', 'Hogy kihűljön a motor', 'Hogy a fékfolyadék leülepedjen', 'Hogy a 12 V-os akku feltöltődjön a HV akkuról'], answer: 0, explain: 'A kondenzátorokban a leválasztás után is veszélyes feszültség maradhat egy ideig.' },
+        { q: 'Ki dolgozhat feszültségmentesített HV-rendszeren?', options: ['Csak HV-szakképzéssel rendelkező, kijelölt szakember', 'Bárki, aki kihúzta a szervizdugót', 'Bárki, akinek van gumikesztyűje', 'Bármelyik autószerelő tanuló egyedül, felügyelet nélkül'], answer: 0, explain: 'A HV-munkákhoz külön képzés és kijelölés kell.' },
         { q: 'Mi a járműtechnikában a nagyfeszültség határa egyenfeszültségnél?', options: ['60 V', '12 V', '230 V', '1000 V'], answer: 0, explain: '60 V DC felett (váltakozó feszültségnél 30 V felett) már HV-rendszerről beszélünk.' }
       ]
     },
@@ -102,8 +102,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi történik, ha a cellákat sorba kötik?', options: ['Összeadódik a feszültségük', 'Összeadódik a kapacitásuk (Ah)', 'Csökken a feszültség', 'Semmi nem változik'], answer: 0, explain: 'Sorosan a feszültség, párhuzamosan a kapacitás nő.' },
         { q: 'Mekkora az energiája egy 350 V-os, 200 Ah-s akkupakknak?', options: ['70 kWh', '700 kWh', '7 kWh', '550 kWh'], answer: 0, explain: 'E = 350 · 200 / 1000 = 70 kWh.' },
-        { q: 'Mit jelent a SoC?', options: ['Töltöttségi szint (százalékban)', 'Az akku egészségi állapota', 'A cella típusa', 'A töltő teljesítménye'], answer: 0, explain: 'SoC = State of Charge. Az egészségi állapot a SoH.' },
-        { q: 'Mi a cellakiegyenlítés (balanszolás) célja?', options: ['Hogy minden cella egyforma töltöttségű legyen', 'Hogy az autó egyenesen menjen', 'Hogy hűtse az akkut', 'Hogy növelje a cellák feszültségét 5 V-ra'], answer: 0, explain: 'A legkevésbé töltött cella korlátozza a merítést, a legjobban töltött a töltést; kiegyenlítés nélkül a pakk egyre kevesebbet tudna tárolni.' },
+        { q: 'Mit jelent a SoC?', options: ['Töltöttségi szint (százalékban)', 'Az akku egészségi állapota (százalékban)', 'A cella típusa', 'A töltő teljesítménye'], answer: 0, explain: 'SoC = State of Charge. Az egészségi állapot a SoH.' },
+        { q: 'Mi a cellakiegyenlítés (balanszolás) célja?', options: ['Hogy minden cella egyforma töltöttségű legyen', 'Hogy az autó egyenesen menjen', 'Hogy hűtse az akkut', 'Hogy minden cella feszültségét 5 V fölé emelje töltéskor'], answer: 0, explain: 'A legkevésbé töltött cella korlátozza a merítést, a legjobban töltött a töltést; kiegyenlítés nélkül a pakk egyre kevesebbet tudna tárolni.' },
         { q: 'Melyik cellakémia olcsóbb, hosszabb élettartamú és termikusan stabilabb?', options: ['LFP', 'NMC', 'Ólomsavas', 'NiCd'], answer: 0, explain: 'Az LFP energiasűrűsége kisebb, de biztonságosabb és tartósabb.' }
       ]
     },
@@ -131,10 +131,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi határozza meg a villanymotor fordulatszámát?', options: ['Az inverter kimenő áramának frekvenciája', 'Az akkumulátor színe', 'A reduktor olajszintje', 'A 12 V-os akku feszültsége'], answer: 0, explain: 'A forgó mágneses tér a frekvenciával arányos sebességgel forog.' },
-        { q: 'Mi a rekuperáció?', options: ['Fékezéskor a motor generátorként visszatölti az akkut', 'A töltőállomás gyorstöltése', 'Az akkumulátor cseréje', 'A kerekek kiegyensúlyozása'], answer: 0, explain: 'A mozgási energia egy része így nem hővé alakul a fékben, hanem az akkuba kerül vissza.' },
-        { q: 'Mi van az állandó mágneses szinkronmotor forgórészében?', options: ['Erős állandó mágnesek', 'Gyújtógyertyák', 'Dugattyúk', 'Semmi, üreges'], answer: 0, explain: 'Az indukciós motorban nincs mágnes, a szinkronmotorban igen (általában neodímium).' },
-        { q: 'Miért korlátozott a rekuperáció teli akkunál?', options: ['Mert a BMS nem enged több töltést a teli akkuba', 'Mert a motor ilyenkor nem forog', 'Mert a fék ilyenkor nem működik', 'Mert az inverter kikapcsol'], answer: 0, explain: 'A túltöltés károsítaná a cellákat, ezért a BMS korlátozza a visszatöltést.' }
+        { q: 'Mi határozza meg a villanymotor fordulatszámát?', options: ['Az inverter kimenő áramának frekvenciája', 'Az akkumulátor színe', 'A reduktor olajszintje', 'A 12 V-os akku feszültsége és töltöttsége'], answer: 0, explain: 'A forgó mágneses tér a frekvenciával arányos sebességgel forog.' },
+        { q: 'Mi a rekuperáció?', options: ['Fékezéskor a motor generátorként visszatölti az akkut', 'A töltőállomás gyorstöltése', 'Az akkumulátor cseréje', 'Gurulás közben a napelemes tető tölti vissza az akkut'], answer: 0, explain: 'A mozgási energia egy része így nem hővé alakul a fékben, hanem az akkuba kerül vissza.' },
+        { q: 'Mi van az állandó mágneses szinkronmotor forgórészében?', options: ['Erős állandó mágnesek', 'Gyújtógyertyák', 'Rövidre zárt alumíniumrudak', 'Semmi, üreges'], answer: 0, explain: 'Az indukciós motorban nincs mágnes, a szinkronmotorban igen (általában neodímium).' },
+        { q: 'Miért korlátozott a rekuperáció teli akkunál?', options: ['Mert a BMS nem enged több töltést a teli akkuba', 'Mert a motor ilyenkor nem forog', 'Mert a fékrendszer ilyenkor elsőbbséget kap, és kikapcsol', 'Mert az inverter kikapcsol'], answer: 0, explain: 'A túltöltés károsítaná a cellákat, ezért a BMS korlátozza a visszatöltést.' }
       ]
     },
     {
@@ -167,9 +167,9 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit mér a kWh?', options: ['Energiát (mennyi fér az akkuba)', 'Teljesítményt (milyen gyors a töltés)', 'Feszültséget', 'Áramerősséget'], answer: 0, explain: 'A kWh energia, a kW teljesítmény.' },
         { q: 'Kb. mennyi ideig tart 44 kWh betöltése egy 11 kW-os fali töltővel (veszteségek nélkül)?', options: ['4 óra', '44 óra', '11 óra', '30 perc'], answer: 0, explain: 'idő = 44 kWh / 11 kW = 4 h.' },
-        { q: 'Melyik az európai szabványos DC gyorstöltő csatlakozó?', options: ['CCS2 (Combo 2)', 'Type 1', 'Schuko', 'USB-C'], answer: 0, explain: 'A CCS2 a Type 2 AC dugó kiegészítése két DC érintkezővel.' },
-        { q: 'Miért lassul le a gyorstöltés 80% felett?', options: ['A BMS csökkenti a teljesítményt a cellák kímélése érdekében', 'Mert elfogy a töltőoszlop árama', 'Mert a kábel kihűl', 'Mert a fedélzeti töltő túlmelegszik'], answer: 0, explain: 'Majdnem teli akkuba a cellák károsodása nélkül csak kisebb árammal lehet tölteni.' },
-        { q: 'Mi korlátozza az AC töltés teljesítményét?', options: ['Az autó fedélzeti töltője (OBC) és a hálózati csatlakozás', 'Csak a kábel színe', 'A DC/DC átalakító', 'A gumik nyomása'], answer: 0, explain: 'AC töltéskor az autó saját OBC-je alakít egyenárammá, ezért az ő teljesítménye a határ.' }
+        { q: 'Melyik az európai szabványos DC gyorstöltő csatlakozó?', options: ['CCS2 (Combo 2)', 'Type 2 (Mennekes)', 'Schuko', 'USB-C'], answer: 0, explain: 'A CCS2 a Type 2 AC dugó kiegészítése két DC érintkezővel.' },
+        { q: 'Miért lassul le a gyorstöltés 80% felett?', options: ['A BMS csökkenti a teljesítményt a cellák kímélése érdekében', 'Mert elfogy a töltőoszlop árama', 'Mert a kábel kihűl', 'Mert a fedélzeti töltő túlmelegszik, és a hűtése nem bírja tovább'], answer: 0, explain: 'Majdnem teli akkuba a cellák károsodása nélkül csak kisebb árammal lehet tölteni.' },
+        { q: 'Mi korlátozza az AC töltés teljesítményét?', options: ['Az autó fedélzeti töltője (OBC) és a hálózati csatlakozás', 'Csak a kábel színe', 'A DC/DC átalakító teljesítménye és a 12 V-os akku töltöttsége', 'A gumik nyomása'], answer: 0, explain: 'AC töltéskor az autó saját OBC-je alakít egyenárammá, ezért az ő teljesítménye a határ.' }
       ]
     }
   ]

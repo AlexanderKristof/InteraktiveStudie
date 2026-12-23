@@ -42,8 +42,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi lesz a piros és a zöld FÉNY keveréke?', options: ['barna', 'sárga', 'fekete', 'lila'], answer: 1, explain: 'Fénynél a színek összeadódnak: piros + zöld = sárga. Festéknél ugyanez barnás színt adna.' },
         { q: 'Melyik a festékkeverés (nyomtatás) három alapszíne?', options: ['piros, zöld, kék', 'fekete, fehér, szürke', 'cián, bíbor, sárga', 'narancs, zöld, lila'], answer: 2, explain: 'A nyomtatás CMY(K) színekkel dolgozik. Az RGB a képernyők fényalapszínei.' },
-        { q: 'Mi a kék kiegészítő színe a festők színkörén?', options: ['narancs', 'zöld', 'lila', 'piros'], answer: 0, explain: 'A színkörön szemben álló párok: piros–zöld, kék–narancs, sárga–lila.' },
-        { q: 'Melyik meleg szín?', options: ['türkiz', 'ibolya', 'jégkék', 'narancs'], answer: 3, explain: 'A meleg színek a piros, a narancs és a sárga: a tűzre és a napra emlékeztetnek.' }
+        { q: 'Mi a kék kiegészítő színe a festők színkörén?', options: ['narancs', 'zöld', 'lila', 'citromsárga'], answer: 0, explain: 'A színkörön szemben álló párok: piros–zöld, kék–narancs, sárga–lila.' },
+        { q: 'Melyik meleg szín?', options: ['zöldeskék', 'ibolya', 'jégkék', 'narancs'], answer: 3, explain: 'A meleg színek a piros, a narancs és a sárga: a tűzre és a napra emlékeztetnek.' }
       ]
     },
     {
@@ -86,9 +86,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit javasol a harmadolás szabálya?', options: ['A fő tárgy mindig a kép pontos közepére kerüljön', 'A fontos elemek a 3 × 3-as rács metszéspontjaiba kerüljenek', 'A kép három színből álljon', 'Három tárgynál több ne legyen a képen'], answer: 1, explain: 'A metszéspontokba helyezett téma érdekesebb, dinamikusabb, mint a középre tett.' },
+        { q: 'Mit javasol a harmadolás szabálya?', options: ['A fő tárgy mindig a kép pontos közepére kerüljön, szimmetrikusan', 'A fontos elemek a 3 × 3-as rács metszéspontjaiba kerüljenek', 'A kép három színből álljon', 'Három tárgynál több ne legyen a képen'], answer: 1, explain: 'A metszéspontokba helyezett téma érdekesebb, dinamikusabb, mint a középre tett.' },
         { q: 'Körülbelül mekkora az aranymetszés aránya?', options: ['1 : 1', '2 : 1', '3,14 : 1', '1,618 : 1'], answer: 3, explain: 'Az aranymetszés aránya kb. 1,618. A 3,14 a π.' },
-        { q: 'Milyen hatást kelt általában az átlós vonal?', options: ['mozgást, feszültséget', 'teljes nyugalmat', 'ünnepélyességet', 'semmilyet'], answer: 0, explain: 'A vízszintes nyugodt, a függőleges emelkedett, az átlós dinamikus hatású.' }
+        { q: 'Milyen hatást kelt általában az átlós vonal?', options: ['mozgást, feszültséget', 'nyugalmat, stabilitást', 'ünnepélyességet', 'semmilyet'], answer: 0, explain: 'A vízszintes nyugodt, a függőleges emelkedett, az átlós dinamikus hatású.' }
       ]
     },
     {
@@ -121,10 +121,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hol helyezkedik el az iránypont?', options: ['Mindig a kép alsó szélén', 'A horizonton (szemmagasságban)', 'A kép bal felső sarkában', 'Bárhol, ahol szeretnénk'], answer: 1, explain: 'A párhuzamos, mélységbe futó vonalak a horizonton lévő iránypontban találkoznak.' },
-        { q: 'Mikor használunk kétiránypontos perspektívát?', options: ['Ha a tárgyat a sarkáról nézzük', 'Ha a tárgyat szemből nézzük', 'Ha két tárgy van a képen', 'Ha éjszakai képet rajzolunk'], answer: 0, explain: 'Sarokról nézve a tárgy két oldala két különböző irányba fut el, ezért két iránypont kell.' },
-        { q: 'Milyennek látszanak a távoli hegyek a légperspektíva miatt?', options: ['élénkebbnek és pirosabbnak', 'élesebbnek', 'halványabbnak és kékesebbnek', 'nagyobbnak'], answer: 2, explain: 'A levegő párája miatt a távoli tárgyak halványak, kékesek és elmosódottak.' },
-        { q: 'Ki dolgozta ki a lineáris perspektívát a reneszánsz Firenzében?', options: ['Michelangelo', 'Rembrandt', 'Claude Monet', 'Filippo Brunelleschi'], answer: 3, explain: 'Brunelleschi építész kísérletei után Alberti írta le a szabályokat 1435-ben.' }
+        { q: 'Hol helyezkedik el az iránypont?', options: ['Mindig a kép alsó szélén', 'A horizonton (szemmagasságban)', 'A kép bal felső sarkában', 'A kép függőleges középvonalán, a talajon'], answer: 1, explain: 'A párhuzamos, mélységbe futó vonalak a horizonton lévő iránypontban találkoznak.' },
+        { q: 'Mikor használunk kétiránypontos perspektívát?', options: ['Ha a tárgyat a sarkáról nézzük', 'Ha a tárgyat pontosan szemből nézzük', 'Ha két tárgy van a képen', 'Ha éjszakai képet rajzolunk'], answer: 0, explain: 'Sarokról nézve a tárgy két oldala két különböző irányba fut el, ezért két iránypont kell.' },
+        { q: 'Milyennek látszanak a távoli hegyek a légperspektíva miatt?', options: ['sötétebbnek és élesebb kontúrúnak', 'élesebbnek', 'halványabbnak és kékesebbnek', 'nagyobbnak'], answer: 2, explain: 'A levegő párája miatt a távoli tárgyak halványak, kékesek és elmosódottak.' },
+        { q: 'Ki dolgozta ki a lineáris perspektívát a reneszánsz Firenzében?', options: ['Michelangelo Buonarroti', 'Rembrandt', 'Claude Monet', 'Filippo Brunelleschi'], answer: 3, explain: 'Brunelleschi építész kísérletei után Alberti írta le a szabályokat 1435-ben.' }
       ]
     },
     {
@@ -188,10 +188,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Hogyan ábrázolták az egyiptomiak az emberi alakot?', options: ['Teljesen oldalnézetből', 'Fej és láb oldalról, szem és váll szemből', 'Felülnézetből', 'Teljesen szemből, perspektívával'], answer: 1, explain: 'Minden testrészt a legjellemzőbb nézetéből mutattak, ezért kevert nézetű alakokat festettek.' },
-        { q: 'Mi a gótikus templomok jellegzetessége?', options: ['Vastag fal, kis ablak', 'Félköríves kapu', 'Csúcsív, támpillér, nagy ólomüveg ablakok', 'Lapos tető, oszlopcsarnok'], answer: 2, explain: 'A támpillérek átvették a terhet, így óriási, színes ablakok kerülhettek a vékony falakba.' },
+        { q: 'Hogyan ábrázolták az egyiptomiak az emberi alakot?', options: ['Teljesen oldalnézetből', 'Fej és láb oldalról, szem és váll szemből', 'Felülnézetből', 'Fej és váll oldalról, szem és láb szemből'], answer: 1, explain: 'Minden testrészt a legjellemzőbb nézetéből mutattak, ezért kevert nézetű alakokat festettek.' },
+        { q: 'Mi a gótikus templomok jellegzetessége?', options: ['Vastag fal, kis ablakok, félköríves boltívek', 'Félköríves kapu', 'Csúcsív, támpillér, nagy ólomüveg ablakok', 'Lapos tető, oszlopcsarnok'], answer: 2, explain: 'A támpillérek átvették a terhet, így óriási, színes ablakok kerülhettek a vékony falakba.' },
         { q: 'Ki festette a Sixtus-kápolna mennyezetét?', options: ['Michelangelo', 'Leonardo da Vinci', 'Raffaello', 'Botticelli'], answer: 0, explain: 'Michelangelo 1508 és 1512 között festette, rajta az Ádám teremtése jelenettel.' },
-        { q: 'Mit jelent a „reneszánsz” szó?', options: ['sötétség', 'hit', 'csúcsív', 'újjászületés'], answer: 3, explain: 'Az ókori művészet és tudás „újjászületésére” utal.' }
+        { q: 'Mit jelent a „reneszánsz” szó?', options: ['sötétség', 'hit', 'megvilágosodás', 'újjászületés'], answer: 3, explain: 'Az ókori művészet és tudás „újjászületésére” utal.' }
       ]
     },
     {
@@ -252,10 +252,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Miről kapta nevét az impresszionizmus?', options: ['Egy párizsi utcáról', 'Monet „Impresszió, a felkelő nap” című képéről', 'Egy festékmárkáról', 'Egy magyar festőről'], answer: 1, explain: 'Egy kritikus gúnyosan nevezte el őket Monet képe alapján, de a név megmaradt.' },
+        { q: 'Miről kapta nevét az impresszionizmus?', options: ['Az első kiállításuk helyszínéről, egy párizsi galériáról', 'Monet „Impresszió, a felkelő nap” című képéről', 'Egy festékmárkáról', 'Egy magyar festőről'], answer: 1, explain: 'Egy kritikus gúnyosan nevezte el őket Monet képe alapján, de a név megmaradt.' },
         { q: 'Ki festette a Majálist?', options: ['Munkácsy Mihály', 'Csontváry Kosztka Tivadar', 'Szinyei Merse Pál', 'Rippl-Rónai József'], answer: 2, explain: 'Szinyei Merse Pál 1873-ban festette, a francia impresszionistáktól függetlenül.' },
         { q: 'Melyik irányzat megteremtője Vasarely Viktor?', options: ['kubizmus', 'barokk', 'impresszionizmus', 'op-art'], answer: 3, explain: 'Az op-art (optikai művészet) szemet megtévesztő geometrikus mintákkal dolgozik.' },
-        { q: 'Mi jellemző a kubizmusra?', options: ['A tárgyak geometrikus formákra bontása, több nézőpont egyszerre', 'Pontos, fényképszerű ábrázolás', 'Olvadó órák és álomképek', 'Csak egyetlen szín használata'], answer: 0, explain: 'Picasso és Braque a tárgyakat síkokra, kockaszerű formákra bontották.' }
+        { q: 'Mi jellemző a kubizmusra?', options: ['A tárgyak geometrikus formákra bontása, több nézőpont egyszerre', 'Pontos, fényképszerű ábrázolás', 'Apró, egymás mellé tett tiszta színpöttyökből felépített, vibráló kép', 'Csak egyetlen szín használata'], answer: 0, explain: 'Picasso és Braque a tárgyakat síkokra, kockaszerű formákra bontották.' }
       ]
     },
     {
@@ -305,8 +305,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi történik egy rasztergrafikus képpel, ha nagyon felnagyítják?', options: ['Élesebb lesz', 'Kockás, homályos lesz', 'Átlátszó lesz', 'Vektorgrafika lesz belőle'], answer: 1, explain: 'A raszteres kép pixelekből áll, nagyításkor a pixelek is nagyok lesznek.' },
         { q: 'Milyen grafikában érdemes logót készíteni?', options: ['vektorgrafikában', 'kis felbontású JPG-ben', 'GIF animációban', 'kézzel, papíron, beszkennelés nélkül'], answer: 0, explain: 'A vektoros logó bármilyen méretben éles marad.' },
-        { q: 'Meddig védi a szerzői jog a művet Magyarországon?', options: ['A mű elkészülte után 5 évig', 'Csak a szerző életében', 'A szerző halála után 70 évig', 'Örökké'], answer: 2, explain: 'A védelem a szerző életében és halála után 70 évig tart. Ezután a mű közkinccsé válik.' },
-        { q: 'Melyik jó tanács plakáttervezéshez?', options: ['Minél több szöveg, kis betűvel', 'Minél több különböző betűtípus', 'Sárga betű fehér háttéren', 'Kevés szöveg, nagy betű, erős kontraszt'], answer: 3, explain: 'A plakátot pár másodperc alatt, messziről kell megérteni.' }
+        { q: 'Meddig védi a szerzői jog a művet Magyarországon?', options: ['A mű első kiadása után 50 évig', 'Csak a szerző életében', 'A szerző halála után 70 évig', 'Örökké'], answer: 2, explain: 'A védelem a szerző életében és halála után 70 évig tart. Ezután a mű közkinccsé válik.' },
+        { q: 'Melyik jó tanács plakáttervezéshez?', options: ['Minél több szöveg, kis betűvel', 'Sok különböző betűtípus és színes, mintás háttér', 'Sárga betű fehér háttéren', 'Kevés szöveg, nagy betű, erős kontraszt'], answer: 3, explain: 'A plakátot pár másodperc alatt, messziről kell megérteni.' }
       ]
     }
   ]

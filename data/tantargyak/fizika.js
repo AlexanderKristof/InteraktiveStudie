@@ -67,7 +67,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora erő kell egy 2 kg-os test 3 m/s²-es gyorsításához?', options: ['6 N', '1,5 N', '5 N', '0,67 N'], answer: 0, explain: 'F = m · a = 2 · 3 = 6 N.' },
         { q: 'Mi változik meg, ha egy test a Földről a Holdra kerül?', options: ['A súlya', 'A tömege', 'Mindkettő', 'Egyik sem'], answer: 0, explain: 'A tömeg állandó, a súly G = m · g, és a Holdon kisebb a g.' },
-        { q: 'Melyik törvény magyarázza, miért dőlnek előre az utasok, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye', 'Az Ohm-törvény', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
+        { q: 'Melyik törvény magyarázza, miért dőlnek előre az utasok, amikor a busz fékez?', options: ['A tehetetlenség törvénye (Newton I.)', 'A hatás-ellenhatás törvénye (Newton III.)', 'Az Ohm-törvény', 'Pascal törvénye'], answer: 0, explain: 'A tested megtartaná a mozgását, miközben a busz lassul.' },
         { q: 'Vízszintes talajon milyen szögben dobva repül a legmesszebbre a test (légellenállás nélkül)?', options: ['45°', '30°', '60°', '90°'], answer: 0, explain: 'A távolság v²·sin(2α)/g, ami 2α = 90°, azaz α = 45° esetén a legnagyobb.' }
       ]
     },
@@ -137,7 +137,7 @@ STUDIE.addSubject({
         { q: 'Mekkora az áram, ha U = 9 V és R = 3 Ω?', options: ['3 A', '27 A', '0,33 A', '12 A'], answer: 0, explain: 'I = U / R = 9 / 3 = 3 A.' },
         { q: 'Mekkora két 6 Ω-os ellenállás eredője sorosan?', options: ['12 Ω', '3 Ω', '6 Ω', '36 Ω'], answer: 0, explain: 'Sorosan összeadódnak: 6 + 6 = 12 Ω.' },
         { q: 'Mekkora 6 Ω és 3 Ω párhuzamos eredője?', options: ['2 Ω', '9 Ω', '4,5 Ω', '18 Ω'], answer: 0, explain: '1/Re = 1/6 + 1/3 = 1/2, tehát Re = 2 Ω.' },
-        { q: 'Mi viszi az áramot a fémekben?', options: ['A szabadon mozgó elektronok', 'A protonok', 'A neutronok', 'Az atommagok'], answer: 0, explain: 'A fématomok külső elektronjai szabadon mozognak a kristályrácsban.' }
+        { q: 'Mi viszi az áramot a fémekben?', options: ['A szabadon mozgó elektronok', 'A protonok', 'A szabadon mozgó pozitív ionok', 'Az atommagok'], answer: 0, explain: 'A fématomok külső elektronjai szabadon mozognak a kristályrácsban.' }
       ]
     },
     {
@@ -164,7 +164,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi határozza meg, melyik elemről van szó?', options: ['A protonok száma (rendszám)', 'A neutronok száma', 'Az elektronok száma', 'Az atom mérete'], answer: 0, explain: 'A rendszám a protonok száma; ha az változik, más elem lesz.' },
+        { q: 'Mi határozza meg, melyik elemről van szó?', options: ['A protonok száma (rendszám)', 'A neutronok száma (tömegszám)', 'Az elektronok száma', 'Az atom mérete'], answer: 0, explain: 'A rendszám a protonok száma; ha az változik, más elem lesz.' },
         { q: 'Mi a különbség a szén-12 és a szén-14 között?', options: ['A neutronok száma', 'A protonok száma', 'Az elektronhéjak száma', 'Semmi'], answer: 0, explain: 'Mindkettőben 6 proton van; a szén-12-ben 6, a szén-14-ben 8 neutron.' },
         { q: 'Mi lesz egy atomból, ha elektront ad le?', options: ['Pozitív ion', 'Negatív ion', 'Más elem', 'Izotóp'], answer: 0, explain: 'Kevesebb elektron, mint proton: a töltése pozitív lesz.' },
         { q: 'Hol van az atom tömegének szinte teljes része?', options: ['Az atommagban', 'Az elektronokban', 'Egyenletesen elosztva', 'Az elektronhéjak között'], answer: 0, explain: 'A protonok és neutronok kb. 1836-szor nehezebbek az elektronoknál.' },
@@ -200,9 +200,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mekkora egy 2 m hullámhosszú, 170 Hz frekvenciájú hang terjedési sebessége?', options: ['340 m/s', '85 m/s', '172 m/s', '0,012 m/s'], answer: 0, explain: 'c = λ · f = 2 · 170 = 340 m/s.' },
-        { q: 'Miért nem terjed a hang a világűrben?', options: ['Mert nincs közeg, ami rezeghetne', 'Mert túl hideg van', 'Mert a fény elnyomja', 'Mert túl gyors lenne'], answer: 0, explain: 'A hang mechanikai hullám, kell hozzá anyag; a fény viszont vákuumban is terjed.' },
-        { q: 'Melyiknek a legnagyobb a frekvenciája?', options: ['Gamma-sugárzás', 'Rádióhullám', 'Látható fény', 'Infravörös'], answer: 0, explain: 'A spektrum végén a gamma-sugárzás áll, a legnagyobb frekvenciával és energiával.' },
-        { q: 'Kb. mekkora a fény sebessége vákuumban?', options: ['300 000 km/s', '340 m/s', '300 km/h', '1500 m/s'], answer: 0, explain: 'c ≈ 3 · 10⁸ m/s. A 340 m/s a hang sebessége levegőben.' },
+        { q: 'Miért nem terjed a hang a világűrben?', options: ['Mert nincs közeg, ami rezeghetne', 'Mert túl hideg van', 'Mert a Nap sugárzása elnyomja', 'Mert a hang túl lassú, és a távolság túl nagy'], answer: 0, explain: 'A hang mechanikai hullám, kell hozzá anyag; a fény viszont vákuumban is terjed.' },
+        { q: 'Melyiknek a legnagyobb a frekvenciája?', options: ['Gamma-sugárzás', 'Rádióhullám', 'Ultraibolya fény', 'Infravörös'], answer: 0, explain: 'A spektrum végén a gamma-sugárzás áll, a legnagyobb frekvenciával és energiával.' },
+        { q: 'Kb. mekkora a fény sebessége vákuumban?', options: ['300 000 km/s', '340 m/s', '300 000 km/h', '1500 m/s'], answer: 0, explain: 'c ≈ 3 · 10⁸ m/s. A 340 m/s a hang sebessége levegőben.' },
         { q: 'Mi a periódusidő, ha a frekvencia 50 Hz?', options: ['0,02 s', '50 s', '0,5 s', '2 s'], answer: 0, explain: 'T = 1 / f = 1 / 50 = 0,02 s. A hálózati váltakozó áram frekvenciája is 50 Hz.' }
       ]
     }

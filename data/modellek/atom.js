@@ -239,7 +239,7 @@
       { year: '1964–1968', text: 'Murray Gell-Mann és George Zweig megalkotja a **kvarkmodellt**. 1968-ban a stanfordi SLAC gyorsítóban kísérletileg is kimutatják, hogy a protonnak belső szerkezete van.' }
     ],
     quiz: [
-      { q: 'Mi határozza meg, hogy egy atom melyik elemhez tartozik?', options: ['A protonok száma a magban', 'A neutronok száma', 'Az atom mérete', 'Az elektronhéjak színe'], answer: 0, explain: 'Ez a rendszám: 14 proton mindig szilíciumot jelent, akárhány neutron van mellette.' },
+      { q: 'Mi határozza meg, hogy egy atom melyik elemhez tartozik?', options: ['A protonok száma a magban', 'A neutronok száma a magban', 'Az atom mérete', 'Az elektronhéjak száma és színe'], answer: 0, explain: 'Ez a rendszám: 14 proton mindig szilíciumot jelent, akárhány neutron van mellette.' },
       { q: 'Hol van az atom tömegének szinte teljes része?', options: ['Az atommagban', 'Az elektronfelhőben', 'Egyenletesen eloszlik', 'Az üres térben'], answer: 0, explain: 'A protonok és neutronok kb. 1836-szor nehezebbek az elektronoknál, és mind a magban vannak.' },
       { q: 'Milyen kvarkokból áll a proton?', options: ['Két u és egy d kvarkból', 'Egy u és két d kvarkból', 'Három elektronból', 'Nem áll semmiből'], answer: 0, explain: '+2/3 +2/3 −1/3 = +1, ez a proton töltése. A neutron udd: 0 töltés.' },
       { q: 'Hány vegyértékelektronja van a szilíciumnak?', options: ['4', '2', '8', '14'], answer: 0, explain: '14 = 2 + 8 + 4. A külső 4 elektronnal köt a kristályban a 4 szomszédjához.' },

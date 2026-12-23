@@ -102,8 +102,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány képviselőből áll az Országgyűlés?', options: ['100', '199', '386', '150'], answer: 1, explain: 'A 2014-es választás óta 199 képviselő van: 106 egyéni választókerületből és 93 listáról.' },
-        { q: 'Kit választ meg az Országgyűlés 5 évre?', options: ['A miniszterelnököt', 'A polgármestereket', 'A köztársasági elnököt', 'Az alkotmánybírákat'], answer: 2, explain: 'A köztársasági elnök megbízatása 5 év. Az alkotmánybírákat 12 évre, a miniszterelnököt az Országgyűlés megbízatásának idejére választják.' },
-        { q: 'Mi jellemzi a konstruktív bizalmatlansági indítványt?', options: ['A köztársasági elnök nyújtja be', 'Egyszerre meg kell nevezni az új miniszterelnök-jelöltet', 'Népszavazással dönt róla a nép', 'Csak háború idején lehet'], answer: 1, explain: 'Így a régi miniszterelnök leváltásával egy időben már meg is van az utódja.' }
+        { q: 'Kit választ meg az Országgyűlés 5 évre?', options: ['A miniszterelnököt', 'A polgármestereket', 'A köztársasági elnököt', 'Az Alkotmánybíróság tagjait'], answer: 2, explain: 'A köztársasági elnök megbízatása 5 év. Az alkotmánybírákat 12 évre, a miniszterelnököt az Országgyűlés megbízatásának idejére választják.' },
+        { q: 'Mi jellemzi a konstruktív bizalmatlansági indítványt?', options: ['A köztársasági elnök nyújtja be', 'Egyszerre meg kell nevezni az új miniszterelnök-jelöltet', 'Népszavazással dönt róla a nép', 'Csak hadiállapot vagy rendkívüli állapot idején nyújtható be'], answer: 1, explain: 'Így a régi miniszterelnök leváltásával egy időben már meg is van az utódja.' }
       ]
     },
     {
@@ -135,7 +135,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mit jelent, hogy a választás titkos?', options: ['A választás időpontja titok', 'Senki nem tudhatja meg, kire szavaztál', 'A jelöltek neve titkos', 'Az eredményt nem hozzák nyilvánosságra'], answer: 1, explain: 'A szavazófülke és a lezárt urna biztosítja, hogy a döntésed csak a tiéd legyen.' },
         { q: 'Mekkora a bejutási küszöb egy önállóan induló párt listájának az országgyűlési választáson?', options: ['1%', '3%', '5%', '10%'], answer: 2, explain: 'Egy pártnak 5%, két párt közös listájának 10%, három vagy több pártnak 15% kell.' },
-        { q: 'Mikor érvényes egy országos népszavazás?', options: ['Ha legalább 200 000-en szavaztak', 'Ha a választópolgárok több mint fele érvényesen szavazott', 'Ha legalább egy igen szavazat van', 'Mindig érvényes'], answer: 1, explain: 'A 200 000 aláírás a kezdeményezéshez kell. Az érvényességhez a választópolgárok több mint felének érvényes szavazata szükséges.' }
+        { q: 'Mikor érvényes egy országos népszavazás?', options: ['Ha legalább 200 000 választópolgár érvényesen szavazott rajta', 'Ha a választópolgárok több mint fele érvényesen szavazott', 'Ha legalább egy igen szavazat van', 'Mindig érvényes'], answer: 1, explain: 'A 200 000 aláírás a kezdeményezéshez kell. Az érvényességhez a választópolgárok több mint felének érvényes szavazata szükséges.' }
       ]
     },
     {
@@ -171,8 +171,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány napon belül lehet elállni indoklás nélkül egy interneten vásárolt terméktől általában?', options: ['3 nap', '8 nap', '14 nap', '30 nap'], answer: 2, explain: 'A távollévők között kötött szerződéseknél 14 nap az elállási határidő, néhány kivétellel.' },
-        { q: 'Melyik a Gyermekjogi Egyezmény egyik alapelve?', options: ['A gyermek mindenek felett álló érdeke', 'A gyermek 14 évesen nagykorú', 'A gyermek nem mondhat véleményt', 'A gyermek nem járhat iskolába'], answer: 0, explain: 'Minden, gyermeket érintő döntésnél a gyermek érdekét kell elsődlegesen figyelembe venni.' },
-        { q: 'Korlátozható-e a szólásszabadság?', options: ['Soha, semmilyen esetben', 'Igen, bármikor, a kormány döntése szerint', 'Igen, más alapjog védelmében, szükséges és arányos mértékben', 'Csak hétvégén'], answer: 2, explain: 'Az alapjogok korlátozása csak szükséges és arányos lehet, pl. más jó hírnevének védelmében.' }
+        { q: 'Melyik a Gyermekjogi Egyezmény egyik alapelve?', options: ['A gyermek mindenek felett álló érdeke', 'A gyermek 14 évesen nagykorúvá és szavazóvá válik', 'A gyermek nem mondhat véleményt', 'A gyermek nem járhat iskolába'], answer: 0, explain: 'Minden, gyermeket érintő döntésnél a gyermek érdekét kell elsődlegesen figyelembe venni.' },
+        { q: 'Korlátozható-e a szólásszabadság?', options: ['Soha, semmilyen esetben', 'Igen, bármikor, a mindenkori kormány vagy a rendőrség döntése szerint', 'Igen, más alapjog védelmében, szükséges és arányos mértékben', 'Csak hétvégén'], answer: 2, explain: 'Az alapjogok korlátozása csak szükséges és arányos lehet, pl. más jó hírnevének védelmében.' }
       ]
     },
     {
@@ -258,8 +258,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a különbség a dezinformáció és a félretájékoztatás között?', options: ['Nincs különbség', 'A dezinformáció szándékos, a félretájékoztatás tévedésből terjed', 'A félretájékoztatás mindig igaz', 'A dezinformáció csak nyomtatott újságban fordul elő'], answer: 1, explain: 'A szándék a különbség: aki jóhiszeműen oszt meg egy hamis hírt, félretájékoztatást terjeszt.' },
-        { q: 'Mi tartozik a passzív digitális lábnyomhoz?', options: ['A saját posztod', 'Egy általad írt komment', 'A böngészési adataid, amelyeket sütik gyűjtenek', 'A profilképed'], answer: 2, explain: 'A passzív lábnyomot rólad gyűjtik, gyakran anélkül, hogy észrevennéd.' },
+        { q: 'Mi a különbség a dezinformáció és a félretájékoztatás között?', options: ['Nincs különbség', 'A dezinformáció szándékos, a félretájékoztatás tévedésből terjed', 'A félretájékoztatás mindig igaz', 'A dezinformáció csak nyomtatott újságban fordul elő, az interneten nem'], answer: 1, explain: 'A szándék a különbség: aki jóhiszeműen oszt meg egy hamis hírt, félretájékoztatást terjeszt.' },
+        { q: 'Mi tartozik a passzív digitális lábnyomhoz?', options: ['A saját posztod', 'Egy általad írt komment egy hírportál cikke alatt', 'A böngészési adataid, amelyeket sütik gyűjtenek', 'A profilképed'], answer: 2, explain: 'A passzív lábnyomot rólad gyűjtik, gyakran anélkül, hogy észrevennéd.' },
         { q: 'Melyik a legjobb első lépés egy megdöbbentő hír ellenőrzésére?', options: ['Azonnal megosztani, hogy mások is tudjanak róla', 'Megnézni, más, megbízható források is közlik-e', 'Megszámolni a kedveléseket', 'Elolvasni csak a címet'], answer: 1, explain: 'A kedvelések száma nem bizonyítja a hitelességet. Több független, megbízható forrás igen.' }
       ]
     }

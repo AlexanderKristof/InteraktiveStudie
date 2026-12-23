@@ -45,8 +45,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik elem fogyasztja a hűtőkörben a villamos energia nagy részét?', options: ['A kompresszor', 'Az expanziós szelep', 'A kondenzátor', 'Az elpárologtató'], answer: 0, explain: 'A kompresszor végzi a munkát: összenyomja a hűtőközeg gőzét.' },
-        { q: 'Mit csinál a hűtőközeg az elpárologtatóban?', options: ['Hőt vesz fel és elpárolog', 'Hőt ad le és lecsapódik', 'Összenyomódik', 'Megfagy'], answer: 0, explain: 'A párolgáshoz hő kell, ezt a környezetből veszi fel.' },
-        { q: 'Mire való a négyutú váltószelep?', options: ['A fűtés és a hűtés közti átváltásra', 'A víz szűrésére', 'A zaj csökkentésére', 'A villamos védelemre'], answer: 0, explain: 'Megfordítja a hűtőközeg áramlását, így a beltéri és kültéri egység szerepet cserél.' }
+        { q: 'Mit csinál a hűtőközeg az elpárologtatóban?', options: ['Hőt vesz fel és elpárolog', 'Hőt ad le és lecsapódik', 'Összenyomódik és felmelegszik', 'Megfagy'], answer: 0, explain: 'A párolgáshoz hő kell, ezt a környezetből veszi fel.' },
+        { q: 'Mire való a négyutú váltószelep?', options: ['A fűtés és a hűtés közti átváltásra', 'A víz szűrésére', 'A hűtőközeg nyomásának csökkentésére', 'A villamos védelemre'], answer: 0, explain: 'Megfordítja a hűtőközeg áramlását, így a beltéri és kültéri egység szerepet cserél.' }
       ]
     },
     {
@@ -80,7 +80,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mekkora a COP, ha 2 kW áramból 8 kW hő lesz?', options: ['4', '16', '0,25', '6'], answer: 0, explain: 'COP = 8 / 2 = 4.' },
         { q: 'Mekkora egy villanyradiátor COP-ja?', options: ['1', '4', '0', '10'], answer: 0, explain: '1 kWh áramból pontosan 1 kWh hő lesz.' },
-        { q: 'Mikor hatékonyabb a hőszivattyú?', options: ['Alacsonyabb előremenő hőmérsékletnél', 'Magasabb előremenő hőmérsékletnél', 'Nagyobb hidegben', 'Ha gyakran ki-be kapcsol'], answer: 0, explain: 'Minél kisebb a hőmérséklet-különbség, annál nagyobb a COP.' },
+        { q: 'Mikor hatékonyabb a hőszivattyú?', options: ['Alacsonyabb előremenő hőmérsékletnél', 'Magasabb előremenő hőmérsékletnél', 'Nagyobb hidegben, alacsonyabb kinti hőmérsékletnél', 'Ha gyakran ki-be kapcsol'], answer: 0, explain: 'Minél kisebb a hőmérséklet-különbség, annál nagyobb a COP.' },
         { q: 'Mennyi áramot fogyaszt évente a hőszivattyú, ha a hőigény 9000 kWh, az SCOP 3?', options: ['3000 kWh', '27 000 kWh', '9000 kWh', '300 kWh'], answer: 0, explain: '9000 / 3 = 3000 kWh.' }
       ]
     },
@@ -123,7 +123,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Mi a hőforrása a föld–víz hőszivattyúnak?', options: ['A talaj', 'A kinti levegő', 'A szoba levegője', 'A napfény közvetlenül'], answer: 0, explain: 'Talajszondán vagy talajkollektoron keresztül a talaj hőjét hasznosítja.' },
         { q: 'Melyik hőleadó illik legjobban a hőszivattyúhoz?', options: ['Padlófűtés', 'Kis felületű, régi radiátor', 'Kandalló', 'Gázkonvektor'], answer: 0, explain: 'A padlófűtésnek 28–35 °C-os víz is elég, így nagy a COP.' },
-        { q: 'Miért kell víz–víz hőszivattyúhoz vízjogi engedély?', options: ['Mert talajvizet termel ki és nyel vissza', 'Mert hangos', 'Mert gázzal működik', 'Nem kell semmilyen engedély'], answer: 0, explain: 'A kutak létesítése és a talajvíz használata engedélyköteles.' }
+        { q: 'Miért kell víz–víz hőszivattyúhoz vízjogi engedély?', options: ['Mert talajvizet termel ki és nyel vissza', 'Mert hangos', 'Mert gázzal működik', 'Mert a kút miatt építési engedély is kell'], answer: 0, explain: 'A kutak létesítése és a talajvíz használata engedélyköteles.' }
       ]
     },
     {
@@ -153,8 +153,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit mutat a GWP?', options: ['Hányszor erősebb üvegházhatású gáz, mint a CO₂', 'A hűtőközeg nyomását', 'A gép zajszintjét', 'A COP-t'], answer: 0, explain: 'Globális felmelegedési potenciál: a CO₂-höz viszonyított klímahatás.' },
-        { q: 'Ki végezhet munkát a klíma hűtőkörén?', options: ['Csak F-gáz képesítéssel rendelkező szakember', 'Bárki, ha van szerszáma', 'Bármelyik villanyszerelő', 'A lakás tulajdonosa'], answer: 0, explain: 'Az F-gáz szabályozás szerint ehhez képesítés és tanúsított vállalkozás kell.' },
+        { q: 'Mit mutat a GWP?', options: ['Hányszor erősebb üvegházhatású gáz, mint a CO₂', 'A hűtőközeg nyomását', 'Hányszor jobban károsítja az ózonréteget, mint a CFC', 'A COP-t'], answer: 0, explain: 'Globális felmelegedési potenciál: a CO₂-höz viszonyított klímahatás.' },
+        { q: 'Ki végezhet munkát a klíma hűtőkörén?', options: ['Csak F-gáz képesítéssel rendelkező szakember', 'Bárki, ha van szerszáma', 'Bármelyik villanyszerelő, aki ért a klímához', 'A lakás tulajdonosa'], answer: 0, explain: 'Az F-gáz szabályozás szerint ehhez képesítés és tanúsított vállalkozás kell.' },
         { q: 'Melyik hűtőközeg a propán?', options: ['R290', 'R32', 'R410A', 'R744'], answer: 0, explain: 'Az R290 a propán: GWP-je kb. 3, de fokozottan gyúlékony.' }
       ]
     },
@@ -187,8 +187,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mivel végzik a hűtőkör nyomáspróbáját?', options: ['Száraz nitrogénnel', 'Oxigénnel', 'Sűrített levegővel', 'Vízzel'], answer: 0, explain: 'A nitrogén száraz és nem ég; az oxigén robbanásveszélyes, a levegő nedves.' },
-        { q: 'Miért kell vákuumozni a csőkört?', options: ['Hogy eltávolítsuk a levegőt és a nedvességet', 'Hogy több hűtőközeg férjen bele', 'Hogy halkabb legyen', 'Hogy kipróbáljuk a ventilátort'], answer: 0, explain: 'A nedvesség savat képez, a levegő rontja a hatásfokot.' },
-        { q: 'Mekkora lejtés kell legalább a kondenzvízcsőnek?', options: ['Kb. 1% (1 cm méterenként)', 'Semmi, lehet vízszintes', 'Felfelé kell vezetni', 'Pontosan 45°'], answer: 0, explain: 'Folyamatos lejtés kell, különben a víz megáll, és visszafolyik vagy kicsöpög.' }
+        { q: 'Miért kell vákuumozni a csőkört?', options: ['Hogy eltávolítsuk a levegőt és a nedvességet', 'Hogy több hűtőközeg férjen bele', 'Hogy ellenőrizzük, elég erősek-e a csövek és a kötések', 'Hogy kipróbáljuk a ventilátort'], answer: 0, explain: 'A nedvesség savat képez, a levegő rontja a hatásfokot.' },
+        { q: 'Mekkora lejtés kell legalább a kondenzvízcsőnek?', options: ['Kb. 1% (1 cm méterenként)', 'Semmi, lehet vízszintes', 'Kb. 0,1% (1 mm méterenként)', 'Pontosan 45°'], answer: 0, explain: 'Folyamatos lejtés kell, különben a víz megáll, és visszafolyik vagy kicsöpög.' }
       ]
     },
     {
@@ -220,8 +220,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Milyen gyakran ajánlott szezonban tisztítani a klíma szűrőit?', options: ['2–4 hetente', '10 évente', 'Soha', 'Naponta háromszor'], answer: 0, explain: 'A koszos szűrő rontja a hatékonyságot és a levegőminőséget.' },
-        { q: 'Mit jelent, ha fogy a hűtőközeg?', options: ['Szivárgást, amit meg kell keresni', 'Normális fogyást', 'Hogy túl sokat használtad', 'Hogy hideg van kint'], answer: 0, explain: 'A zárt hűtőkörből közeg csak szivárgással távozhat.' },
-        { q: 'Normális-e, hogy télen fűtéskor időnként gőz száll fel a kültéri egységből?', options: ['Igen, ez a leolvasztás', 'Nem, ez tűz', 'Nem, ez szivárgás', 'Csak nyáron normális'], answer: 0, explain: 'Leolvasztáskor a jég elolvad, és a meleg lamellákról gőz száll fel.' }
+        { q: 'Mit jelent, ha fogy a hűtőközeg?', options: ['Szivárgást, amit meg kell keresni', 'Normális fogyást', 'Hogy túl sokat használtad, ez kopás', 'Hogy hideg van kint, és összehúzódott'], answer: 0, explain: 'A zárt hűtőkörből közeg csak szivárgással távozhat.' },
+        { q: 'Normális-e, hogy télen fűtéskor időnként gőz száll fel a kültéri egységből?', options: ['Igen, ez a leolvasztás', 'Nem, ez tűz', 'Nem, ez hűtőközeg-szivárgás', 'Csak nyáron normális'], answer: 0, explain: 'Leolvasztáskor a jég elolvad, és a meleg lamellákról gőz száll fel.' }
       ]
     }
   ]

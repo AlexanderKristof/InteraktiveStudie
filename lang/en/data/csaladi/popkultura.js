@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "öt": "five",
 "zöld": "green",
 "sárga": "yellow",
-"nyúl": "rabbit"
+"nyúl": "rabbit",
+"narancssárga": "orange"
 });

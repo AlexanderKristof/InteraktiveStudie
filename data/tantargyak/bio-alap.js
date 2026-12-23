@@ -48,8 +48,8 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik a legkisebb rendszertani kategória a felsoroltak közül?', options: ['Család', 'Faj', 'Ország', 'Rend'], answer: 1, explain: 'A sorrend: ország, törzs, osztály, rend, család, nemzetség, faj. A faj a legszűkebb.' },
         { q: 'Ki vezette be a kettős nevezéktant?', options: ['Charles Darwin', 'Gregor Mendel', 'Carl von Linné', 'Louis Pasteur'], answer: 2, explain: 'A svéd Linné a 18. században vezette be a kétszavas latin fajneveket.' },
-        { q: 'Mit jelöl a Canis lupus névben a „Canis”?', options: ['A nemzetséget', 'Az országot', 'A családot', 'Az osztályt'], answer: 0, explain: 'Az első, nagybetűs szó a nemzetség neve, a második a faji jelző.' },
-        { q: 'Melyik élőlénycsoport sejtjeiben nincs valódi sejtmag?', options: ['Gombák', 'Növények', 'Állatok', 'Baktériumok'], answer: 3, explain: 'A baktériumok örökítő anyaga szabadon van a sejtplazmában, nincs maghártyával körülvéve.' }
+        { q: 'Mit jelöl a Canis lupus névben a „Canis”?', options: ['A nemzetséget', 'A felfedező nevét', 'A családot', 'Az osztályt'], answer: 0, explain: 'Az első, nagybetűs szó a nemzetség neve, a második a faji jelző.' },
+        { q: 'Melyik élőlénycsoport sejtjeiben nincs valódi sejtmag?', options: ['Egysejtű gombák', 'Növények', 'Állatok', 'Baktériumok'], answer: 3, explain: 'A baktériumok örökítő anyaga szabadon van a sejtplazmában, nincs maghártyával körülvéve.' }
       ]
     },
     {
@@ -93,10 +93,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi keletkezik a fotoszintézis során?', options: ['Szén-dioxid és víz', 'Szőlőcukor és oxigén', 'Csak víz', 'Ásványi sók'], answer: 1, explain: 'A növény szén-dioxidból és vízből fényenergia segítségével szőlőcukrot és oxigént állít elő.' },
+        { q: 'Mi keletkezik a fotoszintézis során?', options: ['Szén-dioxid és víz', 'Szőlőcukor és oxigén', 'Keményítő és nitrogén', 'Ásványi sók és szén-dioxid'], answer: 1, explain: 'A növény szén-dioxidból és vízből fényenergia segítségével szőlőcukrot és oxigént állít elő.' },
         { q: 'Mikor végez a növény sejtlégzést?', options: ['Csak nappal', 'Csak éjjel', 'Éjjel-nappal', 'Csak tavasszal'], answer: 2, explain: 'A sejtlégzés minden élő sejtben folyamatos, a fotoszintézis viszont csak fényben megy végbe.' },
         { q: 'Melyik rész szállítja a vizet a gyökértől a levelekig?', options: ['A farész', 'A háncsrész', 'A bibe', 'A szirom'], answer: 0, explain: 'A farész felfelé viszi a vizet és az ásványi sókat, a háncsrész a cukros oldatot szállítja.' },
-        { q: 'Mi a megporzás?', options: ['A termés lehullása', 'A levelek lehullása ősszel', 'A mag kicsírázása', 'A virágpor rájutása a bibére'], answer: 3, explain: 'A virágport a szél vagy állatok (főleg rovarok) juttatják a bibére.' }
+        { q: 'Mi a megporzás?', options: ['A termés lehullása', 'A petesejt és a hímivarsejt egyesülése', 'A mag kicsírázása', 'A virágpor rájutása a bibére'], answer: 3, explain: 'A virágport a szél vagy állatok (főleg rovarok) juttatják a bibére.' }
       ]
     },
     {
@@ -137,7 +137,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hány lába van egy rovarnak?', options: ['4', '8', '10', '6'], answer: 3, explain: 'A rovaroknak 6 lábuk van, a pókszabásúaknak 8.' },
-        { q: 'Melyik gerinces osztályba tartozik a béka?', options: ['Hüllők', 'Kétéltűek', 'Halak', 'Emlősök'], answer: 1, explain: 'A béka lárvája, az ebihal vízben él és kopoltyúval lélegzik, a kifejlett béka tüdővel és bőrével.' },
+        { q: 'Melyik gerinces osztályba tartozik a béka?', options: ['Hüllők', 'Kétéltűek', 'Porcos halak', 'Emlősök'], answer: 1, explain: 'A béka lárvája, az ebihal vízben él és kopoltyúval lélegzik, a kifejlett béka tüdővel és bőrével.' },
         { q: 'Melyik állatcsoport állandó testhőmérsékletű?', options: ['A madarak', 'A hüllők', 'A halak', 'A kétéltűek'], answer: 0, explain: 'A madarak és az emlősök állandó testhőmérsékletűek.' },
         { q: 'Mi a teljes átalakulás helyes sorrendje?', options: ['Pete → báb → lárva → kifejlett rovar', 'Lárva → pete → báb → kifejlett rovar', 'Pete → lárva → báb → kifejlett rovar', 'Báb → pete → lárva → kifejlett rovar'], answer: 2, explain: 'A lepke petéjéből hernyó (lárva) kel, abból báb lesz, a bábból kel ki a lepke.' }
       ]
@@ -180,10 +180,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mivel kezdődik minden tápláléklánc?', options: ['Egy ragadozóval', 'Egy lebontóval', 'Egy termelővel (zöld növénnyel)', 'Egy növényevővel'], answer: 2, explain: 'A zöld növények állítják elő fotoszintézissel azt a táplálékot, amely aztán a láncon továbbjut.' },
-        { q: 'Mi a lebontók szerepe?', options: ['Elhalt maradványokat bontanak le, így az anyagok visszakerülnek a talajba', 'Oxigént termelnek', 'Ragadozókra vadásznak', 'Beporozzák a virágokat'], answer: 0, explain: 'A gombák, baktériumok és talajlakó állatok nélkül az elhalt anyagok felhalmozódnának.' },
+        { q: 'Mivel kezdődik minden tápláléklánc?', options: ['Egy ragadozóval', 'Egy lebontóval', 'Egy termelővel (zöld növénnyel)', 'Egy növényevővel (elsődleges fogyasztóval)'], answer: 2, explain: 'A zöld növények állítják elő fotoszintézissel azt a táplálékot, amely aztán a láncon továbbjut.' },
+        { q: 'Mi a lebontók szerepe?', options: ['Elhalt maradványokat bontanak le, az anyagok visszakerülnek a talajba', 'Elhalt maradványokat raktároznak el, így azok soha nem kerülnek a talajba', 'Ragadozókra vadásznak', 'Beporozzák a virágokat'], answer: 0, explain: 'A gombák, baktériumok és talajlakó állatok nélkül az elhalt anyagok felhalmozódnának.' },
         { q: 'Hány nemzeti park van Magyarországon?', options: ['3', '5', '20', '10'], answer: 3, explain: 'Tíz nemzeti parkunk van; a legelső a Hortobágyi Nemzeti Park (1973).' },
-        { q: 'Mi az invazív faj?', options: ['Egy fokozottan védett őshonos faj', 'Behurcolt, gyorsan terjedő faj, amely kiszorítja az őshonosakat', 'A tápláléklánc csúcsán álló ragadozó', 'Egy kihalt faj'], answer: 1, explain: 'Ilyen például a parlagfű és a selyemkóró.' }
+        { q: 'Mi az invazív faj?', options: ['Egy fokozottan védett őshonos faj', 'Behurcolt, gyorsan terjedő faj, amely kiszorítja az őshonosakat', 'Egy őshonos faj, amely más élőlények szöveteibe hatolva élősködik', 'Egy kihalt faj'], answer: 1, explain: 'Ilyen például a parlagfű és a selyemkóró.' }
       ]
     },
     {
@@ -228,8 +228,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik ér szállítja a vért a szívből kifelé?', options: ['A véna', 'Az artéria', 'A nyirokér', 'A légcső'], answer: 1, explain: 'Az artériák (verőerek) a szívtől elvezető erek, a vénák (gyűjtőerek) a szívbe vezetnek.' },
-        { q: 'Hol történik a gázcsere a tüdőben?', options: ['A gégében', 'A légcsőben', 'A léghólyagocskákban', 'Az orrban'], answer: 2, explain: 'A léghólyagocskák vékony falán át jut az oxigén a vérbe, és a szén-dioxid a vérből a levegőbe.' },
-        { q: 'Hol szívódik fel a tápanyagok nagy része?', options: ['A vékonybélben', 'A gyomorban', 'A nyelőcsőben', 'A szájban'], answer: 0, explain: 'A vékonybél bolyhai hatalmas felületen veszik fel a tápanyagokat.' },
+        { q: 'Hol történik a gázcsere a tüdőben?', options: ['A gégében', 'A légcsőben', 'A léghólyagocskákban', 'A hörgők porcos falában'], answer: 2, explain: 'A léghólyagocskák vékony falán át jut az oxigén a vérbe, és a szén-dioxid a vérből a levegőbe.' },
+        { q: 'Hol szívódik fel a tápanyagok nagy része?', options: ['A vékonybélben', 'A gyomorban', 'A vastagbélben', 'A nyombél előtti gyomorkapuban'], answer: 0, explain: 'A vékonybél bolyhai hatalmas felületen veszik fel a tápanyagokat.' },
         { q: 'Miért dolgoznak párban az izmok?', options: ['Mert egyedül túl gyengék', 'Mert így kevesebb energiát fogyasztanak', 'Mert a csontok így könnyebbek', 'Mert az izom csak húzni tud, tolni nem'], answer: 3, explain: 'Hajlításkor az egyik, nyújtáskor a másik izom húzódik össze, például a bicepsz és a tricepsz.' }
       ]
     },
@@ -277,8 +277,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik agyrész felel elsősorban az egyensúlyért és a mozgások összehangolásáért?', options: ['A nagyagy', 'Az agytörzs', 'A gerincvelő', 'A kisagy'], answer: 3, explain: 'A kisagy hangolja össze a mozgásokat; a légzést és a szívműködést az agytörzs szabályozza.' },
-        { q: 'Mit tegyél, ha valaki eszméletlen, de normálisan lélegzik?', options: ['Itass vele vizet', 'Fektesd stabil oldalfekvésbe, és hívd a 112-t', 'Kezdj azonnal mellkasnyomásba', 'Hagyd pihenni egyedül'], answer: 1, explain: 'A stabil oldalfekvés szabadon tartja a légutakat. Újraélesztés akkor kell, ha nem lélegzik normálisan.' },
-        { q: 'Mi a helyes teendő orrvérzéskor?', options: ['Fejet előre dönteni, orrszárnyakat összenyomni', 'Fejet hátrahajtani', 'Lefeküdni a hátára', 'Erősen kifújni az orrot'], answer: 0, explain: 'Hátrahajtott fejjel a vér a torokba folyik, ami hányingert okozhat.' },
+        { q: 'Mit tegyél, ha valaki eszméletlen, de normálisan lélegzik?', options: ['Itass vele vizet', 'Fektesd stabil oldalfekvésbe, és hívd a 112-t', 'Kezdj azonnal mellkasnyomásba és befúvásos lélegeztetésbe', 'Hagyd pihenni egyedül'], answer: 1, explain: 'A stabil oldalfekvés szabadon tartja a légutakat. Újraélesztés akkor kell, ha nem lélegzik normálisan.' },
+        { q: 'Mi a helyes teendő orrvérzéskor?', options: ['Fejet előre dönteni, orrszárnyakat összenyomni', 'Fejet hátrahajtani, és hideg vizes borogatást tenni a homlokra', 'Lefeküdni a hátára', 'Erősen kifújni az orrot'], answer: 0, explain: 'Hátrahajtott fejjel a vér a torokba folyik, ami hányingert okozhat.' },
         { q: 'Mi indítja el a kamaszkor testi változásait?', options: ['A vitaminok', 'A sok mozgás', 'A hormonok', 'A hallócsontok'], answer: 2, explain: 'Az agyalapi mirigy jelzésére a nemi mirigyek hormonjai indítják el a változásokat.' }
       ]
     }

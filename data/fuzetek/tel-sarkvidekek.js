@@ -592,10 +592,10 @@
       }
     ],
     quiz: [
-      { q: 'Miért hidegebb nálunk, Magyarországon télen, mint nyáron?', options: ['Mert télen a Föld sokkal messzebb van a Naptól', 'Mert télen a Nap alacsonyan jár, és rövidebbek a nappalok', 'Mert télen a Nap kisebb lesz', 'Mert télen kevesebb a csillag az égen'], answer: 1, explain: 'A Föld tengelye ferde: télen a mi félgömbünk elhajlik a Naptól, ezért a Nap alacsonyan jár, és rövidebb ideig süt. A Föld január elején épp közel van a Naphoz.' },
+      { q: 'Miért hidegebb nálunk, Magyarországon télen, mint nyáron?', options: ['Mert télen a Föld sokkal messzebb van a Naptól, mint nyáron', 'Mert télen a Nap alacsonyan jár, és rövidebbek a nappalok', 'Mert télen a Nap gyengébben sugároz', 'Mert télen a felhők elnyelik a napfény nagy részét'], answer: 1, explain: 'A Föld tengelye ferde: télen a mi félgömbünk elhajlik a Naptól, ezért a Nap alacsonyan jár, és rövidebb ideig süt. A Föld január elején épp közel van a Naphoz.' },
       { q: 'Hány ága van egy hópehelynek?', options: ['4', '5', '6', '8'], answer: 2, explain: 'A vízrészecskék hatszögletű rácsba kapaszkodnak össze, ezért a hópehelynek 6 ága van.' },
       { q: 'Melyik állat él vadon az Északi-sark környékén?', options: ['Jegesmedve', 'Császárpingvin', 'Kenguru', 'Zsiráf'], answer: 0, explain: 'A jegesmedve az Északi-sark körüli jeges vidéken él. A császárpingvin az Antarktiszon, a déli sarkvidéken.' },
-      { q: 'Mi okozza a sarki fényt?', options: ['A jéghegyekről visszaverődő holdfény', 'A Napból érkező töltött részecskék, amelyek a magas légkörbe csapódnak', 'A villámlás', 'A tengerben világító halak'], answer: 1, explain: 'A napszél részecskéit a Föld mágneses tere a sarkok felé tereli; ott a levegőbe csapódnak, és az világítani kezd.' },
+      { q: 'Mi okozza a sarki fényt?', options: ['A jéghegyekről és a hómezőkről visszaverődő erős holdfény a magas felhőkön', 'A Napból érkező töltött részecskék, amelyek a magas légkörbe csapódnak', 'A villámlás', 'A sarki jégben élő világító planktonok fénye a felszínen'], answer: 1, explain: 'A napszél részecskéit a Föld mágneses tere a sarkok felé tereli; ott a levegőbe csapódnak, és az világítani kezd.' },
       { q: 'Melyik állat alszik igazi téli álmot Magyarországon?', options: ['Veréb', 'Mókus', 'Süni', 'Róka'], answer: 2, explain: 'A süni (sün) télen levélkupacban alszik, a teste lehűl, a szíve nagyon lassan ver. A mókus és a róka télen is aktív, a veréb sem alszik téli álmot.' }
     ],
     stickers: {

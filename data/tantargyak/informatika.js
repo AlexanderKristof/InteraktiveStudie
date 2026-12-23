@@ -53,10 +53,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi történik a RAM tartalmával, ha kikapcsolják a gépet?', options: ['Elvész, mert a RAM felejtő tár', 'Megmarad, mint az SSD-n', 'Átmásolódik a processzorba', 'Kinyomtatódik'], answer: 0, explain: 'A RAM gyors, de csak áram alatt tárol. A fájlokat ezért a háttértárra kell menteni.' },
-        { q: 'Mit mond ki a tárolt program elve?', options: ['A programot nyomtatva kell tárolni', 'A program és az adatok ugyanabban a memóriában vannak', 'A programot csak egyszer lehet futtatni', 'Minden programnak saját gépe van'], answer: 1, explain: 'Ezért lehet a gépet átkábelezés nélkül új feladatra „átprogramozni”: csak egy másik programot kell betölteni.' },
+        { q: 'Mi történik a RAM tartalmával, ha kikapcsolják a gépet?', options: ['Elvész, mert a RAM felejtő tár', 'Megmarad, mint az SSD-n vagy a merevlemezen', 'Átmásolódik a processzorba', 'Automatikusan a felhőbe mentődik'], answer: 0, explain: 'A RAM gyors, de csak áram alatt tárol. A fájlokat ezért a háttértárra kell menteni.' },
+        { q: 'Mit mond ki a tárolt program elve?', options: ['A programot egy külön, csak olvasható memóriában tárolják', 'A program és az adatok ugyanabban a memóriában vannak', 'A programot a processzorban, az adatokat a merevlemezen tárolják', 'Minden programnak saját gépe van'], answer: 1, explain: 'Ezért lehet a gépet átkábelezés nélkül új feladatra „átprogramozni”: csak egy másik programot kell betölteni.' },
         { q: 'Melyik eszköz kimeneti (output) eszköz?', options: ['Billentyűzet', 'Mikrofon', 'Hangszóró', 'Webkamera'], answer: 2, explain: 'A hangszóró a gépből ad ki információt. A többi bemeneti eszköz.' },
-        { q: 'Mi a három lépés, amit a processzor újra és újra ismétel?', options: ['Mentés, nyomtatás, törlés', 'Lehívás, értelmezés, végrehajtás', 'Bekapcsolás, futás, kikapcsolás', 'Letöltés, telepítés, frissítés'], answer: 1, explain: 'Fetch–decode–execute: kiolvassa az utasítást, megfejti, majd végrehajtja.' }
+        { q: 'Mi a három lépés, amit a processzor újra és újra ismétel?', options: ['Fordítás, linkelés, futtatás', 'Lehívás, értelmezés, végrehajtás', 'Adatbevitel, feldolgozás, adatkiírás', 'Letöltés, telepítés, frissítés'], answer: 1, explain: 'Fetch–decode–execute: kiolvassa az utasítást, megfejti, majd végrehajtja.' }
       ]
     },
     {
@@ -100,7 +100,7 @@ STUDIE.addSubject({
         { q: 'Hány különböző érték írható le 1 bájttal?', options: ['8', '16', '256', '1000'], answer: 2, explain: '1 bájt = 8 bit, és 2⁸ = 256 (0-tól 255-ig).' },
         { q: 'Mennyi a 1011₂ tízes számrendszerben?', options: ['11', '13', '1011', '9'], answer: 0, explain: '8 + 0 + 2 + 1 = 11.' },
         { q: 'Hány bitet ír le egy hexadecimális számjegy?', options: ['2', '4', '8', '16'], answer: 1, explain: '16 = 2⁴, így egy hexa jegy pontosan 4 bitnek felel meg.' },
-        { q: 'Melyik kódolás tartalmazza a magyar ékezetes betűket és az emojikat is?', options: ['Csak az ASCII', 'A 7 bites ASCII', 'Az UTF-8 (Unicode)', 'Egyik sem'], answer: 2, explain: 'Az ASCII csak 128 alapkaraktert ismer, a Unicode (UTF-8) szinte mindent.' },
+        { q: 'Melyik kódolás tartalmazza a magyar ékezetes betűket és az emojikat is?', options: ['Az ASCII', 'Az ISO-8859-1 (Latin-1)', 'Az UTF-8 (Unicode)', 'A Windows-1250 kódlap'], answer: 2, explain: 'Az ASCII csak 128 alapkaraktert ismer, a Unicode (UTF-8) szinte mindent.' },
         { q: 'Milyen színt jelent az RGB (0, 0, 255)?', options: ['Pirosat', 'Kéket', 'Zöldet', 'Fehéret'], answer: 1, explain: 'Csak a harmadik, kék összetevő maximális.' }
       ]
     },
@@ -186,7 +186,7 @@ STUDIE.addSubject({
         { q: 'Mit ír ki ez a kód? `print(7 // 2)`', options: ['3.5', '3', '1', '4'], answer: 1, explain: 'A `//` egészosztás: a 3,5 egész része 3.' },
         { q: 'Milyen típusú értéket ad vissza az `input()`?', options: ['Mindig egész számot', 'Mindig szöveget (str)', 'Logikai értéket', 'Azt, amit a felhasználó beír: számot vagy szöveget'], answer: 1, explain: 'Az `input` mindig str-t ad. Számhoz `int()` vagy `float()` kell.' },
         { q: 'Mely számokat adja a `range(3)`?', options: ['1, 2, 3', '0, 1, 2, 3', '0, 1, 2', '3'], answer: 2, explain: 'A range 0-tól indul, és a megadott számot már nem tartalmazza.' },
-        { q: 'Mit jelöl Pythonban a behúzás?', options: ['Csak a szép kinézetet szolgálja', 'Hogy mely utasítások tartoznak egy blokkba (pl. ciklusmagba)', 'A megjegyzéseket', 'A változók típusát'], answer: 1, explain: 'Pythonban a behúzás része a nyelvtannak: ez határozza meg a blokkokat.' }
+        { q: 'Mit jelöl Pythonban a behúzás?', options: ['Csak a szép, olvasható kinézetet szolgálja, a futásra nincs hatása', 'Hogy mely utasítások tartoznak egy blokkba (pl. ciklusmagba)', 'A megjegyzéseket', 'A változók típusát'], answer: 1, explain: 'Pythonban a behúzás része a nyelvtannak: ez határozza meg a blokkokat.' }
       ]
     },
     {
@@ -221,10 +221,10 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a DNS feladata?', options: ['Titkosítja a forgalmat', 'Domainnevet fordít IP-címre', 'Vírusokat szűr', 'Wi-Fi-jelet erősít'], answer: 1, explain: 'A DNS az internet „telefonkönyve”: névből címet csinál.' },
+        { q: 'Mi a DNS feladata?', options: ['Titkosítja a böngésző forgalmát', 'Domainnevet fordít IP-címre', 'Vírusokat szűr', 'Wi-Fi-jelet erősít'], answer: 1, explain: 'A DNS az internet „telefonkönyve”: névből címet csinál.' },
         { q: 'Melyik egy érvényes IPv4-cím?', options: ['192.168.1.300', '10.0.0.7', '256.1.1.1', 'www.pelda.hu'], answer: 1, explain: 'Az IPv4 mind a négy száma 0 és 255 közé esik. A 300 és a 256 túl nagy, a www.pelda.hu pedig domainnév.' },
-        { q: 'Mit biztosít a HTTPS?', options: ['Hogy az oldal biztosan nem csaló', 'Titkosított kapcsolatot a böngésző és a szerver között', 'Gyorsabb letöltést', 'Reklámmentességet'], answer: 1, explain: 'A HTTPS titkosít és igazolja a domaint, de a tartalom megbízhatóságát nem garantálja.' },
-        { q: 'Mi történik, ha egy csomag elvész útközben?', options: ['Az egész fájl elvész', 'A TCP újrakéri az elveszett csomagot', 'A router kitalálja a tartalmát', 'Semmi, az adat hiányos marad'], answer: 1, explain: 'A TCP figyeli a sorszámokat, és a hiányzó csomagot újraküldeti.' }
+        { q: 'Mit biztosít a HTTPS?', options: ['Hogy az oldal biztosan nem csaló, és a tartalma ellenőrzött', 'Titkosított kapcsolatot a böngésző és a szerver között', 'Gyorsabb letöltést a tömörítés miatt', 'Reklámmentességet'], answer: 1, explain: 'A HTTPS titkosít és igazolja a domaint, de a tartalom megbízhatóságát nem garantálja.' },
+        { q: 'Mi történik, ha egy csomag elvész útközben?', options: ['Az egész fájl elvész', 'A TCP újrakéri az elveszett csomagot', 'A router kitalálja és kiegészíti a hiányzó tartalmat', 'Semmi, az adat hiányos marad'], answer: 1, explain: 'A TCP figyeli a sorszámokat, és a hiányzó csomagot újraküldeti.' }
       ]
     },
     {
@@ -263,9 +263,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Melyik a legerősebb jelszó?', options: ['Peti2009', 'qwerty123', 'lila-zsiráf-kávét-főz-hétfőn', 'Jelszo!'], answer: 2, explain: 'A hosszú, véletlen szavakból álló jelmondat a legnehezebben törhető. A többiben név, évszám vagy ismert minta van.' },
-        { q: 'Mit jelent a 3-2-1 mentési szabály?', options: ['3 jelszó, 2 fiók, 1 e-mail', '3 példány, 2 különböző eszközön, 1 máshol tárolva', 'Háromnaponta, kétszer, egy órán át', '3 vírusirtó, 2 tűzfal, 1 router'], answer: 1, explain: 'Így egy eszköz meghibásodása, ellopása vagy egy zsarolóvírus sem viszi el minden adatodat.' },
-        { q: 'Valaki SMS-t kap: „Csomagod elakadt, fizesd ki a 299 Ft vámot ezen a linken!” Mi a helyes teendő?', options: ['Kifizetni, olcsó', 'Nem kattintani, a futárcég hivatalos oldalán vagy alkalmazásában utánanézni', 'Továbbküldeni a barátoknak is', 'Megadni a kártyaadatot, de csak a felét'], answer: 1, explain: 'Klasszikus adathalász üzenet: sürget, kis összeget kér, és ismeretlen linkre irányít.' }
+        { q: 'Melyik a legerősebb jelszó?', options: ['Peti2009', 'qwertyuiopasdfghjklzxcvbnm123', 'lila-zsiráf-kávét-főz-hétfőn', 'P@ssw0rd!'], answer: 2, explain: 'A hosszú, véletlen szavakból álló jelmondat a legnehezebben törhető. A többiben név, évszám vagy ismert minta van.' },
+        { q: 'Mit jelent a 3-2-1 mentési szabály?', options: ['3 vírusirtó, 2 tűzfal és 1 külön router a hálózat védelmére', '3 példány, 2 különböző eszközön, 1 máshol tárolva', '3 hónapig őrzés, 2 napi mentés, 1 heti ellenőrzés', '3 jelszó, 2 fiók, 1 e-mail'], answer: 1, explain: 'Így egy eszköz meghibásodása, ellopása vagy egy zsarolóvírus sem viszi el minden adatodat.' },
+        { q: 'Valaki SMS-t kap: „Csomagod elakadt, fizesd ki a 299 Ft vámot ezen a linken!” Mi a helyes teendő?', options: ['Kifizetni, hiszen csak 299 Ft, és így a csomag gyorsabban megérkezik hozzám', 'Nem kattintani, hanem a futárcég hivatalos oldalán vagy appjában utánanézni', 'Továbbküldeni a barátoknak is, hogy ők is figyeljenek', 'Visszahívni az SMS feladóját, és megkérdezni, valódi-e az üzenet'], answer: 1, explain: 'Klasszikus adathalász üzenet: sürget, kis összeget kér, és ismeretlen linkre irányít.' }
       ]
     }
   ]

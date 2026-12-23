@@ -2,6 +2,5 @@
 STUDIE.addLang('en', {
 "Megtérülés": "Payback",
 "munkavédelem": "occupational safety",
-"Soha": "Never",
 "Nem tudom": "I don't know"
 });

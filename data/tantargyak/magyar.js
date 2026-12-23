@@ -92,7 +92,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi az alany a mondatban: „Reggel a szomszéd kutyája hangosan ugatott.”?', options: ['szomszéd', 'kutyája', 'reggel', 'ugatott'], answer: 1, explain: 'Ki ugatott? A kutyája. A szomszéd birtokos jelző (kinek a kutyája?), az ugatott az állítmány, a reggel időhatározó.' },
-        { q: 'Milyen mondatrész a „ceruzával” a mondatban: „Ceruzával rajzolok.”?', options: ['tárgy', 'eszközhatározó', 'módhatározó', 'alany'], answer: 1, explain: 'Mivel rajzolok? Ceruzával – eszközhatározó.' },
+        { q: 'Milyen mondatrész a „ceruzával” a mondatban: „Ceruzával rajzolok.”?', options: ['tárgy', 'eszközhatározó', 'állapothatározó', 'alany'], answer: 1, explain: 'Mivel rajzolok? Ceruzával – eszközhatározó.' },
         { q: 'Milyen mondat: „Bárcsak megnyerném a versenyt!”?', options: ['felkiáltó', 'felszólító', 'óhajtó', 'kérdő'], answer: 2, explain: 'A bárcsak szó kívánságot jelez, ez óhajtó mondat.' },
         { q: 'Melyik összetett mondat?', options: ['Esik az eső.', 'A kis cica a párnán alszik.', 'Holnap moziba megyünk a barátaimmal.', 'Tudom, hogy igazad van.'], answer: 3, explain: 'Két állítmánya van (tudom, van), két tagmondatból áll. A többi egyszerű mondat.' }
       ]
@@ -128,7 +128,7 @@ STUDIE.addSubject({
         { q: 'Melyik szó helyesen írt?', options: ['tolvaly', 'muszály', 'gólya', 'bólya'], answer: 2, explain: 'A gólya ly-nal írandó. A tolvaj, a muszáj és a bója j-vel helyes.' },
         { q: 'Melyik a helyes alak?', options: ['labdarúgóvilágbajnokság', 'labdarúgó világbajnokság', 'labdarúgó-világbajnokság', 'labda-rúgó-világbajnokság'], answer: 2, explain: 'Négy tagú, kilenc szótagú összetétel, ezért a fő határon kötőjel kell (6 : 3-as szabály).' },
         { q: 'Melyik helyes?', options: ['Csendes óceán', 'csendes-óceán', 'Csendes-Óceán', 'Csendes-óceán'], answer: 3, explain: 'Földrajzi név földrajzi köznévvel: az első tag nagybetűs, kötőjellel kapcsoljuk: Csendes-óceán.' },
-        { q: 'Melyik a szóelemzés elvének példája?', options: ['Kossuth', 'egészség', 'asszony', 'asztal'], answer: 1, explain: 'Az egészség szót [egésség]-nek ejtjük, de a tő (egész) és a képző (-ség) megmarad írásban.' }
+        { q: 'Melyik a szóelemzés elvének példája?', options: ['Széchenyi', 'egészség', 'asszony', 'asztal'], answer: 1, explain: 'Az egészség szót [egésség]-nek ejtjük, de a tő (egész) és a képző (-ség) megmarad írásban.' }
       ]
     },
     {
@@ -154,7 +154,7 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik műnembe tartozik a regény?', options: ['líra', 'dráma', 'epika', 'egyikbe sem'], answer: 2, explain: 'A regény történetet mesél el, van elbeszélője: epikai mű.' },
-        { q: 'Milyen költői kép: „Sír a szél az ablak alatt.”?', options: ['hasonlat', 'megszemélyesítés', 'ellentét', 'rím'], answer: 1, explain: 'A szél nem tud sírni, ez emberi cselekvés: megszemélyesítés.' },
+        { q: 'Milyen költői kép: „Sír a szél az ablak alatt.”?', options: ['hasonlat', 'megszemélyesítés', 'ellentét', 'túlzás (hiperbola)'], answer: 1, explain: 'A szél nem tud sírni, ez emberi cselekvés: megszemélyesítés.' },
         { q: 'Milyen kép: „Szeme olyan kék, mint a tenger.”?', options: ['metafora', 'megszemélyesítés', 'hasonlat', 'fokozás'], answer: 2, explain: 'A „mint” kötőszó jelzi az összehasonlítást: hasonlat.' },
         { q: 'Melyik rímképlet jelöli a keresztrímet?', options: ['aabb', 'abab', 'abba', 'aaaa'], answer: 1, explain: 'Keresztrímben az 1. és 3., valamint a 2. és 4. sor rímel: abab.' }
       ]
@@ -195,9 +195,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Hol született Petőfi Sándor?', options: ['Nagyszalontán', 'Kiskőrösön', 'Segesváron', 'Kiskunfélegyházán'], answer: 1, explain: 'Petőfi Kiskőrösön született 1823-ban. Nagyszalonta Arany szülővárosa, Segesvárnál esett el.' },
-        { q: 'Mit dob Jancsi az élet vizébe Tündérországban?', options: ['egy rózsát Iluska sírjáról', 'a kardját', 'egy hajtincset', 'Iluska gyűrűjét'], answer: 0, explain: 'A sírról szakított rózsából támad fel Iluska.' },
+        { q: 'Mit dob Jancsi az élet vizébe Tündérországban?', options: ['egy rózsát Iluska sírjáról', 'a kardját', 'egy hajtincset Iluska hajából', 'Iluska gyűrűjét'], answer: 0, explain: 'A sírról szakított rózsából támad fel Iluska.' },
         { q: 'Ki a Toldi hűséges öreg szolgája?', options: ['György', 'Laczfi', 'Bence', 'Lajos'], answer: 2, explain: 'Bence viszi Miklósnak az ételt és a pénzt az édesanyától. György a gonosz báty, Lajos a király.' },
-        { q: 'Milyen versformában íródott a János vitéz és a Toldi?', options: ['hexameterben', 'felező tizenkettesben', 'szonettformában', 'szabad versben'], answer: 1, explain: 'Mindkettő 12 szótagú, 6 + 6-ra feleződő sorokból áll, páros rímekkel.' }
+        { q: 'Milyen versformában íródott a János vitéz és a Toldi?', options: ['időmértékes hexameterben', 'felező tizenkettesben', 'szonettformában', 'szabad versben'], answer: 1, explain: 'Mindkettő 12 szótagú, 6 + 6-ra feleződő sorokból áll, páros rímekkel.' }
       ]
     }
   ]

@@ -419,9 +419,9 @@
     quiz: [
       { q: 'Mikor haltak ki a dinoszauruszok (a madarak kivételével)?', options: ['6 millió éve', '66 millió éve', '666 millió éve', '6600 éve'], answer: 1, explain: 'A kisbolygó 66 millió éve csapódott be, ekkor zárult le a kréta időszak.' },
       { q: 'Melyik magyar lelőhelyen találták meg az Ajkaceratops és a Hungarosaurus csontjait?', options: ['Iharkút (Bakony)', 'Tihany (Balaton)', 'Hortobágy', 'Mecsek'], answer: 0, explain: 'Iharkút a Bakonyban van; a leletek kb. 85 millió évesek.' },
-      { q: 'Melyik ma élő állatcsoport fejlődött ki dinoszauruszokból?', options: ['A békák', 'A halak', 'A madarak', 'A pókok'], answer: 2, explain: 'A madarak kis, tollas, húsevő dinoszauruszokból fejlődtek ki.' },
-      { q: 'Mi védte a Hungarosaurust a ragadozóktól?', options: ['Mérges fullánk', 'Csontlemezekből álló páncél és tüskék', 'Hosszú szárny', 'Vastag bunda'], answer: 1, explain: 'A hátát csontlemezek borították, a vállán tüskék nőttek.' },
-      { q: 'Hogyan lesz a dinoszaurusz csontjából kövület?', options: ['Megfagy a jégben', 'A Nap kiszárítja', 'Iszap fedi be, és millió évek alatt ásványok töltik ki, kővé válik', 'A kutatók festik be'], answer: 2, explain: 'Gyors betemetődés, majd az ásványok lassú beépülése kell hozzá.' }
+      { q: 'Melyik ma élő állatcsoport fejlődött ki dinoszauruszokból?', options: ['A békák', 'A halak', 'A madarak', 'A teknősök'], answer: 2, explain: 'A madarak kis, tollas, húsevő dinoszauruszokból fejlődtek ki.' },
+      { q: 'Mi védte a Hungarosaurust a ragadozóktól?', options: ['Mérges fullánk a farkán', 'Csontlemezekből álló páncél és tüskék', 'Hosszú, bőrös szárny, amellyel elrepült', 'Vastag bunda'], answer: 1, explain: 'A hátát csontlemezek borították, a vállán tüskék nőttek.' },
+      { q: 'Hogyan lesz a dinoszaurusz csontjából kövület?', options: ['Megfagy a jégben, és ott marad millió évekig, változatlanul', 'A Nap kiszárítja', 'Iszap fedi be, és millió évek alatt ásványok töltik ki', 'A kutatók festik be'], answer: 2, explain: 'Gyors betemetődés, majd az ásványok lassú beépülése kell hozzá.' }
     ],
     stickers: { read: { name: 'Ajkaceratops', svg: stickerRead }, quiz: { name: 'Dinotojás', svg: stickerQuiz } }
   });

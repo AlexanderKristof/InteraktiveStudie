@@ -47,9 +47,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a fő különbség az acél és az öntöttvas között?', options: ['Az öntöttvasban kb. 2%-nál több a szén', 'Az acélban több a szén', 'Az öntöttvas alumíniumot tartalmaz', 'Nincs különbség'], answer: 0, explain: 'Az acél 2% alatti, az öntöttvas 2% feletti széntartalmú vas–szén ötvözet.' },
-        { q: 'Mit jelent az S235 jelölésben a 235?', options: ['A szakítószilárdságot', 'A minimális folyáshatárt MPa-ban', 'A széntartalmat ezrelékben', 'Az olvadáspontot'], answer: 1, explain: 'Az S betű szerkezeti acélt jelent, a szám a minimális folyáshatár N/mm²-ben.' },
-        { q: 'Miért nehéz az alumíniumot hegeszteni?', options: ['Mert túl rossz hővezető', 'Mert az oxidrétege sokkal magasabb hőmérsékleten olvad, mint maga a fém', 'Mert mágneses', 'Mert vasat tartalmaz'], answer: 1, explain: 'Az alumínium kb. 660 °C-on, az oxidja kb. 2050 °C-on olvad, ezért az oxidot el kell távolítani.' }
+        { q: 'Mi a fő különbség az acél és az öntöttvas között?', options: ['Az öntöttvasban kb. 2%-nál több a szén', 'Az acélban több a szén', 'Az öntöttvas jelentős mennyiségű alumíniumot tartalmaz', 'Nincs különbség'], answer: 0, explain: 'Az acél 2% alatti, az öntöttvas 2% feletti széntartalmú vas–szén ötvözet.' },
+        { q: 'Mit jelent az S235 jelölésben a 235?', options: ['A minimális szakítószilárdságot N/mm²-ben', 'A minimális folyáshatárt MPa-ban', 'A széntartalmat ezrelékben', 'Az olvadáspontot'], answer: 1, explain: 'Az S betű szerkezeti acélt jelent, a szám a minimális folyáshatár N/mm²-ben.' },
+        { q: 'Miért nehéz az alumíniumot hegeszteni?', options: ['Mert túl rossz hővezető, ezért a hő egy pontban gyűlik össze, és könnyen átégeti a lemezt', 'Mert az oxidrétege sokkal magasabb hőmérsékleten olvad, mint maga a fém', 'Mert mágneses', 'Mert vasat tartalmaz'], answer: 1, explain: 'Az alumínium kb. 660 °C-on, az oxidja kb. 2050 °C-on olvad, ezért az oxidot el kell távolítani.' }
       ]
     },
     {
@@ -85,7 +85,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi forog esztergáláskor?', options: ['A kés', 'A munkadarab', 'Mindkettő', 'Egyik sem'], answer: 1, explain: 'Esztergáláskor a munkadarab forog, a kés áll és előtoló mozgást végez. Marásnál fordítva: a szerszám forog.' },
+        { q: 'Mi forog esztergáláskor?', options: ['Az esztergakés', 'A munkadarab', 'Mindkettő', 'Egyik sem'], answer: 1, explain: 'Esztergáláskor a munkadarab forog, a kés áll és előtoló mozgást végez. Marásnál fordítva: a szerszám forog.' },
         { q: 'Mekkora magfuratot fúrnak M8-as menethez?', options: ['8 mm', '6,8 mm', '7,5 mm', '5 mm'], answer: 1, explain: 'Magfurat ≈ 8 − 1,25 = 6,75 mm, a gyakorlatban 6,8 mm-es fúró.' },
         { q: 'Ugyanabban az anyagban a nagyobb átmérőjű fúróhoz…', options: ['…nagyobb fordulatszám kell', '…kisebb fordulatszám kell', '…ugyanakkora fordulatszám kell', '…nem kell hűtés'], answer: 1, explain: 'n = 1000 · vc / (d · π): nagyobb d esetén kisebb n adja ugyanazt a forgácsolási sebességet.' }
       ]
@@ -138,8 +138,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik eljárásnál NEM olvad le az elektróda?', options: ['MMA (bevont elektródás)', 'MAG', 'AWI/TIG', 'MIG'], answer: 2, explain: 'AWI/TIG-nél a volfrámelektróda nem olvad le, a hozaganyagot külön pálcaként adagolják.' },
-        { q: 'Mi a különbség a MIG és a MAG között?', options: ['A védőgáz: MIG-nél semleges (argon), MAG-nál aktív (CO₂ vagy keverék)', 'A MIG kézi, a MAG automata', 'A MAG-nál nincs huzal', 'Nincs különbség'], answer: 0, explain: 'Mindkettő fogyó huzalelektródás, csak a védőgáz eltérő: Metal Inert Gas és Metal Active Gas.' },
-        { q: 'Mi a védőgáz fő feladata?', options: ['Hűteni a hegesztőt', 'Távol tartani a levegő oxigénjét és nitrogénjét az ömledéktől', 'Gyorsítani a huzal adagolását', 'Csökkenteni az áramfogyasztást'], answer: 1, explain: 'A levegő gázai porozitást, oxidációt és rideg varratot okoznának.' }
+        { q: 'Mi a különbség a MIG és a MAG között?', options: ['A védőgáz: MIG-nél semleges (argon), MAG-nál aktív (CO₂ vagy keverék)', 'A MIG kézi, a MAG pedig kizárólag robottal végzett, teljesen automatizált eljárás', 'A MAG-nál nincs huzal', 'Nincs különbség'], answer: 0, explain: 'Mindkettő fogyó huzalelektródás, csak a védőgáz eltérő: Metal Inert Gas és Metal Active Gas.' },
+        { q: 'Mi a védőgáz fő feladata?', options: ['Hűteni a hegesztőt', 'Távol tartani a levegő oxigénjét és nitrogénjét az ömledéktől', 'Gyorsítani a huzal adagolását', 'Csökkenteni az áramfogyasztást és a hegesztőgép melegedését hosszú varratnál'], answer: 1, explain: 'A levegő gázai porozitást, oxidációt és rideg varratot okoznának.' }
       ]
     },
     {
@@ -174,8 +174,8 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mit jelent a „160 A @ 35%” felirat a gépen?', options: ['160 A-rel 10 percből 3,5 percig hegeszthetsz', '160 A-rel 35 percig hegeszthetsz', 'A gép hatásfoka 35%', '35 V a feszültség'], answer: 0, explain: 'A bekapcsolási idő 10 perces ciklusra vonatkozik: 35% = 3,5 perc hegesztés, 6,5 perc hűlés.' },
-        { q: 'Mi történik túl hosszú ívnél?', options: ['Az elektróda leragad', 'Fröcskölés, porozitás, kis beolvadás', 'Mélyebb lesz a beolvadás', 'Semmi'], answer: 1, explain: 'A hosszú ív lobog, és a védőgáz nem tudja megvédeni az ömledéket.' },
+        { q: 'Mit jelent a „160 A @ 35%” felirat a gépen?', options: ['160 A-rel 10 percből 3,5 percig hegeszthetsz', '160 A-rel 35 percig hegeszthetsz megszakítás nélkül', 'A gép hatásfoka 35%', '35 V a feszültség'], answer: 0, explain: 'A bekapcsolási idő 10 perces ciklusra vonatkozik: 35% = 3,5 perc hegesztés, 6,5 perc hűlés.' },
+        { q: 'Mi történik túl hosszú ívnél?', options: ['Az elektróda leragad', 'Fröcskölés, porozitás, kis beolvadás', 'Mélyebb, egyenletesebb lesz a beolvadás', 'Semmi'], answer: 1, explain: 'A hosszú ív lobog, és a védőgáz nem tudja megvédeni az ömledéket.' },
         { q: 'Milyen polaritással hegesztünk MIG/MAG eljárással (tömör huzallal)?', options: ['DC− (huzal a mínuszon)', 'DC+ (huzal a pluszon)', 'Váltakozó árammal', 'Mindegy'], answer: 1, explain: 'Tömör huzalos MIG/MAG-nál a huzal a pozitív póluson van.' }
       ]
     },
@@ -218,8 +218,8 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Melyik a legveszélyesebb varrathiba?', options: ['A fröcskölés', 'A repedés', 'A kissé domború varrat', 'Az elszíneződés'], answer: 1, explain: 'A repedés terhelés hatására tovább terjed, és a szerkezet töréséhez vezethet.' },
-        { q: 'Mit mutat ki a festékpenetrációs vizsgálat?', options: ['A varrat belsejében lévő zárványokat', 'A felületre nyíló hibákat (repedés, pórus)', 'A varrat szilárdságát', 'Az acél széntartalmát'], answer: 1, explain: 'A penetráló folyadék csak a felületre nyíló résekbe szívódik be.' },
-        { q: 'Mi a sarokvarrat „a-mérete”?', options: ['A varrat hossza', 'A beírható egyenlő szárú háromszög magassága', 'A lemezvastagság', 'Az elektróda átmérője'], answer: 1, explain: 'Az a-méret a varratvastagság, a szárhossz ennek kb. 1,4-szerese.' }
+        { q: 'Mit mutat ki a festékpenetrációs vizsgálat?', options: ['A varrat belsejében lévő zárványokat és gázpórusokat', 'A felületre nyíló hibákat (repedés, pórus)', 'A varrat szilárdságát', 'Az acél széntartalmát'], answer: 1, explain: 'A penetráló folyadék csak a felületre nyíló résekbe szívódik be.' },
+        { q: 'Mi a sarokvarrat „a-mérete”?', options: ['A varrat hossza', 'A beírható egyenlő szárú háromszög magassága', 'A lemezvastagság', 'A varrat szélessége a felületen mérve, a két szél között'], answer: 1, explain: 'Az a-méret a varratvastagság, a szárhossz ennek kb. 1,4-szerese.' }
       ]
     },
     {
@@ -258,9 +258,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a „hegesztőszem” oka?', options: ['Az ív UV-sugárzása', 'A füst', 'A szikra', 'A zaj'], answer: 0, explain: 'Az ív UV-sugárzása okozza a szaruhártya-gyulladást, órákkal a sugárzás után.' },
-        { q: 'Mivel keresik a gázszivárgást?', options: ['Öngyújtóval', 'Szappanos vízzel', 'Szaglással', 'Gyufával'], answer: 1, explain: 'A szappanos víz buborékot képez a szivárgásnál. Lánggal keresni életveszélyes.' },
-        { q: 'Miért nem szabad olajos kézzel az oxigénpalack szelepéhez nyúlni?', options: ['Mert csúszik', 'Mert a nagy nyomású oxigén és az olaj öngyulladást, robbanást okozhat', 'Mert az oxigén mérgező', 'Mert a szelep berozsdásodik'], answer: 1, explain: 'Tiszta oxigénben az olaj és a zsír hevesen, akár robbanásszerűen ég.' }
+        { q: 'Mi a „hegesztőszem” oka?', options: ['Az ív UV-sugárzása', 'A hegesztési füst és gőz', 'A szikra', 'A zaj'], answer: 0, explain: 'Az ív UV-sugárzása okozza a szaruhártya-gyulladást, órákkal a sugárzás után.' },
+        { q: 'Mivel keresik a gázszivárgást?', options: ['Öngyújtóval', 'Szappanos vízzel', 'Szaglással, közel hajolva', 'Gyufával'], answer: 1, explain: 'A szappanos víz buborékot képez a szivárgásnál. Lánggal keresni életveszélyes.' },
+        { q: 'Miért nem szabad olajos kézzel az oxigénpalack szelepéhez nyúlni?', options: ['Mert csúszik', 'Mert a nagy nyomású oxigén és az olaj öngyulladást, robbanást okozhat', 'Mert a tiszta oxigén mérgező, és a kéz bőrén keresztül gyorsan felszívódik', 'Mert a szelep berozsdásodik'], answer: 1, explain: 'Tiszta oxigénben az olaj és a zsír hevesen, akár robbanásszerűen ég.' }
       ]
     }
   ]

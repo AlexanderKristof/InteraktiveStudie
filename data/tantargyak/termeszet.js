@@ -37,7 +37,7 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi a különbség a párolgás és a forrás között?', options: ['A párolgás csak a felszínen, bármilyen hőmérsékleten történik, a forrás a folyadék belsejében is, adott hőmérsékleten', 'Semmi, a kettő ugyanaz', 'A párolgás csak 100 °C-on történik', 'A forrás szilárd anyagból gázt csinál'], answer: 0, explain: 'A ruha szobahőmérsékleten is megszárad (párolgás), a víz viszont csak 100 °C-on forr, buborékokkal.' },
+        { q: 'Mi a különbség a párolgás és a forrás között?', options: ['A párolgás a felszínen, bármely hőmérsékleten; a forrás a belsejében is, adott hőfokon', 'Semmi, a kettő ugyanaz', 'A párolgás csak 100 °C-on történik, a forrás viszont bármely hőmérsékleten, a felszínen', 'A forrás szilárd anyagból gázt csinál'], answer: 0, explain: 'A ruha szobahőmérsékleten is megszárad (párolgás), a víz viszont csak 100 °C-on forr, buborékokkal.' },
         { q: 'Hogyan lehet visszanyerni a sót a sós vízből?', options: ['Szűréssel', 'Mágnessel', 'Bepárlással', 'Ülepítéssel'], answer: 2, explain: 'A só oldott állapotban átmegy a szűrőn. Ha a vizet elpárologtatjuk, a só visszamarad.' },
         { q: 'Mi történik a jeges víz hőmérsékletével, amíg a jég olvad?', options: ['Folyamatosan nő', '0 °C-on marad', 'Csökken', 'Hirtelen 100 °C lesz'], answer: 1, explain: 'Olvadás közben a felvett hő az átalakulásra fordítódik, a hőmérséklet nem változik.' },
         { q: 'Melyik halmazállapotú anyag tölti ki a teljes rendelkezésre álló teret?', options: ['A szilárd', 'A folyékony', 'Mindegyik', 'A légnemű'], answer: 3, explain: 'A gázok részecskéi szabadon mozognak, ezért kitöltik az egész edényt.' }
@@ -68,7 +68,7 @@ STUDIE.addSubject({
       quiz: [
         { q: 'Melyik NEM életjelenség?', options: ['Anyagcsere', 'Szaporodás', 'Ingerlékenység', 'Olvadás'], answer: 3, explain: 'Az olvadás halmazállapot-változás, élettelen anyagokkal is megtörténik.' },
         { q: 'Melyik sejtalkotó van meg a növényi sejtben, de hiányzik az állati sejtből?', options: ['Sejthártya', 'Sejtfal', 'Sejtmag', 'Sejtplazma'], answer: 1, explain: 'A merev sejtfal csak a növényi (és a gomba-, baktérium-) sejteket veszi körül.' },
-        { q: 'Mi a sejtmag feladata?', options: ['Az örökítőanyag tárolása és a sejt irányítása', 'A fotoszintézis', 'A sejt merevítése', 'Az oxigén szállítása'], answer: 0, explain: 'A sejtmagban van az örökítőanyag (DNS), amely a sejt működését irányítja.' }
+        { q: 'Mi a sejtmag feladata?', options: ['Az örökítőanyag tárolása és a sejt irányítása', 'A fotoszintézis', 'A fehérjék lebontása és a sejt energiaellátása', 'Az oxigén szállítása'], answer: 0, explain: 'A sejtmagban van az örökítőanyag (DNS), amely a sejt működését irányítja.' }
       ]
     },
     {
@@ -94,9 +94,9 @@ STUDIE.addSubject({
         }
       ],
       quiz: [
-        { q: 'Mi keletkezik a fotoszintézis során?', options: ['Szén-dioxid és víz', 'Szőlőcukor és oxigén', 'Csak víz', 'Ásványi sók'], answer: 1, explain: 'A növény szén-dioxidból és vízből fényenergia segítségével szőlőcukrot és oxigént állít elő.' },
+        { q: 'Mi keletkezik a fotoszintézis során?', options: ['Szén-dioxid és víz', 'Szőlőcukor és oxigén', 'Keményítő és szén-dioxid', 'Ásványi sók'], answer: 1, explain: 'A növény szén-dioxidból és vízből fényenergia segítségével szőlőcukrot és oxigént állít elő.' },
         { q: 'Melyik növényi szerv szívja fel a vizet a talajból?', options: ['A levél', 'A virág', 'A gyökér', 'A termés'], answer: 2, explain: 'A gyökér szívja fel a vizet és az oldott ásványi anyagokat.' },
-        { q: 'Mi nyeli el a napfényt a fotoszintézishez?', options: ['A sejtfal', 'A klorofill a zöld színtestekben', 'A gyökérszőr', 'A virágpor'], answer: 1, explain: 'A zöld színanyag, a klorofill köti meg a fény energiáját.' },
+        { q: 'Mi nyeli el a napfényt a fotoszintézishez?', options: ['A sejtfal cellulózrostjai', 'A klorofill a zöld színtestekben', 'A gyökérszőr', 'A sárga színanyag a sziromlevelekben'], answer: 1, explain: 'A zöld színanyag, a klorofill köti meg a fény energiáját.' },
         { q: 'Mikor lélegzik a növény?', options: ['Éjjel-nappal', 'Csak éjjel', 'Csak nappal', 'Soha, a növény nem lélegzik'], answer: 0, explain: 'A légzés folyamatos. Nappal ezt elfedi a fotoszintézis, amely több oxigént termel.' }
       ]
     },
@@ -162,9 +162,9 @@ STUDIE.addSubject({
       ],
       quiz: [
         { q: 'Mi a helyes sorrend az egyszerűtől az összetett felé?', options: ['Szerv → sejt → szövet → szervrendszer', 'Sejt → szövet → szerv → szervrendszer', 'Szövet → sejt → szervrendszer → szerv', 'Sejt → szerv → szövet → szervrendszer'], answer: 1, explain: 'A sejtek szövetet, a szövetek szervet, a szervek szervrendszert alkotnak.' },
-        { q: 'Hol szívódik fel a tápanyagok nagy része a vérbe?', options: ['A gyomorban', 'A nyelőcsőben', 'A vékonybélben', 'A szájüregben'], answer: 2, explain: 'A vékonybél hosszú, redőzött belső felszínén jutnak a tápanyagok a vérbe.' },
+        { q: 'Hol szívódik fel a tápanyagok nagy része a vérbe?', options: ['A gyomorban', 'A nyelőcsőben', 'A vékonybélben', 'A vastagbélben'], answer: 2, explain: 'A vékonybél hosszú, redőzött belső felszínén jutnak a tápanyagok a vérbe.' },
         { q: 'Hány ürege van az emberi szívnek?', options: ['Kettő', 'Három', 'Négy', 'Egy'], answer: 2, explain: 'Két pitvar és két kamra: a jobb oldal a tüdőbe, a bal a test többi részébe pumpálja a vért.' },
-        { q: 'Mi történik a tüdőben?', options: ['Az oxigén a vérbe, a szén-dioxid a levegőbe jut', 'A táplálék emésztése', 'A vér megtisztítása a salakanyagoktól', 'Az izmok mozgatása'], answer: 0, explain: 'A léghólyagocskákban zajlik a gázcsere.' }
+        { q: 'Mi történik a tüdőben?', options: ['Az oxigén a vérbe, a szén-dioxid a levegőbe jut', 'A táplálék emésztése', 'A vér megtisztítása a salakanyagoktól és a mérgektől', 'Az izmok mozgatása'], answer: 0, explain: 'A léghólyagocskákban zajlik a gázcsere.' }
       ]
     },
     {

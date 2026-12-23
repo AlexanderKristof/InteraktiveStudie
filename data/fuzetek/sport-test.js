@@ -500,7 +500,7 @@
       { q: 'Amikor behajlítod a könyöködet, melyik izom húzódik össze a felkarod elülső oldalán?', options: ['A kétfejű karizom', 'A háromfejű karizom', 'A vádli', 'A deltaizom'], answer: 0, explain: 'A kétfejű karizom („bicepsz”) összehúzódik, a háromfejű elernyed.' },
       { q: 'Ki volt az első magyar olimpiai bajnok (1896, Athén, úszás)?', options: ['Hajós Alfréd', 'Papp László', 'Gerevich Aladár', 'Puskás Ferenc'], answer: 0, explain: 'Hajós Alfréd 100 és 1200 méteres gyorsúszásban nyert.' },
       { q: 'Hány aranyérmet nyert Magyarország az 1952-es helsinki nyári olimpián?', options: ['6', '10', '16', '26'], answer: 2, explain: '16 aranyéremmel a harmadik helyen végzett – ez a legsikeresebb magyar olimpia.' },
-      { q: 'Miért ver gyorsabban a szívünk futás közben?', options: ['Mert a dolgozó izmoknak több oxigénre van szükségük', 'Mert a szív elfárad', 'Mert futás közben hidegebb van', 'Mert a csontok ilyenkor nőnek'], answer: 0, explain: 'A vér viszi az oxigént az izmokhoz, ezért a szívnek többet kell pumpálnia.' },
+      { q: 'Miért ver gyorsabban a szívünk futás közben?', options: ['Mert a dolgozó izmoknak több oxigénre van szükségük', 'Mert a szív elfárad', 'Mert futás közben a vér hígabb, és gyorsabban kell keringetni', 'Mert a csontok ilyenkor nőnek'], answer: 0, explain: 'A vér viszi az oxigént az izmokhoz, ezért a szívnek többet kell pumpálnia.' },
       { q: 'Általában hány csontból áll egy felnőtt ember csontváza?', options: ['106', '206', '306', 'Több mint 600'], answer: 1, explain: 'Kb. 206 csontból; a több mint 600 az izmok száma.' }
     ],
     stickers: {

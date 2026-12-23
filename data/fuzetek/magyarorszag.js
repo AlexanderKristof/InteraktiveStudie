@@ -604,7 +604,7 @@
     quiz: [
       { q: 'Átlagosan milyen mély a Balaton?', options: ['Kb. 3 méter', 'Kb. 30 méter', 'Kb. 300 méter', 'Kb. 3 centiméter'], answer: 0, explain: 'A Balaton nagyon sekély, átlagosan kb. 3 méter mély – ezért melegszik fel gyorsan.' },
       { q: 'Melyik tengerbe ömlik a Duna?', options: ['Az Adriai-tengerbe', 'Az Északi-tengerbe', 'A Fekete-tengerbe', 'A Balti-tengerbe'], answer: 2, explain: 'A Duna a Fekete-erdőben ered, és a Fekete-tengerbe ömlik.' },
-      { q: 'Mi az a cseppkő, amely a barlang mennyezetéről lefelé nő?', options: ['Állócseppkő', 'Függőcseppkő', 'Tanúhegy', 'Gémeskút'], answer: 1, explain: 'A mennyezetről lelógó cseppkő a függőcseppkő; az alulról felfelé növő az állócseppkő.' },
+      { q: 'Mi az a cseppkő, amely a barlang mennyezetéről lefelé nő?', options: ['Állócseppkő', 'Függőcseppkő', 'Cseppkőoszlop', 'Cseppkőzászló'], answer: 1, explain: 'A mennyezetről lelógó cseppkő a függőcseppkő; az alulról felfelé növő az állócseppkő.' },
       { q: 'Melyik volt Magyarország első nemzeti parkja (1973)?', options: ['A Hortobágyi', 'A Balaton-felvidéki', 'Az Aggteleki', 'A Kiskunsági'], answer: 0, explain: 'A Hortobágyi Nemzeti Park 1973-ban alakult meg elsőként.' },
       { q: 'Ki írta a Himnusz szövegét 1823-ban?', options: ['Erkel Ferenc', 'Petőfi Sándor', 'Kölcsey Ferenc', 'Széchenyi István'], answer: 2, explain: 'A szöveget Kölcsey Ferenc írta, a zenét később Erkel Ferenc szerezte.' }
     ],

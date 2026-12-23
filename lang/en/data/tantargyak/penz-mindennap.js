@@ -2,7 +2,6 @@
 STUDIE.addLang('en', {
 "Automatikus": "Automatic",
 "0 Ft": "0 HUF",
-"Egyformák": "They are the same",
 "TB-járulék": "Social security contribution",
 "bruttó": "gross",
 "nettó": "net",

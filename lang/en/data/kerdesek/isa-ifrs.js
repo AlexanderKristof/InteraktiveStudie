@@ -10,7 +10,6 @@ STUDIE.addLang('en', {
 "Bemutatás": "Presentation",
 "Időbeli elhatárolás": "Cut-off",
 "Bekövetkezés": "Occurrence",
-"Pontosság": "Accuracy",
 "Minősített vélemény": "Qualified opinion",
 "Ellenvélemény": "Adverse opinion",
 "A vélemény nyilvánításának visszautasítása": "Disclaimer of opinion",

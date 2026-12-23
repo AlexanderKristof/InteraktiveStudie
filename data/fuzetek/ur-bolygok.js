@@ -322,7 +322,7 @@
       { q: 'Melyik bolygó kering a legközelebb a Naphoz?', options: ['A Föld', 'A Merkúr', 'A Mars', 'A Neptunusz'], answer: 1, explain: 'A sorrend: Merkúr, Vénusz, Föld, Mars, Jupiter, Szaturnusz, Uránusz, Neptunusz.' },
       { q: 'Melyik a Naprendszer legnagyobb bolygója?', options: ['A Szaturnusz', 'A Föld', 'A Jupiter', 'A Vénusz'], answer: 2, explain: 'A Jupiter átmérője kb. 11-szerese a Földének.' },
       { q: 'Mi az oka annak, hogy a Földön évszakok vannak?', options: ['Télen messzebb vagyunk a Naptól', 'A Föld forgástengelye ferde', 'A Hold eltakarja a Napot', 'A Nap néha gyengébben világít'], answer: 1, explain: 'A ferde tengely miatt hol az északi, hol a déli félteke dől a Nap felé.' },
-      { q: 'Ki volt az első magyar űrhajós?', options: ['Kapu Tibor', 'Jurij Gagarin', 'Farkas Bertalan', 'Neil Armstrong'], answer: 2, explain: 'Farkas Bertalan 1980-ban repült a Szojuz–36-tal; Kapu Tibor 2025-ben a második magyar űrhajós lett.' },
+      { q: 'Ki volt az első magyar űrhajós?', options: ['Kapu Tibor', 'Magyari Béla', 'Farkas Bertalan', 'Charles Simonyi'], answer: 2, explain: 'Farkas Bertalan 1980-ban repült a Szojuz–36-tal; Kapu Tibor 2025-ben a második magyar űrhajós lett.' },
       { q: 'Kb. mennyi idő alatt ér a Nap fénye a Földre?', options: ['1 másodperc alatt', 'Kb. 8 perc alatt', 'Kb. 8 óra alatt', 'Kb. 8 nap alatt'], answer: 1, explain: 'Kb. 8 perc 20 másodperc alatt.' }
     ],
     stickers: { read: { name: 'Szaturnusz', svg: stickerRead }, quiz: { name: 'Rakéta', svg: stickerQuiz } }
