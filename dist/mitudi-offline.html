@@ -6568,6 +6568,11 @@ details.msheet-sec[open] > summary { margin-bottom: 6px; }
 .msheet-sec + .msheet-sec { margin-top: 4px !important; padding-top: 4px !important; }
 .topnav a.adm-off { display: none !important; }
 .szb-f[hidden], .szs-box [hidden], .szb-lobby [hidden] { display: none !important; }
+/* ❓ lapon belüli megerősítő ablak (S.megerosit) */
+.mt-confirm { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.45); }
+.mt-confirm-box { max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.mt-confirm-box p:first-child { margin-top: 0; font-weight: 600; line-height: 1.45; }
+.mt-confirm-btns { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 0; }
 
 </style>
 </head>
@@ -6576,7 +6581,7 @@ details.msheet-sec[open] > summary { margin-bottom: 6px; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v87</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v88</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
@@ -7967,8 +7972,8 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/data/fuzetek/oskor.js":"f365cb2c",
 "js/osztaly.js":"1122daf8",
 "lang/en/js/osztaly.js":"e543715a",
-"js/szobak.js":"972d1b70",
-"lang/en/js/szobak.js":"a94974c1",
+"js/szobak.js":"4d2a9a7b",
+"lang/en/js/szobak.js":"19b255f7",
 "js/hetikihivas.js":"cd086077",
 "lang/en/js/hetikihivas.js":"906fd22d",
 "js/jogi.js":"e0e3188c",
@@ -8027,7 +8032,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/gazdsim.js":"c511c9c6",
 "js/aramkor-labor.js":"690ddd1d",
 "lang/en/js/aramkor-labor.js":"cd15d022",
-"js/parbaj.js":"71411bf9",
+"js/parbaj.js":"b11f00ba",
 "lang/en/js/parbaj.js":"4466e3d6",
 "js/sajat.js":"aa718a5d",
 "lang/en/js/sajat.js":"5cb60261",
@@ -8471,7 +8476,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/data/csaladi/emberi-test.js":"f0c3850e",
 "data/csaladi/kultura.js":"a1a2490b",
 "lang/en/data/csaladi/kultura.js":"945a1a4e",
-"data/csaladi/sport.js":"a4cbadd3",
+"data/csaladi/sport.js":"06cfdb67",
 "lang/en/data/csaladi/sport.js":"3b1bbb8a",
 "data/csaladi/gasztro.js":"0d05c19e",
 "lang/en/data/csaladi/gasztro.js":"d5325ade",
@@ -8493,7 +8498,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/data/csaladi/popkultura.js":"ee312c58",
 "data/csaladi/regen-ma.js":"e0cffae9",
 "lang/en/data/csaladi/regen-ma.js":"eccf8bf0",
-"data/csaladi/emoji.js":"5c0e3a6a",
+"data/csaladi/emoji.js":"6f874fd1",
 "lang/en/data/csaladi/emoji.js":"d62d9511",
 "data/csaladi/tevhitek.js":"c6259197",
 "lang/en/data/csaladi/tevhitek.js":"3bfb96cc",
@@ -45214,7 +45219,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
  *    kérdéseket választja (S.store 'szoba.latott', fresh) – visszavágón, bajnokságban sem ismétlődik, amíg van új.
  *  - ⚡ Gyors belépés: a #/szoba/KÓD a teljes tananyag nélkül is megjelenik (tools/kezdolap.js PARTIAL terv); a kérdésbank
  *    csak a gazdának kell (űrlap, kérdéssor), ő S.need-del várja meg.
- *  - Pontozás: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz (a hátralévő idő arányában, tízesekre kerekítve).
+ *  - Pontozás: helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz (a hátralévő idő arányában, tízesekre kerekítve).
  *    A bajnoki pont (helyezés alapú) ettől független. A meccs végén „Ezeket rontottad el” lista + gyakorlás (S.hibalista).
  *  - Az adatbázis-séma: supabase/szobak.sql … szobak-3.sql (kötelező), szobak-4.sql … szobak-6.sql (ajánlott, a kliens
  *    mindkét állapotban működik): beszúráskor csak room_code / nick / game megy; frissítéskor csak answers (+ game);
@@ -45513,8 +45518,29 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   /* 🗂 Változatosság egy meccsen belül (élő tesztben egy 10-es meccsben 4 étel-ital és 3 zászlós kérdés jött, és kétszer
    * Ausztrália volt a helyes válasz): kategória = téma + résztéma (st); a helyes válasz „szótövei” (5 betűs eleje a legalább
    * 5 betűs szavaknak, pl. Ausztrália / Ausztráliában → „auszt”) egy meccsen egyszer fordulhatnak elő. */
+  /* ❓ megerősítő ablak a lapon belül (a window.confirm egyes beágyazott böngészőkben / telefonos appokban csendben
+   * „nem”-et ad – élő teszt: a „✕ Szoba elhagyása” gazdaként meccs közben semmit sem csinált). A <body>-ba kerül,
+   * így a nézet újrarajzolása nem tünteti el. S.megerosit(szöveg, igen-felirat, cb(igen)) */
+  S.megerosit = S.megerosit || function (msg, yes, cb) {
+    if (typeof document === 'undefined' || !document.body) { cb(window.confirm(msg)); return; }
+    var old = document.getElementById('mt-confirm'); if (old) old.parentNode.removeChild(old);
+    var w = document.createElement('div'); w.id = 'mt-confirm'; w.className = 'mt-confirm'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    w.innerHTML = '<div class="mt-confirm-box card pad"><p></p><p class="mt-confirm-btns"><button type="button" class="btn" data-v="0">' + S.esc(S.t('Mégse')) + '</button> <button type="button" class="btn primary" data-v="1"></button></p></div>';
+    w.querySelector('p').textContent = msg; w.querySelector('[data-v="1"]').textContent = yes || S.t('Igen');
+    var done = false, prevFocus = document.activeElement;
+    function end(v) { if (done) return; done = true; document.removeEventListener('keydown', key, true); if (w.parentNode) w.parentNode.removeChild(w); try { if (prevFocus && prevFocus.focus) prevFocus.focus(); } catch (e) { /* nem baj */ } cb(v); }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); end(false); } }
+    w.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-v]'); if (b) end(b.getAttribute('data-v') === '1'); else if (e.target === w) end(false); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(w); w.querySelector('[data-v="1"]').focus();
+  };
   var DIV_CAT = 2;
-  function divNew() { return { cat: {}, ans: {} }; }
+  function divNew() { return { cat: {}, ans: {}, opt: {} }; }
+  /* 🔁 ugyanaz a válaszlehetőség (pl. „Gerbeaud” kitöltőként) se jöjjön kétszer egy meccsen (élő teszt) */
+  function divOpt(it) {
+    var q = it && it.q; if (!q || !Array.isArray(q.options)) return [];
+    return q.options.map(function (o) { return String(o).toLowerCase().replace(/^(a|az)\s+/, '').replace(/[^0-9a-záéíóöőúüű]+/g, ' ').trim(); }).filter(function (o) { return o.length >= 5 && !/^[0-9 ]+$/.test(o); });
+  }
   function divCat(it) { var q = it && it.q; if (!q || typeof q !== 'object' || !q.st) return ''; return ((it.t && it.t.id) || '') + '/' + q.st; }
   function divAns(it) {
     var q = it && it.q; if (!q || !Array.isArray(q.options) || q.options[q.answer] == null) return [];
@@ -45523,9 +45549,9 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   }
   function divOk(d, it) {
     var c = divCat(it); if (c && (d.cat[c] || 0) >= DIV_CAT) return false;
-    return !divAns(it).some(function (w) { return d.ans[w]; });
+    return !divAns(it).some(function (w) { return d.ans[w]; }) && !divOpt(it).some(function (o) { return d.opt[o]; });
   }
-  function divAdd(d, it) { var c = divCat(it); if (c) d.cat[c] = (d.cat[c] || 0) + 1; divAns(it).forEach(function (w) { d.ans[w] = 1; }); }
+  function divAdd(d, it) { var c = divCat(it); if (c) d.cat[c] = (d.cat[c] || 0) + 1; divAns(it).forEach(function (w) { d.ans[w] = 1; }); divOpt(it).forEach(function (o) { d.opt[o] = 1; }); }
   /* ⚖️ kiegyensúlyozott válaszbetűk: a helyes válasz helye a meccsen belül egyenletesen oszlik el (rétegzetten),
    * és legfeljebb 2 egymás utáni kérdésnél ugyanaz a betű. A többi opció sorrendje véletlen. Csak az „a”-val bíró
    * feleletválasztós (y: mc vagy nincs y) kérdéseket rendezi át – a sorrendjük nem változik (a Dühöngő mc-köreit is: makeMix). */
@@ -45818,7 +45844,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
    *   Játék közben a rooms.settings-ben még: st = [a kérdések kezdete ms-ban a started_at-tól] (kézi léptetés),
    *   ce = [„⏭ Idő vége most” ms-ban a started_at-tól] – ezeket a normCfg nem viszi tovább.
    *   A szabályokat a supabase/szobak-7.sql mitudi_room_closed függvénye ugyanígy olvassa – együtt módosítandók! */
-  var LM_NS = NS, LM_SS = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240], PS = [100, 200, 500, 800, 1000, 1500, 2000], BS = [0, 100, 200, 300, 500, 1000], RVS = [3, 5, 8, 10, 15, 20, 30];
+  var LM_NS = NS, LM_SS = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240], PS = [100, 200, 500, 800, 1000, 1500, 2000], BS = [0, 100, 160, 200, 300, 500, 1000], RVS = [3, 5, 8, 10, 15, 20, 30];
   function normCfg(c) {
     c = c || {}; var D = S.duhongo, ty = Array.isArray(c.ty) ? c.ty.filter(function (t) { return D && D.TYPES[t]; }) : [], lm = +c.lm === 1;
     var o = { d: c.d && c.d !== '0' && D && !lm ? 1 : 0, k: String(c.k || '').slice(0, 4000), n: Math.max(3, Math.min(NMAX, Math.round(+c.n) || 10)),
@@ -45834,7 +45860,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
     if (lm) {
       o.lm = 1; o.man = c.man == null ? 1 : +c.man ? 1 : 0;
       o.p = Math.max(100, Math.min(2000, Math.round(+c.p) || 800));
-      o.b = c.b == null || c.b === '' || !isFinite(+c.b) ? 200 : Math.max(0, Math.min(1000, Math.round(+c.b)));
+      o.b = c.b == null || c.b === '' || !isFinite(+c.b) ? 160 : Math.max(0, Math.min(1000, Math.round(+c.b)));
       o.rv = Math.max(3, Math.min(30, Math.round(+c.rv) || 8));
       o.src = c.src === 'pakli' || c.src === 'kosar' ? c.src : 'bank';
       o.pk = o.src === 'pakli' ? String(c.pk || '').slice(0, 40) : ''; o.pt = o.src === 'pakli' ? String(c.pt || '').slice(0, 80) : '';
@@ -46427,16 +46453,16 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
     return { lm: lm, man: m != null && m !== 0, rv: r * 1000, st: Array.isArray(st.st) ? st.st : [], ce: Array.isArray(st.ce) ? st.ce : [] };
   }
   /* Egy kör pontjai (mindenki ugyanígy számolja):
-   *   feleletválasztós, igaz/hamis: helyes = 800 + legfeljebb 200 gyorsasági bónusz. A beküldés szerveridejéből levonjuk a
+   *   feleletválasztós, igaz/hamis: helyes = 800 + legfeljebb 160 gyorsasági bónusz. A beküldés szerveridejéből levonjuk a
    *     2 mp-es módosítási ablakot (a szerver csak q, k, t mezőt tárol, a kijelölés idejét nem); a kliens az azonnal
    *     véglegesített választ is csak az ablak végén küldi (submit), így a levont idő mindenkinél a kijelölés ideje;
    *     legkorábbi érvényes idő a kérdés kezdete.
-   *   sorba rendezés, párosítás: hibátlan = 800 + legfeljebb 200 bónusz; részben jó: legfeljebb 600 (sorrend: a helyére került
+   *   sorba rendezés, párosítás: hibátlan = 800 + legfeljebb 160 bónusz; részben jó: legfeljebb 600 (sorrend: a helyére került
    *     elemek aránya – ugyanazt mutatja a visszajelzés is –, párosítás: a jó párok aránya)
    *   térkép, számtipp: közelség × 900 (tízesre kerekítve) + 100 a kör legközelebbi tippjének, ha legalább 2 tipp érkezett
    *     (holtversenyben a korábbi beküldés); „helyes” válasznak (helyes-számláló, kitűzők) csak a pontos tipp számít
-   *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 800 + legfeljebb 200 bónusz, rossz rajz 0 pont */
-  /* lp: lobbimester-pontozás { p, b } (helyes = p + legfeljebb b bónusz) – null: a szokásos 800 + 200 */
+   *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 800 + legfeljebb 160 bónusz, rossz rajz 0 pont */
+  /* lp: lobbimester-pontozás { p, b } (helyes = p + legfeljebb b bónusz) – null: a szokásos 800 + 160 */
   /* 🎉 a külön játékmódok körei (x.gm):
    *   🗳️ vote: k = a szavazott játékos indexe (x.o) – aki a legtöbb szavazatot kapó (holtversenyben bármelyik) játékosra szavazott: 1000
    *   🎚️ scale: k = 1–10; átlag = az érvényes tippek átlaga; p = max(0, 1000 − round(|k − átlag| × 25) × 10); a legközelebbi(ek) „ok”
@@ -46502,10 +46528,10 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
     return { c: s.p > 0 ? 'part' : 'bad', t: many ? S.t('📏 {n}. legközelebb', { n: rk }) : g.c >= 0.4 ? S.t('📏 Közel jártál') : S.t('📏 Messze volt') };
   }
   var WIN = 2000; /* = S.kattintas.WIN (js/parbaj.js) – itt rögzítve, mert minden kliensnek ugyanígy kell számolnia */
-  function pts(ok, t, s, T, lp) { /* 800 + max. 200 gyorsasági bónusz; lobbimester-szobában p + max. b */
+  function pts(ok, t, s, T, lp) { /* 800 + max. 160 gyorsasági bónusz; lobbimester-szobában p + max. b */
     if (!ok) return 0;
     var f = Math.max(0, Math.min(1, (s + T - t) / T));
-    return lp ? lp.p + Math.min(lp.b, Math.round(lp.b / 10 * f) * 10) : 800 + Math.round(20 * f) * 10;
+    return lp ? lp.p + Math.min(lp.b, Math.round(lp.b / 10 * f) * 10) : 800 + Math.round(16 * f) * 10;
   }
   /* egy tizedesre, mindig kiírt tizedessel (6,0 – a 🎚️ átlaghoz) */
   function f1(v) { v = Math.round((+v || 0) * 10) / 10; return (v === 0 ? 0 : v).toLocaleString(S.locale || 'hu-HU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
@@ -46819,17 +46845,29 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
       var cp = e.target && e.target.closest && e.target.closest('[data-szcp]');
       if (cp) { cpAt[cp.getAttribute('data-szid') || ''] = Date.now(); copyText(cp.getAttribute('data-szcp') === 'link' ? inviteUrl(code) : code, null, cp); return; }
       var b = e.target && e.target.closest && e.target.closest('#szb-leave'); if (!b) return;
+      askLeave();
+    });
+    /* a gomb a fejlécben van, amely játék közben másodpercenként újrarajzolódhat: ha a lenyomás és a felengedés közt
+     * kicserélődik, a „click” el sem sül – ezért a lenyomásra is reagálunk (egyszer) */
+    box.addEventListener('pointerdown', function (e) { if (e.button === 0 && e.target && e.target.closest && e.target.closest('#szb-leave')) { e.preventDefault(); askLeave(); } });
+    var leaveAsk = 0;
+    function askLeave() {
+      if (Date.now() - leaveAsk < 700 || document.getElementById('mt-confirm')) return; leaveAsk = Date.now();
       var playing = room && room.status === 'running' && me() && !(TL && TL.ph === 'done');
       var lmRun = room && room.status === 'running' && lmHost() && !(TL && TL.ph === 'done');
       var hostLobby = room && room.status === 'lobby' && isHost();
-      if (playing && !window.confirm(S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))) return;
-      if (lmRun && !window.confirm(S.t('Biztosan elhagyod a kivetítőt? A játék nem áll le – kézi léptetésnél a következő kérdésre vár. A Szobáim listából vagy a szobakóddal visszatérhetsz.'))) return;
-      if (hostLobby && !window.confirm(S.t('Ha kilépsz, a játék nem indul el, amíg vissza nem jössz (Szobáim). Biztosan kilépsz?'))) return;
+      var msg = lmRun ? S.t('Biztosan elhagyod a kivetítőt? A játék nem áll le – kézi léptetésnél a következő kérdésre vár. A Szobáim listából vagy a szobakóddal visszatérhetsz.')
+        : playing ? (isHost() ? S.t('Biztosan elhagyod a szobát? Gazdaként is kiléphetsz: a játék a többieknek tovább megy, a pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.') : S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))
+        : hostLobby ? S.t('Ha kilépsz, a játék nem indul el, amíg vissza nem jössz (Szobáim). Biztosan kilépsz?') : '';
+      if (!msg) { doLeave(); return; }
+      S.megerosit(msg, S.t('✕ Kilépés'), function (ok) { if (ok) doLeave(); });
+    }
+    function doLeave() {
       if (leaving()) marker(-2); /* kilépés-jelölő (a lobbiból is): a többieknek nem kell rád várniuk */
       destroy(); if (cleanup === destroy) cleanup = null;
       clearActive(code); /* szándékos kilépés: a „▶ Vissza” gomb nem jelenik meg (a Szobáim listában megmarad) */
       location.hash = '#/szoba';
-    });
+    }
 
     /* --- állapot --- */
     function qs() {
@@ -47620,11 +47658,11 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
     }
     function mixRules(ty, n) {
       var D = S.duhongo, R = {
-        mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>200</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 200</b>'),
-        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 200</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
+        mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>160</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 160</b>'),
+        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 160</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
         num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>900</b>') + S.t(', a legjobb') + ' <b>+100</b>',
-        ord: S.t('hibátlan sorrend <b>800 + 200</b>') + S.t(', részben jó: a helyére került elemek arányában, legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
-        part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 200</b>, rossz: 0') };
+        ord: S.t('hibátlan sorrend <b>800 + 160</b>') + S.t(', részben jó: a helyére került elemek arányában, legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 160</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
+        part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 160</b>, rossz: 0') };
       return '<div class="szb-rules szbd-rules"><p><b>' + S.t('🔥 Dühöngő') + '</b> – ' + n + S.t(' kör, vegyes játékfajtákkal. Minden körben: kijelölés, majd „✔ Véglegesítem”.') + ' ' + S.t('Feleletválasztós és igaz–hamis körben a kijelölés 2 mp múlva magától elküldődik.') + '</p><ul>' +
         ty.map(function (t) { return '<li>' + (D && D.TYPES[t] ? D.TYPES[t].ico + ' <b>' + esc(D.TYPES[t].t) + '</b>' : esc(t)) + ': ' + (R[t] || '') + '</li>'; }).join('') + '</ul><p class="muted">';
     }
@@ -47640,7 +47678,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
           szaz: S.t('Egy hétköznapi kérdés, amire sokféle jó válasz van – írd be a legkézenfekvőbbet (30 mp). A válaszokat egy rangsorolt toplistához mérjük (a mi becslésünk): 1. hely <b>1000</b>, 2. 800, 3. 650, 4. 500, 5. 400, 6. 300, 7. 200, 8. 150 pont; a listán kívüli 0. Az elírást és a ragozást is felismerjük. 👨‍👩‍👧 Minden másik játékos, aki ugyanazt írta: <b>+100</b> (legfeljebb +300).')
         })[c.gm] + ' ' + (TXG[c.gm] ? '' : af) + '</p></div>';
       if (c.lm) return '<p class="muted szb-rules">' + S.t('📏 Szabályok: a kérdés és a válaszok a kivetítőn és a saját eszközödön is látszanak; koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + S.t('Helyes válasz:') + ' <b>' + esc(ptsTxt(c)) + '</b>' + (c.b ? S.t(' – minél gyorsabb vagy, annál több a bónusz.') : '.') + ' ' + af + ' ' + (c.man ? S.t('A következő kérdést a lobbimester indítja.') : '') + '</p>';
-      return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>200</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
+      return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>160</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
     }
     /* a gazda beállításai: a szobak-3.sql után a rooms.settings, előtte (régi séma) a böngészőben */
     function lobbyCfg() {
@@ -71627,7 +71665,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   <script type="text/x-lazy" data-lazy="modulok" data-src="js/parbaj.js">/* js/parbaj.js */
 /* MiTudi – ⚔️ Párbaj mód.
  * 1) Egy eszközön, két játékos egymással szemben: középen a kérdés, mindkét oldalon saját válaszgombok.
- *    Mindketten válaszolnak minden kérdésre (kérdésenként PSEC mp); helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz.
+ *    Mindketten válaszolnak minden kérdésre (kérdésenként PSEC mp); helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz.
  * 2) Kihívás linkkel: ugyanaz a kérdéssor (seed) mindenkinek, ugyanígy pontozva; a végén az eredmény megosztható szövegként.
  * Félrekattintás-védelem (S.kattintas, a párbajszoba és a heti kihívás is ezt használja): koppintásra a válasz csak
  * kijelölődik, 2 mp-ig módosítható, ugyanarra koppintva azonnal elküldhető; új kérdés után az első 300 ms koppintása nem számít.
@@ -71699,6 +71737,12 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   function stopAll() { gen++; timers.forEach(function (id) { clearTimeout(id); }); timers = []; }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('hashchange', function () { if (!/^#\/parbaj(\?|$)/.test(location.hash || '')) stopAll(); }); /* a #/parbaj újrarajzolása maga állít le */
   /* ✕ Kilépés: játék leállítása, vissza a párbaj kezdőképernyőjére (ha már ott a cím, hash-váltás nélkül rajzolja újra) */
+  /* ✕ Kilépés meccs közben: megerősítés (élő teszt: azonnal kiléptetett, a meccs elveszett) */
+  function askQuit(main) {
+    var msg = S.t('Biztosan kilépsz? A mostani meccs eredménye elvész, a beállításaid megmaradnak.');
+    if (S.megerosit) S.megerosit(msg, S.t('✕ Kilépés'), function (ok) { if (ok) quit(main); });
+    else if (window.confirm(msg)) quit(main);
+  }
   function quit(main) {
     stopAll();
     if ((location.hash || '').replace(/\?.*$/, '') === '#/parbaj' && !/[?&]c=/.test(location.hash)) { setup(main); try { window.scrollTo(0, 0); } catch (e) { /* nem baj */ } }
@@ -71708,11 +71752,11 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   var KV = S.kattintas = {
     WIN: 2000, GUARD: 300,
     RULE: S.t('A válasz 2 másodpercig módosítható – ugyanarra koppintva azonnal elküldöd.'),
-    /* helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz: az első 3 mp-ben teljes, a határidőig nullára fogy (tízesre kerekítve) */
+    /* helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz: az első 3 mp-ben teljes, a határidőig nullára fogy (tízesre kerekítve) */
     points: function (ok, ms, sec) {
       if (!ok) return 0;
       var lim = sec * 1000, f = Math.max(0, Math.min(1, (lim - ms) / Math.max(1, lim - 3000)));
-      return 800 + Math.round(20 * f) * 10;
+      return 800 + Math.round(16 * f) * 10;
     },
     /* a kijelölt gomb jelölése: „kijelölve” címke + fogyó csík (a csík az eltelt időtől folytatódik, ha újrarajzoltuk) */
     mark: function (btns, k, at) {
@@ -71806,7 +71850,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   function settings() {
     var sv = S.store.get('parbaj.beall', null) || {}, def = S.szintek.defaultSpec ? S.szintek.defaultSpec() : 'L:isk';
     var own = sv.gu === true || (sv.gu == null && typeof sv.g === 'string'); /* régi mentés (gu nélkül): nem írjuk felül */
-    return { g: own ? sv.g : def, gu: own, n: sv.n || 10, a: sv.a || 'Anna', b: sv.b || 'Bence' };
+    return { g: own ? sv.g : def, gu: own, n: sv.n || 10, a: sv.a && sv.a !== 'Anna' ? sv.a : S.t('1. játékos'), b: sv.b && sv.b !== 'Bence' ? sv.b : S.t('2. játékos') }; /* semleges alapnevek (a régi „Anna” / „Bence” alapértéket is lecseréljük) */
   }
   function groupSelect(cur) {
     return '<select id="pb-g"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.szintek.levelOptions(cur) + '<optgroup label="' + S.esc(S.t('Tantárgy vagy kurzus')) + '">' + S.testGroups().map(function (g) {
@@ -71829,11 +71873,11 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
       '<p><a class="btn" href="#/szoba">' + S.t('🌐 Online, távoli barátokkal: Párbajszoba →') + '</a></p>' +
       '<div class="pb-setup card pad"><label class="pw-f"><span>' + S.t('Téma') + '</span>' + groupSelect(st.g) + '</label>' +
       '<label class="pw-f"><span>' + S.t('Kérdések száma') + '</span><select id="pb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-      '<div class="pb-modes"><div class="card pad"><h2>' + S.t('👥 Egy eszközön, egymás ellen') + '</h2><p class="muted">' + S.t('Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Mindketten válaszoltok minden kérdésre (kérdésenként {s} mp). Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz – a pontosság számít a legtöbbet.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
+      '<div class="pb-modes"><div class="card pad"><h2>' + S.t('👥 Egy eszközön, egymás ellen') + '</h2><p class="muted">' + S.t('Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Mindketten válaszoltok minden kérdésre (kérdésenként {s} mp). Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz – a pontosság számít a legtöbbet.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
       '<div class="pw-grid"><label class="pw-f"><span>' + S.t('1. játékos') + '</span><input id="pb-a" value="' + esc(st.a) + '"></label><label class="pw-f"><span>' + S.t('2. játékos') + '</span><input id="pb-b" value="' + esc(st.b) + '"></label></div>' +
       '<label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pb-flip" checked> ' + S.t('szemben ülünk (a felső fél fejjel lefelé)') + '</label>' +
       '<p><button type="button" class="btn primary" id="pb-start">' + S.t('⚔️ Párbaj indítása') + '</button></p></div>' +
-      '<div class="card pad"><h2>' + S.t('🔗 Kihívás linkkel') + '</h2><p class="muted">' + S.t('Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz. A végén megoszthatjátok az eredményt, és kiderül, ki nyert.') + ' ' + KV.RULE + '</p>' +
+      '<div class="card pad"><h2>' + S.t('🔗 Kihívás linkkel') + '</h2><p class="muted">' + S.t('Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz. A végén megoszthatjátok az eredményt, és kiderül, ki nyert.') + ' ' + KV.RULE + '</p>' +
       '<label class="pw-f"><span>A neved</span><input id="pb-me" value="' + esc(st.a) + '"></label>' +
       '<p><button type="button" class="btn" id="pb-link">' + S.t('🔗 Kihívás-link készítése') + '</button></p><div id="pb-linkout"></div></div></div></div>';
     if (S.searchableSelect) S.searchableSelect(main.querySelector('#pb-g'), S.t('🔎 Keresd a tantárgyat vagy kurzust…'));
@@ -71875,7 +71919,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
       main.innerHTML = '<div class="pb-arena">' + side(0) + '<div class="pb-mid"><span>' + (i + 1) + ' / ' + qs.length + '</span>' +
         (locked ? '' : '<div class="pb-timer" aria-hidden="true"><i></i></div><small class="pb-secs muted"></small>') + (msg || '') +
         '<button type="button" class="btn sm" id="pb-quit">' + S.t('✕ Kilépés') + '</button></div>' + side(1) + '</div>';
-      main.querySelector('#pb-quit').addEventListener('click', function () { quit(main); });
+      main.querySelector('#pb-quit').addEventListener('click', function () { askQuit(main); });
       main.querySelector('.pb-arena').addEventListener('click', function (e) {
         var b = e.target && e.target.closest && e.target.closest('.pb-opt');
         if (!b || b.disabled || g0 !== gen || locked) return;
@@ -71938,7 +71982,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
       var win = sc[0] === sc[1] ? null : sc[0] > sc[1] ? 0 : 1;
       if (S.logActivity) S.logActivity('game', 'parbaj');
       main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">' + (win == null ? '🤝' : '🏆') + '</div><h1>' + (win == null ? S.t('Döntetlen!') : esc(nm(win)) + ' ' + S.t('nyert!')) + '</h1>' +
-        '<p class="pb-score">' + esc(c.a) + ' <b>' + num(sc[0]) + '</b> : <b>' + num(sc[1]) + '</b> ' + esc(c.b) + '</p><p class="muted">' + S.t('pont · helyes válasz 800, gyorsasági bónusz legfeljebb 200') + '</p>' +
+        '<p class="pb-score">' + esc(c.a) + ' <b>' + num(sc[0]) + '</b> : <b>' + num(sc[1]) + '</b> ' + esc(c.b) + '</p><p class="muted">' + S.t('pont · helyes válasz 800, gyorsasági bónusz legfeljebb 160') + '</p>' +
         '<p><button type="button" class="btn primary" id="pb-again">' + S.t('🔁 Visszavágó') + '</button> <button type="button" class="btn" id="pb-other">' + S.t('Másik téma') + '</button> <button type="button" class="btn" id="pb-quit">' + S.t('✕ Kilépés') + '</button></p>' +
         '<div class="pb-hib" id="pb-hib"></div></div>';
       main.querySelector('#pb-again').addEventListener('click', function () { duel(main, c, flip); });
@@ -71967,7 +72011,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
     }
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/parbaj">' + S.t('Párbaj') + '</a><span>›</span><span>' + S.t('Kihívás') + '</span></nav>' +
       '<h1>' + S.t('🔗 Párbaj-kihívás') + '</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + S.t(' kérdés</b> · ') + esc(g ? g.icon + ' ' + g.title : /^L:/.test(c.g || '') ? S.szintek.label(c.g) : S.t('vegyes téma')) + '. ' +
-      S.t('Mindenki ugyanazt a kérdéssort kapja, kérdésenként {s} mp. Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
+      S.t('Mindenki ugyanazt a kérdéssort kapja, kérdésenként {s} mp. Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
       '<label class="pw-f"><span>A neved</span><input id="ch-name" value="' + esc(name) + '"></label><p><button type="button" class="btn primary" id="ch-go">' + S.t('▶ Indulás') + '</button></p></div>';
     main.querySelector('#ch-go').addEventListener('click', function () { name = main.querySelector('#ch-name').value || S.t('Játékos'); t0 = Date.now(); show(); });
     function show() {
@@ -71978,7 +72022,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
         '<div class="pb-timer" aria-hidden="true"><i></i></div><small class="pb-secs muted"></small>' +
         '<p class="ih-q pb-chq">' + S.inline(x.it.q.q) + '</p><div class="pb-opts">' + x.opts.map(function (o, k) { return '<button type="button" class="pb-opt" data-k="' + k + '">' + S.inline(String(o.t)) + '</button>'; }).join('') + '</div>' +
         '<p class="pb-chfb" aria-live="polite"></p></div>';
-      main.querySelector('#pb-quit').addEventListener('click', function () { quit(main); });
+      main.querySelector('#pb-quit').addEventListener('click', function () { askQuit(main); });
       var w = KV.win({ buttons: function () { return main.querySelectorAll('.pb-opt'); }, later: later, commit: done });
       main.querySelectorAll('.pb-opt').forEach(function (b) {
         b.addEventListener('click', function () { if (g0 !== gen || locked || b.disabled) return; w.tap(+b.dataset.k); });
@@ -156465,7 +156509,7 @@ STUDIE.addCsaladi({ id: 'sport', title: 'Sport', icon: '⚽', subs: [{ id: 'foci
   { q: 'Mit jelez a karatéban és a judóban az öv színe?', options: ['a csapatát', 'az életkorát', 'a súlycsoportját', 'a tudásszintjét'], answer: 3, explain: 'A fekete öv a mesterfokozat jele, de azon belül is vannak további, ún. dan-fokozatok.', lv: 1, st: 'kuzdo' },
   { q: 'Mit húznak a kezükre az ökölvívók a mérkőzésen?', options: ['bokszkesztyűt', 'baseballkesztyűt', 'vívókesztyűt', 'kapuskesztyűt'], answer: 0, explain: 'A kesztyűs ökölvívás szabályait 1867-ben tették közzé, Queensberry márkijának nevével.', lv: 1, st: 'kuzdo' },
   { q: 'Melyik sportban próbálják a versenyzők egymást a vállukra fektetni a szőnyegen?', options: ['szumó', 'karate', 'birkózás', 'thai boksz'], answer: 2, explain: 'A birkózás már az ókori olimpiai játékokon is szerepelt.', lv: 1, st: 'kuzdo' },
-  { q: 'Melyik fegyvernemben nyerte a magyar vívás a legtöbb olimpiai aranyérmet?', options: ['párbajtőrben', 'tőrben', 'sportpisztolyban', 'kardban'], answer: 3, explain: 'A magyar kardcsapat 1908 és 1960 között szinte minden olimpián aranyat nyert.', lv: 2, st: 'kuzdo' },
+  { q: 'Melyik fegyvernemben nyerte a magyar vívás a legtöbb olimpiai aranyérmet?', options: ['párbajtőrben', 'tőrben', 'öttusa-vívásban', 'kardban'], answer: 3, explain: 'A magyar kardcsapat 1908 és 1960 között szinte minden olimpián aranyat nyert.', lv: 2, st: 'kuzdo' },
   { q: 'Melyik ország területén alakult ki a karate?', options: ['Kína', 'Thaiföld', 'Japán', 'Brazília'], answer: 2, explain: 'A karate az okinavai szigeteken született; a szó jelentése „üres kéz”.', lv: 1, st: 'kuzdo' },
   { q: 'Melyik sportág olimpiai versenyszáma a kötöttfogás?', options: ['judo', 'birkózás', 'ökölvívás', 'súlyemelés'], answer: 1, explain: 'Kötöttfogásban csak derékon felül szabad fogni, szabadfogásban a láb is támadható.', lv: 2, st: 'kuzdo' },
   { q: 'Melyik magyar birkózó lett olimpiai bajnok a 2021-ben megtartott tokiói olimpián?', options: ['Lőrincz Tamás', 'Bácsi Péter', 'Lőrincz Viktor', 'Kozma István'], answer: 0, explain: 'Lőrincz Tamás 2012-ben Londonban még ezüstérmet szerzett.', lv: 3, st: 'kuzdo' },
@@ -159289,7 +159333,7 @@ STUDIE.addCsaladi({ id: 'emoji', title: 'Emoji-fejtörő', icon: '🧩', subs: [
   { q: 'Melyik országot rejtik az emojik? 🌮🌵🎺', options: ['Spanyolország', 'Argentína', 'Brazília', 'Mexikó'], answer: 3, explain: 'A 🎺 a mariachi zenekarokra utal.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🐂💃🥘', options: ['Mexikó', 'Spanyolország', 'Portugália', 'Dominikai Köztársaság'], answer: 1, explain: 'A 🥘 a paella, a 💃 a flamenco.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? ☘️🌈💰', options: ['Skócia', 'Wales', 'Írország', 'Új-Zéland'], answer: 2, explain: 'A 🌈💰 a kincset őrző ír manók legendájára utal.', lv: 2, st: 'hely' },
-  { q: 'Melyik magyar tavat rejtik az emojik? ⛵🌊🐟🏖️', options: ['Balaton', 'Velencei-tó', 'Fertő tó', 'Tisza-tó'], answer: 0, explain: 'Nyáron a vitorlások és a strandok tava.', lv: 2, st: 'hely' },
+  { q: 'Melyik magyar tavat rejtik az emojik? 🥇📏🌊 + 🍷🍇⛰️ + 🏰⛪', options: ['Balaton', 'Velencei-tó', 'Fertő tó', 'Tisza-tó'], answer: 0, explain: 'A 🥇📏 a méretére utal (Közép-Európa legnagyobb tava), a 🍷⛰️ a Badacsonyra, a 🏰⛪ a Tihanyi Apátságra.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🧀🍫🏔️⌚', options: ['Belgium', 'Ausztria', 'Hollandia', 'Svájc'], answer: 3, explain: 'A sajt, a csokoládé, az Alpok és az órák együtt Svájcra utalnak.', lv: 3, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🧇🍫🍟', options: ['Hollandia', 'Belgium', 'Svájc', 'Franciaország'], answer: 1, explain: 'A gofri, a csokoládé és a hasábburgonya is belga büszkeség.', lv: 3, st: 'hely' },
   { q: 'Melyik várost rejtik az emojik? 🛁♨️🌉🏰', options: ['Prága', 'Karlovy Vary', 'Budapest', 'Pozsony'], answer: 2, explain: 'Budapest a gyógyfürdők városa; hídjai és budai vára is világhírű.', lv: 3, st: 'hely' },
