@@ -6581,7 +6581,7 @@ details.msheet-sec[open] > summary { margin-bottom: 6px; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v88</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v89</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
@@ -21564,7 +21564,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/osztaly.js":"e543715a",
 "js/szobak.js":"4d2a9a7b",
 "lang/en/js/szobak.js":"19b255f7",
-"js/hetikihivas.js":"cd086077",
+"js/hetikihivas.js":"f0fe5583",
 "lang/en/js/hetikihivas.js":"906fd22d",
 "js/jogi.js":"e0e3188c",
 "lang/en/js/jogi.js":"a3982a06",
@@ -62359,7 +62359,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
  *     „legvalószínűbb” típusú kérdés, és az opciók egymástól különböznek.
  *   - Az egyetemi szint automatikus fogalomkérdéseinek (g-…) zavaró opcióit a tesztközpont véletlenszerűen keveri,
  *     ezért itt a kurzusok szakszavaiból MAGOLT véletlennel építjük újra („Melyik fogalomra illik ez a meghatározás?”).
- * Pontozás: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz (tízesre kerekítve) → legfeljebb 10 000 / hét.
+ * Pontozás: helyes válasz 800 pont + legfeljebb 200 (2026. 12. 28-tól 160) gyorsasági bónusz (tízesre kerekítve) → legfeljebb 10 000 / hét.
  *   (A supabase/heti.sql ellenőrzése – helyesenként 600…1000 pont, tízzel osztható – ezt is elfogadja.)
  * Félrekattintás-védelem (S.kattintas, js/parbaj.js): a válasz 2 mp-ig módosítható, ugyanarra koppintva azonnal elküldhető;
  *   a pont az utolsó kijelölés idejével számol. A kör végén „Ezeket rontottad el” lista + gyakorlás (S.hibalista).
@@ -62374,6 +62374,11 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   'use strict';
   var S = window.STUDIE, esc = S.esc;
   var TABLE = 'heti_eredmenyek', NQ = 10, BASE = 800, BONUS = 200, MAXS = NQ * (BASE + BONUS), DAY = 864e5;
+  /* ⚡ 2026. 12. 28-tól (53. hét) a gyorsasági bónusz legfeljebb az alappont 20%-a (160), mint a párbajban és a szobákban;
+   * a korábbi heteké marad 200 – így a futó hét ranglistája nem változik meg menet közben */
+  var BONUS_NEW = 160, BONUS_FROM = Date.UTC(2026, 11, 28);
+  function bonusOf(key) { var m = mondayOfKey(key); return m != null && m >= BONUS_FROM ? BONUS_NEW : BONUS; }
+  function curBonus() { return bonusOf(nowWeek().key); }
   var LV = [
     { id: 'alt', ico: '🎒', t: S.t('Általános iskola'), sec: 30 },
     { id: 'koz', ico: '🏫', t: S.t('Középiskola'), sec: 30 },
@@ -62608,14 +62613,14 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
   function points(ok, ms, sec) {
     if (!ok) return 0;
     var lim = sec * 1000, f = Math.max(0, Math.min(1, (lim - ms) / (lim - 3000)));
-    return BASE + Math.round(BONUS * f / 10) * 10;
+    return BASE + Math.round(curBonus() * f / 10) * 10;
   }
 
   /* ---------- helyi adatok ---------- */
   function results() { var r = S.store.get('heti.eredm', {}); return r && typeof r === 'object' ? r : {}; }
   /* a szerver ellenőrzése (supabase/heti.sql) ezeket úgyis elutasítaná – egy hibás / összefésült futam se akadjon el */
   function saveResult(key, lv, o) {
-    o.c = Math.max(0, Math.min(NQ, Math.round(+o.c) || 0)); o.s = Math.max(0, Math.min(MAXS, o.c * (BASE + BONUS), Math.round((+o.s || 0) / 10) * 10));
+    o.c = Math.max(0, Math.min(NQ, Math.round(+o.c) || 0)); o.s = Math.max(0, Math.min(MAXS, o.c * (BASE + bonusOf(key)), Math.round((+o.s || 0) / 10) * 10));
     o.ms = Math.max(0, Math.min(3600000, Math.round(+o.ms) || 0));
     var r = results(); r[key + '|' + lv] = o; S.store.set('heti.eredm', r);
   }
@@ -62807,7 +62812,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
             '<div class="hk-lv-btns"><button type="button" class="btn primary" data-go="' + l.id + '">' + (going ? S.t('▶ Folytatás ({i}. kérdéstől)', { i: Math.min(NQ, Math.max(fr.seen || 0, fr.ans.length) + 1) }) : S.t('▶ Éles kör indítása')) + '</button></div>') + '</div>';
       }).join('') + '</div>' +
       '<details class="hk-rules card pad"><summary>' + S.t('ℹ️ Hogyan működik a pontozás?') + '</summary><ul>' +
-      '<li>' + S.t('Helyes válasz: <b>800 pont</b>, plusz legfeljebb <b>200 gyorsasági bónusz</b> – a pontosság számít a legtöbbet; minél hamarabb válaszolsz, annál több bónusz jár (az első 3 mp-ben a teljes).') + '</li>' +
+      '<li>' + S.t('Helyes válasz: <b>800 pont</b>, plusz legfeljebb <b>{b} gyorsasági bónusz</b> – a pontosság számít a legtöbbet; minél hamarabb válaszolsz, annál több bónusz jár (az első 3 mp-ben a teljes).', { b: curBonus() }) + '</li>' +
       '<li>' + S.kattintas.RULE + ' ' + S.t('A pontot az utolsó kijelölésed idejével számoljuk, így a várakozás nem büntet.') + '</li>' +
       '<li>' + S.t('Rossz válasz vagy lejárt idő: 0 pont. Egy hét egy szintjén legfeljebb <b>10 000 pont</b> szerezhető.') + '</li>' +
       '<li>' + S.t('Az éles kör félbe is hagyható, és később folytatható – de a közben elhagyott kérdés 0 pontot ér.') + '</li>' +
