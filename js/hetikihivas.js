@@ -9,7 +9,7 @@
  *     „legvalószínűbb” típusú kérdés, és az opciók egymástól különböznek.
  *   - Az egyetemi szint automatikus fogalomkérdéseinek (g-…) zavaró opcióit a tesztközpont véletlenszerűen keveri,
  *     ezért itt a kurzusok szakszavaiból MAGOLT véletlennel építjük újra („Melyik fogalomra illik ez a meghatározás?”).
- * Pontozás: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz (tízesre kerekítve) → legfeljebb 10 000 / hét.
+ * Pontozás: helyes válasz 800 pont + legfeljebb 200 (2026. 12. 28-tól 160) gyorsasági bónusz (tízesre kerekítve) → legfeljebb 10 000 / hét.
  *   (A supabase/heti.sql ellenőrzése – helyesenként 600…1000 pont, tízzel osztható – ezt is elfogadja.)
  * Félrekattintás-védelem (S.kattintas, js/parbaj.js): a válasz 2 mp-ig módosítható, ugyanarra koppintva azonnal elküldhető;
  *   a pont az utolsó kijelölés idejével számol. A kör végén „Ezeket rontottad el” lista + gyakorlás (S.hibalista).
@@ -24,6 +24,11 @@
   'use strict';
   var S = window.STUDIE, esc = S.esc;
   var TABLE = 'heti_eredmenyek', NQ = 10, BASE = 800, BONUS = 200, MAXS = NQ * (BASE + BONUS), DAY = 864e5;
+  /* ⚡ 2026. 12. 28-tól (53. hét) a gyorsasági bónusz legfeljebb az alappont 20%-a (160), mint a párbajban és a szobákban;
+   * a korábbi heteké marad 200 – így a futó hét ranglistája nem változik meg menet közben */
+  var BONUS_NEW = 160, BONUS_FROM = Date.UTC(2026, 11, 28);
+  function bonusOf(key) { var m = mondayOfKey(key); return m != null && m >= BONUS_FROM ? BONUS_NEW : BONUS; }
+  function curBonus() { return bonusOf(nowWeek().key); }
   var LV = [
     { id: 'alt', ico: '🎒', t: S.t('Általános iskola'), sec: 30 },
     { id: 'koz', ico: '🏫', t: S.t('Középiskola'), sec: 30 },
@@ -258,14 +263,14 @@
   function points(ok, ms, sec) {
     if (!ok) return 0;
     var lim = sec * 1000, f = Math.max(0, Math.min(1, (lim - ms) / (lim - 3000)));
-    return BASE + Math.round(BONUS * f / 10) * 10;
+    return BASE + Math.round(curBonus() * f / 10) * 10;
   }
 
   /* ---------- helyi adatok ---------- */
   function results() { var r = S.store.get('heti.eredm', {}); return r && typeof r === 'object' ? r : {}; }
   /* a szerver ellenőrzése (supabase/heti.sql) ezeket úgyis elutasítaná – egy hibás / összefésült futam se akadjon el */
   function saveResult(key, lv, o) {
-    o.c = Math.max(0, Math.min(NQ, Math.round(+o.c) || 0)); o.s = Math.max(0, Math.min(MAXS, o.c * (BASE + BONUS), Math.round((+o.s || 0) / 10) * 10));
+    o.c = Math.max(0, Math.min(NQ, Math.round(+o.c) || 0)); o.s = Math.max(0, Math.min(MAXS, o.c * (BASE + bonusOf(key)), Math.round((+o.s || 0) / 10) * 10));
     o.ms = Math.max(0, Math.min(3600000, Math.round(+o.ms) || 0));
     var r = results(); r[key + '|' + lv] = o; S.store.set('heti.eredm', r);
   }
@@ -457,7 +462,7 @@
             '<div class="hk-lv-btns"><button type="button" class="btn primary" data-go="' + l.id + '">' + (going ? S.t('▶ Folytatás ({i}. kérdéstől)', { i: Math.min(NQ, Math.max(fr.seen || 0, fr.ans.length) + 1) }) : S.t('▶ Éles kör indítása')) + '</button></div>') + '</div>';
       }).join('') + '</div>' +
       '<details class="hk-rules card pad"><summary>' + S.t('ℹ️ Hogyan működik a pontozás?') + '</summary><ul>' +
-      '<li>' + S.t('Helyes válasz: <b>800 pont</b>, plusz legfeljebb <b>200 gyorsasági bónusz</b> – a pontosság számít a legtöbbet; minél hamarabb válaszolsz, annál több bónusz jár (az első 3 mp-ben a teljes).') + '</li>' +
+      '<li>' + S.t('Helyes válasz: <b>800 pont</b>, plusz legfeljebb <b>{b} gyorsasági bónusz</b> – a pontosság számít a legtöbbet; minél hamarabb válaszolsz, annál több bónusz jár (az első 3 mp-ben a teljes).', { b: curBonus() }) + '</li>' +
       '<li>' + S.kattintas.RULE + ' ' + S.t('A pontot az utolsó kijelölésed idejével számoljuk, így a várakozás nem büntet.') + '</li>' +
       '<li>' + S.t('Rossz válasz vagy lejárt idő: 0 pont. Egy hét egy szintjén legfeljebb <b>10 000 pont</b> szerezhető.') + '</li>' +
       '<li>' + S.t('Az éles kör félbe is hagyható, és később folytatható – de a közben elhagyott kérdés 0 pontot ér.') + '</li>' +
