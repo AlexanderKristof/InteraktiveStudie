@@ -24,7 +24,7 @@
  *    kérdéseket választja (S.store 'szoba.latott', fresh) – visszavágón, bajnokságban sem ismétlődik, amíg van új.
  *  - ⚡ Gyors belépés: a #/szoba/KÓD a teljes tananyag nélkül is megjelenik (tools/kezdolap.js PARTIAL terv); a kérdésbank
  *    csak a gazdának kell (űrlap, kérdéssor), ő S.need-del várja meg.
- *  - Pontozás: helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz (a hátralévő idő arányában, tízesekre kerekítve).
+ *  - Pontozás: helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz (a hátralévő idő arányában, tízesekre kerekítve).
  *    A bajnoki pont (helyezés alapú) ettől független. A meccs végén „Ezeket rontottad el” lista + gyakorlás (S.hibalista).
  *  - Az adatbázis-séma: supabase/szobak.sql … szobak-3.sql (kötelező), szobak-4.sql … szobak-6.sql (ajánlott, a kliens
  *    mindkét állapotban működik): beszúráskor csak room_code / nick / game megy; frissítéskor csak answers (+ game);
@@ -649,7 +649,7 @@
    *   Játék közben a rooms.settings-ben még: st = [a kérdések kezdete ms-ban a started_at-tól] (kézi léptetés),
    *   ce = [„⏭ Idő vége most” ms-ban a started_at-tól] – ezeket a normCfg nem viszi tovább.
    *   A szabályokat a supabase/szobak-7.sql mitudi_room_closed függvénye ugyanígy olvassa – együtt módosítandók! */
-  var LM_NS = NS, LM_SS = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240], PS = [100, 200, 500, 800, 1000, 1500, 2000], BS = [0, 100, 200, 300, 500, 1000], RVS = [3, 5, 8, 10, 15, 20, 30];
+  var LM_NS = NS, LM_SS = [10, 15, 20, 30, 45, 60, 90, 120, 180, 240], PS = [100, 200, 500, 800, 1000, 1500, 2000], BS = [0, 100, 160, 200, 300, 500, 1000], RVS = [3, 5, 8, 10, 15, 20, 30];
   function normCfg(c) {
     c = c || {}; var D = S.duhongo, ty = Array.isArray(c.ty) ? c.ty.filter(function (t) { return D && D.TYPES[t]; }) : [], lm = +c.lm === 1;
     var o = { d: c.d && c.d !== '0' && D && !lm ? 1 : 0, k: String(c.k || '').slice(0, 4000), n: Math.max(3, Math.min(NMAX, Math.round(+c.n) || 10)),
@@ -665,7 +665,7 @@
     if (lm) {
       o.lm = 1; o.man = c.man == null ? 1 : +c.man ? 1 : 0;
       o.p = Math.max(100, Math.min(2000, Math.round(+c.p) || 800));
-      o.b = c.b == null || c.b === '' || !isFinite(+c.b) ? 200 : Math.max(0, Math.min(1000, Math.round(+c.b)));
+      o.b = c.b == null || c.b === '' || !isFinite(+c.b) ? 160 : Math.max(0, Math.min(1000, Math.round(+c.b)));
       o.rv = Math.max(3, Math.min(30, Math.round(+c.rv) || 8));
       o.src = c.src === 'pakli' || c.src === 'kosar' ? c.src : 'bank';
       o.pk = o.src === 'pakli' ? String(c.pk || '').slice(0, 40) : ''; o.pt = o.src === 'pakli' ? String(c.pt || '').slice(0, 80) : '';
@@ -1258,16 +1258,16 @@
     return { lm: lm, man: m != null && m !== 0, rv: r * 1000, st: Array.isArray(st.st) ? st.st : [], ce: Array.isArray(st.ce) ? st.ce : [] };
   }
   /* Egy kör pontjai (mindenki ugyanígy számolja):
-   *   feleletválasztós, igaz/hamis: helyes = 800 + legfeljebb 200 gyorsasági bónusz. A beküldés szerveridejéből levonjuk a
+   *   feleletválasztós, igaz/hamis: helyes = 800 + legfeljebb 160 gyorsasági bónusz. A beküldés szerveridejéből levonjuk a
    *     2 mp-es módosítási ablakot (a szerver csak q, k, t mezőt tárol, a kijelölés idejét nem); a kliens az azonnal
    *     véglegesített választ is csak az ablak végén küldi (submit), így a levont idő mindenkinél a kijelölés ideje;
    *     legkorábbi érvényes idő a kérdés kezdete.
-   *   sorba rendezés, párosítás: hibátlan = 800 + legfeljebb 200 bónusz; részben jó: legfeljebb 600 (sorrend: a helyére került
+   *   sorba rendezés, párosítás: hibátlan = 800 + legfeljebb 160 bónusz; részben jó: legfeljebb 600 (sorrend: a helyére került
    *     elemek aránya – ugyanazt mutatja a visszajelzés is –, párosítás: a jó párok aránya)
    *   térkép, számtipp: közelség × 900 (tízesre kerekítve) + 100 a kör legközelebbi tippjének, ha legalább 2 tipp érkezett
    *     (holtversenyben a korábbi beküldés); „helyes” válasznak (helyes-számláló, kitűzők) csak a pontos tipp számít
-   *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 800 + legfeljebb 200 bónusz, rossz rajz 0 pont */
-  /* lp: lobbimester-pontozás { p, b } (helyes = p + legfeljebb b bónusz) – null: a szokásos 800 + 200 */
+   *   keresd meg a rajzon (js/rajzkereso.js): a megnevezett alkatrész rajza = 800 + legfeljebb 160 bónusz, rossz rajz 0 pont */
+  /* lp: lobbimester-pontozás { p, b } (helyes = p + legfeljebb b bónusz) – null: a szokásos 800 + 160 */
   /* 🎉 a külön játékmódok körei (x.gm):
    *   🗳️ vote: k = a szavazott játékos indexe (x.o) – aki a legtöbb szavazatot kapó (holtversenyben bármelyik) játékosra szavazott: 1000
    *   🎚️ scale: k = 1–10; átlag = az érvényes tippek átlaga; p = max(0, 1000 − round(|k − átlag| × 25) × 10); a legközelebbi(ek) „ok”
@@ -1333,10 +1333,10 @@
     return { c: s.p > 0 ? 'part' : 'bad', t: many ? S.t('📏 {n}. legközelebb', { n: rk }) : g.c >= 0.4 ? S.t('📏 Közel jártál') : S.t('📏 Messze volt') };
   }
   var WIN = 2000; /* = S.kattintas.WIN (js/parbaj.js) – itt rögzítve, mert minden kliensnek ugyanígy kell számolnia */
-  function pts(ok, t, s, T, lp) { /* 800 + max. 200 gyorsasági bónusz; lobbimester-szobában p + max. b */
+  function pts(ok, t, s, T, lp) { /* 800 + max. 160 gyorsasági bónusz; lobbimester-szobában p + max. b */
     if (!ok) return 0;
     var f = Math.max(0, Math.min(1, (s + T - t) / T));
-    return lp ? lp.p + Math.min(lp.b, Math.round(lp.b / 10 * f) * 10) : 800 + Math.round(20 * f) * 10;
+    return lp ? lp.p + Math.min(lp.b, Math.round(lp.b / 10 * f) * 10) : 800 + Math.round(16 * f) * 10;
   }
   /* egy tizedesre, mindig kiírt tizedessel (6,0 – a 🎚️ átlaghoz) */
   function f1(v) { v = Math.round((+v || 0) * 10) / 10; return (v === 0 ? 0 : v).toLocaleString(S.locale || 'hu-HU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
@@ -2463,11 +2463,11 @@
     }
     function mixRules(ty, n) {
       var D = S.duhongo, R = {
-        mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>200</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 200</b>'),
-        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 200</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
+        mc: S.t('helyes válasz <b>800</b> + legfeljebb <b>160</b> gyorsasági bónusz'), tf: S.t('ugyanígy: <b>800 + 160</b>'),
+        map: S.t('könnyű és közepes: 4 betűjelű pötty, egy a helyes – <b>800 + 160</b> gyorsasági bónusz; nehéz: pötty nélkül a helyére kell bökni – a közelség legfeljebb <b>900</b> pont, a legközelebbi tipp <b>+100</b>'),
         num: S.t('aki közelebb tippel (relatív eltérés, évszámnál években), több pontot kap: legfeljebb <b>900</b>') + S.t(', a legjobb') + ' <b>+100</b>',
-        ord: S.t('hibátlan sorrend <b>800 + 200</b>') + S.t(', részben jó: a helyére került elemek arányában, legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 200</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
-        part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 200</b>, rossz: 0') };
+        ord: S.t('hibátlan sorrend <b>800 + 160</b>') + S.t(', részben jó: a helyére került elemek arányában, legfeljebb') + ' <b>600</b>', pair: S.t('minden pár jó: <b>800 + 160</b>') + S.t(', részben jó legfeljebb') + ' <b>600</b>',
+        part: S.t('melyik rajz a megnevezett alkatrész? Helyes: <b>800 + 160</b>, rossz: 0') };
       return '<div class="szb-rules szbd-rules"><p><b>' + S.t('🔥 Dühöngő') + '</b> – ' + n + S.t(' kör, vegyes játékfajtákkal. Minden körben: kijelölés, majd „✔ Véglegesítem”.') + ' ' + S.t('Feleletválasztós és igaz–hamis körben a kijelölés 2 mp múlva magától elküldődik.') + '</p><ul>' +
         ty.map(function (t) { return '<li>' + (D && D.TYPES[t] ? D.TYPES[t].ico + ' <b>' + esc(D.TYPES[t].t) + '</b>' : esc(t)) + ': ' + (R[t] || '') + '</li>'; }).join('') + '</ul><p class="muted">';
     }
@@ -2483,7 +2483,7 @@
           szaz: S.t('Egy hétköznapi kérdés, amire sokféle jó válasz van – írd be a legkézenfekvőbbet (30 mp). A válaszokat egy rangsorolt toplistához mérjük (a mi becslésünk): 1. hely <b>1000</b>, 2. 800, 3. 650, 4. 500, 5. 400, 6. 300, 7. 200, 8. 150 pont; a listán kívüli 0. Az elírást és a ragozást is felismerjük. 👨‍👩‍👧 Minden másik játékos, aki ugyanazt írta: <b>+100</b> (legfeljebb +300).')
         })[c.gm] + ' ' + (TXG[c.gm] ? '' : af) + '</p></div>';
       if (c.lm) return '<p class="muted szb-rules">' + S.t('📏 Szabályok: a kérdés és a válaszok a kivetítőn és a saját eszközödön is látszanak; koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + S.t('Helyes válasz:') + ' <b>' + esc(ptsTxt(c)) + '</b>' + (c.b ? S.t(' – minél gyorsabb vagy, annál több a bónusz.') : '.') + ' ' + af + ' ' + (c.man ? S.t('A következő kérdést a lobbimester indítja.') : '') + '</p>';
-      return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>200</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
+      return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>160</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
     }
     /* a gazda beállításai: a szobak-3.sql után a rooms.settings, előtte (régi séma) a böngészőben */
     function lobbyCfg() {

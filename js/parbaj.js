@@ -1,6 +1,6 @@
 /* MiTudi – ⚔️ Párbaj mód.
  * 1) Egy eszközön, két játékos egymással szemben: középen a kérdés, mindkét oldalon saját válaszgombok.
- *    Mindketten válaszolnak minden kérdésre (kérdésenként PSEC mp); helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz.
+ *    Mindketten válaszolnak minden kérdésre (kérdésenként PSEC mp); helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz.
  * 2) Kihívás linkkel: ugyanaz a kérdéssor (seed) mindenkinek, ugyanígy pontozva; a végén az eredmény megosztható szövegként.
  * Félrekattintás-védelem (S.kattintas, a párbajszoba és a heti kihívás is ezt használja): koppintásra a válasz csak
  * kijelölődik, 2 mp-ig módosítható, ugyanarra koppintva azonnal elküldhető; új kérdés után az első 300 ms koppintása nem számít.
@@ -87,11 +87,11 @@
   var KV = S.kattintas = {
     WIN: 2000, GUARD: 300,
     RULE: S.t('A válasz 2 másodpercig módosítható – ugyanarra koppintva azonnal elküldöd.'),
-    /* helyes válasz 800 pont + legfeljebb 200 gyorsasági bónusz: az első 3 mp-ben teljes, a határidőig nullára fogy (tízesre kerekítve) */
+    /* helyes válasz 800 pont + legfeljebb 160 gyorsasági bónusz: az első 3 mp-ben teljes, a határidőig nullára fogy (tízesre kerekítve) */
     points: function (ok, ms, sec) {
       if (!ok) return 0;
       var lim = sec * 1000, f = Math.max(0, Math.min(1, (lim - ms) / Math.max(1, lim - 3000)));
-      return 800 + Math.round(20 * f) * 10;
+      return 800 + Math.round(16 * f) * 10;
     },
     /* a kijelölt gomb jelölése: „kijelölve” címke + fogyó csík (a csík az eltelt időtől folytatódik, ha újrarajzoltuk) */
     mark: function (btns, k, at) {
@@ -208,11 +208,11 @@
       '<p><a class="btn" href="#/szoba">' + S.t('🌐 Online, távoli barátokkal: Párbajszoba →') + '</a></p>' +
       '<div class="pb-setup card pad"><label class="pw-f"><span>' + S.t('Téma') + '</span>' + groupSelect(st.g) + '</label>' +
       '<label class="pw-f"><span>' + S.t('Kérdések száma') + '</span><select id="pb-n">' + [5, 10, 15, 20].map(function (n) { return '<option' + (n === st.n ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
-      '<div class="pb-modes"><div class="card pad"><h2>' + S.t('👥 Egy eszközön, egymás ellen') + '</h2><p class="muted">' + S.t('Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Mindketten válaszoltok minden kérdésre (kérdésenként {s} mp). Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz – a pontosság számít a legtöbbet.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
+      '<div class="pb-modes"><div class="card pad"><h2>' + S.t('👥 Egy eszközön, egymás ellen') + '</h2><p class="muted">' + S.t('Üljetek egymással szemben (vagy egymás mellé), a képernyő két fele az egyik és a másik játékosé. Mindketten válaszoltok minden kérdésre (kérdésenként {s} mp). Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz – a pontosság számít a legtöbbet.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
       '<div class="pw-grid"><label class="pw-f"><span>' + S.t('1. játékos') + '</span><input id="pb-a" value="' + esc(st.a) + '"></label><label class="pw-f"><span>' + S.t('2. játékos') + '</span><input id="pb-b" value="' + esc(st.b) + '"></label></div>' +
       '<label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pb-flip" checked> ' + S.t('szemben ülünk (a felső fél fejjel lefelé)') + '</label>' +
       '<p><button type="button" class="btn primary" id="pb-start">' + S.t('⚔️ Párbaj indítása') + '</button></p></div>' +
-      '<div class="card pad"><h2>' + S.t('🔗 Kihívás linkkel') + '</h2><p class="muted">' + S.t('Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz. A végén megoszthatjátok az eredményt, és kiderül, ki nyert.') + ' ' + KV.RULE + '</p>' +
+      '<div class="card pad"><h2>' + S.t('🔗 Kihívás linkkel') + '</h2><p class="muted">' + S.t('Mindenki ugyanazt a kérdéssort kapja, a saját eszközén. Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz. A végén megoszthatjátok az eredményt, és kiderül, ki nyert.') + ' ' + KV.RULE + '</p>' +
       '<label class="pw-f"><span>A neved</span><input id="pb-me" value="' + esc(st.a) + '"></label>' +
       '<p><button type="button" class="btn" id="pb-link">' + S.t('🔗 Kihívás-link készítése') + '</button></p><div id="pb-linkout"></div></div></div></div>';
     if (S.searchableSelect) S.searchableSelect(main.querySelector('#pb-g'), S.t('🔎 Keresd a tantárgyat vagy kurzust…'));
@@ -317,7 +317,7 @@
       var win = sc[0] === sc[1] ? null : sc[0] > sc[1] ? 0 : 1;
       if (S.logActivity) S.logActivity('game', 'parbaj');
       main.innerHTML = '<div class="card pad pb-end"><div style="font-size:3rem">' + (win == null ? '🤝' : '🏆') + '</div><h1>' + (win == null ? S.t('Döntetlen!') : esc(nm(win)) + ' ' + S.t('nyert!')) + '</h1>' +
-        '<p class="pb-score">' + esc(c.a) + ' <b>' + num(sc[0]) + '</b> : <b>' + num(sc[1]) + '</b> ' + esc(c.b) + '</p><p class="muted">' + S.t('pont · helyes válasz 800, gyorsasági bónusz legfeljebb 200') + '</p>' +
+        '<p class="pb-score">' + esc(c.a) + ' <b>' + num(sc[0]) + '</b> : <b>' + num(sc[1]) + '</b> ' + esc(c.b) + '</p><p class="muted">' + S.t('pont · helyes válasz 800, gyorsasági bónusz legfeljebb 160') + '</p>' +
         '<p><button type="button" class="btn primary" id="pb-again">' + S.t('🔁 Visszavágó') + '</button> <button type="button" class="btn" id="pb-other">' + S.t('Másik téma') + '</button> <button type="button" class="btn" id="pb-quit">' + S.t('✕ Kilépés') + '</button></p>' +
         '<div class="pb-hib" id="pb-hib"></div></div>';
       main.querySelector('#pb-again').addEventListener('click', function () { duel(main, c, flip); });
@@ -346,7 +346,7 @@
     }
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/parbaj">' + S.t('Párbaj') + '</a><span>›</span><span>' + S.t('Kihívás') + '</span></nav>' +
       '<h1>' + S.t('🔗 Párbaj-kihívás') + '</h1><div class="card pad"><p>' + (c.f ? '<b>' + esc(c.f) + '</b> kihívott egy párbajra! ' : '') + '<b>' + c.n + S.t(' kérdés</b> · ') + esc(g ? g.icon + ' ' + g.title : /^L:/.test(c.g || '') ? S.szintek.label(c.g) : S.t('vegyes téma')) + '. ' +
-      S.t('Mindenki ugyanazt a kérdéssort kapja, kérdésenként {s} mp. Helyes válasz: 800 pont + legfeljebb 200 gyorsasági bónusz.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
+      S.t('Mindenki ugyanazt a kérdéssort kapja, kérdésenként {s} mp. Helyes válasz: 800 pont + legfeljebb 160 gyorsasági bónusz.', { s: PSEC }) + ' ' + KV.RULE + '</p>' +
       '<label class="pw-f"><span>A neved</span><input id="ch-name" value="' + esc(name) + '"></label><p><button type="button" class="btn primary" id="ch-go">' + S.t('▶ Indulás') + '</button></p></div>';
     main.querySelector('#ch-go').addEventListener('click', function () { name = main.querySelector('#ch-name').value || S.t('Játékos'); t0 = Date.now(); show(); });
     function show() {
