@@ -72,6 +72,12 @@
   function stopAll() { gen++; timers.forEach(function (id) { clearTimeout(id); }); timers = []; }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('hashchange', function () { if (!/^#\/parbaj(\?|$)/.test(location.hash || '')) stopAll(); }); /* a #/parbaj újrarajzolása maga állít le */
   /* ✕ Kilépés: játék leállítása, vissza a párbaj kezdőképernyőjére (ha már ott a cím, hash-váltás nélkül rajzolja újra) */
+  /* ✕ Kilépés meccs közben: megerősítés (élő teszt: azonnal kiléptetett, a meccs elveszett) */
+  function askQuit(main) {
+    var msg = S.t('Biztosan kilépsz? A mostani meccs eredménye elvész, a beállításaid megmaradnak.');
+    if (S.megerosit) S.megerosit(msg, S.t('✕ Kilépés'), function (ok) { if (ok) quit(main); });
+    else if (window.confirm(msg)) quit(main);
+  }
   function quit(main) {
     stopAll();
     if ((location.hash || '').replace(/\?.*$/, '') === '#/parbaj' && !/[?&]c=/.test(location.hash)) { setup(main); try { window.scrollTo(0, 0); } catch (e) { /* nem baj */ } }
@@ -179,7 +185,7 @@
   function settings() {
     var sv = S.store.get('parbaj.beall', null) || {}, def = S.szintek.defaultSpec ? S.szintek.defaultSpec() : 'L:isk';
     var own = sv.gu === true || (sv.gu == null && typeof sv.g === 'string'); /* régi mentés (gu nélkül): nem írjuk felül */
-    return { g: own ? sv.g : def, gu: own, n: sv.n || 10, a: sv.a || 'Anna', b: sv.b || 'Bence' };
+    return { g: own ? sv.g : def, gu: own, n: sv.n || 10, a: sv.a && sv.a !== 'Anna' ? sv.a : S.t('1. játékos'), b: sv.b && sv.b !== 'Bence' ? sv.b : S.t('2. játékos') }; /* semleges alapnevek (a régi „Anna” / „Bence” alapértéket is lecseréljük) */
   }
   function groupSelect(cur) {
     return '<select id="pb-g"><option value="">' + S.t('🎲 Vegyes – az egész tananyagból') + '</option>' + S.szintek.levelOptions(cur) + '<optgroup label="' + S.esc(S.t('Tantárgy vagy kurzus')) + '">' + S.testGroups().map(function (g) {
@@ -248,7 +254,7 @@
       main.innerHTML = '<div class="pb-arena">' + side(0) + '<div class="pb-mid"><span>' + (i + 1) + ' / ' + qs.length + '</span>' +
         (locked ? '' : '<div class="pb-timer" aria-hidden="true"><i></i></div><small class="pb-secs muted"></small>') + (msg || '') +
         '<button type="button" class="btn sm" id="pb-quit">' + S.t('✕ Kilépés') + '</button></div>' + side(1) + '</div>';
-      main.querySelector('#pb-quit').addEventListener('click', function () { quit(main); });
+      main.querySelector('#pb-quit').addEventListener('click', function () { askQuit(main); });
       main.querySelector('.pb-arena').addEventListener('click', function (e) {
         var b = e.target && e.target.closest && e.target.closest('.pb-opt');
         if (!b || b.disabled || g0 !== gen || locked) return;
@@ -351,7 +357,7 @@
         '<div class="pb-timer" aria-hidden="true"><i></i></div><small class="pb-secs muted"></small>' +
         '<p class="ih-q pb-chq">' + S.inline(x.it.q.q) + '</p><div class="pb-opts">' + x.opts.map(function (o, k) { return '<button type="button" class="pb-opt" data-k="' + k + '">' + S.inline(String(o.t)) + '</button>'; }).join('') + '</div>' +
         '<p class="pb-chfb" aria-live="polite"></p></div>';
-      main.querySelector('#pb-quit').addEventListener('click', function () { quit(main); });
+      main.querySelector('#pb-quit').addEventListener('click', function () { askQuit(main); });
       var w = KV.win({ buttons: function () { return main.querySelectorAll('.pb-opt'); }, later: later, commit: done });
       main.querySelectorAll('.pb-opt').forEach(function (b) {
         b.addEventListener('click', function () { if (g0 !== gen || locked || b.disabled) return; w.tap(+b.dataset.k); });

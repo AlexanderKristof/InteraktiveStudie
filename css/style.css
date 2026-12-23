@@ -6541,3 +6541,8 @@ details.msheet-sec[open] > summary { margin-bottom: 6px; }
 .msheet-sec + .msheet-sec { margin-top: 4px !important; padding-top: 4px !important; }
 .topnav a.adm-off { display: none !important; }
 .szb-f[hidden], .szs-box [hidden], .szb-lobby [hidden] { display: none !important; }
+/* ❓ lapon belüli megerősítő ablak (S.megerosit) */
+.mt-confirm { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.45); }
+.mt-confirm-box { max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+.mt-confirm-box p:first-child { margin-top: 0; font-weight: 600; line-height: 1.45; }
+.mt-confirm-btns { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 0; }

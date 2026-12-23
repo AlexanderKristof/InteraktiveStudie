@@ -323,8 +323,29 @@
   /* 🗂 Változatosság egy meccsen belül (élő tesztben egy 10-es meccsben 4 étel-ital és 3 zászlós kérdés jött, és kétszer
    * Ausztrália volt a helyes válasz): kategória = téma + résztéma (st); a helyes válasz „szótövei” (5 betűs eleje a legalább
    * 5 betűs szavaknak, pl. Ausztrália / Ausztráliában → „auszt”) egy meccsen egyszer fordulhatnak elő. */
+  /* ❓ megerősítő ablak a lapon belül (a window.confirm egyes beágyazott böngészőkben / telefonos appokban csendben
+   * „nem”-et ad – élő teszt: a „✕ Szoba elhagyása” gazdaként meccs közben semmit sem csinált). A <body>-ba kerül,
+   * így a nézet újrarajzolása nem tünteti el. S.megerosit(szöveg, igen-felirat, cb(igen)) */
+  S.megerosit = S.megerosit || function (msg, yes, cb) {
+    if (typeof document === 'undefined' || !document.body) { cb(window.confirm(msg)); return; }
+    var old = document.getElementById('mt-confirm'); if (old) old.parentNode.removeChild(old);
+    var w = document.createElement('div'); w.id = 'mt-confirm'; w.className = 'mt-confirm'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+    w.innerHTML = '<div class="mt-confirm-box card pad"><p></p><p class="mt-confirm-btns"><button type="button" class="btn" data-v="0">' + S.esc(S.t('Mégse')) + '</button> <button type="button" class="btn primary" data-v="1"></button></p></div>';
+    w.querySelector('p').textContent = msg; w.querySelector('[data-v="1"]').textContent = yes || S.t('Igen');
+    var done = false, prevFocus = document.activeElement;
+    function end(v) { if (done) return; done = true; document.removeEventListener('keydown', key, true); if (w.parentNode) w.parentNode.removeChild(w); try { if (prevFocus && prevFocus.focus) prevFocus.focus(); } catch (e) { /* nem baj */ } cb(v); }
+    function key(e) { if (e.key === 'Escape') { e.preventDefault(); end(false); } }
+    w.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-v]'); if (b) end(b.getAttribute('data-v') === '1'); else if (e.target === w) end(false); });
+    document.addEventListener('keydown', key, true);
+    document.body.appendChild(w); w.querySelector('[data-v="1"]').focus();
+  };
   var DIV_CAT = 2;
-  function divNew() { return { cat: {}, ans: {} }; }
+  function divNew() { return { cat: {}, ans: {}, opt: {} }; }
+  /* 🔁 ugyanaz a válaszlehetőség (pl. „Gerbeaud” kitöltőként) se jöjjön kétszer egy meccsen (élő teszt) */
+  function divOpt(it) {
+    var q = it && it.q; if (!q || !Array.isArray(q.options)) return [];
+    return q.options.map(function (o) { return String(o).toLowerCase().replace(/^(a|az)\s+/, '').replace(/[^0-9a-záéíóöőúüű]+/g, ' ').trim(); }).filter(function (o) { return o.length >= 5 && !/^[0-9 ]+$/.test(o); });
+  }
   function divCat(it) { var q = it && it.q; if (!q || typeof q !== 'object' || !q.st) return ''; return ((it.t && it.t.id) || '') + '/' + q.st; }
   function divAns(it) {
     var q = it && it.q; if (!q || !Array.isArray(q.options) || q.options[q.answer] == null) return [];
@@ -333,9 +354,9 @@
   }
   function divOk(d, it) {
     var c = divCat(it); if (c && (d.cat[c] || 0) >= DIV_CAT) return false;
-    return !divAns(it).some(function (w) { return d.ans[w]; });
+    return !divAns(it).some(function (w) { return d.ans[w]; }) && !divOpt(it).some(function (o) { return d.opt[o]; });
   }
-  function divAdd(d, it) { var c = divCat(it); if (c) d.cat[c] = (d.cat[c] || 0) + 1; divAns(it).forEach(function (w) { d.ans[w] = 1; }); }
+  function divAdd(d, it) { var c = divCat(it); if (c) d.cat[c] = (d.cat[c] || 0) + 1; divAns(it).forEach(function (w) { d.ans[w] = 1; }); divOpt(it).forEach(function (o) { d.opt[o] = 1; }); }
   /* ⚖️ kiegyensúlyozott válaszbetűk: a helyes válasz helye a meccsen belül egyenletesen oszlik el (rétegzetten),
    * és legfeljebb 2 egymás utáni kérdésnél ugyanaz a betű. A többi opció sorrendje véletlen. Csak az „a”-val bíró
    * feleletválasztós (y: mc vagy nincs y) kérdéseket rendezi át – a sorrendjük nem változik (a Dühöngő mc-köreit is: makeMix). */
@@ -1629,17 +1650,29 @@
       var cp = e.target && e.target.closest && e.target.closest('[data-szcp]');
       if (cp) { cpAt[cp.getAttribute('data-szid') || ''] = Date.now(); copyText(cp.getAttribute('data-szcp') === 'link' ? inviteUrl(code) : code, null, cp); return; }
       var b = e.target && e.target.closest && e.target.closest('#szb-leave'); if (!b) return;
+      askLeave();
+    });
+    /* a gomb a fejlécben van, amely játék közben másodpercenként újrarajzolódhat: ha a lenyomás és a felengedés közt
+     * kicserélődik, a „click” el sem sül – ezért a lenyomásra is reagálunk (egyszer) */
+    box.addEventListener('pointerdown', function (e) { if (e.button === 0 && e.target && e.target.closest && e.target.closest('#szb-leave')) { e.preventDefault(); askLeave(); } });
+    var leaveAsk = 0;
+    function askLeave() {
+      if (Date.now() - leaveAsk < 700 || document.getElementById('mt-confirm')) return; leaveAsk = Date.now();
       var playing = room && room.status === 'running' && me() && !(TL && TL.ph === 'done');
       var lmRun = room && room.status === 'running' && lmHost() && !(TL && TL.ph === 'done');
       var hostLobby = room && room.status === 'lobby' && isHost();
-      if (playing && !window.confirm(S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))) return;
-      if (lmRun && !window.confirm(S.t('Biztosan elhagyod a kivetítőt? A játék nem áll le – kézi léptetésnél a következő kérdésre vár. A Szobáim listából vagy a szobakóddal visszatérhetsz.'))) return;
-      if (hostLobby && !window.confirm(S.t('Ha kilépsz, a játék nem indul el, amíg vissza nem jössz (Szobáim). Biztosan kilépsz?'))) return;
+      var msg = lmRun ? S.t('Biztosan elhagyod a kivetítőt? A játék nem áll le – kézi léptetésnél a következő kérdésre vár. A Szobáim listából vagy a szobakóddal visszatérhetsz.')
+        : playing ? (isHost() ? S.t('Biztosan elhagyod a szobát? Gazdaként is kiléphetsz: a játék a többieknek tovább megy, a pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.') : S.t('Biztosan elhagyod a szobát? A pontjaid a ranglistán maradnak. Amíg a játék tart, a szobakóddal visszaléphetsz.'))
+        : hostLobby ? S.t('Ha kilépsz, a játék nem indul el, amíg vissza nem jössz (Szobáim). Biztosan kilépsz?') : '';
+      if (!msg) { doLeave(); return; }
+      S.megerosit(msg, S.t('✕ Kilépés'), function (ok) { if (ok) doLeave(); });
+    }
+    function doLeave() {
       if (leaving()) marker(-2); /* kilépés-jelölő (a lobbiból is): a többieknek nem kell rád várniuk */
       destroy(); if (cleanup === destroy) cleanup = null;
       clearActive(code); /* szándékos kilépés: a „▶ Vissza” gomb nem jelenik meg (a Szobáim listában megmarad) */
       location.hash = '#/szoba';
-    });
+    }
 
     /* --- állapot --- */
     function qs() {

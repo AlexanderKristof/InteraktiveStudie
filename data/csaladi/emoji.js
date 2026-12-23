@@ -123,7 +123,7 @@ STUDIE.addCsaladi({ id: 'emoji', title: 'Emoji-fejtörő', icon: '🧩', subs: [
   { q: 'Melyik országot rejtik az emojik? 🌮🌵🎺', options: ['Spanyolország', 'Argentína', 'Brazília', 'Mexikó'], answer: 3, explain: 'A 🎺 a mariachi zenekarokra utal.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🐂💃🥘', options: ['Mexikó', 'Spanyolország', 'Portugália', 'Dominikai Köztársaság'], answer: 1, explain: 'A 🥘 a paella, a 💃 a flamenco.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? ☘️🌈💰', options: ['Skócia', 'Wales', 'Írország', 'Új-Zéland'], answer: 2, explain: 'A 🌈💰 a kincset őrző ír manók legendájára utal.', lv: 2, st: 'hely' },
-  { q: 'Melyik magyar tavat rejtik az emojik? ⛵🌊🐟🏖️', options: ['Balaton', 'Velencei-tó', 'Fertő tó', 'Tisza-tó'], answer: 0, explain: 'Nyáron a vitorlások és a strandok tava.', lv: 2, st: 'hely' },
+  { q: 'Melyik magyar tavat rejtik az emojik? 🥇📏🌊 + 🍷🍇⛰️ + 🏰⛪', options: ['Balaton', 'Velencei-tó', 'Fertő tó', 'Tisza-tó'], answer: 0, explain: 'A 🥇📏 a méretére utal (Közép-Európa legnagyobb tava), a 🍷⛰️ a Badacsonyra, a 🏰⛪ a Tihanyi Apátságra.', lv: 2, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🧀🍫🏔️⌚', options: ['Belgium', 'Ausztria', 'Hollandia', 'Svájc'], answer: 3, explain: 'A sajt, a csokoládé, az Alpok és az órák együtt Svájcra utalnak.', lv: 3, st: 'hely' },
   { q: 'Melyik országot rejtik az emojik? 🧇🍫🍟', options: ['Hollandia', 'Belgium', 'Svájc', 'Franciaország'], answer: 1, explain: 'A gofri, a csokoládé és a hasábburgonya is belga büszkeség.', lv: 3, st: 'hely' },
   { q: 'Melyik várost rejtik az emojik? 🛁♨️🌉🏰', options: ['Prága', 'Karlovy Vary', 'Budapest', 'Pozsony'], answer: 2, explain: 'Budapest a gyógyfürdők városa; hídjai és budai vára is világhírű.', lv: 3, st: 'hely' },
