@@ -55,7 +55,7 @@ console.log('   szigorúan leghosszabb a helyes válasz: ' + strict.length + ' (
 console.log('   holtversenyben leghosszabb:            ' + tie.length);
 const by = {}; strict.forEach(q => { const w = where(q); by[w] = (by[w] || 0) + 1; });
 console.log('   fájlonként (szigorú): ' + Object.entries(by).sort((a, b) => b[1] - a[1]).map(e => e[0] + ' ' + e[1]).join(', '));
-/* 👨‍👩‍👧 Családi kvíz témánként: szigorú / holtverseny / összes (az élő tesztek témánkénti arányához) */
+/* 🏡 Családi kvíz témánként: szigorú / holtverseny / összes (az élő tesztek témánkénti arányához) */
 if (args.includes('--temak') && S.csaladi) {
   const st = new Set(strict), ti = new Set(tie);
   console.log('   Családi kvíz témánként (szigorú + holtverseny / összes):');

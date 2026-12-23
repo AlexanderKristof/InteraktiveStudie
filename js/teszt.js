@@ -14,7 +14,7 @@
     var g = S.bank[group] = S.bank[group] || {};
     Object.keys(byTopic).forEach(function (t) { g[t] = (g[t] || []).concat(byTopic[t]); });
   };
-  /* 👨‍👩‍👧 Családi kvíz (data/csaladi/*.js): előre összeállított, szórakoztató érdekesség-kérdések témánként,
+  /* 🏡 Családi kvíz (data/csaladi/*.js): előre összeállított, szórakoztató érdekesség-kérdések témánként,
    * három nehézséggel – lv: 1 könnyű (általános iskolás is), 2 közepes (alap), 3 nehéz (mind a négy válasz hihető).
    *   STUDIE.addCsaladi({ id, title, icon, subs: [{ id, title, icon }], questions: [{ q, options: [4], answer, explain, lv, st }] })
    *     (subs: résztémák – a szobában egyenként is kiválaszthatók; st: a kérdés résztémája)
@@ -74,8 +74,8 @@
           return { id: l.id, title: tt || l.title, href: '#/lecke/' + s.id + '/' + l.id, questions: qs, _tr: l._tr || !!tt, hu: en && !l._tr && !tt };
         }).filter(function (t) { return t.questions.length; }), _tr: s._tr || !!gt, region: s.region });
     });
-    /* 👨‍👩‍👧 Családi kvíz – csak magyarul (a kérdések nincsenek lefordítva) */
-    if (!en && S.csaladi.length) groups.push({ id: 'csaladi', title: S.t('Családi kvíz'), icon: '👨‍👩‍👧', color: '#e8590c', kind: S.t('Családi kvíz'),
+    /* 🏡 Családi kvíz – csak magyarul (a kérdések nincsenek lefordítva) */
+    if (!en && S.csaladi.length) groups.push({ id: 'csaladi', title: S.t('Családi kvíz'), icon: '🏡', color: '#e8590c', kind: S.t('Családi kvíz'),
       topics: S.csaladi.map(function (th) {
         return { id: th.id, title: (th.icon ? th.icon + ' ' : '') + th.title, href: '#/teszt', questions: th.questions.map(function (q, i) { return Object.assign({ id: 'csaladi/' + th.id + '/' + i }, q); }) };
       }).filter(function (t) { return t.questions.length; }) });

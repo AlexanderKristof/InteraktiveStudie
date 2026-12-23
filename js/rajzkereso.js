@@ -56,7 +56,7 @@
     mikroszkop: 'okular objektiv durva allvany', muhold: 'akku lendkerek antenna palya', okostelefon: 'kijelzo kamera hatlap',
     raketa: 'hasznos-teher burkolat masodik-hajtomu', repulogep: 'torzs pilotafulke szarny fuggoleges hajtomu', sejt: 'mag der ser golgi',
     tengeralattjaro: 'kulso torony periszkop csavar', tudo: 'legcso jobbtudo baltudo bordak alveolus',
-    tuzoltoauto: 'fulke alvaz tomlodob tomlo', varrogep: 'tu talp orso cerna vaz', vese: 'kereg hugyholyag glomerulus proximalis henle',
+    tuzoltoauto: 'fulke viztartaly letra jelzes sugarcso', varrogep: 'tu talp orso cerna vaz', vese: 'kereg hugyholyag glomerulus proximalis henle',
     vitorlashajo: 'hajotest tokesuly kormany arboc orrvitorla', vizeromu: 'gat gephaz trafo hallepcso', vulkan: 'krater retegek hamufelho'
   };
   var okSet = {};

@@ -19,7 +19,7 @@
  *    rooms.after_first mp marad; ha mindenki beküldte, rövid eredményjelzés, majd jön a következő kérdés.
  *    Mindenki ugyanabból az adatból (started_at + players.answers) számolja – nincs külön „következő kérdés” üzenet.
  *    Az eredményjelzés ideje állítható (5–30 mp, alapból 10), vagy 👑 a gazda lépteti (supabase/szobak-8.sql; lásd timeline()).
- *  - Kérdéssor: 👨‍👩‍👧 Családi kvíz (témák + nehézség) vagy 📚 Teljes tananyag; 5–100 kérdés (50 fölött szobak-8.sql kell);
+ *  - Kérdéssor: 🏡 Családi kvíz (témák + nehézség) vagy 📚 Teljes tananyag; 5–100 kérdés (50 fölött szobak-8.sql kell);
  *    a helyes válasz betűje / az igaz–hamis meccsen belül kiegyensúlyozott (balance), és a gazda gépe a még nem látott
  *    kérdéseket választja (S.store 'szoba.latott', fresh) – visszavágón, bajnokságban sem ismétlődik, amíg van új.
  *  - ⚡ Gyors belépés: a #/szoba/KÓD a teljes tananyag nélkül is megjelenik (tools/kezdolap.js PARTIAL terv); a kérdésbank
@@ -212,6 +212,10 @@
   function roomTitle(c) { var x = S.store.get('szoba.lista', []).filter(function (y) { return y && y.c === c; })[0]; return (x && x.t) || ''; }
   function actName(h) { return h === 2 ? S.t('🎓 Lobbimester-szoba') : S.t('🌐 Párbajszoba'); }
   function topicKey(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(0, i) : ''; }
+  /* 🔥 a Dühöngő térkép-, szám-, sorrend-, párosítás- és rajzkörei nem a választott témából jönnek (élő teszt: a fejléc csak a
+   * témát mutatta) – ilyenkor a fejléc ezt is kiírja */
+  var GEN_Y = { map: 1, num: 1, ord: 1, pair: 1, part: 1 };
+  function genTxt(has) { return has ? S.t(' + vegyes témájú körök (térkép, szám, sorrend, párosítás, rajz)') : ''; }
   function topicLabel(r) { var t = (r && r.topic) || ''; var i = t.indexOf('|'); return i >= 0 ? t.slice(i + 1) : (t || '🎲 Vegyes'); }
   function crumbs(last) {
     return '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span>' + (last ? '<a href="#/szoba">' + S.t('Online párbajszoba') + '</a><span>›</span><span>' + esc(last) + '</span>' : '<span>' + S.t('Online párbajszoba') + '</span>') + '</nav>';
@@ -597,7 +601,7 @@
     for (var t = 0; t < SZ_TESTS.length; t++) for (var i = 0; i < L.length; i++) for (var j = 0; j < L[i].length; j++) if (SZ_TESTS[t](A, L[i][j])) return i;
     return -1;
   }
-  /* 💯 pontozás: a helyezés pontja (1000 / 800 / 650 / 500 / 400 / 300 / 200 / 150) + 👨‍👩‍👧 családi egyezés: minden másik játékos,
+  /* 💯 pontozás: a helyezés pontja (1000 / 800 / 650 / 500 / 400 / 300 / 200 / 150) + 🤝 egyezés a többiekkel: minden másik játékos,
    * aki ugyanazt a listás választ (vagy normalizálva ugyanazt a nem listás választ) írta, +100 (legfeljebb +300) */
   function szScores(x, valid, order) {
     var out = {}, grp = {}, key = {};
@@ -774,7 +778,7 @@
       '<label class="szb-f szs-rvw"' + (c.man ? ' hidden' : '') + '><span>' + S.t('Eredményjelzés kérdésenként') + '</span><select class="szs-rv">' + opts(RVS, c.rv, function (n) { return n + ' mp'; }) + '</select></label></div>' +
       '<small class="muted">' + S.t('Kézi léptetésnél a kérdés lejárta után az eredmény a kivetítőn marad, amíg meg nem nyomod a „▶ Következő kérdés” gombot (vagy a → / PageDown billentyűt – a prezentációs távirányító is jó).') + '</small></div>';
   }
-  /* 📚 Kérdések forrása: 👨‍👩‍👧 Családi kvíz (témák + nehézség) vagy 📚 Teljes tananyag (szint / tantárgy / téma választó).
+  /* 📚 Kérdések forrása: 🏡 Családi kvíz (témák + nehézség) vagy 📚 Teljes tananyag (szint / tantárgy / téma választó).
    * A választás a kulcsban (spec, js/szintek.js) él: Családi = 'L:csal' (minden téma) vagy 't:csaladi/<téma>,…', + 'N:1|2|3|L' (L = vegyes, könnyűtől a nehézig). */
   var srcSeq = 0;
   /* a Családi kvíz témáinak rövid leírása (mi van benne) – a téma kiválasztásánál látszik */
@@ -822,7 +826,7 @@
     if (!famOk()) return S.szintek.picker(k);
     var fam = isFam(k), sel = famSel(k), subSel = famSubSel(k), nd = S.szintek.parse(k || '').n || '2', nm = 'szs-srcm' + (++srcSeq);
     return '<div class="szs-src2"><div class="szs-srcm" role="radiogroup" aria-label="' + S.esc(S.t('Kérdések forrása')) + '">' +
-        '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="fam"' + (fam ? ' checked' : '') + '><span><b>' + S.t('👨‍👩‍👧 Családi kvíz') + '</b><small class="muted">' + S.t('Érdekességek mindenkinek – előre összeválogatva, témánként') + '</small></span></label>' +
+        '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="fam"' + (fam ? ' checked' : '') + '><span><b>' + S.t('🏡 Családi kvíz') + '</b><small class="muted">' + S.t('Érdekességek mindenkinek – előre összeválogatva, témánként') + '</small></span></label>' +
         '<label class="szs-sopt"><input type="radio" name="' + nm + '" value="all"' + (fam ? '' : ' checked') + '><span><b>' + S.t('📚 Teljes tananyag') + '</b><small class="muted">' + S.t('Tantárgyak, szintek, témák – a tesztközpont kérdései') + '</small></span></label></div>' +
       '<div class="szs-fam" data-n="' + nd + '"' + (fam ? '' : ' hidden') + '><div class="szs-fth">' + famThemes().map(function (t) {
           var ds = FAM_DESC[t.id] || t.desc || '', subs = (t.subs || []).filter(function (u) { return subCount(t, u.id) > 0; }), ss = subSel[t.id] || [], full = sel.indexOf(t.id) >= 0;
@@ -2244,8 +2248,8 @@
     }
     function headLine() {
       if (isLm()) { var lc = room.status === 'lobby' ? lobbyCfg() : lmc(); return modeName(lc) + ' · ' + srcLabel(lc) + ' · ' + (room.status === 'lobby' ? lc.n : qs().length) + S.t(' kérdés · ') + setTxt(lc.s, lc.x) + ' · ' + (lc.man ? S.t('kézi léptetés') : S.t('automatikus léptetés')); }
-      if (room.status === 'lobby') { var c = lobbyCfg(), nn = shownN({ lm: 0, n: isHost() && (!S.need || S.lazyReady) ? capN(c) : c.n }); return (c.cup && v3() ? cupName(c.cup) + ' · ' : '') + (c.d ? '🔥 ' + DH + ' · ' : c.gm ? gmName(c.gm) + ' · ' : '') + (isParty(c.gm) ? '' : labelFor(c.k, c) + ' · ') + nn + (c.d || isParty(c.gm) ? S.t(' kör · ') : S.t(' kérdés · ')) + cfgTime(c, longer(c)) + ' · ' + paceTxt2(c); }
-      return topicLabel(room) + ' · ' + nReal() + (isMixQ(qs()) || isParty(gmOf()) ? S.t(' kör · ') : S.t(' kérdés · ')) + ((gmOf() && gmTimeTxt(gmOf(), room.seconds, room.after_first)) || setTxt(room.seconds, room.after_first, (isMixQ(qs()) || !!gmOf()) && qs().some(function (x) { return x.sec > room.seconds; })));
+      if (room.status === 'lobby') { var c = lobbyCfg(), nn = shownN({ lm: 0, n: isHost() && (!S.need || S.lazyReady) ? capN(c) : c.n }); return (c.cup && v3() ? cupName(c.cup) + ' · ' : '') + (c.d ? '🔥 ' + DH + ' · ' : c.gm ? gmName(c.gm) + ' · ' : '') + (isParty(c.gm) ? '' : labelFor(c.k, c) + genTxt(c.d && (!c.ty || !c.ty.length || c.ty.some(function (t) { return GEN_Y[t]; }))) + ' · ') + nn + (c.d || isParty(c.gm) ? S.t(' kör · ') : S.t(' kérdés · ')) + cfgTime(c, longer(c)) + ' · ' + paceTxt2(c); }
+      return topicLabel(room) + genTxt(isMixQ(qs()) && qs().some(function (x) { return x && (GEN_Y[x.y] || x.mapq); })) + ' · ' + nReal() + (isMixQ(qs()) || isParty(gmOf()) ? S.t(' kör · ') : S.t(' kérdés · ')) + ((gmOf() && gmTimeTxt(gmOf(), room.seconds, room.after_first)) || setTxt(room.seconds, room.after_first, (isMixQ(qs()) || !!gmOf()) && qs().some(function (x) { return x.sec > room.seconds; })));
     }
     function head(sub) {
       return codeBar() + '<div class="szb-head"><div><h1>' + esc(room.title || S.t('Párbajszoba')) + '</h1><p class="muted"><span id="szb-hline">' + esc(headLine()) + '</span>' + (sub ? ' · ' + sub : '') + (cupIdx() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupIdx(), n: cupMatch().n }) : room.status === 'lobby' && cupLive() ? ' · ' + S.t('🏆 {k}. meccs / {n}', { k: cupLive().m.length + 1, n: cupLive().n }) : gm() ? ' · ' + S.t('{n}. játszma', { n: gm() + 1 }) : '') + '</p></div>' +
@@ -2480,7 +2484,7 @@
           elet: S.t('Gyors igaz/hamis kérdések a választott témából – mindenkinek <b>3 élete</b> van. Rossz vagy hiányzó válasz = −1 élet; akinek elfogy, kiesik (tovább nézheti). Helyes válasz <b>500</b> + legfeljebb <b>100</b> gyorsasági bónusz; aki a végén talpon marad, <b>+2000</b>.'),
           licit: S.t('Mindenki <b>1000</b> ponttal indul. Minden kérdés előtt látod a témát, és licitálsz: 100, 300, 500 vagy 💥 Mindent (az addigi pontod, legalább 500). Jó válasz = +tét, rossz vagy hiányzó = −tét (0 alá nem mehetsz). Aki nem licitál, 100-at tesz fel.'),
           blof: S.t('Minden kérdés két kör. <b>1.</b> Egy meglepő tény hiányos mondata: írj bele egy hihető kamut (45 mp). <b>2.</b> Megjelenik az összes kamu és a valódi – szavazz arra, amelyiket igazinak hiszed (20 mp; a sajátodra nem lehet). Az igazira szavazás <b>+1000</b>, minden játékos, aki a te kamudnak dőlt be, neked <b>+500</b>. Ha véletlenül az igazit írtad be, azonnal <b>+600</b>, és nem szavazol.'),
-          szaz: S.t('Egy hétköznapi kérdés, amire sokféle jó válasz van – írd be a legkézenfekvőbbet (30 mp). A válaszokat egy rangsorolt toplistához mérjük (a mi becslésünk): 1. hely <b>1000</b>, 2. 800, 3. 650, 4. 500, 5. 400, 6. 300, 7. 200, 8. 150 pont; a listán kívüli 0. Az elírást és a ragozást is felismerjük. 👨‍👩‍👧 Minden másik játékos, aki ugyanazt írta: <b>+100</b> (legfeljebb +300).')
+          szaz: S.t('Egy hétköznapi kérdés, amire sokféle jó válasz van – írd be a legkézenfekvőbbet (30 mp). A válaszokat egy rangsorolt toplistához mérjük (a mi becslésünk): 1. hely <b>1000</b>, 2. 800, 3. 650, 4. 500, 5. 400, 6. 300, 7. 200, 8. 150 pont; a listán kívüli 0. Az elírást és a ragozást is felismerjük. 🏡 Minden másik játékos, aki ugyanazt írta: <b>+100</b> (legfeljebb +300).')
         })[c.gm] + ' ' + (TXG[c.gm] ? '' : af) + '</p></div>';
       if (c.lm) return '<p class="muted szb-rules">' + S.t('📏 Szabályok: a kérdés és a válaszok a kivetítőn és a saját eszközödön is látszanak; koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + S.t('Helyes válasz:') + ' <b>' + esc(ptsTxt(c)) + '</b>' + (c.b ? S.t(' – minél gyorsabb vagy, annál több a bónusz.') : '.') + ' ' + af + ' ' + (c.man ? S.t('A következő kérdést a lobbimester indítja.') : '') + '</p>';
       return '<p class="muted szb-rules">' + S.t('📏 Szabályok: koppints a válaszra – 2 mp múlva magától elküldődik.') + ' ' + (S.kattintas ? S.kattintas.RULE + ' ' : '') + S.t('Helyes válasz:') + S.t(' <b>800 pont</b> + legfeljebb <b>160</b> gyorsasági bónusz – a pontosság számít a legtöbbet. ') + af + '</p>';
@@ -2927,7 +2931,7 @@
       }
       if (yy === 'sz' && my) {
         bi = my.g.r >= 0 ? '💯' : '❓'; txt = my.g.r >= 0 ? S.t('{n}. hely a listán!', { n: my.g.r + 1 }) : S.t('Nem volt a listán.');
-        if (my.fam) extra = '<span class="szp-surv">' + S.t('👨‍👩‍👧 Családi egyezés: +{p}', { p: fmtPts(my.fam) }) + '</span>';
+        if (my.fam) extra = '<span class="szp-surv">' + S.t('🤝 Egyezés a többiekkel: +{p}', { p: fmtPts(my.fam) }) + '</span>';
         if (!my.g.ok && my.fam) cls = 'part';
       }
       if (x && x.gm === 'licit' && yy === 'mc' && my) pt = sgn(my.p) + ' ' + S.t('pont') + ' <small>(' + S.t('tét: {p}', { p: fmtPts(my.stake || BETS[0]) }) + ')</small>';
@@ -3061,7 +3065,7 @@
       if (miss.length) fb += '<p class="szp-miss">' + S.t('❓ Nem volt a listán:') + ' ' + miss.map(function (p) { return '<span class="szp-au">' + emoOf(p) + ' ' + esc(p.nick) + ': „' + esc(sc[p.id].g.t) + '”</span>'; }).join(' ') + '</p>';
       return fb + ptsList(sc, function (r) {
         var e = r.e; if (!e || !r.a) return '—';
-        return '„' + esc(e.g.t) + '”' + (e.g.r >= 0 ? ' <small class="muted">' + S.t('{n}. hely', { n: e.g.r + 1 }) + '</small>' : '') + (e.fam ? ' <small class="muted">' + S.t('👨‍👩‍👧 +{p}', { p: fmtPts(e.fam) }) + '</small>' : '');
+        return '„' + esc(e.g.t) + '”' + (e.g.r >= 0 ? ' <small class="muted">' + S.t('{n}. hely', { n: e.g.r + 1 }) + '</small>' : '') + (e.fam ? ' <small class="muted">' + S.t('🏡 +{p}', { p: fmtPts(e.fam) }) + '</small>' : '');
       });
     }
     /* az eredményjelzés vége: utolsó kérdés / ⏭ Tovább most / ▶ Tovább (gazda) / várakozás */

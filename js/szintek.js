@@ -32,7 +32,7 @@
     { id: 'uni', ico: '🎓', t: S.t('Egyetem') },
     { id: 'szakma', ico: '🛠️', t: S.t('Szakmák') },
     { id: 'elet', ico: '🧭', t: S.t('Felnőtt élet és sport') },
-    { id: 'csal', ico: '👨‍👩‍👧', t: S.t('Családi kvíz (érdekességek)') }
+    { id: 'csal', ico: '🏡', t: S.t('Családi kvíz (érdekességek)') }
   ];
   /* nehézség (csak a „lv” mezővel bíró – Családi kvíz – kérdésekre hat): 'N:1' könnyű (egy válasz egyértelmű) ·
    * 'N:2' közepes (a 4-ből 2 hihető) · 'N:3' nehéz (mind a 4 hihető) · 'N:L' vegyes – minden szint, a meccsen könnyűtől

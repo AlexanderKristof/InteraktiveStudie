@@ -114,7 +114,7 @@ Object.keys(S.bank || {}).forEach(g => {
   });
 });
 
-/* 👨‍👩‍👧 Családi kvíz + igaz/hamis állítások */
+/* 🏡 Családi kvíz + igaz/hamis állítások */
 let csalCount = 0;
 const csalSeen = new Map();
 (S.csaladi || []).forEach(th => {
