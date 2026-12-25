@@ -99,6 +99,8 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16
 /* Általános elemek */
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .pad { padding: 20px; }
+/* a kártya tetején álló cím ne kapja meg a h2 általános felső margóját (üres sáv a cím fölött) */
+.card.pad > h2:first-child { margin-top: 0; }
 .muted { color: var(--muted); }
 .lead { font-size: 1.1rem; color: var(--fg-2); max-width: 70ch; }
 .btn {
@@ -6715,3 +6717,23 @@ body.szk-ov-open { overflow: hidden; }
 .nl-fsn { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent, #3b82f6); color: var(--accent-fg, #fff); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
 .nl-first li.ok .nl-fsn { background: #16a34a; }
 .nl-first .nl-inline input { flex: 1; min-width: 180px; }
+
+/* tanári napló: 👥 tantárgyi csoportok (supabase/naplo-10.sql), korhű értékelés (🔴 piros / ⚫ fekete pont) */
+.nl-out > th, .nl-out > td, li.nl-out > * { opacity: .6; }
+.nl-ac.nl-na { color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--line) 45%, transparent) 6px 7px); }
+.nl-grp { margin-top: 10px; }
+.nl-grpf { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; margin: 0; min-width: 0; }
+.nl-grpf legend { font-weight: 700; padding: 0 6px; }
+.nl-grpt { gap: 8px; align-items: center; margin: 4px 0 8px; }
+.nl-grpl { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.nl-grpl .nl-chk { margin: 0; padding: 8px 10px; min-height: 44px; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+.nl-grpl .nl-chk:has(input:checked) { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.nl-grpl .nl-chk input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+.nl-grpb[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.nl-rule { margin: 6px 0 10px; }
+.nl-pont { white-space: nowrap; font-weight: 700; font-size: .9rem; }
+:is(.nl-g, .nl-gb).gp { --gc: #dc2626; }
+:is(.nl-g, .nl-gb).gp.fekete_pont, .nl-gb.gp[data-v="fekete_pont"] { --gc: #334155; }
+.nl-gb.gt small { max-width: 9em; white-space: normal; text-align: center; }
+:root[data-theme="dark"] :is(.nl-g, .nl-gb).gp[data-v="fekete_pont"], :root[data-theme="dark"] .nl-g.gp.fekete_pont { --gc: #94a3b8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.nl-g, .nl-gb).gp[data-v="fekete_pont"], :root:not([data-theme="light"]) .nl-g.gp.fekete_pont { --gc: #94a3b8; } }

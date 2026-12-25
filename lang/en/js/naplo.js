@@ -24,6 +24,7 @@ STUDIE.addLang('en', {
 "Dátum": "Date",
 "Hónap": "Month",
 "Típus": "Type",
+"Pontok:": "Points:",
 "hiba": "error",
 "Te": "You",
 "ma": "today",
