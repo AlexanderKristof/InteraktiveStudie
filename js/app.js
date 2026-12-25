@@ -1193,8 +1193,21 @@
   /* ---------- offline mód (csak webszerverről futtatva) ---------- */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', function () {
-      var had = !!navigator.serviceWorker.controller, reloaded = false;
-      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }).catch(function () {});
+      var had = !!navigator.serviceWorker.controller, reloaded = false, t0 = Date.now(), touched = false;
+      /* ha a látogató még semmit nem csinált (friss megnyitás), az új változat sáv nélkül, azonnali újratöltéssel jön */
+      ['pointerdown', 'keydown', 'input', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () { touched = true; }, { once: true, capture: true, passive: true }); });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        reg.update();
+        /* 🔄 a nyitva hagyott lap is hamar értesüljön az új kiadásról: visszatéréskor (fül/alkalmazás előtérbe) és 15 percenként */
+        var last = Date.now();
+        var chk = function () { if (Date.now() - last > 60000 && navigator.onLine !== false) { last = Date.now(); reg.update().catch(function () {}); } };
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') chk(); });
+        setInterval(chk, 15 * 60000);
+        /* ha az új változat már települt és vár, azonnal életbe léphet (a sáv csak ezután, a controllerchange-nél jelenik meg) */
+        var skipW = function (w) { if (w && w.state === 'installed' && navigator.serviceWorker.controller) w.postMessage({ type: 'skip' }); };
+        skipW(reg.waiting);
+        reg.addEventListener('updatefound', function () { var w = reg.installing; if (w) w.addEventListener('statechange', function () { skipW(w); }); });
+      }).catch(function () {});
       /* új változat érkezett és átvette az irányítást: egy sáv jelenik meg, a látogató dönti el, mikor frissít
        * (a verziószám a logó mellett látszik: index.html .brand-ver = sw.js CACHE) */
       navigator.serviceWorker.addEventListener('controllerchange', function () {
@@ -1216,6 +1229,7 @@
       });
       function showBar() {
         if (reloaded || document.getElementById('upd-bar')) return;
+        if (!touched && Date.now() - t0 < 20000) { reloaded = true; location.reload(); return; }
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
         bar.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
