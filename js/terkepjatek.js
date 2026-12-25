@@ -657,8 +657,10 @@
 
   /* ---------------------------------------------------------------- FŐVÁROSOK */
   function gameFovaros(main, mapId) {
-    var M = prepMap(mapId), ROUNDS = 3, PER = 5;
-    var pool = shuf(easyPool(M).filter(function (o) { return o.cap; })), round = 0, total = 0, good = 0, miss = 0, ctl, sel = null, left = 0;
+    var M = prepMap(mapId), PER = 5;
+    var pool = shuf(easyPool(M).filter(function (o) { return o.cap; }));
+    /* kevés fővárosú térképen (pl. Óceánia) kevesebb kör – a kijelzés („1/N”) és a maximum is ehhez igazodik */
+    var ROUNDS = Math.max(1, Math.min(3, Math.floor(pool.length / PER))), round = 0, total = 0, good = 0, miss = 0, ctl, sel = null, left = 0;
     var hu = M.m.layer === 'hu';
     main.innerHTML = crumbs(MODES.fovaros.t) + '<h1>🏛️ ' + (hu ? S.t('Megyék és megyeszékhelyek') : S.t('Országok és fővárosok')) + ' <small class="muted">' + esc(M.m.t) + '</small></h1>' + mapChips('fovaros', mapId) +
       '<div class="tj-bar"><div class="tj-q" aria-live="polite"></div><div class="tj-stat"></div></div>' +

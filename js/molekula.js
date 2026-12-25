@@ -1297,6 +1297,7 @@
     var panel = main.querySelector('.mk-panel'), on = S.store.get('molekula.3d', true), viewer = null, tmr = 0;
     var tog = main.querySelector('#mk-3dtog');
     function upd3d() {
+      if (!main.contains(tog)) return; /* közben oldalt váltottunk */
       tog.textContent = on ? S.t('Elrejtés') : S.t('Megjelenítés');
       var host = main.querySelector('.mk-3dhost'), info = main.querySelector('.mk-3dinfo');
       if (!on) { host.innerHTML = ''; info.innerHTML = ''; viewer = null; return; }

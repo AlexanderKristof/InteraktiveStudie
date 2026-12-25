@@ -260,10 +260,11 @@
       return { it: it, id: it.id, dq: it.q, opts: shuf(opts, r) };
     });
   }
+  var wkBonus = null; /* a futó kör hetének bónusza (hétváltáson átnyúló körnél is a kör hetéé) */
   function points(ok, ms, sec) {
     if (!ok) return 0;
     var lim = sec * 1000, f = Math.max(0, Math.min(1, (lim - ms) / (lim - 3000)));
-    return BASE + Math.round(curBonus() * f / 10) * 10;
+    return BASE + Math.round((wkBonus != null ? wkBonus : curBonus()) * f / 10) * 10;
   }
 
   /* ---------- helyi adatok ---------- */
@@ -275,8 +276,17 @@
     var r = results(); r[key + '|' + lv] = o; S.store.set('heti.eredm', r);
   }
   function resultOf(key, lv) { return results()[key + '|' + lv] || null; }
-  function run() { return S.store.get('heti.futam', null); }
-  function setRun(o) { S.store.set('heti.futam', o); }
+  /* a félbehagyott éles kör SZINTENKÉNT (heti.futamok: { szint: futam }) – egy másik szinten indított kör ne törölje.
+   * (A régi, egyetlen heti.futam-ot olvassuk még, ha az adott szinté.) */
+  function runs() { var o = S.store.get('heti.futamok', null); return o && typeof o === 'object' ? o : {}; }
+  function run(lv) {
+    var r = runs()[lv]; if (r) return r;
+    var old = S.store.get('heti.futam', null); return old && old.lv === lv ? old : null;
+  }
+  function setRun(lv, o) {
+    var all = runs(); if (o) all[lv] = o; else delete all[lv]; S.store.set('heti.futamok', all);
+    var old = S.store.get('heti.futam', null); if (old && old.lv === lv) S.store.set('heti.futam', null);
+  }
 
   var BAD_EXACT = ['szar', 'szaros', 'buzi', 'pina', 'segg', 'seggfej', 'anyad', 'kurva', 'picsa', 'geci', 'fasz', 'cock', 'dick', 'cunt', 'twat', 'slut', 'whore', 'retard', 'fag', 'faggot', 'nazi', 'hitler'];
   var BAD_PART = ['fasz', 'geci', 'kurv', 'picsa', 'basz', 'bazdm', 'kocsog', 'ribanc', 'fuck', 'shit', 'bitch', 'nigg', 'cigany', 'asshole', 'motherf', 'buzik', 'pinas', 'szarh', 'hulye', 'idiota', 'nyomorek'];
@@ -443,17 +453,23 @@
   } });
 
   function hub(main, at) {
-    var wk = nowWeek(), prev = shiftKey(wk.key, -1), st = stats(), fr = run();
+    var wk = nowWeek(), prev = shiftKey(wk.key, -1), st = stats();
     var tab = S.store.get('heti.tab', S.level === 'egyetem' ? 'uni' : 'alt');
     var sugg = nick() || S.store.get('heti.nickjav', '');
     if (!sugg) { sugg = randomNick(); S.store.set('heti.nickjav', sugg); }
-    if (fr && fr.w !== wk.key) { setRun(null); fr = null; }
+    /* lejárt hét futamai: a mind a 10 kérdésre megválaszolt (de az „Eredmény” gombig el nem jutott) kör eredményként megmarad */
+    LV.forEach(function (l) {
+      var f = run(l.id); if (!f || f.w === wk.key) return;
+      var a = Array.isArray(f.ans) ? f.ans.slice(0, NQ) : [];
+      if (a.length >= NQ && !resultOf(f.w, l.id)) saveResult(f.w, l.id, { w: f.w, lv: l.id, s: a.reduce(function (x, y) { return x + (+y.p || 0); }, 0), c: a.filter(function (y) { return y.ok; }).length, ms: a.reduce(function (x, y) { return x + (+y.ms || 0); }, 0), d: Date.now(), done: 1, sent: 0 });
+      setRun(l.id, null);
+    });
     main.innerHTML = crumbs() + '<h1>' + S.t('🏆 Heti kihívás') + '</h1>' +
       '<p class="lead">' + S.t('Minden héten 10 új kérdés szintenként – és mindenki ugyanazt kapja. Szintenként egyszer játszhatsz élesben; utána gyakorolhatsz, de az már nem számít a ranglistán.') + '</p>' +
       '<div class="hk-week card pad"><div><b>📅 ' + esc(weekLabel(wk.key)) + '</b><br><small class="muted">⏳ ' + esc(leftText(wk.left)) + S.t(' – vasárnap éjfélkor jön az új sor.') + '</small></div>' +
       (st.streak ? '<div class="hk-streak" title="' + esc(S.t('Egymást követő hetek')) + '">🔥 ' + S.t('{n} hét sorozat', { n: st.streak }) + '</div>' : '') + '</div>' +
       '<div class="hk-levels">' + LV.map(function (l) {
-        var r = resultOf(wk.key, l.id), going = fr && fr.lv === l.id && !(r && r.done);
+        var r = resultOf(wk.key, l.id), fr = run(l.id), going = fr && fr.w === wk.key && !(r && r.done);
         return '<div class="hk-lv card pad' + (r && r.done ? ' done' : '') + '"><div class="hk-lv-ico" aria-hidden="true">' + l.ico + '</div><h2>' + esc(l.t) + '</h2>' +
           (r && r.done ? '<p class="hk-lv-score"><b>' + num(r.s) + '</b> ' + S.t('pont') + '<br><small class="muted">' + S.t('{c}/10 helyes · {s} mp', { c: r.c, s: Math.round(r.ms / 1000) }) + '</small></p>' +
             '<p class="hk-lv-st muted">' + (r.sent === 2 ? S.t('⌛ Nem került fel (lejárt a hét)') : r.sent === 3 ? S.t('⚠️ A szerver nem fogadta el az eredményt') : r.sent ? S.t('✔ Beküldve a ranglistára') : S.t('⏳ Beküldésre vár')) + '</p>' +
@@ -464,7 +480,7 @@
       '<details class="hk-rules card pad"><summary>' + S.t('ℹ️ Hogyan működik a pontozás?') + '</summary><ul>' +
       '<li>' + S.t('Helyes válasz: <b>800 pont</b>, plusz legfeljebb <b>{b} gyorsasági bónusz</b> – a pontosság számít a legtöbbet; minél hamarabb válaszolsz, annál több bónusz jár (az első 3 mp-ben a teljes).', { b: curBonus() }) + '</li>' +
       '<li>' + S.kattintas.RULE + ' ' + S.t('A pontot az utolsó kijelölésed idejével számoljuk, így a várakozás nem büntet.') + '</li>' +
-      '<li>' + S.t('Rossz válasz vagy lejárt idő: 0 pont. Egy hét egy szintjén legfeljebb <b>10 000 pont</b> szerezhető.') + '</li>' +
+      '<li>' + S.t('Rossz válasz vagy lejárt idő: 0 pont. Egy hét egy szintjén legfeljebb <b>{m} pont</b> szerezhető.', { m: num(NQ * (BASE + curBonus())) }) + '</li>' +
       '<li>' + S.t('Az éles kör félbe is hagyható, és később folytatható – de a közben elhagyott kérdés 0 pontot ér.') + '</li>' +
       '<li>' + S.t('Holtversenynél a gyorsabb (rövidebb összidő) áll előrébb.') + '</li></ul></details>' +
       '<section class="hk-sec"><h2>' + S.t('📊 Ranglista – ezen a héten') + '</h2>' +
@@ -549,9 +565,12 @@
   }
 
   /* ---------- játék ---------- */
+  var playN = 0;
   function play(main, lvId, prac) {
     var l = lvById(lvId), wk = nowWeek(), key = wk.key, at = location.hash, qs, ids = null;
-    var fr = !prac && run(), ans = [], tm = null, t0 = 0, locked = false, note = '', w = null, KV = S.kattintas;
+    wkBonus = bonusOf(key);
+    var my = ++playN; /* ha közben új kör indul (pl. ki- és visszanavigálás), a régi kör figyelői, időzítői leállnak */
+    var fr = !prac && run(lvId), ans = [], tm = null, t0 = 0, locked = false, note = '', w = null, KV = S.kattintas;
     if (!prac && resultOf(key, l.id) && resultOf(key, l.id).done) prac = true;
     var resume = !prac && fr && fr.w === key && fr.lv === l.id;
     /* folytatásnál a futamba mentett kérdések és opciósorrend; a frissítés előtt indult (azonosító nélküli) körnél a régi sor */
@@ -566,13 +585,14 @@
       if (!confirm(S.t('Indul az éles kör: 10 kérdés, kérdésenként {s} mp. Ezen a héten ezen a szinten csak ez számít. Kezdhetjük?', { s: l.sec }))) return;
       ans = [];
     }
-    function saveRun(seen) { var o = { w: key, lv: l.id, ans: ans, seen: seen }; if (ids) o.ids = ids; setRun(o); }
+    function saveRun(seen) { var o = { w: key, lv: l.id, ans: ans, seen: seen }; if (ids) o.ids = ids; setRun(l.id, o); }
+    function live() { return my === playN && alive(main, at); }
     if (!prac) saveRun(ans.length);
     var i = ans.length;
     function total() { return ans.reduce(function (a, x) { return a + x.p; }, 0); }
     function stopT() { if (tm) { clearInterval(tm); tm = null; } }
     function show() {
-      if (!alive(main, at)) { stopT(); return; }
+      if (!live()) { stopT(); return; }
       if (i >= NQ) return end();
       var x = qs[i]; locked = false;
       if (!prac) saveRun(i + 1);
@@ -583,7 +603,7 @@
         '<div class="hk-opts">' + x.opts.map(function (o, k) { return '<button type="button" class="hk-opt" data-k="' + k + '"><span class="hk-key">' + 'ABCD'.charAt(k) + '</span><span>' + S.inline(String(o.t)) + '</span></button>'; }).join('') + '</div>' +
         '<div class="hk-fb" aria-live="polite"></div><p class="hk-quit"><button type="button" class="btn sm" id="hk-quit">' + (prac ? S.t('✕ Kilépés') : S.t('⏸ Szünet (később folytatható)')) + '</button></p></div>';
       note = '';
-      w = KV.win({ buttons: function () { return main.querySelectorAll('.hk-opt'); }, commit: function (k, a) { if (alive(main, at)) answer(k, a); } });
+      w = KV.win({ buttons: function () { return main.querySelectorAll('.hk-opt'); }, commit: function (k, a) { if (live()) answer(k, a); } });
       main.querySelectorAll('.hk-opt').forEach(function (b) { b.addEventListener('click', function () { if (!locked) w.tap(+b.dataset.k); }); });
       main.querySelector('#hk-quit').addEventListener('click', function () {
         stopT();
@@ -596,7 +616,7 @@
       function tick() {
         stopT();
         tm = setInterval(function () {
-          if (!alive(main, at)) { stopT(); return; }
+          if (!live()) { stopT(); return; }
           var left = Math.max(0, l.sec * 1000 - (Date.now() - t0));
           bar.style.width = (left / (l.sec * 10)) + '%';
           bar.parentNode.classList.toggle('low', left < 5000);
@@ -607,7 +627,7 @@
       tick();
     }
     function onKey(e) {
-      if (!alive(main, at)) { document.removeEventListener('keydown', onKey); return; }
+      if (!live()) { document.removeEventListener('keydown', onKey); if (w && my !== playN) w.stop(); return; }
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
       var k = '1234'.indexOf(e.key); if (k < 0) k = 'abcd'.indexOf(String(e.key).toLowerCase());
       if (k >= 0 && !locked && main.querySelector('.hk-opt')) { e.preventDefault(); w.tap(k); }
@@ -621,6 +641,8 @@
       KV.mark(main.querySelectorAll('.hk-opt'), null);
       ans.push({ ok: ok ? 1 : 0, p: p, ms: ms, k: k });
       if (!prac) saveRun(ans.length);
+      /* a 10. válasznál azonnal eredmény: ha az „Eredmény 🏁” gombot már nem nyomja meg, akkor se vesszen el */
+      if (!prac && ans.length >= NQ) saveResult(key, l.id, { w: key, lv: l.id, s: total(), c: ans.filter(function (y) { return y.ok; }).length, ms: ans.reduce(function (q, y) { return q + y.ms; }, 0), d: Date.now(), done: 1, sent: 0 });
       if (!prac && S.srsRecord) S.srsRecord(x.dq.options && !x.it.term ? x.dq : { id: x.it.q.id, q: x.dq.q, options: x.opts.map(function (o) { return o.t; }), answer: x.opts.map(function (o) { return o.ok; }).indexOf(true), explain: x.dq.explain }, ok, { label: fromLabel(x.it).replace(/^\S+\s/, ''), href: x.it.t.href });
       main.querySelectorAll('.hk-opt').forEach(function (b) { var kk = +b.dataset.k; b.disabled = true; if (x.opts[kk].ok) b.classList.add('ok'); else if (kk === k) b.classList.add('bad'); });
       var fb = main.querySelector('.hk-fb');
@@ -636,7 +658,7 @@
       stopT(); document.removeEventListener('keydown', onKey);
       var s = total(), c = ans.filter(function (x) { return x.ok; }).length, ms = ans.reduce(function (a, x) { return a + x.ms; }, 0);
       if (!prac && !nick()) S.store.set('heti.nick', S.store.get('heti.nickjav', '') || randomNick());
-      if (!prac) { saveResult(key, l.id, { w: key, lv: l.id, s: s, c: c, ms: ms, d: Date.now(), done: 1, sent: 0 }); setRun(null); }
+      if (!prac) { saveResult(key, l.id, { w: key, lv: l.id, s: s, c: c, ms: ms, d: Date.now(), done: 1, sent: 0 }); setRun(l.id, null); }
       if (S.logActivity) S.logActivity('game', 'heti');
       var txt = S.t('🏆 Heti kihívás ({w}, {l}): {s} pont, {c}/10 helyes. Te mennyit érsz el?', { w: weekLabel(key), l: l.t, s: num(s), c: c });
       main.innerHTML = crumbs(S.t('Eredmény')) + '<div class="card pad hk-end"><div class="hk-end-ico" aria-hidden="true">' + (c === NQ ? '🎯' : s >= 7000 ? '🏆' : s >= 4000 ? '👏' : '💪') + '</div>' +

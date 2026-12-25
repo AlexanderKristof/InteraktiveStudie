@@ -941,7 +941,9 @@
       '<div class="widget card" id="dg-w"></div>' +
       S.t('<p class="muted">A hozzá tartozó leckéket a <a href="#/tantargy/digitalis">Digitális készségek</a> tantárgyban találod. Tipp: a betűméretet az egész oldalon a Beállítások → Megjelenés részben is nagyíthatod.</p></div>');
     function mount() {
-      var p = PAGES.filter(function (x) { return x[0] === tab; })[0], w = main.querySelector('#dg-w');
+      var p = PAGES.filter(function (x) { return x[0] === tab; })[0], old = main.querySelector('#dg-w');
+      /* új gazdaelem: a korábbi fül widgetjének eseménykezelői ne maradjanak rajta (felhalmozódnának) */
+      var w = old.cloneNode(false); old.parentNode.replaceChild(w, old);
       w.className = 'widget card'; w.innerHTML = '';
       try { S.widgets[p[2]](w, { set: 'mind' }); } catch (e) { w.innerHTML = S.t('<p class="muted">Hiba a gyakorló betöltésekor.</p>'); if (window.console) console.error(e); }
     }

@@ -358,7 +358,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .tb-fix p, .tb-fix ul { margin: 6px 0 0; }
 
 /* Párosító */
-.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pair-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.pair-grid .pair-btn { overflow-wrap: anywhere; hyphens: auto; }
 .pair-grid > div { display: grid; gap: 6px; align-content: start; }
 .pair-btn { text-align: left; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .pair-btn.sel { border-color: var(--accent); background: var(--accent-soft); }
@@ -716,7 +717,7 @@ table.gloss th { font-size: .8rem; color: var(--muted); }
 .lang-card { display: grid; gap: 6px; padding: 16px; text-decoration: none; color: var(--fg); }
 .lang-card .flag { font-size: 2.4rem; line-height: 1; }
 .lang-card small { color: var(--muted); }
-.lang-path { list-style: none; padding: 10px 0 30px; margin: 0; display: grid; gap: 18px; justify-items: center; }
+.lang-path { list-style: none; padding: 10px 0 30px; margin: 0; overflow-x: clip; display: grid; gap: 18px; justify-items: center; }
 .lp-node { display: flex; align-items: center; gap: 14px; transform: translateX(var(--off, 0)); width: min(100%, 360px); }
 .lp-btn { width: 68px; height: 68px; flex: none; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.8rem; background: var(--line); box-shadow: 0 6px 0 color-mix(in srgb, var(--fg) 20%, transparent); transition: transform .1s; }
 .lp-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 color-mix(in srgb, var(--fg) 20%, transparent); }
@@ -830,9 +831,9 @@ table.gloss th { font-size: .8rem; color: var(--muted); }
 .builds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
 /* 🧩 Kérdés-összeállító */
-.osz-layout { display: grid; grid-template-columns: 1fr 320px; gap: 14px; align-items: start; }
+.osz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
 .osz-cart { position: sticky; top: 120px; }
-@media (max-width: 900px) { .osz-layout { grid-template-columns: 1fr; } .osz-cart { position: static; } }
+@media (max-width: 900px) { .osz-layout { grid-template-columns: minmax(0, 1fr); } .osz-layout > * { min-width: 0; } .osz-layout select { max-width: 100%; } .osz-cart { position: static; } }
 .osz-search input[type=search], .osz-search select, .osz-cart input { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; }
 .osz-bar { justify-content: space-between; align-items: center; margin: 14px 0 6px; gap: 8px; flex-wrap: wrap; }
 .osz-topic { border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; }

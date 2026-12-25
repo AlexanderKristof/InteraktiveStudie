@@ -960,7 +960,7 @@
         (ropts.student ? '<p style="margin:0 0 4px"><b>' + esc(ropts.student) + '</b> · ' + esc(new Date().toLocaleString(S.locale || 'hu-HU')) + '</p>' : '') +
         '<p class="muted">' + S.t('{ok} helyes válasz {n} kérdésből', { ok: ok, n: qs.length }) + ' · ' + S.t('{m} perc {s} mp', { m: Math.floor(secs / 60), s: secs % 60 }) + ' · ' + (mode === 'vizsga' ? S.t('vizsga mód') : S.t('azonnali visszajelzés')) + '</p>' +
         (helped ? '<p class="ts-helpsum">' + S.t('💡 {n} kérdésnél kértél segítséget.', { n: helped }) + '</p>' : '') +
-        '<div class="row">' + (wrong.length ? '<button type="button" class="btn primary" id="ts-redo">' + S.t('↻ A hibásak újra ({n})', { n: wrong.length }) + '</button>' : '') +
+        '<div class="row">' + (wrong.length && kind !== 'osztaly' ? '<button type="button" class="btn primary" id="ts-redo">' + S.t('↻ A hibásak újra ({n})', { n: wrong.length }) + '</button>' : '') +
         (ropts.backHref ? '<a class="btn" href="' + ropts.backHref + '">← Vissza: ' + esc(ropts.backLabel || '') + '</a>' : '<button type="button" class="btn" id="ts-again">' + S.t('Ugyanezek a témák, új kérdésekkel') + '</button><a class="btn" href="#/teszt">' + S.t('Új beállítás') + '</a>') + '</div></div></div>' +
         '<h2>' + S.t('Témánként') + '</h2><div class="ts-topicres">' + Object.keys(byTopic).map(function (k) {
           var b = byTopic[k], p = Math.round(b.ok / b.n * 100);
@@ -970,7 +970,7 @@
         '<div id="ts-review" class="ts-reviews"></div>';
       main.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { filter = b.dataset.f; paintReview(); }); });
       var rd = main.querySelector('#ts-redo');
-      if (rd) rd.addEventListener('click', function () { run(main, S.shuffle(wrong.map(function (x) { return { q: x.q, g: x.g, t: x.t }; })), mode); });
+      if (rd) rd.addEventListener('click', function () { run(main, S.shuffle(wrong.map(function (x) { return { q: x.q, g: x.g, t: x.t }; })), mode, kind, ropts); });
       var ag = main.querySelector('#ts-again');
       if (ag) ag.addEventListener('click', function () { S.pageTeszt(main, {}); main.querySelector('#ts-start').click(); });
       paintReview();

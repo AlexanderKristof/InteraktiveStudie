@@ -280,7 +280,7 @@
     var xs = sp.xs, n = xs.length, all = [];
     sp.series.forEach(function (s) { s.vals.forEach(function (v) { if (isFinite(v)) all.push(v); }); });
     if (sp.zero !== false) all.push(0);
-    if (sp.hline) all.push(sp.hline.v);
+    if (sp.hline && isFinite(sp.hline.v)) all.push(sp.hline.v); else if (sp.hline) sp.hline = null;
     var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
     if (mx === mn) mx = mn + 1;
     var st = niceStep((mx - mn) / 4), lo = Math.floor(mn / st) * st, hi = Math.ceil(mx / st) * st;

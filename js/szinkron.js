@@ -216,6 +216,12 @@
   }
   var SPECIAL = {
     'heti.futam': function (a, b) { return runLen(b) > runLen(a) ? b : a; },
+    /* szintenkénti futamok: szintenként a hosszabb */
+    'heti.futamok': function (a, b) {
+      var o = {}; a = a && typeof a === 'object' ? a : {}; b = b && typeof b === 'object' ? b : {};
+      Object.keys(a).concat(Object.keys(b)).forEach(function (k) { o[k] = runLen(b[k]) > runLen(a[k]) ? b[k] : a[k]; });
+      return o;
+    },
     'heti.eredm': function (a, b) {
       if (!a || typeof a !== 'object' || !b || typeof b !== 'object') return a || b;
       var r = {}; Object.keys(a).forEach(function (k) { if (!badProp(k)) r[k] = a[k]; });
