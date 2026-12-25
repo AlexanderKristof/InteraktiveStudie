@@ -931,7 +931,7 @@
       var evs = inPeriod().filter(function (e) { return e.member_id === id; }), st = compute([m], evs), x = st.M[id], p = pct(x.c, x.t);
       var days = {}; evs.forEach(function (e) { var d = new Date(evTime(e)); d.setHours(0, 0, 0, 0); days[d.getTime()] = (days[d.getTime()] || 0) + (e.score || 0); });
       var dk = [], t0 = new Date(); t0.setHours(0, 0, 0, 0);
-      for (var i = 13; i >= 0; i--) dk.push(t0.getTime() - i * 864e5);
+      for (var i = 0; i < 14; i++) { dk.unshift(t0.getTime()); t0.setDate(t0.getDate() - 1); } /* naptári napok (óraátállításkor is éjfél) */
       var mx = Math.max.apply(null, dk.map(function (d) { return days[d] || 0; }).concat([1]));
       return '<p><button type="button" class="btn" id="ot-back">' + S.t('← Vissza') + '</button></p><div class="card pad ot-prof"><h2>' + esc(m.nick) + (cls.host_id === m.user_id ? ' 👑' : '') + (me && me.id === id ? ' (te)' : '') + '</h2>' +
         '<p class="muted">Tag ' + new Date(m.joined_at).toLocaleDateString(S.locale || 'hu-HU') + S.t(' óta</p>') +
@@ -979,7 +979,7 @@
           '<label class="ot-f"><span>' + S.t('Beceneved ebben a tanulószobában') + '</span><input id="ot-nn" maxlength="20" value="' + esc(me.nick) + '"></label><p><button type="button" class="btn" id="ot-nnb">' + S.t('💾 Becenév mentése') + '</button></p>' +
           '<label class="ot-check"><input type="checkbox" id="ot-on"' + (lm.on !== false ? ' checked' : '') + '> ' + S.t('Az eredményeim automatikusan bekerülnek ebbe a tanulószobába') + '</label>' +
           '<p class="muted">' + S.t('Ha több tanulószobának is tagja vagy, mindegyikbe bekerülnek – itt tanulószobánként kikapcsolhatod.') + '</p>' +
-          '<h3>' + S.t('🔒 Adataim') + '</h3><p class="muted">' + (loadedFrom ? S.t('Ebben a tanulószobában a kiválasztott időszakban ennyi eredményed van:') : S.t('Ebben a tanulószobában ennyi eredményed van:')) + ' <b>' + inPeriod().filter(function (e) { return e.member_id === me.id; }).length + '</b>' + S.t('. A tagok látják a becenevedet és az eredményeidet.') + '</p>' +
+          '<h3>' + S.t('🔒 Adataim') + '</h3><p class="muted">' + (period !== 'mind' ? S.t('Ebben a tanulószobában a kiválasztott időszakban ennyi eredményed van:') : S.t('Ebben a tanulószobában ennyi eredményed van:')) + ' <b>' + inPeriod().filter(function (e) { return e.member_id === me.id; }).length + '</b>' + S.t('. A tagok látják a becenevedet és az eredményeidet.') + '</p>' +
           '<div class="ot-acts"><button type="button" class="btn ot-danger" id="ot-wipe">' + S.t('🗑 Eredményeim törlése') + '</button>' +
           (isHost() ? '' : '<button type="button" class="btn ot-danger" id="ot-leave">' + S.t('🚪 Kilépés (az adataim törlésével)') + '</button>') + '</div>' +
           (isHost() ? '<p class="muted">' + S.t('Létrehozóként nem léphetsz ki – ha már nincs rá szükség, archiváld a tanulószobát.') + '</p>' : '') + '<p class="ot-msg" id="ot-sm" role="alert"></p></div>';

@@ -1336,10 +1336,11 @@
   var GSEL = 'id,student_id,subject_id,column_id,date,kind,category,value,text_grade,weight,topic,created_by,created_at,updated_by,updated_at';
 
   /* a PostgREST egyszerre legfeljebb 1000 sort ad: lapozva töltjük le (azonosító szerint rendezve) */
-  function fetchAll(mk) {
+  function fetchAll(mk, ord) {
     var out = [];
     function page(i) {
-      return q(mk().order('id', { ascending: true }).range(i, i + 999)).then(function (r) {
+      var b = mk(); (ord || ['id']).forEach(function (o) { b = b.order(o, { ascending: true }); });
+      return q(b.range(i, i + 999)).then(function (r) {
         r = r || []; out = out.concat(r);
         return r.length === 1000 && i < 49000 ? page(i + 1000) : out;
       });
@@ -2356,7 +2357,8 @@
       var lo = '9999', hi = '0000', pids = {};
       show.forEach(function (e) { if (e.date_from < lo) lo = e.date_from; if (e.date_to > hi) hi = e.date_to; if (e.created_by) pids[e.created_by] = 1; });
       return Promise.all([
-        show.length ? q(sb.from('naplo_attendance').select('lesson_id,student_id,subject_id,date,status,late_minutes,justification').eq('class_id', c.id).neq('status', 'jelen').gte('date', lo).lte('date', hi)) : Promise.resolve([]),
+        /* lapozva: egy tanévnyi hiányzás az 1000 soros szerverkorlátot is meghaladhatja */
+        show.length ? fetchAll(function () { return sb.from('naplo_attendance').select('lesson_id,student_id,subject_id,date,status,late_minutes,justification').eq('class_id', c.id).neq('status', 'jelen').gte('date', lo).lte('date', hi); }, ['lesson_id', 'student_id']) : Promise.resolve([]),
         Object.keys(pids).length ? q(sb.from('naplo_profiles').select('user_id,display_name').in('user_id', Object.keys(pids))) : Promise.resolve([])
       ]).then(function (r) {
         var att = r[0] || [], lids = {}; att.forEach(function (a) { lids[a.lesson_id] = 1; });
