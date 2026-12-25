@@ -90,6 +90,7 @@
   function stopAll() { seqTok++; if (au) { au.onended = au.onerror = null; au.pause(); } mark(playEl, false); playEl = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   var seqTok = 0;
   /* a hangerő-csúszka (eszköztár, kivetítő, kvíz): azonnal hat a szóló hangra is */
+  if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('input', function (e) {
     var r = e.target; if (!r || !r.closest || !r.closest('.szk-vol')) return;
     var v = Math.max(0, Math.min(100, +r.value || 0)); setSt('vol', v / 100);
@@ -98,10 +99,11 @@
     [].forEach.call(document.querySelectorAll('.szk-vol'), function (l) { var i = l.querySelector('input'); if (i !== r) i.value = v; l.querySelector('span').textContent = v ? '🔉' : '🔇'; });
   });
   /* ⏹ más oldalra lépve, vagy ha a lap a háttérbe kerül / bezárul, a felolvasás magától leáll */
-  var lastHash = location.hash;
+  var lastHash = window.location ? location.hash : '';
   window.addEventListener('hashchange', function () { if (location.hash !== lastHash) { lastHash = location.hash; stopAll(); } });
   window.addEventListener('pagehide', stopAll);
   document.addEventListener('visibilitychange', function () { if (document.hidden) stopAll(); });
+  }
   function playSeq(keys, root) {
     var tok = ++seqTok, i = 0;
     (function next() {
