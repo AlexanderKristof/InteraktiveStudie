@@ -914,7 +914,7 @@
       '</ol></section>';
   }
   /* a fenti űrlap: vesszővel több tantárgy is felvehető egyszerre, a tanár önmaga */
-  document.addEventListener('submit', function (ev) {
+  if (typeof document !== 'undefined') document.addEventListener('submit', function (ev) {
     if (!ev.target || ev.target.id !== 'nl-fsf') return;
     ev.preventDefault();
     var f = ev.target, main = f.closest('main') || document.getElementById('main'), cid = (location.hash.match(/#\/naplo\/o\/([0-9a-f-]{36})/) || [])[1];
