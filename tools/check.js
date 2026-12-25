@@ -330,6 +330,16 @@ Object.keys(S.tr || {}).forEach(kind => {
 console.log('Tantárgyak: ' + S.subjects.length + ', leckék: ' + lessonCount + ', leckekvíz-kérdések: ' + quizCount + ', kérdésbank: ' + bankCount + ', családi kvíz: ' + csalCount + ', igaz/hamis állítás: ' + (S.igazHamis || []).length);
 console.log('Modellek: ' + Object.keys(S.models).length + ', egyetemi kurzusok: ' + (S.courses || []).length + ', szakszavak: ' + termCount + ', hibakeresők: ' + Object.keys(S.troubles || {}).length + ', tények: ' + (S.facts || []).length + ', nyelvek: ' + (S.langCourses || []).length);
 console.log('Fordítások: felületi kulcsok ' + trCount.dict + ', tantárgyak ' + trCount.subjects + ', leckék ' + trCount.lessons + ', leckekvíz ' + trCount.quiz + ', modellek ' + trCount.models + ' (' + trCount.parts + ' alkatrész), tények ' + trCount.facts);
+/* 🖼️ képes szókártyák: formai ellenőrzés + a generált index (data/szokartya/index.js) frissessége (tools/szokartya.js) */
+try {
+  const szk = require('./szokartya.js').load();
+  szk.errs.forEach(e => errors.push('data/szokartya/' + e));
+  const ip = path.join(__dirname, '..', 'data/szokartya/index.js');
+  const ix = fs.existsSync(ip) ? fs.readFileSync(ip, 'utf8') : '';
+  szk.topics.forEach(t => { if (ix.indexOf('"v":"' + t.hash + '"') < 0) errors.push('data/szokartya/index.js: elavult (' + t.id + ') – futtasd: node tools/szokartya.js'); });
+  const na = szk.warns.filter(w => /hangfájl/.test(w)).length;
+  if (na) warns.push('képes szókártyák: ' + na + ' hangfájl hiányzik (python3 tools/szokartya-hang.py <modellmappa>)');
+} catch (e) { errors.push('szokartya.js: ' + e.message.slice(0, 200)); }
 /* 📏 válaszhossz: a helyes válasz soha ne legyen szigorúan a leghosszabb (tools/valaszhossz.js; tudatos kivétel: hl: 1) */
 try {
   var vh = require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'valaszhossz.js'), '--json', path.join(require('os').tmpdir(), 'mitudi-vh.json')], { encoding: 'utf8', maxBuffer: 64 << 20 });

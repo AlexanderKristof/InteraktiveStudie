@@ -192,6 +192,7 @@
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>Nyelvek</span></nav>' +
       '<section class="lang-hero"><h1>' + S.t('🗣️ Nyelvtanulás játékosan') + '</h1><p class="lead">Rövid, 3–5 perces körök: szavak, mondatépítés, hallás utáni értés, párosítás. ' +
       'Napi pár kör, és a sorozatod nő!</p>' + statsBar(st, d) + '</section>' +
+      '<p class="card pad"><a href="#/szokartyak"><b>' + S.t('🖼️ Képes szókártyák – angol') + '</b></a> – ' + S.t('angol szavak rajzzal és kiejtéssel (amerikai vagy brit), 1–8. évfolyam') + '</p>' +
       LANG_GROUPS.map(function (g) {
         var list = S.langCourses.filter(function (c) { return (LANG_GROUP_OF[c.id] || 'europa') === g[0]; });
         list.sort(function (x, y) { return ord(x) - ord(y); });
@@ -218,7 +219,7 @@
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><a href="#/nyelvek">Nyelvek</a><span>›</span><span>' + esc(c.title) + '</span></nav>' +
       '<section class="lang-hero"><h1>' + c.flag + ' ' + esc(c.title) + '</h1>' + (c.intro ? '<p class="lead">' + S.inline(c.intro) + '</p>' : '') +
       statsBar(streak(), daily()[today()] || 0) + '<p style="margin:8px 0 0">⭐ ' + (p.xp || 0) + ' XP ebben a nyelvben</p></section>' +
-      '<div id="lang-voice"></div>' + reviewBar(c, p) +
+      '<div id="lang-voice"></div>' + (c.id === 'angol' ? '<p><a class="btn" href="#/szokartyak">' + S.t('🖼️ Képes szókártyák (rajz + kiejtés)') + '</a></p>' : '') + reviewBar(c, p) +
       '<ol class="lang-path">' + c.units.map(function (u, i) {
         var lv = p.units[u.id] || 0, cur = i === next;
         return '<li class="lp-node' + (lv >= MAXLV ? ' done' : lv ? ' started' : '') + (cur ? ' current' : '') + '" style="--off:' + [0, 40, 60, 40, 0, -40, -60, -40][i % 8] + 'px">' +

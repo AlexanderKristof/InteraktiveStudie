@@ -3442,6 +3442,14 @@
       }).catch(function () { cb(false); });
     });
   };
+  /* 🖼️ a belépett (fiókos) felhasználó kliense más moduloknak (pl. js/szokartya.js: tanári gyűjtemények).
+   * cb(sb, session) – internet / belépés nélkül cb(null, null), belépve, de munkamenet nélkül cb(sb, null). */
+  S.naploClient = function (cb) {
+    loadLib(function (err) {
+      if (err || !sb) { cb(null, null); return; }
+      sb.auth.getSession().then(function (r) { cb(sb, (r && r.data && r.data.session) || null); }, function () { cb(sb, null); });
+    });
+  };
   /* kijelentkezés a fejléc 👤 menüjéből: a napló kliensét betöltjük, kilépünk; hiba esetén a helyi munkamenetet töröljük */
   /* 🔒 az Újdonságok feloldó kulcsa (supabase/naplo-8.sql) – csak a főadmin kapja meg, mindenki más null-t */
   S.naploNewsKey = function (cb) {

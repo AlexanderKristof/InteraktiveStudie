@@ -170,6 +170,7 @@
       ['karrier', '💼', 'Karrier-műhely', 'Interjú-szimulátor, helyzetgyakorlatok, Eisenhower-mátrix és prezentáció-időzítő', 'szakma felnott egyetem'],
       ['szamolas', '🔢', 'Számolás játszva', 'Szorzótábla, fejszámolás, óra, pénz és pizzatörtek 6–10 éveseknek', 'alt'],
       ['mesek', '📖', 'Felfedező mesék', 'Interaktív mesék, amelyekben te döntesz – természet, test, történelem, biztonság', 'alt'],
+      ['szokartyak', '🖼️', 'Képes szókártyák – angol', 'Angol szavak saját rajzzal és kiejtéssel (amerikai vagy brit), 1–8. évfolyam – tanároknak gyűjteménnyel, kivetítővel', 'alt tanar'],
       ['fuzetek', '📚', 'Miért? Hogyan? – képes füzetek', 'Lapozható, rajzos füzetek kvízzel és matricagyűjtéssel 6–12 éveseknek', 'alt'],
       ['projektek', '🏕️', 'Táborok és projektek', 'Többhetes, lépésről lépésre vezetett projektek oklevéllel és tábori programmal', 'alt kozep'],
       ['kvizest', '🎉', 'Családi kvízest', 'Több játékos egy képernyőn, mindenki a saját korának megfelelő kérdést kapja', 'alt felnott tanar'],
