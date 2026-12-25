@@ -1,5 +1,6 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) data/szokartya/index.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
+" év ": " years ",
 "óra": "hour",
 "Föld": "Earth",
 "Mars": "Mars",
@@ -40,16 +41,19 @@ STUDIE.addLang('en', {
 "van": "there is",
 "Technológia": "Technology",
 "póló": "T-shirts",
+"hónap": "months",
 "új": "new",
 "büszke": "proud",
 "fáradt": "tired",
 "szomorú": "sad",
+"magányos": "lonely",
 "ezüst": "silver",
 "felé": "towards",
 "elem": "elements",
 "Hangszerek": "Instruments",
 "alatt": "in",
 "tabletta": "tablets",
+"év": "year",
 "narancs": "orange",
 "arany": "gold",
 "Szaturnusz": "Saturn"

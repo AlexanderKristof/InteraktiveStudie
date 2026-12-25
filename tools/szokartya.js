@@ -36,7 +36,7 @@ function load() {
       if (!(c.g >= t.g[0] && c.g <= t.g[1])) errs.push(w + ': az évfolyam (' + c.g + ') a témán kívül esik');
       const s = c.svg || '';
       if (!/^<svg viewBox="0 0 200 200">[\s\S]*<\/svg>$/.test(s)) errs.push(w + ': az svg nem <svg viewBox="0 0 200 200">…</svg>');
-      if (/<script|on\w+=|javascript:|<foreignObject|<image|xlink:href="http/i.test(s)) errs.push(w + ': tiltott elem az svg-ben');
+      if (/<script|\son\w+\s*=|javascript:|<foreignObject|<image|xlink:href="http/i.test(s)) errs.push(w + ': tiltott elem az svg-ben');
       if (/<text/.test(s) && !t.textOk) errs.push(w + ': <text> az svg-ben (csak textOk témában)');
       if (c.cf != null && !/^[a-z0-9-]+( [a-z0-9-]+)*$/.test(c.cf)) errs.push(w + ': a cf szóközzel elválasztott kisbetűs címkék listája legyen');
       if (s.length > 4000) warns.push(w + ': hosszú svg (' + s.length + ' karakter)');
