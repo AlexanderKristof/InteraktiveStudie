@@ -322,7 +322,7 @@
     main.innerHTML = crumbs([[T(m.title)]]) + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Kártyák betöltése…') + '</div>';
     loadTopic(id, function (t) {
       if (!alive(main, at)) return;
-      if (!t) { main.innerHTML = crumbs([[T(m.title)]]) + '<p class="szk-note">' + T('A kártyák most nem tölthetők le. Ellenőrizd az internetkapcsolatot, és próbáld újra.') + '</p>'; return; }
+      if (!t) { main.innerHTML = crumbs([[T(m.title)]]) + '<p class="szk-note">' + (location.protocol === 'file:' ? T('A képes szókártyák rajzai és hangjai az egyfájlos (letöltött) változatban nem érhetők el – nyisd meg a <a href="https://mitudi.hu/#/szokartyak">mitudi.hu</a> oldalon (egyszeri megnyitás után internet nélkül is működik).') : T('A kártyák most nem tölthetők le. Ellenőrizd az internetkapcsolatot, és próbáld újra.')) + '</p>'; return; }
       colInit(function () { if (alive(main, at)) render(); });
       var g = +(params && params.g) || 0, all = false, hl = params && params.w;
       function items() {
