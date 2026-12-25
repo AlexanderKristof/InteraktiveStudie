@@ -9,6 +9,7 @@ STUDIE.addLang('en', {
 "Összesen": "Total",
 "📚 Tantárgyak": "📚 Subjects",
 "Osztály": "Class",
+"← Vissza": "← Back",
 "🗄 Archiválás": "🗄 Archive",
 "üres hely": "empty space",
 "✏️ Szerkesztés": "✏️ Edit",

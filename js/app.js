@@ -1094,7 +1094,15 @@
         '<p class="fk-btns"><a class="btn primary" href="#/naplo">' + T('📒 Naplóm') + '</a><a class="btn" href="#/naplo/jelszo">' + T('🔑 Jelszó') + '</a><button type="button" class="btn" id="fk-out">' + T('🚪 Kilépés') + '</button></p>'
       : '<p class="muted fk-note">' + T('Fiók csak a 📒 Tanári naplóhoz kell (tanár, szülő, diák). Minden más fiók nélkül, ingyen működik.') + '</p>' +
         '<p class="fk-btns"><a class="btn primary" href="#/naplo?mod=login">' + T('🔑 Belépés') + '</a><a class="btn" href="#/naplo?mod=reg">' + T('✨ Regisztráció') + '</a></p>';
-    return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc +
+    /* 🍎 tanári eszközök: jóváhagyott tanárnak (a napló jegyzi meg: 'naplo.tanar') vagy aki „Tanár vagyok”-ot választott */
+    var tanar = (u && S.store.get('naplo.tanar', false)) || (!szulo && cur === 'tanar');
+    var tools = tanar ? '<div class="fk-teach"><h3 class="fk-h3">' + T('🍎 Tanári eszközök') + '</h3><div class="fk-tgrid">' +
+      '<a class="fk-tool" href="#/szokartyak/gyujtemenyek"><b>⭐</b><span>' + T('Kedvencek és gyűjtemények') + '</span></a>' +
+      '<a class="fk-tool" href="#/szokartyak/sajat"><b>📸</b><span>' + T('Saját kártyáim') + '</span></a>' +
+      '<a class="fk-tool" href="#/szokartyak"><b>🖼️</b><span>' + T('Képes szókártyák') + '</span></a>' +
+      '<a class="fk-tool" href="#/naplo"><b>📒</b><span>' + T('Tanári napló') + '</span></a></div></div>' : '';
+    var write = '<a class="btn fk-write" href="#/naplo/uzenet?honnan=' + encodeURIComponent((location.hash || '#/').slice(0, 120)) + '">' + T('💬 Írj nekünk – ötlet, hiba, vélemény') + '</a>';
+    return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc + tools + write +
       '<h3 class="fk-h3">' + T('Ki vagy?') + '</h3><p class="muted fk-note">' + T('Ehhez igazítjuk a kezdőlapot és az ajánlott tantárgyakat.') + '</p>' +
       '<div class="fk-roles">' + roles + '</div>' +
       '<p class="fk-links"><a href="#/haladas">' + T('📈 Haladásom') + '</a><a href="#/beallitasok">' + T('⚙️ Beállítások') + '</a><a href="#/naplosugo">' + T('📘 Napló súgó') + '</a>' +
@@ -1128,6 +1136,7 @@
           toast(T('🚪 Kijelentkeztél a Tanári naplóból.'));
           if (/^#\/naplo/.test(location.hash)) { if (location.hash === '#/naplo') route(); else location.hash = '#/naplo'; }
         };
+        S.store.set('naplo.tanar', false);
         var local = function () { try { localStorage.removeItem('mitudi-naplo-auth'); } catch (x) { /* */ } done(); };
         if (/^https?:$/.test(location.protocol)) csNeed(function () { if (S.naploSignOut) S.naploSignOut(done); else local(); });
         else local();

@@ -22,6 +22,25 @@
   function idx() { return S.szkIndex || { topics: [], words: [] }; }
   function topicMeta(id) { return idx().topics.filter(function (t) { return t.id === id; })[0] || null; }
   function word(c) { return acc() === 'uk' && c.uk ? c.uk : c.en; }
+  /* 🇬🇧→🇭🇺 irány: 'en' = angolt tanulok (alap), 'hu' = magyart tanulok (angol anyanyelvűeknek: a magyar szó szól) */
+  function dir() { return st().dir === 'hu' ? 'hu' : 'en'; }
+  /* a kimondható magyar alak: a kártya hs mezője, vagy a jelentés első tagja zárójeles megjegyzés nélkül */
+  function huWord(c) {
+    if (c.hs) return c.hs;
+    var x = String(c.hu || '').split(',')[0].replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    return x || String(c.hu || '');
+  }
+  function front(c) { return dir() === 'hu' ? huWord(c) : word(c); }
+  function back(c) { return dir() === 'hu' ? word(c) : c.hu; }
+  function fLang() { return dir() === 'hu' ? 'hu' : 'en'; }
+  function bLang() { return dir() === 'hu' ? 'en' : 'hu'; }
+  /* magyart tanulóknak a kezelőfelület angolul (a fordítás nélküli felületen is) */
+  function L(hu, en, v) { return dir() === 'hu' ? (v ? en.replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }) : en) : T(hu, v); }
+  /* kép: saját kártyánál a feltöltött kép (csak „data:image/…” – más forrás nem), egyébként a beépített SVG-rajz */
+  function pic(c) {
+    if (c.img) return /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(c.img) ? '<img class="szk-img" src="' + c.img + '" alt="" draggable="false">' : '';
+    return svgOf(c.svg);
+  }
   /* 🔉 hangerő (0–1, eszközönként megjegyezve) – a hangfájlra és a gépi felolvasóra is */
   function vol() { var v = st().vol; return v == null || !isFinite(+v) ? 1 : Math.max(0, Math.min(1, +v)); }
   function volHtml() {
@@ -68,6 +87,13 @@
   function mark(el, on) { if (el) el.classList.toggle('szk-playing', !!on); }
   function ttsSay(text, done) {
     if (!('speechSynthesis' in window)) { if (done) done(); return; }
+    if (dir() === 'hu') {
+      var hv = speechSynthesis.getVoices().filter(function (v) { return /^hu/i.test(v.lang); });
+      var h = new SpeechSynthesisUtterance(text); h.lang = 'hu-HU'; h.rate = 0.85; h.volume = vol();
+      var hb = hv.filter(function (v) { return /natural|neural|online|google|noemi|noémi|mariska/i.test(v.name); })[0] || hv[0]; if (hb) h.voice = hb;
+      h.onend = h.onerror = function () { if (done) done(); };
+      speechSynthesis.cancel(); speechSynthesis.speak(h); return;
+    }
     var want = acc() === 'uk' ? /^en[-_]GB/i : /^en[-_]US/i;
     var vs = speechSynthesis.getVoices().filter(function (v) { return want.test(v.lang); });
     var best = vs.filter(function (v) { return /natural|neural|online|google|samantha|serena|libby|sonia|aria|jenny/i.test(v.name); })[0] || vs[0];
@@ -81,11 +107,17 @@
     if (au) { au.onended = au.onerror = null; au.pause(); }
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
-    var a = new Audio('audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3');
+    var own = x.t.id === 'sajat', src = own ? (dir() === 'hu' ? x.c.aud_hu : x.c.aud_en)
+      : 'audio/szokartya/' + (dir() === 'hu' ? 'hu' : acc()) + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    /* saját kártya felvétel nélkül: a böngésző felolvasója */
+    if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(front(x.c), fin); return; }
+    var a = new Audio(src), fb = false;
     au = a; a.volume = vol();
     a.onended = fin;
-    a.onerror = function () { if (au === a) ttsSay(word(x.c), fin); };
-    var p = a.play(); if (p && p.catch) p.catch(function (e) { if (au === a && !(e && e.name === 'AbortError')) ttsSay(word(x.c), fin); });
+    /* a hibát az onerror és a play() elutasítása is jelezheti – a tartalék felolvasás csak egyszer szóljon */
+    var tts = function () { if (au === a && !fb) { fb = true; ttsSay(front(x.c), fin); } };
+    a.onerror = tts;
+    var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!(e && e.name === 'AbortError')) tts(); });
   }
   function stopAll() { seqTok++; if (au) { au.onended = au.onerror = null; au.pause(); } mark(playEl, false); playEl = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   var seqTok = 0;
@@ -122,8 +154,12 @@
     if (COL.ready && !force) { cb(); return; }
     COL.wait.push(cb); if (COL.wait.length > 1) return;
     function done(mode, list, note, sb) {
-      COL.mode = mode; COL.list = list; COL.note = note || ''; COL.sb = sb || null; COL.ready = true;
-      var w = COL.wait; COL.wait = []; w.forEach(function (f) { f(); });
+      COL.mode = mode; COL.list = list; COL.note = note || ''; COL.sb = sb || null;
+      if (mode === 'cloud') S.store.set('naplo.tanar', true);
+      sajLoad(function () {
+        COL.ready = true;
+        var w = COL.wait; COL.wait = []; w.forEach(function (f) { f(); });
+      });
     }
     var local = function (note) { done('local', localCols(), note); };
     if (!S.naploClient || navigator.onLine === false) { local('offline'); return; }
@@ -138,6 +174,205 @@
         });
       }).catch(function () { local('offline'); });
     });
+  }
+  /* ---------- 📸 saját kártyák: a tanár feltöltött képe + szava (fiókban: szokartya_sajat; különben ezen az eszközön, IndexedDB) ---------- */
+  var SAJ = { mode: 'local', list: [], note: '' };
+  DATA.sajat = { id: 'sajat', title: 'Saját kártyáim', en: 'My own cards', icon: '📸', g: [1, 8], cards: SAJ.list };
+  function sajSet(list) { SAJ.list = list; DATA.sajat.cards = list; }
+  var IDB = {
+    db: null,
+    open: function (cb) {
+      if (IDB.db) { cb(IDB.db); return; }
+      try {
+        var r = indexedDB.open('mitudi-szokartya', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('sajat', { keyPath: 'id' }); };
+        r.onsuccess = function () { IDB.db = r.result; cb(IDB.db); };
+        r.onerror = function () { cb(null); };
+      } catch (e) { cb(null); }
+    },
+    all: function (cb) { IDB.open(function (db) { if (!db) { cb([]); return; } var q = db.transaction('sajat').objectStore('sajat').getAll(); q.onsuccess = function () { cb((q.result || []).sort(function (a, b) { return (a.t || 0) - (b.t || 0); })); }; q.onerror = function () { cb([]); }; }); },
+    put: function (o, cb) { IDB.open(function (db) { if (!db) { cb(false); return; } var tx = db.transaction('sajat', 'readwrite'); tx.objectStore('sajat').put(o); tx.oncomplete = function () { cb(true); }; tx.onerror = tx.onabort = function () { cb(false); }; }); },
+    del: function (id, cb) { IDB.open(function (db) { if (!db) { cb(false); return; } var tx = db.transaction('sajat', 'readwrite'); tx.objectStore('sajat').delete(id); tx.oncomplete = function () { cb(true); }; tx.onerror = function () { cb(false); }; }); }
+  };
+  var SAJ_SEL = 'id,en,hu,img,aud_en,aud_hu,created_at';
+  function sajLoad(cb) {
+    var local = function (note) { SAJ.mode = 'local'; SAJ.note = note || ''; IDB.all(function (l) { sajSet(l); cb(); }); };
+    if (COL.mode !== 'cloud') { local(COL.note); return; }
+    COL.sb.from('szokartya_sajat').select(SAJ_SEL).order('created_at', { ascending: true }).then(function (q) {
+      if (q.error) { local('noTable'); return; }
+      SAJ.mode = 'cloud'; SAJ.note = ''; sajSet(q.data || []); cb();
+    }, function () { local('offline'); });
+  }
+  function sajErr(e) {
+    var m = String((e && (e.message || e.code)) || e || '');
+    if (/tul_sok_kartya/.test(m)) return T('Legfeljebb 300 saját kártyád lehet.');
+    if (/check constraint|img_check|aud_/.test(m)) return T('A kép vagy a hangfelvétel túl nagy vagy nem megfelelő formátumú.');
+    return errMsg(e);
+  }
+  function sajSave(o, cb) {
+    var row = { en: o.en, hu: o.hu, img: o.img, aud_en: o.aud_en || null, aud_hu: o.aud_hu || null };
+    if (SAJ.mode === 'cloud') {
+      var p = o.id ? COL.sb.from('szokartya_sajat').update(row).eq('id', o.id).select(SAJ_SEL).single() : COL.sb.from('szokartya_sajat').insert(row).select(SAJ_SEL).single();
+      p.then(function (r) {
+        if (r.error) { flash(sajErr(r.error)); cb(null); return; }
+        var l = SAJ.list.filter(function (x) { return x.id !== r.data.id; }); if (o.id) l = SAJ.list.map(function (x) { return x.id === r.data.id ? r.data : x; }); else l.push(r.data);
+        sajSet(l); cb(r.data);
+      }, function (e) { flash(sajErr(e)); cb(null); });
+      return;
+    }
+    if (!o.id && SAJ.list.length >= 300) { flash(T('Legfeljebb 300 saját kártyád lehet.')); cb(null); return; }
+    var c = { id: o.id || ('h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), en: row.en, hu: row.hu, img: row.img, aud_en: row.aud_en, aud_hu: row.aud_hu, t: o.t || Date.now() };
+    IDB.put(c, function (ok) {
+      if (!ok) { flash(T('Nem sikerült menteni ezen az eszközön (lehet, hogy betelt a tárhely).')); cb(null); return; }
+      var l = SAJ.list.filter(function (x) { return x.id !== c.id; }); if (o.id) l = SAJ.list.map(function (x) { return x.id === c.id ? c : x; }); else l.push(c);
+      sajSet(l); cb(c);
+    });
+  }
+  function sajDelete(id, cb) {
+    var fin = function () {
+      sajSet(SAJ.list.filter(function (x) { return x.id !== id; }));
+      /* a gyűjteményekből is kikerül */
+      COL.list.forEach(function (c) { var i = c.cards.indexOf('sajat/' + id); if (i >= 0) { c.cards.splice(i, 1); colSave(c); } });
+      cb();
+    };
+    if (SAJ.mode === 'cloud') { COL.sb.from('szokartya_sajat').delete().eq('id', id).then(function (r) { if (r.error) flash(sajErr(r.error)); else fin(); }, function (e) { flash(sajErr(e)); }); return; }
+    IDB.del(id, function () { fin(); });
+  }
+  /* kép kicsinyítése a böngészőben: legfeljebb 480 px, WebP (vagy JPEG), ~90 KB alatt */
+  function shrinkImg(file, cb) {
+    if (!file || !/^image\//.test(file.type || '')) { cb(null); return; }
+    var u = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      var M = 480, w = im.naturalWidth || M, h = im.naturalHeight || M, r = Math.min(1, M / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * r)); c.height = Math.max(1, Math.round(h * r));
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      var q = 0.85, d = '';
+      for (var n = 0; n < 6; n++) {
+        d = c.toDataURL('image/webp', q); if (d.indexOf('data:image/webp') !== 0) d = c.toDataURL('image/jpeg', q);
+        if (d.length <= 110000) break;
+        q -= 0.12; if (n === 3) { c.width = Math.round(c.width * 0.7); c.height = Math.round(c.height * 0.7); x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); }
+      }
+      cb(d.length <= 110000 ? d : null);
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); cb(null); };
+    im.src = u;
+  }
+  /* 🎙️ kiejtés felvétele (legfeljebb 4 mp) → „data:audio/…” */
+  function recordAudio(onStart, cb) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { cb(null, 'nem'); return null; }
+    var ctl = { stop: function () {} };
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mr; try { mr = new MediaRecorder(stream, { audioBitsPerSecond: 32000 }); } catch (e) { mr = new MediaRecorder(stream); }
+      var ch = [];
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        var b = new Blob(ch, { type: (mr.mimeType || 'audio/webm').split(';')[0] }), fr = new FileReader();
+        fr.onload = function () { var d = String(fr.result || ''); cb(/^data:audio\//.test(d) && d.length <= 95000 ? d : null, d.length > 95000 ? 'nagy' : ''); };
+        fr.readAsDataURL(b);
+      };
+      mr.start(); onStart();
+      var tm = setTimeout(function () { if (mr.state !== 'inactive') mr.stop(); }, 4000);
+      ctl.stop = function () { clearTimeout(tm); if (mr.state !== 'inactive') mr.stop(); };
+    }, function () { cb(null, 'tiltva'); });
+    return ctl;
+  }
+  function sajNoteHtml() {
+    if (SAJ.mode === 'cloud') return '<p class="szk-note ok">' + T('☁️ A saját kártyáid a tanári fiókodban vannak – bármelyik gépen belépve elérheted őket.') + '</p>';
+    var n = SAJ.note;
+    return '<p class="szk-note">' + (n === 'noTable' ? T('💾 A fiókos tárolás még nincs bekapcsolva a szerveren, ezért a saját kártyáid most ezen az eszközön vannak.')
+      : n === 'notTeacher' ? T('💾 A saját kártyáid ezen az eszközön vannak. A fiókban tároláshoz tanári jogosultság kell – kérd a <a href="#/naplo">Tanári napló</a> kezdőlapján.')
+      : n === 'guest' ? T('💾 A saját kártyáid most ezen az eszközön vannak. Ha tanári fiókkal belépsz (👤 fent jobbra), bármelyik gépen elérheted őket.')
+      : T('💾 A saját kártyáid ezen az eszközön vannak.')) + '</p>';
+  }
+  function sajPage(main) {
+    var at = location.hash;
+    main.innerHTML = crumbs([[T('Saját kártyáim')]]) + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Betöltés…') + '</div>';
+    colInit(function () {
+      if (!alive(main, at)) return;
+      var ed = null; /* a szerkesztett kártya (új: {}) */
+      function items() { return SAJ.list.map(function (c) { return { t: DATA.sajat, c: c, k: 'sajat/' + c.id }; }); }
+      function formHtml() {
+        if (!ed) return '<p><button type="button" class="btn primary" id="sz-new">' + T('＋ Új saját kártya') + '</button></p>';
+        return '<form class="card pad szk-own" id="sz-form" novalidate><h2>' + (ed.id ? T('✏️ Kártya szerkesztése') : T('＋ Új saját kártya')) + '</h2>' +
+          '<div class="szk-own-grid"><div class="szk-own-pic"><label class="szk-own-drop" for="sz-file">' + (ed.img ? '<img src="' + ed.img + '" alt="">' : '<span>' + T('🖼️ Kép kiválasztása<br><small>(fotó, rajz – bármilyen kép)</small>') + '</span>') + '</label>' +
+          '<input type="file" id="sz-file" accept="image/*" class="szk-own-file"></div>' +
+          '<div class="szk-own-f"><label>' + T('Angol szó / kifejezés') + '<input id="sz-en" maxlength="80" lang="en" value="' + esc(ed.en || '') + '" placeholder="pl. sharpener"></label>' +
+          '<label>' + T('Magyar jelentés') + '<input id="sz-hu" maxlength="80" value="' + esc(ed.hu || '') + '" placeholder="pl. hegyező"></label>' +
+          '<p class="szk-own-rec">' + T('Kiejtés (nem kötelező; enélkül a böngésző felolvasója szól):') + '<br>' +
+          '<button type="button" class="btn sm" data-rec="aud_en">' + (ed.aud_en ? T('🎙️ Angol újra') : T('🎙️ Angol felvétele')) + '</button>' + (ed.aud_en ? ' <button type="button" class="btn sm" data-pl="aud_en">▶</button> <button type="button" class="btn sm" data-clr="aud_en">✕</button>' : '') + ' ' +
+          '<button type="button" class="btn sm" data-rec="aud_hu">' + (ed.aud_hu ? T('🎙️ Magyar újra') : T('🎙️ Magyar felvétele')) + '</button>' + (ed.aud_hu ? ' <button type="button" class="btn sm" data-pl="aud_hu">▶</button> <button type="button" class="btn sm" data-clr="aud_hu">✕</button>' : '') + '</p>' +
+          '<p class="szk-msg" id="sz-msg" role="alert"></p>' +
+          '<p><button type="submit" class="btn primary" id="sz-save">' + T('💾 Mentés') + '</button> <button type="button" class="btn" id="sz-cancel">' + T('Mégse') + '</button>' +
+          (ed.id ? ' <button type="button" class="btn" id="sz-del">' + T('🗑️ Törlés') + '</button>' : '') + '</p></div></div></form>';
+      }
+      function render() {
+        var its = items();
+        main.innerHTML = crumbs([[T('Saját kártyáim')]]) + '<h1>' + T('📸 Saját kártyáim') + '</h1>' +
+          '<p class="lead">' + T('Készíts kártyát bármiről: tölts fel egy képet (fotót, rajzot), írd be az angol szót és a magyar jelentést, és ha szeretnéd, mondd fel a kiejtést. A saját kártyák ugyanúgy kivetíthetők, kinyomtathatók, kvízben játszhatók, és a ♥ gombbal a gyűjteményeidbe is tehetők.') + '</p>' +
+          sajNoteHtml() + formHtml() +
+          (its.length ? toolHtml(its.length) + '<div class="szk-grid">' + its.map(function (x) { return cardHtml(x, { edit: true }); }).join('') + '</div>'
+            : (ed ? '' : '<p class="muted">' + T('Még nincs saját kártyád.') + '</p>')) +
+          '<p><a href="#/szokartyak">' + T('← Vissza a témákhoz') + '</a> · <a href="#/szokartyak/gyujtemenyek">' + T('⭐ Gyűjteményeim') + '</a></p>';
+        if (ed) { var f = main.querySelector(ed.id ? '#sz-en' : '#sz-file'); if (f && !ed._painted) { ed._painted = true; main.querySelector('#sz-form').scrollIntoView({ block: 'start' }); } }
+      }
+      function msg(t) { var m = main.querySelector('#sz-msg'); if (m) m.textContent = t || ''; }
+      function keep() { if (!ed) return; var e1 = main.querySelector('#sz-en'), h1 = main.querySelector('#sz-hu'); if (e1) ed.en = e1.value; if (h1) ed.hu = h1.value; }
+      var rec = null;
+      render();
+      wire(main, items, render, { title: T('Saját kártyáim'), onEdit: function (id) {
+        var c = SAJ.list.filter(function (x) { return x.id === id; })[0]; if (!c) return;
+        ed = { id: c.id, en: c.en, hu: c.hu, img: c.img, aud_en: c.aud_en, aud_hu: c.aud_hu, t: c.t }; render();
+      } });
+      main.addEventListener('change', function (e) {
+        if (e.target.id !== 'sz-file' || !ed) return;
+        keep(); msg(T('Kép feldolgozása…'));
+        shrinkImg(e.target.files && e.target.files[0], function (d) {
+          if (!alive(main, at) || !ed) return;
+          if (!d) { msg(T('Ezt a képet nem sikerült beolvasni. Próbálj egy JPG vagy PNG képet.')); return; }
+          ed.img = d; render();
+        });
+      });
+      main.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b || !main.contains(b)) return;
+        if (b.id === 'sz-new') { ed = {}; render(); main.querySelector('#sz-en').focus(); return; }
+        if (b.id === 'sz-cancel') { if (rec) rec.stop(); ed = null; render(); return; }
+        if (b.id === 'sz-del' && ed && ed.id) {
+          var id = ed.id, go = function () { sajDelete(id, function () { ed = null; if (alive(main, at)) render(); flash(T('🗑️ Törölve.')); }); };
+          if (S.megerosit) S.megerosit(T('Biztosan törlöd ezt a kártyát? A gyűjteményeidből is kikerül.'), T('Törlés'), function (ok) { if (ok) go(); });
+          else if (window.confirm(T('Biztosan törlöd ezt a kártyát?'))) go();
+          return;
+        }
+        var f = b.getAttribute('data-rec');
+        if (f && ed) {
+          keep();
+          if (rec) { rec.stop(); return; }
+          rec = recordAudio(function () { b.textContent = T('⏺ Felvétel… (kattints a leállításhoz)'); b.classList.add('szk-recording'); }, function (d, why) {
+            rec = null; if (!alive(main, at) || !ed) return;
+            if (d) { ed[f] = d; render(); flash(T('✔ Felvéve.')); }
+            else { render(); msg(why === 'tiltva' ? T('A mikrofon használatát a böngésző nem engedte.') : why === 'nem' ? T('Ez a böngésző nem tud hangot felvenni.') : T('A felvétel nem sikerült (legfeljebb 4 másodperc lehet).')); }
+          });
+          return;
+        }
+        if ((f = b.getAttribute('data-pl')) && ed && ed[f]) { stopAll(); var a = new Audio(ed[f]); a.volume = vol(); a.play().catch(function () {}); return; }
+        if ((f = b.getAttribute('data-clr')) && ed) { keep(); ed[f] = null; render(); }
+      });
+      main.addEventListener('submit', function (e) {
+        if (e.target.id !== 'sz-form') return;
+        e.preventDefault(); keep();
+        var en = String(ed.en || '').replace(/\s+/g, ' ').trim().slice(0, 80), hu = String(ed.hu || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (!ed.img) { msg(T('Válassz egy képet.')); return; }
+        if (!en || !hu) { msg(T('Írd be az angol szót és a magyar jelentést is.')); return; }
+        var sb = main.querySelector('#sz-save'); sb.disabled = true;
+        sajSave({ id: ed.id, en: en, hu: hu, img: ed.img, aud_en: ed.aud_en, aud_hu: ed.aud_hu, t: ed.t }, function (c) {
+          if (!alive(main, at)) return;
+          if (!c) { sb.disabled = false; return; }
+          flash(T('✔ Mentve: {w}', { w: en })); ed = null; render();
+        });
+      });
+    });
+    return true;
   }
   function colNoteHtml() {
     var n = COL.note;
@@ -246,31 +481,40 @@
       ? '<a href="#/szokartyak">' + T('Képes szókártyák') + '</a>' + parts.map(function (p) { return '<span>›</span>' + (p[1] ? '<a href="' + p[1] + '">' + esc(p[0]) + '</a>' : '<span>' + esc(p[0]) + '</span>'); }).join('')
       : '<span>' + T('Képes szókártyák') + '</span>') + '</nav>';
   }
+  /* irányválasztó: angolt tanulok / magyart tanulok (kétnyelvű felirat – a magyart tanuló nem tud magyarul) */
+  function dirBar() {
+    var d = dir();
+    return '<div class="szk-acc szk-dir" role="group" aria-label="Language direction / Nyelvirány">' +
+      '<button type="button" class="szk-seg' + (d === 'en' ? ' on' : '') + '" data-dir="en" aria-pressed="' + (d === 'en') + '">' + T('🇬🇧 Angolt tanulok') + '</button>' +
+      '<button type="button" class="szk-seg' + (d === 'hu' ? ' on' : '') + '" data-dir="hu" aria-pressed="' + (d === 'hu') + '" lang="en">🇭🇺 I\'m learning Hungarian</button></div>';
+  }
   function accBar() {
+    if (dir() === 'hu') return '';
     var a = acc();
     return '<div class="szk-acc" role="group" aria-label="' + esc(T('Kiejtés')) + '">' +
       '<button type="button" class="szk-seg' + (a === 'us' ? ' on' : '') + '" data-acc="us" aria-pressed="' + (a === 'us') + '">' + T('🇺🇸 amerikai') + '</button>' +
       '<button type="button" class="szk-seg' + (a === 'uk' ? ' on' : '') + '" data-acc="uk" aria-pressed="' + (a === 'uk') + '">' + T('🇬🇧 brit') + '</button></div>';
   }
   function cardHtml(x, opts) {
-    var k = x.k || (x.t.id + '/' + x.c.id), w = word(x.c);
+    var k = x.k || (x.t.id + '/' + x.c.id), w = front(x.c);
     return '<div class="szk-card" data-k="' + esc(k) + '">' +
-      '<button type="button" class="szk-pic" data-say="' + esc(k) + '" aria-label="' + esc(T('Kimondás: {w}', { w: w })) + '">' + svgOf(x.c.svg) + '</button>' +
-      '<div class="szk-en" lang="en">' + esc(w) + '</div>' +
-      '<div class="szk-hu">' + esc(x.c.hu) + '</div>' +
+      '<button type="button" class="szk-pic" data-say="' + esc(k) + '" aria-label="' + esc(L('Kimondás: {w}', 'Say: {w}', { w: w })) + '">' + pic(x.c) + '</button>' +
+      '<div class="szk-en" lang="' + fLang() + '">' + esc(w) + '</div>' +
+      '<div class="szk-hu" lang="' + bLang() + '">' + esc(back(x.c)) + '</div>' +
+      (opts && opts.edit ? '<button type="button" class="szk-ed" data-ed="' + esc(x.c.id) + '" aria-label="' + esc(T('Szerkesztés')) + '" title="' + esc(T('Szerkesztés')) + '">✏️</button>' : '') +
       (opts && opts.remove ? '<button type="button" class="szk-rm" data-rm="' + esc(k) + '" aria-label="' + esc(T('Kivétel a gyűjteményből')) + '" title="' + esc(T('Kivétel a gyűjteményből')) + '">✕</button>'
         : '<button type="button" class="szk-fav' + (inAny(k) ? ' on' : '') + '" data-fav="' + esc(k) + '" aria-pressed="' + inAny(k) + '" aria-label="' + esc(T('Gyűjteménybe (♥): {w}', { w: w })) + '" title="' + esc(T('Gyűjteménybe')) + '">♥</button>') +
       '</div>';
   }
   function toolHtml(n) {
-    return '<div class="szk-tools">' + accBar() +
-      '<label class="szk-chk"><input type="checkbox" id="szk-hu"' + (showHu() ? ' checked' : '') + '> ' + T('magyar jelentés') + '</label>' +
+    return '<div class="szk-tools">' + dirBar() + accBar() +
+      '<label class="szk-chk"><input type="checkbox" id="szk-hu"' + (showHu() ? ' checked' : '') + '> ' + L('magyar jelentés', 'English meaning') + '</label>' +
       '<span class="szk-tools-btns">' +
-      '<button type="button" class="btn sm" data-act="all"' + (n ? '' : ' disabled') + '>' + T('🔊 Mind felolvasása') + '</button>' +
-      '<button type="button" class="btn sm" data-act="stop">' + T('⏹ Leállítás') + '</button>' + volHtml() +
-      '<button type="button" class="btn sm" data-act="proj"' + (n ? '' : ' disabled') + '>' + T('🖥️ Kivetítő') + '</button>' +
-      '<button type="button" class="btn sm" data-act="quiz"' + (n >= 4 ? '' : ' disabled') + '>' + T('🎧 Hallás utáni kvíz') + '</button>' +
-      '<button type="button" class="btn sm" data-act="print"' + (n ? '' : ' disabled') + '>' + T('🖨️ Nyomtatás') + '</button></span></div>';
+      '<button type="button" class="btn sm" data-act="all"' + (n ? '' : ' disabled') + '>' + L('🔊 Mind felolvasása', '🔊 Read all') + '</button>' +
+      '<button type="button" class="btn sm" data-act="stop">' + L('⏹ Leállítás', '⏹ Stop') + '</button>' + volHtml() +
+      '<button type="button" class="btn sm" data-act="proj"' + (n ? '' : ' disabled') + '>' + L('🖥️ Kivetítő', '🖥️ Projector') + '</button>' +
+      '<button type="button" class="btn sm" data-act="quiz"' + (n >= 4 ? '' : ' disabled') + '>' + L('🎧 Hallás utáni kvíz', '🎧 Listening quiz') + '</button>' +
+      '<button type="button" class="btn sm" data-act="print"' + (n ? '' : ' disabled') + '>' + L('🖨️ Nyomtatás', '🖨️ Print') + '</button></span></div>';
   }
   /* a kártyarács és az eszköztár eseményei (téma és gyűjtemény nézetben ugyanaz) */
   function wire(main, getItems, rerender, opts) {
@@ -280,6 +524,13 @@
       if ((k = b.getAttribute('data-say'))) { seqTok++; say(k, b.closest('.szk-card')); return; }
       if ((k = b.getAttribute('data-fav'))) { favClick(b, k); return; }
       if ((k = b.getAttribute('data-rm')) && opts && opts.onRemove) { opts.onRemove(k); return; }
+      var dd = b.getAttribute('data-dir');
+      if (dd) {
+        var yy = window.scrollY; setSt('dir', dd); stopAll(); rerender(); window.scrollTo(0, yy);
+        var db = main.querySelector('[data-dir="' + dd + '"]'); if (db) db.focus({ preventScroll: true });
+        return;
+      }
+      if ((k = b.getAttribute('data-ed')) && opts && opts.onEdit) { opts.onEdit(k); return; }
       var a = b.getAttribute('data-acc');
       if (a) {
         /* a kiejtés váltása helyben marad: görgetés és fókusz vissza (a tanár ne veszítse el, hol tartott) */
@@ -311,27 +562,31 @@
         var fold = S.norm, nq = fold(q);
         var hits = idx().words.filter(function (w) { return fold(w[2]).indexOf(nq) >= 0 || fold(w[3]).indexOf(nq) >= 0 || fold(w[4]).indexOf(nq) >= 0; }).slice(0, 120);
         box.innerHTML = hits.length ? '<ul class="szk-hits">' + hits.map(function (w) {
-          var m = topicMeta(w[0]);
-          return '<li><a href="#/szokartyak/' + w[0] + '?w=' + w[1] + '"><b lang="en">' + esc(acc() === 'uk' && w[3] ? w[3] : w[2]) + '</b> – ' + esc(w[4]) + ' <small class="muted">' + esc(m ? m.title : '') + ' · ' + T('{g}. évf.', { g: w[5] }) + '</small></a></li>';
-        }).join('') + '</ul>' : '<p class="muted">' + T('Nincs ilyen szó a kártyák között.') + '</p>';
+          var m = topicMeta(w[0]), en = acc() === 'uk' && w[3] ? w[3] : w[2];
+          return '<li><a href="#/szokartyak/' + w[0] + '?w=' + w[1] + '">' + (dir() === 'hu' ? '<b lang="hu">' + esc(w[4]) + '</b> – <span lang="en">' + esc(en) + '</span>' : '<b lang="en">' + esc(en) + '</b> – ' + esc(w[4])) + ' <small class="muted">' + esc(m ? (dir() === 'hu' ? tEn(m) : m.title) : '') + ' · ' + L('{g}. évf.', 'grade {g}', { g: w[5] }) + '</small></a></li>';
+        }).join('') + '</ul>' : '<p class="muted">' + L('Nincs ilyen szó a kártyák között.', 'No such word among the cards.') + '</p>';
         return;
       }
       var ts = topics();
       box.innerHTML = '<div class="szk-topics">' + ts.map(function (t) {
         return '<a class="szk-topic card" href="#/szokartyak/' + t.id + (g ? '?g=' + g : '') + '"><span class="szk-topic-pic">' + svgOf(t.thumb) + '</span>' +
-          '<span class="szk-topic-t"><b>' + esc(T(t.title)) + '</b><small lang="en">' + esc(tEn(t)) + '</small><small class="muted">' +
-          T('{n} kártya · {a}–{b}. évfolyam', { n: nCards(t), a: t.g[0], b: t.g[1] }) + '</small></span></a>';
+          (dir() === 'hu' ? '<span class="szk-topic-t"><b lang="en">' + esc(tEn(t)) + '</b><small lang="hu">' + esc(t.title) + '</small><small class="muted">' + L('', '{n} cards · grades {a}–{b}', { n: nCards(t), a: t.g[0], b: t.g[1] }) + '</small></span></a>'
+            : '<span class="szk-topic-t"><b>' + esc(T(t.title)) + '</b><small lang="en">' + esc(tEn(t)) + '</small><small class="muted">' +
+          T('{n} kártya · {a}–{b}. évfolyam', { n: nCards(t), a: t.g[0], b: t.g[1] }) + '</small></span></a>');
       }).join('') + '</div>';
     }
     function paint() {
       var tot = idx().words.length;
-      main.innerHTML = crumbs() + '<h1>' + T('🖼️ Képes szókártyák – angol') + '</h1>' +
-        '<p class="lead">' + T('{n} angol szó saját rajzzal, {t} témában, 1–8. évfolyamig. Kattints a képre, és kimondja a szót – amerikai vagy brit kiejtéssel. Tanároknak: gyűjtsd össze a kártyákat (♥), vetítsd ki, nyomtasd ki, vagy játsszatok hallás utáni kvízt.', { n: tot, t: idx().topics.length }) + '</p>' +
-        '<div class="szk-tools">' + accBar() +
-        '<a class="btn sm" href="#/szokartyak/gyujtemenyek">' + T('⭐ Gyűjteményeim') + '</a></div>' +
+      main.innerHTML = crumbs() + (dir() === 'hu'
+        ? '<h1 lang="en">🖼️ Hungarian picture cards</h1><p class="lead" lang="en">' + L('', '{n} Hungarian words with hand-drawn pictures in {t} topics. Tap a picture to hear the word in Hungarian; the English meaning is shown below. Collect cards (♥), show them on a projector, print them, or play a listening quiz.', { n: tot, t: idx().topics.length }) + '</p>'
+        : '<h1>' + T('🖼️ Képes szókártyák – angol') + '</h1>' +
+        '<p class="lead">' + T('{n} angol szó saját rajzzal, {t} témában, 1–8. évfolyamig. Kattints a képre, és kimondja a szót – amerikai vagy brit kiejtéssel. Tanároknak: gyűjtsd össze a kártyákat (♥), vetítsd ki, nyomtasd ki, vagy játsszatok hallás utáni kvízt.', { n: tot, t: idx().topics.length }) + '</p>') +
+        '<div class="szk-tools">' + dirBar() + accBar() +
+        '<a class="btn sm" href="#/szokartyak/gyujtemenyek">' + L('⭐ Kedvencek, gyűjtemények', '⭐ My collections') + '</a>' +
+        '<a class="btn sm" href="#/szokartyak/sajat">' + L('📸 Saját kártyáim', '📸 My own cards') + '</a></div>' +
         '<div class="szk-grades" role="group" aria-label="' + esc(T('Évfolyam')) + '"><span class="muted">' + T('Évfolyam:') + '</span>' +
         [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<button type="button" class="szk-seg' + (g === i ? ' on' : '') + '" data-g="' + i + '" aria-pressed="' + (g === i) + '">' + (i ? i + '.' : T('mind')) + '</button>'; }).join('') + '</div>' +
-        '<div class="szk-search"><input type="search" id="szk-q" placeholder="' + esc(T('Szó keresése angolul vagy magyarul…')) + '" value="' + esc(q) + '" autocomplete="off"></div>' +
+        '<div class="szk-search"><input type="search" id="szk-q" placeholder="' + esc(L('Szó keresése angolul vagy magyarul…', 'Search in English or Hungarian…')) + '" value="' + esc(q) + '" autocomplete="off"></div>' +
         '<div id="szk-list"></div>';
       paintList();
     }
@@ -340,6 +595,7 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.hasAttribute('data-g')) { g = +b.getAttribute('data-g'); setSt('g', g); paint(); }
       else if (b.hasAttribute('data-acc')) { var y = window.scrollY; setSt('acc', b.getAttribute('data-acc')); paint(); window.scrollTo(0, y); }
+      else if (b.hasAttribute('data-dir')) { var y2 = window.scrollY; setSt('dir', b.getAttribute('data-dir')); paint(); window.scrollTo(0, y2); var f = main.querySelector('[data-dir="' + b.getAttribute('data-dir') + '"]'); if (f) f.focus({ preventScroll: true }); }
     });
     main.addEventListener('input', function (e) { if (e.target.id === 'szk-q') { q = e.target.value.trim(); paintList(); } });
     return true;
@@ -360,8 +616,10 @@
       }
       function render() {
         var its = items(), hidden = t.cards.length - its.length;
-        main.innerHTML = crumbs([[T(t.title)]]) + '<h1>' + esc(t.icon) + ' ' + esc(T(t.title)) + ' <small class="muted" lang="en">' + esc(tEn(t)) + '</small></h1>' +
-          '<p class="muted">' + T('{n} kártya · {a}–{b}. évfolyam · kattints a képre a kiejtéshez', { n: t.cards.length, a: t.g[0], b: t.g[1] }) + '</p>' +
+        main.innerHTML = crumbs([[T(t.title)]]) + (dir() === 'hu'
+          ? '<h1>' + esc(t.icon) + ' <span lang="en">' + esc(tEn(t)) + '</span> <small class="muted" lang="hu">' + esc(t.title) + '</small></h1>'
+          : '<h1>' + esc(t.icon) + ' ' + esc(T(t.title)) + ' <small class="muted" lang="en">' + esc(tEn(t)) + '</small></h1>') +
+          '<p class="muted">' + L('{n} kártya · {a}–{b}. évfolyam · kattints a képre a kiejtéshez', '{n} cards · grades {a}–{b} · tap a picture to hear it', { n: t.cards.length, a: t.g[0], b: t.g[1] }) + '</p>' +
           toolHtml(its.length) +
           (hidden ? '<p class="szk-note">' + T('A {g}. évfolyamig tanult {n} szó látszik; {h} nehezebb szó rejtve.', { g: g, n: its.length, h: hidden }) + ' <button type="button" class="btn sm" id="szk-all">' + T('Mind mutasd') + '</button></p>' : '') +
           '<div class="szk-grid">' + its.map(function (x) { return cardHtml(x); }).join('') + '</div>' + colNoteHtml();
@@ -475,14 +733,14 @@
     function paint(sound) {
       var x = items[i];
       ov.el.innerHTML = '<div class="szk-proj-top"><span>' + (i + 1) + ' / ' + items.length + '</span>' + accBar() + volHtml() +
-        '<label class="szk-chk"><input type="checkbox" id="szk-hide"' + (hide ? ' checked' : '') + '> ' + T('szó elrejtése (találós mód)') + '</label>' +
+        '<label class="szk-chk"><input type="checkbox" id="szk-hide"' + (hide ? ' checked' : '') + '> ' + L('szó elrejtése (találós mód)', 'hide the word (guessing mode)') + '</label>' +
         '<button type="button" class="btn sm" data-x="1" aria-label="' + esc(T('Bezárás')) + '">✕</button></div>' +
-        '<button type="button" class="szk-proj-pic" data-play="1" aria-label="' + esc(T('Kimondás')) + '">' + svgOf(x.c.svg) + '</button>' +
-        '<div class="szk-proj-word" lang="en">' + (hide && !shown ? '<button type="button" class="btn" data-show="1">' + T('👀 Mutasd a szót') + '</button>' : esc(word(x.c))) + '</div>' +
-        (showHu() && (!hide || shown) ? '<div class="szk-proj-hu">' + esc(x.c.hu) + '</div>' : '<div class="szk-proj-hu"></div>') +
-        '<div class="szk-proj-nav"><button type="button" class="btn" data-d="-1"' + (i ? '' : ' disabled') + '>' + T('← Előző') + '</button>' +
-        '<button type="button" class="btn primary" data-play="1">' + T('🔊 Kimondás') + '</button>' +
-        '<button type="button" class="btn" data-d="1"' + (i < items.length - 1 ? '' : ' disabled') + '>' + T('Következő →') + '</button></div>';
+        '<button type="button" class="szk-proj-pic" data-play="1" aria-label="' + esc(L('Kimondás', 'Say it')) + '">' + pic(x.c) + '</button>' +
+        '<div class="szk-proj-word" lang="' + fLang() + '">' + (hide && !shown ? '<button type="button" class="btn" data-show="1">' + L('👀 Mutasd a szót', '👀 Show the word') + '</button>' : esc(front(x.c))) + '</div>' +
+        (showHu() && (!hide || shown) ? '<div class="szk-proj-hu" lang="' + bLang() + '">' + esc(back(x.c)) + '</div>' : '<div class="szk-proj-hu"></div>') +
+        '<div class="szk-proj-nav"><button type="button" class="btn" data-d="-1"' + (i ? '' : ' disabled') + '>' + L('← Előző', '← Previous') + '</button>' +
+        '<button type="button" class="btn primary" data-play="1">' + L('🔊 Kimondás', '🔊 Say it') + '</button>' +
+        '<button type="button" class="btn" data-d="1"' + (i < items.length - 1 ? '' : ' disabled') + '>' + L('Következő →', 'Next →') + '</button></div>';
       var pb = ov.el.querySelector('.szk-proj-pic'); if (pb) pb.focus();
       if (sound) say(x.k, pb);
     }
@@ -515,17 +773,17 @@
       /* a 4 kép közt ne legyen két összetéveszthető (azonos cf-címkéjű, pl. sun – sunny, cup – mug) és két azonos szavú kártya */
       var x = order[r], pick = [x], tags = cfOf(x.c);
       S.shuffle(items.slice()).forEach(function (y) {
-        if (pick.length >= 4 || y.k === x.k || pick.some(function (z) { return word(z.c) === word(y.c); })) return;
+        if (pick.length >= 4 || y.k === x.k || pick.some(function (z) { return front(z.c) === front(y.c); })) return;
         var ty = cfOf(y.c); if (ty.some(function (g) { return tags.indexOf(g) >= 0; })) return;
         pick.push(y); tags = tags.concat(ty);
       });
-      if (pick.length < 4) S.shuffle(items.filter(function (y) { return pick.indexOf(y) < 0 && word(y.c) !== word(x.c); })).slice(0, 4 - pick.length).forEach(function (y) { pick.push(y); });
+      if (pick.length < 4) S.shuffle(items.filter(function (y) { return pick.indexOf(y) < 0 && front(y.c) !== front(x.c); })).slice(0, 4 - pick.length).forEach(function (y) { pick.push(y); });
       var rest = pick.slice(1);
       opts = S.shuffle([x].concat(rest));
-      ov.el.innerHTML = '<div class="szk-proj-top"><span>' + T('{i}. kérdés / {n}', { i: r + 1, n: order.length }) + ' · <b>' + T('{p} pont', { p: score.toLocaleString('hu-HU') }) + '</b></span>' + volHtml() +
+      ov.el.innerHTML = '<div class="szk-proj-top"><span>' + L('{i}. kérdés / {n}', 'question {i} / {n}', { i: r + 1, n: order.length }) + ' · <b>' + L('{p} pont', '{p} points', { p: score.toLocaleString('hu-HU') }) + '</b></span>' + volHtml() +
         '<button type="button" class="btn sm" data-x="1" aria-label="' + esc(T('Bezárás')) + '">✕</button></div>' +
-        '<p class="szk-quiz-q">' + T('Hallgasd meg, és kattints a jó képre!') + ' <button type="button" class="btn primary" data-play="1">' + T('🔊 Újra') + '</button></p>' +
-        '<div class="szk-quiz-opts">' + opts.map(function (y, j) { return '<button type="button" class="szk-quiz-opt" data-o="' + j + '" aria-label="' + esc(T('{n}. kép', { n: j + 1 })) + '">' + svgOf(y.c.svg) + '<span class="szk-quiz-w" lang="en"></span></button>'; }).join('') + '</div>' +
+        '<p class="szk-quiz-q">' + L('Hallgasd meg, és kattints a jó képre!', 'Listen and tap the right picture!') + ' <button type="button" class="btn primary" data-play="1">' + L('🔊 Újra', '🔊 Again') + '</button></p>' +
+        '<div class="szk-quiz-opts">' + opts.map(function (y, j) { return '<button type="button" class="szk-quiz-opt" data-o="' + j + '" aria-label="' + esc(L('{n}. kép', 'picture {n}', { n: j + 1 })) + '">' + pic(y.c) + '<span class="szk-quiz-w" lang="' + fLang() + '"></span></button>'; }).join('') + '</div>' +
         '<p class="szk-quiz-fb" role="status"></p>';
       setTimeout(function () { if (ov.el.isConnected) say(x.k, null); }, 250);
     }
@@ -534,18 +792,18 @@
       var x = order[r], ok = opts[j].k === x.k;
       if (ok) { score += QPTS; good++; }
       [].forEach.call(ov.el.querySelectorAll('.szk-quiz-opt'), function (b, n) {
-        b.disabled = true; b.querySelector('.szk-quiz-w').textContent = word(opts[n].c);
+        b.disabled = true; b.querySelector('.szk-quiz-w').textContent = front(opts[n].c);
         if (opts[n].k === x.k) b.classList.add('good'); else if (n === j) b.classList.add('bad');
       });
-      ov.el.querySelector('.szk-quiz-fb').innerHTML = (ok ? T('✔ Ügyes! +{p} pont', { p: QPTS.toLocaleString('hu-HU') }) : T('✖ Ez a(z) <b lang="en">{w}</b> volt.', { w: esc(word(x.c)) })) +
-        ' <button type="button" class="btn primary" data-next="1">' + (r < order.length - 1 ? T('Következő →') : T('Eredmény')) + '</button>';
+      ov.el.querySelector('.szk-quiz-fb').innerHTML = (ok ? L('✔ Ügyes! +{p} pont', '✔ Well done! +{p} points', { p: QPTS.toLocaleString('hu-HU') }) : L('✖ Ez a(z) <b lang="en">{w}</b> volt.', '✖ It was <b lang="hu">{w}</b>.', { w: esc(front(x.c)) })) +
+        ' <button type="button" class="btn primary" data-next="1">' + (r < order.length - 1 ? L('Következő →', 'Next →') : L('Eredmény', 'Result')) + '</button>';
       var nb = ov.el.querySelector('[data-next]'); if (nb) nb.focus();
     }
     function end() {
       ov.el.innerHTML = '<div class="szk-proj-top"><span></span><button type="button" class="btn sm" data-x="1" aria-label="' + esc(T('Bezárás')) + '">✕</button></div>' +
         '<div class="szk-quiz-end"><div class="szk-quiz-big">' + (good === order.length ? '🏆' : good >= order.length / 2 ? '🌟' : '💪') + '</div>' +
-        '<h2>' + T('{p} pont', { p: score.toLocaleString('hu-HU') }) + '</h2><p>' + T('{g} / {n} jó válasz', { g: good, n: order.length }) + '</p>' +
-        '<button type="button" class="btn primary" data-again="1">' + T('🔁 Új kör') + '</button></div>';
+        '<h2>' + L('{p} pont', '{p} points', { p: score.toLocaleString('hu-HU') }) + '</h2><p>' + L('{g} / {n} jó válasz', '{g} / {n} correct', { g: good, n: order.length }) + '</p>' +
+        '<button type="button" class="btn primary" data-again="1">' + L('🔁 Új kör', '🔁 New round') + '</button></div>';
     }
     ov.el.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -563,7 +821,7 @@
     var old = document.getElementById('szk-printarea'); if (old) old.remove();
     var d = document.createElement('div'); d.id = 'szk-printarea';
     d.innerHTML = '<h1>' + esc(title || T('Képes szókártyák')) + '</h1><div class="szk-pgrid">' + items.map(function (x) {
-      return '<div class="szk-pcard">' + svgOf(x.c.svg) + '<b lang="en">' + esc(word(x.c)) + '</b>' + (showHu() ? '<small>' + esc(x.c.hu) + '</small>' : '') + '</div>';
+      return '<div class="szk-pcard">' + pic(x.c) + '<b lang="' + fLang() + '">' + esc(front(x.c)) + '</b>' + (showHu() ? '<small lang="' + bLang() + '">' + esc(back(x.c)) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
     document.body.appendChild(d); document.body.classList.add('szk-printing');
     var done = function () { document.body.classList.remove('szk-printing'); d.remove(); window.removeEventListener('afterprint', done); };
@@ -571,11 +829,15 @@
     setTimeout(function () { window.print(); }, 60);
   }
 
-  S.addRoute('szokartyak', { title: T('Képes szókártyák'), nav: '', page: function (main, rest, params) {
+  S.addRoute('szokartyak', { title: T('Képes szókártyák'), nav: '', page: function (root, rest, params) {
     closePicker();
+    /* minden oldal saját, friss tárolót kap: a korábbi szókártya-oldal eseményfigyelői (a közös #main-en) ne maradjanak
+     * élve (különben pl. a ♥ két oldal után kétszer váltana) – a régi tároló lekerül, az alive() ellenőrzés is erre épül */
+    var main = document.createElement('div'); main.className = 'szk-page'; root.innerHTML = ''; root.appendChild(main);
     if (!S.szkIndex) { main.innerHTML = crumbs() + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Betöltés…') + '</div>'; var at = location.hash; if (S.need) S.need(function () { if (alive(main, at)) window.dispatchEvent(new HashChangeEvent('hashchange')); }); return true; }
     if (!rest || !rest[0]) return hub(main);
     if (rest[0] === 'gyujtemenyek') return colsPage(main);
+    if (rest[0] === 'sajat') return sajPage(main);
     if (rest[0] === 'gy' && rest[1]) return colPage(main, rest[1]);
     return topicPage(main, rest[0], params || {});
   } });

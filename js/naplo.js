@@ -270,9 +270,11 @@
   }
 
   /* ================= belépés, regisztráció ================= */
+  var authBack = [];
   function pageAuth(main, params) {
     var mode = params && params.mod === 'reg' ? 'reg' : 'login';
     main.innerHTML = crumbs() + '<h1>' + S.t('📒 Tanári napló') + '</h1>' +
+      (authBack[0] === 'uzenet' ? '<p class="card pad nl-warn">' + S.t('💬 Üzenetet belépett fiókkal küldhetsz (hogy válaszolni tudjunk). Lépj be, vagy regisztrálj – utána visszaviszünk az üzenetíráshoz.') + '</p>' : '') +
       '<p class="lead">' + S.t('Modern, gyors napló tanároknak: órák rögzítése egy kattintásos jelenléttel, feljegyzések (felszerelés, házi feladat, dicséret …) megjegyzéssel, diákonkénti idővonal és összesítő, havi mulasztási kimutatás, jegyek súlyozott átlaggal. A szülők és a diákok meghívókóddal csak a saját adataikat látják.') + '</p>' + notice() +
       '<p><a class="btn sm" href="#/naplosugo">' + S.t('📘 Súgó: hogyan működik?') + '</a></p>' +
       (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') + unsubNote(params) +
@@ -326,7 +328,7 @@
         sb.auth.signInWithPassword({ email: email, password: pw }).then(function (r) {
           busy(btn, false);
           if (r && r.error) { setMsg(main, 'nl-am', errText(r.error)); return; }
-          me = r.data.user; prof = null; route(main, [], params || {});
+          me = r.data.user; prof = null; route(main, authBack || [], params || {});
         }, function (e) { busy(btn, false); setMsg(main, 'nl-am', errText(e)); });
         return;
       }
@@ -551,7 +553,114 @@
         : '<div class="nl-admact"><button type="button" class="btn" data-act="ok" data-id="' + esc(r.id) + '">' + S.t('✔ Mégis jóváhagyom') + '</button></div>';
     return '<li>' + head + dl + act + '</li>';
   }
+  /* ================= 💬 Írj nekünk (supabase/visszajelzes.sql): levélszerű üzenet a főadminnak ================= */
+  var FB_T = [['otlet', S.t('💡 Ötlet')], ['hiba', S.t('🐞 Hibajelzés')], ['kerdes', S.t('❓ Kérdés')], ['dicseret', S.t('👍 Dicséret')], ['tanari', S.t('🍎 Tanári kérés')], ['egyeb', S.t('✉️ Egyéb')]];
+  function fbTopic(k) { var r = FB_T.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : FB_T[5][1]; }
+  var FB_ST = { uj: S.t('🆕 Új'), olvasott: S.t('👀 Olvasva'), kesz: S.t('✅ Elintézve') };
+  function fbErr(e) {
+    var m = String((e && (e.message || e.code)) || e || '');
+    if (/PGRST202|Could not find the function|404/.test(m) || (e && e.code === 'PGRST202')) return S.t('Az üzenetküldés még nincs bekapcsolva a szerveren. Kérjük, próbáld újra később.');
+    if (/nincs_megerositett_cim/.test(m)) return S.t('Üzenetet csak megerősített e-mail-címmel, regisztrált fiókkal küldhetsz.');
+    if (/tul_gyors/.test(m)) return S.t('Az előző üzeneted épp most ment el – várj 2 percet a következővel.');
+    if (/napi_limit/.test(m)) return S.t('Ma már elküldted a napi 5 üzenetet. Holnap újra írhatsz.');
+    if (/rossz_targy/.test(m)) return S.t('Adj meg egy rövid tárgyat (legfeljebb 120 karakter).');
+    if (/rossz_szoveg/.test(m)) return S.t('Az üzenet legalább 10, legfeljebb 8000 karakter legyen.');
+    return errText(e);
+  }
+  function pageUzenet(main, params) {
+    var t0 = tok, from = clean(params.honnan || '', 200).replace(/[^\w#\/?=&%.\-áéíóöőúüűÁÉÍÓÖŐÚÜŰ]/g, '');
+    var dr = S.store.get('uzenet.vazlat', null) || {}, topic = FB_T.some(function (x) { return x[0] === (params.tema || dr.t); }) ? (params.tema || dr.t) : 'otlet';
+    function mine() {
+      var box = main.querySelector('#fb-mine'); if (!box) return;
+      q(sb.rpc('mitudi_feedback_mine')).then(function (rows) {
+        if (t0 !== tok || !box.isConnected) return;
+        rows = rows || [];
+        box.innerHTML = rows.length ? '<h2>' + S.t('📬 Korábbi üzeneteid') + '</h2><ul class="fb-mine">' + rows.map(function (r) {
+          return '<li><span class="badge">' + esc(FB_ST[r.status] || r.status) + '</span> <b>' + esc(r.subject) + '</b> <small class="muted">' + esc(fbTopic(r.topic)) + ' · ' + esc(new Date(r.created_at).toLocaleString(S.lang === 'en' ? 'en-GB' : 'hu-HU')) + '</small></li>';
+        }).join('') + '</ul>' : '';
+      }, function () { /* a lista nem kötelező */ });
+    }
+    function paint() {
+      main.innerHTML = crumbs([[S.t('💬 Írj nekünk')]]) + '<h1>' + S.t('💬 Írj nekünk') + '</h1>' +
+        '<p class="lead">' + S.t('Ötleted van, hibát találtál, kérdeznél, vagy csak elmondanád a véleményed? Írj nyugodtan hosszan – akár egy egész levelet. Minden üzenetet elolvasunk, és ha kell, e-mailben válaszolunk a fiókod címére.') + '</p>' +
+        '<form class="card pad fb-form" id="fb-form" novalidate>' +
+        '<fieldset class="fb-topics"><legend>' + S.t('Miről írsz?') + '</legend>' + FB_T.map(function (x) {
+          return '<label class="chip' + (x[0] === topic ? ' on' : '') + '"><input type="radio" name="fb-t" value="' + x[0] + '"' + (x[0] === topic ? ' checked' : '') + '> ' + esc(x[1]) + '</label>';
+        }).join('') + '</fieldset>' +
+        '<label class="fb-l">' + S.t('Tárgy') + '<input id="fb-s" maxlength="120" required value="' + esc(dr.s || '') + '" placeholder="' + esc(S.t('pl. Ötlet a szókártyákhoz')) + '"></label>' +
+        '<label class="fb-l">' + S.t('Üzenet') + '<textarea id="fb-b" rows="14" maxlength="8000" required placeholder="' + esc(S.t('Kedves MiTudi! …')) + '">' + esc(dr.b || '') + '</textarea></label>' +
+        '<p class="fb-cnt muted" id="fb-cnt" aria-live="off"></p>' +
+        (from ? '<p class="muted fb-from">' + S.t('Ehhez az oldalhoz kapcsolódik: {p}', { p: esc(from) }) + '</p>' : '') +
+        msgBox('fb-m') +
+        '<p class="fb-btns"><button class="btn primary" type="submit" id="fb-go">' + S.t('📨 Elküldöm') + '</button> <small class="muted">' + S.t('A piszkozatot közben megjegyezzük ezen az eszközön.') + '</small></p>' +
+        '</form><div id="fb-mine"></div>' +
+        '<p class="muted">' + S.t('Az üzenetedet a fiókod nevével és e-mail-címével kapjuk meg, hogy válaszolni tudjunk. Máshová nem kerül.') + '</p>';
+      var b = main.querySelector('#fb-b'), sj = main.querySelector('#fb-s'), cnt = main.querySelector('#fb-cnt');
+      function save() {
+        var t = (main.querySelector('input[name="fb-t"]:checked') || {}).value || 'otlet';
+        S.store.set('uzenet.vazlat', { t: t, s: sj.value, b: b.value });
+        cnt.textContent = S.t('{n} / 8000 karakter', { n: b.value.length });
+      }
+      save();
+      main.querySelector('#fb-form').addEventListener('input', save);
+      main.querySelector('.fb-topics').addEventListener('change', function (e) {
+        main.querySelectorAll('.fb-topics .chip').forEach(function (l) { l.classList.toggle('on', l.contains(e.target) && e.target.checked); }); save();
+      });
+      main.querySelector('#fb-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = (main.querySelector('input[name="fb-t"]:checked') || {}).value || 'otlet', subj = clean(sj.value, 120), body = cleanBody(b.value, 8000);
+        if (!subj) { setMsg(main, 'fb-m', S.t('Adj meg egy rövid tárgyat.')); sj.focus(); return; }
+        if (body.length < 10) { setMsg(main, 'fb-m', S.t('Az üzenet legalább 10 karakter legyen.')); b.focus(); return; }
+        var go = main.querySelector('#fb-go'); busy(go, true); setMsg(main, 'fb-m', '');
+        q(sb.rpc('mitudi_feedback_send', { p_topic: t, p_subject: subj, p_body: body, p_page: from || null })).then(function () {
+          if (t0 !== tok) return;
+          S.store.set('uzenet.vazlat', null);
+          main.querySelector('#fb-form').outerHTML = '<div class="card pad fb-ok" role="status"><h2>' + S.t('✅ Köszönjük, megkaptuk!') + '</h2><p>' + S.t('Az üzeneted („{s}”) elment. Ha válasz kell rá, e-mailben írunk a fiókod címére.', { s: esc(subj) }) + '</p>' +
+            '<p><button type="button" class="btn" id="fb-new">' + S.t('✍️ Új üzenet') + '</button> <a class="btn" href="#/">' + S.t('🏠 Kezdőlap') + '</a></p></div>';
+          main.querySelector('#fb-new').addEventListener('click', function () { dr = {}; paint(); });
+          mine();
+        }, function (er) { busy(go, false); setMsg(main, 'fb-m', fbErr(er)); });
+      });
+      mine();
+    }
+    paint();
+  }
+  /* főadmin: a beérkezett üzenetek */
+  function pageAdminMsgs(main, params) {
+    var t0 = tok, st = params.s === 'uj' || params.s === 'kesz' || params.s === 'olvasott' ? params.s : '';
+    main.innerHTML = crumbs([[S.t('🛡 Főadmin'), '#/naplo/admin'], [S.t('💬 Üzenetek')]]) + '<h1>' + S.t('💬 Felhasználói üzenetek') + '</h1>' + loading();
+    q(sb.rpc('mitudi_feedback_admin_list', { p_status: st || null })).then(function (rows) {
+      if (t0 !== tok) return;
+      rows = rows || [];
+      function chip(v, l) { return '<a class="chip' + (st === v ? ' on' : '') + '" href="#/naplo/admin?f=uzenet' + (v ? '&s=' + v : '') + '">' + l + '</a>'; }
+      main.innerHTML = crumbs([[S.t('🛡 Főadmin'), '#/naplo/admin'], [S.t('💬 Üzenetek')]]) + '<h1>' + S.t('💬 Felhasználói üzenetek') + '</h1>' +
+        '<nav class="nl-tabs">' + chip('', S.t('Mind')) + chip('uj', FB_ST.uj) + chip('olvasott', FB_ST.olvasott) + chip('kesz', FB_ST.kesz) + ' <a class="chip" href="#/naplo/admin">' + S.t('🍎 Tanári kérelmek') + '</a></nav>' + msgBox('fb-am') +
+        (rows.length ? '<ul class="fb-adm">' + rows.map(function (r) {
+          return '<li class="card pad' + (r.status === 'uj' ? ' fb-new' : '') + '"><div class="fb-head"><span class="badge">' + esc(FB_ST[r.status] || r.status) + '</span> <b>' + esc(r.subject) + '</b> <small class="muted">' + esc(fbTopic(r.topic)) + ' · ' + esc(new Date(r.created_at).toLocaleString('hu-HU')) + '</small></div>' +
+            '<p class="muted">' + esc(r.name ? r.name + ' – ' : '') + (r.email ? '<a href="mailto:' + esc(r.email) + '?subject=' + encodeURIComponent('Re: ' + r.subject) + '">' + esc(r.email) + '</a>' : '–') + (r.page ? ' · ' + esc(r.page) : '') + '</p>' +
+            '<div class="fb-body">' + esc(r.body).replace(/\n/g, '<br>') + '</div>' +
+            '<p class="fb-acts">' + (r.status !== 'olvasott' ? '<button type="button" class="btn sm" data-fb="olvasott" data-id="' + r.id + '">' + S.t('👀 Olvasva') + '</button> ' : '') +
+            (r.status !== 'kesz' ? '<button type="button" class="btn sm" data-fb="kesz" data-id="' + r.id + '">' + S.t('✅ Elintézve') + '</button> ' : '') +
+            (r.status !== 'uj' ? '<button type="button" class="btn sm" data-fb="uj" data-id="' + r.id + '">' + S.t('🆕 Újnak jelölöm') + '</button> ' : '') +
+            '<button type="button" class="btn sm" data-fb="del" data-id="' + r.id + '">' + S.t('🗑 Törlés') + '</button></p></li>';
+        }).join('') + '</ul>' : '<p class="card pad muted">' + S.t('Nincs ilyen üzenet.') + '</p>') +
+        '<p><a class="btn" href="#/naplo/admin">' + S.t('← Vissza') + '</a></p>';
+      main.addEventListener('click', function on(ev) {
+        var b = ev.target.closest && ev.target.closest('button[data-fb]'); if (!b || t0 !== tok) return;
+        var v = b.getAttribute('data-fb'), id = b.getAttribute('data-id');
+        if (v === 'del' && !confirm(S.t('Végleg törlöd ezt az üzenetet?'))) return;
+        busy(b, true);
+        q(v === 'del' ? sb.rpc('mitudi_feedback_admin_delete', { p_id: id }) : sb.rpc('mitudi_feedback_admin_set', { p_id: id, p_status: v })).then(function () {
+          main.removeEventListener('click', on); pageAdminMsgs(main, params);
+        }, function (e) { busy(b, false); setMsg(main, 'fb-am', fbErr(e)); });
+      });
+    }, function (e) {
+      if (t0 !== tok) return;
+      main.innerHTML = crumbs([[S.t('🛡 Főadmin'), '#/naplo/admin'], [S.t('💬 Üzenetek')]]) + '<h1>' + S.t('💬 Felhasználói üzenetek') + '</h1><div class="card pad nl-warn"><p>' + esc(/nincs_jog|42501/.test(String(e && (e.message || e.code))) ? errText(e, 'admin') : fbErr(e)) + '</p></div>';
+    });
+  }
   function pageAdmin(main, params) {
+    if (params.f === 'uzenet') { pageAdminMsgs(main, params); return; }
     var t0 = tok;
     main.innerHTML = crumbs([[S.t('🛡 Főadmin')]]) + '<h1>' + S.t('🛡 Főadmin – tanári kérelmek') + '</h1>' + loading();
     q(sb.rpc('naplo_admin_requests')).then(function (rows) {
@@ -566,7 +675,7 @@
       function tab(id, label, n) { return '<a class="chip' + (f === id ? ' on' : '') + '" href="#/naplo/admin?f=' + id + '"' + (f === id ? ' aria-current="page"' : '') + '>' + label + ' <span class="nl-unb' + (id === 'fuggo' && n ? '' : ' nl-unb0') + '">' + n + '</span></a>'; }
       main.innerHTML = crumbs([[S.t('🛡 Főadmin')]]) + '<h1>' + S.t('🛡 Főadmin – tanári kérelmek') + '</h1>' +
         '<p class="muted">' + S.t('A jóváhagyott tanár osztályt hozhat létre és szaktanári meghívót fogadhat el. A visszavont tanár a meglévő osztályait továbbra is eléri, de újat nem hozhat létre. A döntésről a kérelmező e-mailt kap.') + '</p>' +
-        '<nav class="nl-tabs" aria-label="' + esc(S.t('Kérelmek')) + '">' + tab('fuggo', S.t('⏳ Függő'), P.length) + tab('tanarok', S.t('✅ Jóváhagyott tanárok'), A.length) + tab('egyeb', S.t('Elutasított / visszavont'), O.length) + '</nav>' +
+        '<nav class="nl-tabs" aria-label="' + esc(S.t('Kérelmek')) + '">' + tab('fuggo', S.t('⏳ Függő'), P.length) + tab('tanarok', S.t('✅ Jóváhagyott tanárok'), A.length) + '<a class="chip" href="#/naplo/admin?f=uzenet">' + S.t('💬 Üzenetek') + '</a>' + tab('egyeb', S.t('Elutasított / visszavont'), O.length) + '</nav>' +
         (f !== 'fuggo' ? '<form class="nl-inline" id="nl-admq" role="search"><input id="nl-admqi" maxlength="60" value="' + esc(params.q || '') + '" placeholder="' + esc(S.t('Keresés: név, e-mail, iskola')) + '" aria-label="' + esc(S.t('Keresés')) + '"><button class="btn" type="submit">' + S.t('🔍 Keresés') + '</button></form>' : '') +
         msgBox('nl-admm') +
         (list.length ? '<ul class="nl-adm">' + list.map(function (r) { return admLi(r, f === 'fuggo' ? 'p' : f === 'tanarok' ? 'a' : 'o'); }).join('') + '</ul>'
@@ -735,6 +844,7 @@
         /* 🍎 tanári jogosultság (naplo-7.sql); ha a függvény még nincs a szerveren: null → a régi viselkedés */
         soft(q(sb.rpc('naplo_my_teacher_status')))
       ]).then(function (x) {
+        try { if (x[4]) S.store.set('naplo.tanar', !!x[4].teacher); } catch (e) { /* */ }
         return { teach: r[0] || [], links: links, classes: r[2] || [], students: x[0] || [], unread: x[1] || [], pending: x[2] || [], unreadOk: !!x[1], notify: x[3], ts: x[4] || null };
       });
     });
@@ -3517,11 +3627,12 @@
         if (my !== tok) return;
         inboxKick();
         if (seg[0] === 'jelszo') { pagePassword(main); return; }
-        if (!me) { pageAuth(main, params); return; }
+        if (!me) { authBack = seg[0] === 'uzenet' ? ['uzenet'] : []; pageAuth(main, params); return; }
         return loadProfile().then(function (p) {
           if (my !== tok) return;
           if (!p) { pageName(main); return; }
           if (seg[0] === 'admin') { pageAdmin(main, params); return; }
+          if (seg[0] === 'uzenet') { pageUzenet(main, params); return; }
           if (seg[0] === 'o' && UUID.test(seg[1] || '')) {
             return loadClass(seg[1]).then(function (ctx) {
               if (my !== tok) return;

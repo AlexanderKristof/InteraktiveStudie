@@ -179,3 +179,25 @@ Statisztika (tartalom nélkül): `select day, kind, status, count(*) from naplo_
 | `"teacher":null` | a `naplo-7.sql` még nincs lefuttatva (vagy a lefoglalás hibát adott – lásd Logs) |
 | nem jön levél a főadminnak | a kérelem már nem függő (közben elbíráltad), vagy a napi keret betelt |
 | nem jön levél a kérelmezőnek | a kérelmező e-mail-címe nincs megerősítve |
+
+## 💬 Írj nekünk – felhasználói üzenetek levélben (frissítés a visszajelzes.sql-hez)
+
+A belépett felhasználók a 👤 Fiók menüből (vagy a Tanári naplóból) hosszú, levélszerű üzenetet írhatnak
+(`https://mitudi.hu/#/naplo/uzenet`). A függvény ugyanabban a 15 perces futásban minden új üzenetet **egyenként**
+elküld a főadmin(ok)nak (mitudi.hibak@gmail.com): a levélben a teljes szöveg, a feladó neve és e-mail-címe, és a
+levelezőben a **Válasz** gomb közvetlenül a feladónak ír (Reply-To). Az üzenetek a Főadmin oldalon is olvashatók
+(Tanári napló → 🛡 Főadmin → 💬 Üzenetek).
+
+Korlát: felhasználónként 2 percenként 1 és naponta 5 üzenet; levélből naponta legfeljebb **100**, és a többi levéllel
+együtt legfeljebb **450** (Gmail-keret). Sikertelen küldést a következő futás újra próbál (legfeljebb háromszor).
+Ha a `visszajelzes.sql` még nincs lefuttatva, ez a rész csendben kimarad.
+
+### Frissítés lépésről lépésre
+
+1. Supabase → **SQL Editor** → New query → a teljes `supabase/visszajelzes.sql` → **Run**.
+2. Supabase → **Edge Functions** → `naplo-ertesito` → **Code** → töröld a régi kódot, másold be a teljes új
+   `index.ts`-t → **Deploy**. A „Verify JWT” maradjon **KI**. Új titok (Secret) nem kell.
+3. Próba: egy másik (nem főadmin) fiókkal a 👤 Fiók → 💬 Írj nekünk oldalon küldj egy üzenetet. Legfeljebb 15 perc
+   múlva megjön a mitudi.hibak@gmail.com címre; a kézi indítás válaszában a `"feedback":{"claimed":1,"sent":1,...}`.
+
+Statisztika: `select day, status, count(*) from mitudi_feedback_mail_log group by 1, 2 order by 1 desc;`

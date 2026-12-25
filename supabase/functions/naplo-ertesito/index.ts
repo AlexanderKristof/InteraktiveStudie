@@ -174,7 +174,7 @@ export function buildDigest(o: { name: string; freq: string; data: Digest; unsub
 </td></tr>
 <tr><td align="center" style="background:#f6f8fd;padding:16px 20px;border-top:1px solid #e3e8f5;font-size:12px;line-height:1.5;color:#8a93ad;">
 <a href="https://mitudi.hu" style="color:#1f50d2;text-decoration:none;font-weight:600;">mitudi.hu</a> · Interaktív tanulás, ingyen<br>
-Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi.hibak@gmail.com
+${escHtml(bottom)}
 </td></tr>
 </table>
 </td></tr></table>
@@ -185,7 +185,7 @@ Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi
 // ============================================================ futtatás (függőségek kívülről, hogy tesztelhető legyen)
 
 export type ClaimRow = { r_log: number; r_user: string; r_email: string; r_name: string; r_freq: string; r_items: number; r_data: Digest };
-export type OutMail = { from: string; to: string; subject: string; text: string; html: string; headers: Record<string, string> };
+export type OutMail = { from: string; to: string; subject: string; text: string; html: string; headers: Record<string, string>; replyTo?: string };
 export type Deps = {
   env: (k: string) => string | undefined;
   fetch: typeof fetch;
@@ -258,14 +258,15 @@ export async function runDigest(deps: Deps): Promise<{ claimed: number; sent: nu
 export type TeacherMailRow = { r_log: number; r_kind: 'admin' | 'dontes'; r_to: string; r_data: Record<string, unknown> };
 
 // egyszerű levél a MiTudi-stílusban: cím, bekezdések (sima szöveg), opcionális tétellista és gomb
-export function simpleMail(o: { subject: string; title: string; paras: string[]; items?: string[]; button?: [string, string]; footer?: string }): Mail {
+export function simpleMail(o: { subject: string; title: string; paras: string[]; items?: string[]; button?: [string, string]; footer?: string; bottom?: string }): Mail {
+  const bottom = o.bottom || 'Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi.hibak@gmail.com';
   const items = (o.items || []).filter(Boolean);
   const text = [
     ...o.paras.flatMap((p) => [p, '']),
     ...(items.length ? [...items.map((i) => '  - ' + i), ''] : []),
     ...(o.button ? [o.button[0].replace(/^\S+ /, '') + ': ' + o.button[1], ''] : []),
     ...(o.footer ? [o.footer, ''] : []),
-    '— MiTudi · https://mitudi.hu · Ez egy automatikus levél, kérjük, ne válaszolj rá. Kérdés esetén: mitudi.hibak@gmail.com',
+    '— MiTudi · https://mitudi.hu · ' + bottom,
   ].join('\n');
   const ps = o.paras.map((p) => '<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#3a4566;">' + escHtml(p).replace(/\n/g, '<br>') + '</p>').join('');
   const list = items.length ? '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:4px 0 20px;border:1px solid #e3e8f5;border-radius:12px;border-collapse:separate;overflow:hidden;">' +
@@ -333,6 +334,72 @@ export function buildDecisionMail(data: { name?: string; status?: string; reason
     button: ['📒 Megnyitom a naplót', appUrl],
     footer: 'Azért kapod ezt a levelet, mert a MiTudi Tanári naplóban tanári jogosultságot kértél.',
   });
+}
+
+// ============================================================ 💬 Írj nekünk (supabase/visszajelzes.sql)
+
+export const FEEDBACK_LIMITS = { batch: 20, perDay: 100 };
+export const FEEDBACK_TOPICS: Record<string, string> = { otlet: '💡 Ötlet', hiba: '🐞 Hibajelzés', kerdes: '❓ Kérdés', dicseret: '👍 Dicséret', tanari: '🍎 Tanári kérés', egyeb: '✉️ Egyéb' };
+export type FeedbackRow = { r_log: number; r_to: string; r_data: Record<string, unknown> };
+const EMAIL_RE = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,190}\.[^\s@<>"',;]{2,}$/;
+export function cleanEmail(s: unknown): string { const e = String(s ?? '').trim(); return EMAIL_RE.test(e) ? e : ''; }
+
+// a főadminnak: a felhasználó teljes üzenete; „Válasz” a küldő címére (Reply-To)
+export function buildFeedbackMail(d: Record<string, unknown>, adminUrl = ADMIN_URL + '?f=uzenet'): Mail & { replyTo: string } {
+  const topic = FEEDBACK_TOPICS[String(d?.topic ?? '')] || FEEDBACK_TOPICS.egyeb;
+  const subj = String(d?.subject ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120) || '(tárgy nélkül)';
+  const body = String(d?.body ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, '').trim().slice(0, 8000);
+  const name = cleanName(d?.name), email = cleanEmail(d?.email);
+  const page = String(d?.page ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 200);
+  const when = (() => { try { return new Date(String(d?.created_at)).toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' }); } catch (_) { return ''; } })();
+  const m = simpleMail({
+    subject: topic.replace(/^\S+ /, '💬 ') + ': ' + subj + ' – MiTudi',
+    title: topic + ': ' + subj,
+    paras: [body],
+    items: [
+      'Feladó: ' + (name ? name + ' – ' : '') + (email || 'ismeretlen cím'),
+      ...(when ? ['Küldve: ' + when] : []),
+      ...(page ? ['Oldal: ' + page] : []),
+    ],
+    button: ['🛡 Összes üzenet a Főadmin oldalon', adminUrl],
+    footer: 'Az üzenetet a MiTudi „💬 Írj nekünk” oldalán küldték, belépett, megerősített e-mail-címmel. A „Válasz” gombbal közvetlenül a feladónak írsz.',
+    bottom: 'Felhasználói üzenet a MiTudi weboldaláról (💬 Írj nekünk).',
+  });
+  return { ...m, replyTo: email };
+}
+
+export async function runFeedbackMails(deps: Deps): Promise<{ claimed: number; sent: number; failed: number }> {
+  const env = deps.env, now = deps.now || Date.now, t0 = now();
+  const user = env('SMTP_USER') || '';
+  const rows = (await rpc(deps, 'mitudi_feedback_mail_claim', { p_limit: FEEDBACK_LIMITS.batch, p_global_cap: FEEDBACK_LIMITS.perDay }) || []) as FeedbackRow[];
+  let sent = 0, failed = 0, streak = 0;
+  if (!rows.length) return { claimed: 0, sent, failed };
+  const sender = deps.makeSender();
+  try {
+    for (const row of rows) {
+      let ok = false;
+      if (streak < LIMITS.maxFailStreak && now() - t0 < LIMITS.timeBudgetMs && row.r_to) {
+        try {
+          const m = buildFeedbackMail(row.r_data);
+          await sender.send({
+            from: '"MiTudi – Írj nekünk" <' + user + '>', to: row.r_to, subject: m.subject, text: m.text, html: m.html,
+            ...(m.replyTo ? { replyTo: m.replyTo } : {}),
+            headers: { 'Auto-Submitted': 'auto-generated', 'X-Auto-Response-Suppress': 'All' },
+          });
+          ok = true; streak = 0;
+        } catch (e) {
+          streak++;
+          console.error('küldési hiba (üzenet log ' + row.r_log + '):', e instanceof Error ? e.message.slice(0, 200) : 'ismeretlen');
+        }
+      }
+      if (ok) sent++; else failed++;
+      try { await rpc(deps, 'mitudi_feedback_mail_done', { p_log: row.r_log, p_ok: ok }); }
+      catch (e) { console.error('lezárási hiba (üzenet log ' + row.r_log + '):', e instanceof Error ? e.message : 'ismeretlen'); }
+    }
+  } finally {
+    sender.close();
+  }
+  return { claimed: rows.length, sent, failed };
 }
 
 export async function runTeacherMails(deps: Deps): Promise<{ claimed: number; sent: number; failed: number }> {
@@ -409,7 +476,16 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
     const msg = e instanceof Error ? e.message : 'ismeretlen';
     if (!/HTTP 404/.test(msg)) console.error('naplo-ertesito (tanári kérelmek) hiba:', msg);
   }
-  return json({ ok: true, ...r, teacher });
+  // 💬 Írj nekünk üzenetek: ha a visszajelzes.sql még nincs fent (HTTP 404), csendben kimarad
+  let feedback: { claimed: number; sent: number; failed: number } | null = null;
+  try {
+    feedback = await runFeedbackMails(deps);
+    if (feedback.claimed) console.log('naplo-ertesito (üzenetek): lefoglalva ' + feedback.claimed + ', elküldve ' + feedback.sent + ', hiba ' + feedback.failed);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : 'ismeretlen';
+    if (!/HTTP 404/.test(msg)) console.error('naplo-ertesito (üzenetek) hiba:', msg);
+  }
+  return json({ ok: true, ...r, teacher, feedback });
 }
 
 // ============================================================ valódi futtatókörnyezet (Supabase Edge Runtime)
