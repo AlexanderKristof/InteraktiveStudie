@@ -38,11 +38,15 @@ function load() {
       if (!/^<svg viewBox="0 0 200 200">[\s\S]*<\/svg>$/.test(s)) errs.push(w + ': az svg nem <svg viewBox="0 0 200 200">…</svg>');
       if (/<script|on\w+=|javascript:|<foreignObject|<image|xlink:href="http/i.test(s)) errs.push(w + ': tiltott elem az svg-ben');
       if (/<text/.test(s) && !t.textOk) errs.push(w + ': <text> az svg-ben (csak textOk témában)');
+      if (c.cf != null && !/^[a-z0-9-]+( [a-z0-9-]+)*$/.test(c.cf)) errs.push(w + ': a cf szóközzel elválasztott kisbetűs címkék listája legyen');
       if (s.length > 4000) warns.push(w + ': hosszú svg (' + s.length + ' karakter)');
       const open = (s.match(/<(?!\/)(?!!)[a-zA-Z]+[^>]*[^/]>|<[a-zA-Z]+>/g) || []).length, close = (s.match(/<\/[a-zA-Z]+>/g) || []).length;
       if (open !== close) errs.push(w + ': nem zárt svg-elem (' + open + ' nyitó, ' + close + ' záró)');
       ['us', 'uk'].forEach(a => { if (!fs.existsSync(path.join(root, 'audio/szokartya', a, t.id, c.id + '.mp3'))) warns.push(w + ': nincs ' + a + ' hangfájl'); });
     });
+    const cfn = {};
+    (t.cards || []).forEach(c => String(c.cf || '').split(' ').filter(Boolean).forEach(g => { cfn[g] = (cfn[g] || 0) + 1; }));
+    Object.keys(cfn).forEach(g => { if (cfn[g] < 2) warns.push(t.id + ': a „' + g + '” cf-csoportban csak 1 kártya van'); });
     topics.push(t);
   });
   topics.sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99) || a.g[0] - b.g[0]);
@@ -51,7 +55,7 @@ function load() {
 
 function write(topics) {
   const idx = {
-    topics: topics.map(t => ({ id: t.id, title: t.title, en: t.en, icon: t.icon, g: t.g, n: t.cards.length, v: t.hash, thumb: t.cards[0].svg })),
+    topics: topics.map(t => ({ id: t.id, title: t.title, en: t.en, uk: t.uk || undefined, icon: t.icon, g: t.g, n: t.cards.length, v: t.hash, thumb: t.cards[0].svg })),
     words: [].concat.apply([], topics.map(t => t.cards.map(c => [t.id, c.id, c.en, c.uk || '', c.hu, c.g])))
   };
   const out = '/* 🖼️ Képes szókártyák – GENERÁLT index (tools/szokartya.js), kézzel ne szerkeszd.\n' +

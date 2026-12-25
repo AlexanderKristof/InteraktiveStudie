@@ -22,6 +22,7 @@
   function idx() { return S.szkIndex || { topics: [], words: [] }; }
   function topicMeta(id) { return idx().topics.filter(function (t) { return t.id === id; })[0] || null; }
   function word(c) { return acc() === 'uk' && c.uk ? c.uk : c.en; }
+  function tEn(t) { return acc() === 'uk' && t.uk ? t.uk : t.en; }
   function alive(main, at) { return main.isConnected && location.hash === at; }
   function T(s, v) { return S.t(s, v); }
 
@@ -257,7 +258,12 @@
       if ((k = b.getAttribute('data-fav'))) { favClick(b, k); return; }
       if ((k = b.getAttribute('data-rm')) && opts && opts.onRemove) { opts.onRemove(k); return; }
       var a = b.getAttribute('data-acc');
-      if (a) { setSt('acc', a); stopAll(); rerender(); return; }
+      if (a) {
+        /* a kiejtés váltása helyben marad: görgetés és fókusz vissza (a tanár ne veszítse el, hol tartott) */
+        var y = window.scrollY; setSt('acc', a); stopAll(); rerender(); window.scrollTo(0, y);
+        var nb = main.querySelector('[data-acc="' + a + '"]'); if (nb) nb.focus({ preventScroll: true });
+        return;
+      }
       var act = b.getAttribute('data-act'), items = getItems();
       if (act === 'all') playSeq(items.map(function (x) { return x.k; }), main);
       else if (act === 'proj') projector(items, 0);
@@ -289,7 +295,7 @@
       var ts = topics();
       box.innerHTML = '<div class="szk-topics">' + ts.map(function (t) {
         return '<a class="szk-topic card" href="#/szokartyak/' + t.id + (g ? '?g=' + g : '') + '"><span class="szk-topic-pic">' + svgOf(t.thumb) + '</span>' +
-          '<span class="szk-topic-t"><b>' + esc(T(t.title)) + '</b><small lang="en">' + esc(t.en) + '</small><small class="muted">' +
+          '<span class="szk-topic-t"><b>' + esc(T(t.title)) + '</b><small lang="en">' + esc(tEn(t)) + '</small><small class="muted">' +
           T('{n} kártya · {a}–{b}. évfolyam', { n: nCards(t), a: t.g[0], b: t.g[1] }) + '</small></span></a>';
       }).join('') + '</div>';
     }
@@ -309,7 +315,7 @@
     main.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       if (b.hasAttribute('data-g')) { g = +b.getAttribute('data-g'); setSt('g', g); paint(); }
-      else if (b.hasAttribute('data-acc')) { setSt('acc', b.getAttribute('data-acc')); paint(); }
+      else if (b.hasAttribute('data-acc')) { var y = window.scrollY; setSt('acc', b.getAttribute('data-acc')); paint(); window.scrollTo(0, y); }
     });
     main.addEventListener('input', function (e) { if (e.target.id === 'szk-q') { q = e.target.value.trim(); paintList(); } });
     return true;
@@ -330,7 +336,7 @@
       }
       function render() {
         var its = items(), hidden = t.cards.length - its.length;
-        main.innerHTML = crumbs([[T(t.title)]]) + '<h1>' + esc(t.icon) + ' ' + esc(T(t.title)) + ' <small class="muted" lang="en">' + esc(t.en) + '</small></h1>' +
+        main.innerHTML = crumbs([[T(t.title)]]) + '<h1>' + esc(t.icon) + ' ' + esc(T(t.title)) + ' <small class="muted" lang="en">' + esc(tEn(t)) + '</small></h1>' +
           '<p class="muted">' + T('{n} kártya · {a}–{b}. évfolyam · kattints a képre a kiejtéshez', { n: t.cards.length, a: t.g[0], b: t.g[1] }) + '</p>' +
           toolHtml(its.length) +
           (hidden ? '<p class="szk-note">' + T('A {g}. évfolyamig tanult {n} szó látszik; {h} nehezebb szó rejtve.', { g: g, n: its.length, h: hidden }) + ' <button type="button" class="btn sm" id="szk-all">' + T('Mind mutasd') + '</button></p>' : '') +
@@ -440,7 +446,7 @@
     return { el: o, close: close, on: handlers };
   }
   function projector(items, start) {
-    if (!items.length) return;
+    if (!items.length || document.querySelector('.szk-ov')) return;
     var ov = overlay('szk-proj'), i = start || 0, hide = false, shown = false;
     function paint(sound) {
       var x = items[i];
@@ -476,12 +482,21 @@
 
   /* ---------- 🎧 hallás utáni kvíz: a hang alapján melyik kép? ---------- */
   var QPTS = 1000;
+  function cfOf(c) { return c.cf ? String(c.cf).split(' ') : []; }
   function quiz(items) {
-    if (items.length < 4) return;
+    if (items.length < 4 || document.querySelector('.szk-ov')) return;
     var ov = overlay('szk-quiz'), order = S.shuffle(items.slice()).slice(0, Math.min(10, items.length)), r = 0, score = 0, good = 0, opts = [], locked = false;
     function round() {
       locked = false;
-      var x = order[r], rest = S.shuffle(items.filter(function (y) { return y.k !== x.k && word(y.c) !== word(x.c); })).slice(0, 3);
+      /* a 4 kép közt ne legyen két összetéveszthető (azonos cf-címkéjű, pl. sun – sunny, cup – mug) és két azonos szavú kártya */
+      var x = order[r], pick = [x], tags = cfOf(x.c);
+      S.shuffle(items.slice()).forEach(function (y) {
+        if (pick.length >= 4 || y.k === x.k || pick.some(function (z) { return word(z.c) === word(y.c); })) return;
+        var ty = cfOf(y.c); if (ty.some(function (g) { return tags.indexOf(g) >= 0; })) return;
+        pick.push(y); tags = tags.concat(ty);
+      });
+      if (pick.length < 4) S.shuffle(items.filter(function (y) { return pick.indexOf(y) < 0 && word(y.c) !== word(x.c); })).slice(0, 4 - pick.length).forEach(function (y) { pick.push(y); });
+      var rest = pick.slice(1);
       opts = S.shuffle([x].concat(rest));
       ov.el.innerHTML = '<div class="szk-proj-top"><span>' + T('{i}. kérdés / {n}', { i: r + 1, n: order.length }) + ' · <b>' + T('{p} pont', { p: score.toLocaleString('hu-HU') }) + '</b></span>' +
         '<button type="button" class="btn sm" data-x="1" aria-label="' + esc(T('Bezárás')) + '">✕</button></div>' +
