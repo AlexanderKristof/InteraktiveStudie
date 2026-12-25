@@ -6665,3 +6665,17 @@ body.szk-ov-open { overflow: hidden; }
 
 /* 📱 keskeny kijelzőn a változatszám nem fér ki: a 👤 gomb ne kerüljön külön sorba (a szám a DOM-ban marad – a frissítés-sáv olvassa) */
 @media (max-width: 420px) { .brand-ver { display: none !important; } }
+
+/* tanári napló – 📝 Értékelés (felmondás, Excel-tábla) */
+.ne-dict textarea { margin: 8px 0; }
+.ne-mic { align-items: center; gap: 10px; margin: 8px 0; }
+.ne-row .nl-edta { margin-top: 6px; }
+.ne-rb { align-items: center; gap: 12px; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
+.ne-rb .nl-chk { margin-right: auto; }
+.ne-pv { border-left: 4px solid var(--accent, #3b82f6); }
+.ne-ro { white-space: normal; margin: 6px 0 0; }
+.ne-scroll { overflow-x: auto; max-width: 100%; }
+.ne-xt { min-width: 640px; user-select: text; }
+.ne-xt td, .ne-xt th { vertical-align: top; text-align: left; }
+.ne-xt td.ne-wrap { min-width: 280px; white-space: normal; }
+.ne-xt td:first-child { white-space: nowrap; font-weight: 600; }
