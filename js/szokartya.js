@@ -22,7 +22,7 @@
   function idx() { return S.szkIndex || { topics: [], words: [] }; }
   function topicMeta(id) { return idx().topics.filter(function (t) { return t.id === id; })[0] || null; }
   function word(c) { return acc() === 'uk' && c.uk ? c.uk : c.en; }
-  /* 🇬🇧→🇭🇺 irány: 'en' = angolt tanulok (alap), 'hu' = magyart tanulok (angol anyanyelvűeknek: a magyar szó szól) */
+  /* 🇬🇧→🇭🇺 irány: 'en' = angolt tanulok (alap), 'hu' = magyart tanulok (angol anyanyelvűeknek: a magyar szó van elöl; a hang mindig az angol kiejtés) */
   function dir() { return st().dir === 'hu' ? 'hu' : 'en'; }
   /* a kimondható magyar alak: a kártya hs mezője, vagy a jelentés első tagja zárójeles megjegyzés nélkül */
   function huWord(c) {
@@ -87,13 +87,7 @@
   function mark(el, on) { if (el) el.classList.toggle('szk-playing', !!on); }
   function ttsSay(text, done) {
     if (!('speechSynthesis' in window)) { if (done) done(); return; }
-    if (dir() === 'hu') {
-      var hv = speechSynthesis.getVoices().filter(function (v) { return /^hu/i.test(v.lang); });
-      var h = new SpeechSynthesisUtterance(text); h.lang = 'hu-HU'; h.rate = 0.85; h.volume = vol();
-      var hb = hv.filter(function (v) { return /natural|neural|online|google|noemi|noémi|mariska/i.test(v.name); })[0] || hv[0]; if (hb) h.voice = hb;
-      h.onend = h.onerror = function () { if (done) done(); };
-      speechSynthesis.cancel(); speechSynthesis.speak(h); return;
-    }
+    /* magyar irányban sincs magyar felolvasás: mindig az angol szó szól */
     var want = acc() === 'uk' ? /^en[-_]GB/i : /^en[-_]US/i;
     var vs = speechSynthesis.getVoices().filter(function (v) { return want.test(v.lang); });
     var best = vs.filter(function (v) { return /natural|neural|online|google|samantha|serena|libby|sonia|aria|jenny/i.test(v.name); })[0] || vs[0];
@@ -107,15 +101,15 @@
     if (au) { au.onended = au.onerror = null; au.pause(); }
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
-    var own = x.t.id === 'sajat', src = own ? (dir() === 'hu' ? x.c.aud_hu : x.c.aud_en)
-      : dir() === 'hu' ? '' : 'audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3';
-    /* magyar irány (nincs magyar hangfájl) és saját kártya felvétel nélkül: a böngésző / telefon felolvasója */
-    if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(front(x.c), fin); return; }
+    /* mindkét irányban az angol kiejtés szól (a „Magyart tanulok” irányban is) */
+    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    /* saját kártya felvétel nélkül: a böngésző / telefon angol felolvasója */
+    if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(x.c.en, fin); return; }
     var a = new Audio(src), fb = false;
     au = a; a.volume = vol();
     a.onended = fin;
     /* a hibát az onerror és a play() elutasítása is jelezheti – a tartalék felolvasás csak egyszer szóljon */
-    var tts = function () { if (au === a && !fb) { fb = true; ttsSay(front(x.c), fin); } };
+    var tts = function () { if (au === a && !fb) { fb = true; ttsSay(x.c.en, fin); } };
     a.onerror = tts;
     var p = a.play(); if (p && p.catch) p.catch(function (e) { if (!(e && e.name === 'AbortError')) tts(); });
   }
@@ -302,7 +296,7 @@
           '<label>' + T('Magyar jelentés') + '<input id="sz-hu" maxlength="80" value="' + esc(ed.hu || '') + '" placeholder="pl. hegyező"></label>' +
           '<p class="szk-own-rec">' + T('Kiejtés (nem kötelező; enélkül a böngésző felolvasója szól):') + '<br>' +
           '<button type="button" class="btn sm" data-rec="aud_en">' + (ed.aud_en ? T('🎙️ Angol újra') : T('🎙️ Angol felvétele')) + '</button>' + (ed.aud_en ? ' <button type="button" class="btn sm" data-pl="aud_en">▶</button> <button type="button" class="btn sm" data-clr="aud_en">✕</button>' : '') + ' ' +
-          '<button type="button" class="btn sm" data-rec="aud_hu">' + (ed.aud_hu ? T('🎙️ Magyar újra') : T('🎙️ Magyar felvétele')) + '</button>' + (ed.aud_hu ? ' <button type="button" class="btn sm" data-pl="aud_hu">▶</button> <button type="button" class="btn sm" data-clr="aud_hu">✕</button>' : '') + '</p>' +
+          '</p>' +
           '<p class="szk-msg" id="sz-msg" role="alert"></p>' +
           '<p><button type="submit" class="btn primary" id="sz-save">' + T('💾 Mentés') + '</button> <button type="button" class="btn" id="sz-cancel">' + T('Mégse') + '</button>' +
           (ed.id ? ' <button type="button" class="btn" id="sz-del">' + T('🗑️ Törlés') + '</button>' : '') + '</p></div></div></form>';
@@ -489,7 +483,6 @@
       '<button type="button" class="szk-seg' + (d === 'hu' ? ' on' : '') + '" data-dir="hu" aria-pressed="' + (d === 'hu') + '" lang="en">🇭🇺 I\'m learning Hungarian</button></div>';
   }
   function accBar() {
-    if (dir() === 'hu') return '';
     var a = acc();
     return '<div class="szk-acc" role="group" aria-label="' + esc(T('Kiejtés')) + '">' +
       '<button type="button" class="szk-seg' + (a === 'us' ? ' on' : '') + '" data-acc="us" aria-pressed="' + (a === 'us') + '">' + T('🇺🇸 amerikai') + '</button>' +
