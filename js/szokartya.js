@@ -4,11 +4,11 @@
  * Adat: data/szokartya/<téma>.js – STUDIE.addSzokartya({ id, title, en, icon, g:[tól, ig], cards:[{ id, en, uk?, hu, g, svg }] }).
  *   A témalista és a szókereső a generált data/szokartya/index.js-ből jön (tools/szokartya.js); egy téma rajzai csak a
  *   megnyitásakor töltődnek le („téma.js?v=hash” – a service worker ezután internet nélkül is adja).
- * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Piper TTS, amerikai női „HFC” hang): audio/szokartya/us/…, és
- *   audio/szokartya/uk/… csak az eltérő brit alakú szavaknál; ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
+ * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Piper TTS): audio/szokartya/us/… (amerikai női „HFC”),
+ *   uk-poppy/… és uk-prudence/… (két választható brit női hang, brit írásmóddal); ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
  * Gyűjtemények: belépett, jóváhagyott tanárnak a fiókjában (supabase/szokartya.sql), mindenki másnak ezen az eszközön
  *   (S.store 'szokartya'.cols). A kártyák azonosítója „téma/kártya”, pl. 'haziallatok/cow'.
- * Tárolás: S.store 'szokartya' = { acc:'us'|'uk', hu:bool, g:0–8, cols:[{ id, name, cards:[…] }] }. */
+ * Tárolás: S.store 'szokartya' = { acc:'us'|'uk'|'uk2' (uk = brit Poppy, uk2 = brit Prudence), hu:bool, g:0–8, cols:[{ id, name, cards:[…] }] }. */
 (function () {
   'use strict';
   var S = window.STUDIE, esc = S.esc, KEY = 'szokartya';
@@ -17,7 +17,10 @@
 
   function st() { return S.store.get(KEY, {}) || {}; }
   function setSt(k, v) { var o = st(); o[k] = v; S.store.set(KEY, o); }
-  function acc() { return st().acc === 'uk' ? 'uk' : 'us'; }
+  /* kiejtés: 'us' = amerikai (HFC), 'uk' = brit – Poppy, 'uk2' = brit – Prudence (a brit írásmód mindkét brit hangnál) */
+  function accRaw() { var a = st().acc; return a === 'uk' || a === 'uk2' ? a : 'us'; }
+  function acc() { return accRaw() === 'us' ? 'us' : 'uk'; }
+  function audDir() { var a = accRaw(); return a === 'uk' ? 'uk-poppy' : a === 'uk2' ? 'uk-prudence' : 'us'; }
   function showHu() { return st().hu !== false; }
   function idx() { return S.szkIndex || { topics: [], words: [] }; }
   function topicMeta(id) { return idx().topics.filter(function (t) { return t.id === id; })[0] || null; }
@@ -103,8 +106,7 @@
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
     /* mindkét irányban az angol kiejtés szól (a „Magyart tanulok” irányban is) */
-    /* brit fájl csak ott van, ahol a brit alak más (colour, rubbish …); máshol a brit beállítás is a us fájlt játssza */
-    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + (acc() === 'uk' && (x.c.uk || x.c.sayuk) ? 'uk' : 'us') + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + audDir() + '/' + x.t.id + '/' + x.c.id + '.mp3';
     /* saját kártya felvétel nélkül: a böngésző / telefon angol felolvasója */
     if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(x.c.en, fin); return; }
     var a = new Audio(src), fb = false;
@@ -481,10 +483,10 @@
   function dirBar() { return ''; }
 
   function accBar() {
-    var a = acc();
+    var a = accRaw();
+    function b(v, t, tip) { return '<button type="button" class="szk-seg' + (a === v ? ' on' : '') + '" data-acc="' + v + '" aria-pressed="' + (a === v) + '" title="' + esc(tip) + '">' + t + '</button>'; }
     return '<div class="szk-acc" role="group" aria-label="' + esc(T('Kiejtés')) + '">' +
-      '<button type="button" class="szk-seg' + (a === 'us' ? ' on' : '') + '" data-acc="us" aria-pressed="' + (a === 'us') + '">' + T('🇺🇸 amerikai') + '</button>' +
-      '<button type="button" class="szk-seg' + (a === 'uk' ? ' on' : '') + '" data-acc="uk" aria-pressed="' + (a === 'uk') + '">' + T('🇬🇧 brit') + '</button></div>';
+      b('us', T('🇺🇸 amerikai'), T('amerikai női hang')) + b('uk', T('🇬🇧 brit – Poppy'), T('brit női hang: Poppy')) + b('uk2', T('🇬🇧 brit – Prudence'), T('brit női hang: Prudence')) + '</div>';
   }
   function cardHtml(x, opts) {
     var k = x.k || (x.t.id + '/' + x.c.id), w = front(x.c);

@@ -3,7 +3,7 @@
  * Beolvassa a data/szokartya/<téma>.js fájlokat (STUDIE.addSzokartya({...})), ellenőrzi őket, és megírja a
  * data/szokartya/index.js-t: témalista (cím, évfolyam, darabszám, bélyegkép = az első kártya rajza, tartalom-hash a
  * „?v=hash” címhez) + szólista a keresőhöz. A témafájlokat a js/szokartya.js csak megnyitáskor tölti le.
- * Hangfájlok: audio/szokartya/us/<téma>/<kártya>.mp3, és uk/… csak az eltérő brit alakú kártyáknál (generálja: tools/szokartya-hang.py) – a hiányzókat jelzi.
+ * Hangfájlok: audio/szokartya/<us|uk-poppy|uk-prudence>/<téma>/<kártya>.mp3 (generálja: tools/szokartya-hang.py) – a hiányzókat jelzi.
  * Használat: node tools/szokartya.js [--check]   (--check: csak ellenőriz, nem ír; hiba esetén 1-es kilépési kód) */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
@@ -42,7 +42,7 @@ function load() {
       if (s.length > 4000) warns.push(w + ': hosszú svg (' + s.length + ' karakter)');
       const open = (s.match(/<(?!\/)(?!!)[a-zA-Z]+[^>]*[^/]>|<[a-zA-Z]+>/g) || []).length, close = (s.match(/<\/[a-zA-Z]+>/g) || []).length;
       if (open !== close) errs.push(w + ': nem zárt svg-elem (' + open + ' nyitó, ' + close + ' záró)');
-      (c.uk || c.sayuk ? ['us', 'uk'] : ['us']).forEach(a => { if (!fs.existsSync(path.join(root, 'audio/szokartya', a, t.id, c.id + '.mp3'))) warns.push(w + ': nincs ' + a + ' hangfájl'); });
+      ['us', 'uk-poppy', 'uk-prudence'].forEach(a => { if (!fs.existsSync(path.join(root, 'audio/szokartya', a, t.id, c.id + '.mp3'))) warns.push(w + ': nincs ' + a + ' hangfájl'); });
     });
     const cfn = {};
     (t.cards || []).forEach(c => String(c.cf || '').split(' ').filter(Boolean).forEach(g => { cfn[g] = (cfn[g] || 0) + 1; }));

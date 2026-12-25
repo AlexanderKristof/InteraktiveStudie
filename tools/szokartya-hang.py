@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""🖼️ Képes szókártyák – angol kiejtés hangfájlok generálása (Piper TTS, en_US-hfc_female-medium, MIT/CC0).
+"""🖼️ Képes szókártyák – angol kiejtés hangfájlok generálása (Piper TTS, MIT/CC0 hangok).
 
-A hang: amerikai női „HFC” (a megrendelő választotta: nincs levegővétel a szó elején és „t”-s kipattanás a végén,
-ami a korábbi Kokoro-hangnál zavart). Kimenet:
-  audio/szokartya/us/<téma>/<kártya>.mp3 – minden kártyához (a `say` mező, ha van, különben az `en`);
-  audio/szokartya/uk/<téma>/<kártya>.mp3 – csak ahol a brit alak más (`sayuk` vagy `uk` mező), pl. colour, rubbish.
-  A többi kártyánál a brit beállítás is a us fájlt játssza le (js/szokartya.js).
-mono, 40 kbit/s. Csak a hiányzó vagy megváltozott szövegű fájlokat készíti el (audio/szokartya/hangok.json).
+Hangok (a megrendelő választotta – nincs levegővétel a szó elején és „t”-s kipattanás a végén, ami a korábbi
+Kokoro-hangoknál zavart):
+  audio/szokartya/us/…           amerikai női „HFC”   (en_US-hfc_female-medium)   – a `say`, különben az `en` mező
+  audio/szokartya/uk-poppy/…     brit női „Poppy”     (en_GB-semaine-medium, poppy)    – a `sayuk` / `uk`, különben say / en
+  audio/szokartya/uk-prudence/…  brit női „Prudence”  (en_GB-semaine-medium, prudence)
+  A brit hangot a tanár választja ki az eszköztáron (js/szokartya.js). mono, 40 kbit/s. Csak a hiányzó vagy megváltozott szövegű fájlokat készíti el (audio/szokartya/hangok.json).
 
 Előkészítés (egyszer):
   pip install piper-tts soundfile numpy     (és kell az ffmpeg)
-  https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/hfc_female/medium
-    → en_US-hfc_female-medium.onnx és en_US-hfc_female-medium.onnx.json
+  https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/hfc_female/medium  és  …/en/en_GB/semaine/medium
+    → en_US-hfc_female-medium.onnx(.json) és en_GB-semaine-medium.onnx(.json) egy mappába
 Használat:
-  python3 tools/szokartya-hang.py <a .onnx fájl útvonala> [--mind]     (--mind: mindent újragenerál)
+  python3 tools/szokartya-hang.py <modellmappa> [--mind]     (--mind: mindent újragenerál)
 """
 import io, json, os, re, subprocess, sys, tempfile, wave
 
@@ -47,17 +47,21 @@ def main():
     import warnings; warnings.filterwarnings('ignore')
     import soundfile as sf
     from piper import PiperVoice, SynthesisConfig
-    voice = PiperVoice.load(sys.argv[1])
-    cfg = SynthesisConfig(length_scale=1.1)
+    md = sys.argv[1]
+    us = PiperVoice.load(os.path.join(md, 'en_US-hfc_female-medium.onnx'))
+    gb = PiperVoice.load(os.path.join(md, 'en_GB-semaine-medium.onnx'))
+    spk = json.load(open(os.path.join(md, 'en_GB-semaine-medium.onnx.json')))['speaker_id_map']
+    VO = {'us': (us, SynthesisConfig(length_scale=1.1)),
+          'uk-poppy': (gb, SynthesisConfig(speaker_id=spk['poppy'], length_scale=1.1)),
+          'uk-prudence': (gb, SynthesisConfig(speaker_id=spk['prudence'], length_scale=1.1))}
     base = os.path.join(ROOT, 'audio/szokartya')
     man_path = os.path.join(base, 'hangok.json')
     man = {} if '--mind' in sys.argv or not os.path.exists(man_path) else json.load(open(man_path))
     made, keep = 0, set()
     for t in topics():
         for c in t['cards']:
-            jobs = [('us', c['say'] or c['en'])]
-            if c['sayuk'] or c['uk']:
-                jobs.append(('uk', c['sayuk'] or c['uk']))
+            ukt = c['sayuk'] or c['uk'] or c['say'] or c['en']
+            jobs = [('us', c['say'] or c['en']), ('uk-poppy', ukt), ('uk-prudence', ukt)]
             for acc, text in jobs:
                 rel = '%s/%s/%s.mp3' % (acc, t['id'], c['id'])
                 keep.add(rel)
@@ -67,6 +71,7 @@ def main():
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 say = text if re.search(r'[.!?]$', text) else text + '.'
                 buf = io.BytesIO()
+                voice, cfg = VO[acc]
                 with wave.open(buf, 'wb') as w:
                     voice.synthesize_wav(say, w, syn_config=cfg)
                 buf.seek(0)
@@ -79,7 +84,7 @@ def main():
                 made += 1
                 if made % 200 == 0:
                     print(made, 'kész…', flush=True)
-    # elárvult fájlok törlése (törölt kártyák, már nem kellő brit fájlok)
+    # elárvult fájlok törlése (törölt kártyák, a régi uk/ mappa)
     for root, _, files in os.walk(base):
         for f in files:
             if f.endswith('.mp3'):
