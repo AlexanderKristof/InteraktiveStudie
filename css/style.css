@@ -6703,6 +6703,30 @@ body.szk-ov-open { overflow: hidden; }
 .ne-scroll { overflow-x: auto; max-width: 100%; }
 .ne-xt { min-width: 640px; user-select: text; }
 .ne-xt td, .ne-xt th { vertical-align: top; text-align: left; }
+.ne-rub > summary { cursor: pointer; }
+.ne-rbar { align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.ne-rtb { gap: 6px; flex-wrap: wrap; }
+.ne-rall { align-items: center; gap: 6px; flex-wrap: wrap; }
+.ne-rrow { border-left: 4px solid var(--line); }
+.ne-rrow.has { border-left-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.ne-rrow.full { border-left-color: var(--ok); }
+.ne-rhd { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ne-rfast { margin-left: auto; display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.ne-rcs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 14px; margin-top: 8px; }
+.ne-rc { display: flex; flex-direction: column; gap: 4px; padding: 4px; border-radius: 10px; }
+.ne-rc:focus-within { background: var(--surface-2); }
+.ne-rcn { font-size: .85rem; font-weight: 600; color: var(--fg-2); }
+.ne-rbs { display: flex; gap: 5px; flex-wrap: wrap; }
+.nl-gb.ne-lb { min-width: 46px; min-height: 40px; font-size: .9rem; padding: 2px 6px; border-radius: 10px; }
+.ne-rov { align-items: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.ne-rft { gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.ne-red .ne-ec { border-left: 4px solid var(--accent, #3b82f6); }
+.ne-ech { align-items: flex-end; gap: 8px; flex-wrap: wrap; }
+.ne-ech .nl-wide { flex: 1 1 260px; }
+.ne-ecb { display: inline-flex; gap: 4px; }
+.ne-ecg { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 12px; margin-top: 6px; }
+.ne-ecg textarea { width: 100%; }
+@media (max-width: 520px) { .ne-rfast { margin-left: 0; } .ne-rcs { grid-template-columns: 1fr; } .nl-gb.ne-lb { flex: 1 1 0; min-width: 0; } }
 .ne-xt td.ne-wrap { min-width: 280px; white-space: normal; }
 .ne-xt td:first-child { white-space: nowrap; font-weight: 600; }
 
