@@ -512,6 +512,11 @@
   /* a kártyarács és az eszköztár eseményei (téma és gyűjtemény nézetben ugyanaz) */
   function wire(main, getItems, rerender, opts) {
     main.addEventListener('click', function (e) {
+      /* 🖨️ kijelölő mód: a kártyára kattintás kijelöli (nem szólal meg) */
+      if (main.classList.contains('szk-selmode')) {
+        var sc = e.target.closest('.szk-card');
+        if (sc && main.contains(sc)) { e.preventDefault(); selToggle(main, sc); return; }
+      }
       var b = e.target.closest('button, [data-act]'); if (!b || !main.contains(b)) return;
       var k;
       if ((k = b.getAttribute('data-say'))) { seqTok++; say(k, b.closest('.szk-card')); return; }
@@ -536,7 +541,7 @@
       else if (act === 'all') playSeq(items.map(function (x) { return x.k; }), main);
       else if (act === 'proj') projector(items, 0);
       else if (act === 'quiz') quiz(items);
-      else if (act === 'print') printCards(items, opts && opts.title);
+      else if (act === 'print') printDialog(main, items, opts && opts.title);
     });
     main.addEventListener('change', function (e) {
       if (e.target.id === 'szk-hu') { setSt('hu', e.target.checked); main.classList.toggle('szk-nohu', !e.target.checked); }
@@ -810,10 +815,76 @@
   }
 
   /* ---------- 🖨️ nyomtatás: A4, 3 × 4 kártya laponként, nagy képpel ---------- */
+  /* méret: 's' = 12 kártya / lap (3 × 4), 'm' = 6 / lap (2 × 3), 'l' = 1 nagy kártya / lap */
+  var PSIZES = [['s', T('kicsi – 12 / lap')], ['m', T('közepes – 6 / lap')], ['l', T('nagy – 1 / lap')]];
+  function psize() { var v = st().psize; return v === 'm' || v === 'l' ? v : 's'; }
+  function printDialog(main, items, title) {
+    var old = document.getElementById('szk-pdlg'); if (old) old.remove();
+    var dl = document.createElement('div'); dl.id = 'szk-pdlg'; dl.className = 'szk-pdlg'; dl.setAttribute('role', 'dialog'); dl.setAttribute('aria-modal', 'true'); dl.setAttribute('aria-label', T('Nyomtatás'));
+    dl.innerHTML = '<div class="szk-pbox"><h2>' + T('🖨️ Mit nyomtassunk?') + '</h2>' +
+      '<button type="button" class="btn szk-popt" data-p="all"><b>' + T('📄 Az összes kártya') + '</b><small>' + T('{n} kártya ezen az oldalon', { n: items.length }) + '</small></button>' +
+      '<button type="button" class="btn szk-popt" data-p="sel"><b>' + T('☑️ Kiválasztott kártyák') + '</b><small>' + T('kattints a kártyákra, aztán nyomtasd') + '</small></button>' +
+      '<button type="button" class="btn szk-popt" data-p="one"><b>' + T('🃏 Egy kártya') + '</b><small>' + T('kattints arra a kártyára, amelyiket kéred') + '</small></button>' +
+      '<label class="szk-psz">' + T('Kártyaméret') + ' <select id="szk-psz">' + PSIZES.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === psize() ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
+      '<p><button type="button" class="btn" data-p="x">' + T('Mégse') + '</button></p></div>';
+    document.body.appendChild(dl);
+    var close = function () { dl.remove(); document.removeEventListener('keydown', esc1); };
+    var esc1 = function (e) { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', esc1);
+    dl.querySelector('#szk-psz').addEventListener('change', function (e) { setSt('psize', e.target.value); });
+    dl.addEventListener('click', function (e) {
+      if (e.target === dl) { close(); return; }
+      var b = e.target.closest('[data-p]'); if (!b) return;
+      var p = b.getAttribute('data-p'); close();
+      if (p === 'all') printCards(items, title);
+      else if (p === 'sel' || p === 'one') selStart(main, items, title, p === 'one');
+    });
+    var f = dl.querySelector('.szk-popt'); if (f) f.focus();
+  }
+  function selStart(main, items, title, one) {
+    selEnd(main);
+    main.classList.add('szk-selmode'); main.setAttribute('data-selone', one ? '1' : '');
+    var bar = document.createElement('div'); bar.id = 'szk-selbar'; bar.className = 'szk-selbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T('Kártyák kijelölése nyomtatáshoz'));
+    bar.innerHTML = one ? '<b>' + T('🃏 Kattints a nyomtatandó kártyára') + '</b> <button type="button" class="btn" data-s="x">' + T('Mégse') + '</button>'
+      : '<b id="szk-seln" aria-live="polite">' + T('0 kártya kiválasztva') + '</b> <button type="button" class="btn sm" data-s="all">' + T('Mind') + '</button> <button type="button" class="btn sm" data-s="none">' + T('Egyik sem') + '</button> ' +
+        '<button type="button" class="btn primary" data-s="go" disabled>' + T('🖨️ Nyomtatás') + '</button> <button type="button" class="btn" data-s="x">' + T('Mégse') + '</button>';
+    document.body.appendChild(bar);
+    main._sel = { items: items, title: title, one: one };
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-s]'); if (!b) return;
+      var a = b.getAttribute('data-s'), cards = [].slice.call(main.querySelectorAll('.szk-card[data-k]'));
+      if (a === 'x') selEnd(main);
+      else if (a === 'all' || a === 'none') { cards.forEach(function (c) { c.classList.toggle('szk-sel', a === 'all'); c.setAttribute('aria-pressed', a === 'all'); }); selCount(main); }
+      else if (a === 'go') selPrint(main);
+    });
+    /* kilépés, ha elhagyja az oldalt */
+    var hc = function () { selEnd(main); window.removeEventListener('hashchange', hc); };
+    window.addEventListener('hashchange', hc);
+  }
+  function selToggle(main, card) {
+    var o = main._sel; if (!o) return;
+    if (o.one) { card.classList.add('szk-sel'); selPrint(main); return; }
+    var on = !card.classList.contains('szk-sel'); card.classList.toggle('szk-sel', on); card.setAttribute('aria-pressed', on); selCount(main);
+  }
+  function selCount(main) {
+    var n = main.querySelectorAll('.szk-card.szk-sel').length, el = document.getElementById('szk-seln'), go = document.querySelector('#szk-selbar [data-s="go"]');
+    if (el) el.textContent = T('{n} kártya kiválasztva', { n: n }); if (go) go.disabled = !n;
+  }
+  function selPrint(main) {
+    var o = main._sel; if (!o) return;
+    var ks = {}; [].forEach.call(main.querySelectorAll('.szk-card.szk-sel'), function (c) { ks[c.getAttribute('data-k')] = 1; });
+    var list = o.items.filter(function (x) { return ks[x.k || (x.t.id + '/' + x.c.id)]; });
+    selEnd(main);
+    if (list.length) printCards(list, o.title);
+  }
+  function selEnd(main) {
+    var bar = document.getElementById('szk-selbar'); if (bar) bar.remove();
+    if (main) { main.classList.remove('szk-selmode'); main._sel = null; [].forEach.call(main.querySelectorAll('.szk-card.szk-sel'), function (c) { c.classList.remove('szk-sel'); c.removeAttribute('aria-pressed'); }); }
+  }
   function printCards(items, title) {
     var old = document.getElementById('szk-printarea'); if (old) old.remove();
-    var d = document.createElement('div'); d.id = 'szk-printarea';
-    d.innerHTML = '<h1>' + esc(title || T('Képes szókártyák')) + '</h1><div class="szk-pgrid">' + items.map(function (x) {
+    var d = document.createElement('div'); d.id = 'szk-printarea'; d.className = 'ps-' + psize();
+    d.innerHTML = (psize() === 'l' ? '' : '<h1>' + esc(title || T('Képes szókártyák')) + '</h1>') + '<div class="szk-pgrid">' + items.map(function (x) {
       return '<div class="szk-pcard">' + pic(x.c) + '<b lang="' + fLang() + '">' + esc(front(x.c)) + '</b>' + (showHu() ? '<small lang="' + bLang() + '">' + esc(back(x.c)) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
     document.body.appendChild(d); document.body.classList.add('szk-printing');
@@ -821,6 +892,7 @@
     window.addEventListener('afterprint', done);
     setTimeout(function () { window.print(); }, 60);
   }
+
 
   S.addRoute('szokartyak', { title: T('Képes szókártyák'), nav: '', page: function (root, rest, params) {
     closePicker();
