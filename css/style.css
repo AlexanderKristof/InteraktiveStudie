@@ -6622,3 +6622,6 @@ body.szk-ov-open { overflow: hidden; }
   .szk-pcard b { font-size: 18pt; }
   .szk-pcard small { font-size: 10pt; color: #555; }
 }
+
+/* 📱 keskeny kijelzőn a változatszám nem fér ki: a 👤 gomb ne kerüljön külön sorba (a szám a DOM-ban marad – a frissítés-sáv olvassa) */
+@media (max-width: 420px) { .brand-ver { display: none !important; } }

@@ -116,9 +116,9 @@
     var act = S.store.get('activity', {});
     // 12 hetes naptár (GitHub-szerű)
     var cells = '', d = new Date(); d.setDate(d.getDate() - 83 - d.getDay());
-    for (var i = 0; i < 84 + new Date().getDay() + 1; i++) {
+    for (var i = 0; i < 84 + new Date().getDay(); i++) {
       var k = today(d), v = act[k] || 0, lvl = v ? (v >= 20 ? 4 : v >= 10 ? 3 : v >= 4 ? 2 : 1) : 0;
-      cells += '<i class="cal l' + lvl + '" title="' + k + ': ' + v + ' oldal"></i>';
+      cells += '<i class="cal l' + lvl + '" title="' + k + ': ' + S.t('{n} oldal', { n: v }) + '"></i>';
       d.setDate(d.getDate() + 1);
     }
     var pct = x.total ? Math.round(x.done / x.total * 100) : 0, acc = x.answered ? Math.round(x.correct / x.answered * 100) : null;
@@ -142,7 +142,7 @@
       '<div class="row"><a class="btn primary" href="#/szinkron">' + S.t('🔄 Átvitel másik eszközre (link / QR-kód)') + '</a><button type="button" class="btn" id="hx-exp">' + S.t('⬇ Haladás mentése fájlba') + '</button><label class="btn" style="cursor:pointer">' + S.t('⬆ Mentés betöltése') + '<input type="file" accept=".json,application/json" id="hx-imp" hidden></label></div></div>';
     main.querySelector('#hx-exp').addEventListener('click', exportData);
     main.querySelector('#hx-imp').addEventListener('change', function (e) {
-      if (e.target.files[0]) importData(e.target.files[0], function () { S.pageHaladas(main); alert(S.t('Betöltve!')); });
+      if (e.target.files[0]) importData(e.target.files[0], function () { if (S.reloadProgress) S.reloadProgress(); if (S.applySettings) try { S.applySettings(); } catch (x) { /* */ } S.pageHaladas(main); alert(S.t('Betöltve!')); });
     });
   };
 })();

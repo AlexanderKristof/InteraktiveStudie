@@ -354,6 +354,7 @@
           box.innerHTML = '<p class="sy-ok">' + (m === 'merge' ? S.t('✔ Kész! A haladásod betöltve (összefésülve).') : S.t('✔ Kész! A haladásod betöltve (felülírva).')) + '</p>' +
             (online ? '<p class="muted sy-tip">' + ONLINE_NOTE + '</p>' : '') +
             '<div class="row"><a class="btn primary" href="#/haladas">' + S.t('Haladásom megnézése →') + '</a></div>';
+          if (S.reloadProgress) S.reloadProgress();
           if (S.applySettings) try { S.applySettings(); } catch (x) { /* */ }
         };
       });

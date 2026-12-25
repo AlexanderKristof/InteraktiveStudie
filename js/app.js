@@ -15,6 +15,7 @@
   function lessonKey(sid, lid) { return sid + '/' + lid; }
   function isDone(sid, lid) { var p = progress[lessonKey(sid, lid)]; return !!(p && p.done); }
   function setProgress(key, patch) {
+    progress = S.store.get('progress', {}); /* frissen olvasva: egy mentés-betöltés / szinkron közben átírhatta */
     progress[key] = Object.assign({}, progress[key] || {}, patch);
     S.store.set('progress', progress);
   }
@@ -659,18 +660,39 @@
     return out.map(function (o) { return o.it; });
   }
   function mark(text, q) {
-    var t = esc(text);
-    norm(q).split(/\s+/).filter(Boolean).forEach(function (w) {
-      // ékezetfüggetlen kiemelés: a normalizált szövegben keresünk, az eredetiben jelölünk
-      var src = norm(t), i = src.indexOf(w);
-      if (i >= 0 && w.length > 1) t = t.slice(0, i) + '<mark>' + t.slice(i, i + w.length) + '</mark>' + t.slice(i + w.length);
+    /* ékezetfüggetlen kiemelés: a tartományokat az EREDETI (még nem escape-elt) szöveg normalizált párján gyűjtjük,
+     * és egyszerre jelöljük – így a második szó nem találhat bele egy már beszúrt <mark>-ba vagy egy &amp;-ba */
+    text = String(text == null ? '' : text);
+    var src = norm(text), rs = [];
+    if (src.length !== text.length) return esc(text); /* ha a normalizálás hosszt változtatna, nem jelölünk (inkább semmi, mint rossz) */
+    norm(q).split(/\s+/).filter(function (w) { return w.length > 1; }).forEach(function (w) {
+      var from = 0, i;
+      while ((i = src.indexOf(w, from)) >= 0) {
+        if (!rs.some(function (r) { return i < r[1] && i + w.length > r[0]; })) { rs.push([i, i + w.length]); break; }
+        from = i + 1;
+      }
     });
-    return t;
+    rs.sort(function (x, y) { return x[0] - y[0]; });
+    var out = '', at = 0;
+    rs.forEach(function (r) { out += esc(text.slice(at, r[0])) + '<mark>' + esc(text.slice(r[0], r[1])) + '</mark>'; at = r[1]; });
+    return out + esc(text.slice(at));
   }
   function resultRow(it, q, hi) {
     return '<a class="sr' + (hi ? ' hi' : '') + '" href="' + it.href + '"><span class="ico">' + it.icon + '</span><span class="t"' + (it.hu && S.lang !== 'hu' ? ' lang="hu"' : '') + '><b>' + mark(it.title, q) + '</b><span>' + esc(it.sub) + '</span></span><span class="ks-sr-tags">' + (it.lvl ? S.szintCimke(it.lvl) : '<span class="ks-lvl ks-lvl-all">' + T('mindenkinek') + '</span>') + '<span class="badge kind">' + T(it.kind) + '</span></span></a>';
   }
   function pageSearch(q) {
+    /* üres keresés (pl. az alsó menü 🔎 gombja): üres találati lista helyett a keresőmező kap fókuszt */
+    if (!String(q || '').trim()) {
+      setNav(''); title(T('Keresés'));
+      main.innerHTML = '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + T('Keresés') + '</span></nav><h1>' + T('Keresés') + '</h1>' +
+        '<form class="card pad" id="srch-empty" role="search"><label for="srch-empty-q"><b>' + T('Mit keresel?') + '</b></label>' +
+        '<div class="row" style="gap:8px;margin-top:6px"><input type="search" id="srch-empty-q" style="flex:1;min-width:0" placeholder="' + esc(T('pl. törtek, Ohm-törvény, fotoszintézis')) + '" autocomplete="off">' +
+        '<button class="btn primary" type="submit">' + T('🔎 Keresés') + '</button></div></form>';
+      var f = main.querySelector('#srch-empty'), inp = main.querySelector('#srch-empty-q');
+      f.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value.trim(); if (v) location.hash = '#/kereses?q=' + encodeURIComponent(v); });
+      setTimeout(function () { inp.focus(); }, 30);
+      return;
+    }
     setNav(''); title(T('Keresés: {q}', { q: q }));
     var res = search(q);
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + T('Kezdőlap') + '</a><span>›</span><span>' + T('Keresés') + '</span></nav>' +
@@ -732,6 +754,8 @@
 
   /* ---------- útválasztó ---------- */
   var lastPath = null;
+  /* hibás %-kódolás (pl. „?q=100%”) ne döntse el az oldalt: ilyenkor a nyers szöveg marad */
+  function dec(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
   function route() {
     var h = location.hash.slice(1) || '/';
     if (h.indexOf('/') !== 0) return; // pl. #sec-1 belső ugrás
@@ -739,9 +763,9 @@
     var path = qi >= 0 ? h.slice(0, qi) : h;
     var params = {};
     if (qi >= 0) h.slice(qi + 1).split('&').forEach(function (kv) {
-      var p = kv.split('='); params[decodeURIComponent(p[0])] = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
+      var p = kv.split('='); params[dec(p[0])] = dec((p[1] || '').replace(/\+/g, ' '));
     });
-    var seg = path.split('/').filter(Boolean).map(decodeURIComponent);
+    var seg = path.split('/').filter(Boolean).map(function (x) { return dec(x); });
     S.params = params;
     if (S.logActivity && seg[0] && seg[0] !== 'haladas') S.logActivity();
     document.body.setAttribute('data-page', seg[0] || 'home');
@@ -883,6 +907,8 @@
 
   /* ---------- mélységi szint: iskolai / egyetemi ---------- */
   S.level = S.store.get('level', 'iskolai');
+  /* mentés betöltése / szinkron után: a memóriában tartott haladás és szint újraolvasása */
+  S.reloadProgress = function () { progress = S.store.get('progress', {}); S.level = S.store.get('level', 'iskolai'); if (typeof paintLevel === 'function') paintLevel(); };
   var levelBtn = document.getElementById('level');
   function paintLevel() {
     var uni = S.level === 'egyetem', nm = uni ? T('Egyetemi') : T('Iskolai');
@@ -991,7 +1017,7 @@
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Beállítások') + '</span></nav><h1>' + S.t('Beállítások') + '</h1>' +
       '<div class="card pad settings">' +
       '<div><b>' + S.t('Betűméret') + '</b><div class="seg" id="st-font">' + [[90, 'Kicsi'], [100, 'Normál'], [115, 'Nagy'], [130, 'Nagyon nagy']].map(function (f) {
-        return '<button type="button" data-v="' + f[0] + '" class="' + ((st.font || 100) === f[0] ? 'on' : '') + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
+        return '<button type="button" data-v="' + f[0] + '" class="' + ((st.font || 100) === f[0] ? 'on' : '') + '" aria-pressed="' + ((st.font || 100) === f[0]) + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<label class="ts-topic"><input type="checkbox" id="st-contrast"' + (st.contrast ? ' checked' : '') + '><span><b>' + S.t('Magas kontraszt') + '</b><br><small class="muted">' + S.t('Fekete-fehér alapú, nagyon erős színek, vastagabb keretek és fókuszkeret (pl. projektoron, gyengénlátóknak).') + '</small></span></label>' +
       '<label class="ts-topic"><input type="checkbox" id="st-motion"' + (st.noMotion ? ' checked' : '') + '><span><b>' + S.t('Csökkentett mozgás') + '</b><br><small class="muted">' + S.t('Nincs mozgó átmenet, animáció és sima görgetés.') + '</small></span></label>' +
       '<h3 style="margin:8px 0 0">' + S.t('♿ Olvasás és akadálymentesség') + '</h3>' +
@@ -1004,7 +1030,14 @@
         return '<button type="button" data-v="' + f[0] + '" class="' + ((st.rate || 0.95) === f[0] ? 'on' : '') + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<div><b>' + S.t('Mélységi szint') + '</b><div class="seg" id="st-level"><button type="button" data-v="iskolai" class="' + (S.level !== 'egyetem' ? 'on' : '') + '">' + S.t('🎒 Iskolai') + '</button><button type="button" data-v="egyetem" class="' + (S.level === 'egyetem' ? 'on' : '') + '">' + S.t('🎓 Egyetemi') + '</button></div></div>' +
       '</div>' + '<div class="card pad settings i18n-settings"><div><b>🌐 ' + T('Nyelv') + ' / Language</b>' + S.langPickerHtml('seg') + '</div></div>' + (S.statPanel ? S.statPanel() : '') + '<p class="muted">' + T('A beállítások ezen az eszközön tárolódnak, és bekerülnek a <a href="#/haladas">haladás-mentésbe</a> is.') + '</p>';
-    function save(k, v) { var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings(); S.pageBeallitasok(); }
+    function save(k, v) {
+      var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings();
+      /* az oldal újrarajzolódik – a fókusz maradjon ugyanazon a kapcsolón / gombon (billentyűzet, képernyőolvasó) */
+      var a = document.activeElement, sel = null;
+      if (a && main.contains(a)) sel = a.id ? '#' + a.id : a.parentElement && a.parentElement.id && a.getAttribute('data-v') != null ? '#' + a.parentElement.id + ' [data-v="' + a.getAttribute('data-v') + '"]' : null;
+      S.pageBeallitasok();
+      var n = sel && main.querySelector(sel); if (n && n.focus) n.focus();
+    }
     main.querySelectorAll('#st-font button').forEach(function (b) { b.addEventListener('click', function () { save('font', +b.dataset.v); }); });
     main.querySelectorAll('#st-rate button').forEach(function (b) { b.addEventListener('click', function () { save('rate', +b.dataset.v); }); });
     main.querySelectorAll('#st-level button').forEach(function (b) { b.addEventListener('click', function () { S.setLevel(b.dataset.v); }); });
@@ -1204,7 +1237,13 @@
     S.need(function () {
       index = null;
       var a = document.activeElement;
-      if (!(location.hash.slice(1) || '/').replace(/^\/+/, '') && !(a && main.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) { var y = window.scrollY; route(); window.scrollTo(0, y); }
+      if (!(location.hash.slice(1) || '/').replace(/^\/+/, '') && !(a && main.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) {
+        /* a kezdőlap újrarajzolása ne csukja vissza, amit a felhasználó közben lenyitott */
+        var y = window.scrollY, op = [].map.call(main.querySelectorAll('details'), function (d) { return d.open; });
+        route();
+        var ds = main.querySelectorAll('details'); if (ds.length === op.length) [].forEach.call(ds, function (d, i) { if (op[i]) d.open = true; });
+        window.scrollTo(0, y);
+      }
     });
   });
 })();

@@ -407,7 +407,7 @@
   function available(code) { return code === 'hu' || !!S.dicts[code]; }
   S.langPickerHtml = function (cls) {
     return '<div class="i18n-seg ' + (cls || '') + '" role="group" aria-label="Language / Nyelv">' + S.LANGS.map(function (l) {
-      var ok = available(l[0]);
+      var ok = available(l[0]) || /^https?:$/.test(location.protocol); /* weben a szótár újratöltéskor letöltődik */
       return ok ? '<button type="button" data-setlang="' + l[0] + '" class="' + (l[0] === S.lang ? 'on' : '') + '" lang="' + l[0] + '">' + l[2] + ' ' + l[1] + '</button>'
         : '<a class="i18n-online" href="https://mitudi.hu/#/' + l[0] + '/" lang="' + l[0] + '" title="' + (l[0] === 'en' ? 'The English version is available online' : '') + '">' + l[2] + ' ' + l[1] + ' ↗</a>';
     }).join('') + '</div>';

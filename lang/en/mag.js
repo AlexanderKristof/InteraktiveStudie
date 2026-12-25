@@ -1971,6 +1971,7 @@ STUDIE.addLang('en', {
 "Napi": "Daily",
 "Heti": "Weekly",
 "lecke:": "lessons:",
+"Mit keresel?": "What are you looking for?",
 "Közepes": "Medium",
 "hó": "months",
 "XIII. Gergely": "Gregory XIII",

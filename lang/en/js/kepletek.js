@@ -83,7 +83,6 @@ STUDIE.addLang('en', {
 "\" data-c=\"fav\">★ Kedvencek (": "\" data-c=\"fav\">★ Favourites (",
 "\" data-s=\"\">Minden": "\" data-s=\"\">All",
 ", akkor": ", then",
-"Mit keresel?": "What are you looking for?",
 "Adatok": "Data",
 "év": "year",
 "\" data-c=\"\">Mind": "\" data-c=\"\">All",
