@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "🗑️ Törlés": "🗑️ Delete",
 "🖨️ Nyomtatás": "🖨️ Print",
 "💾 Mentés": "💾 Save",
-"volt.": "was."
+"volt.": "was.",
+"Egyik sem": "All"
 });
