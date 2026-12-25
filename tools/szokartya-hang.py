@@ -20,13 +20,23 @@ VOICES = {'us': ('af_heart', 'en-us'), 'uk': ('bf_emma', 'en-gb')}
 
 
 def trim(x, sr):
-    """a csendet levágja, de elöl 40 ms-ot, hátul 180 ms-ot meghagy (a szóvégi halk mássalhangzó ne vesszen el)"""
+    """csend levágása: elöl 30 ms ráhagyás; a végén ott vág, ahol a hang a csúcs 5%-a alá halkul (a lecsengő
+    „lihegést” levágja), utána 25 ms ráhagyás, és az utolsó 50 ms lágyan elhalkul (nincs kattanás)"""
     import numpy as np
-    a = np.abs(x)
-    i = np.where(a > a.max() * 0.01)[0]
-    if not len(i):
+    w = int(.02 * sr)
+    n = len(x) // w
+    if n < 3:
         return x
-    return x[max(0, i[0] - int(.04 * sr)):min(len(x), i[-1] + int(.18 * sr))]
+    rms = np.sqrt((x[:n * w].reshape(n, w) ** 2).mean(axis=1))
+    on = np.where(rms > rms.max() * 0.05)[0]
+    if not len(on):
+        return x
+    a = max(0, on[0] * w - int(.03 * sr))
+    b = min(len(x), (on[-1] + 1) * w + int(.025 * sr))
+    y = x[a:b].copy()
+    f = min(len(y), int(.05 * sr))
+    y[-f:] *= np.linspace(1, 0, f)
+    return y
 
 
 def topics():
@@ -47,6 +57,8 @@ def main():
     base = os.path.join(ROOT, 'audio/szokartya')
     man_path = os.path.join(base, 'hangok.json')
     man = json.load(open(man_path)) if os.path.exists(man_path) else {}
+    if '--mind' in sys.argv:  # minden fájl újragenerálása (pl. új vágás után)
+        man = {}
     made = 0
     keep = set()
     for t in topics():
