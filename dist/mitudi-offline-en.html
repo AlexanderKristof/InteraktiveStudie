@@ -6714,7 +6714,7 @@ body.szk-ov-open { overflow: hidden; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v98</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v99</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
@@ -21632,7 +21632,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/kepesfuzet.js":"39d22e4b",
 "data/szokartya/index.js":"b7b6f550",
 "lang/en/data/szokartya/index.js":"3d917560",
-"js/szokartya.js":"0a391385",
+"js/szokartya.js":"518bdc1b",
 "lang/en/js/szokartya.js":"ccfe7ec8",
 "data/fuzetek/dinoszauruszok.js":"0098ba4b",
 "lang/en/data/fuzetek/dinoszauruszok.js":"191307dd",
@@ -39976,8 +39976,8 @@ STUDIE.szkIndex = {
  * Adat: data/szokartya/<téma>.js – STUDIE.addSzokartya({ id, title, en, icon, g:[tól, ig], cards:[{ id, en, uk?, hu, g, svg }] }).
  *   A témalista és a szókereső a generált data/szokartya/index.js-ből jön (tools/szokartya.js); egy téma rajzai csak a
  *   megnyitásakor töltődnek le („téma.js?v=hash” – a service worker ezután internet nélkül is adja).
- * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Kokoro TTS): audio/szokartya/us/… (amerikai női hang) és
- *   audio/szokartya/uk/… (brit női hang); ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
+ * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Piper TTS, amerikai női „HFC” hang): audio/szokartya/us/…, és
+ *   audio/szokartya/uk/… csak az eltérő brit alakú szavaknál; ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
  * Gyűjtemények: belépett, jóváhagyott tanárnak a fiókjában (supabase/szokartya.sql), mindenki másnak ezen az eszközön
  *   (S.store 'szokartya'.cols). A kártyák azonosítója „téma/kártya”, pl. 'haziallatok/cow'.
  * Tárolás: S.store 'szokartya' = { acc:'us'|'uk', hu:bool, g:0–8, cols:[{ id, name, cards:[…] }] }. */
@@ -40074,7 +40074,8 @@ STUDIE.szkIndex = {
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
     /* mindkét irányban az angol kiejtés szól (a „Magyart tanulok” irányban is) */
-    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    /* brit fájl csak ott van, ahol a brit alak más (colour, rubbish …); máshol a brit beállítás is a us fájlt játssza */
+    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + (acc() === 'uk' && (x.c.uk || x.c.sayuk) ? 'uk' : 'us') + '/' + x.t.id + '/' + x.c.id + '.mp3';
     /* saját kártya felvétel nélkül: a böngésző / telefon angol felolvasója */
     if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(x.c.en, fin); return; }
     var a = new Audio(src), fb = false;
