@@ -23,7 +23,8 @@
   function topicMeta(id) { return idx().topics.filter(function (t) { return t.id === id; })[0] || null; }
   function word(c) { return acc() === 'uk' && c.uk ? c.uk : c.en; }
   /* 🇬🇧→🇭🇺 irány: 'en' = angolt tanulok (alap), 'hu' = magyart tanulok (angol anyanyelvűeknek: a magyar szó van elöl; a hang mindig az angol kiejtés) */
-  function dir() { return st().dir === 'hu' ? 'hu' : 'en'; }
+  /* a „Magyart tanulok” irányt a megrendelő kérésére kivettük: mindig angolt tanulunk (a 'hu' ágak maradnak, de nem érhetők el) */
+  function dir() { return 'en'; }
   /* a kimondható magyar alak: a kártya hs mezője, vagy a jelentés első tagja zárójeles megjegyzés nélkül */
   function huWord(c) {
     if (c.hs) return c.hs;
@@ -477,12 +478,8 @@
       : '<span>' + T('Képes szókártyák') + '</span>') + '</nav>';
   }
   /* irányválasztó: angolt tanulok / magyart tanulok (kétnyelvű felirat – a magyart tanuló nem tud magyarul) */
-  function dirBar() {
-    var d = dir();
-    return '<div class="szk-acc szk-dir" role="group" aria-label="Language direction / Nyelvirány">' +
-      '<button type="button" class="szk-seg' + (d === 'en' ? ' on' : '') + '" data-dir="en" aria-pressed="' + (d === 'en') + '">' + T('🇬🇧 Angolt tanulok') + '</button>' +
-      '<button type="button" class="szk-seg' + (d === 'hu' ? ' on' : '') + '" data-dir="hu" aria-pressed="' + (d === 'hu') + '" lang="en">🇭🇺 I\'m learning Hungarian</button></div>';
-  }
+  function dirBar() { return ''; }
+
   function accBar() {
     var a = acc();
     return '<div class="szk-acc" role="group" aria-label="' + esc(T('Kiejtés')) + '">' +
