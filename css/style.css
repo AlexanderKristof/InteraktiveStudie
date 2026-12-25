@@ -6551,6 +6551,9 @@ details.msheet-sec[open] > summary { margin-bottom: 6px; }
 .szk-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 14px; }
 .szk-tools-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .szk-acc, .szk-grades { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.szk-vol { display: inline-flex; align-items: center; gap: 4px; font-size: 1.05rem; }
+.szk-vol input { width: 96px; accent-color: var(--accent, #2563eb); }
+.szk-proj-top .szk-vol input { width: 80px; }
 .szk-grades { margin: 0 0 10px; }
 .szk-seg { border: 1px solid var(--line); background: var(--card); color: inherit; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .92rem; cursor: pointer; }
 .szk-seg.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }

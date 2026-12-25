@@ -12,7 +12,7 @@
  *    jönnek; a következő megnyitástól az új változat fut. */
 /* A gyorsítótár neve szándékosan a régi („tudasmuhely-…”) a MiTudi-átnevezés után is: a név csak belső azonosító,
  * átnevezve a már telepített példányok fölöslegesen újratöltenének mindent. */
-var CACHE = 'tudasmuhely-v94';
+var CACHE = 'tudasmuhely-v95';
 var CORE = ['./', './index.html', './css/style.css', './js/core.js', './js/i18n.js', './lang/en/mag.js', './js/lazy.js', './data/kezdolap.js', './js/university.js', './js/teszt.js', './js/hibakereses.js', './js/kapcsolas.js', './js/haladas.js', './js/utvonalak.js', './js/felkeszito.js', './js/eszkozok.js', './js/tartalom.js', './js/kartyak.js', './js/tudtad.js', './js/sport.js', './js/nyelvek.js', './js/tanulas.js', './js/osszeallito.js', './js/szerepek.js', './js/kabala.js', './js/rajzkereso.js', './js/szintek.js', './js/duhongo.js', './js/vizsgafelk.js', './js/szakmasim.js', './js/irodalom.js', './js/jegyzetkartya.js', './js/szezonalis.js', './js/biosim.js', './js/terkepjatek.js', './data/projektek.js', './js/projektek.js', './js/kvizest.js', './js/karrier-widgets.js', './js/digi-widgets.js', './js/kritikus-widgets.js', './js/agytorna.js', './js/gepeles.js', './js/szamolas.js', './data/mesek.js', './js/mesek.js', './js/zene.js', './js/rajz.js', './js/penzterv.js', './js/kepesfuzet.js', './js/szulo.js', './js/osztaly.js', './js/szobak.js', './js/hetikihivas.js', './js/jogi.js', './js/naplo.js', './js/naplosugo.js','./js/audit-widgets.js', './js/molekula.js', './js/jatekter.js', './js/ur-widgets.js', './data/kepletek.js', './js/kepletek.js', './js/klima-widgets.js', './js/mi-widgets.js', './js/hangos.js', './js/pszicho-widgets.js', './js/szinkron.js', './js/stat.js', './js/hibajelzes.js', './js/idovonal.js', './js/szakma-gyakorlo.js', './js/kodolas.js', './js/erettsegi.js', './js/szabadulo.js', './js/gyengepont.js', './js/magyarazd.js', './js/fuzet.js', './js/megjelenes.js', './js/lepesek.js', './js/labor.js', './js/palya.js', './js/gazdsim.js', './js/aramkor-labor.js', './js/ismetles.js', './js/parbaj.js', './js/sajat.js', './js/mobilnav.js', './js/ujdonsagok.js', './js/widgets.js', './js/penz-widgets.js', './js/setup-szim.js', './js/explorer.js', './js/app.js', './manifest.webmanifest', './icons/icon.svg', './icons/favicon.svg', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png'];
 
 /* ⚡ A CORE a „mag”: amit az első képernyő használ, plusz a programfájlok – telepítéskor egyszerre, frissen töltődnek le
@@ -168,6 +168,10 @@ function revalidate(cache, req, key, old) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
+  /* 🔊 hang/videó: a böngésző darabokban kéri (Range → 206-os részválasz), ezt a Cache API nem tudja tárolni – ha itt
+   * kezelnénk, a lejátszás hibára futna (a szókártyák ilyenkor a gépi felolvasóra váltottak). A böngésző saját
+   * HTTP-gyorsítótára intézi. */
+  if (req.headers.get('range') || /\.(mp3|ogg|m4a|wav|mp4|webm)$/i.test(url.pathname)) return;
   /* 🔖 „?v=hash”: a FILES-ból, hálózati ellenőrzés nélkül */
   if (vOf(req.url)) {
     e.respondWith(caches.open(FILES).then(function (files) { return files.match(req.url); }).then(function (hit) {
