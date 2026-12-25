@@ -140,10 +140,24 @@
   }
   /* Ha a supabase/szobak-2.sql le van futtatva, a szerver pontos idejét kérdezzük le; különben a beszúrt sorok
    * created_at / joined_at mezőjéből (vagy a korábban eltárolt eltérésből) dolgozunk. */
+  /* ⏱ több mérés, és a legrövidebb oda-vissza idejű számít: az első kérés (kapcsolatfelépítés, lassú mobilnet) aszimmetrikus
+   * késése akár másodpercekkel is elcsúsztathatná az órát – ilyenkor az egyik játékos később látná a kérdést, mint a többiek.
+   * A szobában percenként és a lap előtérbe kerülésekor újramérünk (js/szobak.js tick / onVis). */
+  var clockAt = 0, clockP = null;
   function syncClock() {
-    var t0 = Date.now();
-    return sb.rpc('mitudi_now').then(function (r) { if (r && !r.error && r.data) setSkew(r.data, t0, Date.now()); }, function () {});
+    if (clockP) return clockP;
+    var best = null, i = 0;
+    function one() {
+      var t0 = Date.now();
+      return sb.rpc('mitudi_now').then(function (r) {
+        var t1 = Date.now(), ts = r && !r.error && r.data ? Date.parse(r.data) : NaN;
+        if (isFinite(ts) && (!best || t1 - t0 < best.rtt)) best = { rtt: t1 - t0, iso: r.data, t0: t0, t1: t1 };
+      }, function () {}).then(function () { if (++i < 4 && !(best && best.rtt < 120)) return one(); });
+    }
+    clockP = one().then(function () { clockP = null; clockAt = Date.now(); if (best) setSkew(best.iso, best.t0, best.t1); }, function () { clockP = null; });
+    return clockP;
   }
+  function clockOld(ms) { return !clockP && Date.now() - clockAt > ms; }
 
   /* ---------- segédek ---------- */
   function rnd(n) {
@@ -1622,9 +1636,9 @@
       return room.status === 'lobby' || (room.status === 'running' && !(TL && TL.ph === 'done'));
     }
     /* a lap bezárása / újratöltése: keepalive kéréssel megy el a jelölő (újratöltés után a {q:-1} visszaléptet) */
-    function onHide() {
+    function onHide(soft) {
       if (!leaving()) return;
-      var m = me(); if (!m || !Array.isArray(m.answers) || m.answers.length > 240) return; /* players.answers ≤ 250 (szobak-8.sql; régebben 60 – ott a szerver elutasítja, nem baj) */
+      var m = me(); if (!m || !Array.isArray(m.answers) || m.answers.length > (soft === true ? 200 : 240)) return; /* players.answers ≤ 250 (szobak-8.sql; régebben 60 – ott a szerver elutasítja, nem baj) */
       var body = m.answers.slice();
       unsentList().forEach(function (a) { body.push(sendEl(a)); });
       body.push({ q: -2, k: 0 });
@@ -1639,10 +1653,17 @@
     /* háttérbe tett telefonon az időzítő lelassulhat / megállhat: a kész feleletválasztós / igaz–hamis kijelölés azonnal
      * elmegy (a többi körfajtánál – térkép, szám, sorrend, párosítás – a kijelölés csak ideiglenes, azt nem küldjük el) */
     function onVis() {
-      if (document.hidden) { if (sel != null && TL && TL.ph === 'q' && me() && isWin(qs()[TL.q])) submit(true); return; }
+      if (document.hidden) {
+        if (sel != null && TL && TL.ph === 'q' && me() && isWin(qs()[TL.q])) submit(true);
+        /* 📱 háttérbe tett lap játék közben (appváltás, lezárt képernyő – telefonon a „pagehide” gyakran el sem sül, a
+         * böngésző később csendben bezárja a lapot): kilépés-jelölő megy; ha 10 mp-en belül visszajön, a tick {q:-1}-e
+         * visszavonja (LEAVEG), különben a többieknek nem kell 2 kérdésen át rá várniuk */
+        if (room && room.status === 'running' && !(TL && TL.ph === 'done')) onHide(true);
+        return;
+      }
       /* a háttérben kirajzolt eredményjelzést most látja először – ha még a képernyőn van, nem kell felugró üzenet */
       if (TL && TL.ph === 'r' && TL.q != null && fbQ[TL.q] === 1 && box.querySelector('.szb-rb')) fbQ[TL.q] = 2;
-      if (room) poll();
+      if (room) { poll(); if (clockOld(5000)) syncClock(); }
     }
     window.addEventListener('hashchange', onHash); window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
     window.addEventListener('resize', pinTop); pinTop();
@@ -2025,6 +2046,7 @@
        * „átugrana”); a lobbiban 15 mp-enként. Realtime nélkül 3 mp-enként. */
       var gap = !rtOk ? POLL : room.status !== 'running' ? 15000 : TL && TL.ph === 'q' && me() && subOf(mine, TL.q) ? 2500 : 5000;
       if (Date.now() - lastPoll >= gap) poll();
+      if (room.status !== 'finished' && clockOld(60000)) syncClock();
       /* 👑 / 🎓 kézi léptetés: a „Tovább” gombra várunk – a szoba sora gyakrabban (a gomb után 1,5 mp múlva indul a kérdés) */
       if (room.status === 'running' && TL && TL.ph === 'r' && TL.ns == null && !isHost() && Date.now() - roomPollAt >= (isLm() ? 2000 : 1000)) pollRoom();
       /* a szerver verziója (szobak-9.sql) – ha az induláskor nem sikerült lekérdezni */
@@ -2053,7 +2075,7 @@
       }
       /* korábban kiléptem ({q:-2}), és most visszajöttem a futó meccsbe */
       /* (a lobbiból is: aki a lobbiból kilépett, arra az első kérdések nem várnak – amint visszajön, újra számítunk rá) */
-      if ((v.v === 'play' || v.v === 'count' || v.v === 'lobby') && me() && Date.now() - rejoinAt > 5000 && pd(mine).ev.length && !present(mine, now())) { rejoinAt = Date.now(); marker(-1); }
+      if ((v.v === 'play' || v.v === 'count' || v.v === 'lobby') && me() && !document.hidden && Date.now() - rejoinAt > 5000 && pd(mine).ev.length && !present(mine, now())) { rejoinAt = Date.now(); marker(-1); }
       if (v.v === 'join' && !autoTried) autoJoin();
       /* a saját sor összesítője – csak a régi (szobak-3.sql előtti) sémában, a régi kliensek kedvéért */
       if (!v3() && mine && TL && TL.tot && TL.tot[mine.id] && !legacy()) {

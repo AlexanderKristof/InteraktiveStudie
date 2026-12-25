@@ -1159,6 +1159,21 @@
         /* soha nem töltjük újra magától (az újratöltés a tananyagot is újra betöltené): csak egy „Frissítés” sáv jelenik meg */
         if (!had || reloaded) return;
         if (document.getElementById('upd-bar')) return;
+        /* ha az oldalt már az új változat rajzolta ki (pl. újratöltés a régi service worker idején, amely a háttérben már
+         * az új index.html-t tárolta), a sáv fölösleges: az új service worker verzióját a lap verziójával vetjük össze */
+        var ctl = navigator.serviceWorker.controller, mine = ((document.querySelector('.brand-ver') || {}).textContent || '').trim();
+        if (ctl && mine && window.MessageChannel) {
+          var ch = new MessageChannel(), done = false;
+          var decide = function (v) { if (done) return; done = true; if (!(typeof v === 'string' && /-v\d+$/.test(v) && v.slice(v.lastIndexOf('-') + 1) === mine)) showBar(); };
+          ch.port1.onmessage = function (m) { decide(m.data); };
+          try { ctl.postMessage({ type: 'ver' }, [ch.port2]); } catch (er) { decide(null); }
+          setTimeout(function () { decide(null); }, 2000);
+          return;
+        }
+        showBar();
+      });
+      function showBar() {
+        if (reloaded || document.getElementById('upd-bar')) return;
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
         bar.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
@@ -1166,7 +1181,7 @@
         document.body.appendChild(bar);
         bar.querySelector('#upd-go').addEventListener('click', function () { reloaded = true; location.reload(); });
         bar.querySelector('#upd-x').addEventListener('click', function () { bar.remove(); });
-      });
+      }
     });
   }
 
