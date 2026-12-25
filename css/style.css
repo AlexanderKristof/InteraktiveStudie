@@ -6737,3 +6737,13 @@ body.szk-ov-open { overflow: hidden; }
 .nl-gb.gt small { max-width: 9em; white-space: normal; text-align: center; }
 :root[data-theme="dark"] :is(.nl-g, .nl-gb).gp[data-v="fekete_pont"], :root[data-theme="dark"] .nl-g.gp.fekete_pont { --gc: #94a3b8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.nl-g, .nl-gb).gp[data-v="fekete_pont"], :root:not([data-theme="light"]) .nl-g.gp.fekete_pont { --gc: #94a3b8; } }
+/* tanári napló – 11. kör: 🔒 az évfolyamszabálynak nem megfelelő régi jegy (js/naplo.js gBad) */
+.nl-g.nl-gbad { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--warn); }
+.nl-g.nl-gbad::after { content: "!"; position: absolute; top: -7px; right: -7px; width: 15px; height: 15px; border-radius: 50%; background: var(--warn); color: #1f1300; font-size: 11px; font-weight: 900; line-height: 15px; text-align: center; }
+a.nl-gfix { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
+.nl-grow.nl-gbadrow { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+.nl-gother .badge.nl-badb { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); border-color: var(--warn); white-space: normal; }
+.nl-msg.nl-badn { border-left: 4px solid var(--warn); padding-left: 10px; }
+.nl-msg.nl-badn { margin: 0 0 12px; }
+.nl-badn .chip, .nl-badn .btn { display: inline-flex; margin: 4px 4px 0 0; vertical-align: middle; max-width: 100%; }
+.nl-badn .chip { white-space: nowrap; } .nl-badn .btn { white-space: normal; text-align: left; height: auto; }
