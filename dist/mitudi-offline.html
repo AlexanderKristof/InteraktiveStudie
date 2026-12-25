@@ -6654,7 +6654,7 @@ body.szk-ov-open { overflow: hidden; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v92</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v93</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
@@ -8049,7 +8049,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/data/fuzetek/oskor.js":"f365cb2c",
 "js/osztaly.js":"1122daf8",
 "lang/en/js/osztaly.js":"e543715a",
-"js/szobak.js":"3a476e6e",
+"js/szobak.js":"571e0c04",
 "lang/en/js/szobak.js":"19b255f7",
 "js/hetikihivas.js":"f0fe5583",
 "lang/en/js/hetikihivas.js":"906fd22d",
@@ -46998,10 +46998,24 @@ STUDIE.szkIndex = {
   }
   /* Ha a supabase/szobak-2.sql le van futtatva, a szerver pontos idejét kérdezzük le; különben a beszúrt sorok
    * created_at / joined_at mezőjéből (vagy a korábban eltárolt eltérésből) dolgozunk. */
+  /* ⏱ több mérés, és a legrövidebb oda-vissza idejű számít: az első kérés (kapcsolatfelépítés, lassú mobilnet) aszimmetrikus
+   * késése akár másodpercekkel is elcsúsztathatná az órát – ilyenkor az egyik játékos később látná a kérdést, mint a többiek.
+   * A szobában percenként és a lap előtérbe kerülésekor újramérünk (js/szobak.js tick / onVis). */
+  var clockAt = 0, clockP = null;
   function syncClock() {
-    var t0 = Date.now();
-    return sb.rpc('mitudi_now').then(function (r) { if (r && !r.error && r.data) setSkew(r.data, t0, Date.now()); }, function () {});
+    if (clockP) return clockP;
+    var best = null, i = 0;
+    function one() {
+      var t0 = Date.now();
+      return sb.rpc('mitudi_now').then(function (r) {
+        var t1 = Date.now(), ts = r && !r.error && r.data ? Date.parse(r.data) : NaN;
+        if (isFinite(ts) && (!best || t1 - t0 < best.rtt)) best = { rtt: t1 - t0, iso: r.data, t0: t0, t1: t1 };
+      }, function () {}).then(function () { if (++i < 4 && !(best && best.rtt < 120)) return one(); });
+    }
+    clockP = one().then(function () { clockP = null; clockAt = Date.now(); if (best) setSkew(best.iso, best.t0, best.t1); }, function () { clockP = null; });
+    return clockP;
   }
+  function clockOld(ms) { return !clockP && Date.now() - clockAt > ms; }
 
   /* ---------- segédek ---------- */
   function rnd(n) {
@@ -48480,9 +48494,9 @@ STUDIE.szkIndex = {
       return room.status === 'lobby' || (room.status === 'running' && !(TL && TL.ph === 'done'));
     }
     /* a lap bezárása / újratöltése: keepalive kéréssel megy el a jelölő (újratöltés után a {q:-1} visszaléptet) */
-    function onHide() {
+    function onHide(soft) {
       if (!leaving()) return;
-      var m = me(); if (!m || !Array.isArray(m.answers) || m.answers.length > 240) return; /* players.answers ≤ 250 (szobak-8.sql; régebben 60 – ott a szerver elutasítja, nem baj) */
+      var m = me(); if (!m || !Array.isArray(m.answers) || m.answers.length > (soft === true ? 200 : 240)) return; /* players.answers ≤ 250 (szobak-8.sql; régebben 60 – ott a szerver elutasítja, nem baj) */
       var body = m.answers.slice();
       unsentList().forEach(function (a) { body.push(sendEl(a)); });
       body.push({ q: -2, k: 0 });
@@ -48497,10 +48511,17 @@ STUDIE.szkIndex = {
     /* háttérbe tett telefonon az időzítő lelassulhat / megállhat: a kész feleletválasztós / igaz–hamis kijelölés azonnal
      * elmegy (a többi körfajtánál – térkép, szám, sorrend, párosítás – a kijelölés csak ideiglenes, azt nem küldjük el) */
     function onVis() {
-      if (document.hidden) { if (sel != null && TL && TL.ph === 'q' && me() && isWin(qs()[TL.q])) submit(true); return; }
+      if (document.hidden) {
+        if (sel != null && TL && TL.ph === 'q' && me() && isWin(qs()[TL.q])) submit(true);
+        /* 📱 háttérbe tett lap játék közben (appváltás, lezárt képernyő – telefonon a „pagehide” gyakran el sem sül, a
+         * böngésző később csendben bezárja a lapot): kilépés-jelölő megy; ha 10 mp-en belül visszajön, a tick {q:-1}-e
+         * visszavonja (LEAVEG), különben a többieknek nem kell 2 kérdésen át rá várniuk */
+        if (room && room.status === 'running' && !(TL && TL.ph === 'done')) onHide(true);
+        return;
+      }
       /* a háttérben kirajzolt eredményjelzést most látja először – ha még a képernyőn van, nem kell felugró üzenet */
       if (TL && TL.ph === 'r' && TL.q != null && fbQ[TL.q] === 1 && box.querySelector('.szb-rb')) fbQ[TL.q] = 2;
-      if (room) poll();
+      if (room) { poll(); if (clockOld(5000)) syncClock(); }
     }
     window.addEventListener('hashchange', onHash); window.addEventListener('pagehide', onHide); document.addEventListener('visibilitychange', onVis); document.addEventListener('keydown', onKey);
     window.addEventListener('resize', pinTop); pinTop();
@@ -48883,6 +48904,7 @@ STUDIE.szkIndex = {
        * „átugrana”); a lobbiban 15 mp-enként. Realtime nélkül 3 mp-enként. */
       var gap = !rtOk ? POLL : room.status !== 'running' ? 15000 : TL && TL.ph === 'q' && me() && subOf(mine, TL.q) ? 2500 : 5000;
       if (Date.now() - lastPoll >= gap) poll();
+      if (room.status !== 'finished' && clockOld(60000)) syncClock();
       /* 👑 / 🎓 kézi léptetés: a „Tovább” gombra várunk – a szoba sora gyakrabban (a gomb után 1,5 mp múlva indul a kérdés) */
       if (room.status === 'running' && TL && TL.ph === 'r' && TL.ns == null && !isHost() && Date.now() - roomPollAt >= (isLm() ? 2000 : 1000)) pollRoom();
       /* a szerver verziója (szobak-9.sql) – ha az induláskor nem sikerült lekérdezni */
@@ -48911,7 +48933,7 @@ STUDIE.szkIndex = {
       }
       /* korábban kiléptem ({q:-2}), és most visszajöttem a futó meccsbe */
       /* (a lobbiból is: aki a lobbiból kilépett, arra az első kérdések nem várnak – amint visszajön, újra számítunk rá) */
-      if ((v.v === 'play' || v.v === 'count' || v.v === 'lobby') && me() && Date.now() - rejoinAt > 5000 && pd(mine).ev.length && !present(mine, now())) { rejoinAt = Date.now(); marker(-1); }
+      if ((v.v === 'play' || v.v === 'count' || v.v === 'lobby') && me() && !document.hidden && Date.now() - rejoinAt > 5000 && pd(mine).ev.length && !present(mine, now())) { rejoinAt = Date.now(); marker(-1); }
       if (v.v === 'join' && !autoTried) autoJoin();
       /* a saját sor összesítője – csak a régi (szobak-3.sql előtti) sémában, a régi kliensek kedvéért */
       if (!v3() && mine && TL && TL.tot && TL.tot[mine.id] && !legacy()) {
@@ -173676,6 +173698,21 @@ STUDIE.addKresz({
         /* soha nem töltjük újra magától (az újratöltés a tananyagot is újra betöltené): csak egy „Frissítés” sáv jelenik meg */
         if (!had || reloaded) return;
         if (document.getElementById('upd-bar')) return;
+        /* ha az oldalt már az új változat rajzolta ki (pl. újratöltés a régi service worker idején, amely a háttérben már
+         * az új index.html-t tárolta), a sáv fölösleges: az új service worker verzióját a lap verziójával vetjük össze */
+        var ctl = navigator.serviceWorker.controller, mine = ((document.querySelector('.brand-ver') || {}).textContent || '').trim();
+        if (ctl && mine && window.MessageChannel) {
+          var ch = new MessageChannel(), done = false;
+          var decide = function (v) { if (done) return; done = true; if (!(typeof v === 'string' && /-v\d+$/.test(v) && v.slice(v.lastIndexOf('-') + 1) === mine)) showBar(); };
+          ch.port1.onmessage = function (m) { decide(m.data); };
+          try { ctl.postMessage({ type: 'ver' }, [ch.port2]); } catch (er) { decide(null); }
+          setTimeout(function () { decide(null); }, 2000);
+          return;
+        }
+        showBar();
+      });
+      function showBar() {
+        if (reloaded || document.getElementById('upd-bar')) return;
         var bar = document.createElement('div');
         bar.id = 'upd-bar'; bar.setAttribute('role', 'status');
         bar.style.cssText = 'position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);padding:10px 14px;border-radius:12px;background:#1e3a8a;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:15px';
@@ -173683,7 +173720,7 @@ STUDIE.addKresz({
         document.body.appendChild(bar);
         bar.querySelector('#upd-go').addEventListener('click', function () { reloaded = true; location.reload(); });
         bar.querySelector('#upd-x').addEventListener('click', function () { bar.remove(); });
-      });
+      }
     });
   }
 
