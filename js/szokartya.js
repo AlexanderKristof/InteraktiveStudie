@@ -108,8 +108,8 @@
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
     var own = x.t.id === 'sajat', src = own ? (dir() === 'hu' ? x.c.aud_hu : x.c.aud_en)
-      : 'audio/szokartya/' + (dir() === 'hu' ? 'hu' : acc()) + '/' + x.t.id + '/' + x.c.id + '.mp3';
-    /* saját kártya felvétel nélkül: a böngésző felolvasója */
+      : dir() === 'hu' ? '' : 'audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    /* magyar irány (nincs magyar hangfájl) és saját kártya felvétel nélkül: a böngésző / telefon felolvasója */
     if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(front(x.c), fin); return; }
     var a = new Audio(src), fb = false;
     au = a; a.volume = vol();
