@@ -74,7 +74,7 @@
   var KIND = {}; KINDS.forEach(function (k) { KIND[k[0]] = k; });
   var ST = { jelen: S.t('Jelen'), hianyzik: S.t('Hiányzik'), keses: S.t('Késik') };
   var JU = { varakozik: S.t('Igazolásra vár'), igazolt: S.t('Igazolt'), igazolatlan: S.t('Igazolatlan') };
-  var TABS = [['orak', S.t('🕐 Órák')], ['naptar', S.t('🗓 Naptár')], ['jegyek', S.t('🔢 Jegyek')], ['atlagok', S.t('📈 Átlagok')], ['ertekeles', S.t('📝 Értékelés')], ['kimutatas', S.t('📊 Kimutatások')], ['uzenetek', S.t('✉️ Üzenetek')], ['igazolasok', S.t('📨 Igazolások')], ['diakok', S.t('👥 Diákok')], ['tantargyak', S.t('📚 Tantárgyak')], ['tanarok', S.t('👩‍🏫 Tanárok')],
+  var TABS = [['orak', S.t('🕐 Órák')], ['jegyek', S.t('🔢 Jegyek')], ['ertekeles', S.t('📝 Értékelés')], ['diakok', S.t('👥 Diákok')], ['tantargyak', S.t('📚 Tantárgyak')], ['atlagok', S.t('📈 Átlagok')], ['naptar', S.t('🗓 Naptár')], ['uzenetek', S.t('✉️ Üzenetek')], ['igazolasok', S.t('📨 Igazolások')], ['tanarok', S.t('👩‍🏫 Tanárok')], ['kimutatas', S.t('📊 Kimutatások')],
     ['osszesito', S.t('🧮 Havi összesítő')], ['naplo', S.t('🕘 Módosítások')], ['beallitas', S.t('⚙️ Beállítások')]];
   var DAYS = [S.t('vasárnap'), S.t('hétfő'), S.t('kedd'), S.t('szerda'), S.t('csütörtök'), S.t('péntek'), S.t('szombat')];
 
@@ -429,6 +429,7 @@
       '<form id="nl-cf"><label class="nl-f"><span>' + S.t('Az osztály neve') + '</span><input id="nl-cn" maxlength="60" placeholder="' + esc(S.t('pl. 9.B')) + '"></label>' +
       '<div class="nl-two"><label class="nl-f"><span>' + S.t('Tanév') + '</span><input id="nl-cy" maxlength="9" value="' + esc(schoolYear()) + '" placeholder="2026/2027"></label>' +
       '<label class="nl-f"><span>' + S.t('Iskola (nem kötelező)') + '</span><input id="nl-cs" maxlength="120"></label></div>' +
+      '<label class="nl-f"><span>' + S.t('Tantárgy(ak), amit ebben az osztályban tanítasz (vesszővel; később is felveheted)') + '</span><input id="nl-csub" maxlength="200" placeholder="' + esc(S.t('pl. Angol, Matematika')) + '" value="' + esc((ts && ts.request && ts.request.subjects) || '') + '"></label>' +
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>')) +
       '<details class="card pad" id="nl-acc"' + (params && (params.ertesites || params.leiratkozas) ? ' open' : '') + '><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
@@ -471,9 +472,11 @@
       if (!n) { setMsg(main, 'nl-cm', S.t('Add meg az osztály nevét.')); return; }
       if (y && !/^\d{4}\/\d{4}$/.test(y)) { setMsg(main, 'nl-cm', S.t('A tanév formája: 2026/2027.')); return; }
       busy(btn, true);
+      var subs = clean(main.querySelector('#nl-csub').value, 200).split(/[,;]+/).map(function (x) { return clean(x, 60); }).filter(Boolean).slice(0, 12);
       q(sb.rpc('naplo_class_create', { p_name: n, p_year: y || null, p_school: s || null })).then(function (id) {
-        flash = S.t('✔ Kész! Most vedd fel a diákokat (egy sorba egy név).');
-        location.hash = '#/naplo/o/' + id + '/diakok';
+        var go = function (extra) { flash = S.t('✔ Kész! Most vedd fel a diákokat (egy sorba egy név).') + (extra || ''); location.hash = '#/naplo/o/' + id + '/diakok'; };
+        if (!subs.length) { go(); return; }
+        q(sb.from('naplo_subjects').insert(subs.map(function (x) { return { class_id: id, name: x, teacher_id: me.id }; }))).then(function () { go(' ' + S.t('Tantárgy: {n}.', { n: subs.join(', ') })); }, function () { go(' ' + S.t('A tantárgyat nem sikerült felvenni – a 📚 Tantárgyak fülön pótold.')); });
       }, function (e) { busy(btn, false); setMsg(main, 'nl-cm', errText(e)); });
     });
     main.querySelector('#nl-pnf').addEventListener('submit', function (ev) {
@@ -893,8 +896,39 @@
       (tab ? '<nav class="nl-tabs" aria-label="' + esc(S.t('Osztály menü')) + '">' + TABS.map(function (t) {
         var n = (ctx.badge || {})[t[0]];
         return '<a class="chip' + (t[0] === tab ? ' on' : '') + '" href="#/naplo/o/' + c.id + '/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + t[1] + (n ? ' <span class="nl-unb" title="' + esc(t[0] === 'uzenetek' ? S.t('{n} olvasatlan üzenet', { n: n }) : S.t('{n} elbírálandó igazolás', { n: n })) + '">' + n + '</span>' : '') + '</a>';
-      }).join('') + '</nav>' : '') + (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '');
+      }).join('') + '</nav>' : '') + (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') + (tab ? firstSteps(ctx, tab) : '');
   }
+  /* 🧭 első lépések: amíg nincs diák vagy nincs saját tantárgy, minden fül tetején mutatjuk (a tantárgy itt helyben felvehető) */
+  function firstSteps(ctx, tab) {
+    var c = ctx.cls; if (c.archived) return '';
+    var nStu = ctx.students.filter(function (s) { return s.active; }).length;
+    var mySub = ctx.subjects.filter(function (s) { return s.teacher_id === me.id || (ctx.owner && !s.teacher_id); }).length;
+    if (nStu && mySub) return '';
+    var b = '#/naplo/o/' + c.id;
+    function st(ok, n, html) { return '<li class="' + (ok ? 'ok' : '') + '"><span class="nl-fsn">' + (ok ? '✔' : n) + '</span><div>' + html + '</div></li>'; }
+    return '<section class="card pad nl-first" aria-label="' + esc(S.t('Első lépések')) + '"><h2>' + S.t('🧭 Első lépések') + '</h2><ol>' +
+      st(nStu > 0, 1, nStu ? S.t('{n} diák az osztályban', { n: nStu }) + ' · <a href="' + b + '/diakok">' + S.t('kezelés') + '</a>' : '<a class="btn primary" href="' + b + '/diakok">' + S.t('👥 Diákok felvétele') + '</a>') +
+      st(mySub > 0, 2, mySub ? S.t('Van tantárgyad') + ' · <a href="' + b + '/tantargyak">' + S.t('📚 Tantárgyak') + '</a>' :
+        '<form class="nl-inline" id="nl-fsf"><input id="nl-fsi" maxlength="200" placeholder="' + esc(S.t('Tantárgy(ak), amit tanítasz – pl. Angol, Matematika')) + '" aria-label="' + esc(S.t('Tantárgy neve')) + '"><button class="btn primary" type="submit">' + S.t('➕ Tantárgy felvétele') + '</button></form><p class="nl-msg" id="nl-fsm" role="alert"></p>') +
+      st(false, 3, nStu && mySub ? '<a class="btn" href="' + b + '/jegyek">' + S.t('🔢 Jegyadás') + '</a> <a class="btn" href="' + b + '/ertekeles">' + S.t('📝 Értékelés') + '</a>' : '<span class="muted">' + S.t('🔢 Jegyadás és 📝 szöveges értékelés') + '</span>') +
+      '</ol></section>';
+  }
+  /* a fenti űrlap: vesszővel több tantárgy is felvehető egyszerre, a tanár önmaga */
+  document.addEventListener('submit', function (ev) {
+    if (!ev.target || ev.target.id !== 'nl-fsf') return;
+    ev.preventDefault();
+    var f = ev.target, main = f.closest('main') || document.getElementById('main'), cid = (location.hash.match(/#\/naplo\/o\/([0-9a-f-]{36})/) || [])[1];
+    var names = clean(f.querySelector('#nl-fsi').value, 200).split(/[,;]+/).map(function (x) { return clean(x, 60); }).filter(Boolean);
+    var m = f.parentNode.querySelector('#nl-fsm');
+    if (!names.length) { if (m) m.textContent = S.t('Add meg a tantárgy nevét.'); return; }
+    if (!cid || !sb || !me) return;
+    var btn = f.querySelector('button'); busy(btn, true);
+    q(sb.from('naplo_subjects').insert(names.map(function (n) { return { class_id: cid, name: n, teacher_id: me.id }; }))).then(function () {
+      flash = S.t('✔ Felvéve: {n}. Most már adhatsz jegyet.', { n: names.join(', ') });
+      var seg = location.hash.replace(/^#\/naplo\/?/, '').split('?')[0].split('/');
+      route(main, seg, {});
+    }, function (e) { busy(btn, false); if (m) m.textContent = errText(e, 'tantargy'); });
+  });
 
   /* ---------- 📝 Értékelés (supabase/naplo-9.sql) ----------
    * Szöveges értékelés diákonként, tanévenként és időszakonként (félév / év vége / egyéb), tantárgyhoz vagy általánosan

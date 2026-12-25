@@ -16,6 +16,7 @@ STUDIE.addLang('en', {
 "Mégse": "Cancel",
 "Név": "Name",
 "Állapot": "State",
+"Első lépések": "First steps",
 "Hét": "Week",
 "Átlag": "Average",
 "Tárgy": "Subject",
