@@ -4,8 +4,8 @@
  * Adat: data/szokartya/<téma>.js – STUDIE.addSzokartya({ id, title, en, icon, g:[tól, ig], cards:[{ id, en, uk?, hu, g, svg }] }).
  *   A témalista és a szókereső a generált data/szokartya/index.js-ből jön (tools/szokartya.js); egy téma rajzai csak a
  *   megnyitásakor töltődnek le („téma.js?v=hash” – a service worker ezután internet nélkül is adja).
- * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Kokoro TTS): audio/szokartya/us/… (amerikai női hang) és
- *   audio/szokartya/uk/… (brit női hang); ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
+ * Kiejtés: előre felvett hangfájlok (tools/szokartya-hang.py, Piper TTS, amerikai női „HFC” hang): audio/szokartya/us/…, és
+ *   audio/szokartya/uk/… csak az eltérő brit alakú szavaknál; ha a fájl nem érhető el (pl. egyfájlos változat), a böngésző felolvasója szól.
  * Gyűjtemények: belépett, jóváhagyott tanárnak a fiókjában (supabase/szokartya.sql), mindenki másnak ezen az eszközön
  *   (S.store 'szokartya'.cols). A kártyák azonosítója „téma/kártya”, pl. 'haziallatok/cow'.
  * Tárolás: S.store 'szokartya' = { acc:'us'|'uk', hu:bool, g:0–8, cols:[{ id, name, cards:[…] }] }. */
@@ -102,7 +102,8 @@
     mark(playEl, false); playEl = el; mark(el, true);
     var fin = function () { mark(el, false); if (playEl === el) playEl = null; if (done) { var d = done; done = null; d(); } };
     /* mindkét irányban az angol kiejtés szól (a „Magyart tanulok” irányban is) */
-    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + acc() + '/' + x.t.id + '/' + x.c.id + '.mp3';
+    /* brit fájl csak ott van, ahol a brit alak más (colour, rubbish …); máshol a brit beállítás is a us fájlt játssza */
+    var own = x.t.id === 'sajat', src = own ? x.c.aud_en : 'audio/szokartya/' + (acc() === 'uk' && (x.c.uk || x.c.sayuk) ? 'uk' : 'us') + '/' + x.t.id + '/' + x.c.id + '.mp3';
     /* saját kártya felvétel nélkül: a böngésző / telefon angol felolvasója */
     if (!src || (own && !/^data:audio\//.test(src))) { au = null; ttsSay(x.c.en, fin); return; }
     var a = new Audio(src), fb = false;
