@@ -1,6 +1,8 @@
 /* 🖼️ Képes szókártyák – angol szavak saját rajzzal és kiejtéssel, 1–8. évfolyam (tanároknak és diákoknak).
  * Útvonalak: #/szokartyak (témák, évfolyam- és szókereső) · #/szokartyak/<téma>[?g=évfolyam&w=kártya]
  *            #/szokartyak/gyujtemenyek (tanári gyűjtemények) · #/szokartyak/gy/<gyűjtemény-id>
+ *            #/szokartyak/osztaly/<gyűjtemény-id>[?c=osztály] (osztályhoz rendelt gyűjtemény a diáknak / szülőnek, csak olvasva)
+ * Osztályhoz rendelés: supabase/szokartya-2.sql (szokartya_gyujtemeny_osztaly); a napló kezdőlapjára: S.szkClassCards(elem, osztályok).
  * Adat: data/szokartya/<téma>.js – STUDIE.addSzokartya({ id, title, en, icon, g:[tól, ig], cards:[{ id, en, uk?, hu, g, svg }] }).
  *   A témalista és a szókereső a generált data/szokartya/index.js-ből jön (tools/szokartya.js); egy téma rajzai csak a
  *   megnyitásakor töltődnek le („téma.js?v=hash” – a service worker ezután internet nélkül is adja).
@@ -79,10 +81,13 @@
     var left = ids.length; if (!left) { cb(); return; }
     ids.forEach(function (id) { loadTopic(id, function () { if (--left === 0) cb(); }); });
   }
+  /* más tanár saját kártyái egy osztályhoz rendelt gyűjteményből (csak olvasásra, a memóriában): id → kártya */
+  var EXTRA = {};
   function cardByKey(k) {
     var p = String(k).split('/'), t = DATA[p[0]];
     if (!t) return null;
     var c = t.cards.filter(function (x) { return x.id === p[1]; })[0];
+    if (!c && p[0] === 'sajat') c = EXTRA[p[1]];
     return c ? { t: t, c: c, k: k } : null;
   }
 
@@ -144,31 +149,41 @@
     })();
   }
 
+  /* a napló kliense (js/naplo.js): mélylinkkel nyitva a napló modul még a háttérben töltődhet – megvárjuk (legfeljebb ~10 mp) */
+  function naploClient(cb) {
+    if (S.naploClient) { S.naploClient(cb); return; }
+    if (!S.afterLazy) { cb(null, null); return; }
+    var done = false, fin = function () { if (done) return; done = true; if (S.naploClient) S.naploClient(cb); else cb(null, null); };
+    S.afterLazy(fin); setTimeout(fin, 10000);
+  }
   /* ---------- ⭐ gyűjtemények (fiók vagy eszköz) ---------- */
-  var COL = { mode: 'local', list: [], ready: false, note: '', sb: null, wait: [] };
+  var COL = { mode: 'local', list: [], ready: false, note: '', sb: null, uid: null, wait: [] };
   function localCols() { var c = st().cols; return Array.isArray(c) ? c : []; }
   function saveLocal() { if (COL.mode === 'local') setSt('cols', COL.list); }
   function colInit(cb, force) {
     if (COL.ready && !force) { cb(); return; }
     COL.wait.push(cb); if (COL.wait.length > 1) return;
-    function done(mode, list, note, sb) {
-      COL.mode = mode; COL.list = list; COL.note = note || ''; COL.sb = sb || null;
+    function done(mode, list, note, sb, uid) {
+      COL.mode = mode; COL.list = list; COL.note = note || ''; COL.sb = sb || null; COL.uid = uid || null;
       if (mode === 'cloud') S.store.set('naplo.tanar', true);
-      sajLoad(function () {
+      var left = 2, fin = function () { if (--left) return;
         COL.ready = true;
         var w = COL.wait; COL.wait = []; w.forEach(function (f) { f(); });
-      });
+      };
+      sajLoad(fin);
+      clsLoad(fin);
     }
     var local = function (note) { done('local', localCols(), note); };
-    if (!S.naploClient || navigator.onLine === false) { local('offline'); return; }
-    S.naploClient(function (sb, ses) {
+    if (navigator.onLine === false) { local('offline'); return; }
+    naploClient(function (sb, ses) {
       if (!sb) { local('offline'); return; }
       if (!ses || !ses.user || ses.user.is_anonymous) { local('guest'); return; }
       sb.rpc('naplo_is_approved_teacher').then(function (r) {
         if (r.error || r.data !== true) { local('notTeacher'); return; }
-        return sb.from('szokartya_gyujtemeny').select('id,name,cards,updated_at').order('updated_at', { ascending: false }).then(function (q) {
+        /* csak a SAJÁT gyűjtemények (az osztályhoz rendelt, más tanártól származók is olvashatók – szokartya-2.sql –, azok nem ide valók) */
+        return sb.from('szokartya_gyujtemeny').select('id,name,cards,updated_at').eq('owner_id', ses.user.id).order('updated_at', { ascending: false }).then(function (q) {
           if (q.error) { local('noTable'); return; }
-          done('cloud', (q.data || []).map(function (x) { return { id: x.id, name: x.name, cards: x.cards || [] }; }), '', sb);
+          done('cloud', (q.data || []).map(function (x) { return { id: x.id, name: x.name, cards: x.cards || [] }; }), '', sb, ses.user.id);
         });
       }).catch(function () { local('offline'); });
     });
@@ -196,7 +211,7 @@
   function sajLoad(cb) {
     var local = function (note) { SAJ.mode = 'local'; SAJ.note = note || ''; IDB.all(function (l) { sajSet(l); cb(); }); };
     if (COL.mode !== 'cloud') { local(COL.note); return; }
-    COL.sb.from('szokartya_sajat').select(SAJ_SEL).order('created_at', { ascending: true }).then(function (q) {
+    COL.sb.from('szokartya_sajat').select(SAJ_SEL).eq('owner_id', COL.uid).order('created_at', { ascending: true }).then(function (q) {
       if (q.error) { local('noTable'); return; }
       SAJ.mode = 'cloud'; SAJ.note = ''; sajSet(q.data || []); cb();
     }, function () { local('offline'); });
@@ -411,6 +426,7 @@
   }
   function colDelete(c, cb) {
     COL.list = COL.list.filter(function (x) { return x.id !== c.id; });
+    CLS.links = CLS.links.filter(function (l) { return l.gyujtemeny_id !== c.id; }); OSZ.at = 0;
     if (COL.mode === 'cloud') {
       COL.sb.from('szokartya_gyujtemeny').delete().eq('id', c.id).then(function (r) { if (r.error) flash(errMsg(r.error)); cb(); }, function () { cb(); });
       return;
@@ -419,6 +435,215 @@
   }
   function colById(id) { return COL.list.filter(function (c) { return c.id === id; })[0] || null; }
   function inAny(k) { return COL.list.some(function (c) { return c.cards.indexOf(k) >= 0; }); }
+
+  /* ---------- 🏫 gyűjtemény osztályhoz rendelése (tanár) és az osztály kártyái (diák / szülő) – supabase/szokartya-2.sql ----------
+   * A tanár a saját gyűjteményét egy vagy több naplós osztályához rendelheti (szokartya_gyujtemeny_osztaly); az osztály diákjai
+   * és szülei a #/szokartyak főoldalán („🏫 Az osztályom kártyái”) és a #/szokartyak/osztaly/<id> oldalon csak olvasva látják. */
+  var GYO = 'szokartya_gyujtemeny_osztaly', OSZ_KEY = 'szokartya.osztaly';
+  var CLS = { ok: null, note: '', classes: [], links: [] };
+  function isNoTable(e) { var m = String((e && (e.code + ' ' + e.message)) || e || ''); return /PGRST20[25]|42P01|42883|does not exist|schema cache/i.test(m); }
+  function byName(a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'hu', { numeric: true }); }
+  function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
+  function clsLoad(cb) {
+    CLS.ok = null; CLS.note = ''; CLS.classes = []; CLS.links = [];
+    if (COL.mode !== 'cloud') { CLS.note = COL.note; cb(); return; }
+    var sb = COL.sb, uid = COL.uid;
+    sb.from(GYO).select('gyujtemeny_id,class_id').eq('owner_id', uid).then(function (q) {
+      if (q.error) { CLS.ok = false; CLS.note = isNoTable(q.error) ? 'noTable' : 'err'; cb(); return; }
+      CLS.ok = true; CLS.links = q.data || [];
+      sb.from('naplo_teachers').select('class_id').eq('user_id', uid).then(function (t) {
+        var ids = t.error ? [] : uniq((t.data || []).map(function (x) { return x.class_id; }));
+        if (!ids.length) { cb(); return; }
+        sb.from('naplo_classes').select('id,name,school_year,archived').in('id', ids).then(function (c) {
+          CLS.classes = c.error ? [] : (c.data || []).slice().sort(byName); cb();
+        }, function () { cb(); });
+      }, function () { cb(); });
+    }, function () { CLS.ok = false; CLS.note = 'offline'; cb(); });
+  }
+  function colCls(c) { return CLS.links.filter(function (l) { return l.gyujtemeny_id === c.id; }).map(function (l) { return l.class_id; }); }
+  function clsById(id) { return CLS.classes.filter(function (x) { return x.id === id; })[0] || null; }
+  function clsLabel(x) { return x ? x.name + (x.archived ? ' ' + T('(archivált)') : '') : T('(ismeretlen osztály)'); }
+  function clsErr(e) {
+    var m = String((e && (e.message || e.code)) || e || '');
+    if (isNoTable(e)) return T('Az osztályhoz rendelés a szerveren még nincs bekapcsolva.');
+    if (/tul_sok_osztaly/.test(m)) return T('Egy gyűjtemény legfeljebb 20 osztályhoz rendelhető.');
+    if (/tul_sok_gyujtemeny_osztalyban/.test(m)) return T('Ehhez az osztályhoz már túl sok gyűjtemény van rendelve (legfeljebb 200).');
+    if (/nem_tanara/.test(m)) return T('Csak olyan osztályhoz rendelheted, ahol tanítasz.');
+    if (/archivalt/.test(m)) return T('Archivált osztályhoz nem rendelhető új gyűjtemény.');
+    if (/duplicate|23505/.test(m)) return T('Ez a gyűjtemény már ennél az osztálynál van.');
+    return errMsg(e);
+  }
+  function clsToggle(c, cid, on, cb) {
+    var p = on ? COL.sb.from(GYO).insert({ gyujtemeny_id: c.id, class_id: cid })
+      : COL.sb.from(GYO).delete().eq('gyujtemeny_id', c.id).eq('class_id', cid);
+    p.then(function (r) {
+      if (r.error) { flash(clsErr(r.error)); cb(false); return; }
+      CLS.links = CLS.links.filter(function (l) { return !(l.gyujtemeny_id === c.id && l.class_id === cid); });
+      if (on) CLS.links.push({ gyujtemeny_id: c.id, class_id: cid });
+      OSZ.at = 0; /* az „osztályom kártyái” lista legközelebb frissül */
+      cb(true);
+    }, function (e) { flash(clsErr(e)); cb(false); });
+  }
+  function clsTags(ids) {
+    return ids.length ? '<span class="szk-ctags">' + ids.map(function (id) { return '<span class="szk-ctag">🏫 ' + esc(clsLabel(clsById(id))) + '</span>'; }).join('') + '</span>' : '';
+  }
+  /* a gyűjtemény oldalán: osztálycímkék + „🏫 Osztályhoz rendelés” (vagy magyarázat, ha ehhez nincs meg a feltétel) */
+  function clsBlockHtml(c, open) {
+    var n = CLS.note, why;
+    if (COL.mode !== 'cloud') {
+      why = n === 'notTeacher' ? T('🏫 Osztályhoz rendeléshez jóváhagyott tanári fiók kell – kérd a <a href="#/naplo">Tanári napló</a> kezdőlapján. Akkor a diákjaid és a szüleik is látják a gyűjteményt.')
+        : n === 'noTable' ? T('🏫 Az osztályhoz rendelés a szerveren még nincs bekapcsolva.')
+        : n === 'offline' ? T('🏫 Osztályhoz rendeléshez internetkapcsolat és tanári belépés kell.')
+        : T('🏫 Osztályhoz rendeléshez tanári fiókkal kell belépned (👤 fent jobbra). Így a diákjaid és a szüleik a saját felületükön is látják a gyűjteményt, és gyakorolhatnak vele.');
+      return '<div class="szk-cls" id="szk-cls"><p class="szk-note">' + why + '</p></div>';
+    }
+    if (CLS.ok === false) return '<div class="szk-cls" id="szk-cls"><p class="szk-note">' + (n === 'noTable' ? T('🏫 Az osztályhoz rendelés a szerveren még nincs bekapcsolva.') : T('🏫 Az osztályok most nem érhetők el. Próbáld újra később.')) + '</p></div>';
+    var mine = colCls(c);
+    if (!CLS.classes.length) return '<div class="szk-cls" id="szk-cls"><p class="szk-note">' + T('🏫 Még nincs osztályod a <a href="#/naplo">Tanári naplóban</a>. Ha létrehozod (vagy csatlakozol egyhez), ide rendelheted a gyűjteményt, és a diákjaid is látják.') + '</p></div>';
+    return '<div class="szk-cls" id="szk-cls">' +
+      '<p class="szk-cls-row">' + (mine.length ? clsTags(mine) : '<span class="muted">' + T('Még egyik osztályodhoz sincs rendelve.') + '</span>') +
+      ' <button type="button" class="btn sm" id="szk-clsbtn" aria-expanded="' + !!open + '" aria-controls="szk-clsp">' + T('🏫 Osztályhoz rendelés…') + '</button></p>' +
+      (open ? '<fieldset class="szk-clsp card pad" id="szk-clsp"><legend>' + T('Melyik osztályaid lássák?') + '</legend>' +
+        CLS.classes.map(function (x) {
+          var on = mine.indexOf(x.id) >= 0;
+          return '<label class="szk-chk"><input type="checkbox" data-cls="' + esc(x.id) + '"' + (on ? ' checked' : '') + (x.archived && !on ? ' disabled' : '') + '> ' +
+            esc(x.name) + (x.school_year ? ' <small class="muted">' + esc(x.school_year) + '</small>' : '') + (x.archived ? ' <small class="muted">' + T('(archivált)') + '</small>' : '') + '</label>';
+        }).join('') +
+        '<p class="muted szk-clsp-note">' + T('A kijelölt osztályok diákjai és szülei (akik meghívókóddal csatlakoztak) a saját felületükön látják ezt a gyűjteményt, és gyakorolhatnak vele – módosítani nem tudják. A saját kártyáid közül csak az látszik nekik, amelyik ebben a gyűjteményben van. Legfeljebb 20 osztály.') + '</p>' +
+        '<button type="button" class="btn sm" id="szk-clsx">' + T('Kész') + '</button></fieldset>' : '') +
+      '</div>';
+  }
+
+  /* ---------- 🏫 az osztályom kártyái: minden belépett felhasználónak a hozzá (osztálya révén) rendelt gyűjtemények ---------- */
+  var OSZ = { at: 0, list: null, note: '', uid: null, sb: null, wait: [] };
+  function oszLoad(cb, maxAge) {
+    if (OSZ.list && Date.now() - OSZ.at < (maxAge == null ? 60000 : maxAge)) { cb(); return; }
+    OSZ.wait.push(cb); if (OSZ.wait.length > 1) return;
+    function fin(list, note, uid, save) {
+      OSZ.list = list; OSZ.note = note || ''; OSZ.uid = uid || null; OSZ.at = Date.now();
+      if (save) S.store.set(OSZ_KEY, { uid: uid, list: list });
+      var w = OSZ.wait; OSZ.wait = []; w.forEach(function (f) { f(); });
+    }
+    /* internet nélkül: a legutóbb letöltött lista (a beépített kártyák így is működnek; a feltöltött képek nem) */
+    function cached(note) { var c = S.store.get(OSZ_KEY, null); fin(c && Array.isArray(c.list) ? c.list : [], note, c && c.uid); }
+    if (navigator.onLine === false) { cached('offline'); return; }
+    naploClient(function (sb, ses) {
+      if (!sb) { cached('offline'); return; }
+      if (!ses || !ses.user || ses.user.is_anonymous) { S.store.set(OSZ_KEY, null); fin([], 'guest'); return; }
+      var uid = ses.user.id; OSZ.sb = sb;
+      sb.from(GYO).select('gyujtemeny_id,class_id,owner_id').limit(2000).then(function (q) {
+        if (q.error) { fin([], isNoTable(q.error) ? 'noTable' : 'err', uid); return; }
+        var links = q.data || [];
+        if (!links.length) { fin([], '', uid, true); return; }
+        Promise.all([
+          sb.from('szokartya_gyujtemeny').select('id,name,cards,owner_id').in('id', uniq(links.map(function (l) { return l.gyujtemeny_id; }))),
+          sb.from('naplo_classes').select('id,name').in('id', uniq(links.map(function (l) { return l.class_id; })))
+        ]).then(function (r) {
+          if (r[0].error) { cached('err'); return; }
+          var cn = {}; ((r[1] && r[1].data) || []).forEach(function (x) { cn[x.id] = x.name; });
+          var list = (r[0].data || []).map(function (g) {
+            return { id: g.id, name: g.name, cards: g.cards || [], own: g.owner_id === uid,
+              cls: links.filter(function (l) { return l.gyujtemeny_id === g.id; }).map(function (l) { return { id: l.class_id, name: cn[l.class_id] || '' }; }).sort(byName) };
+          }).sort(byName);
+          fin(list, '', uid, true);
+        }, function () { cached('offline'); });
+      }, function () { cached('offline'); });
+    });
+  }
+  function oszById(id) { return (OSZ.list || []).filter(function (g) { return g.id === id; })[0] || null; }
+  /* a gyűjteményben lévő saját (feltöltött képes) kártyák letöltése – csak a hiányzók */
+  function oszSajat(g, cb) {
+    var have = {}; SAJ.list.forEach(function (c) { have[c.id] = 1; });
+    var ids = g.cards.filter(function (k) { return /^sajat\//.test(k); }).map(function (k) { return k.slice(6); })
+      .filter(function (id) { return !have[id] && !EXTRA[id] && /^[0-9a-f-]{36}$/.test(id); });
+    if (!ids.length || !OSZ.sb) { cb(); return; }
+    OSZ.sb.from('szokartya_sajat').select('id,en,hu,img,aud_en').in('id', ids).then(function (q) {
+      if (!q.error) (q.data || []).forEach(function (c) { EXTRA[c.id] = c; });
+      cb();
+    }, function () { cb(); });
+  }
+  function oszHref(g) { return g.own ? '#/szokartyak/gy/' + encodeURIComponent(g.id) : '#/szokartyak/osztaly/' + encodeURIComponent(g.id); }
+  /* osztályonként csoportosított lista; classIds: csak ezek az osztályok (null = mind); skipOwn: a saját gyűjteményeket kihagyja */
+  function oszGroups(classIds, skipOwn) {
+    var gr = [], at = {};
+    (OSZ.list || []).forEach(function (g) {
+      if (skipOwn && g.own) return;
+      g.cls.forEach(function (c) {
+        if (classIds && classIds.indexOf(c.id) < 0) return;
+        if (!at[c.id]) { at[c.id] = { id: c.id, name: c.name, cols: [] }; gr.push(at[c.id]); }
+        at[c.id].cols.push(g);
+      });
+    });
+    return gr.sort(byName);
+  }
+  function oszHtml(gr, head) {
+    if (!gr.length) return '';
+    return '<section class="szk-osz" aria-labelledby="szk-osz-h"><h2 id="szk-osz-h">' + (head || T('🏫 Az osztályom kártyái')) + '</h2>' +
+      '<p class="muted">' + (S.store.get('naplo.tanar', false) === true ? T('Az osztályaidhoz rendelt gyűjtemények (a kollégáidéi is). A diákok és a szülők is ezeket látják.')
+        : T('A tanárod ezeket a kártyákat rendelte az osztályodhoz. Nyisd meg, hallgasd meg a szavakat, és gyakorolj kvízzel!')) + '</p>' +
+      gr.map(function (c) {
+        return '<h3 class="szk-osz-c">🏫 ' + esc(c.name || T('Osztály')) + '</h3><div class="szk-cols">' + c.cols.map(function (g) {
+          return '<a class="szk-col card" href="' + oszHref(g) + (g.own ? '' : '?c=' + encodeURIComponent(c.id)) + '"><b>' + esc((c.name ? c.name + ' – ' : '') + g.name) + '</b><small class="muted">' + T('{n} kártya', { n: g.cards.length }) + '</small></a>';
+        }).join('') + '</div>';
+      }).join('') + '</section>';
+  }
+  /* 📌 a Tanári napló (szülő / diák kezdőlapja) számára: S.szkClassCards(container, classIds?, cb?)
+   *   container: üres elem, ide kerül a „🏫 Az osztály kártyái” blokk (ha nincs hozzárendelt gyűjtemény, üres marad);
+   *   classIds: a megjelenítendő osztályok azonosítói (null/elhagyva: minden osztály, amelynek a felhasználó tagja);
+   *   cb(n): a megjelent gyűjtemények száma (0, ha nincs / nincs bekapcsolva a szerveren / nincs belépve). */
+  /* 🧩 a Tanári tervezőnek: egy téma betöltése és a saját kártyák listája ({id,en,hu,img}) */
+  S.szkLoadTopic = function (id, cb) { loadTopic(id, cb); };
+  S.szkOwnCards = function (cb) {
+    colInit(function () { sajLoad(function () { cb((SAJ.list || []).map(function (c) { return { id: c.id, en: c.en, hu: c.hu, img: c.img }; })); }); });
+  };
+  S.szkClassCards = function (container, classIds, cb) {
+    if (typeof classIds === 'function') { cb = classIds; classIds = null; }
+    oszLoad(function () {
+      var gr = oszGroups(Array.isArray(classIds) ? classIds : null, false), n = 0;
+      gr.forEach(function (c) { n += c.cols.length; });
+      if (container) {
+        container.innerHTML = n ? oszHtml(gr, T('🏫 Az osztály kártyái')).replace('<section class="szk-osz"', '<section class="szk-osz szk-osz-nl"') : '';
+      }
+      if (cb) cb(n);
+    });
+  };
+  /* #/szokartyak/osztaly/<id>: egy osztályhoz rendelt gyűjtemény – csak olvasva (kártyák hanggal, kivetítő, kvíz, nyomtatás) */
+  function oszPage(main, id, params) {
+    var at = location.hash, cid = params && params.c;
+    var cr = function (nm) { return crumbs([[T('Az osztályom kártyái'), '#/szokartyak'], [nm || '…']]); };
+    main.innerHTML = cr() + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Kártyák betöltése…') + '</div>';
+    oszLoad(function () {
+      if (!alive(main, at)) return;
+      var g = oszById(id);
+      if (!g) {
+        main.innerHTML = cr(T('Nem található')) + '<p class="szk-note">' + (OSZ.note === 'guest' ? T('Az osztályod kártyáinak megnézéséhez lépj be (👤 fent jobbra) azzal a fiókkal, amellyel a meghívókóddal csatlakoztál.')
+          : OSZ.note === 'noTable' ? T('Az osztályhoz rendelt kártyák a szerveren még nincsenek bekapcsolva.')
+          : OSZ.note === 'offline' ? T('Nincs internetkapcsolat. Próbáld újra, ha lesz net.')
+          : T('Ez a gyűjtemény nem található – lehet, hogy a tanár már levette az osztályodról.')) + '</p><p><a href="#/szokartyak">' + T('← Vissza a témákhoz') + '</a></p>';
+        return;
+      }
+      var tids = []; g.cards.forEach(function (k) { var t = k.split('/')[0]; if (tids.indexOf(t) < 0 && topicMeta(t)) tids.push(t); });
+      oszSajat(g, function () {
+        loadMany(tids, function () {
+          if (!alive(main, at)) return;
+          var cl = g.cls.filter(function (c) { return c.id === cid; })[0] || g.cls[0];
+          function items() { return g.cards.map(cardByKey).filter(Boolean); }
+          function render() {
+            var its = items(), miss = g.cards.length - its.length;
+            main.innerHTML = cr(g.name) + '<h1>🏫 ' + esc(g.name) + '</h1>' +
+              '<p class="muted">' + (cl && cl.name ? esc(cl.name) + ' · ' : '') + T('{n} kártya', { n: its.length }) + ' · ' + T('a tanárod válogatása') + '</p>' +
+              toolHtml(its.length) +
+              (its.length ? '<div class="szk-grid">' + its.map(function (x) { return cardHtml(x, { ro: true }); }).join('') + '</div>' : '<p class="muted">' + T('Ez a gyűjtemény még üres.') + '</p>') +
+              (miss > 0 ? '<p class="szk-note">' + (OSZ.note === 'offline' ? T('{n} kártya (a tanár által feltöltött képpel) internet nélkül nem látszik.', { n: miss }) : T('{n} kártya most nem érhető el.', { n: miss })) + '</p>' : '') +
+              '<p><a href="#/szokartyak">' + T('← Vissza a témákhoz') + '</a></p>';
+          }
+          render();
+          wire(main, items, render, { title: (cl && cl.name ? cl.name + ' – ' : '') + g.name });
+        });
+      });
+    }, 15000);
+    return true;
+  }
 
   var flashT;
   function flash(msg) {
@@ -495,7 +720,7 @@
       '<div class="szk-en" lang="' + fLang() + '">' + esc(w) + '</div>' +
       '<div class="szk-hu" lang="' + bLang() + '">' + esc(back(x.c)) + '</div>' +
       (opts && opts.edit ? '<button type="button" class="szk-ed" data-ed="' + esc(x.c.id) + '" aria-label="' + esc(T('Szerkesztés')) + '" title="' + esc(T('Szerkesztés')) + '">✏️</button>' : '') +
-      (opts && opts.remove ? '<button type="button" class="szk-rm" data-rm="' + esc(k) + '" aria-label="' + esc(T('Kivétel a gyűjteményből')) + '" title="' + esc(T('Kivétel a gyűjteményből')) + '">✕</button>'
+      (opts && opts.ro ? '' : opts && opts.remove ? '<button type="button" class="szk-rm" data-rm="' + esc(k) + '" aria-label="' + esc(T('Kivétel a gyűjteményből')) + '" title="' + esc(T('Kivétel a gyűjteményből')) + '">✕</button>'
         : '<button type="button" class="szk-fav' + (inAny(k) ? ' on' : '') + '" data-fav="' + esc(k) + '" aria-pressed="' + inAny(k) + '" aria-label="' + esc(T('Gyűjteménybe (♥): {w}', { w: w })) + '" title="' + esc(T('Gyűjteménybe')) + '">♥</button>') +
       '</div>';
   }
@@ -507,7 +732,8 @@
       '<button type="button" class="btn sm" data-act="stop">' + L('⏹ Leállítás', '⏹ Stop') + '</button>' + volHtml() +
       '<button type="button" class="btn sm" data-act="proj"' + (n ? '' : ' disabled') + '>' + L('🖥️ Kivetítő', '🖥️ Projector') + '</button>' +
       '<button type="button" class="btn sm" data-act="quiz"' + (n >= 4 ? '' : ' disabled') + '>' + L('🎧 Hallás utáni kvíz', '🎧 Listening quiz') + '</button>' +
-      '<button type="button" class="btn sm" data-act="print"' + (n ? '' : ' disabled') + '>' + L('🖨️ Nyomtatás', '🖨️ Print') + '</button></span></div>';
+      '<button type="button" class="btn sm" data-act="print"' + (n ? '' : ' disabled') + '>' + L('🖨️ Nyomtatás', '🖨️ Print') + '</button>' +
+      '<a class="btn sm" href="#/tervezo/feladatlap/uj">' + L('🧩 Feladatlap ebből', '🧩 Make a worksheet') + '</a></span></div>';
   }
   /* a kártyarács és az eszköztár eseményei (téma és gyűjtemény nézetben ugyanaz) */
   function wire(main, getItems, rerender, opts) {
@@ -573,6 +799,15 @@
           T('{n} kártya · {a}–{b}. évfolyam', { n: nCards(t), a: t.g[0], b: t.g[1] }) + '</small></span></a>');
       }).join('') + '</div>';
     }
+    /* 🏫 az osztályom kártyái (ha a felhasználó egy osztály tagja, és van hozzárendelt gyűjtemény) – a lista a háttérben töltődik */
+    var oszH = '', at0 = location.hash;
+    /* csak ha van tárolt belépés (a napló munkamenete) – különben a Supabase-könyvtárat sem töltjük be */
+    var hasSes = false; try { hasSes = !!localStorage.getItem('mitudi-naplo-auth'); } catch (e) { /* */ }
+    if (hasSes) oszLoad(function () {
+      if (!alive(main, at0)) return;
+      oszH = oszHtml(oszGroups(null, true));
+      var b = main.querySelector('#szk-oszbox'); if (b) b.innerHTML = oszH;
+    });
     function paint() {
       var tot = idx().words.length;
       main.innerHTML = crumbs() + (dir() === 'hu'
@@ -582,6 +817,7 @@
         '<div class="szk-tools">' + dirBar() + accBar() +
         '<a class="btn sm" href="#/szokartyak/gyujtemenyek">' + L('⭐ Kedvencek, gyűjtemények', '⭐ My collections') + '</a>' +
         '<a class="btn sm" href="#/szokartyak/sajat">' + L('📸 Saját kártyáim', '📸 My own cards') + '</a></div>' +
+        '<div id="szk-oszbox">' + oszH + '</div>' +
         '<div class="szk-grades" role="group" aria-label="' + esc(T('Évfolyam')) + '"><span class="muted">' + T('Évfolyam:') + '</span>' +
         [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return '<button type="button" class="szk-seg' + (g === i ? ' on' : '') + '" data-g="' + i + '" aria-pressed="' + (g === i) + '">' + (i ? i + '.' : T('mind')) + '</button>'; }).join('') + '</div>' +
         '<div class="szk-search"><input type="search" id="szk-q" placeholder="' + esc(L('Szó keresése angolul vagy magyarul…', 'Search in English or Hungarian…')) + '" value="' + esc(q) + '" autocomplete="off"></div>' +
@@ -640,15 +876,39 @@
     main.innerHTML = crumbs([[T('Gyűjteményeim')]]) + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Gyűjtemények betöltése…') + '</div>';
     colInit(function () {
       if (!alive(main, at)) return;
+      var cf = ''; /* osztályszűrő: '' = mind (osztályonként csoportosítva), osztály-id, '-' = osztályhoz nem rendelt */
+      function colCard(c, pre) {
+        return '<a class="szk-col card" href="#/szokartyak/gy/' + esc(c.id) + '"><b>' + esc((pre ? pre + ' – ' : '') + c.name) + '</b><small class="muted">' + T('{n} kártya', { n: c.cards.length }) + '</small>' + (pre ? '' : clsTags(colCls(c))) + '</a>';
+      }
+      function listHtml() {
+        if (!COL.list.length) return '<p class="muted">' + T('Még nincs gyűjteményed. Nyiss meg egy témát, és kattints egy kártyán a ♥ gombra.') + '</p>';
+        var useCls = COL.mode === 'cloud' && CLS.ok && CLS.classes.length;
+        if (!useCls) return '<div class="szk-cols">' + COL.list.map(function (c) { return colCard(c); }).join('') + '</div>';
+        var none = COL.list.filter(function (c) { return !colCls(c).length; });
+        var chips = '<div class="szk-cfilter" role="group" aria-label="' + esc(T('Szűrés osztály szerint')) + '"><span class="muted">' + T('Osztály:') + '</span>' +
+          [['', T('mind')]].concat(CLS.classes.map(function (x) { return [x.id, x.name]; })).concat([['-', T('nincs osztályhoz rendelve')]]).map(function (o) {
+            return '<button type="button" class="szk-seg' + (cf === o[0] ? ' on' : '') + '" data-cf="' + esc(o[0]) + '" aria-pressed="' + (cf === o[0]) + '">' + esc(o[1]) + '</button>';
+          }).join('') + '</div>';
+        if (cf === '-') return chips + (none.length ? '<div class="szk-cols">' + none.map(function (c) { return colCard(c); }).join('') + '</div>' : '<p class="muted">' + T('Minden gyűjteményed osztályhoz van rendelve.') + '</p>');
+        if (cf) {
+          var x = clsById(cf), l = COL.list.filter(function (c) { return colCls(c).indexOf(cf) >= 0; });
+          return chips + (l.length ? '<div class="szk-cols">' + l.map(function (c) { return colCard(c, x && x.name); }).join('') + '</div>'
+            : '<p class="muted">' + T('Ehhez az osztályhoz még nincs gyűjtemény rendelve. Nyisd meg a gyűjteményt, és válaszd a „🏫 Osztályhoz rendelés…” gombot.') + '</p>');
+        }
+        var gr = CLS.classes.map(function (x) { return { x: x, l: COL.list.filter(function (c) { return colCls(c).indexOf(x.id) >= 0; }) }; }).filter(function (g) { return g.l.length; });
+        if (!gr.length) return chips + '<div class="szk-cols">' + COL.list.map(function (c) { return colCard(c); }).join('') + '</div>';
+        return chips + gr.map(function (g) {
+          return '<h2 class="szk-osz-c">🏫 ' + esc(clsLabel(g.x)) + '</h2><div class="szk-cols">' + g.l.map(function (c) { return colCard(c, g.x.name); }).join('') + '</div>';
+        }).join('') + (none.length ? '<h2 class="szk-osz-c">' + T('Osztályhoz nem rendelt') + '</h2><div class="szk-cols">' + none.map(function (c) { return colCard(c); }).join('') + '</div>' : '');
+      }
       function paint() {
         var loc = COL.mode === 'cloud' ? localCols().filter(function (c) { return c.cards.length; }) : [];
         main.innerHTML = crumbs([[T('Gyűjteményeim')]]) + '<h1>' + T('⭐ Gyűjteményeim') + '</h1>' +
           '<p class="lead">' + T('Rakd össze egy órára vagy egy osztálynak a kártyákat: a téma oldalán a ♥ gombbal kerül be egy kártya. A gyűjteményt kivetítheted, kinyomtathatod, vagy hallás utáni kvízt játszhattok belőle.') + '</p>' +
           colNoteHtml() +
           '<form class="szk-newcol"><input type="text" id="szk-newname" maxlength="60" placeholder="' + esc(T('Új gyűjtemény neve, pl. 3.b – állatok')) + '"><button class="btn primary" type="submit">' + T('＋ Létrehozás') + '</button></form>' +
-          (COL.list.length ? '<div class="szk-cols">' + COL.list.map(function (c) {
-            return '<a class="szk-col card" href="#/szokartyak/gy/' + esc(c.id) + '"><b>' + esc(c.name) + '</b><small class="muted">' + T('{n} kártya', { n: c.cards.length }) + '</small></a>';
-          }).join('') + '</div>' : '<p class="muted">' + T('Még nincs gyűjteményed. Nyiss meg egy témát, és kattints egy kártyán a ♥ gombra.') + '</p>') +
+          listHtml() +
+          (COL.mode === 'cloud' && CLS.ok === false && CLS.note === 'noTable' ? '<p class="szk-note">' + T('🏫 Az osztályhoz rendelés a szerveren még nincs bekapcsolva.') + '</p>' : '') +
           (loc.length ? '<p class="szk-note">' + T('Ezen az eszközön is van {n} gyűjteményed a belépés előttről.', { n: loc.length }) + ' <button type="button" class="btn sm" id="szk-up">' + T('☁️ Feltöltés a fiókomba') + '</button></p>' : '') +
           '<p><a href="#/szokartyak">' + T('← Vissza a témákhoz') + '</a></p>';
       }
@@ -659,6 +919,8 @@
         colCreate(v, [], function (c) { if (c && alive(main, at)) paint(); });
       });
       main.addEventListener('click', function (e) {
+        var fb = e.target.closest('[data-cf]');
+        if (fb) { cf = fb.getAttribute('data-cf'); paint(); var nf = main.querySelector('[data-cf="' + cf + '"]'); if (nf) nf.focus(); return; }
         if (!e.target.closest('#szk-up')) return;
         var loc = localCols().filter(function (c) { return c.cards.length; }), left = loc.length;
         e.target.disabled = true;
@@ -683,10 +945,31 @@
       loadMany(tids, function () {
         if (!alive(main, at)) return;
         function items() { return c.cards.map(cardByKey).filter(Boolean); }
+        var clsOpen = false;
+        function paintCls(focus) {
+          var b = main.querySelector('#szk-cls'); if (!b) return;
+          var d = document.createElement('div'); d.innerHTML = clsBlockHtml(c, clsOpen); b.parentNode.replaceChild(d.firstChild, b);
+          var f = focus && main.querySelector(focus); if (f) f.focus();
+        }
+        main.addEventListener('click', function (e) {
+          if (e.target.closest('#szk-clsbtn')) { clsOpen = !clsOpen; paintCls(clsOpen ? '#szk-clsp input:not([disabled])' : '#szk-clsbtn'); }
+          else if (e.target.closest('#szk-clsx')) { clsOpen = false; paintCls('#szk-clsbtn'); }
+        });
+        main.addEventListener('change', function (e) {
+          var cid = e.target.getAttribute && e.target.getAttribute('data-cls'); if (!cid) return;
+          var on = e.target.checked; e.target.disabled = true;
+          clsToggle(c, cid, on, function (ok) {
+            if (!alive(main, at)) return;
+            var x = clsById(cid);
+            if (ok) flash(on ? T('🏫 Látja: {o}', { o: x ? x.name : '' }) : T('Levéve: {o}', { o: x ? x.name : '' }));
+            paintCls('[data-cls="' + cid + '"]');
+          });
+        });
         function render() {
           var its = items();
           main.innerHTML = crumbs([[T('Gyűjteményeim'), '#/szokartyak/gyujtemenyek'], [c.name]]) + '<h1>⭐ ' + esc(c.name) + '</h1>' +
             '<p class="muted">' + T('{n} kártya', { n: its.length }) + ' · <button type="button" class="linklike" id="szk-ren">' + T('✏️ Átnevezés') + '</button> · <button type="button" class="linklike" id="szk-del">' + T('🗑️ Törlés') + '</button></p>' +
+            clsBlockHtml(c, clsOpen) +
             toolHtml(its.length) +
             (its.length ? '<div class="szk-grid">' + its.map(function (x) { return cardHtml(x, { remove: true }); }).join('') + '</div>'
               : '<p class="muted">' + T('Ez a gyűjtemény még üres. Nyiss meg egy <a href="#/szokartyak">témát</a>, és a ♥ gombbal tegyél bele kártyákat.') + '</p>') +
@@ -919,6 +1202,7 @@
     if (rest[0] === 'gyujtemenyek') return colsPage(main);
     if (rest[0] === 'sajat') return sajPage(main);
     if (rest[0] === 'gy' && rest[1]) return colPage(main, rest[1]);
+    if (rest[0] === 'osztaly' && rest[1]) return oszPage(main, rest[1], params || {});
     return topicPage(main, rest[0], params || {});
   } });
 })();

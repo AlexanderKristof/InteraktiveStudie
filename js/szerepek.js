@@ -19,6 +19,7 @@
       tile('#/naplosugo', '📘', 'Súgó: Tanári napló', 'Lépésről lépésre: regisztráció, osztály, órák, jegyek, szülői és diák meghívókód, gyakori kérdések.') +
       tile('#/tanuloszoba', '👥', 'Tanulószoba', 'Hozz létre tanulószobát, oszd meg a kódot vagy a QR-kódot: a diákok becenévvel lépnek be, és mindenki látja az eredményeket tantárgyanként, témánként, hetente.') +
       tile('#/szokartyak', '🖼️', 'Képes szókártyák – angol', 'Angol szavak saját rajzzal és kiejtéssel (amerikai vagy brit női hang), 1–8. évfolyam, sok témában. Gyűjtsd össze a kártyákat egy órára (♥), vetítsd ki, nyomtasd ki, vagy játsszatok hallás utáni kvízt.') +
+      tile('#/tervezo', '🧩', 'Tanári tervező', 'Nyomtatható feladatlapok a képes szókártyákból (összekötés, betűrejtvény, keresztrejtvény, színező, bingó, memória), óratervek, névkártyák, ültetési rend, oklevél, piros pont gyűjtő, órarend és szempontsoros értékelőlapok.') +
       tile('#/osszeallito', '🧩', 'Dolgozat-összeállító', 'Keress kulcsszóra kb. ' + Math.round(S.testGroups().reduce(function (a, g) { return a + g.topics.reduce(function (b, t) { return b + t.questions.length; }, 0); }, 0) / 100) * 100 + ' kérdés között, válogass, és nyomtass dolgozatot megoldókulccsal.') +
       tile('#/sajat', '✏️', 'Saját kérdéssor', 'Írj saját kérdéseket, nyomtasd ki, vagy oszd meg linkként/fájlként a diákokkal.') +
       tile('#/teszt', '🔗', 'Osztálydolgozat-link', 'A Tesztközpontban linket készíthetsz: minden diák ugyanazt a kérdés- és válaszsorrendet kapja, névvel és időkorláttal.') +

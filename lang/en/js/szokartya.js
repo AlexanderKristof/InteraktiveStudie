@@ -2,6 +2,7 @@
 STUDIE.addLang('en', {
 "Hiba történt: ": "Something went wrong: ",
 "nem": "no",
+"Osztály": "Class",
 "Mégse": "Cancel",
 "🗑️ Törlés": "🗑️ Delete",
 "🖨️ Nyomtatás": "🖨️ Print",

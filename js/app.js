@@ -148,6 +148,7 @@
       ['heti', '🏆', 'Heti kihívás', 'Heti 10 kérdés mindenkinek ugyanaz – gyűjts pontot, és kerülj fel a ranglistára!', 'alt kozep'],
       ['tanuloszoba', '👥', 'Tanulószoba', 'Hozz létre tanulószobát, hívd meg a többieket, és lássátok egymás eredményeit', 'alt kozep tanar'],
       ['naplo', '📒', 'Tanári napló', 'Órák, jelenlét, feljegyzések – a KRÉTA mellé, szülői nézettel', 'tanar'],
+      ['tervezo', '🧩', 'Tanári tervező', 'Nyomtatható feladatlapok, óratervek, oklevelek, ültetési rend és értékelőlapok', 'tanar'],
       ['sajat', '✏️', 'Saját kérdések', 'Írj saját kártyákat, és oszd meg a barátaiddal', 'kozep tanar'],
       ['erettsegi', '🎓', 'Érettségi próbavizsga', '6 tantárgy, időre, pontozással és javítókulccsal', 'kozep tanar'],
       ['kodolas', '💻', 'Programozás játszva', 'Robot a rácson és algoritmusok, lépésenkénti futtatással', 'alt kozep'],
@@ -1140,6 +1141,7 @@
       '<a class="fk-tool" href="#/szokartyak/gyujtemenyek"><b>⭐</b><span>' + T('Kedvencek és gyűjtemények') + '</span></a>' +
       '<a class="fk-tool" href="#/szokartyak/sajat"><b>📸</b><span>' + T('Saját kártyáim') + '</span></a>' +
       '<a class="fk-tool" href="#/szokartyak"><b>🖼️</b><span>' + T('Képes szókártyák') + '</span></a>' +
+      '<a class="fk-tool" href="#/tervezo"><b>🧩</b><span>' + T('Tanári tervező') + '</span></a>' +
       '<a class="fk-tool" href="#/naplo"><b>📒</b><span>' + T('Tanári napló') + '</span></a></div></div>' : '';
     var write = '<a class="btn fk-write" href="#/naplo/uzenet?honnan=' + encodeURIComponent((location.hash || '#/').slice(0, 120)) + '">' + T('💬 Írj nekünk – ötlet, hiba, vélemény') + '</a>';
     return '<h2 class="fk-h" id="fk-h">' + T('👤 Fiók') + '</h2>' + acc + tools + write +
