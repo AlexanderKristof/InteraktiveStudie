@@ -830,7 +830,15 @@
     ibRow.hidden = !cand.length && !allMenu;
     if (ibRow.hidden) return;
     var cap = phone ? 5 : 99, shown = cand.slice(), over = [];
-    function fits() { return list.scrollWidth <= nav.clientWidth + 1 && shown.length <= cap; }
+    nav.classList.remove('ib-tight');
+    /* a tényleges szélesség (minden betűméretnél): az elemek összege a hézagokkal – a középre igazított sor scrollWidth-je
+     * a bal oldali túllógást nem mutatná, ezért nem arra támaszkodunk */
+    function need() {
+      var gap = parseFloat(getComputedStyle(list).columnGap) || 0, w = 0, n = 0;
+      [].forEach.call(list.children, function (li) { if (li.hidden) return; var cs = getComputedStyle(li); w += li.getBoundingClientRect().width + (parseFloat(cs.marginLeft) || 0) + (parseFloat(cs.marginRight) || 0); n++; });
+      return w + Math.max(0, n - 1) * gap;
+    }
+    function fits() { return need() <= nav.clientWidth + 0.5 && list.scrollWidth <= nav.clientWidth + 1 && shown.length <= cap; }
     /* a kevésbé fontos (hátsó) elemek kerülnek a lenyílóba; az első (vissza) és az aktív elem mindig látszik */
     for (var i = shown.length - 1; i > 0 && !fits(); i--) {
       var li = shown[i], a = li.querySelector('.ib-it');
@@ -838,6 +846,8 @@
       li.hidden = true; li.classList.add('ib-over'); over.unshift(li); shown.splice(i, 1);
     }
     if (!over.length && !allMenu) more.hidden = true;
+    /* ha a vissza + aktív + Több így sem fér ki (pl. 175%-os betű keskeny ablakban): szorosabb elemek, sose vágódik le */
+    if (!fits()) nav.classList.add('ib-tight');
     var pl = more.querySelector('.ib-plist');
     pl.innerHTML = over.map(function (li) {
       var a = li.querySelector('a').cloneNode(true); a.removeAttribute('data-nav'); a.className = 'ib-pi' + (a.getAttribute('aria-current') ? ' active' : '');
@@ -848,7 +858,7 @@
     mb.classList.toggle('has-more', over.length > 0);
   }
   function ibFitAll() { ibFit(ibMain.hidden ? null : ibMain); ibFit(ibSec.hidden ? null : ibSec); if (ibRow.hidden === false) hdrVar(); }
-  function hdrVar() { var tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--hdr-h', Math.round(tb.getBoundingClientRect().height) + 'px'); }
+  function hdrVar() { var tb = document.querySelector('.topbar'), r = document.documentElement; if (!tb) return; var v = Math.round(tb.getBoundingClientRect().height) + 'px'; if (r.style.getPropertyValue('--hdr-h') !== v) r.style.setProperty('--hdr-h', v); }
   /* görgetés a sávban megadott részhez (pl. a napló kezdőlapján „🔑 Kód beváltása”): ha az oldalon van, odaugrunk */
   S.scrollToPart = function (sel) {
     var el = sel && main.querySelector(sel.charAt(0) === '#' || sel.charAt(0) === '.' ? sel : '#' + sel); if (!el) return false;
@@ -897,6 +907,11 @@
   var ibT = 0;
   window.addEventListener('resize', function () { clearTimeout(ibT); ibT = setTimeout(ibFitAll, 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ibFitAll(); });
+  /* betűméret- / betűtípus-váltás (Aa panel) után is újraszámolunk: a <html> stílusa / osztálya változik, nincs resize */
+  var ibRaf = 0;
+  function ibLater() { if (ibRaf) return; ibRaf = (window.requestAnimationFrame || setTimeout)(function () { ibRaf = 0; ibFitAll(); }); }
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(ibLater).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class', 'data-font', 'data-ff'] });
+  if (typeof ResizeObserver !== 'undefined') { var ibW = 0; new ResizeObserver(function () { var w = ibRow.clientWidth; if (w !== ibW) { ibW = w; ibLater(); } }).observe(ibRow); }
   if (S.afterLazy) S.afterLazy(function () { ibFitAll(); });
 
   /* ---------- ← Vissza gomb a morzsamenü fölött: kiírja, hova visz (a morzsamenü utolsó hivatkozása) ---------- */
