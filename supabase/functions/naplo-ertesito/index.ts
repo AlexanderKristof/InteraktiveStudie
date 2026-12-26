@@ -90,11 +90,13 @@ export function escHtml(s: unknown): string {
 }
 
 // egy osztály darabszámai (a naplo_notify_collect kimenete)
-export type ClassCounts = { o: string; uz?: number; ie?: number; ir?: number; ib?: number; es?: number; je?: number; fe?: number; hi?: number };
+export type ClassCounts = { o: string; uz?: number; ie?: number; ir?: number; ib?: number; es?: number; je?: number; fe?: number; hi?: number; kp?: number };
 export type Digest = { n: number; classes: ClassCounts[] };
 
 const LABELS: [keyof ClassCounts, string, string][] = [
   ['uz', '✉️', 'új üzenet'],
+  // 📷 naplo-14.sql: az új üzenetekhez csatolt képek száma – a képet nem küldjük, csak megemlítjük („📷 1 kép”)
+  ['kp', '📷', 'kép'],
   ['ib', '📨', 'új, elbírálandó igazolás'],
   ['ie', '✅', 'elfogadott igazolás'],
   ['ir', '❌', 'elutasított igazolás'],
@@ -130,7 +132,8 @@ export function buildDigest(o: { name: string; freq: string; data: Digest; unsub
   const app = o.appUrl || APP_URL;
   const name = cleanName(o.name);
   const classes = (o.data?.classes || []).map((c) => ({ o: cleanName(c.o) || '–', items: classItems(c) })).filter((c) => c.items.length);
-  const total = (o.data?.classes || []).reduce((a, c) => a + LABELS.reduce((b, [k]) => b + Math.max(0, Math.floor(Number(c[k] ?? 0)) || 0), 0), 0);
+  // a kép (kp) nem külön újdonság: az üzenetéhez tartozik
+  const total = (o.data?.classes || []).reduce((a, c) => a + LABELS.reduce((b, [k]) => b + (k === 'kp' ? 0 : Math.max(0, Math.floor(Number(c[k] ?? 0)) || 0)), 0), 0);
   const subject = '🔔 ' + total + ' újdonság a Tanári naplóban – MiTudi';
   const hello = name ? 'Kedves ' + name + '!' : 'Kedves Felhasználó!';
   const intro = 'Az előző értesítés óta ez történt a MiTudi Tanári naplóban:';
