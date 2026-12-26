@@ -2998,9 +2998,14 @@
       q(sb.from('naplo_classes').update({ archived: !c.archived }).eq('id', c.id)).then(function () { flash = c.archived ? S.t('✔ Visszaállítva.') : S.t('✔ Archiválva.'); route(main, ['o', c.id, 'beallitas'], {}); }, function (e) { setMsg(main, 'nl-em', errText(e)); });
     });
     main.querySelector('#nl-delc').addEventListener('click', function () {
-      var x = prompt(S.t('Biztosan törlöd? MINDEN adat végleg törlődik. A megerősítéshez írd be az osztály nevét: {n}', { n: c.name }));
+      /* 3 lépéses megerősítés: 1) biztosan? 2) az osztály neve 3) a BIZTOS szó */
+      if (!confirm(S.t('1/3 – Biztosan törölni szeretnéd a(z) „{n}” osztályt?\n\nMINDEN adata végleg törlődik (diákok, órák, jegyek, feljegyzések, üzenetek), és ez NEM vonható vissza.\nHa csak félre szeretnéd tenni, inkább archiváld.', { n: c.name }))) return;
+      var x = prompt(S.t('2/3 – Írd be az osztály nevét pontosan így: {n}', { n: c.name }));
       if (x == null) return;
       if (clean(x, 60) !== c.name) { alert(S.t('A név nem egyezik – nem töröltem.')); return; }
+      var y = prompt(S.t('3/3 – Utolsó lépés. A végleges törléshez írd be ezt a szót: BIZTOS'));
+      if (y == null) return;
+      if (String(y).trim().toUpperCase() !== 'BIZTOS') { alert(S.t('Nem a BIZTOS szót írtad be – nem töröltem.')); return; }
       q(sb.from('naplo_classes').delete().eq('id', c.id).select('id')).then(function (r) {
         if (!r || !r.length) throw { code: '42501' };
         flash = S.t('🗑 Az osztály ({n}) és minden adata törölve.', { n: c.name }); location.hash = '#/naplo';
