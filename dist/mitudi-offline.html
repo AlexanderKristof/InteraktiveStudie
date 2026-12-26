@@ -25,7 +25,12 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mitudi.hu/#website","url":"https://mitudi.hu/","name":"MiTudi","alternateName":"Tudásműhely","inLanguage":"hu","description":"Ingyenes, magyar nyelvű interaktív tananyag – offline is működik.","publisher":{"@id":"https://mitudi.hu/#org"}},{"@type":"EducationalOrganization","@id":"https://mitudi.hu/#org","name":"MiTudi","url":"https://mitudi.hu/","logo":"https://mitudi.hu/icons/icon-512.png","email":"mitudi.hibak@gmail.com"}]}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%3Ctitle%3EMiTudi%3C%2Ftitle%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231f4fd1%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M8%2025%20V12.5%20L16%2021%20L24%2012.5%20V25%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%228.6%22%20r%3D%223.4%22%20fill%3D%22%23f2a516%22%2F%3E%0A%3C%2Fsvg%3E%0A">
   <style>
-/* MiTudi – stíluslap. Csak rendszerbetűk, nincs külső függőség (offline). */
+/* MiTudi – stíluslap. Nincs külső függőség (offline).
+   Betű: Windows 11 rendszerbetű (Segoe UI Variable); ahol nincs (telefon, Mac, Linux), a Microsoft szabad
+   párja, a Selawik (SIL OFL 1.1, fonts/SELAWIK-OFL.txt) – ugyanolyan formájú és méretű. */
+@font-face { font-family: "MiTudi Sans"; font-weight: 300; font-display: swap; src: local("Segoe UI Variable Text Light"), local("Segoe UI Light"), url(../fonts/selawik-light.woff2) format("woff2"); }
+@font-face { font-family: "MiTudi Sans"; font-weight: 400 500; font-display: swap; src: local("Segoe UI Variable Text"), local("Segoe UI"), url(../fonts/selawik-regular.woff2) format("woff2"); }
+@font-face { font-family: "MiTudi Sans"; font-weight: 600 900; font-display: swap; src: local("Segoe UI Variable Text Semibold"), local("Segoe UI Semibold"), local("Segoe UI Bold"), url(../fonts/selawik-bold.woff2) format("woff2"); }
 :root {
   /* MiTudi arculat (2026-11): kék (tudás, megbízhatóság) + gepárd-arany (lendület, kíváncsiság).
    * Kontraszt (WCAG 2.1, kiszámolva): fg/bg 15,2 · fg-2/surface 7,3 · muted/surface 5,6 (surface-2-n 4,9) · accent/surface 6,8 (accent-soft-on 5,7) ·
@@ -53,7 +58,7 @@
   --stage: #f1f4fa;
   --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 4px 14px rgba(20, 30, 60, .06);
   --radius: 14px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "MiTudi Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Code", "Consolas", "DejaVu Sans Mono", monospace;
   color-scheme: light;
 }
@@ -6809,6 +6814,20 @@ a.nl-gfix { display: inline-flex; align-items: center; gap: 4px; text-decoration
 .ne-xt th.ne-kl, .ne-xt td.ne-kl { min-width: 120px; }
 .ne-xt th.ne-ke, .ne-xt td.ne-ke { min-width: 320px; width: 45%; }
 
+/* ---------- betűtípus-választás és gyors betűméret (Aa) ---------- */
+:root[data-ff="sys"] { --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif; }
+:root[data-ff="read"] { --font: Verdana, "DejaVu Sans", Tahoma, "MiTudi Sans", sans-serif; }
+.aa-pop { position: fixed; z-index: 9000; right: 12px; top: 60px; width: min(340px, calc(100vw - 24px)); background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 34px rgba(0,0,0,.22); padding: 16px; }
+.aa-pop h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.aa-pop .aa-row { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; }
+.aa-pop .aa-row .btn { min-width: 56px; min-height: 48px; font-size: 1.3rem; font-weight: 700; }
+.aa-pop .aa-val { flex: 1; text-align: center; font-size: 1.15rem; font-weight: 700; }
+.aa-pop .aa-ff { display: grid; gap: 8px; }
+.aa-pop .aa-ff button { text-align: left; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; font-size: 1rem; }
+.aa-pop .aa-ff button.on { border-color: var(--accent); background: var(--accent-soft); }
+.aa-pop .aa-ff small { display: block; color: var(--muted); font-size: .85rem; }
+#aa-btn { font-weight: 800; font-size: 15px; font-family: var(--font); }
+
 </style>
 </head>
 <body>
@@ -6816,7 +6835,7 @@ a.nl-gfix { display: inline-flex; align-items: center; gap: 4px; text-decoration
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v115</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v116</span>
     </a>
     <nav class="topnav" aria-label="Fő menü">
       <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
@@ -6836,6 +6855,7 @@ a.nl-gfix { display: inline-flex; align-items: center; gap: 4px; text-decoration
       <div id="search-pop" class="search-pop" hidden></div>
     </div>
     <button id="level" class="level-btn" type="button" aria-label="Mélységi szint váltása"></button>
+    <button id="aa-btn" class="icon-btn" type="button" aria-label="Betűméret és betűtípus" aria-haspopup="dialog" aria-expanded="false" title="Betűméret és betűtípus">Aa</button>
     <button id="theme" class="icon-btn" type="button" aria-label="Világos / sötét mód">◐</button>
     <button id="csengo" class="icon-btn" type="button" hidden aria-label="Értesítések" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><span class="cs-n" hidden></span></button>
     <button id="fiok" class="icon-btn" type="button" aria-label="Fiók: belépés és ki vagy" aria-haspopup="dialog" aria-expanded="false">👤</button>
@@ -175559,6 +175579,7 @@ STUDIE.addKresz({
   function applySettings() {
     var st = S.store.get('settings', {}), r = document.documentElement;
     r.style.fontSize = st.font ? st.font + '%' : '';
+    if (st.ff === 'sys' || st.ff === 'read') r.setAttribute('data-ff', st.ff); else r.removeAttribute('data-ff');
     r.classList.toggle('hc', !!st.contrast);
     r.classList.toggle('no-motion', !!st.noMotion);
     r.classList.toggle('dys', !!st.dys);
@@ -175593,13 +175614,51 @@ STUDIE.addKresz({
     }
     if (!on && readEl) { readEl.remove(); readEl = null; }
   }
+  /* betűtípusok: Windows 11 (alap), a készülék saját betűje, nagyon jól olvasható (Verdana) */
+  var FFS = [['win', 'Windows 11 (alap)'], ['sys', 'A készülék saját betűje'], ['read', 'Nagyon jól olvasható']];
+  var FONTS = [90, 100, 115, 130, 150, 175];
+  /* 🅰️ gyors betűméret-panel a fejlécben (Aa) – egy kattintással nagyobb / kisebb betű, bármelyik oldalon */
+  (function () {
+    var btn = document.getElementById('aa-btn'); if (!btn) return;
+    var pop = null;
+    function close() { if (pop) { pop.remove(); pop = null; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', esc, true); } }
+    function outside(e) { if (pop && !pop.contains(e.target) && e.target !== btn) close(); }
+    function esc(e) { if (e.key === 'Escape') { close(); btn.focus(); } }
+    function set(k, v) { var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings(); draw(); }
+    function draw() {
+      var st = S.store.get('settings', {}), f = st.font || 100, i = FONTS.indexOf(f); if (i < 0) i = 1;
+      pop.innerHTML = '<h2>' + T('🅰️ Betűméret') + '</h2>' +
+        '<div class="aa-row"><button type="button" class="btn" data-d="-1" aria-label="' + T('Kisebb betű') + '"' + (i <= 0 ? ' disabled' : '') + '>A−</button>' +
+        '<span class="aa-val" aria-live="polite">' + f + '%</span>' +
+        '<button type="button" class="btn" data-d="1" aria-label="' + T('Nagyobb betű') + '"' + (i >= FONTS.length - 1 ? ' disabled' : '') + '>A+</button></div>' +
+        '<h2>' + T('Betűtípus') + '</h2><div class="aa-ff">' + FFS.map(function (x) {
+          var on = (st.ff || 'win') === x[0];
+          return '<button type="button" data-ff="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" style="font-family:' + (x[0] === 'read' ? 'Verdana,DejaVu Sans,Tahoma,sans-serif' : x[0] === 'sys' ? 'system-ui,sans-serif' : '&quot;Segoe UI Variable Text&quot;,&quot;MiTudi Sans&quot;,sans-serif') + '">' + T(x[1]) +
+            '<small>' + T(x[0] === 'win' ? 'Ugyanaz, mint a Windows 11-ben – minden gépen' : x[0] === 'sys' ? 'A telefon / számítógép saját betűje' : 'Szélesebb, nagyon tiszta betűk') + '</small></button>';
+        }).join('') + '</div>' +
+        '<p style="margin:12px 0 0"><button type="button" class="btn sm" data-reset>' + T('↺ Alapállapot') + '</button> <a href="#/beallitasok" class="btn sm" data-more>' + T('⚙️ Több beállítás') + '</a></p>';
+      pop.querySelectorAll('[data-d]').forEach(function (b) { b.addEventListener('click', function () { var st2 = S.store.get('settings', {}), j = FONTS.indexOf(st2.font || 100); if (j < 0) j = 1; j = Math.max(0, Math.min(FONTS.length - 1, j + +b.getAttribute('data-d'))); set('font', FONTS[j]); var nb = pop.querySelector('[data-d="' + b.getAttribute('data-d') + '"]'); if (nb && !nb.disabled) nb.focus(); }); });
+      pop.querySelectorAll('[data-ff]').forEach(function (b) { b.addEventListener('click', function () { set('ff', b.getAttribute('data-ff')); }); });
+      pop.querySelector('[data-reset]').addEventListener('click', function () { var s2 = S.store.get('settings', {}); delete s2.font; delete s2.ff; S.store.set('settings', s2); applySettings(); draw(); });
+      pop.querySelector('[data-more]').addEventListener('click', close);
+    }
+    btn.addEventListener('click', function () {
+      if (pop) { close(); return; }
+      pop = document.createElement('div'); pop.className = 'aa-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', T('Betűméret és betűtípus'));
+      document.body.appendChild(pop); draw(); btn.setAttribute('aria-expanded', 'true');
+      var r = btn.getBoundingClientRect(); pop.style.top = Math.round(r.bottom + 8) + 'px';
+      document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc, true);
+      var f = pop.querySelector('[data-d="1"]'); if (f) f.focus();
+    });
+  })();
   applySettings();
   S.pageBeallitasok = function () {
     var st = S.store.get('settings', {});
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Beállítások') + '</span></nav><h1>' + S.t('Beállítások') + '</h1>' +
       '<div class="card pad settings">' +
-      '<div><b>' + S.t('Betűméret') + '</b><div class="seg" id="st-font">' + [[90, 'Kicsi'], [100, 'Normál'], [115, 'Nagy'], [130, 'Nagyon nagy']].map(function (f) {
+      '<div><b>' + S.t('Betűméret') + '</b><div class="seg" id="st-font">' + [[90, 'Kicsi'], [100, 'Normál'], [115, 'Nagy'], [130, 'Nagyon nagy'], [150, 'Óriás'], [175, 'Legnagyobb']].map(function (f) {
         return '<button type="button" data-v="' + f[0] + '" class="' + ((st.font || 100) === f[0] ? 'on' : '') + '" aria-pressed="' + ((st.font || 100) === f[0]) + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
+      '<div><b>' + S.t('Betűtípus') + '</b><div class="seg" id="st-ff">' + FFS.map(function (f) { var on = (st.ff || 'win') === f[0]; return '<button type="button" data-v="' + f[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<label class="ts-topic"><input type="checkbox" id="st-contrast"' + (st.contrast ? ' checked' : '') + '><span><b>' + S.t('Magas kontraszt') + '</b><br><small class="muted">' + S.t('Fekete-fehér alapú, nagyon erős színek, vastagabb keretek és fókuszkeret (pl. projektoron, gyengénlátóknak).') + '</small></span></label>' +
       '<label class="ts-topic"><input type="checkbox" id="st-motion"' + (st.noMotion ? ' checked' : '') + '><span><b>' + S.t('Csökkentett mozgás') + '</b><br><small class="muted">' + S.t('Nincs mozgó átmenet, animáció és sima görgetés.') + '</small></span></label>' +
       '<h3 style="margin:8px 0 0">' + S.t('♿ Olvasás és akadálymentesség') + '</h3>' +
@@ -175621,6 +175680,7 @@ STUDIE.addKresz({
       var n = sel && main.querySelector(sel); if (n && n.focus) n.focus();
     }
     main.querySelectorAll('#st-font button').forEach(function (b) { b.addEventListener('click', function () { save('font', +b.dataset.v); }); });
+    main.querySelectorAll('#st-ff button').forEach(function (b) { b.addEventListener('click', function () { save('ff', b.dataset.v); }); });
     main.querySelectorAll('#st-rate button').forEach(function (b) { b.addEventListener('click', function () { save('rate', +b.dataset.v); }); });
     main.querySelectorAll('#st-level button').forEach(function (b) { b.addEventListener('click', function () { S.setLevel(b.dataset.v); }); });
     main.querySelector('#st-contrast').addEventListener('change', function () { save('contrast', this.checked); });
