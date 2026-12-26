@@ -807,6 +807,8 @@
       if (!alive(main, at0)) return;
       oszH = oszHtml(oszGroups(null, true));
       var b = main.querySelector('#szk-oszbox'); if (b) b.innerHTML = oszH;
+      szkNav([]);
+      if (S.params && S.params.osz && oszH && S.scrollToPart) S.scrollToPart('#szk-oszbox');
     });
     function paint() {
       var tot = idx().words.length;
@@ -1192,8 +1194,25 @@
   }
 
 
+  /* 🧭 felső ikonsáv (js/app.js S.setSectionNav): a képes szókártyák részei */
+  function hasOsz() {
+    var c = S.store.get(OSZ_KEY, null), l = OSZ.list || (c && Array.isArray(c.list) ? c.list : []);
+    return l.some(function (g) { return !g.own; });
+  }
+  function szkNav(rest) {
+    if (!S.setSectionNav) return;
+    var a = (rest && rest[0]) || '', act = a === 'gyujtemenyek' || a === 'gy' ? 'gy' : a === 'sajat' ? 'sajat' : a === 'osztaly' ? 'osztaly' : 'temak';
+    var items = [{ icon: '🏠', label: L('Kezdőlap', 'Home'), href: '#/', key: 'vissza', back: true, title: T('Vissza a MiTudi kezdőlapjára') },
+      { icon: '🖼️', label: L('Témák', 'Topics'), href: '#/szokartyak', key: 'temak' },
+      { icon: '⭐', label: L('Gyűjteményeim', 'My collections'), href: '#/szokartyak/gyujtemenyek', key: 'gy' },
+      { icon: '📸', label: L('Saját kártyáim', 'My own cards'), href: '#/szokartyak/sajat', key: 'sajat' }];
+    if (act === 'osztaly' || hasOsz()) items.push({ icon: '🏫', label: L('Az osztályom kártyái', 'My class’s cards'), href: '#/szokartyak?osz=1', key: 'osztaly', scroll: '#szk-oszbox' });
+    items.push({ icon: '🧩', label: L('Feladatlap', 'Worksheet'), href: '#/tervezo/feladatlap/uj', key: 'feladatlap', title: T('🧩 Feladatlap készítése a kártyákból (Tanári tervező)') });
+    S.setSectionNav({ scope: 'szokartyak', ctx: 'szk', label: T('Képes szókártyák menü'), items: items, active: act });
+  }
   S.addRoute('szokartyak', { title: T('Képes szókártyák'), nav: '', page: function (root, rest, params) {
     closePicker();
+    szkNav(rest);
     /* minden oldal saját, friss tárolót kap: a korábbi szókártya-oldal eseményfigyelői (a közös #main-en) ne maradjanak
      * élve (különben pl. a ♥ két oldal után kétszer váltana) – a régi tároló lekerül, az alive() ellenőrzés is erre épül */
     var main = document.createElement('div'); main.className = 'szk-page'; root.innerHTML = ''; root.appendChild(main);

@@ -1,6 +1,5 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/szobak.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
-"Osztályterem": "Classroom",
 "– válassz –": "– choose –",
 "▶ Indítás": "▶ Start",
 "mp": "s",

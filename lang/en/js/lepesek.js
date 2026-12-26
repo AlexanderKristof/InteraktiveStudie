@@ -448,7 +448,6 @@ STUDIE.addLang('en', {
 ", annyiszor kevesebb idő kell. A szorzat állandó.": ", that many times less time is needed. The product is constant.",
 "Az összes „munka”:": "The total “work”:",
 "Ezt elosztjuk az új létszámmal:": "We divide this by the new number:",
-"Több": "More",
 ". Ez fordított arányosság: a szorzat állandó.": ". This is inverse proportion: the product is constant.",
 "Számold ki az összes munkát:": "Work out the total work:",
 "Derékszögű háromszög hiányzó oldala": "The missing side of a right-angled triangle",

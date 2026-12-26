@@ -20,6 +20,7 @@ STUDIE.addLang('en', {
 "Első lépések": "First steps",
 "Hét": "Week",
 "Kezdés": "Start",
+"Indítás": "Start",
 "Átlag": "Average",
 "Tárgy": "Subject",
 "💾 Mentés": "💾 Save",

@@ -753,6 +753,172 @@
       '<p class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><a class="btn primary" href="#/">' + T('Vissza a kezdőlapra') + '</a> <a class="btn" href="#/tartalom">' + T('📚 Tartalomjegyzék') + '</a></p></div>';
   }
 
+  /* ---------- 🧭 felső ikonsáv (Facebook-szerű, helyzetfüggő) ----------
+   * A fejléc alatti sor nagy ikonokkal és rövid felirattal; az aktív elem kék, alatta 4px-es kék vonal.
+   * - Általános oldalakon a fő részek (index.html #ibar-main; tanárnak elöl a tanári eszközök).
+   * - Egy modulon belül a modul saját részei: S.setSectionNav({ label, ctx, items: [{ icon, label, href, key, badge, badgeTitle,
+   *   scroll, primary, back }], active }) – az első elem a „vissza” (pl. 🏠 Kezdőlap, 📒 Osztályaim). A router minden
+   *   oldalváltáskor visszaáll az általános sávra, kivéve ha a modul jelzi, hogy ugyanabban a részben maradunk (S.sectionNavCtx).
+   * - Ami nem fér ki, a „⋯ Több” lenyílóba kerül (nincs vízszintes görgetés); telefonon legfeljebb 5 elem + „⋯ Több”.
+   *   Telefonon (≤640px) az általános navigációt az alsó sáv adja (js/mobilnav.js), ezért ott a fő sávból csak a tanári
+   *   elemek látszanak – így nincs két egyforma menü. */
+  var ibRow = document.getElementById('ibar-row'), ibMain = document.getElementById('ibar-main'), ibSec = document.getElementById('ibar-sec');
+  var ibCur = null, ibSetTok = 0;
+  var mqPhone = window.matchMedia ? window.matchMedia('(max-width: 700px)') : { matches: false };
+  var mqMob = window.matchMedia ? window.matchMedia('(max-width: 640px)') : { matches: false };
+  function isTeacherUser() {
+    var szulo = S.store.get('szerep', '') === 'szulo';
+    return !!((naploUser() && S.store.get('naplo.tanar', false)) || (!szulo && S.kezdoSzint && S.kezdoSzint() === 'tanar'));
+  }
+  function ibItemHtml(it, on) {
+    var b = it.badge ? '<span class="ib-badge" title="' + esc(it.badgeTitle || '') + '">' + esc(String(it.badge)) + '<span class="sr-only"> ' + esc(it.badgeTitle || '') + '</span></span>' : '';
+    return '<li class="' + (it.back ? 'ib-back' : '') + (it.primary ? ' ib-prim' : '') + '"><a class="ib-it' + (on ? ' active' : '') + '" href="' + esc(it.href || '#/') + '"' +
+      (it.key ? ' data-k="' + esc(it.key) + '"' : '') + (it.scroll ? ' data-scroll="' + esc(it.scroll) + '"' : '') + (on ? ' aria-current="page"' : '') +
+      (it.title ? ' title="' + esc(it.title) + '"' : '') + '><span class="ib-i" aria-hidden="true">' + (it.icon || '•') + b + '</span><span class="ib-l' + (it.short ? ' ib-hasS' : '') + '">' + esc(it.label) + '</span>' + (it.short ? '<span class="ib-l ib-s" aria-hidden="true">' + esc(it.short) + '</span>' : '') + '</a></li>';
+  }
+  function ibMoreHtml() {
+    return '<li class="ib-more" hidden><button type="button" class="ib-it ib-mbtn" aria-expanded="false" aria-haspopup="true"><span class="ib-i" aria-hidden="true">⋯</span><span class="ib-l">' + esc(T('Több')) + '</span></button>' +
+      '<div class="ib-pop" hidden><ul class="ib-plist"></ul></div></li>';
+  }
+  S.setSectionNav = function (o) {
+    if (!o || !o.items || !o.items.length) { S.clearSectionNav(); return; }
+    ibSetTok++;
+    ibCur = { ctx: o.ctx || '', scope: o.scope || (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || 'home') };
+    ibSec.setAttribute('aria-label', o.label || T('Rész menü'));
+    ibSec.querySelector('.ib-list').innerHTML = o.items.map(function (it) { return ibItemHtml(it, !!o.active && it.key === o.active); }).join('') + ibMoreHtml();
+    ibSec.hidden = false; ibMain.hidden = true;
+    document.body.classList.add('has-secnav');
+    ibFitAll();
+  };
+  S.clearSectionNav = function () {
+    ibCur = null;
+    ibSec.hidden = true; ibSec.querySelector('.ib-list').innerHTML = '';
+    document.body.classList.remove('has-secnav');
+    ibMain.hidden = false;
+    ibFitAll();
+  };
+  S.sectionNavCtx = function () { return ibCur ? ibCur.ctx : null; };
+  /* útvonalváltáskor: más rész → általános sáv; ugyanabban a részben a modul maga frissíti (nincs villogás) */
+  function ibRoute(seg) {
+    var teach = isTeacherUser();
+    [].forEach.call(ibMain.querySelectorAll('.ib-tanar'), function (li) { li.hidden = !teach; li.classList.toggle('ib-on', teach); });
+    if (ibCur && ibCur.scope !== (seg[0] || 'home')) S.clearSectionNav(); else ibFitAll();
+  }
+  S.fitTopnav = function () { ibFitAll(); };
+  function ibClosePops(except) {
+    [].forEach.call(document.querySelectorAll('.ibar .ib-pop:not([hidden])'), function (p) {
+      if (p === except) return; p.hidden = true; var b = p.parentNode.querySelector('.ib-mbtn'); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  function ibFit(nav) {
+    if (!nav || nav.hidden) return;
+    var list = nav.querySelector('.ib-list'); if (!list) return;
+    var isMain = nav === ibMain, mob = mqMob.matches, phone = mqPhone.matches;
+    var more = list.querySelector('.ib-more');
+    if (!more) { list.insertAdjacentHTML('beforeend', ibMoreHtml()); more = list.querySelector('.ib-more'); }
+    var lis = [].filter.call(list.children, function (li) { return li !== more; });
+    /* ami eleve nem jelenhet meg: tanári elem nem tanárnak, adminelem (adm-off), telefonon a fő sáv általános elemei */
+    var cand = lis.filter(function (li) {
+      if (li.classList.contains('ib-tanar') && !li.classList.contains('ib-on')) return false;
+      var a = li.querySelector('a'); if (a && a.classList.contains('adm-off')) return false;
+      if (isMain && mob && li.classList.contains('ib-gen')) return false;
+      return true;
+    });
+    lis.forEach(function (li) { li.hidden = cand.indexOf(li) < 0; li.classList.remove('ib-over'); });
+    var allMenu = isMain && !mob; /* asztalon a fő sáv „⋯ Több” lenyílójában mindig ott a „☰ Minden oldal” is */
+    more.hidden = false;
+    ibRow.hidden = !cand.length && !allMenu;
+    if (ibRow.hidden) return;
+    var cap = phone ? 5 : 99, shown = cand.slice(), over = [];
+    function fits() { return list.scrollWidth <= nav.clientWidth + 1 && shown.length <= cap; }
+    /* a kevésbé fontos (hátsó) elemek kerülnek a lenyílóba; az első (vissza) és az aktív elem mindig látszik */
+    for (var i = shown.length - 1; i > 0 && !fits(); i--) {
+      var li = shown[i], a = li.querySelector('.ib-it');
+      if (a && a.classList.contains('active')) continue;
+      li.hidden = true; li.classList.add('ib-over'); over.unshift(li); shown.splice(i, 1);
+    }
+    if (!over.length && !allMenu) more.hidden = true;
+    var pl = more.querySelector('.ib-plist');
+    pl.innerHTML = over.map(function (li) {
+      var a = li.querySelector('a').cloneNode(true); a.removeAttribute('data-nav'); a.className = 'ib-pi' + (a.getAttribute('aria-current') ? ' active' : '');
+      return '<li>' + a.outerHTML + '</li>';
+    }).join('') + (allMenu ? '<li class="ib-psep"><button type="button" class="ib-pi ib-all"><span class="ib-i" aria-hidden="true">☰</span><span class="ib-l">' + esc(T('Minden oldal')) + '</span></button></li>' : '');
+    var mb = more.querySelector('.ib-mbtn');
+    mb.title = over.length ? T('Még {n} menüpont', { n: over.length }) : T('Minden oldal');
+    mb.classList.toggle('has-more', over.length > 0);
+  }
+  function ibFitAll() { ibFit(ibMain.hidden ? null : ibMain); ibFit(ibSec.hidden ? null : ibSec); if (ibRow.hidden === false) hdrVar(); }
+  function hdrVar() { var tb = document.querySelector('.topbar'); if (tb) document.documentElement.style.setProperty('--hdr-h', Math.round(tb.getBoundingClientRect().height) + 'px'); }
+  /* görgetés a sávban megadott részhez (pl. a napló kezdőlapján „🔑 Kód beváltása”): ha az oldalon van, odaugrunk */
+  S.scrollToPart = function (sel) {
+    var el = sel && main.querySelector(sel.charAt(0) === '#' || sel.charAt(0) === '.' ? sel : '#' + sel); if (!el) return false;
+    if (el.tagName === 'DETAILS') el.open = true;
+    var tb = document.querySelector('.topbar'), off = (tb ? tb.getBoundingClientRect().height : 0) + 10;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off), behavior: reduce ? 'auto' : 'smooth' });
+    var f = el.matches('input, select, textarea, button, summary') ? el : el.querySelector('summary, h2, input, select');
+    if (f) { if (!f.matches('input, select, textarea, button, summary, a') && !f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
+    return true;
+  };
+  ibRow.addEventListener('click', function (e) {
+    var mb = e.target.closest('.ib-mbtn');
+    if (mb) {
+      var pop = mb.parentNode.querySelector('.ib-pop'), open = pop.hidden;
+      ibClosePops(); pop.hidden = !open; mb.setAttribute('aria-expanded', String(open));
+      if (open) { var f = pop.querySelector('a, button'); if (f) f.focus(); }
+      return;
+    }
+    if (e.target.closest('.ib-all')) { ibClosePops(); if (S.openMenuSheet) S.openMenuSheet(ibMain.querySelector('.ib-mbtn')); return; }
+    var a = e.target.closest('a[data-scroll]');
+    if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && S.scrollToPart(a.getAttribute('data-scroll'))) {
+      e.preventDefault(); ibClosePops();
+      [].forEach.call(ibSec.querySelectorAll('.ib-it[data-k]'), function (x) { var on = x.getAttribute('data-k') === a.getAttribute('data-k'); x.classList.toggle('active', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+      return;
+    }
+    if (e.target.closest('.ib-pop a')) ibClosePops();
+  });
+  ibRow.addEventListener('keydown', function (e) {
+    var pop = e.target.closest('.ib-pop');
+    if (e.key === 'Escape' && (pop || e.target.closest('.ib-more'))) {
+      var m = e.target.closest('.ib-more'); ibClosePops(); var b = m && m.querySelector('.ib-mbtn'); if (b) b.focus(); e.preventDefault(); return;
+    }
+    if (pop && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      var f = [].slice.call(pop.querySelectorAll('a, button')), i = f.indexOf(document.activeElement);
+      f[(i + (e.key === 'ArrowDown' ? 1 : f.length - 1)) % f.length].focus(); e.preventDefault();
+    }
+    /* nyilakkal a sáv elemei között is lehet lépni (a Tab is működik) */
+    if (!pop && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.classList.contains('ib-it')) {
+      var nav = e.target.closest('.ibar'), its = [].filter.call(nav.querySelectorAll('.ib-list > li:not([hidden]) > .ib-it'), function (x) { return x.offsetParent; }), j = its.indexOf(e.target);
+      if (j >= 0) { its[(j + (e.key === 'ArrowRight' ? 1 : its.length - 1)) % its.length].focus(); e.preventDefault(); }
+    }
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.ib-more')) ibClosePops(); }, true);
+  ibRow.addEventListener('focusout', function (e) { var m = e.target.closest('.ib-more'); if (m && !m.contains(e.relatedTarget)) setTimeout(function () { if (!m.contains(document.activeElement)) ibClosePops(); }, 0); });
+  var ibT = 0;
+  window.addEventListener('resize', function () { clearTimeout(ibT); ibT = setTimeout(ibFitAll, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ibFitAll(); });
+  if (S.afterLazy) S.afterLazy(function () { ibFitAll(); });
+
+  /* ---------- ← Vissza gomb a morzsamenü fölött: kiírja, hova visz (a morzsamenü utolsó hivatkozása) ---------- */
+  function backBtns() {
+    [].forEach.call(main.querySelectorAll('nav.crumbs'), function (n, i) {
+      if (i > 0 || n.hasAttribute('data-nb')) return;
+      var anchor = n.parentNode !== main && n.parentNode.classList && /flex|grid/.test(getComputedStyle(n.parentNode).display) && n.parentNode.firstElementChild === n ? n.parentNode : n;
+      var prev = anchor.previousElementSibling;
+      if (prev && prev.classList.contains('backbtn')) return;
+      var links = n.querySelectorAll('a[href]'); if (!links.length) return;
+      var last = links[links.length - 1];
+      if (n.lastElementChild === last && links.length > 1) last = links[links.length - 2];
+      var name = last.textContent.replace(/\s+/g, ' ').trim(); if (!name) return;
+      var b = document.createElement('a');
+      b.className = 'btn backbtn'; b.href = last.getAttribute('href');
+      b.innerHTML = '<span aria-hidden="true">←</span> ' + esc(T('Vissza: {x}', { x: name }));
+      /* a gomb helyét a CSS előre kihagyja (a morzsamenü felső margója), így a beszúrás nem mozdítja el a tartalmat */
+      anchor.parentNode.insertBefore(b, anchor);
+    });
+  }
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(backBtns).observe(main, { childList: true, subtree: true });
+
   /* ---------- útválasztó ---------- */
   var lastPath = null;
   /* hibás %-kódolás (pl. „?q=100%”) ne döntse el az oldalt: ilyenkor a nyers szöveg marad */
@@ -771,6 +937,7 @@
     if (S.logActivity && seg[0] && seg[0] !== 'haladas') S.logActivity();
     document.body.setAttribute('data-page', seg[0] || 'home');
     closePop();
+    ibRoute(seg);
     /* ⚡ a kezdőlap azonnal megjelenik; a többi oldal a saját fájljait várja meg (js/lazy.js: útvonal szerinti terv),
      * terv nélkül a teljes háttérbetöltést. Részbetöltéskor a teljes betöltés végén az oldal egyszer újrarajzolódik
      * (kereszthivatkozások: Tudtad?, egyetemi fogalmak, kapcsolódó leckék), ha a látogató addig nem kezdett bele. */

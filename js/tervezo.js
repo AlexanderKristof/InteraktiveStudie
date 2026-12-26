@@ -1316,9 +1316,22 @@
     return true;
   }
 
+  /* 🧭 felső ikonsáv (js/app.js S.setSectionNav): a tervező részei */
+  function tzNav(a) {
+    if (!S.setSectionNav) return;
+    S.setSectionNav({ scope: 'tervezo', ctx: 'tz', label: T('Tanári tervező menü'), active: a || 'attekintes', items: [
+      { icon: '🍎', label: T('Tanároknak'), href: '#/tanaroknak', key: 'vissza', back: true, title: T('Vissza: Tanároknak') },
+      { icon: '🧩', label: T('Áttekintés'), href: '#/tervezo', key: 'attekintes' },
+      { icon: '📝', label: T('Feladatlap'), href: '#/tervezo/feladatlap', key: 'feladatlap' },
+      { icon: '🗓️', label: T('Óraterv'), href: '#/tervezo/oraterv', key: 'oraterv' },
+      { icon: '🏫', label: T('Osztályterem'), href: '#/tervezo/osztalyterem', key: 'osztalyterem' },
+      { icon: '📋', label: T('Értékelőlapok'), href: '#/tervezo/ertekeles', key: 'ertekeles' },
+      { icon: '🖼️', label: T('Szókártyák'), href: '#/szokartyak', key: 'szokartyak' }] });
+  }
   S.addRoute('tervezo', { title: T('Tanári tervező'), nav: '', page: function (root, rest) {
     var main = fresh(root), at = location.hash;
     var a = rest && rest[0], b = rest && rest[1];
+    tzNav(a);
     var needIdx = (a === 'feladatlap' && b) || (a === 'oraterv' && b) || (a === 'osztalyterem' && b === 'szofal');
     if (needIdx && !S.szkIndex) {
       main.innerHTML = crumbs() + '<div class="lazy-wait" role="status"><span class="spin"></span> ' + T('Betöltés…') + '</div>';

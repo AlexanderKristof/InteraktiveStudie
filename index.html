@@ -38,19 +38,6 @@
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
       <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v118</span>
     </a>
-    <nav class="topnav" aria-label="Fő menü">
-      <a href="#/ujdonsagok" data-nav="ujdonsagok" class="adm-off">Újdonságok</a>
-      <a href="#/" data-nav="home">Tantárgyak</a>
-      <a href="#/felfedezo" data-nav="felfedezo">Mi miből áll?</a>
-      <a href="#/egyetem" data-nav="egyetem">Egyetem</a>
-      <a href="#/teszt" data-nav="teszt">Teszt</a>
-      <a href="#/tanulas" data-nav="tanulas">Tanulássegéd</a>
-      <a href="#/felkeszito" data-nav="felkeszito">Vizsgára</a>
-      <a href="#/tudtad" data-nav="tudtad">Tudtad?</a>
-      <a href="#/sport" data-nav="sport">Sport</a>
-      <a href="#/nyelvek" data-nav="nyelvek">Nyelvek</a>
-      <a href="#/haladas" data-nav="haladas">Haladásom</a>
-    </nav>
     <div class="search" role="search">
       <input id="search" type="search" placeholder="Keress bármire… (pl. processzor, Ohm, honfoglalás)" autocomplete="off" aria-label="Keresés">
       <div id="search-pop" class="search-pop" hidden></div>
@@ -60,6 +47,28 @@
     <button id="theme" class="icon-btn" type="button" aria-label="Világos / sötét mód">◐</button>
     <button id="csengo" class="icon-btn" type="button" hidden aria-label="Értesítések" aria-haspopup="dialog" aria-expanded="false"><span aria-hidden="true">🔔</span><span class="cs-n" hidden></span></button>
     <button id="fiok" class="icon-btn" type="button" aria-label="Fiók: belépés és ki vagy" aria-haspopup="dialog" aria-expanded="false">👤</button>
+    <div class="ibar-row" id="ibar-row">
+      <nav class="topnav ibar" id="ibar-main" aria-label="Fő menü">
+        <ul class="ib-list">
+        <li class="ib-tanar" hidden><a class="ib-it" href="#/naplo" data-nav="naplo"><span class="ib-i" aria-hidden="true">📒</span><span class="ib-l">Tanári napló</span></a></li>
+        <li class="ib-tanar" hidden><a class="ib-it" href="#/naplo?indit=1" data-nav="naplo-indit"><span class="ib-i" aria-hidden="true">▶️</span><span class="ib-l">Óra indítása</span></a></li>
+        <li class="ib-tanar" hidden><a class="ib-it" href="#/szokartyak" data-nav="szokartyak"><span class="ib-i" aria-hidden="true">🖼️</span><span class="ib-l">Szókártyák</span></a></li>
+        <li class="ib-tanar" hidden><a class="ib-it" href="#/tervezo" data-nav="tervezo"><span class="ib-i" aria-hidden="true">🧩</span><span class="ib-l">Tervező</span></a></li>
+        <li class="ib-gen"><a class="ib-it adm-off" href="#/ujdonsagok" data-nav="ujdonsagok"><span class="ib-i" aria-hidden="true">🆕</span><span class="ib-l">Újdonságok</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/" data-nav="home"><span class="ib-i" aria-hidden="true">📘</span><span class="ib-l">Tantárgyak</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/felfedezo" data-nav="felfedezo"><span class="ib-i" aria-hidden="true">🔍</span><span class="ib-l">Mi miből áll?</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/egyetem" data-nav="egyetem"><span class="ib-i" aria-hidden="true">🎓</span><span class="ib-l">Egyetem</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/teszt" data-nav="teszt"><span class="ib-i" aria-hidden="true">📝</span><span class="ib-l">Teszt</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/tanulas" data-nav="tanulas"><span class="ib-i" aria-hidden="true">📚</span><span class="ib-l">Tanulássegéd</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/felkeszito" data-nav="felkeszito"><span class="ib-i" aria-hidden="true">📅</span><span class="ib-l">Vizsgára</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/tudtad" data-nav="tudtad"><span class="ib-i" aria-hidden="true">💡</span><span class="ib-l">Tudtad?</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/sport" data-nav="sport"><span class="ib-i" aria-hidden="true">⚽</span><span class="ib-l">Sport</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/nyelvek" data-nav="nyelvek"><span class="ib-i" aria-hidden="true">🗣️</span><span class="ib-l">Nyelvek</span></a></li>
+        <li class="ib-gen"><a class="ib-it" href="#/haladas" data-nav="haladas"><span class="ib-i" aria-hidden="true">📈</span><span class="ib-l">Haladásom</span></a></li>
+        </ul>
+      </nav>
+      <nav class="ibar ib-sec" id="ibar-sec" aria-label="Rész menü" hidden><ul class="ib-list"></ul></nav>
+    </div>
   </header>
 
   <main id="main" tabindex="-1"></main>

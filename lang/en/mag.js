@@ -1012,6 +1012,7 @@ STUDIE.addLang('en', {
 "Az adatok csak ezen az eszközön tárolódnak. Az aktív idő becslés (látható lap + használat).": "The data is stored only on this device. Active time is an estimate (visible page + use).",
 "csökken": "decreases",
 "víz": "water",
+"Több": "More",
 "Pitagorasz-tétel": "Pythagorean theorem",
 "egy": "one",
 "Megújuló energia": "Renewable energy",

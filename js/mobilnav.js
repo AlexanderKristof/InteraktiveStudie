@@ -57,42 +57,18 @@
     sheet.innerHTML = '<div class="msheet-in" role="dialog" aria-modal="true" aria-label="' + S.esc(T('Menü')) + '"><div class="msheet-h"><b>' + T('Minden oldal') + '</b><button type="button" class="btn sm" id="msheet-x" aria-label="' + S.esc(T('Bezárás')) + '">✕</button></div>' +
       (S.langPickerHtml ? '<div class="msheet-lang" data-no-tr><span>🌐</span>' + S.langPickerHtml('seg') + '</div>' : '') + '<div class="msheet-body">' + groupsHtml() + '</div></div>';
     document.body.appendChild(sheet); document.body.appendChild(nav);
-    /* asztali gép: „☰ Menü” gomb a felső menü végén (ugyanazt a lapot nyitja), a ki nem férő fülek elrejtve – a lapon mind megvan */
-    var tnav = document.querySelector('.topnav'), tmore = null;
-    if (tnav) {
-      tmore = document.createElement('button');
-      tmore.type = 'button'; tmore.id = 'tnav-more'; tmore.className = 'tnav-more';
-      tmore.setAttribute('aria-expanded', 'false'); tmore.setAttribute('aria-controls', 'msheet');
-      tmore.innerHTML = '☰ <span>' + T('Menü') + '</span>';
-      tnav.parentNode.insertBefore(tmore, tnav.nextSibling);
-      tmore.addEventListener('click', function () { if (sheet.hidden) { opener = tmore; open(); } else close(); });
-      var fitT = 0, fit = function () {
-        var links = Array.prototype.slice.call(tnav.querySelectorAll('a'));
-        links.forEach(function (x) { x.hidden = false; });
-        if (!tnav.offsetParent) return;
-        for (var i = links.length - 1; i >= 0 && tnav.scrollWidth > tnav.clientWidth + 1; i--) {
-          if (links[i].classList.contains('active') && i > 0) { links[i - 1].hidden = true; i--; continue; }
-          links[i].hidden = true;
-        }
-        var hid = links.filter(function (x) { return x.hidden; }).length;
-        tmore.classList.toggle('has-more', hid > 0);
-        tmore.title = hid ? T('Még {n} menüpont és minden oldal', { n: hid }) : T('Minden oldal');
-      };
-      S.fitTopnav = fit;
-      window.addEventListener('resize', function () { clearTimeout(fitT); fitT = setTimeout(fit, 80); });
-      window.addEventListener('hashchange', function () { setTimeout(fit, 0); });
-      setTimeout(fit, 0);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    }
+    /* asztali gép: a lapot a felső ikonsáv „⋯ Több → ☰ Minden oldal” pontja nyitja (js/app.js), a fejléc alá igazítva */
+    var tmore = null;
+    S.openMenuSheet = function (from) { if (!sheet.hidden) { close(); return; } opener = from || null; tmore = from || null; open(); };
     /* a lustán betöltődő bővítmények (labor, szoba …) utólag is felkerülnek a lapra */
     if (S.afterLazy) S.afterLazy(function () {
       var body = sheet.querySelector('.msheet-body'); if (body) body.innerHTML = groupsHtml();
-      fit && tnav && fit();
+      if (S.fitTopnav) S.fitTopnav();
     });
     var more = nav.querySelector('#mnav-more');
     var opener = null;
     more.setAttribute('aria-controls', 'msheet');
-    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (tmore) tmore.setAttribute('aria-expanded', 'false'); if (back) (opener || more).focus(); opener = null; }
+    function close(back) { if (sheet.hidden) return; sheet.hidden = true; more.setAttribute('aria-expanded', 'false'); if (tmore) tmore.setAttribute('aria-expanded', 'false'); if (back) (opener || more).focus(); opener = null; tmore = null; }
     function open() { var tb = document.querySelector('.topbar'), si = sheet.querySelector('.msheet-in'); if (tb && si && opener) { var top = Math.round(tb.getBoundingClientRect().bottom + 6); si.style.top = top + 'px'; si.style.maxHeight = (window.innerHeight - top - 12) + 'px'; } else if (si) { si.style.top = ''; si.style.maxHeight = ''; } sheet.hidden = false; (opener || more).setAttribute('aria-expanded', 'true'); var x = sheet.querySelector('#msheet-x'); if (x) x.focus(); }
     more.addEventListener('click', function () { if (sheet.hidden) open(); else close(); });
     /* párbeszédablak: Esc bezár (a fókusz visszakerül a Menü gombra), a Tab a lapon belül marad */
