@@ -977,6 +977,7 @@
   function applySettings() {
     var st = S.store.get('settings', {}), r = document.documentElement;
     r.style.fontSize = st.font ? st.font + '%' : '';
+    if (st.ff === 'sys' || st.ff === 'read') r.setAttribute('data-ff', st.ff); else r.removeAttribute('data-ff');
     r.classList.toggle('hc', !!st.contrast);
     r.classList.toggle('no-motion', !!st.noMotion);
     r.classList.toggle('dys', !!st.dys);
@@ -1011,13 +1012,51 @@
     }
     if (!on && readEl) { readEl.remove(); readEl = null; }
   }
+  /* betűtípusok: Windows 11 (alap), a készülék saját betűje, nagyon jól olvasható (Verdana) */
+  var FFS = [['win', 'Windows 11 (alap)'], ['sys', 'A készülék saját betűje'], ['read', 'Nagyon jól olvasható']];
+  var FONTS = [90, 100, 115, 130, 150, 175];
+  /* 🅰️ gyors betűméret-panel a fejlécben (Aa) – egy kattintással nagyobb / kisebb betű, bármelyik oldalon */
+  (function () {
+    var btn = document.getElementById('aa-btn'); if (!btn) return;
+    var pop = null;
+    function close() { if (pop) { pop.remove(); pop = null; btn.setAttribute('aria-expanded', 'false'); document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', esc, true); } }
+    function outside(e) { if (pop && !pop.contains(e.target) && e.target !== btn) close(); }
+    function esc(e) { if (e.key === 'Escape') { close(); btn.focus(); } }
+    function set(k, v) { var s2 = S.store.get('settings', {}); s2[k] = v; S.store.set('settings', s2); applySettings(); draw(); }
+    function draw() {
+      var st = S.store.get('settings', {}), f = st.font || 100, i = FONTS.indexOf(f); if (i < 0) i = 1;
+      pop.innerHTML = '<h2>' + T('🅰️ Betűméret') + '</h2>' +
+        '<div class="aa-row"><button type="button" class="btn" data-d="-1" aria-label="' + T('Kisebb betű') + '"' + (i <= 0 ? ' disabled' : '') + '>A−</button>' +
+        '<span class="aa-val" aria-live="polite">' + f + '%</span>' +
+        '<button type="button" class="btn" data-d="1" aria-label="' + T('Nagyobb betű') + '"' + (i >= FONTS.length - 1 ? ' disabled' : '') + '>A+</button></div>' +
+        '<h2>' + T('Betűtípus') + '</h2><div class="aa-ff">' + FFS.map(function (x) {
+          var on = (st.ff || 'win') === x[0];
+          return '<button type="button" data-ff="' + x[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '" style="font-family:' + (x[0] === 'read' ? 'Verdana,DejaVu Sans,Tahoma,sans-serif' : x[0] === 'sys' ? 'system-ui,sans-serif' : '&quot;Segoe UI Variable Text&quot;,&quot;MiTudi Sans&quot;,sans-serif') + '">' + T(x[1]) +
+            '<small>' + T(x[0] === 'win' ? 'Ugyanaz, mint a Windows 11-ben – minden gépen' : x[0] === 'sys' ? 'A telefon / számítógép saját betűje' : 'Szélesebb, nagyon tiszta betűk') + '</small></button>';
+        }).join('') + '</div>' +
+        '<p style="margin:12px 0 0"><button type="button" class="btn sm" data-reset>' + T('↺ Alapállapot') + '</button> <a href="#/beallitasok" class="btn sm" data-more>' + T('⚙️ Több beállítás') + '</a></p>';
+      pop.querySelectorAll('[data-d]').forEach(function (b) { b.addEventListener('click', function () { var st2 = S.store.get('settings', {}), j = FONTS.indexOf(st2.font || 100); if (j < 0) j = 1; j = Math.max(0, Math.min(FONTS.length - 1, j + +b.getAttribute('data-d'))); set('font', FONTS[j]); var nb = pop.querySelector('[data-d="' + b.getAttribute('data-d') + '"]'); if (nb && !nb.disabled) nb.focus(); }); });
+      pop.querySelectorAll('[data-ff]').forEach(function (b) { b.addEventListener('click', function () { set('ff', b.getAttribute('data-ff')); }); });
+      pop.querySelector('[data-reset]').addEventListener('click', function () { var s2 = S.store.get('settings', {}); delete s2.font; delete s2.ff; S.store.set('settings', s2); applySettings(); draw(); });
+      pop.querySelector('[data-more]').addEventListener('click', close);
+    }
+    btn.addEventListener('click', function () {
+      if (pop) { close(); return; }
+      pop = document.createElement('div'); pop.className = 'aa-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', T('Betűméret és betűtípus'));
+      document.body.appendChild(pop); draw(); btn.setAttribute('aria-expanded', 'true');
+      var r = btn.getBoundingClientRect(); pop.style.top = Math.round(r.bottom + 8) + 'px';
+      document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc, true);
+      var f = pop.querySelector('[data-d="1"]'); if (f) f.focus();
+    });
+  })();
   applySettings();
   S.pageBeallitasok = function () {
     var st = S.store.get('settings', {});
     main.innerHTML = '<nav class="crumbs"><a href="#/">' + S.t('Kezdőlap') + '</a><span>›</span><span>' + S.t('Beállítások') + '</span></nav><h1>' + S.t('Beállítások') + '</h1>' +
       '<div class="card pad settings">' +
-      '<div><b>' + S.t('Betűméret') + '</b><div class="seg" id="st-font">' + [[90, 'Kicsi'], [100, 'Normál'], [115, 'Nagy'], [130, 'Nagyon nagy']].map(function (f) {
+      '<div><b>' + S.t('Betűméret') + '</b><div class="seg" id="st-font">' + [[90, 'Kicsi'], [100, 'Normál'], [115, 'Nagy'], [130, 'Nagyon nagy'], [150, 'Óriás'], [175, 'Legnagyobb']].map(function (f) {
         return '<button type="button" data-v="' + f[0] + '" class="' + ((st.font || 100) === f[0] ? 'on' : '') + '" aria-pressed="' + ((st.font || 100) === f[0]) + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
+      '<div><b>' + S.t('Betűtípus') + '</b><div class="seg" id="st-ff">' + FFS.map(function (f) { var on = (st.ff || 'win') === f[0]; return '<button type="button" data-v="' + f[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + T(f[1]) + '</button>'; }).join('') + '</div></div>' +
       '<label class="ts-topic"><input type="checkbox" id="st-contrast"' + (st.contrast ? ' checked' : '') + '><span><b>' + S.t('Magas kontraszt') + '</b><br><small class="muted">' + S.t('Fekete-fehér alapú, nagyon erős színek, vastagabb keretek és fókuszkeret (pl. projektoron, gyengénlátóknak).') + '</small></span></label>' +
       '<label class="ts-topic"><input type="checkbox" id="st-motion"' + (st.noMotion ? ' checked' : '') + '><span><b>' + S.t('Csökkentett mozgás') + '</b><br><small class="muted">' + S.t('Nincs mozgó átmenet, animáció és sima görgetés.') + '</small></span></label>' +
       '<h3 style="margin:8px 0 0">' + S.t('♿ Olvasás és akadálymentesség') + '</h3>' +
@@ -1039,6 +1078,7 @@
       var n = sel && main.querySelector(sel); if (n && n.focus) n.focus();
     }
     main.querySelectorAll('#st-font button').forEach(function (b) { b.addEventListener('click', function () { save('font', +b.dataset.v); }); });
+    main.querySelectorAll('#st-ff button').forEach(function (b) { b.addEventListener('click', function () { save('ff', b.dataset.v); }); });
     main.querySelectorAll('#st-rate button').forEach(function (b) { b.addEventListener('click', function () { save('rate', +b.dataset.v); }); });
     main.querySelectorAll('#st-level button').forEach(function (b) { b.addEventListener('click', function () { S.setLevel(b.dataset.v); }); });
     main.querySelector('#st-contrast').addEventListener('change', function () { save('contrast', this.checked); });
