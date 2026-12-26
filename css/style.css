@@ -7369,3 +7369,100 @@ button.nl-g.gc:hover, button.nl-g.gc:focus-visible { outline: 3px solid var(--fg
 .nl-gdot { display: inline-block; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--tc); flex: none; }
 :root.hc .nl-gdot { outline: 1.5px solid var(--fg); }
 @media print { .nl-glegend { break-inside: avoid; } .nl-g.gc { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* ==== 🎨 Saját beállítások / sablonok (js/naplo.js pageTpl, supabase/naplo-15.sql) ====
+ * Egyedi szín: a jegy csempe --tc / --tf (szám színe: kontraszt szerint fehér vagy fekete), a szöveges minősítés és a pont
+ * kitöltve (--gc / --gf). A beépített színek osztályból jönnek (sötét mód!), az egyediek inline CSS-változóként. */
+.nl-g.gtc { background: var(--gc); border-color: var(--gc); color: var(--gf, #fff); }
+.nl-g.gtc.gx { border-color: var(--tc); box-shadow: inset 0 0 0 2px var(--surface); }
+.nl-g.gs-kor { border-radius: 50%; min-width: 2.25em; height: 2.25em; }
+.nl-g.gs-sz { border-radius: 2px; }
+:root[data-theme="dark"] .nl-g.gc.gdk, :root[data-theme="dark"] .nl-g.gtc { box-shadow: 0 0 0 1.5px #bdbdbd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-g.gc.gdk, :root:not([data-theme="light"]) .nl-g.gtc { box-shadow: 0 0 0 1.5px #bdbdbd; } }
+.nl-ev.nl-evx { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; border-radius: 7px; border-left: 4px solid var(--nc); background: color-mix(in srgb, var(--nc) 14%, var(--surface)); color: var(--fg); }
+.nl-gleg2 { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; font-size: .92rem; }
+.nl-gleg2 li { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.nl-tinfo { margin: 8px 0 12px; border-left: 5px solid var(--accent); }
+.nl-tinfo summary { cursor: pointer; min-height: 2rem; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.nl-tinfot { margin-top: 8px; line-height: 1.5; }
+.nl-tpllink { margin: 10px 0 0; }
+.nl-tplgrid { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.nl-tplc { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.nl-tplch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 1.08rem; }
+.nl-tplb { border: 2px dashed var(--line); }
+.nl-tplcb { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0; }
+.nl-tpldots { display: flex; flex-wrap: wrap; gap: 4px; }
+.nl-tpldots .nl-gdot { width: 1.35rem; height: 1.35rem; }
+.nl-tplasl { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.nl-tplasl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.nl-tplasl select { min-height: 2.75rem; font-size: 1rem; max-width: 100%; }
+.nl-tplasl .nl-chk { margin: 0; font-size: 1rem; }
+.nl-file { cursor: pointer; }
+.nl-tpled { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); align-items: start; }
+.nl-tplmain > .card, .nl-tplmain > details.card { margin: 0 0 12px; }
+.nl-tplside { position: sticky; top: 7.5rem; }
+.nl-tplpvbox { margin: 0; }
+.nl-tplpvh { margin: 0 0 8px; font-weight: 750; font-size: 1.05rem; }
+.nl-tplpv .nl-gchips { margin: 0 0 8px; }
+.nl-tplpv .nl-glegend { margin: 8px 0 0; }
+.nl-tplnts { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; font-size: .95rem; }
+.nl-tplsec > summary { cursor: pointer; list-style: none; display: flex; align-items: center; min-height: 2.75rem; }
+.nl-tplsec > summary::-webkit-details-marker { display: none; }
+.nl-tplsec > summary::before { content: '▸'; margin-right: 8px; font-size: 1.2rem; color: var(--accent); }
+.nl-tplsec[open] > summary::before { content: '▾'; }
+.nl-tplsec > summary h2, .nl-tplsh h2 { margin: 0; font-size: 1.2rem; }
+.nl-tplsh { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+.nl-tplsec h3 { font-size: 1.02rem; margin: 14px 0 6px; }
+.nl-tplrows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.nl-tplrow { display: grid; grid-template-columns: 3.4rem minmax(9rem, 14rem) minmax(0, 1fr); gap: 6px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.nl-tplrow .nl-f { margin: 0; }
+.nl-tplrow .nl-tplw { grid-column: 2 / -1; }
+.nl-tplchip { display: flex; justify-content: center; }
+.nl-tplchip .nl-g { font-size: 1.15rem; }
+.nl-tplmore { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.nl-tplmore > b { min-width: 9rem; }
+.nl-tplmore .nl-f, .nl-tplmore .nl-chk { margin: 0; }
+.nl-tplmsg { display: grid; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.nl-tpldet { margin-top: 10px; }
+.nl-tpldet > summary { cursor: pointer; font-weight: 650; min-height: 2.75rem; display: flex; align-items: center; color: var(--accent); }
+.nl-icos { font-size: 1.3rem; min-height: 2.75rem; min-width: 4rem; }
+.nl-cpk { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nl-sw { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1.5px var(--line); background: var(--sw); cursor: pointer; padding: 0; position: relative; }
+.nl-sw.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--fg); }
+.nl-sw.on::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+.nl-sw:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.nl-sw0 { width: auto; min-width: 3.4rem; border-radius: 99px; padding: 0 .6rem; background: var(--surface-2); color: var(--fg); font: inherit; font-size: .8rem; font-weight: 650; }
+.nl-sw0.on::after { content: none; }
+.nl-swc { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); cursor: pointer; font-size: 1.1rem; overflow: hidden; }
+.nl-swc.on { box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--fg); }
+.nl-swc input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; border: 0; padding: 0; }
+.nl-swc:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.nl-big2 { font-size: 1.02rem; font-weight: 600; }
+.nl-inl { display: inline-flex; margin: 4px 12px 4px 0; }
+.nl-tplord { margin: 4px 0 10px; padding-left: 1.6rem; display: grid; gap: 4px; }
+.nl-tplord li .nl-chk { display: inline-flex; margin: 0 8px 0 0; font-size: 1rem; }
+.nl-tplbar { margin: 12px 0 0; border-radius: var(--radius); border: 1px solid var(--line); z-index: 5; }
+.nl-tplshare { text-align: center; }
+.nl-tplcodebig { font-size: 2.2rem; font-weight: 800; letter-spacing: .12em; font-variant-numeric: tabular-nums; margin: 6px 0; font-family: ui-monospace, monospace; }
+.nl-tplqr { display: flex; justify-content: center; }
+.nl-tplqr .sy-qr { width: min(15rem, 70vw); height: auto; border-radius: 8px; }
+.nl-qrov { position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, .82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.nl-qrovi { background: #fff; color: #000; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 96vw; max-height: 96vh; }
+.nl-qrovi .sy-qr { width: min(80vmin, 34rem); height: auto; }
+.nl-tplimpv { margin-top: 12px; border: 2px solid var(--accent); }
+.nl-phrs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; }
+.nl-phr { min-height: 2.4rem; }
+@media (max-width: 860px) {
+  .nl-tpled { grid-template-columns: minmax(0, 1fr); }
+  .nl-tplside { position: static; order: -1; }
+}
+@media (max-width: 560px) {
+  .nl-tplrow { grid-template-columns: 3rem minmax(0, 1fr); }
+  .nl-tplrow .nl-cpk, .nl-tplrow .nl-tplw { grid-column: 1 / -1; }
+  .nl-tplcodebig { font-size: 1.8rem; }
+}
+@media print { .nl-tplbar, .nl-tplside { display: none !important; } }
+.nl-tplni { display: flex; gap: 6px; align-items: flex-end; min-width: 0; }
+.nl-tplni .nl-f { flex: 1; min-width: 0; margin: 0; }
+.nl-tplni .nl-icos { min-width: 3.4rem; }
+.nl-tplchip .nl-ev { max-width: 6rem; font-size: .8rem; overflow-wrap: anywhere; text-align: center; flex-direction: column; }
