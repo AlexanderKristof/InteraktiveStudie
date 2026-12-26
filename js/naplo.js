@@ -3042,7 +3042,7 @@
         '</ul>' + (tsl ? '<ul class="nl-gleg2">' + tsl + '</ul>' : '') +
         (d.pts.filter(function (p) { return p.v; }).length ? '<ul class="nl-gleg2 nl-legpt">' + d.pts.filter(function (p) { return p.v; }).map(function (p) { return '<li><span class="nl-famc' + (p.s === '+' ? ' pos' : p.s === '-' ? ' neg' : '') + '"' + (p.c ? ' style="--fc:' + p.c + '"' : '') + ' aria-hidden="true">' + esc(p.i) + '</span> <b>' + esc(p.l) + '</b>' + (p.d ? ' <small class="muted">– ' + esc(p.d) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="muted nl-hint nl-legtv">' + S.t('Az átlagban a szöveges minősítés így számít: {a}; {b}.', { a: TEXTG.map(function (t) { return t[2] + ' = ' + fmtNum(tvOf(t[0], d)); }).join(', '), b: TEXTG5.map(function (t) { return t[2] + ' = ' + fmtNum(tvOf(t[0], d)); }).join(', ') }) + ' ' + S.t('A pontok és a feljegyzések nem számítanak bele.') + '</p>' +
-        '<p class="muted nl-hint">' + S.t('A szöveges minősítés (pl. KT, kiv) a típus színű kerettel jelenik meg. A típus és a súly a jegyre mutatva is látszik.') +
+        '<p class="muted nl-hint">' + S.t('A szöveges minősítés (pl. KT, kiv) a szint színével jelenik meg (KT sötétzöld, JT zöld, MT sárga, FSZ narancs), a jegy típusát a sarkában lévő kis pötty mutatja. A típus és a súly a jegyre mutatva is látszik.') +
         (edit ? ' <a href="' + edit + '">' + S.t('🎨 Színek, feliratok módosítása') + '</a>' : '') + '</p></details>';
     }).join('');
   }
@@ -3118,6 +3118,8 @@
   function tgFull(k) { var t = TEXTGM[k]; return t ? t[3] || t[1] : '?'; }
   /* 🔢 szöveges minősítés → szám („mit hányasnak számítok” – a sablonban szerkeszthető, 1–5, tizedes is lehet): így a
    * szöveges minősítés is beszámít a súlyozott átlagba. A 🔴 piros / ⚫ fekete pont, a saját pontok és a feljegyzések NEM. */
+  /* a szöveges minősítés alapszíne (B változat): a szint színe tölti ki a csempét, a típust a sarokban lévő pötty mutatja */
+  var TSDEF = { kivalo: '#1b5e20', jol: '#43a047', megfelelt: '#f9a825', felzarkozas: '#c75000', m_kiv: '#1b5e20', m_jo: '#43a047', m_mgf: '#f9a825', m_gyt: '#c75000', m_nfm: '#c62828' };
   var TV0 = { nkt4: { kivalo: 5, jol: 4, megfelelt: 3, felzarkozas: 2 }, mf5: { m_kiv: 5, m_jo: 4, m_mgf: 3, m_gyt: 2, m_nfm: 1 } };
   function tvOf(k, d) {
     var sc = isM5(k) ? 'mf5' : 'nkt4', t = (d || tplBase()).tv, v = t && t[sc] ? t[sc][k] : null;
@@ -3289,8 +3291,8 @@
     var cc = ev && DEFW[g.category] ? d.cats[g.category] : null;
     var tc = cc ? (g.value ? ' gc gc-' + g.category : isPont(g.text_grade) ? '' : ' gx gc-' + g.category) : '';
     if (cc && cc.c !== TCOL[g.category] && !isPont(g.text_grade)) { st.push('--tc:' + cc.c, '--tf:' + fgOn(cc.c)); if (g.value && lum(cc.c) < 0.02) tc += ' gdk'; }
-    var y = g.text_grade ? tsOf(g.text_grade, d) : null;
-    if (y && y.c) { st.push('--gc:' + y.c, '--gf:' + fgOn(y.c)); tc += ' gtc'; }
+    var y = g.text_grade ? tsOf(g.text_grade, d) : null, yc = (y && y.c) || (!isPont(g.text_grade) && TSDEF[g.text_grade]) || '';
+    if (yc) { st.push('--gc:' + yc, '--gf:' + fgOn(yc)); tc += ' gtc'; }
     var cls = 'nl-g' + (g.value ? ' g' + g.value : isPont(g.text_grade) ? ' gt gp ' + g.text_grade : isM5(g.text_grade) ? ' gt gm' : ' gt') + tc + (ev && g.weight >= 200 ? ' gw2' : ev && g.weight < 100 ? ' gw0' : '') + (ev ? '' : ' gk') + (d.look.shape ? ' gs-' + d.look.shape : '') + (bad ? ' nl-gbad' : '');
     var inner = esc(txt) + (ev && !isPont(g.text_grade) && +g.weight !== 100 ? '<sup>' + (WSHORT[g.weight] || g.weight + '%') + '</sup>' : '');
     var tip = esc(gTitle(g, d) + (bad ? ' · ' + bad : '')), sty = st.length ? ' style="' + st.join(';') + '"' : '';

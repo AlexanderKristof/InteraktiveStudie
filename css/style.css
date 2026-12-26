@@ -7357,7 +7357,9 @@ main .backbtn + nav.crumbs, main .backbtn + .ks-crumbrow { margin-top: 0; }
 .nl-g.gc.gw0 { border-style: solid; font-weight: 750; } /* a fél súlyt a „½” jelzi */
 button.nl-g.gc:hover, button.nl-g.gc:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 /* szöveges minősítés: a megszokott stílus, típus színű vastag kerettel */
-.nl-g.gx { border: 2.5px solid var(--tc); }
+.nl-g.gx::after { content: ""; position: absolute; top: -.42em; right: -.42em; width: .62em; height: .62em; border-radius: 50%; background: var(--tc); border: 2px solid var(--surface); box-sizing: content-box; }
+.nl-g.gt { font-size: .9rem; font-weight: 800; }
+.nl-gchips:has(.nl-g.gx) { gap: 7px; padding-top: 3px; }
 /* sötét mód: a fekete (gyakorlati) csempe világos kerettel, hogy elváljon a sötét háttértől */
 :root[data-theme="dark"] .nl-g.gc-gyakorlati, :root[data-theme="dark"] .nl-gdot.gc-gyakorlati { box-shadow: 0 0 0 1.5px #bdbdbd; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-g.gc-gyakorlati, :root:not([data-theme="light"]) .nl-gdot.gc-gyakorlati { box-shadow: 0 0 0 1.5px #bdbdbd; } }
@@ -7375,7 +7377,8 @@ button.nl-g.gc:hover, button.nl-g.gc:focus-visible { outline: 3px solid var(--fg
  * Egyedi szín: a jegy csempe --tc / --tf (szám színe: kontraszt szerint fehér vagy fekete), a szöveges minősítés és a pont
  * kitöltve (--gc / --gf). A beépített színek osztályból jönnek (sötét mód!), az egyediek inline CSS-változóként. */
 .nl-g.gtc { background: var(--gc); border-color: var(--gc); color: var(--gf, #fff); }
-.nl-g.gtc.gx { border-color: var(--tc); box-shadow: inset 0 0 0 2px var(--surface); }
+.nl-g.gtc.gx { border-color: var(--gc); }
+:root.hc .nl-g.gx::after { outline: 1.5px solid var(--fg); }
 .nl-g.gs-kor { border-radius: 50%; min-width: 2.25em; height: 2.25em; }
 .nl-g.gs-sz { border-radius: 2px; }
 :root[data-theme="dark"] .nl-g.gc.gdk, :root[data-theme="dark"] .nl-g.gtc { box-shadow: 0 0 0 1.5px #bdbdbd; }
