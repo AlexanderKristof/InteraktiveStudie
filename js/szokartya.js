@@ -888,9 +888,24 @@
       return '<div class="szk-pcard">' + pic(x.c) + '<b lang="' + fLang() + '">' + esc(front(x.c)) + '</b>' + (showHu() ? '<small lang="' + bLang() + '">' + esc(back(x.c)) + '</small>' : '') + '</div>';
     }).join('') + '</div>';
     document.body.appendChild(d); document.body.classList.add('szk-printing');
-    var done = function () { document.body.classList.remove('szk-printing'); d.remove(); window.removeEventListener('afterprint', done); };
+    /* lezárás: afterprint, a nyomtatási média vége, vagy (ha a böngésző egyiket sem jelzi) az első kattintás / visszatérés a laphoz */
+    var mq = window.matchMedia ? window.matchMedia('print') : null, closed = false;
+    var done = function () {
+      if (closed) return; closed = true;
+      document.body.classList.remove('szk-printing'); if (d.parentNode) d.remove();
+      window.removeEventListener('afterprint', done); window.removeEventListener('focus', late);
+      document.removeEventListener('pointerdown', late, true); document.removeEventListener('keydown', late, true);
+      if (mq) { if (mq.removeEventListener) mq.removeEventListener('change', onMq); else if (mq.removeListener) mq.removeListener(onMq); }
+    };
+    var onMq = function (e) { if (!e.matches) setTimeout(done, 0); };
+    var late = function () { setTimeout(done, 0); };
     window.addEventListener('afterprint', done);
-    setTimeout(function () { window.print(); }, 60);
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
+    setTimeout(function () {
+      window.print();
+      /* a print() után (asztali böngészőben a párbeszéd bezárása után tér vissza) a következő interakció már biztosan lezárja */
+      setTimeout(function () { window.addEventListener('focus', late); document.addEventListener('pointerdown', late, true); document.addEventListener('keydown', late, true); }, 300);
+    }, 60);
   }
 
 
