@@ -6771,3 +6771,13 @@ a.nl-gfix { display: inline-flex; align-items: center; gap: 4px; text-decoration
 .nl-msg.nl-badn { margin: 0 0 12px; }
 .nl-badn .chip, .nl-badn .btn { display: inline-flex; margin: 4px 4px 0 0; vertical-align: middle; max-width: 100%; }
 .nl-badn .chip { white-space: nowrap; } .nl-badn .btn { white-space: normal; text-align: left; height: auto; }
+
+/* 📝 Értékelés → 📊 Excel-tábla: kitölti a szélességet, az oszlopoknak értelmes a legkisebb szélessége (üresen is) */
+.ne-xt { width: 100%; table-layout: auto; }
+.ne-xt td { color: var(--fg); }
+.ne-xt th.ne-kn, .ne-xt td.ne-kn { min-width: 150px; }
+.ne-xt th.ne-kg, .ne-xt td.ne-kg { min-width: 120px; }
+.ne-xt th.ne-ka, .ne-xt td.ne-ka { min-width: 80px; text-align: center; }
+.ne-xt th.ne-kt, .ne-xt td.ne-kt { min-width: 110px; text-align: center; }
+.ne-xt th.ne-kl, .ne-xt td.ne-kl { min-width: 120px; }
+.ne-xt th.ne-ke, .ne-xt td.ne-ke { min-width: 320px; width: 45%; }
