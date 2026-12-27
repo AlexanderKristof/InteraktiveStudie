@@ -47,7 +47,7 @@
     tantargyak: ['fizika (mechanika)', 'matematika', 'műszaki ismeretek', 'angol (nemzetközi csapatok)'],
     kereset: 'Nagyon változó: a kisebb hazai sorozatokban gyakran mellékállás, a nemzetközi élmezőnyben viszont jól fizetett, de kemény munka.',
     kilatas: 'Kicsi, nagyon versengő terület; a kapcsolatok és a tapasztalat sokat számítanak.',
-    linkek: [{ tantargy: 'motorsport' }, { oldal: '#/setup', title: 'Setup-szimulátor', icon: '🏎️' }, { modell: 'f1-auto' }, { lecke: 'motorsport/setup' }, { lecke: 'sport/forma1' }, { kurzus: 'mechanika' }] });
+    linkek: [{ tantargy: 'motorsport' }, { oldal: '#/setup', title: 'Setup-szimulátor', icon: '🏎️' }, { oldal: '#/autotervezo', title: 'Autótervező műhely', icon: '🚗' }, { modell: 'f1-auto' }, { lecke: 'motorsport/setup' }, { lecke: 'sport/forma1' }, { kurzus: 'mechanika' }] });
 
   P({ id: 'napelemes-szerelo', title: 'Napelemes rendszerszerelő', icon: '☀️', code: 'RCI', szint: 'szakma', terulet: 'Műszaki szakma',
     short: 'Napelemeket telepít a tetőre, és beköti őket a ház hálózatába.',

@@ -995,6 +995,7 @@
     ['uszas', '🚢', S.t('Sűrűség és úszás'), S.t('Arkhimédész törvénye: mi úszik, mi süllyed el, és miért?'), 'meh', 'labor-uszas'],
     ['hajitas', '🚀', S.t('Ferde hajítás'), S.t('Lőj ki egy labdát különböző szögekben és bolygókon!'), 'meh', 'hajitas'],
     ['setup', '🏁', S.t('Versenyautó setup-szimulátor'), S.t('Légy versenymérnök: rugók, szárnyak, gumik – és a köridő.'), 'meh', null, '#/setup'],
+    ['autotervezo', '🚗', S.t('Autótervező műhely'), S.t('Karosszéria, alváz, felni, gumi, fék: tervezz közúti és pályás autót!'), 'meh', null, '#/autotervezo', 'autotervezo'],
     ['fenytores', '🔦', S.t('Fénytörés és teljes visszaverődés'), S.t('Snellius–Descartes-törvény, határszög, optikai kábel.'), 'opt', 'labor-fenytores'],
     ['lencse', '🔍', S.t('Gyűjtőlencse képalkotása'), S.t('Sugármenet, valódi és látszólagos kép, leképezési törvény.'), 'opt', 'labor-lencse'],
     ['interferencia', '🌊', S.t('Hullámok interferenciája'), S.t('Két forrás, erősítés és kioltás a vízkádban.'), 'opt', 'labor-interferencia'],

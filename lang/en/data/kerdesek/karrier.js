@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "Sürgős és fontos": "Urgent and important",
 "Fontos, de nem sürgős": "Important, but not urgent",
 "Sürgős, de nem fontos": "Urgent, but not important",
-"Se nem sürgős, se nem fontos": "Neither urgent nor important"
+"Se nem sürgős, se nem fontos": "Neither urgent nor important",
+"Kompromisszum": "Compromise"
 });

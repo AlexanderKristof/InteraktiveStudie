@@ -52,6 +52,7 @@
       tile('#/lecke/sport/sportpszichologia', '🧠', 'Sportpszichológia', 'Motiváció, fókusz, kudarcok feldolgozása.') +
       tile('#/lecke/sport/taplalkozas', '🥗', 'Táplálkozás és folyadék', 'Szénhidrát, fehérje, hidratálás – kiegészítők és extrém diéták nélkül.') +
       tile('#/setup', '🏁', 'Motorsport: setup-szimulátor', 'Versenymérnöki gondolkodás: minden állítás előnye és hátránya.') +
+      tile('#/autotervezo', '🚗', 'Autótervező műhely', 'Karosszéria, alváz, kerék és fék: közúti és pályás autó tervezése.') +
       tile('#/osszeallito', '🧩', 'Kérdések a csapatnak', 'Állíts össze egy rövid kvízt szabályokról, taktikáról, sporttudományról.') +
       '</div>' +
       (subj('edzo') ? lessonTiles(subj('edzo')) : '<p class="note">' + S.t('Az edzői ismeretek tantárgy hamarosan érkezik.') + '</p>') +

@@ -18,5 +18,6 @@ STUDIE.addLang('en', {
 "dühös": "angry",
 "alatt": "in",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"hamarosan": "coming soon"
 });

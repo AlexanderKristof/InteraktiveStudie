@@ -4,5 +4,6 @@ STUDIE.addLang('en', {
 "QR-kód": "QR code",
 "töltés": "charge",
 "készlet": "stock",
-"munkavédelem": "occupational safety"
+"munkavédelem": "occupational safety",
+"Közúti": "Road"
 });

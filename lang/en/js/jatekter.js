@@ -136,7 +136,6 @@ STUDIE.addLang('en', {
 "Szűk keret": "Tight budget",
 "Nagyon kevés a pénz: gondold végig, melyik elem dolgozik igazán, és melyik felesleges.": "Very little money: think about which element really does the work and which is unnecessary.",
 "pillér": "pier",
-"Eszköz": "Tool",
 "🔨 Építés": "🔨 Build",
 "🧹 Új terv": "🧹 New design",
 "(Jármű:": "(Vehicle:",

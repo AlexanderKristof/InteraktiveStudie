@@ -348,6 +348,8 @@
       '<div class="widget card" id="ss-host"></div>' +
       (S.subjects.some(function (s) { return s.id === 'motorsport'; }) ? S.t('<p><a class="btn" href="#/tantargy/motorsport">📘 Motorsport-szerelő és versenymérnök tantárgy</a> <a class="btn" href="#/felfedezo/f1-auto">🏎️ Az F1-autó szétszedve</a></p>') : S.t('<p><a class="btn" href="#/felfedezo/f1-auto">🏎️ Az F1-autó szétszedve</a></p>'));
     S.widgets['setup-szim'](main.querySelector('#ss-host'), {});
+    /* kereszthivatkozás: a kész autó beállítása itt, az autó megtervezése az Autótervező műhelyben */
+    if (S.routes && S.routes.autotervezo) main.insertAdjacentHTML('beforeend', S.t('<p class="note"><b class="t">🚗 Előbb tervezd meg az autót!</b> Az <a href="#/autotervezo">Autótervező műhelyben</a> kiválaszthatod a karosszériát, az alvázat, a felnit, a gumit és a fékeket – közúti és pályás változatban.</p>'));
     return true;
   };
 })();

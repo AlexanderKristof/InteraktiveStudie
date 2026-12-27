@@ -182,6 +182,7 @@
       ['terkep', '🗺️', 'Térképjáték', 'Országok, fővárosok, megyék, folyók – bökj a térképre!', 'alt kozep'],
       ['irodalom', '📕', 'Irodalmi kalauz', 'Kötelező olvasmányok: szereplők hálója, cselekmény-idővonal, értelmezés, kvíz', 'alt kozep tanar'],
       ['vizsga', '🚗', 'KRESZ és szakmai vizsgák', 'KRESZ-gyakorló és szakmai próbavizsgák időre, témánkénti kiértékeléssel', 'szakma felnott'],
+      ['autotervezo', '🚗', 'Autótervező műhely', 'Karosszéria, alváz, felni, gumi, fék – közúti és pályás autó, minden döntés előnyével és hátrányával', 'kozep szakma felnott'],
       ['szakmasim', '🧰', 'Szakmai szimulátorok', 'Multiméteres hibakeresés, autódiagnosztika (OBD-II), betegállapot-pontozás (NEWS2)', 'szakma'],
       ['szinkron', '🔄', 'Átvitel másik eszközre', 'Haladás telefonról gépre linkkel vagy QR-kóddal', '']]
       .filter(function (w) { return S.routes && S.routes[w[0]]; });
@@ -580,6 +581,10 @@
         index.push({ hu: true, lvl: 'egyetem', kind: 'Szakszó', icon: ico1(c.icon), title: t.term, sub: c.title + ' · ' + t.short, href: '#/egyetem/' + c.id + '/fogalom/' + t.id,
           text: [t.short, t.text, t.example, t.pitfall].join(' '), tags: (t.en || '') + ' ' + (t.tags || '') });
       });
+    });
+    /* önálló eszközoldalak (pl. js/autotervezo.js: S.searchPages.push({ icon, title, sub, href, tags })) */
+    (S.searchPages || []).forEach(function (p) {
+      index.push({ kind: 'Eszköz', icon: p.icon, title: p.title, sub: p.sub, href: p.href, text: p.sub, tags: p.tags || '', boost: 8 });
     });
     var SPORT_ALIAS = { foci: 'foci futball football soccer', f1: 'f1 forma1 formula1 formula forma-1 autoverseny', kosar: 'kosar kosarlabda basketball nba', tenisz: 'tennis', uszas: 'swimming', atletika: 'athletics futas', kezilabda: 'handball', vizilabda: 'waterpolo', kerekpar: 'bicikli cycling tour', vivas: 'fencing', kajak: 'kenu canoe', jegkorong: 'hoki hockey nhl', torna: 'gymnastics', kuzdo: 'box okolvivas judo birkozas', teli: 'si korcsolya', sakk: 'chess', altalanos: 'edzes sporttudomany' };
     (S.SPORTS || []).forEach(function (sp) {

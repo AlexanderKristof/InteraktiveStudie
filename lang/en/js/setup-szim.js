@@ -1,6 +1,7 @@
 /* ⚡ GENERÁLT FÁJL (tools/en-split.js) – ne szerkeszd kézzel! Forrás: lang/en.js. A(z) js/setup-szim.js szótárdarabja (a js/lazy.js közvetlenül a fájl előtt tölti be). */
 STUDIE.addLang('en', {
 "mm": "mm",
+"Az": "The",
 "Guminyomás elöl (melegen)": "Front tyre pressure (hot)",
 "Élesebb, közvetlenebb kormányreakció": "Sharper, more direct steering response",
 "Kisebb gördülési ellenállás": "Lower rolling resistance",

@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "kopás": "wear",
 "végsebesség": "top speed",
 "munkavédelem": "occupational safety",
-"egyensúly": "balance"
+"egyensúly": "balance",
+"féktárcsa": "brake disc"
 });

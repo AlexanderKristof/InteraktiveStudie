@@ -8,5 +8,6 @@ STUDIE.addLang('en', {
 "Alumínium": "Aluminium",
 "Klór": "Chlorine",
 "Réz": "Copper",
-"A sebességet": "Speed is measured in"
+"A sebességet": "Speed is measured in",
+"Gumi": "Tyre"
 });

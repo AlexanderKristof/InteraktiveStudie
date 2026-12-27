@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "🧩 Agytorna": "🧩 Brain games",
 "📊 Gazdasági szimulátorok": "📊 Economic simulators",
-"🧪 Virtuális labor": "🧪 Virtual lab"
+"🧪 Virtuális labor": "🧪 Virtual lab",
+"Szabályok": "Rules"
 });

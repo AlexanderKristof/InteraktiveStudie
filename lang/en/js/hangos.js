@@ -186,5 +186,6 @@ STUDIE.addLang('en', {
 "Lejátszás": "Play",
 "év": "year",
 "Hgmm": "mmHg",
-"kb.": "about"
+"kb.": "about",
+" M Ft": " M HUF"
 });

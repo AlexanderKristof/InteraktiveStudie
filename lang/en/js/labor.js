@@ -417,5 +417,6 @@ STUDIE.addLang('en', {
 "mit figyelj meg": "what to watch for",
 "miért": "why",
 "kipróbálva": "tried",
-"Már kipróbáltad": "You have already tried it"
+"Már kipróbáltad": "You have already tried it",
+"Karosszéria, alváz, felni, gumi, fék: tervezz közúti és pályás autót!": "Body, chassis, rims, tyres, brakes: design a road car and a track car!"
 });
