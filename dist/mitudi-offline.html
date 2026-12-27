@@ -7962,7 +7962,7 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v124</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v125</span>
     </a>
     <div class="search" role="search">
       <input id="search" type="search" placeholder="Keress bármire… (pl. processzor, Ohm, honfoglalás)" autocomplete="off" aria-label="Keresés">
@@ -9375,7 +9375,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/hetikihivas.js":"906fd22d",
 "js/jogi.js":"e0e3188c",
 "lang/en/js/jogi.js":"be7fc303",
-"js/naplo.js":"679ac0ef",
+"js/naplo.js":"609948ee",
 "lang/en/js/naplo.js":"93f5c242",
 "js/naplosugo.js":"08f2d39e",
 "lang/en/js/naplosugo.js":"4b633b16",
@@ -59132,9 +59132,11 @@ STUDIE.szkIndex = {
     if (yc) { st.push('--gc:' + yc, '--gf:' + fgOn(yc)); tc += ' gtc'; }
     var cls = 'nl-g' + (g.value ? ' g' + g.value : isPont(g.text_grade) ? ' gt gp ' + g.text_grade : isM5(g.text_grade) ? ' gt gm' : ' gt') + tc + (ev && g.weight >= 200 ? ' gw2' : ev && g.weight < 100 ? ' gw0' : '') + (ev ? '' : ' gk') + (bad ? ' nl-gbad' : '') + (extra ? ' ' + extra : '');
     var inner = esc(txt) + (ev && !isPont(g.text_grade) && +g.weight !== 100 ? '<sup class="nl-gw">' + (WSHORT[g.weight] || g.weight + '%') + '</sup>' : '');
+    /* rámutatva csak a típus és a téma (amire a jegyet adta); a teljes leírás a képernyőolvasónak marad */
     var tip = esc(gTitle(g, d) + (bad ? ' · ' + bad : '')), sty = st.length ? ' style="' + st.join(';') + '"' : '';
-    return btn ? '<button type="button" class="' + cls + '"' + sty + ' data-g="' + g.id + '" title="' + tip + '" aria-label="' + tip + '">' + inner + '</button>'
-      : '<span class="' + cls + '"' + sty + ' title="' + tip + '">' + inner + '</span>';
+    var stip = esc([ev ? catName(g.category, d) : TERM[g.kind], g.topic || '', bad || ''].filter(Boolean).join(' · '));
+    return btn ? '<button type="button" class="' + cls + '"' + sty + ' data-g="' + g.id + '" title="' + stip + '" aria-label="' + tip + '">' + inner + '</button>'
+      : '<span class="' + cls + '"' + sty + ' title="' + stip + '" aria-label="' + tip + '">' + inner + '</span>';
   }
   /* 🔁 új jegy beírásakor (23. kör): a diák eddigi jegyei kis csempékként, és figyelmeztetés, ha ugyanazon a napon azonos
      típusú jegyet már kapott (pl. ma már írt témazárót) */
