@@ -497,6 +497,12 @@
   }
 
   /* ================= kezdőlap: osztályaim, gyermekeim, kód ================= */
+  /* az új osztály tantárgya alapból: a legutóbb használt, különben a sablonom „Amit tanítok” mezője, a tanári kérelem tantárgya */
+  function newSubDef(ts) {
+    var l = clean(S.store.get('naplo.lastsub', ''), 60);
+    if (l) return l;
+    return clean(String(tplMe().newc.subs || (ts && ts.request && ts.request.subjects) || '').split(/[,;]+/)[0], 60);
+  }
   function pageHome(main, params, my) {
     var myT = {};
     (my.teach || []).forEach(function (t) { myT[t.class_id] = t.role; });
@@ -528,7 +534,8 @@
       (showCls ? runningCard(my.running, lvNames) + (lvl.length ? '<div class="nl-lvhome">' + startFormHtml(lvl, '') + '</div>' : '') : '') +
       '<div class="nl-home">' +
       (showCls ? '<section class="card pad" id="nl-clsbox"><h2>' + S.t('👩‍🏫 Osztályaim') + '</h2>' : '') + (!showCls ? '' : tcls.length ? '<ul class="nl-list">' + tcls.map(function (c) {
-        return '<li><a class="nl-cls" href="#/naplo/o/' + c.id + '"><b>' + esc(c.name) + '</b> <small class="muted">' + esc([c.school_year, c.school].filter(Boolean).join(' · ')) + '</small></a> ' +
+        var cs = (my.subjects || []).filter(function (x) { return x.class_id === c.id; });
+        return '<li><a class="nl-cls" href="#/naplo/o/' + c.id + '"><b>' + esc(c.name) + (cs.length ? ' · ' + esc(subNames(cs)) : '') + '</b> <small class="muted">' + esc([c.school_year, c.school].filter(Boolean).join(' · ')) + '</small></a> ' +
           '<span class="badge ' + (myT[c.id] === 'of' ? 'l1' : '') + '">' + (myT[c.id] === 'of' ? S.t('osztályfőnök') : S.t('szaktanár')) + '</span>' + (c.archived ? ' <span class="badge">' + S.t('archivált') + '</span>' : '') +
           (unr[c.id] ? ' <a class="nl-unb" href="#/naplo/o/' + c.id + '/uzenetek" title="' + esc(S.t('{n} olvasatlan üzenet', { n: unr[c.id] })) + '">✉️ ' + unr[c.id] + '</a>' : '') +
           (pend[c.id] ? ' <a class="nl-unb nl-unb2" href="#/naplo/o/' + c.id + '/igazolasok" title="' + esc(S.t('{n} elbírálandó igazolás', { n: pend[c.id] })) + '">📨 ' + pend[c.id] + '</a>' : '') + '</li>';
@@ -542,7 +549,8 @@
       '<form id="nl-cf"><label class="nl-f"><span>' + S.t('Az osztály neve') + '</span><input id="nl-cn" maxlength="60" placeholder="' + esc(S.t('pl. 9.B')) + '"></label>' +
       '<div class="nl-two"><label class="nl-f"><span>' + S.t('Tanév') + '</span><input id="nl-cy" maxlength="9" value="' + esc(schoolYear()) + '" placeholder="2026/2027"></label>' +
       '<label class="nl-f"><span>' + S.t('Iskola (nem kötelező)') + '</span><input id="nl-cs" maxlength="120"></label></div>' +
-      '<label class="nl-f"><span>' + S.t('Tantárgy(ak), amit ebben az osztályban tanítasz (vesszővel; később is felveheted)') + '</span><input id="nl-csub" maxlength="200" placeholder="' + esc(S.t('pl. Angol, Matematika')) + '" value="' + esc(tplMe().newc.subs || (ts && ts.request && ts.request.subjects) || '') + '"></label>' +
+      '<label class="nl-f"><span>' + S.t('📚 Mit tanítasz ebben az osztályban?') + '</span><input id="nl-csub" maxlength="60" placeholder="' + esc(S.t('pl. Angol')) + '" value="' + esc(newSubDef(ts)) + '"></label>' +
+      '<p class="muted nl-hint">' + S.t('Egy osztály = egy tantárgy: a jegyeket, órákat ehhez írod. Ha ugyanennek az osztálynak mást is tanítasz, arra hozz létre még egy osztályt (pl. 1.A · Angol, 1.A · Ének).') + '</p>' +
       '<p><button class="btn primary" type="submit">' + S.t('➕ Létrehozás') + '</button></p></form>' + msgBox('nl-cm') + (parentOnly ? '</details>' : '</section>')) +
       '<details class="card pad" id="nl-acc"' + (params && (params.ertesites || params.leiratkozas) ? ' open' : '') + '><summary>' + S.t('👤 Fiókom') + '</summary>' +
       '<form id="nl-pnf" class="nl-inline"><input id="nl-pn" maxlength="80" value="' + esc(prof.display_name) + '" aria-label="' + esc(S.t('A neved')) + '"><button class="btn" type="submit">' + S.t('✔ Név mentése') + '</button></form>' + msgBox('nl-pnm') +
@@ -596,13 +604,16 @@
       if (!n) { setMsg(main, 'nl-cm', S.t('Add meg az osztály nevét.')); return; }
       if (y && !/^\d{4}\/\d{4}$/.test(y)) { setMsg(main, 'nl-cm', S.t('A tanév formája: 2026/2027.')); return; }
       busy(btn, true);
-      var subs0 = clean(main.querySelector('#nl-csub').value, 200).split(/[,;]+/).map(function (x) { return clean(x, 60); }).filter(Boolean).slice(0, 12);
-      altNamesFix(subs0).then(function (subs) {
+      var sub1 = clean(main.querySelector('#nl-csub').value, 60);
+      if (!sub1) { busy(btn, false); setMsg(main, 'nl-cm', S.t('Írd be, mit tanítasz ebben az osztályban (pl. Angol).')); return; }
+      if (/[,;]/.test(sub1)) { busy(btn, false); setMsg(main, 'nl-cm', S.t('Egy tantárgyat adj meg (pl. Angol). Ha ennek az osztálynak több tantárgyat is tanítasz, mindegyikhez hozz létre külön osztályt (pl. 1.A · Angol, 1.A · Ének).')); return; }
+      altNamesFix([sub1]).then(function (subs) {
       if (!subs) { busy(btn, false); return; }
       q(sb.rpc('naplo_class_create', { p_name: n, p_year: y || null, p_school: s || null })).then(function (id) {
         var go = function (extra) { flash = S.t('✔ Kész! Most vedd fel a diákokat (egy sorba egy név).') + (extra || ''); location.hash = '#/naplo/o/' + id + '/diakok'; };
         if (!subs.length) { go(); return; }
-        q(sb.from('naplo_subjects').insert(subs.map(function (x) { return { class_id: id, name: x, teacher_id: me.id }; })).select('id')).then(function (ns) { return subScaleDef(ns, n); }).then(function () { go(' ' + S.t('Tantárgy: {n}.', { n: subs.join(', ') })); }, function () { go(' ' + S.t('A tantárgyat nem sikerült felvenni – a 📚 Tantárgyak fülön pótold.')); });
+        S.store.set('naplo.lastsub', subs[0]);
+        q(sb.from('naplo_subjects').insert(subs.map(function (x) { return { class_id: id, name: x, teacher_id: me.id }; })).select('id,class_id')).then(function (ns) { return subScaleDef(ns, n); }).then(function () { go(' ' + S.t('Tantárgy: {n}.', { n: subs.join(', ') })); }, function () { go(' ' + S.t('A tantárgyat nem sikerült felvenni – a 📚 Tantárgyak fülön pótold.')); });
       }, function (e) { busy(btn, false); setMsg(main, 'nl-cm', errText(e)); });
       });
     });
@@ -1020,7 +1031,7 @@
           teachers: teachers.sort(function (a, b) { return a.role === b.role ? huSort(names[a.user_id] || '', names[b.user_id] || '') : a.role === 'of' ? -1 : 1; })
         };
         ctx.isTeacher = teachers.some(function (t) { return t.user_id === me.id; });
-        ctx.sub = {}; ctx.subjects.forEach(function (s) { ctx.sub[s.id] = s; });
+        ctx.sub = {}; ctx.subjects.forEach(function (s) { ctx.sub[s.id] = s; SUBY[s.id] = gradeYear(c); });
         ctx.stu = {}; ctx.students.forEach(function (s) { ctx.stu[s.id] = s; });
         ctx.grp = {}; ctx.grpOk = r[4].ok; ctx.grpErr = r[4].ok ? null : r[4].e;
         if (r[4].ok) r[4].rows.forEach(function (x) { if (ctx.sub[x.subject_id]) (ctx.grp[x.subject_id] = ctx.grp[x.subject_id] || {})[x.student_id] = 1; });
@@ -1053,12 +1064,15 @@
   function grpNote(ctx, sid) {
     if (!hasGrp(ctx, sid)) return '';
     var n = stuFor(ctx, sid).length;
-    return '<p class="muted nl-hint nl-grpn">' + S.t('👥 Csoport: {n} diák jár erre az órára (az osztályból {m}). Módosítás: 📚 Tantárgyak fül.', { n: n, m: stuFor(ctx, null).length }) + '</p>';
+    return '<p class="muted nl-hint nl-grpn">' + (oneSub(ctx) ? S.t('👥 Csoport: {n} diák jár erre az órára (az osztályból {m}). Módosítás: ⚙️ Beállítások › 🔧 Haladó.', { n: n, m: stuFor(ctx, null).length }) : S.t('👥 Csoport: {n} diák jár erre az órára (az osztályból {m}). Módosítás: 📚 Tantárgyak fül.', { n: n, m: stuFor(ctx, null).length })) + '</p>';
   }
   function grpMissing(e) { var m = (e && (e.message || '')) + ' ' + (e && e.code || ''); return /naplo_subject_students|42P01|PGRST205|schema cache/.test(m); }
   /* 🧭 felső ikonsáv (js/app.js S.setSectionNav): az osztály részei – a régi fülsor (.nl-tabs) helyett. Az első elem vissza a
      napló kezdőlapjára, utána a kiemelt ▶️ Óra indítása; a sorrend a fontosság szerint (ami nem fér ki, a „⋯ Több” alá kerül). */
-  var TAB_ORDER = ['orak', 'jegyek', 'uzenetek', 'igazolasok', 'diakok', 'ertekeles', 'naptar', 'tantargyak', 'atlagok', 'tanarok', 'kimutatas', 'osszesito', 'naplo', 'beallitas'];
+  /* 24. kör: a tanárok kérésére „egy osztály = egy tantárgy” – a sorrend: Órák · Jegyek · Értékelés · Diákok · Üzenetek ·
+     Igazolások · Naptár · Átlagok · Kimutatások · (Műveleteim) · … · Beállítások. A 📚 Tantárgyak és a 👩‍🏫 Tanárok fül csak
+     akkor látszik, ha az osztályban több tantárgy / több tanár van (egyébként a ⚙️ Beállítások › 🔧 Haladó részből érhető el). */
+  var TAB_ORDER = ['orak', 'jegyek', 'ertekeles', 'diakok', 'uzenetek', 'igazolasok', 'naptar', 'atlagok', 'kimutatas', '_muv', 'osszesito', 'naplo', 'tantargyak', 'tanarok', 'beallitas'];
   var SUB_TAB = { ora: 'orak', elo: 'orak', diak: 'diakok', jegy: 'jegyek', uzenet: 'uzenetek', esemeny: 'naptar' };
   function splitIco(s) { var m = String(s).match(/^(\S+)\s+(.*)$/); return m ? [m[1], m[2]] : ['', s]; }
   function navCtx(seg) { return seg[0] === 'o' || seg[0] === 'd' ? seg[0] + ':' + (seg[1] || '') : 'home'; }
@@ -1070,13 +1084,17 @@
     var items = [{ icon: '📒', label: S.t('Osztályaim'), href: '#/naplo', key: 'vissza', back: true, title: S.t('Vissza a Tanári napló kezdőlapjára') }];
     if (ctx.writable.length && !c.archived) items.push({ icon: '▶️', label: S.t('Óra indítása'), short: S.t('Indítás'), href: base + '/orak?indit=1', key: 'indit', primary: true });
     TAB_ORDER.forEach(function (k) {
+      if (k === '_muv') { items.push({ icon: '🕘', label: S.t('Műveleteim'), href: '#/naplo/muveletek?o=' + c.id, key: 'muv', title: S.t('🕘 Saját műveleteim ebben az osztályban – bármikor visszavonható') }); return; }
+      if (k === 'tantargyak' && oneSub(ctx)) return;
+      if (k === 'tanarok' && oneSub(ctx) && ctx.teachers.length <= 1) return;
       var n = (ctx.badge || {})[k], p = splitIco(TM[k]);
       items.push({ icon: p[0], label: p[1], href: base + '/' + k, key: k, badge: n || 0,
         badgeTitle: n ? (k === 'uzenetek' ? S.t('{n} olvasatlan üzenet', { n: n }) : S.t('{n} elbírálandó igazolás', { n: n })) : '' });
     });
-    items.push({ icon: '🕘', label: S.t('Műveleteim'), href: '#/naplo/muveletek?o=' + c.id, key: 'muv', title: S.t('🕘 Saját műveleteim ebben az osztályban – bármikor visszavonható') });
     items.push({ icon: '🎨', label: S.t('Sablonom'), href: '#/naplo/o/' + c.id + '/beallitas?ugras=nl-tplcls', key: 'sablon', title: S.t('🎨 Az én jegyeim színe, feliratai ebben az osztályban') });
-    S.setSectionNav({ scope: 'naplo', ctx: 'o:' + c.id, label: S.t('{c} osztály menü', { c: c.name }), items: items, active: tab });
+    /* egy tantárgyas osztályban a Tantárgyak / Tanárok oldal a Beállítások alá tartozik */
+    if ((tab === 'tantargyak' || tab === 'tanarok') && !items.some(function (x) { return x.key === tab; })) tab = 'beallitas';
+    S.setSectionNav({ scope: 'naplo', ctx: 'o:' + c.id, label: S.t('{c} osztály menü', { c: clsTitle(ctx) }), items: items, active: tab });
   }
   /* a napló kezdőlapjának sávja: a kezdőlap részei (görgetéssel), plusz súgó és üzenet nekünk */
   function homeNav(active, o) {
@@ -1113,8 +1131,8 @@
     /* az osztálynév a morzsamenüben minden aloldalon link (a „← Vissza” így az osztályhoz visz, nem a napló kezdőlapjára) */
     var tl = ''; if (tab && !(extra && extra.length)) TABS.forEach(function (t) { if (t[0] === tab) tl = splitIco(t[1])[1]; });
     return crumbs([[c.name, '#/naplo/o/' + c.id]].concat(extra && extra.length ? extra : tl ? [[tl]] : [])) +
-      '<div class="nl-top"><h1>📒 ' + esc(c.name) + ' <small class="muted">' + esc([c.school_year, c.school].filter(Boolean).join(' · ')) + '</small></h1>' +
-      '<span class="badge ' + (ctx.owner ? 'l1' : '') + '">' + (ctx.owner ? S.t('osztályfőnök') : S.t('szaktanár')) + '</span>' + (c.archived ? ' <span class="badge l2">' + S.t('archivált – csak olvasható') + '</span>' : '') + '</div>' +
+      '<div class="nl-top"><h1>📒 ' + esc(c.name) + (ctx.subjects.length ? ' <span class="nl-clsub">· ' + esc(subNames(ctx.subjects)) + '</span>' : '') + ' <small class="muted">' + esc([c.school_year, c.school].filter(Boolean).join(' · ')) + '</small></h1>' +
+      '<span class="badge ' + (ctx.owner ? 'l1' : '') + '">' + (ctx.owner ? S.t('osztályfőnök') : S.t('szaktanár')) + '</span>' + (c.archived ? ' <span class="badge l2">' + S.t('archivált – csak olvasható') + '</span>' : '') + subSwitch(ctx, tab) + '</div>' +
       '' + (flash ? '<p class="nl-flash card pad">' + esc(flash) + '</p>' : '') + (tab ? firstSteps(ctx, tab) : '');
   }
   /* 🧭 első lépések: amíg nincs diák vagy nincs saját tantárgy, minden fül tetején mutatjuk (a tantárgy itt helyben felvehető) */
@@ -1127,8 +1145,8 @@
     function st(ok, n, html) { return '<li class="' + (ok ? 'ok' : '') + '"><span class="nl-fsn">' + (ok ? '✔' : n) + '</span><div>' + html + '</div></li>'; }
     return '<section class="card pad nl-first" aria-label="' + esc(S.t('Első lépések')) + '"><h2>' + S.t('🧭 Első lépések') + '</h2><ol>' +
       st(nStu > 0, 1, nStu ? S.t('{n} diák az osztályban', { n: nStu }) + ' · <a href="' + b + '/diakok">' + S.t('kezelés') + '</a>' : '<a class="btn primary" href="' + b + '/diakok">' + S.t('👥 Diákok felvétele') + '</a>') +
-      st(mySub > 0, 2, mySub ? S.t('Van tantárgyad') + ' · <a href="' + b + '/tantargyak">' + S.t('📚 Tantárgyak') + '</a>' :
-        '<form class="nl-inline" id="nl-fsf"><input id="nl-fsi" maxlength="200" placeholder="' + esc(S.t('Tantárgy(ak), amit tanítasz – pl. Angol, Matematika')) + '" aria-label="' + esc(S.t('Tantárgy neve')) + '"><button class="btn primary" type="submit">' + S.t('➕ Tantárgy felvétele') + '</button></form><p class="nl-msg" id="nl-fsm" role="alert"></p>') +
+      st(mySub > 0, 2, mySub ? S.t('Van tantárgyad') + ' · <a href="' + b + (oneSub(ctx) ? '/beallitas?ugras=nl-adv' : '/tantargyak') + '">' + S.t('📚 Tantárgy') + '</a>' :
+        '<form class="nl-inline" id="nl-fsf"><label class="nl-f"><span>' + S.t('📚 Mit tanítasz ebben az osztályban?') + '</span><input id="nl-fsi" maxlength="60" placeholder="' + esc(S.t('pl. Angol')) + '" value="' + esc(ctx.subjects.length ? '' : newSubDef(null)) + '"></label><button class="btn primary" type="submit">' + S.t('➕ Tantárgy felvétele') + '</button></form><p class="nl-msg" id="nl-fsm" role="alert"></p>') +
       st(false, 3, nStu && mySub ? '<a class="btn" href="' + b + '/jegyek">' + S.t('🔢 Jegyadás') + '</a> <a class="btn" href="' + b + '/ertekeles">' + S.t('📝 Értékelés') + '</a>' : '<span class="muted">' + S.t('🔢 Jegyadás és 📝 szöveges értékelés') + '</span>') +
       '</ol></section>';
   }
@@ -1176,6 +1194,22 @@
   }
   function altNamesFix(list) {
     return list.reduce(function (p, n) { return p.then(function (acc) { if (!acc) return null; return altNameFix(n).then(function (v) { return v == null ? null : acc.concat([v]); }); }); }, Promise.resolve([]));
+  }
+  /* 📚 „egy osztály = egy tantárgy” (24. kör): ha az osztályban legfeljebb egy tantárgy van, sehol nincs tantárgy-választó, a
+   * Tantárgyak fül sem látszik – a tantárgy neve az osztály neve mellett áll („1.A · Angol”). Több tantárgynál (régi adat, több
+   * tanár) minden a régi módon működik, és a fejlécben egy jól látható tantárgyváltó gomb is van („📚 Angol ▾”). */
+  function oneSub(ctx) { return ctx.subjects.length <= 1; }
+  function subNames(list) { return (list || []).map(function (s) { return s.name; }).sort(huSort).join(', '); }
+  function clsTitle(ctx) { return ctx.cls.name + (ctx.subjects.length ? ' · ' + subNames(ctx.subjects) : ''); }
+  /* egy tantárgynál a választó rejtve marad (az értéke továbbra is olvasható) */
+  function subHid(ctx) { return oneSub(ctx) ? ' hidden' : ''; }
+  function subSwitch(ctx, tab) {
+    if (oneSub(ctx)) return '';
+    var m = location.hash.match(/[?&]t=([0-9a-f-]{36})/), cur = m && ctx.sub[m[1]] ? m[1] : gradeSubject(ctx, {});
+    var tb = tab === 'ertekeles' ? 'ertekeles' : 'jegyek', base = '#/naplo/o/' + ctx.cls.id + '/' + tb + '?t=';
+    return '<details class="nl-subsw"><summary class="btn">📚 ' + esc(ctx.sub[cur] ? ctx.sub[cur].name : S.t('Tantárgy')) + ' ▾</summary><ul role="list">' + ctx.subjects.map(function (s) {
+      return '<li><a class="btn' + (s.id === cur ? ' primary' : '') + '" href="' + base + s.id + '">' + esc(subLabel(s)) + (ctx.canWrite(s.id) ? '' : ' 👁') + '</a></li>';
+    }).join('') + '</ul></details>';
   }
   /* a Jegyek / Értékelés fül alapból az első valódi (írható) tantárgyon nyílik – „Általános” nevűn csak, ha nincs más */
   function firstRealSub(ctx) {
@@ -1332,7 +1366,10 @@
     var years = [sy0, schoolYear()].concat([(+sy0.slice(0, 4) - 1) + '/' + sy0.slice(0, 4)]).filter(function (v, i, a) { return a.indexOf(v) === i; });
     var sy = years.indexOf(params.y) >= 0 ? params.y : sy0;
     var mo = new Date().getMonth(), per = /^(felev|evvege|egyeb)$/.test(params.p || '') ? params.p : (mo >= 8 || mo === 0 ? 'felev' : 'evvege');
-    var subs = [['alt', ALT_LABEL]].concat(ctx.subjects.map(function (s) { return [s.id, subLabel(s)]; }));
+    /* egy tantárgyas osztályban (24. kör) nincs választó; az osztályfőnöki („Általános”) rész csak akkor jelenik meg, ha van
+       benne (régi) bejegyzés – „👩‍🏫 Osztályfőnöki (régi bejegyzések)” címmel –, vagy ha a Beállítások › Haladó részből nyitották meg */
+    var one = oneSub(ctx);
+    var subs = (one ? [] : [['alt', ALT_LABEL]]).concat(ctx.subjects.map(function (s) { return [s.id, subLabel(s)]; })).concat(one ? [['alt', S.t('👩‍🏫 Osztályfőnöki (régi bejegyzések)')]] : []);
     /* alapból az első valódi, írható tantárgy (régen az osztályfőnöknél az „Általános” – így került oda tévedésből szöveg) */
     var sub = params.t && (params.t === 'alt' || ctx.sub[params.t]) ? params.t : (firstRealSub(ctx) || (ctx.owner ? 'alt' : ((ctx.subjects[0] || {}).id || 'alt')));
     var sid = sub === 'alt' ? null : sub;
@@ -1346,7 +1383,7 @@
       '<p class="muted">' + S.t('Szöveges értékelés diákonként – kézzel vagy felmondással. A kész értékeléseket egy kattintással kimásolhatod a KRÉTÁba / Excelbe, vagy letöltheted .xlsx fájlként.') + '</p>' +
       '<div class="nl-bar"><label class="nl-f nl-sm"><span>' + S.t('Tanév') + '</span><select id="ne-y">' + opt(years.map(function (y) { return [y, y]; }), sy) + '</select></label>' +
       '<label class="nl-f nl-sm"><span>' + S.t('Időszak') + '</span><select id="ne-p">' + opt(EVP, per) + '</select></label>' +
-      '<label class="nl-f nl-sm"><span>' + S.t('Tantárgy') + '</span><select id="ne-t">' + opt(subs, sub) + '</select></label>' +
+      '<label class="nl-f nl-sm" id="ne-tl"' + (one && sub !== 'alt' ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select id="ne-t">' + opt(subs, sub) + '</select></label>' +
       '<button type="button" class="btn primary" id="ne-xl" disabled>' + S.t('📊 Excel-tábla') + '</button>' + denseTg('ne-dense') + '</div>' + phraseBar(c.id) +
       (canW ? '' : '<p class="nl-msg">' + (c.archived ? S.t('Archivált osztály – csak olvasható.') : sid ? S.t('👁 Ezt a tantárgyat csak a tanára és az osztályfőnök értékelheti – te csak olvasod.') : S.t('👁 Az általános értékelést az osztályfőnök írja – te csak olvasod.')) + '</p>') +
       (canW ? '<details class="card pad ne-dict" id="ne-d"><summary><b>' + S.t('🎤 Felmondás – több diák egyszerre') + '</b> <span class="muted">' + S.t('mondd a nevet, utána az értékelést') + '</span></summary>' +
@@ -1369,6 +1406,9 @@
         main.querySelector('#ne-y').value = sy; main.querySelector('#ne-p').value = per; main.querySelector('#ne-t').value = sub;
         leaveOk().then(function (ok) { if (ok && t0 === tok) location.hash = to; });
       });
+    });
+    if (one && sub !== 'alt') soft(q(sb.from('naplo_evaluations').select('id').eq('class_id', c.id).is('subject_id', null).limit(1))).then(function (r) {
+      var l = main.querySelector('#ne-tl'); if (t0 === tok && l && r && r.length) l.hidden = false;
     });
     var evs = {}, dirty = {};
     /* nem mentett változás: kézzel szerkesztett sor, felmondott szöveg, vagy a szempontsor mentetlen kattintásai */
@@ -1788,8 +1828,8 @@
       var students = stuFor(ctx, sid), y = gradeYear(c);
       /* 🅼 kiv / jó / mgf / gyt / nfm skálájú tantárgy (naplo-14.sql): a sablon 4 szintje kiv / jó / mgf / nfm néven jelenik meg,
        * az összesítés 5 szintű (a kategóriák átlagából; a vegyes mgf / nfm eredmény „gyt”), és a tanár bármelyiket választhatja */
-      var sc = scaleOf(sid), m5 = sc === TEXTG5, LV5 = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: 'm_nfm' };
-      function lvShort(k) { return TEXTGM[m5 ? LV5[k] : k][2]; }
+      var sc = scaleOf(sid), m5 = isMsc(sc), LV5 = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: sc === TEXTG5_4 ? 'm_gyt' : 'm_nfm' };
+      function lvShort(k) { return tgShort(m5 ? LV5[k] : k); }
       function lvName(k) { return tgFull(m5 ? LV5[k] : k); }
       function okO(o) { return !!o && sc.some(function (t) { return t[0] === o; }); }
       function all() { return RUBRICS.concat(own); }
@@ -1890,7 +1930,7 @@
         var so = li.querySelector('.ne-ro2');
         so.innerHTML = '<option value="">' + esc(sg ? S.t('javasolt: {l}', { l: tgFull(sg) }) : S.t('– (még nincs választás)')) + '</option>' +
           sc.map(function (g) { return '<option value="' + g[0] + '"' + (x.o === g[0] ? ' selected' : '') + '>' + esc(g[3] || g[1]) + '</option>'; }).join('');
-        li.querySelector('.ne-rinfo').textContent = S.t('{n} / {m} kategória', { n: n, m: t.cats.length }) + (overall(x, t) ? ' · ' + TEXTGM[overall(x, t)][2] + (x.o ? ' ' + S.t('(felülírva)') : '') : '');
+        li.querySelector('.ne-rinfo').textContent = S.t('{n} / {m} kategória', { n: n, m: t.cats.length }) + (overall(x, t) ? ' · ' + tgShort(overall(x, t)) + (x.o ? ' ' + S.t('(felülírva)') : '') : '');
         li.classList.toggle('has', n > 0); li.classList.toggle('full', n === t.cats.length);
         var tb = li.querySelector('[data-r="term1"]'); if (tb) tb.disabled = !overall(x, t);
         foot(t);
@@ -1918,7 +1958,7 @@
           (rubCol ? '' : '<p class="nl-msg">' + S.t('ℹ️ A kattintásaidat (melyik kategóriában melyik szint) a szerver még nem tudja eltárolni – most csak a kész szöveg és az összesítés mentődik. A választások megőrzéséhez futtatni kell a supabase/naplo-12.sql fájlt (szólj a napló üzemeltetőjének).') + '</p>') +
           (!t ? '<p class="muted">' + S.t('Válassz egy sablont – vagy készíts sajátot (➕ Új saját sablon).') + '</p>' : !students.length ? '<p class="muted">' + S.t('Ennek a tantárgynak még nincs diákja.') + '</p>' :
             '<p class="muted nl-hint nl-kbd">' + (m5 ? S.t('Kattints a szintekre (kiv = kiválóan megfelelt, jó = jól megfelelt, mgf = megfelelt, nfm = nem felelt meg). Az összesítés a kategóriák átlagából készül; ha az eredmény az mgf és az nfm közé esik, a javaslat „gyt – Gyengén teljesített” – az összesített minősítést kézzel is választhatod. ⌨️ Egy kategóriába kattintva az 1–4 billentyű is választ, és a következő kategóriára ugrik; 0 vagy Delete: törlés.') :
-              S.t('Kattints a szintekre (KT = kiválóan, JT = jól, MT = megfelelően teljesített, FSZ = felzárkóztatásra szorul). ⌨️ Egy kategóriába kattintva az 1–4 billentyű is választ, és a következő kategóriára ugrik; 0 vagy Delete: törlés.')) + '</p>' +
+              S.t('Kattints a szintekre (K = kiválóan, J = jól, M = megfelelően teljesített, F = felzárkóztatásra szorul). ⌨️ Egy kategóriába kattintva az 1–4 billentyű is választ, és a következő kategóriára ugrik; 0 vagy Delete: törlés.')) + '</p>' +
             '<p class="row ne-rall"><b>' + S.t('Mindenkinek, minden kategória:') + '</b> ' + TEXTG.map(function (g) { return '<button type="button" class="btn sm" data-r="all" data-lv="' + g[0] + '" title="' + esc(lvName(g[0])) + '">' + esc(lvShort(g[0])) + '</button>'; }).join('') +
             ' <button type="button" class="btn sm" data-r="clear">' + S.t('🧹 Választások törlése') + '</button></p>' +
             '<ul class="nl-slist ne-rlist">' + students.map(function (s) { return rowHtml2(s, t); }).join('') + '</ul>' +
@@ -2160,9 +2200,9 @@
     main.innerHTML = classHead(ctx, 'orak') +
       '<div class="nl-bar">' + (ctx.writable.length ? (lvl.length ? '<button type="button" class="btn primary nl-big" id="nl-lvopen" aria-expanded="false" aria-controls="nl-lvpanel">' + S.t('▶️ Óra indítása') + '</button>' : '') +
         '<a class="btn nl-big" href="#/naplo/o/' + c.id + '/ora/uj">' + S.t('➕ Új óra rögzítése') + '</a>' :
-        '<p class="muted">' + (c.archived ? S.t('Az osztály archivált.') : ctx.subjects.length ? S.t('Nincs olyan tantárgyad ebben az osztályban, amelyet te tanítasz. Vedd fel a Tantárgyak fülön.') : S.t('Először vegyél fel tantárgyat a Tantárgyak fülön.')) + '</p>') +
+        '<p class="muted">' + (c.archived ? S.t('Az osztály archivált.') : ctx.subjects.length ? S.t('Nincs olyan tantárgyad ebben az osztályban, amelyet te tanítasz.') + ' <a href="#/naplo/o/' + c.id + '/tantargyak">' + S.t('📚 Tantárgy felvétele') + '</a>' : S.t('Először add meg fent, mit tanítasz ebben az osztályban.')) + '</p>') +
       '<label class="nl-f nl-sm"><span>' + S.t('Hónap') + '</span><input type="month" id="nl-ym" value="' + ym + '"></label>' +
-      '<label class="nl-f nl-sm"><span>' + S.t('Tantárgy') + '</span><select id="nl-fs"><option value="">' + S.t('mind') + '</option>' + ctx.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === fs ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label></div>' +
+      '<label class="nl-f nl-sm"' + subHid(ctx) + '><span>' + S.t('Tantárgy') + '</span><select id="nl-fs"><option value="">' + S.t('mind') + '</option>' + ctx.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === fs ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label></div>' +
       (lvl.length ? '<div id="nl-lvpanel"' + (params.indit ? '' : ' hidden') + '>' + startFormHtml(lvl, c.id) + '</div>' : '') +
       '<div id="nl-ll">' + loading() + '</div>';
     flash = '';
@@ -2274,7 +2314,7 @@
         '<form id="nl-lf" class="card pad nl-lform" novalidate><div class="nl-lhead">' +
         '<label class="nl-f"><span>' + S.t('Dátum') + '</span><input type="date" id="nl-ld" value="' + date + '" required' + (ro ? ' disabled' : '') + '></label>' +
         '<label class="nl-f"><span>' + S.t('Óra') + '</span><select id="nl-lp"' + (ro ? ' disabled' : '') + '>' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return '<option value="' + i + '"' + (i === per ? ' selected' : '') + '>' + i + '.</option>'; }).join('') + '</select></label>' +
-        '<label class="nl-f"><span>' + S.t('Tantárgy') + '</span><select id="nl-ls"' + (ro ? ' disabled' : '') + '>' + subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === subj ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="nl-f"' + (subs.length <= 1 && (!L || subs.some(function (s) { return s.id === subj; })) ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select id="nl-ls"' + (ro ? ' disabled' : '') + '>' + subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === subj ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
         '<label class="nl-f nl-wide"><span>' + S.t('Az óra témája (nem kötelező)') + '</span><input id="nl-lt" maxlength="200" value="' + esc(L && L.topic || '') + '"' + (ro ? ' disabled' : '') + '></label></div>' +
         (rows.length ? '' : '<p class="nl-msg bad">' + S.t('Az osztályban még nincs diák. Vedd fel őket a Diákok fülön.') + '</p>') +
         '<div id="nl-lgrp">' + grpNote(ctx, subj) + '</div>' +
@@ -2481,7 +2521,7 @@
   function liveList(classes, subjects) {
     return classes.filter(function (c) { return !c.archived; }).map(function (c) {
       var own = c.owner_id === me.id;
-      return { c: c, subs: subjects.filter(function (s) { return s.class_id === c.id && (own || s.teacher_id === me.id); }).sort(function (a, b) { return (a.teacher_id === me.id ? 0 : 1) - (b.teacher_id === me.id ? 0 : 1) || huSort(a.name, b.name); }) };
+      return { c: c, all: subjects.filter(function (s) { return s.class_id === c.id; }), subs: subjects.filter(function (s) { return s.class_id === c.id && (own || s.teacher_id === me.id); }).sort(function (a, b) { return (a.teacher_id === me.id ? 0 : 1) - (b.teacher_id === me.id ? 0 : 1) || huSort(a.name, b.name); }) };
     }).filter(function (x) { return x.subs.length; }).sort(function (a, b) { return huSort(a.c.name, b.c.name); });
   }
   function bellPreview() { var st = bellStarts(); return st.map(function (m, i) { return (i + 1) + '. ' + minHm(m); }).join(' · '); }
@@ -2489,9 +2529,9 @@
     var last = S.store.get('naplo.lastlive', {}) || {}, cur = list.filter(function (x) { return x.c.id === (fixed || last.c); })[0] || list[0], b = bell(), now = new Date();
     var sub = cur.subs.filter(function (s) { return s.id === last.s; })[0] || cur.subs[0];
     return '<form class="card pad nl-lvstart" id="nl-lvf" novalidate><h2>' + S.t('▶️ Óra indítása') + '</h2>' +
-      '<p class="muted">' + S.t('Válaszd ki az osztályt és a tantárgyat, és indítsd el az órát. Óra közben egy koppintással jelölheted a hiányzást, késést, pontot, jegyet, felszerelést, házit – minden azonnal mentődik, és az óra a naptárban az indítás időpontjával jelenik meg.') + '</p>' +
-      '<div class="nl-lvsel">' + (fixed ? '' : '<label class="nl-f"><span>' + S.t('Osztály') + '</span><select id="nl-lvc">' + list.map(function (x) { return '<option value="' + x.c.id + '"' + (x === cur ? ' selected' : '') + '>' + esc(x.c.name) + '</option>'; }).join('') + '</select></label>') +
-      '<label class="nl-f"><span>' + S.t('Tantárgy') + '</span><select id="nl-lvs">' + subOpts(cur, sub) + '</select></label></div>' +
+      '<p class="muted">' + (list.every(function (x) { return x.subs.length <= 1; }) ? S.t('Válaszd ki az osztályt, és indítsd el az órát.') : S.t('Válaszd ki az osztályt (és ha több tantárgyad van benne, a tantárgyat), és indítsd el az órát.')) + ' ' + S.t('Óra közben egy koppintással jelölheted a hiányzást, késést, pontot, jegyet, felszerelést, házit – minden azonnal mentődik, és az óra a naptárban az indítás időpontjával jelenik meg.') + '</p>' +
+      '<div class="nl-lvsel">' + (fixed ? '' : '<label class="nl-f"><span>' + S.t('Osztály') + '</span><select id="nl-lvc">' + list.map(function (x) { return '<option value="' + x.c.id + '"' + (x === cur ? ' selected' : '') + '>' + esc(x.c.name + (x.all && x.all.length ? ' · ' + subNames(x.all) : '')) + '</option>'; }).join('') + '</select></label>') +
+      '<label class="nl-f" id="nl-lvsl"' + (cur.subs.length <= 1 ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select id="nl-lvs">' + subOpts(cur, sub) + '</select></label></div>' +
       '<label class="nl-chk"><input type="checkbox" id="nl-lvo"> <span>' + S.t('🕒 Másik időpont (elmaradt óra pótlása)') + '</span></label>' +
       '<div class="nl-lvwhen" id="nl-lvw" hidden><label class="nl-f nl-sm"><span>' + S.t('Dátum') + '</span><input type="date" id="nl-lvd" value="' + isoDate(now) + '"></label>' +
       '<label class="nl-f nl-sm"><span>' + S.t('Kezdés') + '</span><input type="time" id="nl-lvh" value="' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + '"></label></div>' +
@@ -2520,7 +2560,7 @@
       var d = when(), p = f.querySelector('#nl-lvp');
       p.textContent = isNaN(d) ? '' : S.t('Becsült óraszám: {p}. óra ({d}, {t}) – ha foglalt, a következő szabad.', { p: guessPeriod(d), d: huDate(isoDate(d)) + ' ' + huDay(isoDate(d)), t: pad(d.getHours()) + ':' + pad(d.getMinutes()) });
     }
-    if (cs) cs.addEventListener('change', function () { var x = curX(); ss.innerHTML = subOpts(x, x.subs[0]); });
+    if (cs) cs.addEventListener('change', function () { var x = curX(); ss.innerHTML = subOpts(x, x.subs[0]); f.querySelector('#nl-lvsl').hidden = x.subs.length <= 1; });
     ow.addEventListener('change', function () { wb.hidden = !ow.checked; f.querySelector('.nl-lvgo').textContent = ow.checked ? S.t('▶️ Óra pótlása (indítás a megadott időponttal)') : S.t('▶️ Óra indítása'); hint(); });
     f.addEventListener('input', function (ev) {
       var t = ev.target, k = t.getAttribute && t.getAttribute('data-b');
@@ -2797,7 +2837,7 @@
     function sheetPaint() {
       if (!open) { sheet.hidden = true; sheet.innerHTML = ''; if (grid) grid.style.marginBottom = ''; return; }
       var id = open, a = att[id], s = ctx.stu[id], gl = grs[id] || [];
-      var txtRow = scaleOf(sid).map(function (t) { return gBtn(t[0], t[2], t[3] || t[1]); }).join('');
+      var txtRow = scaleOf(sid).map(function (t) { return gBtn(t[0], esc(tgShort(t[0], tplSub(sid))) + '<small>' + esc(t[1]) + '</small>', tgLong(t[0], tplSub(sid))); }).join('');
       /* 🎨 a gyors menü sorai a sablonom szerinti sorrendben (rejtett sor nem látszik) */
       var PARTS = { jelen: '<div class="nl-lvrow" role="group" aria-label="' + esc(S.t('Jelenlét')) + '">' + ['jelen', 'hianyzik', 'keses'].map(function (v) {
           return '<button type="button" class="nl-lvq q-' + v + (a.st === v ? ' on' : '') + '" data-st="' + v + '" aria-pressed="' + (a.st === v) + '">' + (v === 'jelen' ? '✔ ' + ST.jelen : v === 'hianyzik' ? '❌ ' + ST.hianyzik : '⏰ ' + ST.keses) + '</button>';
@@ -3192,13 +3232,14 @@
   /* 2️⃣ 2. évfolyamon a kiv / jó / mgf / gyt / nfm skála javasolt: ajánló sáv (Tantárgyak fül; Jegyek fülön egyszer, elrejthető).
    * Átállítás után a már beírt KT / JT / MT / FSZ jegyek megmaradnak és érvényesek; az átírásukat egyenként, jóváhagyással ajánljuk fel. */
   var N2M5 = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: 'm_gyt' };
-  function m5Subs(ctx) { return gradeYear(ctx.cls) === 2 && !ctx.cls.archived ? ctx.subjects.filter(function (s) { return s.text_scale !== 'mf5' && (ctx.owner || s.teacher_id === me.id); }) : []; }
+  function m5Subs(ctx) { var y = gradeYear(ctx.cls); return (y === 1 || y === 2) && !ctx.cls.archived ? ctx.subjects.filter(function (s) { return s.text_scale !== 'mf5' && (ctx.owner || s.teacher_id === me.id); }) : []; }
   function m5Offer(main, ctx, box, where, done) {
     if (!box) return;
     var list = m5Subs(ctx), hk = 'naplo.m5aj.' + ctx.cls.id;
     if (!list.length || (where === 'jegyek' && S.store.get(hk, 0))) { box.innerHTML = ''; return; }
-    box.innerHTML = '<section class="card pad nl-m5of" role="note"><p><b>' + S.t('2️⃣ 2. évfolyamon a kiv / jó / mgf / gyt / nfm skála javasolt (5 szint, a „nem felelt meg” – nfm – is).') + '</b></p>' +
-      '<p class="muted">' + esc(S.t('Még a négyszintű (KT / JT / MT / FSZ) skálán: {l}. A már beírt jegyek megmaradnak és érvényesek maradnak.', { l: list.map(function (x) { return x.name; }).join(', ') })) + '</p>' +
+    var y1 = gradeYear(ctx.cls) === 1;
+    box.innerHTML = '<section class="card pad nl-m5of" role="note"><p><b>' + (y1 ? S.t('1️⃣ 1. évfolyamon a kiv / jó / mgf / gyt skála javasolt (4 szint: kiválóan megfelelt, jól megfelelt, megfelelt, gyengén teljesített – nfm nincs).') : S.t('2️⃣ 2. évfolyamon a kiv / jó / mgf / gyt / nfm skála javasolt (5 szint, a „nem felelt meg” – nfm – is).')) + '</b></p>' +
+      '<p class="muted">' + esc(S.t('Még a négyszintű (K / J / M / F) skálán: {l}. A már beírt jegyek megmaradnak és érvényesek maradnak.', { l: list.map(function (x) { return x.name; }).join(', ') })) + '</p>' +
       '<p class="row"><button type="button" class="btn primary" data-m5="go">' + S.t('✔ Átállítás (mindegyik tantárgy)') + '</button> <button type="button" class="btn" data-m5="no">' + S.t('Most nem') + '</button></p><div class="nl-m5res"></div></section>';
     box.onclick = function (ev) {
       var b = ev.target.closest && ev.target.closest('[data-m5]'); if (!b) return;
@@ -3211,9 +3252,9 @@
           (x || []).forEach(function (r) { if (ctx.sub[r.id]) ctx.sub[r.id].text_scale = 'mf5'; }); noteScale(ctx.subjects); S.store.set(hk, 1);
           return fetchAll(function () { return sb.from('naplo_grades').select(GSEL).eq('class_id', ctx.cls.id).in('subject_id', ids).in('text_grade', Object.keys(N2M5)); }).then(function (gs) {
             var n = (x || []).length; gs = gs || [];
-            box.querySelector('.nl-m5of').innerHTML = '<p class="nl-msg ok">' + esc(S.t('✔ {n} tantárgy átállítva a kiv / jó / mgf / gyt / nfm skálára.', { n: n })) + '</p>' +
-              (gs.length ? '<p>' + esc(S.t('{n} korábbi KT / JT / MT / FSZ minősítés megmaradt, és érvényes is marad. Ha szeretnéd, átírhatod őket – nézd át a javaslatot, és csak a bepipáltak változnak:', { n: gs.length })) + '</p>' +
-                '<ul class="nl-m5l">' + gs.map(function (g) { var st = ctx.stu[g.student_id]; return '<li><label class="nl-chk"><input type="checkbox" data-g="' + g.id + '" checked> ' + esc((st ? st.full_name : '?') + ' · ' + (ctx.sub[g.subject_id] || {}).name + ' · ' + huDate(g.date)) + ': <b>' + esc(TEXTGM[g.text_grade][2]) + '</b> → <b>' + esc(TEXTGM[N2M5[g.text_grade]][2]) + '</b></label></li>'; }).join('') + '</ul>' +
+            box.querySelector('.nl-m5of').innerHTML = '<p class="nl-msg ok">' + esc(y1 ? S.t('✔ {n} tantárgy átállítva a kiv / jó / mgf / gyt skálára.', { n: n }) : S.t('✔ {n} tantárgy átállítva a kiv / jó / mgf / gyt / nfm skálára.', { n: n })) + '</p>' +
+              (gs.length ? '<p>' + esc(S.t('{n} korábbi K / J / M / F minősítés megmaradt, és érvényes is marad. Ha szeretnéd, átírhatod őket – nézd át a javaslatot, és csak a bepipáltak változnak:', { n: gs.length })) + '</p>' +
+                '<ul class="nl-m5l">' + gs.map(function (g) { var st = ctx.stu[g.student_id]; return '<li><label class="nl-chk"><input type="checkbox" data-g="' + g.id + '" checked> ' + esc((st ? st.full_name : '?') + ' · ' + (ctx.sub[g.subject_id] || {}).name + ' · ' + huDate(g.date)) + ': <b>' + esc(tgShort(g.text_grade)) + '</b> → <b>' + esc(tgShort(N2M5[g.text_grade])) + '</b></label></li>'; }).join('') + '</ul>' +
                 '<p class="row"><button type="button" class="btn primary" data-m5="conv">' + S.t('✏️ A bepipáltak átírása') + '</button> <button type="button" class="btn" data-m5="keep">' + S.t('Maradjanak így') + '</button></p><div class="nl-m5res"></div>' : '');
             box.__gs = gs; if (done) done('scale');
           });
@@ -3237,7 +3278,8 @@
         return '<option value="' + t.user_id + '"' + (t.user_id === val ? ' selected' : '') + '>' + esc(who(ctx, t.user_id)) + '</option>';
       }).join('') + '</select>';
     }
-    main.innerHTML = classHead(ctx, 'tantargyak') +
+    main.innerHTML = classHead(ctx, 'tantargyak', oneSub(ctx) ? [[S.t('Beállítások'), '#/naplo/o/' + c.id + '/beallitas?ugras=nl-adv'], [S.t('Tantárgy és csoport')]] : null) +
+      (oneSub(ctx) ? '<p class="nl-msg nl-adv1" role="note">' + S.t('🔧 Haladó beállítás: itt nevezheted át a tantárgyat, adhatod át másik tanárnak, állíthatod a szöveges skáláját, és itt bonthatod csoportra (👥 Diákok). Ha ennek az osztálynak mást is tanítasz, inkább hozz létre hozzá külön osztályt (pl. 1.A · Ének).') + '</p>' : '') +
       '<p class="muted">' + S.t('Egy tantárgy óráit a tanára és az osztályfőnök írhatja. A szaktanár csak a saját tantárgyait látja szerkeszthetőnek. A 👥 Diákok gombbal megadhatod, kik járnak az órára (pl. csoportbontásnál) – a jegyek, az órák jelenléte és az értékelés csak őket mutatja.') + '</p>' +
       (ctx.subjects.length ? '<ul class="nl-slist" id="nl-subl">' + ctx.subjects.map(function (s) {
         var mine = ctx.owner || s.teacher_id === me.id;
@@ -3255,7 +3297,7 @@
             (ctx.owner ? '<label class="nl-f nl-sm nl-inl"><span>' + S.t('Tanár') + '</span>' + tsel('nl-tt-' + s.id, s.teacher_id) + '</label>' : '') +
             /* 🅼 szöveges skála (supabase/naplo-14.sql) */
             '<label class="nl-f nl-sm nl-inl nl-tsc"><span>' + S.t('Szöveges skála') + '</span><select id="nl-tsc-' + s.id + '" title="' + esc(S.t('Melyik szöveges minősítést használja ez a tantárgy (jegybeírás, félév, év vége, élő óra, szempontsoros értékelés)?')) + '">' +
-              '<option value="nkt4"' + (m5 ? '' : ' selected') + '>' + S.t('KT/JT/MT/FSZ (alap)') + '</option><option value="mf5"' + (m5 ? ' selected' : '') + '>' + S.t('kiv/jó/mgf/gyt/nfm') + '</option></select></label>' +
+              '<option value="nkt4"' + (m5 ? '' : ' selected') + '>' + S.t('K/J/M/F (alap)') + '</option><option value="mf5"' + (m5 ? ' selected' : '') + '>' + (gradeYear(c) === 1 ? S.t('kiv/jó/mgf/gyt') : S.t('kiv/jó/mgf/gyt/nfm')) + '</option></select></label>' +
             '<button type="button" class="btn nl-danger" data-a="del">' + S.t('🗑 Törlés') + '</button>' : '') + '</div><div class="nl-grp" hidden></div></li>';
       }).join('') + '</ul>' : '<p class="muted card pad">' + S.t('Még nincs tantárgy.') + '</p>') +
       (ro ? '' : '<form class="card pad" id="nl-sf"><h2>' + S.t('➕ Új tantárgy') + '</h2><div class="nl-two"><label class="nl-f"><span>' + S.t('Név') + '</span><input id="nl-sn" maxlength="60" placeholder="' + esc(S.t('pl. Matematika')) + '"></label>' +
@@ -3624,6 +3666,22 @@
   }
 
   /* ---------- ⚙️ Beállítások ---------- */
+  /* 🔧 Haladó: tantárgy és csoport (24. kör) – egy tantárgyas osztályban innen érhető el minden, ami a felső sávból kikerült:
+   * a tantárgy átnevezése / átadása / szöveges skálája és a csoportbontás (📚 Tantárgy és csoport oldal), a tanárok, és ha van,
+   * a régi osztályfőnöki („Általános”) bejegyzések. Semmi nem vész el, csak nem tolakszik elő. */
+  function advBox(ctx, params) {
+    var c = ctx.cls, b = '#/naplo/o/' + c.id, multi = !oneSub(ctx), open = !!(params && params.ugras === 'nl-adv');
+    function scl(s) { return s.text_scale === 'mf5' ? (gradeYear(c) === 1 ? 'kiv / jó / mgf / gyt' : 'kiv / jó / mgf / gyt / nfm') : 'K / J / M / F'; }
+    return '<div id="nl-advm5"></div><details class="card pad nl-adv" id="nl-adv"' + (open || multi ? ' open' : '') + '><summary><b>' + S.t('🔧 Haladó: tantárgy és csoport') + '</b></summary>' +
+      (multi ? '<p class="nl-msg nl-advmulti" role="note">' + esc(S.t('Ebben az osztályban több tantárgy van: {l}. Mindegyik a régi módon működik – a fejlécben a 📚 tantárgyváltó gombbal (és a Jegyek, Értékelés oldalon a választóval) válthatsz köztük. Ha egy osztálynak csak egy dolgot tanítasz, új osztálynál már csak egy tantárgyat kérdezünk (pl. 1.A · Angol, 1.A · Ének külön osztály).', { l: subNames(ctx.subjects) })) + '</p>' : '') +
+      (ctx.subjects.length ? '<ul class="nl-advl">' + ctx.subjects.map(function (s) {
+        return '<li><b>' + esc(s.name) + '</b> · ' + esc(s.teacher_id ? S.t('tanár: {t}', { t: who(ctx, s.teacher_id) + (s.teacher_id === me.id ? ' ' + S.t('(te)') : '') }) : S.t('nincs tanár kiosztva')) + ' · ' + esc(S.t('szöveges skála: {l}', { l: scl(s) })) + ' · ' +
+          (hasGrp(ctx, s.id) ? esc(S.t('👥 Diákok: {n} / {m}', { n: stuFor(ctx, s.id).length, m: stuFor(ctx, null).length })) : esc(S.t('👥 Diákok: egész osztály'))) + '</li>';
+      }).join('') + '</ul>' : '<p class="muted">' + S.t('Még nincs tantárgy.') + '</p>') +
+      '<p class="row"><a class="btn" href="' + b + '/tantargyak">' + S.t('📚 Tantárgy és csoport: átnevezés, átadás, skála, csoportbontás') + '</a> <a class="btn" href="' + b + '/tanarok">' + S.t('👩‍🏫 Tanárok, szaktanár meghívása') + '</a>' +
+      ' <a class="btn" href="' + b + '/ertekeles?t=alt">' + S.t('👩‍🏫 Osztályfőnöki értékelés (tantárgy nélkül)') + '</a></p>' +
+      '</details>';
+  }
   function tabSettings(main, ctx, params) {
     var c = ctx.cls;
     main.innerHTML = classHead(ctx, 'beallitas') + '<section class="card pad nl-tplclsb" id="nl-tplcls">' + loading() + '</section>' + (ctx.owner ?
@@ -3632,14 +3690,16 @@
       '<p><button class="btn primary" type="submit">' + S.t('✔ Mentés') + '</button></p></form>' +
       '<form class="card pad" id="nl-xf"><h2>' + S.t('📨 Szülői igazolás keret') + '</h2><p class="muted">' + S.t('Hány tanítási napot igazolhat a szülő egy tanévben? Ezt az iskola házirendje határozza meg (gyakori érték: 3 nap). A napló csak figyelmeztet, ha egy igazolással túllépnék – nem tiltja.') + '</p>' +
       '<div class="nl-inline"><label class="nl-f nl-sm"><span>' + S.t('Nap / tanév') + '</span><input type="number" id="nl-xd" min="0" max="30" inputmode="numeric" value="' + esc(c.excuse_days == null ? 3 : c.excuse_days) + '"></label>' +
-      '<button class="btn" type="submit">' + S.t('✔ Mentés') + '</button></div>' + msgBox('nl-xm') + '</form>' +
+      '<button class="btn" type="submit">' + S.t('✔ Mentés') + '</button></div>' + msgBox('nl-xm') + '</form>' + advBox(ctx, params) +
       '<section class="card pad"><h2>' + S.t('🗄 Archiválás') + '</h2><p class="muted">' + S.t('Az archivált osztály csak olvasható (pl. a tanév végén): nem rögzíthető bele óra, és nem lehet hozzá kódot beváltani. Bármikor visszaállítható.') + '</p>' +
       '<p><button type="button" class="btn" id="nl-arch">' + (c.archived ? S.t('↩ Visszaállítás') : S.t('🗄 Archiválás')) + '</button></p></section>' +
       '<section class="card pad nl-dz"><h2>' + S.t('🗑 Az osztály törlése') + '</h2><p>' + S.t('A törlés VÉGLEGES, és nem vonható vissza: az osztály összes diákja, órája, jelenléti adata, feljegyzése, jegye, a szülői / diák kapcsolatok, a meghívókódok és a módosítási napló is törlődik a szerverről. Előtte érdemes letölteni a havi összesítőket (CSV).') + '</p>' +
       '<p><button type="button" class="btn nl-danger" id="nl-delc">' + S.t('🗑 Osztály végleges törlése') + '</button></p></section>'
-      : '<section class="card pad"><p>' + S.t('Az osztály beállításait az osztályfőnök módosíthatja. Ha már nem tanítasz itt, a Tanárok fülön kiléphetsz.') + '</p></section>') + msgBox('nl-em');
+      : '<section class="card pad"><p>' + S.t('Az osztály beállításait az osztályfőnök módosíthatja. Ha már nem tanítasz itt, a Tanárok fülön kiléphetsz.') + '</p></section>' + advBox(ctx, params)) + msgBox('nl-em');
     flash = '';
     tplClassBox(main, ctx);
+    m5Offer(main, ctx, main.querySelector('#nl-advm5'), 'beallitas');
+    if (params && params.ugras === 'nl-adv' && S.scrollToPart) setTimeout(function () { if (main.querySelector('#nl-adv')) S.scrollToPart('#nl-adv'); }, 60);
     if (params && params.ugras === 'nl-tplcls' && S.scrollToPart) setTimeout(function () { if (main.querySelector('#nl-tplcls')) S.scrollToPart('#nl-tplcls'); }, 60);
     if (!ctx.owner) return;
     main.querySelector('#nl-ef').addEventListener('submit', function (ev) {
@@ -3690,16 +3750,11 @@
      Az alapsúly típusváltáskor magától beáll, amíg a tanár kézzel át nem írta. */
   var DEFW = { temazaro: 150, dolgozat: 100, felelet: 100, orai: 50, gyakorlati: 100, projekt: 100, hazi: 100, egyeb: 100 };
   var GCAT_ORDER = ['temazaro', 'dolgozat', 'felelet', 'orai', 'gyakorlati', 'projekt', 'hazi', 'egyeb'];
-  /* 🔷 jegytípus ALAKZATA (23. kör): a csempe maga az alakzat, a típus színével kitöltve – sok jegynél is egy pillantásra
-     látszik, melyik témazáró, melyik röpdolgozat. A szöveges minősítés is ezt kapja (a betű mondja meg a szintet). */
-  var SHAPES = [['neg', S.t('■ négyzet')], ['romb', S.t('◆ rombusz')], ['har', S.t('▲ háromszög')], ['hat', S.t('⬢ hatszög')], ['kor', S.t('● kör')],
-    ['nyolc', S.t('⯃ nyolcszög')], ['ot', S.t('⬟ ötszög')], ['pajzs', S.t('⛊ pajzs')], ['csil', S.t('★ csillag')], ['lek', S.t('▬ lekerekített')]];
-  var SHPM = {}; SHAPES.forEach(function (x) { SHPM[x[0]] = x[1]; });
-  var SHP0 = { temazaro: 'neg', dolgozat: 'romb', felelet: 'har', orai: 'hat', hazi: 'kor', gyakorlati: 'nyolc', projekt: 'pajzs', egyeb: 'lek' };
-  function shpOf(k, d) { var c = d && d.cats && d.cats[k]; return (c && SHPM[c.s] && c.s) || SHP0[k] || 'lek'; }
-  function shpName(s) { return SHPM[s] || ''; }
-  /* kis alakzat (jelmagyarázat, sablonlista): a típus színével */
-  function shpMini(k, d, big) { var c = d && d.cats[k], cc = c && c.c && c.c !== TCOL[k] ? ' style="--tc:' + c.c + '"' : ''; return '<span class="nl-gshp gsh-' + shpOf(k, d) + ' gc-' + k + (big ? ' big' : '') + '"' + cc + ' aria-hidden="true"></span>'; }
+  /* ■ jegytípus SZÍNE (24. kör): minden jegy egyforma, lekerekített négyzet csempe – a kitöltés a típus színe (témazáró,
+     röpdolgozat, szóbeli …), a felirat a jegy (szám vagy a szöveges minősítés rövid betűje). A 23. kör alakzatait a tanárok
+     túl bonyolultnak találták: a sablonban tárolt „s” (alakzat) mezőt figyelmen kívül hagyjuk (import / export nem törik). */
+  /* kis színes négyzet (jelmagyarázat, sablonlista, hiányzó dolgozatok): a típus színével */
+  function shpMini(k, d, big) { var c = d && d.cats[k], cc = c && c.c && c.c !== TCOL[k] ? ' style="--tc:' + c.c + '"' : ''; return '<span class="nl-gsq gc-' + k + (big ? ' big' : '') + '"' + cc + ' aria-hidden="true"></span>'; }
   /* két szín hasonlósága (CIE76 ΔE a Lab térben): 20 alatt könnyen összetéveszthető */
   function hexLab(h) {
     var r = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
@@ -3715,25 +3770,28 @@
     return out;
   }
   function catName(k, d) { var c = catOf(k, d); return c ? c.l : ''; }
-  /* 🎨 jelmagyarázat – list: [{ d: sablon, label }] (több tanár eltérő sablonnal: tanáronként); force: mindig nyitva (előnézet) */
+  /* 🎨 jelmagyarázat – list: [{ d: sablon, label, sc: a tantárgy szöveges skálája (scaleOf) }] (több tanár eltérő sablonnal:
+     tanáronként); force: mindig nyitva (előnézet). Egyszerű színes négyzetek; alatta a rövid betűk jelentése. */
+  function abbrLine(sc, d) { return sc.map(function (t) { return tgShort(t[0], d) + ' = ' + String(t[1]).toLowerCase(); }).join(', '); }
   function gLegend(list, force, edit) {
     list = list && list.length ? list : [{ d: tplBase() }];
     var hid = S.store.get('naplo.jlm', null), multi = list.length > 1;
     return list.map(function (x) {
       var d = x.d || tplBase(), open = force || (hid == null ? d.look.leg : !hid);
       var tsl = ['nkt4', 'mf5'].map(function (sc) {
-        return (sc === 'mf5' ? TEXTG5 : TEXTG).filter(function (t) { var y = d.ts[sc][t[0]]; return y.c || y.d; }).map(function (t) {
-          var y = d.ts[sc][t[0]]; return '<li>' + (y.c ? '<span class="nl-gdot" style="--tc:' + y.c + '" aria-hidden="true"></span>' : '') + '<b>' + esc(t[2]) + '</b> ' + esc(t[1]) + (y.d ? ' <small class="muted">– ' + esc(y.d) + '</small>' : '') + '</li>';
+        return (sc === 'mf5' ? TEXTG5 : TEXTG).filter(function (t) { var y = d.ts[sc][t[0]]; return y.d; }).map(function (t) {
+          var y = d.ts[sc][t[0]]; return '<li><b>' + esc(tgShort(t[0], d)) + '</b> ' + esc(t[1]) + (y.d ? ' <small class="muted">– ' + esc(y.d) + '</small>' : '') + '</li>';
         }).join('');
       }).join('') + PONTG.filter(function (t) { return d.pont[t[0]].c || d.pont[t[0]].d; }).map(function (t) {
         var y = d.pont[t[0]]; return '<li>' + (y.c ? '<span class="nl-gdot" style="--tc:' + y.c + '" aria-hidden="true"></span>' : t[2] + ' ') + esc(t[1]) + (y.d ? ' <small class="muted">– ' + esc(y.d) + '</small>' : '') + '</li>';
       }).join('');
-      return '<details class="nl-glegend"' + (open ? ' open' : '') + '><summary>' + (multi && x.label ? S.t('🎨 Jelmagyarázat – {n}', { n: esc(x.label) }) : S.t('🔷 Jelmagyarázat: a jegy alakzata és színe a típusát mutatja')) + (x.who ? ' <span class="nl-tplwho">· ' + x.who + '</span>' : '') + '</summary><ul>' +
-        GCAT_ORDER.filter(function (k) { return !d.cats[k].h; }).map(function (k) { var c = d.cats[k]; return '<li>' + shpMini(k, d) + esc(c.l) + ' <small class="muted nl-legs">' + esc(shpName(shpOf(k, d))) + '</small> <small class="nl-legw' + (c.w !== 100 ? ' nz' : '') + '">' + S.t('súly {w}', { w: wLab(c.w) }) + (c.w !== 100 && WSHORT[c.w] ? ' · ' + WSHORT[c.w] : '') + '</small></li>'; }).join('') +
-        '</ul>' + (tsl ? '<ul class="nl-gleg2">' + tsl + '</ul>' : '') +
+      var scs = x.sc ? [x.sc] : [TEXTG, TEXTG5];
+      return '<details class="nl-glegend"' + (open ? ' open' : '') + '><summary>' + (multi && x.label ? S.t('🎨 Jelmagyarázat – {n}', { n: esc(x.label) }) : S.t('🎨 Jelmagyarázat: a jegy színe a típusát mutatja')) + (x.who ? ' <span class="nl-tplwho">· ' + x.who + '</span>' : '') + '</summary><ul>' +
+        GCAT_ORDER.filter(function (k) { return !d.cats[k].h; }).map(function (k) { var c = d.cats[k]; return '<li>' + shpMini(k, d) + esc(c.l) + ' <small class="nl-legw' + (c.w !== 100 ? ' nz' : '') + '">' + S.t('súly {w}', { w: wLab(c.w) }) + (c.w !== 100 && WSHORT[c.w] ? ' · ' + WSHORT[c.w] : '') + '</small></li>'; }).join('') +
+        '</ul>' + scs.map(function (sc) { return '<p class="nl-legab">' + esc(abbrLine(sc, d)) + '</p>'; }).join('') + (tsl ? '<ul class="nl-gleg2">' + tsl + '</ul>' : '') +
         (d.pts.filter(function (p) { return p.v; }).length ? '<ul class="nl-gleg2 nl-legpt">' + d.pts.filter(function (p) { return p.v; }).map(function (p) { return '<li><span class="nl-famc' + (p.s === '+' ? ' pos' : p.s === '-' ? ' neg' : '') + '"' + (p.c ? ' style="--fc:' + p.c + '"' : '') + ' aria-hidden="true">' + esc(p.i) + '</span> <b>' + esc(p.l) + '</b>' + (p.d ? ' <small class="muted">– ' + esc(p.d) + '</small>' : '') + '</li>'; }).join('') + '</ul>' : '') +
-        '<p class="muted nl-hint nl-legtv">' + S.t('Az átlagban a szöveges minősítés így számít: {a}; {b}.', { a: TEXTG.map(function (t) { return t[2] + ' = ' + fmtNum(tvOf(t[0], d)); }).join(', '), b: TEXTG5.map(function (t) { return t[2] + ' = ' + fmtNum(tvOf(t[0], d)); }).join(', ') }) + ' ' + S.t('A pontok és a feljegyzések nem számítanak bele.') + '</p>' +
-        '<p class="muted nl-hint nl-legts">' + S.t('Minden jegytípusnak saját alakzata és színe van (pl. ■ témazáró, ◆ röpdolgozat, ▲ szóbeli felelet, ⬢ órai munka) – a szöveges minősítés is ezt kapja, a szintet a betű mutatja (KT, JT, MT, FSZ, ill. kiv, jó, mgf, gyt, nfm). A súlyt (ha nem normál) a jobb alsó sarokban lévő kis jel mutatja (pl. ×1½). A típus és a pontos súly a jegyre mutatva is látszik.') +
+        '<p class="muted nl-hint nl-legtv">' + S.t('Az átlagban a szöveges minősítés így számít: {a}.', { a: scs.map(function (sc) { return sc.map(function (t) { return tgShort(t[0], d) + ' = ' + fmtNum(tvOf(t[0], d)); }).join(', '); }).join('; ') }) + ' ' + S.t('A pontok és a feljegyzések nem számítanak bele.') + '</p>' +
+        '<p class="muted nl-hint nl-legts">' + S.t('Minden jegy egyforma négyzet: a színe mutatja, milyen fajta (pl. témazáró, röpdolgozat, szóbeli felelet, órai munka), a felirata a jegyet – szöveges minősítésnél a rövid betűt. A súlyt (ha nem normál) a jobb alsó sarokban lévő kis jel mutatja (pl. ×1½). A jegyre mutatva a típus, a teljes név és a pontos súly is látszik.') +
         (edit ? ' <a href="' + edit + '">' + S.t('🎨 Színek, feliratok módosítása') + '</a>' : '') + '</p></details>';
     }).join('');
   }
@@ -3820,10 +3878,29 @@
   /* a tantárgyak skálája (tantárgy id → 'mf5'); a naplo-14.sql nélkül minden tantárgy a négyszintűt használja */
   var SUBSCALE = {};
   function noteScale(list) { (list || []).forEach(function (s) { if (s && s.id) SUBSCALE[s.id] = s.text_scale === 'mf5' ? 'mf5' : ''; }); return list; }
-  function scaleOf(sid) { return SUBSCALE[sid] === 'mf5' ? TEXTG5 : TEXTG; }
+  function scaleOf(sid) { return SUBSCALE[sid] === 'mf5' ? (SUBY[sid] === 1 ? TEXTG5_4 : TEXTG5) : TEXTG; }
   function scaleKeys(sc) { return sc.map(function (k) { return k[2]; }).join(', '); }
+  /* ⌨️ a félévi / év végi gyorsbillentyűk súgója: a szintek száma szerint (1. évfolyamon 4: kiv / jó / mgf / gyt), a rövid betűkkel */
+  function kbdHint(sc, pts, d) {
+    var n = sc.length, l = sc.map(function (t) { return tgShort(t[0], d); }).join(', ');
+    return pts ? S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–{n} billentyűt ({l}), a(z) {p}-t (🔴 piros pont) vagy a(z) {f}-t (⚫ fekete pont) – a következő diákra ugrik. A „–” = nincs értékelés.', { n: n, l: l, p: n + 1, f: n + 2 })
+      : S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–{n} billentyűt ({l}) – a következő diákra ugrik. A „–” = nincs értékelés.', { n: n, l: l });
+  }
   /* a teljes név (tooltip, lista, export): „Kiválóan teljesített”, ill. „kiv – Kiválóan megfelelt” */
   function tgFull(k) { var t = TEXTGM[k]; return t ? t[3] || t[1] : '?'; }
+  /* ✂️ a csempén a szöveges minősítés legrövidebb alakja (24. kör): K / J / M / F, ill. kiv / jó / mgf / gyt / nfm – a sablonban
+     szintenként átírható („rövidítés”, 1–3 karakter). A tooltipben és a gombokon a teljes név is: „K – Kiválóan teljesített”. */
+  var TSHORT = { kivalo: 'K', jol: 'J', megfelelt: 'M', felzarkozas: 'F', m_kiv: 'kiv', m_jo: 'jó', m_mgf: 'mgf', m_gyt: 'gyt', m_nfm: 'nfm' };
+  function tgShort(k, d) {
+    var t = TEXTGM[k]; if (!t) return '?'; if (isPont(k)) return t[2];
+    var sc = isM5(k) ? 'mf5' : 'nkt4', y = ((d || tplBase()).ts[sc] || {})[k];
+    return (y && y.a) || TSHORT[k] || t[2];
+  }
+  function tgLong(k, d) { var t = TEXTGM[k]; return !t ? '?' : isPont(k) ? t[1] : tgShort(k, d) + ' – ' + t[1]; }
+  /* 1️⃣ 1. évfolyamon a kiv / jó / mgf / gyt skála négyszintű – „nem felelt meg” (nfm) nincs; 2. évfolyamtól ötszintű */
+  var TEXTG5_4 = TEXTG5.slice(0, 4);
+  function isMsc(sc) { return sc === TEXTG5 || sc === TEXTG5_4; }
+  var SUBY = {};
   /* 🔢 szöveges minősítés → szám („mit hányasnak számítok” – a sablonban szerkeszthető, 1–5, tizedes is lehet): így a
    * szöveges minősítés is beszámít a súlyozott átlagba. A 🔴 piros / ⚫ fekete pont, a saját pontok és a feljegyzések NEM. */
   /* a szöveges minősítés alapszíne (B változat): a szint színe tölti ki a csempét, a típust a sarokban lévő pötty mutatja */
@@ -3846,7 +3923,7 @@
     (sc || TEXTG).forEach(function (t) { var x = Math.abs(tvOf(t[0], d) - a); if (x < bd - 1e-9) { bd = x; best = t[0]; } });
     return best;
   }
-  function lvShortOf(k) { return k && TEXTGM[k] ? TEXTGM[k][2] : ''; }
+  function lvShortOf(k, d) { return k && TEXTGM[k] ? tgShort(k, d) : ''; }
   /* 1. évfolyamon (és 2. évfolyamon, ha csak szöveges minősítése van) az átlag csak segédszám – osztályzat nincs (Nkt. 54. §) */
   function helperOnly(st, cls) { var y = gradeYear(cls); return st.k > 0 && (y === 1 || (y === 2 && !st.n)); }
   /* a szintet is mutatjuk („4,30 → JT”), ha főleg szöveges minősítése van, vagy ha segédszám */
@@ -3903,15 +3980,19 @@
   function gBad(cls, g) {
     var y = gradeYear(cls); if (!y || !g) return false;
     var p = isPont(g.text_grade), v = g.value != null && g.value !== '';
-    return (y === 1 ? v || (g.kind !== 'evkozi' && p) : y === 2 ? (g.kind === 'felevi' && v) || p : p) ||
+    return (y === 1 ? v || (g.kind !== 'evkozi' && p) || g.text_grade === 'm_nfm' : y === 2 ? (g.kind === 'felevi' && v) || p : p) ||
       /* 🅼 1–2. évfolyam félévi / év végi: a kiv / jó / mgf / gyt / nfm skála csak az ezt használó tantárgynál (naplo-14.sql) */
       (y <= 2 && g.kind !== 'evkozi' && isM5(g.text_grade) && SUBSCALE[g.subject_id] !== 'mf5');
   }
   function gBadV(cls, kind, v, sid) { return !!v && gBad(cls, /^[1-5]$/.test(v) ? { kind: kind, value: +v, subject_id: sid } : { kind: kind, text_grade: v, subject_id: sid }); }
-  function badTip(cls) { return S.t('⚠️ Nem felel meg a(z) {y}. évfolyam értékelési szabályának (Nkt. 54. §) – régebben került be. Írd át.', { y: gradeYear(cls) }); }
+  function badTip(cls, g) {
+    if (g && g.text_grade === 'm_nfm' && gradeYear(cls) === 1) return S.t('⚠️ 1. évfolyamon nincs nfm (nem felelt meg) – a skála: kiv / jó / mgf / gyt. Régebben került be: írd át (pl. gyt – gyengén teljesített).');
+    return S.t('⚠️ Nem felel meg a(z) {y}. évfolyam értékelési szabályának (Nkt. 54. §) – régebben került be. Írd át.', { y: gradeYear(cls) });
+  }
   /* javasolt átírás osztályzatról szöveges minősítésre (a tanár átnézi, és ő ment) */
   var G2T = { 5: 'kivalo', 4: 'jol', 3: 'megfelelt', 2: 'megfelelt', 1: 'felzarkozas' };
   var G2T5 = { 5: 'm_kiv', 4: 'm_jo', 3: 'm_mgf', 2: 'm_gyt', 1: 'm_nfm' };
+  var G2T5_1 = { 5: 'm_kiv', 4: 'm_jo', 3: 'm_mgf', 2: 'm_gyt', 1: 'm_gyt', m_nfm: 'm_gyt' };
   /* pontok darabszáma (pl. 🔴3 ⚫1) */
   function pontCnt(list) { var o = { p: 0, f: 0 }; list.forEach(function (g) { if (g.kind === 'evkozi' && g.text_grade === 'piros_pont') o.p++; else if (g.kind === 'evkozi' && g.text_grade === 'fekete_pont') o.f++; }); return o; }
   function pontHtml(list) {
@@ -3998,28 +4079,28 @@
   /* bukásveszély: átlag 2,00 alatt, vagy sok elégtelen (legalább 3, vagy a jegyek harmada) */
   function atRisk(st) { return st.n > 0 && (r2(st.avg) < 2 || st.dist[1] >= 3 || (st.n >= 4 && st.dist[1] * 3 >= st.n)); }
   function gClass(a) { return a == null ? '' : ' g' + suggest(a).g; }
-  function gText(g) { return g.value ? g.value + ' (' + GNAME[g.value] + ')' : tgFull(g.text_grade); }
+  function gText(g, d) { return g.value ? g.value + ' (' + GNAME[g.value] + ')' : tgLong(g.text_grade, d || tplOf(g)); }
   /* a típus és a súly szövegesen is (színvakoknak, képernyőolvasónak): „Témazáró · 150% · 2026. 12. 26. · 5 (jeles)” */
   function gTitle(g, d) {
     var ev = g.kind === 'evkozi';
     d = d || tplOf(g);
     var y = g.text_grade ? tsOf(g.text_grade, d) : null;
     var nv = ev && !isPont(g.text_grade) ? gNum(g, d) : null;
-    return [ev ? catName(g.category, d) : TERM[g.kind], ev && !isPont(g.text_grade) ? S.t('súly: {w}', { w: wLab(+g.weight || 100) }) : '', huDate(g.date), gText(g),
+    return [ev ? catName(g.category, d) : TERM[g.kind], ev && !isPont(g.text_grade) ? S.t('súly: {w}', { w: wLab(+g.weight || 100) }) : '', huDate(g.date), gText(g, d),
       nv != null && !g.value ? S.t('az átlagban: {v}', { v: fmtNum(nv) }) : '', y && y.d ? y.d : '', g.topic || ''].filter(Boolean).join(' · ');
   }
   /* d: a sablon (alapból a jegy tantárgyának tanáráé) – a beépítettől eltérő szín inline CSS-változóként */
   function gChip(g, btn, bad, d, extra) {
     d = d || tplOf(g);
-    var txt = g.value ? String(g.value) : (TEXTGM[g.text_grade] || [0, 0, '?'])[2], ev = g.kind === 'evkozi', st = [];
+    var txt = g.value ? String(g.value) : TEXTGM[g.text_grade] ? tgShort(g.text_grade, d) : '?', ev = g.kind === 'evkozi', st = [];
     var cc = ev && DEFW[g.category] && !isPont(g.text_grade) ? d.cats[g.category] : null;
-    /* évközi jegy: a típus alakzata és színe (szám és szöveges minősítés is); a szintet a betű mondja meg */
-    var tc = cc ? ' gc gsh gsh-' + shpOf(g.category, d) + ' gc-' + g.category : '';
+    /* évközi jegy: egyforma négyzet a típus színével (szám és szöveges minősítés is); a szintet a rövid betű mondja meg */
+    var tc = cc ? ' gc gsq gc-' + g.category : '';
     if (cc && cc.c !== TCOL[g.category]) st.push('--tc:' + cc.c, '--tf:' + fgOn(cc.c));
     if (cc && lum(cc.c) < 0.02) tc += ' gdk';
     var y = g.text_grade ? tsOf(g.text_grade, d) : null, yc = cc ? '' : (y && y.c) || (!isPont(g.text_grade) && TSDEF[g.text_grade]) || '';
     if (yc) { st.push('--gc:' + yc, '--gf:' + fgOn(yc)); tc += ' gtc'; }
-    var cls = 'nl-g' + (g.value ? ' g' + g.value : isPont(g.text_grade) ? ' gt gp ' + g.text_grade : isM5(g.text_grade) ? ' gt gm' : ' gt') + tc + (ev && g.weight >= 200 ? ' gw2' : ev && g.weight < 100 ? ' gw0' : '') + (ev ? '' : ' gk') + (d.look.shape && !cc ? ' gs-' + d.look.shape : '') + (bad ? ' nl-gbad' : '') + (extra ? ' ' + extra : '');
+    var cls = 'nl-g' + (g.value ? ' g' + g.value : isPont(g.text_grade) ? ' gt gp ' + g.text_grade : isM5(g.text_grade) ? ' gt gm' : ' gt') + tc + (ev && g.weight >= 200 ? ' gw2' : ev && g.weight < 100 ? ' gw0' : '') + (ev ? '' : ' gk') + (bad ? ' nl-gbad' : '') + (extra ? ' ' + extra : '');
     var inner = esc(txt) + (ev && !isPont(g.text_grade) && +g.weight !== 100 ? '<sup class="nl-gw">' + (WSHORT[g.weight] || g.weight + '%') + '</sup>' : '');
     var tip = esc(gTitle(g, d) + (bad ? ' · ' + bad : '')), sty = st.length ? ' style="' + st.join(';') + '"' : '';
     return btn ? '<button type="button" class="' + cls + '"' + sty + ' data-g="' + g.id + '" title="' + tip + '" aria-label="' + tip + '">' + inner + '</button>'
@@ -4180,7 +4261,7 @@
   function gtColor(k, d) { var y = k ? tsOf(k, d || tplBase()) : null; return (y && y.c) || (!isPont(k) && TSDEF[k]) || ''; }
   function gtSty(k, d) { var c = gtColor(k, d); return c ? ' style="--gc:' + c + ';--gf:' + fgOn(c) + '"' : ''; }
   function gradeBtns(cur, text, pts, sc, d) {
-    var opts = text ? (sc || TEXTG).concat(pts ? PONTG : []).map(function (t, i) { return [t[0], t[2], t[3] || t[1], i + 1]; }) : [1, 2, 3, 4, 5].map(function (v) { return [String(v), String(v), GNAME[v], v]; });
+    var opts = text ? (sc || TEXTG).concat(pts ? PONTG : []).map(function (t, i) { return [t[0], tgShort(t[0], d), tgLong(t[0], d), i + 1]; }) : [1, 2, 3, 4, 5].map(function (v) { return [String(v), String(v), GNAME[v], v]; });
     return '<button type="button" class="nl-gb g0' + (cur == null || cur === '' ? ' on' : '') + '" data-v="" aria-pressed="' + (cur == null || cur === '') + '" title="' + esc(S.t('nincs jegy')) + '">–</button>' +
       opts.map(function (o) {
         var on = String(cur) === o[0];
@@ -4373,8 +4454,8 @@
     if (!sid) {
       /* még nincs tantárgy: itt helyben felvehető (enélkül nem lehetne jegyet adni) */
       main.innerHTML = classHead(ctx, 'jegyek') + (c.archived ? '<p class="muted card pad">' + S.t('Ebben az osztályban nincs tantárgy.') + '</p>' :
-        '<form class="card pad" id="nl-gqs"><h2>' + S.t('🔢 Jegyadás – első lépés: tantárgy') + '</h2><p class="muted">' + S.t('A jegyek tantárgyanként kerülnek a naplóba. Add meg, mit tanítasz ennek az osztálynak (később a 📚 Tantárgyak fülön többet is felvehetsz).') + '</p>' +
-        '<label class="nl-f"><span>' + S.t('Tantárgy neve') + '</span><input id="nl-gqn" maxlength="60" placeholder="' + esc(S.t('pl. Angol nyelv')) + '"></label><p><button class="btn primary nl-big" type="submit">' + S.t('➕ Tantárgy felvétele és jegyadás') + '</button></p>' + msgBox('nl-gqm') + '</form>');
+        '<form class="card pad" id="nl-gqs"><h2>' + S.t('🔢 Jegyadás – első lépés: tantárgy') + '</h2><p class="muted">' + S.t('Add meg, mit tanítasz ennek az osztálynak – a jegyek ehhez kerülnek a naplóba.') + '</p>' +
+        '<label class="nl-f"><span>' + S.t('📚 Mit tanítasz ebben az osztályban?') + '</span><input id="nl-gqn" maxlength="60" placeholder="' + esc(S.t('pl. Angol')) + '" value="' + esc(newSubDef(null)) + '"></label><p><button class="btn primary nl-big" type="submit">' + S.t('➕ Tantárgy felvétele és jegyadás') + '</button></p>' + msgBox('nl-gqm') + '</form>');
       var qf = main.querySelector('#nl-gqs');
       if (qf) qf.addEventListener('submit', function (ev) {
         ev.preventDefault();
@@ -4390,7 +4471,7 @@
     S.store.set('naplo.gsub', { c: c.id, s: sid });
     var ro = !ctx.canWrite(sid), subName = ctx.sub[sid].name;
     main.innerHTML = classHead(ctx, 'jegyek') +
-      '<div class="nl-bar"><label class="nl-f nl-sm"><span>' + S.t('Tantárgy') + '</span><select id="nl-gsub">' + ctx.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(subLabel(s)) + (ctx.canWrite(s.id) ? '' : ' 👁') + '</option>'; }).join('') + '</select></label>' +
+      '<div class="nl-bar"><label class="nl-f nl-sm"' + subHid(ctx) + '><span>' + S.t('Tantárgy') + '</span><select id="nl-gsub">' + ctx.subjects.map(function (s) { return '<option value="' + s.id + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(subLabel(s)) + (ctx.canWrite(s.id) ? '' : ' 👁') + '</option>'; }).join('') + '</select></label>' +
       periodSel('nl-gper', f) + '<button type="button" class="btn" id="nl-gcsv" disabled>' + S.t('⬇ CSV') + '</button></div>' +
       (ro ? '<p class="nl-msg">' + S.t('👁 Ezt a tantárgyat csak a tanára és az osztályfőnök írhatja – te csak olvasod.') + '</p>' :
         '<div class="nl-bar nl-gact"><button type="button" class="btn primary nl-big" id="nl-gquick" aria-expanded="false">' + S.t('📝 Több diák egyszerre') + '</button>' +
@@ -4399,7 +4480,7 @@
         '<a class="btn" href="' + base + '/jegy/felevi?t=' + sid + '">' + S.t('🎓 Félévi jegyek') + '</a><a class="btn" href="' + base + '/jegy/evvegi?t=' + sid + '">' + S.t('🏁 Év végi jegyek') + '</a>' + denseTg('nl-gdense') + '</div>' +
         '<p class="muted nl-hint">' + S.t('Egy diáknak külön jegyet (pl. feleletet) a neve melletti ＋ gombbal adhatsz; egy jegyre kattintva módosíthatod vagy törölheted. Több diáknak egyszerre: 📝 (gépelve) vagy 🎤 (felmondva).') + '</p>') +
       (ro ? '<div class="nl-bar">' + denseTg('nl-gdense') + '</div>' : '') +
-      ruleNote(c) + grpNote(ctx, sid) + gLegend([{ d: tplSub(sid), who: tplWho(ctx, sid) }], false, ctx.sub[sid] && ctx.sub[sid].teacher_id === me.id ? '#/naplo/o/' + c.id + '/beallitas?ugras=nl-tplcls' : '') + msgBox('nl-gtm') + histSlot(c.id) + '<div id="nl-m5box"></div><div id="nl-gtool"></div><div id="nl-gw">' + loading() + '</div>';
+      ruleNote(c) + grpNote(ctx, sid) + gLegend([{ d: tplSub(sid), who: tplWho(ctx, sid), sc: scaleOf(sid) }], false, ctx.sub[sid] && ctx.sub[sid].teacher_id === me.id ? '#/naplo/o/' + c.id + '/beallitas?ugras=nl-tplcls' : '') + msgBox('nl-gtm') + histSlot(c.id) + '<div id="nl-m5box"></div><div id="nl-gtool"></div><div id="nl-gw">' + loading() + '</div>';
     flash = '';
     denseBind(main, 'nl-gdense');
     m5Offer(main, ctx, main.querySelector('#nl-m5box'), 'jegyek', function (k) { if (k === 'conv' && lastRoute && t0 === tok) route(main, lastRoute.seg, lastRoute.params); });
@@ -4511,7 +4592,7 @@
           d.rows.map(function (x) {
             var cl = (x.risk ? ' nl-risk' : '') + (isOut(ctx, sid, x.s) ? ' nl-out' : '');
             return '<tr data-sid="' + x.s.id + '"' + (cl ? ' class="' + cl.slice(1) + '"' : '') + '><th scope="row"><a href="' + base + '/diak/' + x.s.id + '?nezet=jegyek&f=' + f + '">' + esc(x.s.full_name) + '</a>' + outNote(ctx, sid, x.s) + '</th>' +
-              '<td class="nl-gcell" data-l="' + esc(S.t('Jegyek')) + '"><div class="nl-gchips">' + gChipRow(x.o.ev, function (g) { return gChip(g, !ro, gBad(c, g) && bt); }) +
+              '<td class="nl-gcell" data-l="' + esc(S.t('Jegyek')) + '"><div class="nl-gchips">' + gChipRow(x.o.ev, function (g) { return gChip(g, !ro, gBad(c, g) && badTip(c, g)); }) +
               (ro || isOut(ctx, sid, x.s) ? (x.o.ev.length ? '' : '<span class="muted">·</span>') : '<button type="button" class="nl-gadd" data-add="1" title="' + esc(S.t('Új jegy: {n}', { n: x.s.full_name })) + '" aria-label="' + esc(S.t('Új jegy: {n}', { n: x.s.full_name })) + '">＋</button>') + '</div></td>' +
               '<td class="nl-gavg' + gClass(x.st.avg) + '" data-l="' + esc(S.t('Átlag')) + '">' + avgHtml(x.st, sid, c) + trendHtml(x.tr) + (x.risk ? ' <span class="nl-warnic" title="' + esc(S.t('bukásveszély')) + '">⚠️</span>' : '') + '</td>' +
               '<td data-l="' + esc(S.t('Javasolt')) + '">' + (x.lv ? '<b title="' + esc(tgFull(x.lv)) + '">' + esc(lvShortOf(x.lv)) + '</b>' : x.sug ? '<b>' + x.sug.g + '</b>' + (x.sug.edge ? ' <span class="badge l2" title="' + esc(S.t('Az átlag x,45 és x,55 között van: érdemes mérlegelni (pl. órai munka, fejlődés).')) + '">' + S.t('határeset') + '</span>' : '') : '–') + '</td>' +
@@ -4556,7 +4637,7 @@
     /* félévi / év végi jegy a rácsban; a szabálynak nem megfelelő régi jegy egy kattintással a félévi / év végi oldalra visz */
     function termCell(g, kind) {
       if (!g) return '–';
-      var bad = gBad(c, g) && badTip(c);
+      var bad = gBad(c, g) && badTip(c, g);
       return bad && !ro ? '<a class="nl-gfix" href="' + base + '/jegy/' + kind + '?t=' + sid + '" title="' + esc(bad) + '">' + gChip(g, false, bad) + ' ✏️</a>' : gChip(g, false, bad);
     }
     function onClick(ev) {
@@ -4715,7 +4796,7 @@
       });
       var rows = stuRows(ctx, sid, function (id) { return !!val[id]; });
       /* korhű értékelés (Nkt. 54. §): 1. évfolyam: csak szöveges (évközben pont is), 2. évfolyam félévkor: csak szöveges */
-      var forced = gRule(c, mode) === 'text', pts = gPonts(c, mode), sc = scaleOf(sid), m5 = sc === TEXTG5;
+      var forced = gRule(c, mode) === 'text', pts = gPonts(c, mode), sc = scaleOf(sid), m5 = isMsc(sc);
       /* ➡️ a szempontsoros értékelés összesítéséből érkező javaslat (?jav=diák.kivalo,diák.jol …): előtöltés, mentés a tanárra vár */
       var pre = 0, preOld = 0;
       if (term && !ro && params.jav) String(params.jav).split(',').slice(0, 200).forEach(function (kv) {
@@ -4768,8 +4849,7 @@
         (ro || forced ? '' : '<label class="nl-chk"><input type="checkbox" id="nl-gtx"' + (isText ? ' checked' : '') + '> <span>' + S.t('💬 Szöveges értékelés (alsó tagozat)') + '</span></label>') +
           (term && !ro ? '<button type="button" class="btn" id="nl-gsug">' + (forced ? S.t('✨ Javasolt minősítés az üres helyekre') : S.t('✨ Javasolt jegyek az üres helyekre')) + '</button>' : '') + denseTg('nl-cdense') + '</div>' +
         (term ? famToggles(famAll, 'nl-cfamtg') : '') +
-        (ro ? '' : '<p class="muted nl-hint nl-kbd">' + (forced ? (m5 ? (pts ? S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–5 billentyűt ({l}), a 6-ost (🔴 piros pont) vagy a 7-est (⚫ fekete pont) – a következő diákra ugrik. A „–” = nincs értékelés.', { l: scaleKeys(sc) }) : S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–5 billentyűt ({l}) – a következő diákra ugrik. A „–” = nincs értékelés.', { l: scaleKeys(sc) })) :
-          pts ? S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–4 billentyűt (KT, JT, MT, FSZ), az 5-öst (🔴 piros pont) vagy a 6-ost (⚫ fekete pont) – a következő diákra ugrik. A „–” = nincs értékelés.') : S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–4 billentyűt (KT, JT, MT, FSZ) – a következő diákra ugrik. A „–” = nincs értékelés.')) : S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–5 billentyűt – a következő diákra ugrik. A „–” = nincs jegy.')) + '</p>') +
+        (ro ? '' : '<p class="muted nl-hint nl-kbd">' + (forced ? kbdHint(sc, pts, TD) : S.t('⌨️ Gyors beírás: kattints egy diák sorába, és nyomd meg az 1–5 billentyűt – a következő diákra ugrik. A „–” = nincs jegy.')) + '</p>') +
         (rows.length ? '' : '<p class="nl-msg bad">' + S.t('Az osztályban még nincs diák. Vedd fel őket a Diákok fülön.') + '</p>') +
         '<p class="nl-msg nl-badn" id="nl-gbad" role="note" hidden></p>' +
         '<ul class="nl-rows nl-grows">' + rows.map(function (s) {
@@ -4801,8 +4881,8 @@
         li.querySelector('.nl-gv').innerHTML = gradeBtns(mine ? v : '', t, pts, sc, TD);
         if (ro) [].forEach.call(li.querySelectorAll('.nl-gb'), function (b) { b.disabled = true; });
         var bad = gBadV(c, mode, v, sid);
-        li.querySelector('.nl-gother').innerHTML = v && (!mine || bad) ? (bad ? '<span class="badge nl-badb" title="' + esc(badTip(c)) + '">' + esc(S.t('⚠️ régi: {g} – nem felel meg az évfolyamszabálynak', { g: TEXTGM[v] ? TEXTGM[v][2] : v })) + '</span>' :
-          '<span class="badge" title="' + esc(S.t('a másik fajta értékelés') + (TEXTGM[v] ? ': ' + tgFull(v) : '')) + '">' + esc(TEXTGM[v] ? TEXTGM[v][2] : v) + '</span>') : '';
+        li.querySelector('.nl-gother').innerHTML = v && (!mine || bad) ? (bad ? '<span class="badge nl-badb" title="' + esc(badTip(c, { text_grade: v })) + '">' + esc(v === 'm_nfm' && gradeYear(c) === 1 ? S.t('⚠️ régi: nfm – 1. évfolyamon nincs nfm') : S.t('⚠️ régi: {g} – nem felel meg az évfolyamszabálynak', { g: TEXTGM[v] ? TEXTGM[v][2] : v })) + '</span>' :
+          '<span class="badge" title="' + esc(S.t('a másik fajta értékelés') + (TEXTGM[v] ? ': ' + tgFull(v) : '')) + '">' + esc(TEXTGM[v] ? tgShort(v) : v) + '</span>') : '';
         li.classList.toggle('has', !!v); li.classList.toggle('nl-gbadrow', bad);
         badBar();
       }
@@ -4811,7 +4891,7 @@
         rows.forEach(function (s) { var v = val[s.id]; if (v) list.push(/^[1-5]$/.test(v) ? { kind: 'evkozi', value: +v, weight: 100, subject_id: sid } : { kind: 'evkozi', text_grade: v, weight: 100, subject_id: sid }); });
         var st = gStats(list), pc = pontCnt(list);
         var noNum = gBadV(c, mode, '5', sid), td = {}; list.forEach(function (g) { if (g.text_grade && TEXTGM[g.text_grade]) td[g.text_grade] = (td[g.text_grade] || 0) + 1; });
-        var tdx = sc.concat(sc === TEXTG ? TEXTG5 : TEXTG).filter(function (k) { return td[k[0]]; }).map(function (k) { return k[2] + ': ' + td[k[0]]; }).join(', ');
+        var tdx = sc.concat(sc === TEXTG ? TEXTG5 : TEXTG).filter(function (k, i, a) { return a.indexOf(k) === i; }).filter(function (k) { return td[k[0]]; }).map(function (k) { return k[2] + ': ' + td[k[0]]; }).join(', ');
         main.querySelector('#nl-gsum').textContent = S.t('{n} / {m} diáknak van jegye', { n: list.length, m: rows.length }) + (tdx ? ' · ' + tdx : '') +
           (st.n && !noNum ? ' · ' + S.t('átlag: {a}', { a: avgTxt(st, sid, c, TD) }) + ' · ' + [1, 2, 3, 4, 5].map(function (v) { return v + ': ' + st.dist[v]; }).join(', ') : st.nt ? ' · ' + S.t('átlag: {a}', { a: avgTxt(st, sid, c, TD) }) + (helperOnly(st, c) ? ' (' + S.t('segédszám') + ')' : '') : '') +
           (pc.p || pc.f ? ' · 🔴 ' + pc.p + ' · ⚫ ' + pc.f : '');
@@ -4820,11 +4900,11 @@
       function badBar() {
         var bb = main.querySelector('#nl-gbad'); if (!bb) return;
         var n = rows.filter(function (s) { return gBadV(c, mode, val[s.id], sid); });
-        var map = forced && !ro && n.some(function (s) { return /^[1-5]$/.test(val[s.id]); });
+        var map = forced && !ro && n.some(function (s) { return /^[1-5]$/.test(val[s.id]) || val[s.id] === 'm_nfm'; });
         bb.hidden = !n.length;
         bb.innerHTML = n.length ? esc(S.t('⚠️ {n} diák régebben beírt jegye nem felel meg a(z) {y}. évfolyam értékelési szabályának (Nkt. 54. §): {l}.', { n: n.length, y: gradeYear(c), l: n.map(function (s) { return s.full_name; }).join(', ') })) + ' ' +
           (ro ? '' : esc(S.t('Kattints a sorában a helyes értékelésre, majd 💾 Mentés.'))) +
-          (map ? ' <button type="button" class="btn sm" id="nl-gfixall">' + (m5 ? S.t('✨ Átírás javaslattal (5 → kiv, 4 → jó, 3 → mgf, 2 → gyt, 1 → nfm)') : S.t('✨ Átírás javaslattal (5 → KT, 4 → JT, 3–2 → MT, 1 → FSZ)')) + '</button>' : '') : '';
+          (map ? ' <button type="button" class="btn sm" id="nl-gfixall">' + (m5 ? (gradeYear(c) === 1 ? S.t('✨ Átírás javaslattal (5 → kiv, 4 → jó, 3 → mgf, 2 és 1 → gyt, nfm → gyt)') : S.t('✨ Átírás javaslattal (5 → kiv, 4 → jó, 3 → mgf, 2 → gyt, 1 → nfm)')) : S.t('✨ Átírás javaslattal (5 → KT, 4 → JT, 3–2 → MT, 1 → FSZ)')) + '</button>' : '') : '';
       }
       [].forEach.call(form.querySelectorAll('.nl-grow'), paintRow); sum();
       /* 🔁 közös oszlop: ki kapott már ugyanazon a napon ilyen típusú jegyet (az oszlopon kívül) */
@@ -4841,7 +4921,7 @@
       form.addEventListener('click', function (ev) {
         if (!(ev.target.closest && ev.target.closest('#nl-gfixall'))) return;
         var n = 0;
-        var g2 = m5 ? G2T5 : G2T;
+        var g2 = m5 ? (gradeYear(c) === 1 ? G2T5_1 : G2T5) : G2T;
         rows.forEach(function (s) { var v = val[s.id]; if (gBadV(c, mode, v, sid) && g2[v]) { val[s.id] = g2[v]; n++; } });
         [].forEach.call(form.querySelectorAll('.nl-grow'), paintRow); sum(); if (n) dirty = true;
         setMsg(main, 'nl-gm', S.t('✨ {n} régi jegy átírva szöveges minősítésre – nézd át, majd ments.', { n: n }), true);
@@ -5017,7 +5097,7 @@
       gs.forEach(function (g) { (by[g.subject_id] = by[g.subject_id] || []).push(g); });
       var subs = Object.keys(by).map(function (k) { return opt.sub[k] || { id: k, name: '?' }; }).sort(function (a, b) { return huSort(a.name, b.name); });
       /* a jelmagyarázat csak a ténylegesen látott tantárgyak tanárai szerint */
-      var lg = main.querySelector('#nl-gleg'), gq = tplGroups(subs, (opt.kid && opt.kid.tnames) || opt.names); if (lg && subs.length) lg.innerHTML = gLegend(gq.length > 1 ? gq : [{ d: gq[0].d }]);
+      var lg = main.querySelector('#nl-gleg'), gq = tplGroups(subs, (opt.kid && opt.kid.tnames) || opt.names); var sc1 = subs.map(function (x) { return scaleOf(x.id); }).filter(function (x, i, a) { return a.indexOf(x) === i; }); if (lg && subs.length) lg.innerHTML = gLegend(gq.length > 1 ? gq.map(function (x) { return Object.assign({}, x, { sc: sc1.length === 1 ? sc1[0] : null }); }) : [{ d: gq[0].d, sc: sc1.length === 1 ? sc1[0] : null }]);
       if (!subs.length) { box.innerHTML = '<p class="muted card pad">' + S.t('Ebben az időszakban még nincs jegy. 🙂') + '</p>'; return; }
       var info = subs.map(function (s) {
         var l = by[s.id], ev = l.filter(function (g) { return g.kind === 'evkozi'; }).sort(byDate), st = gStats(ev), TD = tplSub(s.id), lv = showLv(st, opt.cls) ? avgLv(st, s.id, TD) : null;
@@ -5058,7 +5138,7 @@
               '<label class="nl-f nl-sm"><span>' + S.t('Súly') + '</span><select data-c="w">' + WEIGHTS.map(function (w) { return '<option value="' + w[0] + '"' + (w[0] === 100 ? ' selected' : '') + '>' + w[1] + '</option>'; }).join('') + '</select></label></div>' +
               '<p class="nl-calcr" aria-live="polite"></p></details>' : '') + '</section>';
         }).join('') + '</div>' +
-        '<p class="muted nl-legend">' + S.t('Az átlag súlyozott: a 200%-os (dupla) jegy kétszer annyit számít. A szöveges minősítés a tanár megfeleltetése szerint számít bele (pl. KT = 5, JT = 4), a pontok nem. A „Ha most zárnánk” csak becslés – a félévi és az év végi jegyet a tanár adja.') + '</p>';
+        '<p class="muted nl-legend">' + S.t('Az átlag súlyozott: a 200%-os (dupla) jegy kétszer annyit számít. A szöveges minősítés a tanár megfeleltetése szerint számít bele (pl. K = 5, J = 4), a pontok nem. A „Ha most zárnánk” csak becslés – a félévi és az év végi jegyet a tanár adja.') + '</p>';
       [].forEach.call(box.querySelectorAll('.nl-calc'), function (d) {
         var x = info.filter(function (i) { return i.s.id === d.closest('.nl-gsub').getAttribute('data-sub'); })[0];
         function upd() { d.querySelector('.nl-calcr').textContent = needText(x.st, +d.querySelector('[data-c=g]').value, +d.querySelector('[data-c=v]').value, +d.querySelector('[data-c=w]').value); }
@@ -5102,7 +5182,7 @@
       [['tanev', S.t('ez a tanév')], ['ho', S.t('ez a hónap')], ['30', S.t('utolsó 30 nap')], ['mind', S.t('minden')], ['egyedi', S.t('egyedi…')]].map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === per ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>' +
       '<label class="nl-f nl-sm nl-cust"' + (per === 'egyedi' ? '' : ' hidden') + '><span>' + S.t('ettől') + '</span><input type="date" id="nl-from" value="' + from + '"></label>' +
       '<label class="nl-f nl-sm nl-cust"' + (per === 'egyedi' ? '' : ' hidden') + '><span>' + S.t('eddig') + '</span><input type="date" id="nl-to" value="' + to + '"></label>' +
-      '<label class="nl-f nl-sm"><span>' + S.t('Tantárgy') + '</span><select id="nl-fsub"><option value="">' + S.t('mind') + '</option>' + subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === fs ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="nl-f nl-sm"' + (subs.length <= 1 ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select id="nl-fsub"><option value="">' + S.t('mind') + '</option>' + subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === fs ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
       (opt.cid ? '<button type="button" class="btn" id="nl-scsv" disabled>' + S.t('⬇ CSV') + '</button>' : '') + '</form>' +
       '<div id="nl-sum2">' + loading() + '</div><div id="nl-pts2"></div><div id="nl-tl"></div>';
     flash = '';
@@ -5207,7 +5287,7 @@
     if (!has && !canEd) { box.innerHTML = ''; return; }
     var ps = S.store.get('naplo.ptsub', '') || '', cur = subs.some(function (x) { return x.id === ps; }) ? ps : subs[0] ? subs[0].id : '';
     box.innerHTML = '<section class="card pad nl-famsum"><h3>' + S.t('⭐ Pontok és hiányok') + '</h3>' + (has ? famList(fam) : '<p class="muted">' + S.t('Ebben az időszakban nincs pont vagy hiány.') + '</p>') +
-      (canEd ? '<details class="nl-pted2"' + (has ? '' : ' open') + '><summary>' + S.t('⭐ Saját pont adása / elvétele') + '</summary><label class="nl-f nl-sm"><span>' + S.t('Tantárgy') + '</span><select class="nl-ptsub">' + subs.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cur ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></label><div class="nl-ptbox"></div></details>' : '') + '</section>';
+      (canEd ? '<details class="nl-pted2"' + (has ? '' : ' open') + '><summary>' + S.t('⭐ Saját pont adása / elvétele') + '</summary><label class="nl-f nl-sm"' + (subs.length <= 1 ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select class="nl-ptsub">' + subs.map(function (x) { return '<option value="' + x.id + '"' + (x.id === cur ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select></label><div class="nl-ptbox"></div></details>' : '') + '</section>';
     if (!canEd) return;
     var det = box.querySelector('.nl-pted2'), sel = box.querySelector('.nl-ptsub');
     function ed() {
@@ -6613,7 +6693,7 @@
         '<label class="nl-f" id="nl-evtol"' + (v.date_to ? '' : ' hidden') + '><span>' + S.t('Utolsó nap') + '</span><input type="date" id="nl-evd2" value="' + (v.date_to || '') + '"' + dis + '></label>' +
         '<label class="nl-f nl-evtm"' + (v.date_to ? ' hidden' : '') + '><span>' + S.t('Kezdés (nem kötelező)') + '</span><input type="time" id="nl-evs" value="' + hm(v.start_time) + '"' + dis + '></label>' +
         '<label class="nl-f nl-evtm"' + (v.date_to ? ' hidden' : '') + '><span>' + S.t('Befejezés (nem kötelező)') + '</span><input type="time" id="nl-eve" value="' + hm(v.end_time) + '"' + dis + '></label></div>' +
-        '<label class="nl-f"><span>' + S.t('Tantárgy') + '</span><select id="nl-evsub"' + dis + '>' + (ctx.owner || ro ? '<option value="">' + S.t('– nincs –') + '</option>' : '') +
+        '<label class="nl-f"' + (subs.length <= 1 && !ctx.owner && (!E || !E.subject_id || subs.some(function (s) { return s.id === E.subject_id; })) ? ' hidden' : '') + '><span>' + S.t('Tantárgy') + '</span><select id="nl-evsub"' + dis + '>' + (ctx.owner || ro ? '<option value="">' + S.t('– nincs –') + '</option>' : '') +
           subs.map(function (s) { return '<option value="' + s.id + '"' + (s.id === v.subject_id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></label>' +
         '<fieldset class="nl-evvis"><legend>' + S.t('Ki látja?') + '</legend>' + VIS.map(function (x) {
           return '<label class="nl-chk"><input type="radio" name="nl-evv" value="' + x[0] + '"' + (x[0] === v.visibility ? ' checked' : '') + dis + '> <span>' + x[1] + ' ' + x[2] + '</span></label>';
@@ -7191,15 +7271,17 @@
     var d = { v: 1, cats: {}, ts: { nkt4: {}, mf5: {} }, def: 'nkt4', pont: {}, notes: {}, info: { on: false, t: '' }, wts: {},
       bell: null, live: { rows: ['jelen', 'jegy', 'pont', 'felj', 'megj'], hide: {}, nk: LIVE_NK.slice(), cat: 'orai', w: 0, pp: true },
       tv: { nkt4: JSON.parse(JSON.stringify(TV0.nkt4)), mf5: JSON.parse(JSON.stringify(TV0.mf5)), par: false }, pts: [],
-      rub: { map: [], s: '', n: null }, ev: { gtx: false, ph: [] }, msgs: [], newc: { subs: '' }, look: { shape: '', leg: true, dec: 2, sug: true } };
-    GCAT.forEach(function (k) { var p = splitIco(k[1]); d.cats[k[0]] = { l: p[1], i: p[0], c: TCOL[k[0]], w: DEFW[k[0]], h: false, s: SHP0[k[0]] }; });
-    TEXTG.forEach(function (k) { d.ts.nkt4[k[0]] = { c: '', d: '' }; });
-    TEXTG5.forEach(function (k) { d.ts.mf5[k[0]] = { c: '', d: '' }; });
+      rub: { map: [], s: '', n: null }, ev: { gtx: false, ph: [] }, msgs: [], newc: { subs: '' }, look: { leg: true, dec: 2, sug: true }, defy: { y1: 'mf5', y2: 'mf5' } };
+    GCAT.forEach(function (k) { var p = splitIco(k[1]); d.cats[k[0]] = { l: p[1], i: p[0], c: TCOL[k[0]], w: DEFW[k[0]], h: false }; });
+    TEXTG.forEach(function (k) { d.ts.nkt4[k[0]] = { c: '', d: '', a: '' }; });
+    TEXTG5.forEach(function (k) { d.ts.mf5[k[0]] = { c: '', d: '', a: '' }; });
     PONTG.forEach(function (k) { d.pont[k[0]] = { c: '', d: '' }; });
     KINDS.forEach(function (k) { var p = splitIco(k[1]); d.notes[k[0]] = { l: p[1], i: p[0], c: '' }; });
     WEIGHTS.forEach(function (w) { d.wts[w[0]] = { on: true, l: w[1] }; });
     return (TPL_B = d);
   }
+  /* a szöveges minősítés saját rövidítése a csempén: 1–3 látható karakter (betű, szám, ékezet), különben a beépített */
+  function abbrOk(a) { a = clean(a, 3).replace(/[<>&"'=;:\s]/g, ''); return a.slice(0, 3); }
   function hexOk(c) { return /^#[0-9a-f]{6}$/i.test(c || '') ? String(c).toLowerCase() : ''; }
   function icoOk(s) { s = clean(s, 8); return s && !/[A-Za-z0-9<>&"'=;:]/.test(s) ? s : ''; }
   function o2(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
@@ -7208,13 +7290,15 @@
     var b = tplBase(), r = o2(raw), d = { v: 1, cats: {}, ts: { nkt4: {}, mf5: {} }, pont: {}, notes: {}, wts: {} };
     GCAT_ORDER.forEach(function (k) {
       var x = o2(o2(r.cats)[k]), y = b.cats[k], w = +x.w;
-      d.cats[k] = { l: clean(x.l, 30) || y.l, i: icoOk(x.i) || y.i, c: hexOk(x.c) || y.c, w: DEFW[k] && WEIGHTS.some(function (z) { return z[0] === w; }) ? w : y.w, h: !!x.h, s: SHPM[x.s] ? x.s : y.s };
+      d.cats[k] = { l: clean(x.l, 30) || y.l, i: icoOk(x.i) || y.i, c: hexOk(x.c) || y.c, w: DEFW[k] && WEIGHTS.some(function (z) { return z[0] === w; }) ? w : y.w, h: !!x.h };
     });
     if (GCAT_ORDER.every(function (k) { return d.cats[k].h; })) GCAT_ORDER.forEach(function (k) { d.cats[k].h = false; });
-    ['nkt4', 'mf5'].forEach(function (sc) { Object.keys(b.ts[sc]).forEach(function (k) { var x = o2(o2(o2(r.ts)[sc])[k]); d.ts[sc][k] = { c: hexOk(x.c), d: cleanBody(x.d, 300) }; }); });
+    ['nkt4', 'mf5'].forEach(function (sc) { Object.keys(b.ts[sc]).forEach(function (k) { var x = o2(o2(o2(r.ts)[sc])[k]); d.ts[sc][k] = { c: hexOk(x.c), d: cleanBody(x.d, 300), a: abbrOk(x.a) }; }); });
     d.def = r.def === 'mf5' ? 'mf5' : 'nkt4';
-    /* évfolyamonkénti alapskála: 1. évf. négyszintű, 2. évf. ötszintű (kiv / jó / mgf / gyt / nfm), 3. évf.-tól a „def” */
-    var dy = o2(r.defy); d.defy = { y1: dy.y1 === 'mf5' ? 'mf5' : 'nkt4', y2: dy.y2 === 'nkt4' ? 'nkt4' : 'mf5' };
+    /* évfolyamonkénti alapskála (24. kör): 1. évf. kiv / jó / mgf / gyt (négy szint, nfm nélkül), 2. évf. kiv / jó / mgf / gyt / nfm,
+     * 3. évf.-tól a „def”. A 23. körig minden sablon „y1: nkt4”-et tárolt (az akkori alap) – ezt (g jel nélkül) az új alapra
+     * cseréljük; a 24. körtől tárolt választás (g: 1) megmarad. Ez csak az ÚJ tantárgyakra hat. */
+    var dy = o2(r.defy); d.defy = { y1: dy.g && dy.y1 === 'nkt4' ? 'nkt4' : 'mf5', y2: dy.y2 === 'nkt4' ? 'nkt4' : 'mf5' };
     Object.keys(b.pont).forEach(function (k) { var x = o2(o2(r.pont)[k]); d.pont[k] = { c: hexOk(x.c), d: cleanBody(x.d, 300) }; });
     Object.keys(b.notes).forEach(function (k) { var x = o2(o2(r.notes)[k]), y = b.notes[k]; d.notes[k] = { l: clean(x.l, 30) || y.l, i: icoOk(x.i) || y.i, c: hexOk(x.c) }; });
     var inf = o2(r.info); d.info = { on: !!inf.on, t: cleanBody(inf.t, 2000) };
@@ -7245,7 +7329,8 @@
     d.msgs = (Array.isArray(r.msgs) ? r.msgs : []).map(function (x) { x = o2(x); return { t: clean(x.t, 120), b: cleanBody(x.b, MSG_MAX) }; }).filter(function (x) { return x.t && x.b; }).slice(0, 15);
     d.newc = { subs: clean(o2(r.newc).subs, 200) };
     var lk = o2(r.look);
-    d.look = { shape: lk.shape === 'kor' || lk.shape === 'sz' ? lk.shape : '', leg: lk.leg !== false, dec: +lk.dec === 1 ? 1 : 2, sug: lk.sug !== false };
+    /* a régi „A jegyek alakja” (kerek / szögletes) beállítás kikerült: minden jegy egyforma négyzet */
+    d.look = { leg: lk.leg !== false, dec: +lk.dec === 1 ? 1 : 2, sug: lk.sug !== false };
     return d;
   }
   /* tömör tárolás: csak ami eltér a beépítettől (így a szöveges kód is rövid) */
@@ -7256,7 +7341,9 @@
       Object.keys(a).forEach(function (k) { var v = df(a[k], b[k]); if (v !== undefined) { o[k] = v; n++; } });
       return n ? o : undefined;
     }
-    var p = df(tplNorm(d), tplBase()) || {}; p.v = 1; return p;
+    var p = df(tplNorm(d), tplBase()) || {}; p.v = 1;
+    if (p.defy) p.defy.g = 1; /* a 24. körtől tárolt évfolyamonkénti skála-választás jele (lásd tplNorm) */
+    return p;
   }
   function tplClone(d) { return tplNorm(JSON.parse(JSON.stringify(d))); }
   /* kontraszt (WCAG): a szám színe fehér, ha legalább 4,5:1, különben fekete */
@@ -7599,7 +7686,7 @@
   /* 🔢 élő példa a megfeleltetésre: „KT, JT, JT (mind 100%) → átlag 4,33 → JT” */
   function tvExample(d) {
     var a = (tvOf('kivalo', d) + 2 * tvOf('jol', d)) / 3, b = (tvOf('m_jo', d) + tvOf('m_mgf', d)) / 2;
-    return S.t('Példa: {k1}, {k2}, {k2} → átlag {a} → {l}; {m1}, {m2} → átlag {b} → {l2}', { k1: 'KT', k2: 'JT', a: fmtAvg(a, d), l: lvShortOf(lvNear(a, TEXTG, d)), m1: 'jó', m2: 'mgf', b: fmtAvg(b, d), l2: lvShortOf(lvNear(b, TEXTG5, d)) });
+    return S.t('Példa: {k1}, {k2}, {k2} → átlag {a} → {l}; {m1}, {m2} → átlag {b} → {l2}', { k1: tgShort('kivalo', d), k2: tgShort('jol', d), a: fmtAvg(a, d), l: lvShortOf(lvNear(a, TEXTG, d), d), m1: tgShort('m_jo', d), m2: tgShort('m_mgf', d), b: fmtAvg(b, d), l2: lvShortOf(lvNear(b, TEXTG5, d), d) });
   }
   /* ⭐ saját pontok a sablonban */
   var PT_IDEAS = [['🐌', S.t('Csiga'), S.t('lassan, de kitartóan dolgozott'), '0'], ['⭐', S.t('Csillag'), S.t('kiemelkedő órai munka'), '+'], ['🤫', S.t('Csendes munka'), S.t('végig csendben, figyelmesen dolgozott'), '+'], ['⏰', S.t('Késve kezdte'), S.t('nem kezdte el időben a feladatot'), '-'],
@@ -7628,14 +7715,13 @@
       '<p class="muted nl-hint">' + S.t('A 🔴 piros pont, a ⚫ fekete pont, a 🎒 felszerelés- és a 📓 házihiány ugyanígy számolódik (ezek színét, feliratát lejjebb állíthatod). Az élő óra gyors menüjében a „⭐ Saját pontjaim” sor helyét a „🧰 A munkámat segítő beállítások” részben állíthatod.') + '</p></section>';
   }
   var LAW = '<p class="muted nl-hint">' + S.t('⚖️ A minősítések hivatalos neve, az évfolyamszabály (Nkt. 54. §) és a jogosultságok nem írhatók át – ezt a jogszabály és az iskola rendje szabja meg. A sablon csak a színt, a feliratot és a saját leírást adja.') + '</p>';
-  /* ⚠️ túl hasonló (vagy azonos) színű / azonos alakzatú jegytípusok a sablonban */
+  /* ⚠️ túl hasonló (vagy azonos) színű jegytípusok a sablonban */
   function simHtml(d) {
-    var l = catSimilar(d), ks = GCAT_ORDER.filter(function (k) { return !d.cats[k].h; }), sh = [];
-    ks.forEach(function (a, i) { ks.slice(i + 1).forEach(function (b) { if (shpOf(a, d) === shpOf(b, d)) sh.push([a, b]); }); });
-    if (!l.length && !sh.length) return '';
+    var l = catSimilar(d);
+    if (!l.length) return '';
     return '<p class="nl-msg nl-badn nl-tplsimw">' + l.map(function (x) {
       return esc(S.t(x[2] ? '⚠️ A(z) „{a}” és a(z) „{b}” színe azonos – sok jegynél nem lehet megkülönböztetni őket. Válassz az egyiknek másik színt.' : '⚠️ A(z) „{a}” és a(z) „{b}” színe nagyon hasonló – sok jegynél könnyen összetéveszthető. Válassz jobban eltérő színt.', { a: d.cats[x[0]].l, b: d.cats[x[1]].l }));
-    }).concat(sh.map(function (x) { return esc(S.t('⚠️ A(z) „{a}” és a(z) „{b}” alakzata azonos ({s}) – csak a színük különbözteti meg őket.', { a: d.cats[x[0]].l, b: d.cats[x[1]].l, s: shpName(shpOf(x[0], d)) })); })).join('<br>') + '</p>';
+    }).join('<br>') + '</p>';
   }
   function tplEdHtml(t, d, nm, isDef, st, classes) {
     var b = tplBase();
@@ -7644,7 +7730,7 @@
       return '<li class="nl-tplrow" data-row="cats.' + k + '"><span class="nl-tplchip">' + gChip({ kind: 'evkozi', category: k, value: 5, weight: x.w, date: today() }, false, '', d) + '</span>' +
         '<label class="nl-f nl-tplname"><span>' + esc(S.t('Neve (eredetileg: {n})', { n: b.cats[k].l })) + '</span><input data-p="cats.' + k + '.l" maxlength="30" value="' + esc(x.l) + '"></label>' + swatches('cats.' + k + '.c', x.c, false) +
         /* ⚖️ a súly jól láthatóan, típusonként külön, élő példával */
-        '<div class="nl-tplw2">' + '<label class="nl-f nl-sm nl-tplshp"><span>' + esc(S.t('🔷 Alakzat – {l}', { l: x.l })) + '</span><select data-p="cats.' + k + '.s">' + SHAPES.map(function (z) { return '<option value="' + z[0] + '"' + (z[0] === shpOf(k, d) ? ' selected' : '') + '>' + esc(z[1]) + (z[0] === SHP0[k] ? ' ' + S.t('(alap)') : '') + '</option>'; }).join('') + '</select></label>' +
+        '<div class="nl-tplw2">' +
         '<label class="nl-f nl-sm"><span>' + esc(S.t('⚖️ Súly az átlagban – {l}', { l: x.l })) + '</span><select data-p="cats.' + k + '.w" data-num="1" class="nl-wsel">' + WEIGHTS.map(function (w) { return '<option value="' + w[0] + '"' + (w[0] === x.w ? ' selected' : '') + '>' + esc(wLab(w[0])) + '</option>'; }).join('') + '</select></label>' +
         '<p class="nl-wex" data-wex="' + k + '"><b>' + esc(x.l) + ': ' + esc(wLab(x.w)) + '</b> – ' + esc(wEx(x.w, x.l)) + (x.w !== b.cats[k].w ? ' <small class="muted">' + esc(S.t('(alap: {w}%)', { w: b.cats[k].w })) + '</small>' : '') + '</p></div></li>';
     }
@@ -7656,7 +7742,9 @@
     function tsRows(sc, list) {
       return list.map(function (t) {
         var x = d.ts[sc][t[0]];
-        return '<li class="nl-tplrow" data-row="ts.' + sc + '.' + t[0] + '"><span class="nl-tplchip">' + gChip({ kind: 'felevi', text_grade: t[0], weight: 100, date: today() }, false, '', d) + '</span><span class="nl-tplname"><b>' + esc(t[3] || t[1]) + '</b></span>' + swatches('ts.' + sc + '.' + t[0] + '.c', x.c, true) + '</li>';
+        return '<li class="nl-tplrow" data-row="ts.' + sc + '.' + t[0] + '"><span class="nl-tplchip">' + gChip({ kind: 'evkozi', category: 'orai', text_grade: t[0], weight: 100, date: today() }, false, '', d) + gChip({ kind: 'felevi', text_grade: t[0], weight: 100, date: today() }, false, '', d) + '</span><span class="nl-tplname"><b>' + esc(t[1]) + '</b></span>' +
+          '<label class="nl-f nl-sm nl-tplab"><span>' + esc(S.t('Rövidítés a jegyen (alap: {a})', { a: TSHORT[t[0]] })) + '</span><input data-p="ts.' + sc + '.' + t[0] + '.a" maxlength="3" value="' + esc(x.a) + '" placeholder="' + esc(TSHORT[t[0]]) + '" aria-label="' + esc(S.t('{n} rövidítése', { n: t[1] })) + '"></label>' +
+          swatches('ts.' + sc + '.' + t[0] + '.c', x.c, true) + '</li>';
       }).join('');
     }
     function tsDesc(sc, list) {
@@ -7677,14 +7765,14 @@
         return '<li><label class="nl-chk"><input type="checkbox" data-asg="' + c.id + '"' + (on ? ' checked' : '') + '> <b>' + esc(c.name) + '</b></label>' + (!on && st.asg[c.id] ? ' <small class="muted">' + S.t('(most: {n})', { n: esc((st.list.filter(function (x) { return x.id === st.asg[c.id]; })[0] || {}).name || '?') }) + '</small>' : '') + '</li>';
       }).join('') + '</ul>' + msgBox('nl-tpam') + '</details>' : '') + '</section>' +
       '<section class="card pad nl-tplsec" id="nl-tsec-cats"><div class="nl-tplsh"><h2>' + S.t('🔢 Jegytípusok: név és szín') + '</h2>' + rstBtn('cats') + '</div>' +
-      '<p class="muted nl-hint">' + S.t('A jegy (csempe) alakzata és színe a típusát mutatja – a szöveges minősítésnél is. A szám színe magától fehér vagy fekete lesz, hogy jól olvasható legyen. Válassz minden típusnak jól eltérő színt és alakzatot.') + '</p>' +
+      '<p class="muted nl-hint">' + S.t('Minden jegy egyforma négyzet: a színe a típusát mutatja – a szöveges minősítésnél is. A szám színe magától fehér vagy fekete lesz, hogy jól olvasható legyen. Válassz minden típusnak jól eltérő színt. Ha itt módosítasz, a már beírt jegyek is azonnal az új színnel jelennek meg.') + '</p>' +
       '<div id="nl-tplsim" role="status" aria-live="polite">' + simHtml(d) + '</div>' +
       '<ul class="nl-tplrows">' + GCAT_ORDER.map(catRow).join('') + '</ul>' +
       '<details class="nl-tpldet"><summary>' + S.t('⚙️ További beállítások: ikon, elrejtés') + '</summary><ul class="nl-tplrows">' + GCAT_ORDER.map(catMore).join('') + '</ul></details>' +
       '<p class="muted nl-hint">' + S.t('A súly azt mutatja, mennyit ér a jegy az átlagban: a 100% egy normál jegy, az 50% fél jegy, a 200% kettő. Jegybeíráskor a típus kiválasztásakor ez a súly áll be (egy-egy jegynél kézzel átírhatod).') + '</p></section>' +
       '<section class="card pad nl-tplsec" id="nl-tsec-ts"><div class="nl-tplsh"><h2>' + S.t('📝 Szöveges minősítés: színek') + '</h2>' + rstBtn('ts') + '</div>' + LAW +
-      '<p class="muted nl-hint">' + S.t('Évközben a szöveges minősítés a jegytípus alakzatát és színét kapja (a betű mutatja a szintet). Az itt választott szintszín a félévi és az év végi minősítésnél látszik.') + '</p>' +
-      '<h3>' + S.t('Négyszintű (KT / JT / MT / FSZ)') + '</h3><ul class="nl-tplrows">' + tsRows('nkt4', TEXTG) + '</ul>' +
+      '<p class="muted nl-hint">' + S.t('Évközben a szöveges minősítés a jegytípus színét kapja; a csempén a rövidítés látszik (alapból K, J, M, F, ill. kiv, jó, mgf, gyt, nfm – itt átírhatod, 1–3 betű). A teljes név a jegyre mutatva látszik. Az itt választott szintszín a félévi és az év végi minősítésnél látszik.') + '</p>' +
+      '<h3>' + S.t('Négyszintű (K / J / M / F)') + '</h3><ul class="nl-tplrows">' + tsRows('nkt4', TEXTG) + '</ul>' +
       '<h3>' + S.t('Ötszintű (kiv / jó / mgf / gyt / nfm)') + '</h3><ul class="nl-tplrows">' + tsRows('mf5', TEXTG5) + '</ul>' +
       '<div class="nl-tpltv" id="nl-tpltv"><div class="nl-tplsh"><h3>' + S.t('🔢 Az átlagban: mit hányasnak számítok?') + '</h3>' + rstBtn('tv') + '</div>' +
       '<p class="muted nl-hint">' + S.t('A szöveges minősítés is beszámít az átlagba (a súlyával együtt) – itt adod meg, melyik szint hány pontot ér (1–5, tizedes is lehet, pl. 4,5). A piros / fekete pont, a saját pontok és a feljegyzések nem számítanak bele.') + '</p>' +
@@ -7697,8 +7785,8 @@
       '<label class="nl-chk nl-big2"><input type="checkbox" data-p="tv.par"' + (d.tv.par ? ' checked' : '') + '> ' + S.t('1–2. évfolyamon a szülők és a diákok is lássák a segédszámot (alapból csak a szintet látják, pl. „JT”)') + '</label></div>' +
       '<details class="nl-tpldet"><summary>' + S.t('⚙️ További beállítások: mit jelent nálam, alapértelmezett skála') + '</summary>' +
       '<fieldset class="nl-defy"><legend>' + S.t('Alapértelmezett skála évfolyamonként (új tantárgynál)') + '</legend>' + [['defy.y1', d.defy.y1, S.t('1. évfolyam')], ['defy.y2', d.defy.y2, S.t('2. évfolyam')], ['def', d.def, S.t('3. évfolyamtól')]].map(function (x) {
-        return '<label class="nl-f nl-sm"><span>' + esc(x[2]) + '</span><select data-p="' + x[0] + '"><option value="nkt4"' + (x[1] === 'nkt4' ? ' selected' : '') + '>' + S.t('KT / JT / MT / FSZ (négyszintű)') + '</option><option value="mf5"' + (x[1] === 'mf5' ? ' selected' : '') + '>' + S.t('kiv / jó / mgf / gyt / nfm (ötszintű)') + '</option></select></label>';
-      }).join('') + '<p class="muted nl-hint">' + S.t('2. évfolyamon alapból az ötszintű (kiv / jó / mgf / gyt / nfm) skála – benne a „nem felelt meg” (nfm) is. A tantárgyanként a 📚 Tantárgyak fülön bármikor átállíthatod.') + '</p></fieldset>' +
+        return '<label class="nl-f nl-sm"><span>' + esc(x[2]) + '</span><select data-p="' + x[0] + '"><option value="nkt4"' + (x[1] === 'nkt4' ? ' selected' : '') + '>' + S.t('K / J / M / F (négyszintű)') + '</option><option value="mf5"' + (x[1] === 'mf5' ? ' selected' : '') + '>' + (x[0] === 'defy.y1' ? S.t('kiv / jó / mgf / gyt (1. évfolyamon nfm nélkül)') : S.t('kiv / jó / mgf / gyt / nfm (ötszintű)')) + '</option></select></label>';
+      }).join('') + '<p class="muted nl-hint">' + S.t('1. évfolyamon alapból a kiv / jó / mgf / gyt skála (a „nem felelt meg” – nfm – nélkül), 2. évfolyamon a kiv / jó / mgf / gyt / nfm. Ez csak az új tantárgyakra hat; a meglévőket a ⚙️ Beállítások › 🔧 Haladó részben (vagy a 📚 Tantárgyak fülön) állíthatod át.') + '</p></fieldset>' +
       '<p class="muted nl-hint">' + S.t('A leírás a jegyre mutatva és a jelmagyarázatban látszik a szülőknek és a diákoknak.') + '</p>' + tsDesc('nkt4', TEXTG) + tsDesc('mf5', TEXTG5) + '</details></section>' +
       ptSecHtml(d) +
       '<details class="card pad nl-tplsec" id="nl-tsec-pont"><summary><h2>' + S.t('🔴 Piros pont, ⚫ fekete pont') + '</h2></summary><div class="nl-tplsh">' + rstBtn('pont') + '</div>' +
@@ -7744,8 +7832,8 @@
       '<h3>' + S.t('✉️ Üzenetsablonok (az „Új üzenet” űrlapon „📄 Sablonból”)') + '</h3><ul class="nl-tplrows" id="nl-tplmsg">' + d.msgs.concat([{ t: '', b: '' }]).map(function (x, i) {
         return '<li class="nl-tplmsg"><label class="nl-f"><span>' + S.t('Tárgy') + '</span><input data-msgt="' + i + '" maxlength="120" value="' + esc(x.t) + '" placeholder="' + esc(S.t('pl. Szülői értekezlet')) + '"></label><label class="nl-f"><span>' + S.t('Szöveg') + '</span><textarea rows="3" data-msgb="' + i + '" maxlength="' + MSG_MAX + '">' + esc(x.b) + '</textarea></label></li>';
       }).join('') + '</ul>' +
-      '<h3>' + S.t('➕ Új osztály') + '</h3><label class="nl-f"><span>' + S.t('Tantárgyaim (vesszővel – az új osztály űrlapján előre kitöltve)') + '</span><input data-p="newc.subs" maxlength="200" value="' + esc(d.newc.subs) + '" placeholder="' + esc(S.t('pl. Angol, Matematika')) + '"></label>' +
-      '<h3>' + S.t('👁 Megjelenés') + '</h3><div class="nl-two"><label class="nl-f"><span>' + S.t('A jegyek alakja') + '</span><select data-p="look.shape"><option value="">' + S.t('lekerekített (alap)') + '</option><option value="kor"' + (d.look.shape === 'kor' ? ' selected' : '') + '>' + S.t('kerek') + '</option><option value="sz"' + (d.look.shape === 'sz' ? ' selected' : '') + '>' + S.t('szögletes') + '</option></select></label>' +
+      '<h3>' + S.t('➕ Új osztály') + '</h3><label class="nl-f"><span>' + S.t('Amit tanítok (az új osztály űrlapján előre kitöltve)') + '</span><input data-p="newc.subs" maxlength="60" value="' + esc(d.newc.subs) + '" placeholder="' + esc(S.t('pl. Angol')) + '"></label>' +
+      '<h3>' + S.t('👁 Megjelenés') + '</h3><div class="nl-two">' +
       '<label class="nl-f"><span>' + S.t('Az átlag') + '</span><select data-p="look.dec" data-num="1"><option value="2"' + (d.look.dec === 2 ? ' selected' : '') + '>' + S.t('két tizedesjeggyel (4,29)') + '</option><option value="1"' + (d.look.dec === 1 ? ' selected' : '') + '>' + S.t('egy tizedesjeggyel (4,3)') + '</option></select></label></div>' +
       '<label class="nl-chk"><input type="checkbox" data-p="look.leg"' + (d.look.leg ? ' checked' : '') + '> ' + S.t('A jelmagyarázat alapból nyitva legyen') + '</label>' +
       '<label class="nl-chk"><input type="checkbox" data-p="look.sug"' + (d.look.sug ? ' checked' : '') + '> ' + S.t('A szülők és a diákok lássák a „Ha most zárnánk” javasolt jegyet') + '</label></details>' +
@@ -7776,7 +7864,7 @@
       [].forEach.call(main.querySelectorAll('.nl-tplrow'), function (li) {
         var p = li.getAttribute('data-row'), ks = p.split('.'), ch = li.querySelector('.nl-tplchip');
         if (ks[0] === 'cats') ch.innerHTML = gChip({ kind: 'evkozi', category: ks[1], value: 5, weight: d.cats[ks[1]].w, date: today() }, false, '', d);
-        else if (ks[0] === 'ts') ch.innerHTML = gChip({ kind: 'felevi', text_grade: ks[2], weight: 100, date: today() }, false, '', d);
+        else if (ks[0] === 'ts') { var dn = tplNorm(JSON.parse(JSON.stringify(d))); ch.innerHTML = gChip({ kind: 'evkozi', category: 'orai', text_grade: ks[2], weight: 100, date: today() }, false, '', dn) + gChip({ kind: 'felevi', text_grade: ks[2], weight: 100, date: today() }, false, '', dn); }
         else if (ks[0] === 'pont') ch.innerHTML = gChip({ kind: 'evkozi', category: 'orai', text_grade: ks[1], weight: 100, date: today() }, false, '', d);
         else if (ks[0] === 'notes') { var x = d.notes[ks[1]]; ch.innerHTML = '<span class="nl-ev ev-' + ks[1] + (x.c ? ' nl-evx" style="--nc:' + x.c : '') + '">' + esc(x.i + ' ' + x.l) + '</span>'; }
         else if (ks[0] === 'pts' && d.pts[ks[1]]) ch.innerHTML = ptChip(d.pts[ks[1]]);
@@ -8742,7 +8830,7 @@
     sh.push({ name: S.t('Diákok'), widths: [10, 28, 8, 12, 38], rows: [[S.t('Osztály'), S.t('Név'), S.t('Aktív'), S.t('Felvéve'), S.t('Azonosító')]].concat(srt(T.naplo_students, function (s) { return cn(s.class_id) + '|' + s.full_name; }).map(function (s) {
       return [cn(s.class_id), s.full_name, s.active === false ? S.t('nem') : S.t('igen'), d10(s.created_at), s.id]; })) });
     sh.push({ name: S.t('Tantárgyak'), widths: [10, 24, 24, 10, 38], rows: [[S.t('Osztály'), S.t('Tantárgy'), S.t('Tanár'), S.t('Skála'), S.t('Azonosító')]].concat(srt(T.naplo_subjects, function (s) { return cn(s.class_id) + '|' + s.name; }).map(function (s) {
-      return [cn(s.class_id), s.name, pn(s.teacher_id), s.text_scale === 'mf5' ? 'kiv/jó/mgf/gyt/nfm' : 'KT/JT/MT/FSZ', s.id]; })) });
+      return [cn(s.class_id), s.name, pn(s.teacher_id), s.text_scale === 'mf5' ? 'kiv/jó/mgf/gyt/nfm' : 'K/J/M/F', s.id]; })) });
     sh.push({ name: S.t('Órák'), widths: [11, 10, 20, 6, 30, 18, 18, 20], rows: [[S.t('Dátum'), S.t('Osztály'), S.t('Tantárgy'), S.t('Óra'), S.t('Téma'), S.t('Kezdés'), S.t('Befejezés'), S.t('Rögzítette')]].concat(srt(T.naplo_lessons, function (l) { return l.date + '|' + l.period; }).map(function (l) {
       return [l.date, cn(l.class_id), sub(l.subject_id), l.period, l.topic || '', ts(l.started_at), ts(l.ended_at), pn(l.created_by)]; })) });
     sh.push({ name: S.t('Jelenlét'), widths: [11, 10, 20, 6, 26, 10, 10, 12], rows: [[S.t('Dátum'), S.t('Osztály'), S.t('Tantárgy'), S.t('Óra'), S.t('Diák'), S.t('Állapot'), S.t('Késés (perc)'), S.t('Igazolás')]].concat(srt(T.naplo_attendance, function (a) { var l = L[a.lesson_id] || {}; return (a.date || l.date || '') + '|' + (l.period || 0) + '|' + sn(a.student_id); }).map(function (a) {
@@ -9087,7 +9175,7 @@
     var NUM = { 1: 'egy|egyes|elegtelen|1', 2: 'ketto|kettes|ket|elegseges|2', 3: 'harom|harmas|kozepes|3', 4: 'negy|negyes|4', 5: 'ot|otos|jeles|5' };
     Object.keys(NUM).forEach(function (v) { add(NUM[v], { t: 'g', v: v }); });
     if (!o.textOnly) add('jo', { t: 'g', v: '4' });
-    var m5 = o.m5, L5 = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: 'm_nfm' }, L4 = { m_kiv: 'kivalo', m_jo: 'jol', m_mgf: 'megfelelt', m_gyt: 'felzarkozas', m_nfm: 'felzarkozas' };
+    var m5 = o.m5, L5 = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: o.no5 ? 'm_gyt' : 'm_nfm' }, L4 = { m_kiv: 'kivalo', m_jo: 'jol', m_mgf: 'megfelelt', m_gyt: 'felzarkozas', m_nfm: 'felzarkozas' };
     function tg(k) { return { t: 'tg', v: m5 ? (L5[k] || k) : (L4[k] || k) }; }
     add('kivaloan teljesitett|kivaloan|kivalo|kt|ka te|kate|k t', tg('kivalo'));
     add('jol teljesitett|jt|je te|jete|jote|j t', tg('jol'));
@@ -9211,7 +9299,7 @@
     var ctx = api.ctx, c = ctx.cls, sid = api.sid, TD = tplSub(sid), MY = tplMe(c.id), textOnly = gRule(c, 'evkozi') === 'text', pts = gPonts(c, 'evkozi'), sc = scaleOf(sid);
     var students = stuFor(ctx, sid), SR = window.SpeechRecognition || window.webkitSpeechRecognition, dk = c.id + '|' + sid;
     var ptDefs = (MY.pts.length ? MY : TD).pts, rows = [], rec = null, recOn = false, t0 = tok;
-    var o = { textOnly: textOnly, m5: sc === TEXTG5, pts: ptDefs, d: TD, students: students, cat: catFirst(TD, gradeYear(c) === 1 ? 'orai' : 'felelet') };
+    var o = { textOnly: textOnly, m5: isMsc(sc), no5: sc === TEXTG5_4, pts: ptDefs, d: TD, students: students, cat: catFirst(TD, gradeYear(c) === 1 ? 'orai' : 'felelet') };
     o.V = dVocab(o); o.P = dNames(students);
     function drafts() { var d = S.store.get('naplo.jfd', {}); return d && typeof d === 'object' ? d : {}; }
     function draftSet(t) { var d = drafts(); if (t) d[dk] = { txt: t.slice(0, 20000), at: Date.now() }; else delete d[dk]; S.store.set('naplo.jfd', d); }
@@ -9232,10 +9320,10 @@
     function vOpts(r) {
       var l = [];
       if (!textOnly) [1, 2, 3, 4, 5].forEach(function (v) { l.push(['g:' + v, v + ' (' + GNAME[v] + ')']); });
-      sc.forEach(function (t) { l.push(['tg:' + t[0], t[2] + ' – ' + t[1]]); });
+      sc.forEach(function (t) { l.push(['tg:' + t[0], tgLong(t[0], TD)]); });
       if (pts) PONTG.forEach(function (t) { l.push(['pp:' + t[0], t[2] + ' ' + t[1]]); });
       ptDefs.forEach(function (p) { l.push(['pt:' + p.id, '⭐ ' + p.i + ' ' + p.l]); });
-      var cur = r.t + ':' + r.v; if (!l.some(function (x) { return x[0] === cur; })) l.unshift([cur, S.t('⚠️ nem adható itt: {v}', { v: r.t === 'g' ? r.v : (TEXTGM[r.v] || [0, 0, r.v])[2] })]);
+      var cur = r.t + ':' + r.v; if (!l.some(function (x) { return x[0] === cur; })) l.unshift([cur, r.v === 'm_nfm' && gradeYear(c) === 1 ? S.t('⚠️ nfm – 1. évfolyamon nincs nfm') : S.t('⚠️ nem adható itt: {v}', { v: r.t === 'g' ? r.v : (TEXTGM[r.v] || [0, 0, r.v])[2] })]);
       return l.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === cur ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('');
     }
     function okRow(r) {
@@ -9245,7 +9333,7 @@
       if (r.t === 'pt') { var p = ptDefIn({ pts: ptDefs }, r.v) || { i: '⭐', l: '?' }; return '<span class="nl-famc"' + (p.c ? ' style="--fc:' + p.c + '"' : '') + '>' + esc(p.i) + '<b>+1</b></span> <small>' + esc(p.l) + '</small>'; }
       var g = { kind: 'evkozi', category: r.cat, weight: r.w, date: box.querySelector('#nl-dd').value, subject_id: sid, class_id: c.id, created_by: me.id };
       if (r.t === 'g') g.value = +r.v; else g.text_grade = r.v;
-      return gChip(g, false, okRow(r) ? '' : S.t('nem adható ebben az évfolyamban'));
+      return gChip(g, false, okRow(r) ? '' : r.v === 'm_nfm' && gradeYear(c) === 1 ? S.t('1. évfolyamon nincs nfm – válassz mást (pl. gyt)') : S.t('nem adható ebben az évfolyamban'));
     }
     function stuOpts(r) {
       var first = r.cands.map(function (s) { return s.id; });
@@ -9381,17 +9469,20 @@
     if (/^[1-5]$/.test(v) && !o.textOnly) return { value: +v };
     var opts = o.sc.map(function (t) { return t[0]; }).concat(o.pts ? ['piros_pont', 'fekete_pont'] : []);
     if (/^[1-9]$/.test(v) && o.textOnly && opts[+v - 1]) return { text_grade: opts[+v - 1] };
-    var M = { kt: 'kivalo', jt: 'jol', mt: 'megfelelt', fsz: 'felzarkozas', kiv: 'm_kiv', jo: 'm_jo', mgf: 'm_mgf', gyt: 'm_gyt', nfm: 'm_nfm', p: 'piros_pont', piros: 'piros_pont', f: 'fekete_pont', fekete: 'fekete_pont' };
+    var M = { kt: 'kivalo', jt: 'jol', mt: 'megfelelt', fsz: 'felzarkozas', k: 'kivalo', j: 'jol', m: 'megfelelt', kiv: 'm_kiv', jo: 'm_jo', mgf: 'm_mgf', gyt: 'm_gyt', nfm: 'm_nfm', p: 'piros_pont', piros: 'piros_pont', f: o.pts ? 'fekete_pont' : 'felzarkozas', fekete: 'fekete_pont' };
+    /* a sablonban átírt rövidítések (pl. „KT” helyett „K”) is */
+    if (o.d) o.sc.forEach(function (t) { var a = nrmName(tgShort(t[0], o.d)).replace(/[\s.\-]+/g, ''); if (a && !M[a]) M[a] = t[0]; });
     var k = M[v]; if (!k) return false;
-    if (o.sc === TEXTG5 && !isM5(k) && !isPont(k)) k = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: 'm_nfm' }[k];
-    if (o.sc !== TEXTG5 && isM5(k)) k = { m_kiv: 'kivalo', m_jo: 'jol', m_mgf: 'megfelelt', m_gyt: 'felzarkozas', m_nfm: 'felzarkozas' }[k];
+    if (k === 'm_nfm' && o.sc === TEXTG5_4) return false;
+    if (isMsc(o.sc) && !isM5(k) && !isPont(k)) k = { kivalo: 'm_kiv', jol: 'm_jo', megfelelt: 'm_mgf', felzarkozas: o.sc === TEXTG5_4 ? 'm_gyt' : 'm_nfm' }[k];
+    if (!isMsc(o.sc) && isM5(k)) k = { m_kiv: 'kivalo', m_jo: 'jol', m_mgf: 'megfelelt', m_gyt: 'felzarkozas', m_nfm: 'felzarkozas' }[k];
     if (isPont(k) && !o.pts) return false;
     return { text_grade: k };
   }
   function gQuick(box, api) {
     var ctx = api.ctx, c = ctx.cls, sid = api.sid, TD = tplSub(sid), textOnly = gRule(c, 'evkozi') === 'text', pts = gPonts(c, 'evkozi'), sc = scaleOf(sid);
-    var o = { textOnly: textOnly, pts: pts, sc: sc }, list = stuFor(ctx, sid), cat0 = catFirst(TD, gradeYear(c) === 1 ? 'orai' : 'felelet'), dirty = false;
-    var keys = textOnly ? S.t('1–{n} = {l}', { n: sc.length + (pts ? 2 : 0), l: sc.map(function (t) { return t[2]; }).concat(pts ? ['🔴', '⚫'] : []).join(', ') }) + ' · ' + S.t('vagy betűvel: {l}', { l: sc.map(function (t) { return t[2]; }).join(', ') + (pts ? ', P, F' : '') })
+    var o = { textOnly: textOnly, pts: pts, sc: sc, d: TD }, list = stuFor(ctx, sid), cat0 = catFirst(TD, gradeYear(c) === 1 ? 'orai' : 'felelet'), dirty = false;
+    var keys = textOnly ? S.t('1–{n} = {l}', { n: sc.length + (pts ? 2 : 0), l: sc.map(function (t) { return tgShort(t[0], TD); }).concat(pts ? ['🔴', '⚫'] : []).join(', ') }) + ' · ' + S.t('vagy betűvel: {l}', { l: sc.map(function (t) { return tgShort(t[0], TD); }).join(', ') + (pts ? ', P, F' : '') })
       : S.t('1–5, vagy szöveges: {l}', { l: sc.map(function (t) { return t[2]; }).join(', ') });
     box.innerHTML = '<section class="card pad nl-quick" aria-labelledby="nl-qh"><div class="nl-dicthd"><h3 id="nl-qh">' + S.t('📝 Több diák egyszerre – {s}', { s: esc(ctx.sub[sid].name) }) + '</h3><button type="button" class="nl-undox" data-q="x" aria-label="' + esc(S.t('Bezárás')) + '">✕</button></div>' +
       '<div class="nl-ghead nl-qhead"><label class="nl-f"><span>' + S.t('Dátum') + '</span><input type="date" id="nl-qd" value="' + today() + '"></label>' +
@@ -9411,10 +9502,11 @@
       inp.classList.toggle('bad', r === false); inp.setAttribute('aria-invalid', r === false ? 'true' : 'false');
       var dl = api.gs ? dupOf(api.gs(), li.getAttribute('data-sid'), box.querySelector('#nl-qd').value, box.querySelector('#nl-qc').value) : [], dx = li.querySelector('.nl-qdup');
       if (dx) { dx.textContent = dl.length ? '⚠️ ' + dupTxt(dl, box.querySelector('#nl-qd').value) : ''; li.classList.toggle('nl-qdupr', !!dl.length); }
-      pvx.innerHTML = r ? gChip(Object.assign({ kind: 'evkozi', category: box.querySelector('#nl-qc').value, weight: +box.querySelector('#nl-qw').value, date: today(), subject_id: sid, class_id: c.id, created_by: me.id }, r), false) : r === false ? '<small class="nl-qbad">' + S.t('?') + '</small>' : '';
+      pvx.innerHTML = r ? gChip(Object.assign({ kind: 'evkozi', category: box.querySelector('#nl-qc').value, weight: +box.querySelector('#nl-qw').value, date: today(), subject_id: sid, class_id: c.id, created_by: me.id }, r), false) : r === false ? '<small class="nl-qbad">' + (sc === TEXTG5_4 && /^nfm|nemfeleltmeg$/.test(nrmName(inp.value).replace(/[\s.\-]+/g, '')) ? S.t('1. évfolyamon nincs nfm') : S.t('?')) + '</small>' : '';
     }
-    function sum() { var v = vals(), b = box.querySelector('[data-q="save"]'); b.disabled = !v.out.length || v.bad > 0; b.textContent = S.t('💾 Mentés ({n} jegy)', { n: v.out.length }) + (v.bad ? ' – ' + S.t('{n} hibás mező', { n: v.bad }) : ''); }
-    box.addEventListener('input', function (ev) { var li = ev.target.closest && ev.target.closest('.nl-qlist li'); if (li) pvOne(li); dirty = true; sum(); });
+    /* a doboz (#nl-gtool) közös a 🎤 felmondással: ha már az van benne, ezek a figyelők ne fussanak */
+    function sum() { var v = vals(), b = box.querySelector('[data-q="save"]'); if (!b) return; b.disabled = !v.out.length || v.bad > 0; b.textContent = S.t('💾 Mentés ({n} jegy)', { n: v.out.length }) + (v.bad ? ' – ' + S.t('{n} hibás mező', { n: v.bad }) : ''); }
+    box.addEventListener('input', function (ev) { if (!box.querySelector('.nl-quick')) return; var li = ev.target.closest && ev.target.closest('.nl-qlist li'); if (li) pvOne(li); dirty = true; sum(); });
     box.addEventListener('change', function (ev) {
       if (ev.target.id === 'nl-qc') { var w = TD.cats[ev.target.value].w, ws = box.querySelector('#nl-qw'); ws.innerHTML = wtOpts(TD, w); ws.value = String(w); }
       if (ev.target.id === 'nl-qc' || ev.target.id === 'nl-qw' || ev.target.id === 'nl-qd') [].forEach.call(box.querySelectorAll('.nl-qlist li'), pvOne);

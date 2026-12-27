@@ -7748,52 +7748,30 @@ mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2p
 .nl-glegend summary .nl-tplwho { font-weight: 400; }
 .nl-splitb { margin-left: 6px; border-color: var(--warn); }
 
-/* ==== 🔷 23. kör: jegytípus-ALAKZATOK (js/naplo.js SHAPES / SHP0 / gChip) ====
- * Az évközi jegy csempéje maga az alakzat, a típus színével kitöltve (a szöveges minősítés is – a szintet a betű mutatja):
- * témazáró ■ négyzet · röpdolgozat ◆ rombusz · szóbeli felelet ▲ háromszög · órai munka ⬢ hatszög · házi ● kör ·
- * gyakorlati ⯃ nyolcszög · projekt ⛊ pajzs · egyéb ▬ lekerekített (a sablonban típusonként átállítható). */
-.nl-g.gsh { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--tf); min-width: 2.6rem; height: 2.45rem; padding: 0 .3rem; isolation: isolate; border-radius: 0; opacity: 1; }
-.nl-g.gsh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tc); -webkit-clip-path: var(--cp, inset(0 round 30%)); clip-path: var(--cp, inset(0 round 30%)); }
-.gsh-neg { --cp: inset(2% round 2px); }
-.gsh-romb { --cp: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.gsh-har { --cp: polygon(50% 0, 100% 100%, 0 100%); }
-.gsh-hat { --cp: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%); }
-.gsh-kor { --cp: ellipse(50% 50% at 50% 50%); }
-.gsh-nyolc { --cp: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
-.gsh-ot { --cp: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); }
-.gsh-pajzs { --cp: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); }
-.gsh-csil { --cp: polygon(50% 0, 62% 34%, 98% 35%, 69% 57%, 79% 92%, 50% 71%, 21% 92%, 31% 57%, 2% 35%, 38% 34%); }
-.gsh-lek { --cp: inset(0 round 30%); }
-.nl-g.gsh.gsh-neg { min-width: 2.45rem; }
-.nl-g.gsh.gsh-romb { min-width: 3.05rem; height: 2.85rem; }
-.nl-g.gsh.gsh-har { min-width: 3.2rem; height: 2.8rem; padding-top: .85rem; }
-.nl-g.gsh.gsh-hat { min-width: 2.9rem; }
-.nl-g.gsh.gsh-kor { min-width: 2.6rem; height: 2.6rem; }
-.nl-g.gsh.gsh-nyolc { min-width: 2.6rem; height: 2.6rem; }
-.nl-g.gsh.gsh-ot { min-width: 2.9rem; height: 2.75rem; padding-top: .35rem; }
-.nl-g.gsh.gsh-pajzs { min-width: 2.6rem; height: 2.75rem; padding-bottom: .4rem; }
-.nl-g.gsh.gsh-csil { min-width: 3.4rem; height: 3.2rem; padding-top: .25rem; }
-.nl-g.gsh.gt { font-size: .82rem; font-weight: 850; }
-.nl-g.gsh.gt.gsh-har, .nl-g.gsh.gt.gsh-romb, .nl-g.gsh.gt.gsh-csil { font-size: .72rem; }
-.nl-g.gsh.gw2 { font-weight: 900; filter: drop-shadow(0 0 1.5px var(--tc)) drop-shadow(0 0 1px var(--tc)); }
-.nl-g.gsh.gw0 { border-style: none; font-weight: 750; }
-.nl-g.gsh.nl-gbad { outline: 2px dashed var(--warn); outline-offset: 2px; }
-button.nl-g.gsh { cursor: pointer; }
-button.nl-g.gsh:hover::before { filter: brightness(1.12); }
-button.nl-g.gsh:hover, button.nl-g.gsh:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-/* sötét mód: a sötét (pl. fekete) alakzat világos körvonallal, hogy elváljon a háttértől */
-:root[data-theme="dark"] .nl-g.gsh.gdk, :root[data-theme="dark"] .nl-gshp.gc-gyakorlati { filter: drop-shadow(0 0 1px #c8c8c8) drop-shadow(0 0 .5px #c8c8c8); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-g.gsh.gdk, :root:not([data-theme="light"]) .nl-gshp.gc-gyakorlati { filter: drop-shadow(0 0 1px #c8c8c8) drop-shadow(0 0 .5px #c8c8c8); } }
-:root.hc .nl-g.gsh { outline: none; filter: drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)); }
-:root.hc button.nl-g.gsh:focus-visible { outline: 3px solid var(--fg); }
-/* kis alakzat: jelmagyarázat, sablonlista */
-.nl-gshp { display: inline-block; width: 1.25rem; height: 1.2rem; background: var(--tc); -webkit-clip-path: var(--cp); clip-path: var(--cp); flex: none; vertical-align: middle; }
-.nl-gshp.big { width: 1.5rem; height: 1.45rem; }
-.nl-gshp.gsh-har, .nl-gshp.gsh-romb, .nl-gshp.gsh-csil { width: 1.45rem; height: 1.35rem; }
-:root.hc .nl-gshp { filter: drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)); }
-.nl-legs { white-space: nowrap; }
-.nl-tplshp select { min-width: 11rem; }
-@media print { .nl-g.gsh::before, .nl-gshp { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* ==== ■ 24. kör: minden évközi jegy egyforma, lekerekített NÉGYZET csempe (js/naplo.js gChip: .gc.gsq) ====
+ * A kitöltés a jegytípus színe (témazáró piros, röpdolgozat narancs, szóbeli kék, órai munka zöld …, a sablon szerint), a
+ * felirat a jegy vagy a szöveges minősítés rövid betűje (K, J, M, F, ill. kiv, jó, mgf, gyt, nfm). A 23. kör alakzatai kikerültek. */
+.nl-g.gsq { width: 2.5em; min-width: 2.5em; height: 2.35em; padding: 0; border-radius: 7px; border-width: 1.5px; }
+.nl-g.gsq:has(sup.nl-gw) { min-width: 2.5em; padding-right: 0; }
+.nl-g.gsq.gt { font-size: .9rem; font-weight: 850; letter-spacing: -.01em; }
+.nl-g.gsq.gt.gm { font-size: .82rem; }
+.nl-g.gsq sup.nl-gw { right: 1px; bottom: 1px; }
+.nl-g.gsq.gw0 { border-style: solid; }
+.nl-dense .nl-g.gsq { width: 2.2em; min-width: 2.2em; height: 2em; border-radius: 6px; }
+.nl-gold .nl-g.gsq { width: 2.15em; min-width: 2.15em; height: 2em; }
+/* kis színes négyzet: jelmagyarázat, sablonlista, hiányzó dolgozatok */
+.nl-gsq:not(.nl-g) { display: inline-block; width: 1.15rem; height: 1.15rem; border-radius: 4px; background: var(--tc); flex: none; vertical-align: middle; margin-right: .3rem; }
+.nl-gsq.big:not(.nl-g) { width: 1.4rem; height: 1.4rem; }
+:root[data-theme="dark"] .nl-gsq.gc-gyakorlati:not(.nl-g) { box-shadow: 0 0 0 1.5px #bdbdbd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-gsq.gc-gyakorlati:not(.nl-g) { box-shadow: 0 0 0 1.5px #bdbdbd; } }
+:root.hc .nl-gsq:not(.nl-g) { outline: 1.5px solid var(--fg); }
+.nl-legab { margin: .35rem 0 0; font-weight: 650; }
+.nl-tplab input { width: 4.5rem; text-align: center; font-weight: 700; }
+.nl-tplchip .nl-g + .nl-g { margin-left: 4px; }
+/* a szöveges minősítés gombjain a rövidítés alatt a teljes név is (keskeny képernyőn is) */
+.nl-lvq.q-g small { display: block; font-size: .62rem; font-weight: 500; color: var(--fg-2); line-height: 1.1; }
+@media (max-width: 700px) { .nl-gb.gt small { display: block; max-width: 6.2rem; white-space: normal; text-align: center; font-size: .56rem; } }
+@media print { .nl-gsq { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 /* ↕️ típus szerinti rendezés: elválasztó a csoportok között */
 .nl-gsep { display: inline-block; width: 2px; height: 2rem; margin: 0 .3rem; background: var(--line); border-radius: 1px; vertical-align: middle; }
 .nl-gsortb { margin: .25rem 0 .5rem; }
@@ -7826,3 +7804,11 @@ button.nl-g.gsh:hover, button.nl-g.gsh:focus-visible { outline: 3px solid var(--
 .nl-cmissd summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
 @media (max-width: 600px) { .nl-missb2 { width: 100%; } .nl-missb2 .btn { flex: 1 1 auto; } }
 @media print { .nl-missb2, .nl-missbar button { display: none; } }
+/* 📚 tantárgyváltó a fejlécben (csak több tantárgyas régi osztálynál): lenyíló lista a gomb alatt */
+.nl-subsw { position: relative; display: inline-block; margin-left: 8px; vertical-align: middle; }
+.nl-subsw > summary { list-style: none; cursor: pointer; min-height: 40px; }
+.nl-subsw > summary::-webkit-details-marker { display: none; }
+.nl-subsw > ul { position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; list-style: none; margin: 0; padding: 6px; display: grid; gap: 4px; min-width: 12rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.nl-subsw > ul li { margin: 0; } .nl-subsw > ul .btn { width: 100%; justify-content: flex-start; }
+@media (max-width: 640px) { .nl-subsw > ul { right: auto; left: 0; } }
+@media print { .nl-subsw { display: none; } }
