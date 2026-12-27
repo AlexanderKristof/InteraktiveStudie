@@ -4187,9 +4187,11 @@
     if (yc) { st.push('--gc:' + yc, '--gf:' + fgOn(yc)); tc += ' gtc'; }
     var cls = 'nl-g' + (g.value ? ' g' + g.value : isPont(g.text_grade) ? ' gt gp ' + g.text_grade : isM5(g.text_grade) ? ' gt gm' : ' gt') + tc + (ev && g.weight >= 200 ? ' gw2' : ev && g.weight < 100 ? ' gw0' : '') + (ev ? '' : ' gk') + (bad ? ' nl-gbad' : '') + (extra ? ' ' + extra : '');
     var inner = esc(txt) + (ev && !isPont(g.text_grade) && +g.weight !== 100 ? '<sup class="nl-gw">' + (WSHORT[g.weight] || g.weight + '%') + '</sup>' : '');
+    /* rámutatva csak a típus és a téma (amire a jegyet adta); a teljes leírás a képernyőolvasónak marad */
     var tip = esc(gTitle(g, d) + (bad ? ' · ' + bad : '')), sty = st.length ? ' style="' + st.join(';') + '"' : '';
-    return btn ? '<button type="button" class="' + cls + '"' + sty + ' data-g="' + g.id + '" title="' + tip + '" aria-label="' + tip + '">' + inner + '</button>'
-      : '<span class="' + cls + '"' + sty + ' title="' + tip + '">' + inner + '</span>';
+    var stip = esc([ev ? catName(g.category, d) : TERM[g.kind], g.topic || '', bad || ''].filter(Boolean).join(' · '));
+    return btn ? '<button type="button" class="' + cls + '"' + sty + ' data-g="' + g.id + '" title="' + stip + '" aria-label="' + tip + '">' + inner + '</button>'
+      : '<span class="' + cls + '"' + sty + ' title="' + stip + '" aria-label="' + tip + '">' + inner + '</span>';
   }
   /* 🔁 új jegy beírásakor (23. kör): a diák eddigi jegyei kis csempékként, és figyelmeztetés, ha ugyanazon a napon azonos
      típusú jegyet már kapott (pl. ma már írt témazárót) */
