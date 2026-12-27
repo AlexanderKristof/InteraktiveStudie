@@ -12,6 +12,7 @@ STUDIE.addLang('en', {
 "📋 Másolás": "📋 Copy",
 "igen": "yes",
 "nem": "no",
+"nincs": "none",
 "óra": "hour",
 "Válasz": "Answer",
 "Összesen": "Total",

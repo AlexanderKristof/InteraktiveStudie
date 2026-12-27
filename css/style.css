@@ -7692,6 +7692,38 @@ html.nl-dlgon body { overflow: hidden; }
 .nl-histl { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 6px; }
 .nl-histl li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); }
 .nl-histl li.done { opacity: .7; }
+/* 🕘 Műveleteim (23. kör): saját műveletek listája, bármikor visszavonható – nagy gombok, sötét módban is */
+.nl-jcard .nl-jch, .nl-lvops .nl-jch { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.nl-jcard h2, .nl-lvops h2 { margin: 0; font-size: 1.15rem; }
+.nl-jday { margin: 1rem 0 .4rem; font-size: 1rem; color: var(--fg-2); }
+.nl-jlst { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.nl-jop { display: grid; grid-template-columns: 3.6rem 1fr auto; align-items: center; gap: .5rem .75rem; padding: .7rem .85rem; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.nl-jop.done { opacity: .72; }
+.nl-jop.k-undo { border-left: 4px solid var(--warn); }
+.nl-jop.k-redo { border-left: 4px solid var(--ok); }
+.nl-jt { font-family: var(--mono); font-size: 1rem; font-weight: 650; color: var(--fg-2); align-self: start; padding-top: .15rem; }
+.nl-jm { display: flex; flex-direction: column; gap: .15rem; min-width: 0; }
+.nl-jlst .nl-jm > b { font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+.nl-jm small { font-size: .9rem; overflow-wrap: anywhere; }
+.nl-jst { color: var(--ok); font-weight: 650; }
+.nl-jop .nl-jbtn { min-width: 9.5rem; }
+.nl-jdet { margin-top: .35rem; }
+.nl-jdet summary { cursor: pointer; min-height: 2.2rem; display: flex; align-items: center; color: var(--accent); font-weight: 600; }
+.nl-jdet ul { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .3rem; }
+.nl-jdet li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .5rem; border-radius: 8px; background: var(--surface); }
+.nl-jdet li.done { opacity: .7; }
+.nl-jdet li .btn { min-width: 2.75rem; min-height: 2.5rem; font-size: 1.1rem; }
+.nl-jfil { display: flex; align-items: flex-end; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 .8rem; }
+.nl-jfil .chip { min-height: 2.6rem; display: inline-flex; align-items: center; }
+.nl-jempty { margin: .5rem 0; }
+.nl-lvops { margin-top: .6rem; border: 2px solid var(--accent); }
+.nl-lvub { font-weight: 700; }
+.nl-lvun { display: inline-block; min-width: 1.5rem; padding: 0 .35rem; margin-left: .25rem; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-size: .85rem; text-align: center; }
+.nl-undoh a { color: inherit; font-weight: 700; text-decoration: underline; }
+@media (max-width: 600px) {
+  .nl-jop { grid-template-columns: 3.2rem 1fr; }
+  .nl-jop .nl-jbtn { grid-column: 1 / -1; width: 100%; }
+}
 /* ❗ felmondás: fel nem ismert részek pirossal */
 mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2px solid var(--bad); padding: 0 3px; border-radius: 4px; font-weight: 650; }
 .nl-dmark { margin: 8px 0 0; color: var(--fg); line-height: 1.7; }
@@ -7715,3 +7747,82 @@ mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2p
 .nl-tplwho { font-size: .95rem; }
 .nl-glegend summary .nl-tplwho { font-weight: 400; }
 .nl-splitb { margin-left: 6px; border-color: var(--warn); }
+
+/* ==== 🔷 23. kör: jegytípus-ALAKZATOK (js/naplo.js SHAPES / SHP0 / gChip) ====
+ * Az évközi jegy csempéje maga az alakzat, a típus színével kitöltve (a szöveges minősítés is – a szintet a betű mutatja):
+ * témazáró ■ négyzet · röpdolgozat ◆ rombusz · szóbeli felelet ▲ háromszög · órai munka ⬢ hatszög · házi ● kör ·
+ * gyakorlati ⯃ nyolcszög · projekt ⛊ pajzs · egyéb ▬ lekerekített (a sablonban típusonként átállítható). */
+.nl-g.gsh { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--tf); min-width: 2.6rem; height: 2.45rem; padding: 0 .3rem; isolation: isolate; border-radius: 0; opacity: 1; }
+.nl-g.gsh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tc); -webkit-clip-path: var(--cp, inset(0 round 30%)); clip-path: var(--cp, inset(0 round 30%)); }
+.gsh-neg { --cp: inset(2% round 2px); }
+.gsh-romb { --cp: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.gsh-har { --cp: polygon(50% 0, 100% 100%, 0 100%); }
+.gsh-hat { --cp: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%); }
+.gsh-kor { --cp: ellipse(50% 50% at 50% 50%); }
+.gsh-nyolc { --cp: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); }
+.gsh-ot { --cp: polygon(50% 0, 100% 38%, 81% 100%, 19% 100%, 0 38%); }
+.gsh-pajzs { --cp: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%); }
+.gsh-csil { --cp: polygon(50% 0, 62% 34%, 98% 35%, 69% 57%, 79% 92%, 50% 71%, 21% 92%, 31% 57%, 2% 35%, 38% 34%); }
+.gsh-lek { --cp: inset(0 round 30%); }
+.nl-g.gsh.gsh-neg { min-width: 2.45rem; }
+.nl-g.gsh.gsh-romb { min-width: 3.05rem; height: 2.85rem; }
+.nl-g.gsh.gsh-har { min-width: 3.2rem; height: 2.8rem; padding-top: .85rem; }
+.nl-g.gsh.gsh-hat { min-width: 2.9rem; }
+.nl-g.gsh.gsh-kor { min-width: 2.6rem; height: 2.6rem; }
+.nl-g.gsh.gsh-nyolc { min-width: 2.6rem; height: 2.6rem; }
+.nl-g.gsh.gsh-ot { min-width: 2.9rem; height: 2.75rem; padding-top: .35rem; }
+.nl-g.gsh.gsh-pajzs { min-width: 2.6rem; height: 2.75rem; padding-bottom: .4rem; }
+.nl-g.gsh.gsh-csil { min-width: 3.4rem; height: 3.2rem; padding-top: .25rem; }
+.nl-g.gsh.gt { font-size: .82rem; font-weight: 850; }
+.nl-g.gsh.gt.gsh-har, .nl-g.gsh.gt.gsh-romb, .nl-g.gsh.gt.gsh-csil { font-size: .72rem; }
+.nl-g.gsh.gw2 { font-weight: 900; filter: drop-shadow(0 0 1.5px var(--tc)) drop-shadow(0 0 1px var(--tc)); }
+.nl-g.gsh.gw0 { border-style: none; font-weight: 750; }
+.nl-g.gsh.nl-gbad { outline: 2px dashed var(--warn); outline-offset: 2px; }
+button.nl-g.gsh { cursor: pointer; }
+button.nl-g.gsh:hover::before { filter: brightness(1.12); }
+button.nl-g.gsh:hover, button.nl-g.gsh:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+/* sötét mód: a sötét (pl. fekete) alakzat világos körvonallal, hogy elváljon a háttértől */
+:root[data-theme="dark"] .nl-g.gsh.gdk, :root[data-theme="dark"] .nl-gshp.gc-gyakorlati { filter: drop-shadow(0 0 1px #c8c8c8) drop-shadow(0 0 .5px #c8c8c8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-g.gsh.gdk, :root:not([data-theme="light"]) .nl-gshp.gc-gyakorlati { filter: drop-shadow(0 0 1px #c8c8c8) drop-shadow(0 0 .5px #c8c8c8); } }
+:root.hc .nl-g.gsh { outline: none; filter: drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)); }
+:root.hc button.nl-g.gsh:focus-visible { outline: 3px solid var(--fg); }
+/* kis alakzat: jelmagyarázat, sablonlista */
+.nl-gshp { display: inline-block; width: 1.25rem; height: 1.2rem; background: var(--tc); -webkit-clip-path: var(--cp); clip-path: var(--cp); flex: none; vertical-align: middle; }
+.nl-gshp.big { width: 1.5rem; height: 1.45rem; }
+.nl-gshp.gsh-har, .nl-gshp.gsh-romb, .nl-gshp.gsh-csil { width: 1.45rem; height: 1.35rem; }
+:root.hc .nl-gshp { filter: drop-shadow(0 0 .6px var(--fg)) drop-shadow(0 0 .6px var(--fg)); }
+.nl-legs { white-space: nowrap; }
+.nl-tplshp select { min-width: 11rem; }
+@media print { .nl-g.gsh::before, .nl-gshp { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+/* ↕️ típus szerinti rendezés: elválasztó a csoportok között */
+.nl-gsep { display: inline-block; width: 2px; height: 2rem; margin: 0 .3rem; background: var(--line); border-radius: 1px; vertical-align: middle; }
+.nl-gsortb { margin: .25rem 0 .5rem; }
+/* 🔁 új jegynél: a diák eddigi jegyei (kicsiben) és az azonos napi figyelmeztetés */
+.nl-gold { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .2rem; zoom: .72; vertical-align: middle; }
+.nl-gold .nl-g { cursor: default; }
+.nl-gold0 { zoom: 1; color: var(--muted); font-size: .85rem; }
+.nl-goldp { margin: .2rem 0 .4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.nl-gdupw { margin: 0; font-weight: 650; color: var(--fg); }
+.nl-gdupw.on { padding: .4rem .6rem; border-radius: .6rem; background: var(--warn-soft); border-left: .25rem solid var(--warn); }
+.nl-qdup { display: block; color: var(--fg); font-weight: 650; font-size: .82rem; }
+.nl-qdup:empty { display: none; }
+.nl-qold, .nl-gcold { display: block; margin-top: .15rem; }
+.nl-qdupr { background: var(--warn-soft); border-radius: .5rem; }
+/* 🔍 hiányzó dolgozatok */
+.nl-missbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.nl-missbar.ok { background: var(--surface-2); border-left-color: var(--ok); }
+.nl-miss h3 { margin: 0 0 .4rem; }
+.nl-missc { margin: .7rem 0; }
+.nl-missc h4 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .2rem 0 .4rem; font-size: 1rem; }
+.nl-missl { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.nl-missl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); }
+.nl-missw { min-width: 0; flex: 1 1 14rem; }
+.nl-missb2 { display: flex; flex-wrap: wrap; gap: .4rem; }
+.nl-missb2 .btn { min-height: 2.75rem; }
+.nl-misssk { margin-top: .6rem; }
+.nl-misssk summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+.nl-stmsub { border-top: 1px solid var(--line); padding-top: .6rem; margin-top: .6rem; }
+.nl-stmsub h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.nl-cmissd summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+@media (max-width: 600px) { .nl-missb2 { width: 100%; } .nl-missb2 .btn { flex: 1 1 auto; } }
+@media print { .nl-missb2, .nl-missbar button { display: none; } }
