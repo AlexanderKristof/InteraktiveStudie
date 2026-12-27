@@ -2,6 +2,7 @@
 STUDIE.addLang('en', {
 "– válassz –": "– choose –",
 "Téma": "Topic",
+"mp": "s",
 "Szünet (perc)": "Break (min)",
 "⏸ Szünet": "⏸ Pause",
 "Nem érem el a szervert. Ellenőrizd az internetkapcsolatot, és próbáld újra.": "Can’t reach the server. Check your internet connection and try again.",
@@ -12,6 +13,7 @@ STUDIE.addLang('en', {
 "igen": "yes",
 "nem": "no",
 "óra": "hour",
+"Válasz": "Answer",
 "Összesen": "Total",
 "📚 Tantárgyak": "📚 Subjects",
 "Osztály": "Class",
@@ -23,6 +25,7 @@ STUDIE.addLang('en', {
 "Mégse": "Cancel",
 "QR-kód": "QR code",
 "📋 Link másolása": "📋 Copy link",
+"♻️ Felülírás": "♻️ Overwrite",
 "Név": "Name",
 "zöld": "green",
 "sárga": "yellow",

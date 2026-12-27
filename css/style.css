@@ -7663,3 +7663,55 @@ button.nl-g.gc:hover, button.nl-g.gc:focus-visible { outline: 3px solid var(--fg
 .nl-tisub { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px 4px; margin: 6px 0; }
 .nl-tisub legend { font-weight: 650; padding: 0 4px; }
 .nl-altnote { border-left: 5px solid var(--accent); }
+
+/* ==== 22. kör (js/naplo.js): 💬 saját párbeszédablak, ↩ 30 mp-es visszavonás + 🕘 utolsó műveletek, ❗ fel nem ismert részek,
+   📦 értékelés áthelyezése, 👩‍🏫 osztályfőnöki ≠ „Általános” tantárgy, 🤝 tantárgy átadása, 🎨 melyik sablon él ==== */
+.nl-dlgov { position: fixed; inset: 0; z-index: 300; background: rgba(10, 15, 30, .6); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.nl-dlg { width: min(640px, 100%); max-height: calc(100vh - 28px); overflow: auto; margin: 0; padding: 22px 24px 18px; font-size: 1.12rem; line-height: 1.5;
+  border: 2px solid var(--accent); box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.nl-dlg.nl-dlgd { border-color: var(--bad); }
+.nl-dlg:focus { outline: none; }
+.nl-dlg h2 { margin: 0 0 10px; font-size: 1.35rem; }
+.nl-dlg.nl-dlgd h2 { color: var(--bad); }
+.nl-dlgm { overflow-wrap: anywhere; }
+.nl-dlgm q { font-style: italic; }
+.nl-dlgf { margin-top: 12px; }
+.nl-dlgf input, .nl-dlgf select { font-size: 1.15rem; min-height: 48px; width: 100%; }
+.nl-dlge:empty { display: none; }
+.nl-dlgb { margin-top: 16px; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.nl-dlgb .btn { min-height: 48px; font-size: 1.05rem; }
+html.nl-dlgon body { overflow: hidden; }
+.ne-mvl { margin: 6px 0; padding-left: 20px; display: grid; gap: 4px; max-height: 40vh; overflow: auto; }
+/* ↩ visszavonás: haladásjelző, megállítás */
+.nl-undo { flex-wrap: wrap; }
+.nl-undop { flex: 1 0 100%; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--surface) 30%, transparent); overflow: hidden; order: 9; }
+.nl-undop i { display: block; height: 100%; background: var(--brand-2, #ffc246); transition: width 1s linear; }
+.nl-undoh { flex: 1 0 100%; order: 10; opacity: .85; font-size: .86rem; }
+.nl-undo.nl-undopz .nl-undop i { background: var(--ok, #4cd98b); }
+.nl-hist summary { cursor: pointer; min-height: 2.2rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nl-histl { list-style: none; margin: 8px 0 4px; padding: 0; display: grid; gap: 6px; }
+.nl-histl li { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); }
+.nl-histl li.done { opacity: .7; }
+/* ❗ felmondás: fel nem ismert részek pirossal */
+mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2px solid var(--bad); padding: 0 3px; border-radius: 4px; font-weight: 650; }
+.nl-dmark { margin: 8px 0 0; color: var(--fg); line-height: 1.7; }
+.nl-dtbl tr.nl-dunkr > * { background: var(--bad-soft); }
+.nl-dtbl tr.nl-dunkr > th { box-shadow: inset 5px 0 0 var(--bad); }
+.nl-unkn { color: var(--bad); font-weight: 700; }
+.nl-nickok { margin-top: 4px; }
+.ne-pv.ne-pvunk { border: 2px solid var(--warn); }
+.ne-pv.nl-dunkr { border: 2px solid var(--bad); background: var(--bad-soft); }
+.ne-pvw { margin: 0 0 6px; font-weight: 700; }
+.nl-dunkr .ne-pvw { color: var(--bad); }
+/* 📦 értékelés: ⋯ menü */
+.ne-more { display: inline-block; margin-left: 8px; vertical-align: middle; }
+.ne-more > summary.btn { min-width: 44px; justify-content: center; font-weight: 800; }
+.ne-more .nl-morebox { position: absolute; z-index: 20; right: 0; min-width: 260px; padding: 8px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 28px rgba(0, 0, 0, .18); flex-direction: column; }
+/* 👩‍🏫 „Általános” nevű tantárgy figyelmeztetése */
+.nl-altwarn { border-left: 5px solid var(--warn); background: var(--warn-soft); color: var(--fg); padding: 8px 12px; border-radius: 10px; }
+.nl-altfix { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.nl-subt { color: var(--fg-2); }
+.nl-tisub .nl-dis { opacity: .75; }
+.nl-tplwho { font-size: .95rem; }
+.nl-glegend summary .nl-tplwho { font-weight: 400; }
+.nl-splitb { margin-left: 6px; border-color: var(--warn); }
