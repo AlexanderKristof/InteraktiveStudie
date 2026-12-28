@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "test": "body",
 "Ohm-törvény": "Ohm’s law",
-"teljesítmény": "power"
+"teljesítmény": "power",
+"hatásfok": "efficiency"
 });

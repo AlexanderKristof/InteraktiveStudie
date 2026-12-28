@@ -326,13 +326,109 @@
   var FUEL = { b: { ft: 600, co2: 2.31, lhv: 32.0 }, d: { ft: 615, co2: 2.64, lhv: 35.9 }, e: { ft: 85, grid: 180 } };
   var KM_YEAR = 15000;
 
+  /* ======================================================================
+   * 4. rész – hajtáslánc és váltó (adatok)
+   * eta: hatásfok gyorsításkor (váltó + véghajtás), etaC: állandó sebességnél (az automata nyomatékváltója ilyenkor zárva),
+   * etaCity: városi araszolásnál; tsh: egy felváltás „nyomatékkiesése” (s, egyenértékű teljes megszakítás); dm: tömeg a 6 fokozatú kézihez képest (kg);
+   * p: felár (Ft); tq: tartósan átvihető legnagyobb nyomaték (Nm, fokozatszám szerint); ng: választható fokozatszám [min, max]
+   * ====================================================================== */
+  var GBOX = [
+    { id: 'kezi', ico: '🕹️', n: T('Kézi váltó'), s: T('Kuplungpedál, H-kapu'), ng: [4, 6], def: '6', eta: 0.935, etaC: 0.935, etaCity: 0.92, tsh: 0.40, dm: 0, p: 0, tq: { 4: 300, 5: 350, 6: 420 }, kup: 150000, kupP: 230000, kupH: 4.5, oil: [120000, 45000],
+      pro: [T('A legjobb hatásfok, a legkönnyebb és legolcsóbb'), T('A vezető dönt: motorfék, váltási pont'), T('Egyszerű, tartós, olcsó javítani')], con: [T('Váltáskor megszakad a nyomaték (lassabb gyorsulás)'), T('Dugóban fárasztó, a kuplung kopik'), T('Rossz váltással a motor túlpöröghet')],
+      sz: T('Kuplungcsere: a váltót le kell venni (keresztbe épített motornál kb. 4–6 munkaóra). Váltóolaj: sok gyártónál „élettartam”, ajánlott ~120 000 km-enként.') },
+    { id: 'auto', ico: '🅰️', n: T('Hagyományos automata'), s: T('Nyomatékváltó + bolygóművek'), ng: [4, 8], def: '8', eta: 0.89, etaC: 0.925, etaCity: 0.85, tsh: 0.15, dm: 30, p: 700000, tq: { 4: 350, 5: 450, 6: 600, 7: 750, 8: 750 }, conv: true, oil: [60000, 110000],
+      pro: [T('Kényelmes, finom váltás, nincs kopó kuplung'), T('A nyomatékváltó elinduláskor megsokszorozza a nyomatékot'), T('Nagy nyomatékot is bír (vontatás)')], con: [T('Nehezebb, drágább; a nyomatékváltó veszteséges (városban többet fogyaszt)'), T('Pályán az olaj túlmelegedhet'), T('Olajcsere ~60 000 km-enként, drága javítás')],
+      sz: T('A nyomatékváltó (folyadékos tengelykapcsoló) elinduláskor csúszik, menet közben „zár” (lock-up). Olaj- és szűrőcsere kb. 60 000 km-enként, gépi átmosással.') },
+    { id: 'dct', ico: '⚡', n: T('Duplakuplungos (DCT)'), s: T('Két kuplung, villámgyors váltás'), ng: [6, 8], def: '7', eta: 0.925, etaC: 0.93, etaCity: 0.90, tsh: 0.04, dm: 22, p: 900000, tq: { 6: 400, 7: 550, 8: 750 }, kup: 180000, kupP: 550000, kupH: 5, oil: [60000, 80000],
+      pro: [T('Váltás kb. 0,05 s alatt, szinte nyomatékmegszakítás nélkül'), T('Jó hatásfok, mint a kézinél'), T('Sport- és pályaautókban is elterjedt')], con: [T('Bonyolult, drága (mechatronika, két kuplung)'), T('Araszolásnál rángathat, a kuplung melegszik'), T('Drága javítás, ha a vezérlőegység hibásodik')],
+      sz: T('Két tengely: az egyik a páratlan, a másik a páros fokozatoké – a következő fokozat már be van kapcsolva, csak a kuplungok cserélnek. Olajcsere (nedves kuplungnál) ~60 000 km-enként.') },
+    { id: 'cvt', ico: '➰', n: T('Fokozatmentes (CVT)'), s: T('Szíj vagy lánc két kúpos tárcsán'), ng: null, eta: 0.87, etaC: 0.89, etaCity: 0.88, tsh: 0, dm: 18, p: 500000, tq: { 0: 380 }, oil: [60000, 70000],
+      pro: [T('Nincs fokozat: a motor mindig a legjobb fordulaton járhat'), T('Nincs nyomatékmegszakítás, sima'), T('Hibridben (bolygóműves e-CVT) nagyon takarékos')], con: [T('Veszteségesebb (szíj, olajszivattyú)'), T('Gyorsításkor „bőg” a motor, a sebesség később jön („gumiszalag-érzés”)'), T('Nagy nyomatékot nem bír (~350–400 Nm), pályán túlmelegszik')],
+      sz: T('A két tárcsa átmérője folyamatosan változik, így az áttétel is. Speciális olaj kell, csere ~60 000 km-enként.') },
+    { id: 'szekv', ico: '🏁', n: T('Szekvenciális versenyváltó'), s: T('Előre-hátra kar, kutyakörmös'), ng: [5, 6], def: '6', eta: 0.95, etaC: 0.95, etaCity: 0.92, tsh: 0.06, dm: -6, p: 6500000, tq: { 5: 800, 6: 800 }, kup: 25000, kupP: 650000, kupH: 3, oil: [3000, 60000], track: true, rebuild: [8000, 1000000],
+      pro: [T('Villámgyors, biztos váltás: csak előre vagy hátra kell húzni'), T('Sűrű (közeli) áttételek: a motor mindig a csúcsteljesítmény közelében'), T('Nagy nyomatékot bír, könnyű')], con: [T('Nagyon drága, néhány ezer pálya-km után felújítás'), T('Egyenes fogazás: hangos „fütyülés”, rángat, közútra kényelmetlen'), T('Nincs szinkron: alacsony fordulaton nehéz finoman indulni')],
+      sz: T('Kutyakörmös (dog ring) kapcsolás szinkrongyűrű nélkül; a fogaskerekek és a kapcsolóelemek gyorsan kopnak – rendszeres bontás, felújítás.') }
+  ];
+  var EVG = [
+    { id: 'red1', ico: '1️⃣', n: T('Egysebességes reduktor'), s: T('Egy fix áttétel (~9:1)'), dm: 0, p: 0, tsh: 0,
+      pro: [T('Egyszerű, könnyű, szinte karbantartásmentes'), T('A villanymotor nagy fordulattartománya miatt elég egy fokozat')], con: [T('Nagy sebességnél a motor nagyon gyorsan forog (kisebb hatásfok, korlátozott végsebesség)')] },
+    { id: 'red2', ico: '2️⃣', n: T('Kétfokozatú váltó'), s: T('Rövid 1. és hosszú 2. fokozat'), dm: 14, p: 600000, tsh: 0.15,
+      pro: [T('Erősebb indulás (rövid 1.), és autópályán alacsonyabb motorfordulat (hosszú 2.)'), T('Nagyobb végsebesség, ha a motor fordulata korlátoz')], con: [T('Drágább, nehezebb, bonyolultabb'), T('Kis haszon a hétköznapokban')] }
+  ];
+  var NGS = [
+    { id: '4', ico: '4', n: T('4 fokozat'), s: T('Régi, egyszerű'), pro: [T('Egyszerű, olcsó, könnyű'), T('Kevés váltás')], con: [T('Nagy fordulatugrás váltáskor: a motor kiesik a jó tartományból'), T('Autópályán magas fordulat: zajos, többet fogyaszt')] },
+    { id: '5', ico: '5', n: T('5 fokozat'), s: T('Klasszikus kompromisszum'), pro: [T('Kisebb ugrások, mint a 4 fokozatnál'), T('Az 5. már takarékossági fokozat')], con: [T('130 km/h-n még elég magas a fordulat')] },
+    { id: '6', ico: '6', n: T('6 fokozat'), s: T('Ma a leggyakoribb'), pro: [T('Jobb rugalmasság és fogyasztás'), T('Alacsonyabb fordulat autópályán: csendesebb')], con: [T('Kicsit drágább, többet kell váltani'), T('A 6. fokozatban gyenge a gyorsulás (rugalmasság)')] },
+    { id: '7', ico: '7', n: T('7 fokozat'), s: T('Főleg duplakuplungos'), pro: [T('Kis ugrások: a motor mindig a jó tartományban'), T('Hosszú utolsó fokozat: takarékos')], con: [T('Bonyolultabb, nehezebb, drágább')] },
+    { id: '8', ico: '8', n: T('8 fokozat'), s: T('Modern automata'), pro: [T('Nagyon alacsony fordulat 130 km/h-n'), T('Nagy áttételi tartomány: erős indulás és takarékos utazás')], con: [T('Sok váltás, a vezérlés „keresgélhet”'), T('Csak automatában, drága')] }
+  ];
+  var RATIOS = [
+    { id: 'rovid', ico: '⏩', n: T('Rövid áttétel'), s: T('Fürge, de pörög'), f: 1.13, pro: [T('Erősebb gyorsulás, jobb rugalmasság'), T('Pályán a motor a csúcsteljesítmény közelében marad')], con: [T('Autópályán magas fordulat: zajos, többet fogyaszt'), T('Előbb éri el a fordulathatárt: alacsonyabb végsebesség lehet'), T('Több váltás')] },
+    { id: 'kozep', ico: '⏺️', n: T('Közepes (gyári)'), s: T('Kiegyensúlyozott'), f: 1, pro: [T('Jó kompromisszum gyorsulás és fogyasztás között')], con: [T('Egyikben sem a legjobb')] },
+    { id: 'hosszu', ico: '⏪', n: T('Hosszú áttétel'), s: T('Takarékos, csendes'), f: 0.88, pro: [T('Alacsony fordulat: takarékos, csendes'), T('Ritkábban kell váltani')], con: [T('Lomhább gyorsulás, gyengébb rugalmasság'), T('Indulásnál jobban csúszik (kopik) a kuplung'), T('Ha túl hosszú, a végsebesség is csökkenhet (a motor nem éri el a csúcsteljesítményt)')] },
+    { id: 'egyedi', ico: '🎛️', n: T('Egyedi végáttétel (haladó)'), s: T('Csúszkán állítod'), pro: [T('Pontosan a pályához / a használathoz hangolható')], con: [T('Könnyű elrontani: ellenőrizd a végsebességet és a fordulatot 130-nál')] }
+  ];
+  /* hajtott tengely: dm kg, p Ft, eta / etaC hatásfok-szorzó, sh: a hajtott tengely tapadási része (0–1, súlyeloszlásból számolva, ha null) */
+  var DRIVES = [
+    { id: 'fwd', ico: '⬆️', n: T('Elsőkerék-hajtás'), s: T('A motor és a váltó elöl, egy egységben'), dm: 0, p: 0, eta: 1, etaC: 1,
+      pro: [T('Könnyű, olcsó, sok hely az utastérben'), T('Csúszós úton kiszámítható (húzza az autót)'), T('Keresztben beépített motorral a legkompaktabb')], con: [T('Gyorsításkor a súly hátra kerül: kevés a tapadás elöl, kipörög'), T('Erős motornál a kormány „rángat” (nyomatékkormányzás)'), T('Az első gumi kormányoz ÉS hajt: gyorsabban kopik')] },
+    { id: 'rwd', ico: '⬇️', n: T('Hátsókerék-hajtás'), s: T('Kardántengely hátra'), dm: 15, p: 200000, eta: 0.985, etaC: 0.985,
+      pro: [T('Gyorsításkor a súly a hajtott kerékre kerül: jobb tapadás'), T('Tisztább kormányzás, jobb tömegeloszlás'), T('Erős motorhoz, sportautóhoz ideális')], con: [T('Csúszós úton a far kicsúszhat'), T('Kardánalagút: kevesebb hely bent'), T('Kicsit nehezebb, drágább')] },
+    { id: 'awd', ico: '🔄', n: T('Összkerék – állandó'), s: T('Mindig mind a négy kerék hajt'), dm: 75, p: 1300000, eta: 0.955, etaC: 0.96, sh: 0.98,
+      pro: [T('A legjobb tapadás: erős motorral a leggyorsabb indulás'), T('Hóban, sárban, vizes úton biztos')], con: [T('+70–80 kg, drágább'), T('Több súrlódás: kb. 3–5%-kal több fogyasztás'), T('A fékezésen és a kanyarsebességen nem segít!')] },
+    { id: 'awdk', ico: '🔀', n: T('Összkerék – kapcsolható'), s: T('Elöl hajt, csúszáskor kapcsol hátra'), dm: 58, p: 900000, eta: 0.97, etaC: 0.99, sh: 0.94,
+      pro: [T('Ha nem kell, szinte elsőkerekesként fogyaszt'), T('Induláskor, csúszós úton összkerekes')], con: [T('A hátsó tengely kicsit késve kapcsol'), T('+55–60 kg, a tengelykapcsoló szervizigényes')] }
+  ];
+  var LDIFFS = [
+    { id: 'nyitott', ico: '⚪', n: T('Nyitott differenciálmű'), s: T('Gyári, olcsó'), dm: 0, p: 0, fS: 0.98, fL: 0.90,
+      pro: [T('Olcsó, könnyű, nem kopik'), T('Kanyarban a két kerék szabadon eltérő sebességgel forog')], con: [T('A kisebb tapadású kerék kipörög: kanyarból kigyorsítva a belső kerék „elviszi” a nyomatékot')] },
+    { id: 'lsd', ico: '🔒', n: T('Önzáró (LSD)'), s: T('Mechanikus, lamellás vagy csigás'), dm: 3, p: 350000, fS: 1, fL: 1,
+      pro: [T('Kanyarból kigyorsítva mindkét kerék hajt: gyorsabb köridő'), T('Erős elsőkerekes autónál a kipörgést is csökkenti')], con: [T('Drágább, saját (adalékos) olaj kell'), T('Szűk fordulóban kicsit „tol”, parkoláskor kattoghat')] },
+    { id: 'elektr', ico: '🧠', n: T('Elektronikus (aktív)'), s: T('Vezérelt tengelykapcsoló / nyomatékelosztás'), dm: 6, p: 900000, fS: 0.995, fL: 0.98,
+      pro: [T('Helyzettől függően zár: közúton finom, pályán erős'), T('Nyomatékelosztással segíti a befordulást')], con: [T('A legdrágább, bonyolult, szervizigényes'), T('A szoftver beavatkozása néha érezhető')] }
+  ];
+  /* fokozatszám szerinti tipikus értékek: fordulat 130 km/h-n a legfelső fokozatban (1/min), áttételi tartomány (1. / utolsó), az utolsó belső áttétel */
+  var RPM130 = { 4: 3900, 5: 3300, 6: 2800, 7: 2500, 8: 2200 }, SPREAD = { 4: 3.6, 5: 4.3, 6: 5.6, 7: 6.6, 8: 7.4 }, GTOP = { 4: 1.0, 5: 0.8, 6: 0.7, 7: 0.62, 8: 0.67 };
+
+  /* ======================================================================
+   * 5. rész – motorvezérlés (ECU) – oktatási modell kitalált motorhoz
+   * A térképek fordulat × terhelés rácsok (8 × 8). A mentésben csak a gyáritól való ELTÉRÉS van (null = gyári), így motorcsere után is értelmes.
+   * ====================================================================== */
+  var LOADS = [1, 0.85, 0.7, 0.55, 0.4, 0.3, 0.2, 0.1], RFR = [0.15, 0.25, 0.35, 0.45, 0.58, 0.7, 0.85, 1.0];
+  var OCTS = [
+    { id: '95', ico: '⛽', n: T('95-ös benzin'), s: T('Erre hangolták gyárilag'), ron: 95, ft: 600, pro: [T('Olcsó, mindenhol kapható')], con: [T('A legkisebb kopogási tartalék')] },
+    { id: '98', ico: '⛽', n: T('98-as benzin'), s: T('Prémium'), ron: 98, ft: 680, pro: [T('Kb. 2–3°-kal nagyobb kopogási határ'), T('A kopogásszabályozás kicsit előrébb engedi a gyújtást')], con: [T('Drágább; gyári térképpel alig érezhető a különbség')] },
+    { id: '100', ico: '⛽', n: T('100-as benzin'), s: T('A legjobb közúti'), ron: 100, ft: 720, pro: [T('Kb. 4–5°-kal nagyobb kopogási határ: sportos térképhez')], con: [T('Drága, nem minden kúton kapható')] },
+    { id: 'verseny', ico: '🏁', n: T('Versenybenzin'), s: T('~102 oktán, pályára'), ron: 102, ft: 1600, track: true, pro: [T('A legnagyobb kopogási tartalék: agresszív előgyújtás és töltőnyomás')], con: [T('Nagyon drága, csak külön beszerezhető'), T('Nem közúti szabványú üzemanyag: a katalizátort, lambdaszondát károsíthatja')] }
+  ];
+  var PEDALS = [
+    { id: 'lin', ico: '📏', n: T('Lineáris'), s: T('Gyári'), city: 1, road: 1, pro: [T('Kiszámítható: a pedál útjával arányos a nyomaték')], con: [T('Sem különösen finom, sem különösen „éles”')] },
+    { id: 'prog', ico: '🐢', n: T('Progresszív'), s: T('Eleje finom'), city: 0.97, road: 0.99, pro: [T('Finom adagolás városban, csúszós úton'), T('Nyugodtabb vezetés: kicsit kevesebb fogyasztás')], con: [T('Lomhábbnak érződik (a teljesítmény ugyanannyi!)')] },
+    { id: 'sport', ico: '🐇', n: T('Sport'), s: T('Kis pedálútra sok nyomaték'), city: 1.03, road: 1.01, pro: [T('Élénk, „éles” gázreakció')], con: [T('Csak érzet: a legnagyobb teljesítmény nem nő'), T('Rángatósabb, többet fogyaszt (élénkebb vezetés)')] }
+  ];
+  var LAUNCHES = [
+    { id: 'ki', ico: '—', n: T('Nincs rajtautomatika'), s: T('A vezető indul'), pro: [T('Kíméli a kuplungot és a hajtásláncot')], con: [T('Lassabb, kevésbé egyenletes rajt')] },
+    { id: 'be', ico: '🚦', n: T('Rajtautomatika (launch control)'), s: T('Optimális rajtfordulat'), pro: [T('Ismételhetően gyors rajt, turbónál előre felépül a töltőnyomás')], con: [T('Nagy terhelés a kuplungnak, féltengelyeknek: gyorsabb kopás')] }
+  ];
+  var TCS = [
+    { id: 'be', ico: '🛡️', n: T('Kipörgésgátló: normál'), s: T('Gyári, óvatos'), fS: 0.97, fL: 0.97, pro: [T('Biztonságos: korán visszaveszi a nyomatékot')], con: [T('Pályán túl korán avatkozik be: lassít')] },
+    { id: 'sport', ico: '🏎️', n: T('Kipörgésgátló: sport'), s: T('Több csúszást enged'), fS: 1, fL: 1, pro: [T('Pályán a leggyorsabb: a gumi az optimális csúszás közelében')], con: [T('Csúszós úton kevesebb tartalék')] },
+    { id: 'ki', ico: '⚠️', n: T('Kikapcsolva'), s: T('Csak tapasztalt vezetőnek'), fS: 0.96, fL: 0.985, pro: [T('Driftnél, sárban, hóban elakadva hasznos lehet')], con: [T('Könnyen kipörög, megcsúszik: közúton veszélyes'), T('Általában lassabb, mint a jól hangolt sport mód')] }
+  ];
+  var PROFILES = [
+    { id: 'gyari', ico: '🏭', n: T('Gyári'), s: T('Az eredeti beállítás'), pro: [T('Hosszú élettartam, garancia, kibocsátás rendben'), T('Biztonsági tartalék minden üzemanyagra és hőmérsékletre')], con: [T('Nem a legnagyobb teljesítmény')] },
+    { id: 'eco', ico: '🌱', n: T('Takarékos'), s: T('Kicsit kevesebb erő'), pro: [T('Finomabb pedál, kisebb töltőnyomás / adagolás: kicsit kevesebb fogyasztás'), T('Kíméli a motort')], con: [T('Kisebb teljesítmény, a megtakarítás csak néhány %')] },
+    { id: 'sport', ico: '🔥', n: T('Sport (közúti, mérsékelt)'), s: T('98-as benzinnel'), pro: [T('Kb. 10–15% több teljesítmény, élénkebb pedál')], con: [T('Rövidebb élettartam, több hő; 98-as benzin kell'), T('Közúton a műszaki adatok módosítását be kell jelenteni')] },
+    { id: 'palya', ico: '🏁', n: T('Pálya (agresszív)'), s: T('100-as / versenybenzinnel'), track: true, pro: [T('A legnagyobb teljesítmény, rajtautomatika, sport kipörgésgátló')], con: [T('Sokkal nagyobb hő- és mechanikai terhelés, rövid élettartam'), T('Kibocsátás és zaj: közútra nem való')] }
+  ];
+
   /* A további részek: ide kerülnek, ha elkészülnek (ready: true, és egy page függvény) */
   var PARTS = [
     { id: 'alap', no: 1, ico: '🧱', n: T('Karosszéria, alváz, kerék és fék'), s: T('Forma, szerkezet, tengelytáv, felni, gumi, fékrendszer'), ready: true },
     { id: 'aero', no: 2, ico: '🌬️', n: T('Aerodinamika'), s: T('Szárny, diffúzor, leszorítóerő vs. légellenállás, fogyasztás – városra és pályára'), ready: true },
     { id: 'motor', no: 3, ico: '🔥', n: T('Motor és elektromos hajtás'), s: T('Soros, V, W, boxer; szívó, turbó, dízel; hengerűrtartalom; elektromos motor és akkumulátor'), ready: true },
-    { id: 'hajtas', no: 4, ico: '⚙️', n: T('Hajtáslánc és váltó'), s: T('4–5–6 fokozat, rövid és hosszú áttétel, hajtott tengely, differenciálmű'), ready: false },
-    { id: 'program', no: 5, ico: '💻', n: T('Motorprogramozás'), s: T('Gyújtás, befecskendezés, töltőnyomás, határok – hogyan „programozzák” a motort'), ready: false }
+    { id: 'hajtas', no: 4, ico: '⚙️', n: T('Hajtáslánc és váltó'), s: T('4–5–6 fokozat, rövid és hosszú áttétel, hajtott tengely, differenciálmű'), ready: true },
+    { id: 'ecu', no: 5, ico: '💻', n: T('Motorprogramozás'), s: T('Gyújtás, befecskendezés, töltőnyomás, határok – hogyan „programozzák” a motort'), ready: true }
   ];
 
   var DEFAULTS = {
@@ -345,15 +441,20 @@
    * „alapmotorhoz” hasonló 1,4 l-es soros 4 hengeres turbós benzinmotorral (~110 kW) – így a régi tervek számai alig változnak */
   var DEF23 = { wing: 'nincs', wingAng: 8, front: 'gyari', diff: 'nincs', mirror: 'normal', cool: 'normal',
     pt: 'turbo', lay: 'r4', disp: 1.4, exh: 'gyari', oil: 'nedves', bat: 60, cell: 'nmc', mot: '1h', mtype: 'pm', dc: 150, ac: '11', hp: 'van',
-    ecu: { boost: null, ign: 0, lambda: 1, rev: null } };
-  Object.keys(DEFAULTS).forEach(function (k) { Object.keys(DEF23).forEach(function (x) { DEFAULTS[k][x] = clone(DEF23[x]); }); });
+    ecu: { prof: 'gyari', ign: null, lam: null, bst: null, iq: null, soi: null, smoke: 1.25, drev: 0, pedal: 'lin', oct: '95', launch: 'ki', tc: 'be', evp: 100, regen: 60, batT: 50 } };
+  /* 4. rész alapértékei: 6 fokozatú kézi váltó, közepes áttétel, elsőkerék-hajtás – a régi mentésekbe a load() tölti be
+   * (a hajtott tengelyt a régi mentésben a motor elhelyezéséből: lásd load()) */
+  var DEF4 = { gbox: 'kezi', ng: '6', ratio: 'kozep', fd: 3.7, drv: 'fwd', ldiff: 'nyitott', evg: 'red1' };
+  Object.keys(DEFAULTS).forEach(function (k) { Object.keys(DEF23).forEach(function (x) { DEFAULTS[k][x] = clone(DEF23[x]); }); Object.keys(DEF4).forEach(function (x) { DEFAULTS[k][x] = DEF4[x]; }); });
+  DEFAULTS.palya.ldiff = 'lsd';
   var CARS = { kozut: { ico: '🛣', n: T('Közúti (forgalomba helyezhető)'), sh: T('Közúti') }, palya: { ico: '🏁', n: T('Csak pályára'), sh: T('Pályás') } };
 
-  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
+  function byId(list, id, strict) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return strict ? null : list[0]; }
   function capF(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
   function sq(x) { return x * x; }
+  function zeros(n) { var a = []; for (var i = 0; i < n; i++) a.push(0); return a; }
   function num(v, d) { return S.fmtNum(v, d, 'fix'); }
   function ft(n) {
     if (Math.abs(n) >= 1e6) return S.fmtNum(n / 1e6, 1, 'fix') + T(' M Ft');
@@ -436,7 +537,7 @@
   /* a nyomatékgörbe alakja (0–1): szívó – fordulattal emelkedik, kb. a fordulathatár 62%-ánál csúcs;
    * turbó / dízel – a turbó „feltöltődéséig” (spool) emelkedik, utána lapos plató, majd állandó-teljesítmény jellegű esés */
   function shapeF(E, rpm) {
-    var R = E.redline, x = rpm / R, f;
+    var R = E.rlS || E.redline, x = rpm / R, f;
     if (E.shape === 'na') { var xp = 0.62; f = Math.max(0.3, x < xp ? 1 - 1.1 * sq(x - xp) : 1 - 2.0 * sq(x - xp)); }
     else {
       var rb = E.plat * R;
@@ -465,31 +566,39 @@
     /* fordulathatár: kisebb hengerek (rövidebb löket) gyorsabban pöröghetnek; dízel: lassú égés → alacsony határ */
     var rl = E.dz ? 5000 - 900 * (vc - 0.45) : 8000 - 3000 * vc + 120 * Math.max(0, z - 4) - (P.id === 'turbo' ? 300 : 0) - (E.hyb ? 1000 : 0);
     E.rlBase = Math.round(clamp(rl, E.dz ? 4200 : 5200, 8500) / 100) * 100;
-    E.redline = ecu.rev || E.rlBase;
+    E.rlS = E.rlBase;                                                              /* a görbe „mechanikai” alakja a gyári fordulathatárhoz igazodik */
+    E.redline = Math.round(clamp(E.rlBase + (+ecu.drev || 0), E.rlBase - 1000, E.rlBase + 800) / 100) * 100;   /* 5. rész: fordulathatár a motorvezérlőben */
     E.idle = E.dz ? 800 : (z <= 3 ? 850 : 750);
-    E.boost = P.boost ? (ecu.boost != null ? ecu.boost : P.boost) : 0;
-    var lf = lambdaF(ecu.lambda || 1), ig = 1 - 0.0025 * sq(ecu.ign || 0);
+    E.boost = P.boost || 0;                                                        /* gyári töltőnyomás; az 5. rész a térképpel módosítja */
     /* turbó: a beszívott levegő sűrűsége ~ (1 + túlnyomás), a töltőlevegő-hűtés és a kopogási határ miatt kc szorzóval */
-    E.bmep = P.bmep * (1 + E.boost) * P.kc * lf.p * ig * X.fp;
-    E.eta = P.eta * lf.e * ig;
+    E.bmep = P.bmep * (1 + E.boost) * P.kc * X.fp;
+    E.eta = P.eta;
     E.fk = L.fk * (E.dz ? 1.12 : 1);
     E.Tpk = E.bmep * 1e5 * (d / 1000) / (4 * Math.PI);                          /* T = BMEP · V / (4π) */
     if (E.shape === 'tb') { E.spool = 1500 + 400 * (E.boost - 1) + (vc > 0.45 ? 100 : 0); E.f0 = 0.5; E.plat = 0.56; }
     if (E.shape === 'd') { E.spool = 1750 + 300 * (E.boost - 1.3); E.f0 = 0.45; E.plat = 0.55; }
-    E.tq = function (rpm) { return E.Tpk * shapeF(E, rpm); };
+    var tq0 = function (rpm) { return E.Tpk * shapeF(E, rpm); };
+    E.tq = tq0;
     E.em = E.hyb ? { kw: 40, nm: 160 } : null;                                 /* hibrid: villanymotor-rásegítés, a főtengelyre átszámolva (az akku ~40 kW-ot ad) */
     E.tqEM = function (rpm) { return E.em ? Math.min(E.em.nm, E.em.kw * 1000 / Math.max(1, rpm * Math.PI / 30)) : 0; };
     E.kwAt = function (rpm) { return (E.tq(rpm) + E.tqEM(rpm)) * rpm * Math.PI / 30 / 1000; };
+    peaks(E, E.idle, E.rlBase);
+    E.kwF = E.kw; E.nmF = E.nm; E.pRpmF = E.pRpm;                                  /* gyári értékek (a tömeg, az ár és a váltó ezekhez igazodik) */
+    /* 5. rész: a motorvezérlő térképei a teljes terhelésű görbét fordulatonként szorozzák (táblázatból interpolálva – gyors) */
+    E.ecu = ecuEval(c, E);
+    var TS = 25, TT = E.redline + 1200, tab = [];
+    for (var rr = 0; rr <= TT + TS; rr += TS) tab.push(tq0(rr) * E.ecu.fm(rr));
+    E.tq = function (rpm) { var x = clamp(rpm, 0, TT) / TS, i = Math.floor(x); return tab[i] + (tab[i + 1] - tab[i]) * (x - i); };
     peaks(E, E.idle, E.redline);
     E.kwIce = E.hyb ? E.kw - 40 : E.kw;
     /* tömeg: motor (dízel ×1,18 – erősebb blokk) + turbó/töltőlevegő-hűtő + kipufogógáz-utókezelés + váltó, kipufogó, tank+üzemanyag, hűtés, segédberendezések */
     E.engM = (L.ma + L.mb * d) * (E.dz ? 1.18 : 1) + (P.boost ? 14 : 0) + (E.dz ? 18 : 0) + X.dm + O.dm;
     var hybM = E.hyb ? 95 : 0;
-    E.sys = E.engM + hybM + 35 + 0.04 * E.Tpk + 14 + 1.5 * z + 45 + 8 + 0.06 * E.kw + 18 + 0.5 * z;
+    E.sys = E.engM + hybM + 35 + 0.04 * E.Tpk + 14 + 1.5 * z + 45 + 8 + 0.06 * E.kwF + 18 + 0.5 * z;
     E.front = (E.sys - hybM) * L.fr + hybM * 0.45;
     E.hm = (E.sys - hybM) * (L.hs + (O.hs || 0)) + hybM * 200;                   /* kg·mm a hasmagasság fölött */
     E.price = L.p0 + L.pl * d + (P.boost && !E.dz ? 450000 + 80000 * d : 0) + (E.dz ? 1300000 + 150000 * d : 0) + (E.hyb ? 1900000 : 0) + X.p + O.p;
-    E.drive = L.tr === 'nem' ? (L.id === 'w12' ? 'awd' : 'rwd') : (E.kw > 220 ? 'awd' : 'fwd');
+    E.drive = L.tr === 'nem' ? (L.id === 'w12' ? 'awd' : 'rwd') : (E.kwF > 220 ? 'awd' : 'fwd');   /* javaslat (régi mentésekhez); a 4. részben c.drv dönt */
     E.lag = E.shape === 'tb' ? 0.2 + 0.1 * (E.boost - 1) : E.shape === 'd' ? 0.3 : 0;
     E.shift = E.hyb ? 0.3 : 1.0;                                                  /* 2 váltás × 0,5 s; hibridnél fokozatmentes (e-CVT) */
     E.firstGear = E.dz ? 12 : 13;                                                /* 1. fokozat × végáttétel (4. rész) */
@@ -507,13 +616,17 @@
     E.nm0 = kws.reduce(function (a, k) { return a + MT.nm * k / MT.kw; }, 0);
     E.batKw = c.bat * CE.dc;                                                     /* az akku legnagyobb leadott teljesítménye (C-szám · kWh) */
     E.kwMot = sumKw; E.batLim = sumKw > E.batKw;
-    var kw = Math.min(sumKw, E.batKw);
+    var ecu = c.ecu || {}, evp = clamp(+ecu.evp || 100, 60, 110) / 100;             /* 5. rész: teljesítménykorlát (a motor/inverter áramkorlátja) */
+    E.kwF = Math.min(sumKw, E.batKw); E.evp = evp; E.regen = clamp(ecu.regen != null ? +ecu.regen : 60, 0, 100); E.batT = clamp(+ecu.batT || 50, 40, 60);
+    var kw = Math.min(sumKw * evp, E.batKw);
+    E.nmF0 = E.nm0; E.nm0 *= evp;
+    E.ecu = { ev: true, mod: evp !== 1 || E.batT !== 50, fm: function () { return 1; }, emAt: function () { return 1; } };
     E.redline = 16000; E.idle = 0; E.ratio = MO.units.length >= 3 ? 7.5 : MO.units.length === 2 ? 8.5 : 9.0; E.eta = MT.eta;
     E.tq = function (rpm) { return Math.min(E.nm0, kw * 1000 / Math.max(1, rpm * Math.PI / 30)); };
     E.tqEM = function () { return 0; };
     E.kwAt = function (rpm) { return E.tq(rpm) * rpm * Math.PI / 30 / 1000; };
     peaks(E, 0, 16000);
-    E.kw = kw; E.pavg = kw;
+    E.kw = kw; E.pavg = kw; E.nmF = E.nmF0;
     E.packM = c.bat / CE.wh;
     var n = MO.units.length, front = MO.units.filter(function (u) { return u === 'e'; }).length;
     E.sys = E.packM + n * MT.m + 30 + 80 + H.m;                                   /* akku + hajtásegység(ek) + nagyfeszültségű rendszer, töltő + akkuvédelmi szerkezet + hőszivattyú */
@@ -536,13 +649,171 @@
     var k = (E.dz ? 18 : 21) * clamp(Math.pow(250 / E.Tpk, 0.2), 0.75, 1.15);
     return Math.max(E.dz ? 1250 : 1350, v * k);
   }
+  /* ---------- 4. rész: a váltó áttételei ----------
+   * összáttétel a legfelső fokozatban: i = n₁₃₀ · π · r / (30 · v₁₃₀) (a fokozatszámra jellemző fordulatból 130 km/h-n), végáttétel = i / (utolsó belső áttétel);
+   * a fokozatok „progresszív” lépcsőzéssel (alul nagyobb ugrás): i_k = i₁ · (tartomány)^(−((k−1)/(n−1))^0,85) */
+  function gearsOf(c, E, rW) {
+    var ecu = c.ecu || {}, G = { rW: rW, c30: 30 / (Math.PI * rW), cap: 1e9 };
+    if (E.ev) {
+      var EG = byId(EVG, c.evg); G.B = EG; G.ev = true;
+      G.r = EG.id === 'red2' ? [E.ratio * 1.6, E.ratio * 0.85] : [E.ratio]; G.g = G.r; G.n = G.r.length; G.fd = G.r[G.n - 1]; G.fd0 = G.fd; G.rf = 1;
+      G.eta = 1; G.etaC = EG.id === 'red2' ? 1.015 : 1; G.etaCity = 1; G.tsh = EG.tsh; G.dm = EG.dm; G.p = EG.p; G.tq = 1e9; G.oil = null; G.launch = 0; G.stall = 0;
+      return G;
+    }
+    var B = byId(GBOX, c.gbox), cvt = B.id === 'cvt', n = cvt ? 0 : clamp(+c.ng || +B.def, B.ng[0], B.ng[1]);
+    G.B = B; G.cvt = cvt; G.n = n; G.conv = !!B.conv;
+    var ef = clamp(Math.pow(250 / E.Tpk, 0.2), 0.75, 1.15) * (E.dz ? 0.86 : 1) * Math.pow(E.rlBase / 6500, 0.5);
+    var rpm130 = (B.id === 'szekv' ? 4300 : cvt ? 2300 : RPM130[n]) * ef;
+    var gTop = B.id === 'szekv' ? 1.0 : cvt ? 0.45 : GTOP[n], spread = B.id === 'szekv' ? (n === 5 ? 2.9 : 3.2) : cvt ? 6.5 : SPREAD[n];
+    G.fd0 = rpm130 / (130 / 3.6) / G.c30 / gTop;
+    G.fd = c.ratio === 'egyedi' ? clamp(+c.fd || G.fd0, 2.2, 5.5) : G.fd0 * byId(RATIOS, c.ratio).f;
+    G.rf = G.fd / G.fd0; G.spread = spread;
+    var g1 = gTop * spread;
+    G.g = []; G.r = [];
+    if (cvt) { G.lo = g1 * G.fd; G.hi = gTop * G.fd; G.g = [g1, gTop]; G.r = [G.lo, G.hi]; }
+    else for (var k = 0; k < n; k++) { var gk = g1 * Math.pow(spread, -Math.pow(k / (n - 1), 0.85)); G.g.push(gk); G.r.push(gk * G.fd); }
+    G.eta = B.eta; G.etaC = B.etaC; G.etaCity = B.etaCity; G.tsh = B.tsh; G.oil = B.oil;
+    G.tq = B.tq[n] || B.tq[0];
+    if (cvt && !E.hyb) G.cap = G.tq;
+    G.dm = B.dm + (B.id === 'kezi' ? { 4: -6, 5: -3, 6: 0 }[n] : B.id === 'auto' ? (n >= 7 ? 6 : n <= 5 ? -4 : 0) : B.id === 'dct' ? (n === 8 ? 4 : n === 6 ? -3 : 0) : 0);
+    G.p = B.p + (B.id === 'kezi' ? { 4: -150000, 5: -80000, 6: 0 }[n] : B.id === 'auto' ? (n >= 7 ? 100000 : n <= 5 ? -250000 : 0) : B.id === 'dct' && n === 8 ? 150000 : 0);
+    if (E.hyb) { G.eta = 0.92; G.etaC = 0.93; G.etaCity = 0.92; G.tq = 1e9; G.dm = 0; G.p = 0; }   /* hibrid: bolygóműves e-CVT (a hibridrendszer része) */
+    G.cityRpm = cvt ? 1700 : 1900 * Math.pow(G.rf, 0.6) * { 4: 1.08, 5: 1.03, 6: 1, 7: 0.98, 8: 0.97 }[n];
+    G.stall = clamp(0.35 * E.rlBase, 2000, 2800);                                   /* nyomatékváltó „megfogási” fordulata */
+    G.lc = ecu.launch === 'be';
+    if (G.lc) { var best = 0, br = 2500; for (var r = 2000; r <= 0.7 * E.redline; r += 100) { var t = E.tq(r) + E.tqEM(r); if (t > best * 1.02) { best = t; br = r; } } G.launch = br; }
+    else G.launch = E.dz ? 2000 : E.hyb ? 1500 : clamp(0.42 * E.redline, 2500, 3500);   /* rajtfordulat: a vezető kb. ennyivel engedi fel a kuplungot */
+    return G;
+  }
   /* belsőégésű motor üzemanyag-teljesítménye (kW) adott fékteljesítménynél (kW) és fordulatnál:
    * P_üa = (P_fék + (FMEP + PMEP) · V · n / 120) / η_indikált; FMEP: súrlódás, PMEP: fojtási veszteség (szívó benzinesnél nagy, dízelnél kicsi) */
   function iceFuelKw(E, Pb, rpm) {
     var Vd = E.disp / 1000, kr = rpm / 1000, cyc = 1e5 * Vd * rpm / 120 / 1000;
     var fmep = E.fk * (0.42 + 0.085 * kr + 0.012 * kr * kr);
-    var load = clamp(Pb / cyc / (E.bmep * shapeF(E, rpm)), 0, 1);
-    return (Pb + (fmep + E.P.pk * (1 - load)) * cyc) / E.eta;
+    var load = clamp(Pb / Math.max(1, E.tq(rpm) * rpm * Math.PI / 30000), 0, 1);  /* terhelés = kért / teljes terhelésű teljesítmény ezen a fordulaton */
+    return (Pb + (fmep + E.P.pk * (1 - load)) * cyc) / (E.eta * (E.ecu ? E.ecu.emAt(rpm, load) : 1));
+  }
+
+  /* ======================================================================
+   * 5. rész – a motorvezérlő (ECU) modellje. Oktatási, egyszerűsített: az irányok valósak, a számok becslések.
+   *   MBT („legjobb nyomatékhoz tartozó előgyújtás”): MBT = 14 + 18·x^0,7 + 14·(1 − L)  [°]  (x = fordulat / fordulathatár, L = terhelés 0–1)
+   *   kopogási határ: KL = MBT + KM(x, L) + 0,9·(RON − 95) − 9·Δp_töltő + 25·(λ_gyári − λ) (dúsabb keverék hűt) − 20·(λ − λ_gyári)
+   *   gyári előgyújtás: min(MBT, KL − 2,5°) – teljes terhelésen a kopogás korlátozza, részterhelésen MBT
+   *   nyomaték-szorzó: f = 1 − 0,0005·(θ − MBT)²; ha θ > KL: a kopogásérzékelő θ = KL − 3°-ra veszi vissza
+   *   keverék: lambdaF(λ).p (teljesítmény, csúcs λ ≈ 0,9), .e (hatásfok, csúcs λ ≈ 1,05); töltőnyomás: ((1 + p)/(1 + p_gyári))^0,9
+   *   dízel: a nyomatékot a befecskendezett mennyiség adja, a levegő (töltőnyomás) és a füstkorlát (λ_min) határolja
+   * ====================================================================== */
+  function ecuAxes(E) { return RFR.map(function (f) { return Math.round(Math.max(E.idle + 150, f * E.rlBase) / 100) * 100; }); }
+  /* a turbó által az adott fordulaton elérhető legnagyobb töltőnyomás (a gyári + 0,7 bar a kompresszor határa) */
+  function achB(E, r) { if (!E.boost) return 0; return (E.boost + 0.7) * Math.pow(clamp((r - E.idle) / Math.max(200, E.spool - E.idle), 0, 1), 1.3); }
+  function ecuF(E) {
+    var R = ecuAxes(E), tb = !!E.boost, F = { R: R, ign: [], lam: [], mbt: [], km: [], bst: [], iq: [], soi: [] };
+    R.forEach(function (r) { F.bst.push(tb ? Math.round(Math.min(E.boost, achB(E, r)) * 20) / 20 : 0); });
+    for (var i = 0; i < 8; i++) for (var j = 0; j < 8; j++) {
+      var x = R[j] / E.rlBase, l = LOADS[i];
+      if (E.dz) { F.iq.push(Math.round(55 * E.vcyl / 0.5 * shapeF(E, R[j]) * l)); F.soi.push(Math.round((2 + 12 * x + 5 * (1 - l)) * 2) / 2); continue; }
+      var mbt = 14 + 18 * Math.pow(x, 0.7) + 14 * (1 - l), km;
+      if (tb) km = l > 0.55 ? -11 * (l - 0.55) / 0.45 * (1 - 0.5 * x) : 3 + 30 * (0.55 - l);
+      else km = (l > 0.6 ? -6 * (l - 0.6) / 0.4 * (1 - 0.6 * x) : 3 + 30 * (0.6 - l)) * (E.hyb ? 0.7 : 1);
+      F.mbt.push(mbt); F.km.push(km);
+      F.ign.push(Math.round(Math.min(mbt, mbt + km - 2.5) * 2) / 2);
+      F.lam.push(l >= 0.85 ? (tb ? (x > 0.6 ? 0.82 : 0.86) : 0.88) + (l < 1 ? 0.06 : 0) : 1);
+    }
+    return F;
+  }
+  var DEF_ECU = DEF23.ecu;                                                         /* 5. rész: null térkép = gyári */
+  function ecuEval(c, E) {
+    var ecu = c.ecu || {}, F = ecuF(E), R = F.R, tb = !!E.boost, Z = { F: F, R: R, cells: [], fmR: [], em: [], egtMax: 0, egtFMax: 0, ksev: 0, kn: 0, kmin: 99, lean: 0, emis: 0, rich: 0, soot: 0, nox: 0, tover: 0, lmin: 9, smokeLim: false };
+    var ron = E.dz ? 95 : byId(OCTS, ecu.oct).ron, dI = ecu.ign || [], dL = ecu.lam || [], dB = ecu.bst || [], dQ = ecu.iq || [], dS = ecu.soi || [];
+    Z.bU = R.map(function (r, j) { return clamp(F.bst[j] + (+dB[j] || 0), 0, E.boost + 1.0); });
+    Z.bE = R.map(function (r, j) { var a = achB(E, r); return [Math.min(F.bst[j], a), Math.min(Z.bU[j], a)]; });
+    Z.bU.forEach(function (b) { Z.tover = Math.max(Z.tover, b - (E.boost + 0.7)); });
+    var lsm = clamp(ecu.smoke != null ? +ecu.smoke : 1.25, 1.0, 1.45);
+    function effD(L) { return 1 - sq(Math.max(0, 1.3 - L)); }
+    for (var i = 0; i < 8; i++) for (var j = 0; j < 8; j++) {
+      var k = i * 8 + j, l = LOADS[i], x = R[j] / E.rlBase, egt, egtF;
+      if (E.dz) {
+        var dq = clamp(+dQ[k] || 0, -30, 40), d = clamp(+dS[k] || 0, -6, 8), fs = 1 + 0.006 * d - 0.0012 * d * d;
+        Z.cells.push({ v: F.iq[k] * (1 + dq / 100), f: F.iq[k], d: dq, soi: F.soi[k] + d, soiF: F.soi[k], ds: d });
+        Z.em[k] = fs;
+        if (l >= 0.4) Z.nox = Math.max(Z.nox, d);
+        if (i === 0) {
+          var a = (1 + Z.bE[j][1]) / (1 + Z.bE[j][0]), lam0 = 1.32, lreq = lam0 * a / (1 + dq / 100), leff = Math.max(lreq, lsm);
+          if (lreq < lsm - 0.005) Z.smokeLim = true;
+          Z.fmR[j] = lam0 * a / leff * effD(leff) / effD(lam0) * fs;
+          egt = 720 + 650 * (lam0 / leff - 1) - 6 * d + 40 * x; egtF = 720 + 40 * x;
+          Z.soot = Math.max(Z.soot, 1.25 - leff); Z.lmin = Math.min(Z.lmin, leff);
+          Z.egtMax = Math.max(Z.egtMax, egt); Z.egtFMax = Math.max(Z.egtFMax, egtF);
+        }
+        continue;
+      }
+      var mbt = F.mbt[k], adv = F.ign[k] + clamp(+dI[k] || 0, -10, 12), lamF = F.lam[k], lam = clamp(lamF + (+dL[k] || 0), 0.7, 1.1);
+      var wB = l >= 1 ? 1 : l >= 0.85 ? 0.5 : 0, db = wB * (Z.bE[j][1] - Z.bE[j][0]);
+      var kl = mbt + F.km[k] + 0.9 * (ron - 95) - 9 * db + 25 * Math.max(0, lamF - lam) - 20 * Math.max(0, lam - lamF);
+      var knock = adv > kl + 0.05, eff = knock ? kl - 3 : adv + (ron > 95 ? clamp(Math.min(mbt, kl - 2.5) - adv, 0, 1.5) : 0);
+      var fI = 1 - 0.0005 * sq(eff - mbt), fIF = 1 - 0.0005 * sq(F.ign[k] - mbt);
+      Z.cells.push({ v: adv, f: F.ign[k], lam: lam, lamF: lamF, kl: kl, mbt: mbt, knock: knock, eff: eff });
+      if (l >= 0.55) { Z.kmin = Math.min(Z.kmin, kl - adv); if (knock) { Z.ksev = Math.max(Z.ksev, adv - kl); Z.kn++; } }
+      Z.em[k] = fI / fIF * lambdaF(lam).e / lambdaF(lamF).e;
+      if (l <= 0.7) Z.emis = Math.max(Z.emis, Math.abs(lam - 1));                 /* zárt hurok: a háromutas katalizátornak λ ≈ 1 kell */
+      if (l >= 0.85 && lam > 0.95) Z.lean = Math.max(Z.lean, lam - 0.95);
+      if (i === 0) {
+        Z.fmR[j] = fI / fIF * lambdaF(lam).p / lambdaF(lamF).p * (tb ? Math.pow((1 + Z.bE[j][1]) / (1 + Z.bE[j][0]), 0.9) : 1);
+        egt = 880 + 300 * (Math.min(lam, 1.05) - 0.85) + 10 * (mbt - eff) + 200 * (Z.bE[j][1] - Z.bE[j][0]) + 60 * x + (tb ? 0 : 20);
+        egtF = 880 + 300 * (Math.min(lamF, 1.05) - 0.85) + 10 * (mbt - F.ign[k]) + 60 * x + (tb ? 0 : 20);
+        Z.rich = Math.max(Z.rich, lamF - lam);
+        Z.egtMax = Math.max(Z.egtMax, egt); Z.egtFMax = Math.max(Z.egtFMax, egtF);
+      }
+    }
+    Z.fm = function (rpm) {
+      if (rpm <= R[0]) return Z.fmR[0];
+      for (var j = 1; j < 8; j++) if (rpm <= R[j]) return Z.fmR[j - 1] + (Z.fmR[j] - Z.fmR[j - 1]) * (rpm - R[j - 1]) / (R[j] - R[j - 1]);
+      return Z.fmR[7];
+    };
+    /* részterhelésű hatásfok-szorzó (bilineáris interpoláció a rácson) – a fogyasztásra hat */
+    Z.emAt = function (rpm, load) {
+      var l = clamp(load, 0.1, 1), i = 0, j = 0;
+      while (i < 6 && LOADS[i + 1] >= l) i++;
+      while (j < 6 && R[j + 1] <= rpm) j++;
+      var tl = clamp((LOADS[i] - l) / (LOADS[i] - LOADS[i + 1]), 0, 1), tr = clamp((rpm - R[j]) / (R[j + 1] - R[j]), 0, 1);
+      function g(a, b) { return Z.em[a * 8 + b]; }
+      return (g(i, j) * (1 - tr) + g(i, j + 1) * tr) * (1 - tl) + (g(i + 1, j) * (1 - tr) + g(i + 1, j + 1) * tr) * tl;
+    };
+    function nz(a) { return a && a.some(function (v) { return Math.abs(+v || 0) > 1e-9; }); }
+    Z.mod = (E.dz ? nz(ecu.iq) || nz(ecu.soi) || Math.abs(lsm - 1.25) > 0.004 : nz(ecu.ign) || nz(ecu.lam) || ecu.oct !== '95') || (tb && nz(ecu.bst)) || (+ecu.drev || 0) !== 0;
+    return Z;
+  }
+  /* profil → motorvezérlő-beállítás (a gyári térképhez képest) */
+  function profileEcu(c, id) {
+    var e = clone(DEF_ECU); e.prof = id;
+    if (id === 'gyari') return e;
+    var cc = clone(c); cc.ecu = clone(DEF_ECU);
+    var E = engine(cc), F = ecuF(E), tb = !!E.boost, lvl = { eco: -1, sport: 1, palya: 2 }[id];
+    e.pedal = id === 'eco' ? 'prog' : 'sport';
+    if (id === 'palya') { e.launch = 'be'; e.tc = 'sport'; }
+    if (E.ev) { e.evp = { eco: 85, sport: 105, palya: 110 }[id]; e.regen = { eco: 100, sport: 50, palya: 30 }[id]; e.batT = id === 'palya' ? 56 : 50; return e; }
+    e.drev = { eco: -300, sport: 200, palya: 400 }[id];
+    if (tb) e.bst = F.R.map(function (r, j) { return r >= E.spool ? { eco: -0.1, sport: 0.2, palya: 0.4 }[id] : 0; });
+    if (E.dz) {
+      e.iq = []; e.soi = [];
+      for (var i = 0; i < 8; i++) for (var j = 0; j < 8; j++) {
+        var w = i === 0 ? 1 : i === 1 ? 0.5 : 0;
+        e.iq.push(Math.round({ eco: -5, sport: 12, palya: 25 }[id] * w / 2) * 2);
+        e.soi.push(id === 'eco' ? (i >= 3 ? 0.5 : 0) : w * (id === 'sport' ? 1 : 2));
+      }
+      e.smoke = { eco: 1.25, sport: 1.20, palya: 1.10 }[id];
+      return e;
+    }
+    e.oct = { eco: '95', sport: '98', palya: '100' }[id];
+    e.lam = [];
+    for (i = 0; i < 64; i++) { var l = LOADS[Math.floor(i / 8)]; e.lam.push(l >= 0.85 ? Math.round({ eco: Math.min(0.03, 0.92 - F.lam[i]), sport: -0.01, palya: -0.03 }[id] * 100) / 100 : 0); }
+    /* előgyújtás: teljes terhelés közelében a kopogási határig, tartalékkal (sport 2,5°, pálya 1,5°); takarékos: gyári */
+    e.ign = zeros(64);
+    if (lvl > 0) {
+      cc.ecu = clone(e); var Z = engine(cc).ecu;
+      for (i = 0; i < 64; i++) { var cl = Z.cells[i]; if (LOADS[Math.floor(i / 8)] >= 0.55) e.ign[i] = clamp(Math.floor((Math.min(cl.mbt, cl.kl - (lvl === 1 ? 2.5 : 1.5)) - cl.f) * 2) / 2, -10, 12); }
+    }
+    return e;
   }
 
   /* ---------- aerodinamikai csomag (2. rész) ---------- */
@@ -603,10 +874,14 @@
     m.kw = E.kw; m.nm = E.nm; m.nm15 = E.tq(1500) + E.tqEM(1500); m.spec = E.ev ? null : E.kw / E.disp;
     var fitE = E.ev ? -1 : E.L.size - (BAY[B.id] || 2);
     m.rebuild = fitE > 0 && fitE <= 0.5; m.nofit = fitE > 0.5;               /* a motortér átépítése (hosszabb orr, erősebb tartók) / el sem fér */
-    var dM = E.sys - BS.sys + AE.m + (m.rebuild ? 25 : 0), mOld = m.mass, Ms = B.m - saveB - saveP + CG.dm + U.dm;
+    /* 4. rész: váltó, hajtott tengely, differenciálmű (a 6 fokozatú kézi, elsőkerekes, nyitott diffis alaphoz képest) */
+    var GB = gearsOf(c, E, ts.dt / 2000), DRV = E.ev ? { id: E.drive, dm: 0, p: 0, eta: 1, etaC: 1 } : byId(DRIVES, c.drv), LD = byId(LDIFFS, c.ldiff);
+    m.GB = GB; m.DRV = DRV; m.LD = LD;
+    var dlM = GB.dm + DRV.dm + LD.dm, dlF = GB.dm * 0.9 + DRV.dm * 0.35 + LD.dm * (DRV.id === 'fwd' ? 1 : DRV.id === 'rwd' ? 0 : 0.5);
+    var dM = E.sys - BS.sys + AE.m + (m.rebuild ? 25 : 0) + dlM, mOld = m.mass, Ms = B.m - saveB - saveP + CG.dm + U.dm;
     m.mass = mOld + dM; mTot = m.mass + DRIVER;
-    m.wf = clamp((m.wf * mOld + E.front - BS.front + AE.mf + (m.rebuild ? 20 : 0)) / m.mass, 0.35, 0.72);
-    m.h = (m.h * Ms + (E.hm - BS.hm) + (E.sys - BS.sys) * c.ride + AE.m * (c.ride + 450)) / (Ms + dM);
+    m.wf = clamp((m.wf * mOld + E.front - BS.front + AE.mf + (m.rebuild ? 20 : 0) + dlF) / m.mass, 0.35, 0.72);
+    m.h = (m.h * Ms + (E.hm - BS.hm) + (E.sys - BS.sys) * c.ride + AE.m * (c.ride + 450) + dlM * (c.ride + 150)) / (Ms + dM);
     m.track = B.tr + 2 * c.spacer / 1000;
     /* --- merevség, biztonság --- */
     m.stiff = (CH.st + CG.dst) * (B.id === 'roadster' && c.chassis !== 'cso' ? 0.6 : 1);
@@ -662,33 +937,82 @@
     function ost(vk) { var v = vk / 3.6; return czfAt(v) * qq(v) / (mTot * G * m.wf) - czrAt(v) * qq(v) / (mTot * G * (1 - m.wf)); }
     m.ost130 = ost(130); m.ost200 = ost(200);
     m.abal = m.df200 > 1 ? m.dff200 / m.df200 : null;
-    /* --- végsebesség: P·η = (½ρ·CdA·v² + Crr·m·g)·v → felezéses keresés --- */
-    var P = E.kw * 1000 * 0.9, lo = 10, hi = 150;
-    for (var k = 0; k < 40; k++) { var v = (lo + hi) / 2; if ((qq(v) * cdaAt(v) + m.crr * mTot * G) * v > P) hi = v; else lo = v; }
-    m.vmaxAero = lo * 3.6; m.vlim = '';
+    /* --- 4. rész: hajtáslánc. Vonóerő fokozatonként: F = T(n) · i · η / r, ahol n = v · i · 30 / (π · r) --- */
+    var rW = GB.rW, c30 = GB.c30, etaA = GB.eta * DRV.eta, etaC = GB.etaC * DRV.etaC, ecu = c.ecu || {};
+    m.etaDL = etaA * 100;
+    function roadF(v) { return qq(v) * cdaAt(v) + m.crr * mTot * G; }
+    function fG(k, v) {                                                          /* vonóerő a k. fokozatban (N); −1 = itt nem használható */
+      var i = GB.r[k], rpm = v * i * c30, re = rpm, mult = 1;
+      if (rpm > E.redline + 1) return -1;
+      if (k === 0) { if (GB.conv && rpm < GB.stall) { mult = 1 + 0.9 * (1 - rpm / GB.stall); re = GB.stall; } else if (rpm < GB.launch) re = GB.launch; }   /* kuplungcsúszás / nyomatékváltó-sokszorozás */
+      else if (rpm < E.idle * 1.15) return -1;
+      return Math.min(E.tq(re) + E.tqEM(re), GB.cap) * mult * i * etaA / rW;
+    }
+    function fCvt(v) {                                                           /* CVT: a motor a csúcsteljesítmény fordulatán, amíg az áttételi tartomány engedi */
+      var vv = Math.max(v, 0.3), re = clamp(E.pRpm, vv * c30 * GB.hi, vv * c30 * GB.lo);
+      if (re > E.redline + 1) return -1;
+      var ratio = Math.min(GB.lo, re / (vv * c30)); if (re < GB.launch) { re = GB.launch; ratio = GB.lo; }
+      return Math.min(E.tq(re) + E.tqEM(re), GB.cap) * ratio * etaA / rW;
+    }
+    var Pa = E.kw * 1000 * 0.92;
+    function evK(v) { return GB.n > 1 && v * GB.r[0] * c30 > E.redline * 0.97 ? 1 : 0; }
+    function fEV(v) { return Math.min(E.nm0 * GB.r[evK(v)] * 0.92 / rW, Pa / Math.max(v, 3)); }
+    function fBest(v) {
+      if (E.ev) return { f: fEV(v), k: evK(v) };
+      if (GB.cvt) return { f: Math.max(0, fCvt(v)), k: 0 };
+      var b = -1, kb = 0; for (var k = 0; k < GB.n; k++) { var f = fG(k, v); if (f > b) { b = f; kb = k; } }
+      return { f: Math.max(0, b), k: kb };
+    }
+    m.fG = fG; m.fCvt = fCvt; m.fBest = fBest; m.roadF = roadF;
+    /* --- végsebesség: villanyautó P·η = (½ρ·CdA·v² + Crr·m·g)·v; belsőégésű: fokozatonként ahol a vonóerő = menetellenállás (vagy a fordulathatár) --- */
+    var lo = 10, hi = 150, vmx = 0, v; m.vgear = 0; m.vlimG = 'ell';
+    if (E.ev) { var P = E.kw * 1000 * 0.9; for (var k = 0; k < 40; k++) { v = (lo + hi) / 2; if ((qq(v) * cdaAt(v) + m.crr * mTot * G) * v > P) hi = v; else lo = v; } vmx = lo; m.vgear = GB.n; }
+    else if (GB.cvt) { for (v = 110; v > 5; v -= 0.25) if (fCvt(v) >= roadF(v)) break; vmx = v; m.vlimG = fCvt(v + 0.3) < 0 ? 'ford' : 'ell'; }
+    else for (k = 0; k < GB.n; k++) {
+      var vr = (E.redline - 1) / (GB.r[k] * c30);
+      if (fG(k, vr) >= roadF(vr)) { if (vr > vmx) { vmx = vr; m.vgear = k + 1; m.vlimG = 'ford'; } continue; }
+      for (v = vr; v > 3; v -= 0.25) if (fG(k, v) >= roadF(v)) { if (v > vmx) { vmx = v; m.vgear = k + 1; m.vlimG = 'ell'; } break; }
+    }
+    m.vmaxAero = vmx * 3.6; m.vlim = '';
     var vcap = 999;
-    if (E.ev) { var vMot = E.redline / 60 / E.ratio * Math.PI * ts.dt / 1000 * 3.6; vcap = Math.min(vMot, E.lim); m.vlimTxt = vMot < E.lim ? 'mot' : 'el'; }
+    if (E.ev) { var vMot = E.redline / GB.r[GB.n - 1] / c30 * 3.6; vcap = Math.min(vMot, E.lim); m.vlimTxt = vMot < E.lim ? 'mot' : 'el'; }
     else if (mode === 'kozut') { vcap = 250; m.vlimTxt = 'el'; }
     if (vcap < m.vmaxAero) { m.vmax = vcap; m.vlim = m.vlimTxt; } else m.vmax = m.vmaxAero;
     lo = m.vmax / 3.6;
     /* forgó tömeg (kerék + gumi + tárcsa) a gyorsításnál „látszólagos tömegként” hat: m_eff = m + Σ 0,6·m_forgó */
     var rot = 2 * (wheelM + tireM + discMass(c.f).total) + 2 * (wheelM + tireM + discMass(c.r).total);
     m.meff = mTot * 1.04 + 0.6 * rot;
-    /* hajtott tengely (a 4. részben választható; most a motor elhelyezéséből): gyorsításkor a súly hátrább kerül */
-    m.drive = c.drive || E.drive;
-    var dShare = m.drive === 'awd' ? 0.98 : m.drive === 'rwd' ? 1 - m.wf + 0.06 : m.wf - 0.06;
-    var drive = mTot * G * dShare * muLong;
-    m.tracLim = drive;
-    /* gyorsításkor a motor átlagos teljesítménye a váltási sávban (belsőégésű) – a 0,75·110 kW-os régi alapmotorral egyezően kalibrálva;
-     * villanymotor: a teljes teljesítmény, és alacsony sebességnél a motor nyomatéka (×áttétel) korlátoz */
-    var rW = ts.dt / 2000, Pa = E.ev ? E.kw * 1000 * 0.92 : E.pavg * 1000 * K_ACC;
-    var Fmax = E.ev ? E.nm0 * E.ratio * 0.92 / rW : (E.nm) * E.firstGear * 0.9 / rW;
-    function roadF(v) { return qq(v) * cdaAt(v) + m.crr * mTot * G; }
-    function accel(v) { return (Math.min(Pa / Math.max(v, 3), drive, Fmax) - roadF(v)) / m.meff; }
-    /* 0→100: lépésenként (dt = 0,02 s) + váltások (2 × 0,5 s; villany/hibrid: nincs) + turbólyuk */
-    var t = 0, vv = 0;
-    while (vv < v100 && t < 60) { vv += accel(vv) * 0.02; t += 0.02; }
-    m.acc = t + E.shift + E.lag;
+    /* hajtott tengely: gyorsításkor a súly hátra tolódik, ΔF/(m·g) ≈ (a/g)·h/L – a tengelytáv (1. rész) is számít */
+    m.drive = DRV.id;
+    var wt = 0.28 * (m.h / 1000) / L; m.wt = wt;
+    var dShare = m.drive === 'awd' ? 0.98 : m.drive === 'awdk' ? 0.94 : m.drive === 'rwd' ? 1 - m.wf + wt : m.wf - wt;
+    var drive = mTot * G * dShare * muLong, TCx = byId(TCS, ecu.tc), awdF = m.drive === 'awd' || m.drive === 'awdk';
+    var tracS = drive * LD.fS * TCx.fS, tracL = drive * (awdF ? Math.min(1, LD.fL + 0.06) : LD.fL) * TCx.fL;   /* egyenesben / kanyarból kigyorsítva (differenciálmű, kipörgésgátló) */
+    m.tracLim = drive; m.tracS = tracS;
+    function accel(v, tr) { return (Math.min(fBest(v).f, tr || tracL) - roadF(v)) / m.meff; }
+    /* gyorsítás időlépésekkel (dt = 0,01 s): felvált, ahol a következő fokozat vonóereje már nagyobb (vagy a fordulathatárnál); közben tsh ideig nincs vonóerő */
+    function run(v0, v1, o) {
+      var t = 0, vv = Math.max(0.3, v0), k = o.k || 0, sh = o.sh || 0, dt = 0.01, ns = 0;
+      while (vv < v1 && t < 60) {
+        var F, inSh = sh > 0;
+        if (inSh) { F = 0; sh -= dt; }
+        else if (E.ev) { var b = fBest(vv); if (b.k > k) { k = b.k; sh = GB.tsh; ns++; continue; } F = b.f; }
+        else if (GB.cvt) F = Math.max(0, fCvt(vv));
+        else if (o.fixed) F = Math.max(0, fG(k, vv));
+        else { var fc = fG(k, vv), fn = k < GB.n - 1 ? fG(k + 1, vv) : -1; if (fn >= 0 && (fc < 0 || fn >= fc)) { k++; sh = GB.tsh; ns++; continue; } F = Math.max(0, fc); }
+        var a = (Math.min(F, o.tr) - roadF(vv)) / m.meff;
+        if (a <= 0 && !inSh) return { t: 99, n: ns };
+        vv += a * dt; t += dt;
+      }
+      return { t: t, n: ns };
+    }
+    var r0 = run(0, v100, { tr: tracS });
+    m.acc = r0.t + (E.ev ? E.shift : 0) + (ecu.launch === 'be' ? Math.min(E.lag, 0.05) : E.lag); m.nShift = r0.n;   /* + turbólyuk (rajtautomatikával előre felépül a töltőnyomás) */
+    /* rugalmasság 80 → 120 km/h: kézi / versenyváltónál a legfelső fokozatban, automatánál visszaváltással (kickdown) */
+    var kd = E.ev || !(GB.B.id === 'kezi' || GB.B.id === 'szekv');
+    var r8 = kd ? run(80 / 3.6, 120 / 3.6, { k: fBest(80 / 3.6).k, sh: E.ev || GB.cvt ? 0 : GB.tsh, tr: tracS }) : run(80 / 3.6, 120 / 3.6, { k: GB.n - 1, fixed: true, tr: tracS });
+    m.el80 = r8.t; m.el80kd = kd;
+    m.gstep = E.ev || GB.cvt || GB.n < 2 ? null : Math.max.apply(null, GB.r.slice(1).map(function (r, k) { return E.redline * (1 - r / GB.r[k]); }));
     m.wkw = m.mass / E.kw;
     /* --- mintapálya (≈2,6 km): sebességprofil 2 m-es lépésekkel; kanyarban v = √(g·μ·R), előre-gyorsítás, hátra-fékezés --- */
     var decel = hot.a * G;
@@ -704,7 +1028,19 @@
     TRACK.forEach(function (sg) { var n = Math.round(sg[1] / ds), vc = sg[0] === 'S' ? 1e9 : vCorner(sg[2]); for (var i = 0; i < n; i++) lim.push(vc); });
     var N = lim.length, vel = new Array(N);
     vel[0] = lim[N - 1] > 1e8 ? 20 : lim[N - 1];
-    for (var i = 0; i < N - 1; i++) vel[i + 1] = Math.min(lim[i + 1], Math.sqrt(Math.max(0, vel[i] * vel[i] + 2 * accel(vel[i]) * ds)), lo);
+    /* előre-számolás: gyorsítás a kanyar után, a felváltások idejével (tsh) */
+    var gk = fBest(vel[0]).k, gsh = 0, shiftOn = !E.ev && !GB.cvt && GB.tsh > 0;
+    function accLap(v, want) {
+      if (!shiftOn) return accel(v);
+      if (gsh > 0) { gsh -= ds / Math.max(v, 3); return -roadF(v) / m.meff; }
+      /* fokozatválasztás hiszterézissel: lefelé (ingyen) ha a motor túl lassan forog, vagy az alacsonyabb fokozat sokkal erősebb; felfelé (tsh idő) ha a következő már erősebb vagy a fordulathatárnál */
+      var fc = fG(gk, v);
+      while (gk > 0 && (fc < 0 ? v * GB.r[gk] * c30 < E.redline : fG(gk - 1, v) > 1.15 * fc)) { gk--; fc = fG(gk, v); }
+      while (fc < 0 && gk < GB.n - 1 && v * GB.r[gk] * c30 >= E.redline) { gk++; fc = fG(gk, v); }   /* (pl. a kör elején) */
+      if (gk < GB.n - 1) { var fn = fG(gk + 1, v); if (fn >= 0 && (fc < 0 || fn >= fc)) { gk++; if (want) { gsh = GB.tsh - ds / Math.max(v, 3); return -roadF(v) / m.meff; } fc = fn; } }
+      return (Math.min(Math.max(0, fc), tracL) - roadF(v)) / m.meff;
+    }
+    for (var i = 0; i < N - 1; i++) vel[i + 1] = Math.min(lim[i + 1], Math.sqrt(Math.max(0, vel[i] * vel[i] + 2 * accLap(vel[i], vel[i] < Math.min(lim[i + 1], lo) - 0.05) * ds)), lo);
     for (i = N - 2; i >= 0; i--) { var v1 = vel[i + 1], vb = Math.sqrt(v1 * v1 + 2 * (decel * (1 + 0.85 * (czfAt(v1) + czrAt(v1)) * qq(v1) / (mTot * G)) + qq(v1) * cdaAt(v1) / mTot) * ds); if (vb < vel[i]) vel[i] = vb; }
     var lap = 0, eW = 0, eB = 0;
     for (i = 0; i < N - 1; i++) {
@@ -717,28 +1053,41 @@
     var lhv = E.ev ? 0 : FUEL[E.fuel].lhv * 1e6, PACC = 0.7, eta = E.eta;
     function cruise(vk, heat) {                                                /* állandó sebesség: l vagy kWh / 100 km */
       var v = vk / 3.6, Pw = roadF(v) * v / 1000;
-      if (E.ev) return (Pw / eta + 0.5 + (heat || 0)) * 1000 * 100000 / v / 3.6e6;
-      var f = iceFuelKw(E, Pw / 0.92 + PACC, cruiseRpm(E, vk, c)) * (E.hyb && vk <= 60 ? 0.8 : 1);
+      if (E.ev) return (Pw / (eta * (vk >= 100 ? GB.etaC : 1)) + 0.5 + (heat || 0)) * 1000 * 100000 / v / 3.6e6;
+      var f = iceFuelKw(E, Pw / etaC + PACC, cruiseOp(vk, Pw).rpm) * (E.hyb && vk <= 60 ? 0.8 : 1);
       return f * 1000 * 100000 / v / lhv;
     }
+    /* állandó sebességnél: a legmagasabb fokozat, amelyben a motor még bírja (≤ 80% terhelés); CVT: a legalacsonyabb ilyen fordulat */
+    function cruiseOp(vk, Pw) {
+      var v = vk / 3.6, minR = E.dz ? 1150 : 1250, need = Pw / etaC + PACC;
+      if (E.ev) return { rpm: v * GB.r[GB.n - 1] * c30, k: GB.n - 1 };
+      if (GB.cvt) { for (var r = Math.max(minR, v * c30 * GB.hi); r < E.redline; r += 50) { if (r / (v * c30) > GB.lo) break; if (E.kwAt(r) * 0.7 >= need) return { rpm: r, k: 0 }; } return { rpm: Math.max(minR, v * c30 * GB.hi), k: 0 }; }
+      for (var k = GB.n - 1; k >= 0; k--) { var rp = v * GB.r[k] * c30; if (rp < minR || rp > E.redline) continue; if (E.kwAt(rp) * 0.8 >= need) return { rpm: rp, k: k }; }
+      return { rpm: Math.max(minR, v * GB.r[0] * c30), k: 0 };
+    }
+    m.cruiseOp = cruiseOp;
+    var rec = Math.min(0.75, 0.65 * Math.sqrt((E.regen != null ? E.regen : 60) / 60));   /* villanyautó: a mozgási energia visszatöltött része (5. rész: rekuperáció) */
     function city(heat) {                                                      /* városi ciklus: km-enként 3 gyorsítás 0→50, átlag 30 km/h, 40 s állás */
       var vc = 50 / 3.6, Ek = 3 * 0.5 * m.meff * vc * vc, Er = (m.crr * mTot * G + qq(8.3) * 1.3 * m.cda) * 1000, tD = 120, tI = 40, J;
-      if (E.ev) return ((Ek * 0.35 + Er) / eta / 0.97 + (0.5 + (heat || 0)) * 1000 * (tD + tI)) * 100 / 3.6e6;   /* 65% visszatöltés */
+      if (E.ev) return ((Ek * (1 - rec) + Er) / eta / 0.97 + (0.5 + (heat || 0)) * 1000 * (tD + tI)) * 100 / 3.6e6;   /* 65% visszatöltés */
       if (E.hyb) J = iceFuelKw(E, (Ek * 0.5 + Er) / 0.92 / tD / 1000 + PACC, 1800) * 1000 * tD * 0.85;              /* 50% visszatöltés, állva leáll */
-      else J = iceFuelKw(E, (Ek + Er) / 0.92 / tD / 1000 + PACC, 1900) * 1000 * tD + iceFuelKw(E, PACC, E.idle) * 1000 * tI * 0.5; /* start-stop: az állás felében leáll */
+      else J = iceFuelKw(E, (Ek + Er) / (GB.etaCity * DRV.etaC) / tD / 1000 + PACC, GB.cityRpm) * 1000 * tD + iceFuelKw(E, PACC + (GB.conv ? 0.6 : 0), E.idle) * 1000 * tI * 0.5; /* start-stop: az állás felében leáll; nyomatékváltó D-ben: +0,6 kW */
       return J * 100 / lhv;
     }
     m.eu = E.ev ? 'kWh' : 'l';
-    m.fuel50 = cruise(50); m.fuel90 = cruise(90); m.fuel130 = cruise(130); m.fuelCity = city();
+    var PDL = byId(PEDALS, ecu.pedal);                                          /* gázpedál-görbe: csak a vezetési stílusra (érzetre) hat */
+    m.fuel50 = cruise(50); m.fuel90 = cruise(90); m.fuel130 = cruise(130); m.fuelCity = city() * PDL.city;
     /* vegyes: 30% város, 40% országút (~90 km/h, előzésekkel), 30% autópálya (130 km/h) */
-    m.fuel = 0.3 * m.fuelCity + 0.4 * m.fuel90 * 1.12 + 0.3 * m.fuel130 * 1.04;
-    var price1 = E.ev ? FUEL.e.ft * 1.1 : FUEL[E.fuel].ft;                    /* villanyautó: +10% töltési veszteség */
+    m.fuel = 0.3 * m.fuelCity + (0.4 * m.fuel90 * 1.12 + 0.3 * m.fuel130 * 1.04) * PDL.road;
+    m.rpm130 = GB.cvt ? cruiseOp(130, roadF(130 / 3.6) * 130 / 3.6 / 1000).rpm : 130 / 3.6 * GB.r[GB.n - 1] * c30;   /* a legfelső fokozatban */
+    m.rpm130use = cruiseOp(130, roadF(130 / 3.6) * 130 / 3.6 / 1000).rpm;
+    var price1 = E.ev ? FUEL.e.ft * 1.1 : E.fuel === 'b' ? byId(OCTS, ecu.oct).ft : FUEL[E.fuel].ft;   /* villanyautó: +10% töltési veszteség; benzin: az oktánszám szerint */
     m.cCity = m.fuelCity * price1; m.c130 = m.fuel130 * price1; m.c100 = m.fuel * price1;
     m.cost = m.fuel / 100 * KM_YEAR * price1;
     m.co2 = E.ev ? 0 : m.fuel * FUEL[E.fuel].co2 * 10;                         /* g/km = l/100 km · kg/l · 10 */
     m.co2grid = E.ev ? m.fuel * 1.1 * FUEL.e.grid / 100 : null;
     /* egy pályakör energiája: hajtó munka / hatásfok (teljes terhelésen a motor hatásfoka jobb, a hajtásláncé ~92%) */
-    m.lapE = E.ev ? (eW / 0.9 - eB * 0.25 * 0.85) / 3.6e6 : eW / 0.92 / (eta * 0.82) / lhv;
+    m.lapE = E.ev ? (eW / 0.9 - eB * 0.25 * 0.85) / 3.6e6 : eW / etaA / (eta * 0.82 * E.ecu.emAt(0.8 * E.redline, 1)) / lhv;
     m.dbPass = E.db;
     if (E.ev) {
       var heat = 4.0 / E.H.cop;                                                /* −5 °C: ~4 kW fűtési igény, hőszivattyúval COP-szor kevesebb áram */
@@ -747,9 +1096,9 @@
       m.rC = E.usable / m.fuelCity * 100; m.rH = E.usable / m.fuel130 * 100; m.rW = E.usable * E.CE.cold / wint * 100; m.rMix = E.usable / m.fuel * 100;
       m.chg = E.chg; m.evLaps = E.usable / m.lapE;
       /* pályán: az akku és a motor melegszik (veszteség ~ 8% + 3%·C-szám), a hűtés ~4 kW-ot visz el; 50 °C fölött a vezérlés visszaveszi a teljesítményt */
-      var Pb = m.lapE * 3.6e6 / lap, Cr = Pb / 1000 / c.bat, Q = (0.08 + 0.03 * Cr) * m.lapE * 3.6e6 - 4000 * lap;
+      var Pb = m.lapE * 3.6e6 / lap, Cr = Pb / 1000 / c.bat, Q = (0.08 + 0.03 * Cr) * (1 + 2 * Math.max(0, E.evp - 1)) * m.lapE * 3.6e6 - 4000 * lap;   /* 5. rész: 100% fölötti teljesítménykorlát → több hő */
       var Cth = E.packM * 900 * 0.3 + E.MO.units.length * E.MT.m * 450, Tb = 35, pf = 1, dl = null;
-      for (var lp = 1; lp <= 10; lp++) { Tb += Q * pf / Cth; if (Tb > 50) { if (dl == null) dl = lp; pf = Math.max(0.5, 1 - (Tb - 50) / 15 * 0.5); } if (lp === 5) m.avail5 = pf * 100; }
+      for (var lp = 1; lp <= 10; lp++) { Tb += Q * pf / Cth; if (Tb > E.batT) { if (dl == null) dl = lp; pf = Math.max(0.5, 1 - (Tb - E.batT) / 15 * 0.5); } if (lp === 5) m.avail5 = pf * 100; }
       m.derateLap = dl; m.batT5 = 35 + 5 * Q / Cth;
     }
     /* --- fordulókör: D = 2·(L / sin δ + nyomtáv/2); a nagy felni / széles gumi / távtartó kisebb kormányszöget enged --- */
@@ -758,11 +1107,13 @@
     /* --- kényelem (0–10) és zaj (dB, 100 km/h, utastér) --- */
     var cf = B.cf + 0.025 * (ts.sw - 95) - 0.08 * Math.max(0, m.unspr - 42) - (TI.id === 'felslick' ? 1 : TI.id === 'slick' ? 1.5 : 0) -
       (c.chassis === 'cso' ? 2 : c.chassis === 'szen' ? 0.5 : 0) - (c.cage === 'ketrec' ? 1 : c.cage === 'kered' ? 0.3 : 0) - Math.max(0, (B.ride - c.ride) / 30) - (PD.id === 'verseny' ? 0.3 : 0) +
-      (E.ev ? 0.4 : (E.L.bal - 5) * 0.08 - (E.dz ? 0.2 : 0));                  /* motor: rezgés (kiegyensúlyozottság), dízel-zörgés; villany: néma, rezgésmentes */
+      (E.ev ? 0.4 : (E.L.bal - 5) * 0.08 - (E.dz ? 0.2 : 0)) +
+      (E.ev ? 0 : GB.B.id === 'auto' || GB.B.id === 'dct' || GB.B.id === 'cvt' ? 0.3 : GB.B.id === 'szekv' ? -1 : GB.n === 4 ? -0.2 : 0);   /* 4. rész: kuplungpedál nélkül kényelmesebb, a versenyváltó rángat */                  /* motor: rezgés (kiegyensúlyozottság), dízel-zörgés; villany: néma, rezgésmentes */
     m.comfort = clamp(cf, 0, 10);
     m.noise = 67 + TI.nz + 0.2 * (c.rim - 16) + (c.under === 'nyitott' ? 1 : c.under === 'teljes' ? -0.5 : 0) + (c.chassis === 'cso' ? 5 : c.chassis === 'szen' ? 2 : c.chassis === 'alu' ? 0.5 : 0) +
       (c.panels === 'komp' ? 1 : 0) + (c.cage === 'ketrec' ? 1 : 0) + (B.id === 'roadster' ? 3 : 0) + (B.id === 'suv' ? 0.5 : 0) +
-      (E.ev ? -2 : E.dz ? 1 : 0) + (c.exh === 'sport' ? 1 : c.exh === 'verseny' ? 4 : 0) + (c.mirror === 'kamera' ? -0.5 : c.mirror === 'kicsi' ? -0.3 : 0) + (c.wing === 'allithato' ? 0.5 : 0);
+      (E.ev ? -2 : E.dz ? 1 : 0) + (c.exh === 'sport' ? 1 : c.exh === 'verseny' ? 4 : 0) + (c.mirror === 'kamera' ? -0.5 : c.mirror === 'kicsi' ? -0.3 : 0) + (c.wing === 'allithato' ? 0.5 : 0) +
+      (E.ev ? 0 : 3 * Math.log(Math.max(800, m.rpm130 * 100 / 130) / 2180) / Math.LN2 + (GB.B.id === 'szekv' ? 3 : 0)) + (awdF ? 0.3 : 0);   /* motorfordulat 100 km/h-n: +3 dB / kétszeres fordulat; egyenes fogazású versenyváltó fütyül */
     /* --- kopás és szerviz (Ft / 10 000 km): alkatrész + munkadíj, osztva az élettartammal --- */
     var trk = mode === 'palya';
     function tirePrice() { return TI.p17 * (1 + 0.13 * (c.rim - 17)); }
@@ -777,7 +1128,7 @@
         return out;
       }
       var ty = byId(BTYPES, b.type), pc = PISTONS[b.pist], pk = rear ? m.tpeakR : m.tpeak, fw = fricWin(b, PD, 200);
-      var life = PD.life * (rear ? 1.7 : 1) * (pc.pa / 55) * (trk ? (b.mat === 'vas' ? PD.tf : b.mat === 'cc' ? 0.2 : 0.5) : (E.ev ? 2.2 : E.hyb ? 1.6 : 1)); /* közúton a visszatöltő fékezés kíméli a betétet */
+      var life = PD.life * (rear ? 1.7 : 1) * (pc.pa / 55) * (trk ? (b.mat === 'vas' ? PD.tf : b.mat === 'cc' ? 0.2 : 0.5) : (E.ev ? 1 + 1.2 * Math.min(1.5, E.regen / 60) : E.hyb ? 1.6 : 1)); /* közúton a visszatöltő fékezés kíméli a betétet */
       if (pk > fw.hi) life *= 0.5;                                              /* hőablak fölött gyorsan ég a betét */
       var dLife;
       if (b.mat === 'vas') dLife = (b.type === 'tomor' ? 70000 : b.type === 'perf' ? 55000 : 80000) / PD.dw * (rear ? 1.5 : 1) * (trk ? 0.06 : 1);
@@ -803,7 +1154,23 @@
         (E.hyb ? 6000 : 0) + (c.oil === 'szaraz' ? 8000 : 0) + (c.exh !== 'gyari' ? 2000 : 0) + (trk ? E.kw * 120 : 0);
     }
     m.svcEng = svcE + AE.svc;
-    m.service = wear.tire + m.wF.cost + m.wR.cost + misc + m.svcEng;
+    /* --- 4. rész: váltóolaj, kuplung, differenciálmű (Ft / 10 000 km) --- */
+    var svD = 0, gbOver = E.ev ? 0 : Math.max(0, Math.min(E.nm, GB.cap) / GB.tq - 1);
+    m.clutch = null;
+    if (E.ev) svD = GB.B.id === 'red2' ? 2500 : 600;
+    else {
+      svD = GB.oil[1] / (GB.oil[0] / (trk ? 5 : 1)) * 10000;
+      if (GB.B.kup && !E.hyb) {
+        var clF = clamp(Math.pow(GB.tq / Math.max(1, E.nm), 1.2), 0.35, 1.3) * Math.pow(GB.rf, 0.9) * (ecu.launch === 'be' ? (trk ? 0.75 : 0.85) : 1);   /* rövid áttétel: kevesebb csúsztatás induláskor */
+        m.clutch = GB.B.kup * (trk ? 0.1 : 1) * clF;
+        svD += (GB.B.kupP + GB.B.kupH * LABOR * (awdF ? 1.3 : 1)) / m.clutch * 10000;
+      }
+      if (GB.B.rebuild) svD += GB.B.rebuild[1] / (GB.B.rebuild[0] * (trk ? 1 : 5)) * 10000;
+      svD *= 1 + 1.5 * gbOver;
+    }
+    svD += (LD.id === 'lsd' ? 3000 : LD.id === 'elektr' ? 5000 : 0) + (awdF ? 9000 : 0);
+    m.svcDL = svD; m.gbOver = gbOver;
+    m.service = wear.tire + m.wF.cost + m.wR.cost + misc + m.svcEng + m.svcDL;
     m.serviceTire = wear.tire;
     m.perDay = m.service / 10000 * 250;                                         /* pályanap ≈ 250 km */
     /* --- összár --- */
@@ -814,7 +1181,7 @@
     }
     m.price = B.price + CH.price + PN.price + U.price + CG.price + 30000 * (c.wb - B.wb) +
       4 * W.p17 * (1 + 0.12 * (c.rim - 17)) + 4 * tirePrice() + brakePrice(c.f) + brakePrice(c.r) + (c.hb === 'kulon' ? HB.price : 0) + (c.spacer ? 60000 : 0) +
-      (E.price - BS.price) + AE.p + (m.rebuild ? 1500000 : 0);                 /* motor-felár a gyári alapmotorhoz képest, aero elemek, motortér-átépítés */
+      (E.price - BS.price) + AE.p + (m.rebuild ? 1500000 : 0) + GB.p + DRV.p + LD.p;   /* + váltó, hajtás, differenciálmű felára (4. rész) */                 /* motor-felár a gyári alapmotorhoz képest, aero elemek, motortér-átépítés */
     m.fix = CH.fix * (c.panels === 'alu' ? 1.3 : c.panels === 'komp' ? 0.85 : 1);
     m.ts = ts;
     m.maxF = maxBrake(c, c.f); m.maxR = maxBrake(c, c.r);
@@ -831,6 +1198,7 @@
         0.15 * (E.ev ? (m.derateLap && m.derateLap <= 3 ? 30 : m.derateLap && m.derateLap <= 6 ? 65 : 100) : m.heat > 1 ? 30 : 100)
     };
     m.score = m.fit[c.use] != null ? m.fit[c.use] : m.fit.varos;
+    risks(c, mode, m);
     m.rules = rules(c, mode, m);
     return m;
   }
@@ -850,6 +1218,63 @@
     REF.cap = capOf(d.f, P) + capOf(d.r, P, true);
   })();
 
+  /* ---------- 5. rész: kockázatmérő (0–100; becslés) és élettartam ----------
+   * élettartam ~ (nyomaték_gyári / nyomaték)³ · (fordulathatár_gyári / fordulathatár)² – a mechanikai terhelés hatványaival nő a kopás */
+  function risks(c, mode, m) {
+    var E = m.E, Z = E.ecu, r = { knock: 0, heat: 0, life: 0, emis: 0 };
+    if (E.ev) {
+      r.heat = clamp((E.evp - 1) * 300 + (E.batT - 50) * 7 + (m.derateLap && m.derateLap <= 6 ? 20 : 0), 0, 100);
+      m.lifePct = clamp(100 / (1 + 3 * Math.max(0, E.evp - 1) + 0.07 * Math.max(0, E.batT - 50)), 20, 100);
+    } else {
+      if (!E.dz) r.knock = Z.kn ? clamp(55 + 10 * Z.ksev + 3 * Z.kn, 0, 100) : clamp((3 - Z.kmin) / 3 * 45, 0, 45);
+      var egtO = Math.max(0, Z.egtMax - Math.max(Z.egtFMax, 900));
+      r.heat = clamp(egtO / 1.6 + Z.lean * 600 + Z.tover * 80 + Math.max(0, E.redline - E.rlBase) / 20, 0, 100);
+      var tqR = Math.max(1, E.nm / E.nmF), rv = Math.max(1, E.redline / E.rlBase);
+      m.lifePct = clamp(100 / (Math.pow(tqR, 3) * rv * rv * (1 + 0.3 * Z.ksev) * (1 + 4 * Z.lean) * (1 + egtO / 250) * (1 + 1.5 * (m.gbOver || 0))), 5, 100);
+      r.emis = E.dz ? clamp(Math.max(0, Z.soot) * 400 + Math.max(0, Z.nox) * 6, 0, 100)
+        : clamp(Z.emis * 700 + Z.rich * 150 + (c.ecu && c.ecu.oct === 'verseny' ? 30 : 0), 0, 100);
+    }
+    r.life = clamp(100 - m.lifePct, 0, 100);
+    m.risk = r; m.egt = E.ev ? null : Z.egtMax; m.kmarg = E.ev || E.dz ? null : Z.kmin;
+  }
+  /* ---------- 4–5. rész szabályai (általános, óvatos megfogalmazás) ---------- */
+  function rules45(c, mode, m, add) {
+    var road = mode === 'kozut', E = m.E, GB = m.GB, Z = E.ecu, ecu = c.ecu || {}, gn = GB.B.n;
+    if (!E.ev) {
+      if (m.gbOver > 0.3) add('fail', T('💥 A(z) {g} tartósan kb. {t} Nm-t bír, a motor {n} Nm-et ad: a váltó (kuplung, fogaskerekek) hamar tönkremegy – erősebb váltó vagy kisebb nyomaték kell.', { g: gn, t: Math.round(GB.tq), n: Math.round(E.nm) }));
+      else if (m.gbOver > 0) add('warn', T('⚠️ A(z) {g} kb. {t} Nm-re méretezett, a motor {n} Nm-et ad: gyorsabban kopik a kuplung és a váltó.', { g: gn, t: Math.round(GB.tq), n: Math.round(E.nm) }));
+      if (GB.cap < E.nm) add('info', T('➰ A CVT legfeljebb kb. {t} Nm-t bír: a vezérlés ennél többet nem enged át (a motor nyomatékát levágja).', { t: Math.round(GB.cap) }));
+      if (GB.B.id === 'szekv' && road) add('warn', T('🏁 Szekvenciális versenyváltó közúton: hangos, rángat, alacsony fordulaton nehéz finoman indulni, és néhány ezer km-enként felújítás kell – ez pályára való.'));
+      if (!road && (GB.B.id === 'auto' || GB.B.id === 'cvt') && !E.hyb) add('warn', T('🌡️ {g} pályán: tartós teljes terhelésnél a váltóolaj túlmelegszik – külön olajhűtő kell, a vezérlés teljesítményt vehet vissza.', { g: gn }));
+      if (!road && GB.B.id === 'kezi' && GB.n < 5) add('info', T('🔢 4 fokozat pályán: nagy fordulatugrás váltáskor, a motor kiesik a csúcsteljesítmény környékéről.'));
+      if (m.vlimG === 'ford' && m.vmaxAero < (road ? 250 : 999) && !GB.cvt) add('info', T('⏱️ A végsebességet a fordulathatár korlátozza ({g}. fokozatban): hosszabb áttétellel (vagy több fokozattal) gyorsabb lehetne.', { g: m.vgear }));
+      else if (m.vgear && m.vgear < GB.n && !GB.cvt) add('info', T('🛣️ A legnagyobb sebességet a(z) {g}. fokozatban éri el; a legfelső fokozat „takarékossági” (overdrive): alacsony fordulat, de abban már nem gyorsul tovább.', { g: m.vgear }));
+      if (road && m.rpm130 > 3600) add('warn', T('🔊 130 km/h-n a legfelső fokozatban {r}/perc: zajos, többet fogyaszt, a motor jobban kopik – hosszabb áttétel vagy több fokozat kellene.', { r: Math.round(m.rpm130 / 50) * 50 }));
+      if (m.drive === 'fwd' && c.ldiff === 'nyitott' && E.nm > 330) add('info', T('🛞 Erős elsőkerekes autó nyitott differenciálművel: kanyarból kigyorsítva a belső kerék kipörög – önzáró (LSD) sokat segít.'));
+    }
+    if (ecu.launch === 'be' && road) add('info', T('🚦 Rajtautomatika közúton: a gyakori teljes gázas rajt a kuplungot, a féltengelyeket és a gumit gyorsan koptatja.'));
+    if (ecu.tc === 'ki' && road) add('warn', T('⚠️ Kikapcsolt kipörgésgátló közúton: vizes, havas úton könnyen kipörög, megcsúszik az autó.'));
+    if (E.ev) {
+      if (E.evp > 1 && road) add('warn', T('📝 A villanyautó teljesítményének növelése a műszaki adatok módosítása: közúton be kell jelenteni, a garancia és a biztosítás szempontjából is számít.'));
+      if (E.evp > 1) add('warn', T('🌡️ 100% fölötti teljesítménykorlát: a motor, az inverter és az akku jobban melegszik – pályán hamarabb visszaszabályoz.'));
+      if (E.batT > 55) add('warn', T('🔋 {t} °C-os akku-hőhatár: tovább megy teljes erővel, de a magas hőmérséklet gyorsítja az akku öregedését.', { t: E.batT }));
+      return;
+    }
+    if (Z.kn) add(Z.ksev > 4 ? 'fail' : 'warn', T('💥 Kopogás {n} cellában (legfeljebb {d}°-kal a határ fölött): a kopogásérzékelő visszaveszi az előgyújtást – a teljesítmény nem nő, sőt csökken; ismétlődő erős kopogás dugattyút, hengerfejtömítést tör.', { n: Z.kn, d: num(Z.ksev, 1) }));
+    if (Z.lean > 0.005) add('warn', T('🔥 Szegény keverék teljes terhelésen (λ > 0,95): nincs „hűtő” üzemanyag-többlet, a dugattyú és a szelepek túlmelegedhetnek.'));
+    if (Z.egtMax > Math.max(950, Z.egtFMax + 40)) add('warn', T('🌡️ Kb. {t} °C kipufogógáz-hőmérséklet: a turbina, a kipufogószelepek és a katalizátor élettartama gyorsan csökken.', { t: Math.round(Z.egtMax / 10) * 10 }));
+    if (Z.tover > 0.01) add('warn', T('🌀 A kért töltőnyomást a turbó nem tudja előállítani (a kompresszor határán túl van): csak a hő és a fordulat nő.'));
+    if (Z.smokeLim) add('info', T('💨 A füstkorlát levágja a befecskendezett mennyiséget: kevés a levegő ennyi gázolajhoz (több töltőnyomás kellene).'));
+    if (E.dz && Z.soot > 0.08) add(road ? 'warn' : 'info', T('💨 Füstös beállítás (λ ≈ {l}): sok korom, a részecskeszűrő gyorsan telítődik.', { l: num(Z.lmin, 2) }));
+    if (ecu.oct === 'verseny' && road) add('warn', T('⛽ Versenybenzin közúton: nem közúti szabványú üzemanyag (a katalizátort, lambdaszondát károsíthatja), és nagyon drága.'));
+    if (Z.mod) {
+      if (road) {
+        add('warn', T('📝 Módosított motorvezérlés: a teljesítmény (és a kibocsátás) változása a műszaki adatok módosítása – közúton általában be kell jelenteni, vizsgáltatni; a gyári garancia elveszhet, a biztosítónak is jelezni kell.'));
+        if (m.risk.emis >= 30) add('fail', T('⛔ Ez a beállítás rontja a kibocsátást (részterhelésen nem λ ≈ 1, vagy sok korom / NOx). Közúton tilos a kibocsátás-csökkentő rendszerek (katalizátor, részecskeszűrő, EGR, AdBlue) kiiktatása vagy működésük rontása.'));
+      } else add('info', T('🏁 Pályán: több teljesítmény = több hő. Figyelni kell a hűtést (víz, olaj, töltőlevegő), és rövidebb a motor, a turbó és a váltó élettartama – rendszeres ellenőrzés kell.'));
+    }
+    if (m.lifePct < 50) add('warn', T('⏳ A motor várható élettartama kb. a gyári {p}%-a: ekkora terhelésnél gyakoribb felújítás kell.', { p: Math.round(m.lifePct) }));
+  }
   /* ---------- szabályellenőrzés (általános szabályok, egyszerűsítve) ---------- */
   function rules(c, mode, m) {
     var R = [], road = mode === 'kozut', TI = byId(TIRES, c.tire), B = byId(BODIES, c.body);
@@ -894,6 +1319,7 @@
       add('info', T('🧯 Pályán ezen felül általában kell: tűzoltó készülék, versenyülés és öv, áramtalanító, vontatószem – ez a rész ezekkel még nem foglalkozik.'));
     }
     rules23(c, mode, m, add);
+    rules45(c, mode, m, add);
     return R;
   }
 
@@ -1059,15 +1485,17 @@
   function chartSvg(o) {
     /* o: { w, h, x0, x1, xs (osztás), xl, yl, series: [{ f, cls, lab }], marks: [[x, y, txt]], zones: [[a, b, cls, txt]], hov: fn(x) → szöveg, aria } */
     var W = o.w || 420, H = o.h || 170, L = 44, R = 10, Tt = 10, Bt = 30, pw = W - L - R, ph = H - Tt - Bt;
-    var xs = [], n = 80, ymin = 0, ymax = 0;
+    var xs = [], n = o.n || 80, ymin = 0, ymax = 0;
     for (var i = 0; i <= n; i++) xs.push(o.x0 + (o.x1 - o.x0) * i / n);
     o.series.forEach(function (sr) { xs.forEach(function (x) { var y = sr.f(x); if (y == null) return; if (y > ymax) ymax = y; if (y < ymin) ymin = y; }); });
+    (o.hl || []).forEach(function (h) { if (h[0] > ymax) ymax = h[0] * 1.04; });
     var st = niceStep(Math.max(1, ymax - ymin)); ymax = Math.ceil(ymax / st) * st || st; ymin = Math.floor(ymin / st) * st;
     function X(x) { return L + (x - o.x0) / (o.x1 - o.x0) * pw; }
     function Y(y) { return Tt + (ymax - y) / (ymax - ymin) * ph; }
     var s = '<svg class="at-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(o.aria) + '">';
     (o.zones || []).forEach(function (z) { s += '<rect class="at-zone ' + z[2] + '" x="' + X(z[0]).toFixed(1) + '" y="' + Tt + '" width="' + (X(z[1]) - X(z[0])).toFixed(1) + '" height="' + ph + '"><title>' + esc(z[3]) + '</title></rect>'; if (z[3] && X(z[1]) - X(z[0]) > 40) s += '<text class="at-zt" x="' + ((X(z[0]) + X(z[1])) / 2).toFixed(1) + '" y="' + (Tt + 11) + '" text-anchor="middle">' + esc(z[3]) + '</text>'; });
-    for (var y = ymin; y <= ymax + 1e-9; y += st) s += '<line class="at-cgrid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '"/><text class="at-ax" x="' + (L - 4) + '" y="' + (Y(y) + 3).toFixed(1) + '" text-anchor="end">' + S.fmtNum(y, 0) + '</text>';
+    for (var y = ymin; y <= ymax + 1e-9; y += st) s += '<line class="at-cgrid" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '"/><text class="at-ax" x="' + (L - 4) + '" y="' + (Y(y) + 3).toFixed(1) + '" text-anchor="end">' + S.fmtNum(y, st < 1 ? 1 : 0) + '</text>';
+    (o.hl || []).forEach(function (h) { s += '<line class="at-hl ' + h[1] + '" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(h[0]).toFixed(1) + '" y2="' + Y(h[0]).toFixed(1) + '"/><text class="at-zt" x="' + (W - R - 4) + '" y="' + (Y(h[0]) - 3).toFixed(1) + '" text-anchor="end">' + esc(h[2]) + '</text>'; });
     if (ymin < 0) s += '<line class="at-zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '"/>';
     for (var x = o.x0; x <= o.x1 + 1e-9; x += o.xs) s += '<text class="at-ax" x="' + X(x).toFixed(1) + '" y="' + (H - Bt + 13) + '" text-anchor="middle">' + S.fmtNum(x, 0) + '</text>';
     s += '<text class="at-ax b" x="' + (L + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(o.xl) + '</text><text class="at-ax b" x="4" y="' + (Tt + 2) + '" transform="rotate(-90 4 ' + (Tt + 2) + ')" text-anchor="end" dy="8">' + esc(o.yl) + '</text>';
@@ -1090,7 +1518,7 @@
       hov: function (vk) { var v = Math.round(vk / 5) * 5; return T('{v} km/h: leszorítás {a} N, ellenállás {b} N', { v: v, a: Math.round(df(m)(v)), b: Math.round(dr(m)(v)) }); } }) +
       legend([['s1', T('leszorítóerő (− = emel)')], ['s2', T('légellenállás')]].concat(prev ? [['ghost', T('előző beállítás')]] : []));
   }
-  function curveCharts(E, prevE) {
+  function curveCharts(E, prevE, ghostLab) {
     var x1 = E.ev ? 16000 : Math.ceil((E.redline + 600) / 1000) * 1000, x0 = 0, xs = E.ev ? 4000 : 1000;
     /* a görbe az alapjárattól a fordulathatárig tart (null = ott nem jár a motor) */
     function out(e, r) { return r < (e.ev ? 0 : e.idle - 1) || r > e.redline + 1; }
@@ -1111,8 +1539,38 @@
       chartSvg({ x0: x0, x1: x1, xs: xs, xl: xl, yl: T('teljesítmény (kW)'), series: s2, zones: zones, h: 160, aria: T('Teljesítménygörbe a fordulatszám függvényében'),
         marks: [[E.pRpm, E.kw, T('{k} kW ({l} LE)', { k: Math.round(E.kw), l: Math.round(E.kw * 1.36) })]],
         hov: function (r) { r = Math.round(r / 100) * 100; return T('{r}/min: {t} Nm, {p} kW', { r: r, t: Math.round(tq(E)(r) || 0), p: Math.round(kw(E)(r) || 0) }); } }) +
-      legend([['s1', E.hyb ? T('nyomaték (benzin + villany)') : T('nyomaték')], ['s2', T('teljesítmény')]].concat(E.hyb ? [['s1 dash', T('csak a benzinmotor')]] : []).concat(gh ? [['ghost', T('előző beállítás')]] : [])) + '</div>';
+      legend([['s1', E.hyb ? T('nyomaték (benzin + villany)') : T('nyomaték')], ['s2', T('teljesítmény')]].concat(E.hyb ? [['s1 dash', T('csak a benzinmotor')]] : []).concat(gh ? [['ghost', ghostLab || T('előző beállítás')]] : [])) + '</div>';
   }
+  /* ---------- 4. rész: fűrészfog- és vonóerő-diagram ---------- */
+  function gearCharts(m, prev) {
+    var E = m.E, GB = m.GB, c30 = GB.c30, vx = Math.max(150, Math.ceil((m.vmax + 15) / 50) * 50), ser = [], ser2 = [], mk = [];
+    function kmh(v) { return v / 3.6; }
+    if (GB.cvt) {
+      ser.push({ f: function (vk) { var r = kmh(vk) * c30 * GB.lo; return r <= E.redline ? r : null; }, cls: 'g0 dash' });
+      ser.push({ f: function (vk) { var r = kmh(vk) * c30 * GB.hi; return r <= E.redline && r >= E.idle ? r : null; }, cls: 'g3 dash' });
+      ser.push({ f: function (vk) { var v = kmh(vk); if (v > m.vmax / 3.6 + 0.1) return null; return clamp(E.pRpm, v * c30 * GB.hi, v * c30 * GB.lo); }, cls: 'g1' });
+      ser2.push({ f: function (vk) { var f = m.fCvt(kmh(vk)); return f < 0 ? null : f / 1000; }, cls: 'g1' });
+    } else GB.r.forEach(function (r, k) {
+      ser.push({ f: function (vk) { var rpm = kmh(vk) * c30 * r; return rpm > E.redline + 1 || (k && rpm < E.idle * 1.15) ? null : Math.max(rpm, E.ev ? 0 : k ? 0 : GB.launch * 0); }, cls: 'g' + Math.min(k, 7) });
+      ser2.push({ f: function (vk) { var v = kmh(vk), f = E.ev ? (k === m.fBest(v).k || GB.n === 1 ? m.fBest(v).f : null) : m.fG(k, v); return f == null || f < 0 ? null : f / 1000; }, cls: 'g' + Math.min(k, 7) });
+    });
+    ser2.push({ f: function (vk) { return m.roadF(kmh(vk)) / 1000; }, cls: 'road' });
+    ser2.push({ f: function () { return m.tracS / 1000; }, cls: 'trac' });
+    if (prev && prev.fBest && prev.E.ev === E.ev) ser2.unshift({ f: function (vk) { var b = prev.fBest(kmh(vk)); return b.f > 0 ? b.f / 1000 : null; }, cls: 'ghost' });
+    var r130 = m.rpm130;
+    if (!E.ev && r130 && r130 <= E.redline) mk.push([130, r130, T('130 km/h: {r}/min', { r: Math.round(r130 / 50) * 50 })]);
+    var hov = function (vk) {
+      var v = kmh(Math.round(vk / 5) * 5), b = m.fBest(v), rp = GB.cvt ? clamp(E.pRpm, v * c30 * GB.hi, v * c30 * GB.lo) : v * c30 * GB.r[b.k];
+      return T('{v} km/h: {g}. fokozat, {r}/min, vonóerő {f} kN, menetellenállás {w} kN', { v: Math.round(vk / 5) * 5, g: GB.cvt ? '–' : b.k + 1, r: Math.round(rp / 50) * 50, f: num(b.f / 1000, 1), w: num(m.roadF(v) / 1000, 2) });
+    };
+    var leg = (GB.cvt ? [['g0 dash', T('legrövidebb áttétel')], ['g3 dash', T('leghosszabb áttétel')], ['g1', T('gyorsításkor')]] : GB.r.map(function (r, k) { return ['g' + Math.min(k, 7), (k + 1) + '.']; }));
+    return '<div class="at-curves">' + chartSvg({ x0: 0, x1: vx, xs: 50, n: 240, xl: T('sebesség (km/h)'), yl: T('motorfordulat (1/min)'), series: ser, h: 170, aria: T('Fűrészfog-diagram: motorfordulat a sebesség függvényében, fokozatonként'),
+        hl: E.ev ? [] : [[E.redline, 'red', T('fordulathatár')]], marks: mk, hov: hov }) + legend(leg) +
+      chartSvg({ x0: 0, x1: vx, xs: 50, n: 240, xl: T('sebesség (km/h)'), yl: T('vonóerő (kN)'), series: ser2, h: 170, dec: 1, aria: T('Vonóerő fokozatonként és a menetellenállás a sebesség függvényében'),
+        marks: [[m.vmax, m.roadF(m.vmax / 3.6) / 1000, T('végsebesség {v} km/h', { v: Math.round(m.vmax) })]], hov: hov }) +
+      legend([['road', T('menetellenállás (lég + gördülés)')], ['trac', T('tapadási határ (hajtott kerék)')]].concat(prev ? [['ghost', T('előző beállítás')]] : [])) + '</div>';
+  }
+
   /* hengerelrendezés felülnézetben (kártyára és magyarázathoz) */
   function layoutSvg(id, big) {
     var L = byId(LAYOUTS, id), z = L.cyl, s = '', W = 120, H = 64, cx = 60, cy = 32;
@@ -1262,6 +1720,141 @@
   }
   /* magyarázó ábrák (saját, egyszerű SVG-k) */
   var SV = '<svg class="at-ill" viewBox="0 0 ';
+  /* ---------- 4–5. rész magyarázó ábrái (saját SVG-k) ---------- */
+  function gearSvg(cx, cy, r, n, cls) {                                          /* egyszerű fogaskerék */
+    var d = '', k;
+    for (k = 0; k < n * 2; k++) { var a = k * Math.PI / n, rr = k % 2 ? r : r + 4; d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1) + ' '; }
+    return '<path class="' + (cls || 'at-i-gear') + '" d="' + d + 'Z"/><circle class="at-i-hub" cx="' + cx + '" cy="' + cy + '" r="' + Math.max(3, r * 0.25).toFixed(1) + '"/>';
+  }
+  var ILL4 = {
+    gbox: function () {
+      var s = SV + '420 150" role="img" aria-label="' + esc(T('Váltótípusok vázlatosan: kézi, automata, duplakuplungos, CVT, szekvenciális')) + '">';
+      /* kézi: H-kapu */
+      s += '<g transform="translate(10,10)"><path class="at-i-line" d="M10 20 L10 60 M40 20 L40 60 M70 20 L70 60 M10 40 L70 40"/><circle class="at-i-dot" cx="40" cy="40" r="5"/>' + svgT(40, 82, T('kézi (H-kapu)'), 's', 'middle') + svgT(6, 14, '1', 's') + svgT(36, 14, '3', 's') + svgT(66, 14, '5', 's') + svgT(6, 72, '2', 's') + svgT(36, 72, '4', 's') + svgT(66, 72, '6', 's') + '</g>';
+      /* automata: bolygómű */
+      s += '<g transform="translate(95,10)">' + gearSvg(40, 40, 30, 22, 'at-i-ring2') + gearSvg(40, 40, 9, 10) + gearSvg(40, 21, 7, 8) + gearSvg(56, 49, 7, 8) + gearSvg(24, 49, 7, 8) + svgT(40, 82, T('automata (bolygómű)'), 's', 'middle') + '</g>';
+      /* DCT: két kuplung */
+      s += '<g transform="translate(180,10)"><rect class="at-i-box" x="8" y="14" width="18" height="52" rx="3"/><rect class="at-i-box hot" x="28" y="22" width="12" height="36" rx="3"/><path class="at-i-line" d="M40 32 L78 32 M40 48 L78 48"/>' + gearSvg(56, 32, 6, 8) + gearSvg(70, 48, 6, 8) + svgT(42, 82, T('DCT: 2 kuplung, 2 tengely'), 's', 'middle') + '</g>';
+      /* CVT: két kúpos tárcsa szíjjal */
+      s += '<g transform="translate(265,10)"><path class="at-i-fill" d="M14 22 L30 40 L14 58 Z M46 22 L30 40 L46 58 Z" opacity=".7"/><path class="at-i-fill" d="M58 30 L68 40 L58 50 Z M78 30 L68 40 L78 50 Z" opacity=".7"/><path class="at-i-tube" d="M30 26 L68 33 M30 54 L68 47"/>' + svgT(46, 82, T('CVT: szíj, kúpos tárcsák'), 's', 'middle') + '</g>';
+      /* szekvenciális: előre-hátra kar */
+      s += '<g transform="translate(345,10)"><path class="at-i-line" d="M30 14 L30 66"/><circle class="at-i-dot" cx="30" cy="40" r="5"/>' + svgT(40, 22, '+', 'big') + svgT(40, 66, '−', 'big') + svgT(30, 82, T('szekvenciális'), 's', 'middle') + '</g>';
+      return s + svgT(10, 112, T('Mindegyik ugyanazt teszi: a motor gyors forgását lassabb, de erősebb (nagyobb nyomatékú) kerékforgássá alakítja.'), 's') +
+        svgT(10, 128, T('Különbség: hogyan vált (kuplung, folyadék, két kuplung, fokozatmentesen), mennyi idő alatt, mennyi veszteséggel.'), 's') + '</svg>';
+    },
+    ratio: function () {
+      return SV + '420 130" role="img" aria-label="' + esc(T('Áttétel: kis fogaskerék hajt nagyot')) + '">' +
+        gearSvg(70, 60, 16, 10) + gearSvg(118, 60, 30, 18) + svgT(70, 108, T('motor oldal'), 's', 'middle') + svgT(118, 108, T('kerék oldal'), 's', 'middle') +
+        svgT(190, 38, T('áttétel i = fogszám₂ / fogszám₁ = 18 / 10 = 1,8'), '') + svgT(190, 58, T('fordulat a keréken: n / i  (lassabb)'), 's') + svgT(190, 74, T('nyomaték a keréken: T · i · η  (nagyobb)'), 's') +
+        svgT(190, 94, T('rövid áttétel = nagy i: fürge, de pörög'), 's') + svgT(190, 110, T('hosszú áttétel = kis i: csendes, takarékos, lomhább'), 's') + '</svg>';
+    },
+    saw: function () {
+      function teeth(x0, n, lab) {
+        var s = '<g transform="translate(' + x0 + ',0)"><line class="at-i-line" x1="0" y1="110" x2="180" y2="110"/><line class="at-i-line" x1="0" y1="20" x2="0" y2="110"/><line class="at-i-red" x1="0" y1="30" x2="180" y2="30"/>';
+        var w = 170 / n, top = 30, x = 0, low;
+        for (var k = 0; k < n; k++) { low = k === 0 ? 100 : 30 + 70 * (1 - Math.pow(0.62, 4 / n)) * 0.9 + (n === 4 ? 18 : 0); s += '<path class="at-i-tube" d="M' + x.toFixed(1) + ' ' + (k ? low : 100).toFixed(1) + ' L' + (x + w).toFixed(1) + ' ' + top + '"/>'; if (k < n - 1) s += '<path class="at-i-dimline" d="M' + (x + w).toFixed(1) + ' ' + top + ' L' + (x + w).toFixed(1) + ' ' + low.toFixed(1) + '" stroke-dasharray="3 2"/>'; x += w; }
+        return s + svgT(90, 126, lab, 's', 'middle') + '</g>';
+      }
+      return SV + '420 135" role="img" aria-label="' + esc(T('Fűrészfog-diagram 4 és 6 fokozattal')) + '">' + teeth(30, 4, T('4 fokozat: nagy fordulatesés váltáskor')) + teeth(230, 6, T('6 fokozat: kisebb ugrások')) +
+        svgT(8, 14, T('fordulat ↑ (piros: fordulathatár), sebesség →'), 's') + '</svg>';
+    },
+    drives: function () {
+      function car(x, lab, fr, rr, eng) {
+        var s = '<g transform="translate(' + x + ',8)"><rect class="at-i-box" x="18" y="10" width="64" height="100" rx="14"/>';
+        [[10, 22], [74, 22], [10, 82], [74, 82]].forEach(function (p, i) { var on = i < 2 ? fr : rr; s += '<rect class="at-i-tire' + (on ? ' drv' : '') + '" x="' + p[0] + '" y="' + p[1] + '" width="16" height="22" rx="3"/>'; });
+        s += '<rect class="at-i-fill" x="38" y="' + (eng === 'f' ? 16 : 76) + '" width="24" height="18" rx="3"/>';
+        if (rr && fr) s += '<path class="at-i-tube" d="M50 34 L50 82 M26 33 L74 33 M26 93 L74 93"/>'; else if (rr) s += '<path class="at-i-tube" d="M50 34 L50 92 M26 93 L74 93"/>'; else s += '<path class="at-i-tube" d="M26 33 L74 33"/>';
+        return s + svgT(50, 126, lab, 's', 'middle') + '</g>';
+      }
+      return SV + '420 140" role="img" aria-label="' + esc(T('Elsőkerék-, hátsókerék- és összkerékhajtás felülnézetből')) + '">' + car(20, T('elsőkerék'), true, false, 'f') + car(160, T('hátsókerék'), false, true, 'f') + car(300, T('összkerék'), true, true, 'f') + '</svg>';
+    },
+    diff: function () {
+      return SV + '420 140" role="img" aria-label="' + esc(T('Differenciálmű kanyarban: a külső kerék többet fordul')) + '">' +
+        '<path class="at-i-ring" d="M40 130 A150 150 0 0 1 190 -20"/><path class="at-i-ring" d="M110 130 A80 80 0 0 1 190 50"/>' +
+        '<rect class="at-i-tire drv" x="148" y="10" width="14" height="24" rx="3" transform="rotate(30 155 22)"/><rect class="at-i-tire drv" x="120" y="68" width="14" height="24" rx="3" transform="rotate(42 127 80)"/>' +
+        svgT(176, 30, T('külső kerék: hosszabb ív → gyorsabban forog'), 's') + svgT(150, 92, T('belső kerék: rövidebb ív'), 's') +
+        svgT(210, 116, T('nyitott diff: mindkét kerék ugyanannyi nyomatékot kap –'), 's') + svgT(210, 130, T('ha az egyik kipörög, a másik sem hajt. Az önzáró ezt korlátozza.'), 's') + '</svg>';
+    },
+    wt: function () {
+      return SV + '420 140" role="img" aria-label="' + esc(T('Súlyátadás gyorsításkor: a súly hátra kerül')) + '">' +
+        '<path class="at-i-fill" d="M70 70 Q90 40 160 38 L260 38 Q320 42 340 70 L350 92 L60 92 Z"/><circle class="at-i-tire" cx="110" cy="96" r="18"/><circle class="at-i-tire" cx="300" cy="96" r="18"/><line class="at-i-line" x1="20" y1="114" x2="400" y2="114"/>' +
+        '<circle class="at-i-dot" cx="205" cy="62" r="5"/>' + arr(205, 62, 140, 62, 'at-i-arrow') + svgT(150, 56, T('tehetetlenség'), 's') + arr(300, 70, 300, 104, 'at-i-down') + svgT(306, 60, T('+ terhelés hátul'), 's') + svgT(56, 60, T('− elöl'), 's') +
+        '<path class="at-i-dimline" d="M110 126 L300 126"/>' + svgT(205, 138, T('L = tengelytáv; ΔF = m · a · h / L'), 's', 'middle') + svgT(10, 14, T('rövidebb tengelytáv vagy magasabb tömegközéppont → több súly kerül hátra'), 's') + '</svg>';
+    },
+    ecu: function () {
+      var sens = [T('fordulat (főtengely)'), T('levegő (MAP / MAF)'), T('lambdaszonda (O₂)'), T('kopogásérzékelő'), T('hőmérsékletek'), T('gázpedál')];
+      var act = [T('befecskendezők'), T('gyújtás'), T('fojtószelep'), T('töltőnyomás (wastegate)'), T('vezérműállítás (VVT)')];
+      var s = SV + '420 170" role="img" aria-label="' + esc(T('Motorvezérlő: érzékelők → vezérlő → beavatkozók')) + '">';
+      sens.forEach(function (t, i) { var y = 14 + i * 24; s += '<rect class="at-i-box cool" x="4" y="' + y + '" width="126" height="18" rx="4"/>' + svgT(10, y + 13, t, 's') + arr(132, y + 9, 160, 82, 'at-i-arrow'); });
+      s += '<rect class="at-i-fill" x="162" y="54" width="96" height="58" rx="8"/>' + svgT(210, 80, T('ECU'), 'big', 'middle') + svgT(210, 100, T('térképek + szabályozás'), 's', 'middle');
+      act.forEach(function (t, i) { var y = 20 + i * 28; s += arr(260, 83, 290, y + 9, 'at-i-arrow') + '<rect class="at-i-box hot" x="292" y="' + y + '" width="124" height="18" rx="4"/>' + svgT(298, y + 13, t, 's'); });
+      return s + svgT(4, 166, T('A vezérlő másodpercenként sokszor (minden égéshez) kiszámolja, mennyi üzemanyag és mikor szikra kell.'), 's') + '</svg>';
+    },
+    map: function () {
+      var s = SV + '420 150" role="img" aria-label="' + esc(T('Térkép: fordulat × terhelés táblázat')) + '">', k = 0;
+      for (var i = 0; i < 5; i++) for (var j = 0; j < 8; j++) { var v = 0.3 + 0.7 * (j / 7) * 0.6 + (i / 4) * 0.4; s += '<rect x="' + (60 + j * 34) + '" y="' + (10 + i * 22) + '" width="32" height="20" rx="3" style="fill:hsl(' + Math.round(220 - 200 * v) + ',70%,60%)" opacity=".8"/>'; k++; }
+      s += svgT(196, 132, T('fordulat (1/min) →'), 's', 'middle') + svgT(6, 64, T('terhelés'), 's') + svgT(6, 78, T('↑'), 's');
+      return s + svgT(60, 146, T('minden cella egy üzemállapot: a vezérlő a szomszédos cellák között interpolál'), 's') + '</svg>';
+    },
+    loop: function () {
+      return SV + '420 120" role="img" aria-label="' + esc(T('Zárt és nyitott szabályozási kör')) + '">' +
+        '<rect class="at-i-box" x="10" y="20" width="80" height="30" rx="5"/>' + svgT(50, 40, T('ECU'), '', 'middle') + arr(90, 35, 140, 35) + '<rect class="at-i-box hot" x="142" y="20" width="90" height="30" rx="5"/>' + svgT(187, 40, T('motor'), '', 'middle') + arr(232, 35, 282, 35) +
+        '<rect class="at-i-box cool" x="284" y="20" width="126" height="30" rx="5"/>' + svgT(347, 40, T('lambdaszonda'), '', 'middle') + '<path class="at-i-arrow" d="M347 50 L347 72 L50 72 L50 52"/>' + svgT(200, 86, T('zárt kör: mér és javít (részterhelés, λ = 1)'), 's', 'middle') +
+        svgT(200, 106, T('nyitott kör: csak a térkép szerint (teljes terhelés, dúsítás)'), 's', 'middle') + '</svg>';
+    },
+    ign: function () {
+      var s = SV + '420 160" role="img" aria-label="' + esc(T('Nyomaték az előgyújtás függvényében: MBT és kopogási határ')) + '">';
+      s += '<line class="at-i-line" x1="40" y1="130" x2="400" y2="130"/><line class="at-i-line" x1="40" y1="20" x2="40" y2="130"/>';
+      var d = '';
+      for (var x = 0; x <= 40; x += 1) { var y = 120 - 90 * (1 - 0.0016 * sq(x - 26)); d += (x ? 'L' : 'M') + (40 + x * 9) + ' ' + y.toFixed(1) + ' '; }
+      s += '<path class="at-i-tube" d="' + d + '"/><rect class="at-i-hot2" x="' + (40 + 21 * 9) + '" y="20" width="' + (19 * 9) + '" height="110"/>' + '<line class="at-i-red" x1="' + (40 + 21 * 9) + '" y1="20" x2="' + (40 + 21 * 9) + '" y2="130"/>' +
+        '<line class="at-i-dimline" x1="' + (40 + 26 * 9) + '" y1="25" x2="' + (40 + 26 * 9) + '" y2="130" stroke-dasharray="3 2"/>' + svgT(40 + 26 * 9 + 4, 36, T('MBT (legjobb nyomaték)'), 's') +
+        svgT(40 + 21 * 9 - 4, 120, T('kopogási határ'), 's', 'end') + svgT(40 + 31 * 9, 110, T('kopogás!'), 's', 'middle') + svgT(220, 150, T('előgyújtás (° a felső holtpont előtt) →'), 's', 'middle') + svgT(4, 14, T('nyomaték ↑ – teljes terhelésen a kopogás előbb jön, mint az MBT'), 's') + '</svg>';
+      return s;
+    },
+    knock: function () {
+      function trace(x0, kn, lab) {
+        var d = 'M' + x0 + ' 110 ', k;
+        for (k = 0; k <= 60; k++) { var t = k / 60, y = 110 - 80 * Math.exp(-sq((t - 0.45) / 0.18)); if (kn && t > 0.42 && t < 0.75) y += 14 * Math.sin(k * 2.4) * Math.exp(-(t - 0.42) * 6); d += 'L' + (x0 + k * 3) + ' ' + y.toFixed(1) + ' '; }
+        return '<path class="at-i-tube' + (kn ? ' bad' : '') + '" d="' + d + '"/>' + svgT(x0 + 90, 128, lab, 's', 'middle');
+      }
+      return SV + '420 140" role="img" aria-label="' + esc(T('Hengernyomás: normál égés és kopogás')) + '">' + trace(20, false, T('normál égés: egyenletes nyomás')) + trace(230, true, T('kopogás: rezgő nyomáscsúcsok')) +
+        svgT(8, 14, T('hengernyomás a főtengely-elfordulás függvényében'), 's') + '</svg>';
+    },
+    lambda: function () {
+      var s = SV + '420 160" role="img" aria-label="' + esc(T('Teljesítmény, hatásfok és kibocsátás a lambda függvényében')) + '">';
+      s += '<line class="at-i-line" x1="40" y1="130" x2="400" y2="130"/>';
+      function X(l) { return 40 + (l - 0.75) / 0.4 * 360; }
+      function curve(f, cls) { var d = ''; for (var l = 0.75; l <= 1.151; l += 0.01) d += (l > 0.751 ? 'L' : 'M') + X(l).toFixed(1) + ' ' + (130 - 100 * f(l)).toFixed(1) + ' '; return '<path class="' + cls + '" d="' + d + '"/>'; }
+      s += curve(function (l) { return lambdaF(l).p - 0.05; }, 'at-i-tube') + curve(function (l) { return (lambdaF(l).e - 0.85) * 5; }, 'at-i-air') + '<rect class="at-i-swept" x="' + X(0.99) + '" y="20" width="' + (X(1.01) - X(0.99)) + '" height="110"/>';
+      [0.8, 0.9, 1, 1.1].forEach(function (l) { s += svgT(X(l), 144, num(l, 1), 's', 'middle'); });
+      return s + svgT(X(0.86), 22, T('teljesítmény (csúcs λ ≈ 0,88)'), 's', 'middle') + svgT(X(1.05), 60, T('hatásfok'), 's', 'middle') + svgT(X(1), 156, T('λ = 1: itt tisztít a katalizátor'), 's', 'middle') + svgT(6, 14, T('dús ← λ → szegény'), 's') + '</svg>';
+    },
+    boost: function () {
+      return SV + '420 130" role="img" aria-label="' + esc(T('Turbó és lefúvószelep (wastegate)')) + '">' +
+        '<circle class="at-i-box hot" cx="120" cy="60" r="30"/>' + svgT(120, 64, T('turbina'), 's', 'middle') + '<circle class="at-i-box cool" cx="230" cy="60" r="30"/>' + svgT(230, 64, T('kompresszor'), 's', 'middle') + '<line class="at-i-line" x1="150" y1="60" x2="200" y2="60"/>' +
+        arr(20, 60, 88, 60, 'at-i-arrow') + svgT(16, 50, T('kipufogógáz'), 's') + '<path class="at-i-arrow" d="M60 60 L60 100 L180 100"/>' + svgT(70, 116, T('wastegate: a gáz egy része a turbina mellett megy el'), 's') +
+        arr(262, 60, 330, 60, 'at-i-arrow') + svgT(268, 50, T('sűrített levegő'), 's') + svgT(260, 92, T('a vezérlő a wastegate-tel'), 's') + svgT(260, 106, T('szabályozza a töltőnyomást'), 's') + '</svg>';
+    },
+    smoke: function () {
+      var s = SV + '420 150" role="img" aria-label="' + esc(T('Dízel füstkorlát: kevés levegőhöz kevés gázolaj')) + '">';
+      s += '<line class="at-i-line" x1="40" y1="120" x2="400" y2="120"/><line class="at-i-line" x1="40" y1="20" x2="40" y2="120"/>';
+      s += '<path class="at-i-tube" d="M40 110 L180 60 L400 40"/><path class="at-i-red" d="M40 100 L180 50 L400 28" stroke-dasharray="4 3"/>' + svgT(230, 26, T('füstkorlát (λ_min)'), 's') + svgT(250, 70, T('gyári mennyiség'), 's');
+      return s + svgT(220, 138, T('levegő a hengerben (töltőnyomás) →'), 's', 'middle') + svgT(4, 14, T('gázolaj / löket ↑ – a korlát fölött kormos füst, túlmelegedés'), 's') + '</svg>';
+    },
+    regen: function () {
+      return SV + '420 120" role="img" aria-label="' + esc(T('Rekuperáció: fékezéskor a villanymotor generátorként tölt')) + '">' +
+        '<rect class="at-i-cell" x="20" y="40" width="90" height="40" rx="6"/>' + svgT(65, 64, T('akku'), 's', 'middle') + '<circle class="at-i-box cool" cx="210" cy="60" r="26"/>' + svgT(210, 64, T('motor'), 's', 'middle') + '<circle class="at-i-tire" cx="340" cy="60" r="28"/>' +
+        arr(310, 50, 240, 50, 'at-i-down') + arr(182, 50, 112, 50, 'at-i-down') + svgT(150, 30, T('fékezés: energia vissza'), 's', 'middle') + arr(112, 72, 182, 72, 'at-i-arrow') + arr(240, 72, 310, 72, 'at-i-arrow') + svgT(210, 108, T('erősebb rekuperáció: több visszatöltés, „egypedálos” vezetés'), 's', 'middle') + '</svg>';
+    },
+    pedal: function () {
+      var s = SV + '420 150" role="img" aria-label="' + esc(T('Gázpedál-görbék: lineáris, progresszív, sport')) + '">';
+      s += '<line class="at-i-line" x1="40" y1="120" x2="240" y2="120"/><line class="at-i-line" x1="40" y1="20" x2="40" y2="120"/>';
+      function c(f, cls, t, ty) { var d = ''; for (var x = 0; x <= 1.001; x += 0.05) d += (x ? 'L' : 'M') + (40 + x * 200).toFixed(1) + ' ' + (120 - 100 * f(x)).toFixed(1) + ' '; return '<path class="' + cls + '" d="' + d + '"/>' + svgT(250, ty, t, 's'); }
+      s += c(function (x) { return x; }, 'at-i-tube', T('lineáris'), 66) + c(function (x) { return x * x; }, 'at-i-air', T('progresszív: eleje finom'), 106) + c(function (x) { return Math.sqrt(x); }, 'at-i-red', T('sport: kis pedálútra sok nyomaték'), 30);
+      return s + svgT(140, 138, T('pedálállás →'), 's', 'middle') + svgT(4, 14, T('kért nyomaték ↑ – a csúcsteljesítmény mindhárom görbénél ugyanannyi'), 's') + '</svg>';
+    }
+  };
   var ILL = {
     chassis: function () {
       return SV + '420 130" role="img" aria-label="' + esc(T('Önhordó karosszéria, csőváz és szénszálas kád')) + '">' +
@@ -1480,7 +2073,99 @@
           ILL2.charge() + P(T('Gyorstöltéskor a töltési teljesítményt a töltő, az autó és a cella is korlátozza; 80% fölött erősen lassul. Ezért szokás a 10 → 80%-os időt megadni. Pályán a nagy áram miatt az akku és a motor melegszik – néhány kör után a vezérlés visszaveszi a teljesítményt, és egy töltés csak néhány tíz pályakm-re elég.'));
       } }
   ];
-  var PART_GROUPS = { alap: GROUPS, aero: AGROUPS, motor: MGROUPS };
+  /* ---------- 4. rész választói ---------- */
+  var HGROUPS = [USEGROUP,
+    { id: 'valto', ico: '⚙️', n: T('Váltó és áttétel'),
+      sum: function (c) { if (c.pt === 'ev') return byId(EVG, c.evg).n; var B = byId(GBOX, c.gbox); return B.n + (B.ng ? ' · ' + c.ng + T(' fokozat') : '') + ' · ' + byId(RATIOS, c.ratio).n; },
+      items: [
+        { k: 'gbox', kind: 'opt', list: GBOX, label: T('Váltó típusa'), when: function (c) { return c.pt !== 'ev'; } },
+        { k: 'ng', kind: 'opt', list: NGS, label: T('Fokozatok száma'), when: function (c) { return c.pt !== 'ev' && !!byId(GBOX, c.gbox).ng; } },
+        { k: 'ratio', kind: 'opt', list: RATIOS, label: T('Áttétel (végáttétel)'), when: function (c) { return c.pt !== 'ev'; } },
+        { k: 'fd', kind: 'range', min: 2.2, max: 5.5, step: 0.05, unit: '', label: T('Végáttétel (haladó)'), when: function (c) { return c.pt !== 'ev' && c.ratio === 'egyedi'; },
+          dir: [T('nagyobb szám = rövidebb áttétel: erősebb gyorsulás, de magasabb fordulat, több fogyasztás, korábban éri el a fordulathatárt'), T('kisebb szám = hosszabb áttétel: alacsony fordulat, takarékos, de lomhább; túl hosszú áttételnél a végsebesség is csökken')] },
+        { k: 'evg', kind: 'opt', list: EVG, label: T('Villanyautó: áttétel'), when: function (c) { return c.pt === 'ev'; } }],
+      info: function () {
+        return ILL4.gbox() + P(T('A belsőégésű motor csak egy fordulattartományban ad jó nyomatékot (kb. 1500–6500/min), az autónak viszont 0-tól 200 km/h fölöttig kell mennie. A váltó ezért több áttételt kínál: induláskor rövidet (nagy nyomatéksokszorozás), gyorsan hosszút (alacsony fordulat). A kézi váltónál a vezető vált kuplunggal; az automata nyomatékváltóval és bolygóművekkel; a duplakuplungos a következő fokozatot előre bekapcsolja, és csak a két kuplung cserél; a CVT fokozatmentes; a szekvenciális versenyváltó kutyakörmös, előre-hátra kapcsolt.')) +
+          ILL4.ratio() + P(T('Az összáttétel a váltó fokozatának és a végáttételnek (differenciálmű) a szorzata. A kerék nyomatéka T·i·η, a fordulata n/i, a sebesség v = n · π · r / (30 · i). Rövid áttétel (nagy i): fürgébb, de 130 km/h-n magasabb fordulat → több fogyasztás és zaj; hosszú áttétel: fordítva.')) +
+          ILL4.saw() + P(T('A fűrészfog-diagram mutatja, mi történik váltáskor: felváltásnál a fordulat leesik. Kevés fokozatnál (4) nagy az esés, a motor kiesik a legjobb tartományból; sok fokozatnál (6–8) kisebb, és az utolsó fokozat lehet „takarékossági” (overdrive): abban a motor 130 km/h-n is alacsony fordulaton jár, de már nem éri el benne a csúcsteljesítményt – a végsebességet egy fokozattal lejjebb éri el.')) +
+          P(T('Villanyautónál a motor 0-tól kb. 16 000/min-ig jól működik, ezért általában egy fix áttétel (reduktor) elég; kétfokozatú váltót főleg nagy teljesítményű autók használnak a gyorsabb indulásért és a nagyobb végsebességért.'));
+      } },
+    { id: 'hajtott', ico: '🛞', n: T('Hajtott tengely és differenciálmű'),
+      sum: function (c) { return (c.pt === 'ev' ? T('a motorok helye szerint') : byId(DRIVES, c.drv).n) + ' · ' + byId(LDIFFS, c.ldiff).n; },
+      items: [
+        { k: 'drv', kind: 'opt', list: DRIVES, label: T('Hajtott kerék'), when: function (c) { return c.pt !== 'ev'; } },
+        { k: 'evdrv', kind: 'note', html: function (c) { return '<p class="muted">' + esc(T('Villanyautónál a hajtott tengelyt a motorok helye adja (3. rész: „Motorok száma és helye”).')) + '</p>'; }, when: function (c) { return c.pt === 'ev'; } },
+        { k: 'ldiff', kind: 'opt', list: LDIFFS, label: T('Differenciálmű (a hajtott tengelyen)') },
+        { k: 'wbref', kind: 'note', html: function (c) { return '<p class="at-ref">📏 ' + esc(T('Tengelytáv: {w} cm – az 1. részben állítod. A gyorsításkori súlyátadás ~ h / L: rövidebb tengelytávnál több súly kerül hátra (hátsókerekesnél jó, elsőkerekesnél rossz).', { w: c.wb })) + ' <a href="#/autotervezo">' + esc(T('→ 1. rész')) + '</a></p>'; } }],
+      info: function () {
+        return ILL4.drives() + P(T('Elsőkerék-hajtásnál a motor, a váltó és a differenciálmű egy egységben, elöl van: könnyű, olcsó, sok hely marad bent. Gyorsításkor viszont a súly hátra kerül, az első kerék tapadása csökken – erős motornál kipörög. Hátsókerék-hajtásnál fordítva: gyorsításkor több súly jut a hajtott kerékre, de kell kardántengely. Összkerékhajtással mind a négy kerék húz: erős motorral a leggyorsabb indulás és csúszós úton a legjobb tapadás – de nehezebb, drágább, többet fogyaszt, és a fékezésen nem segít.')) +
+          ILL4.wt() + P(T('A súlyátadás nagysága ΔF = m · a · h / L: a tömegközéppont magasságától (h) és a tengelytávtól (L) függ. Ezért a hosszú tengelytávú autó gyorsításkor kevésbé „ül le” hátul.')) +
+          ILL4.diff() + P(T('A differenciálmű kanyarban engedi, hogy a külső kerék gyorsabban forogjon a belsőnél. A nyitott differenciálmű mindkét kerékre ugyanakkora nyomatékot ad: ha az egyik (a tehermentesült belső) kipörög, a másik sem tud többet átvinni. Az önzáró (LSD) belső súrlódással korlátozza a különbséget, az elektronikus tengelykapcsolóval, szoftverrel vezérelve.'));
+      } }
+  ];
+  /* ---------- 5. rész választói ---------- */
+  function isPetrol(c) { return c.pt !== 'ev' && c.pt !== 'dizel'; }
+  var MAPDEF = {
+    ign: { n: T('Előgyújtás'), u: '°', st: 0.5, d: 1, lo: -10, hi: 12, rows: 8, when: isPetrol,
+      dir: [T('több előgyújtás: az MBT-ig több nyomaték – a kopogási határ fölött kopogás, a kopogásérzékelő visszaveszi'), T('kevesebb előgyújtás: biztonságosabb, de kevesebb nyomaték és forróbb kipufogógáz')] },
+    lam: { n: T('Cél-lambda (λ)'), u: '', st: 0.01, d: 2, lo: -0.2, hi: 0.1, rows: 8, when: isPetrol,
+      dir: [T('szegényebb (nagyobb λ): kevesebb fogyasztás részterhelésen – teljes terhelésen túlmelegedés, részterhelésen λ ≠ 1 → a katalizátor nem tisztít'), T('dúsabb (kisebb λ): hűti a hengert, kevesebb kopogás, λ ≈ 0,88-ig több teljesítmény – de több fogyasztás, CO és korom')] },
+    bst: { n: T('Töltőnyomás'), u: 'bar', st: 0.05, d: 2, lo: -1.5, hi: 1.0, rows: 1, when: function (c) { return c.pt === 'turbo' || c.pt === 'dizel'; },
+      dir: [T('több töltőnyomás: több levegő → több nyomaték, de több hő (kipufogógáz), nagyobb kopogásveszély, nagyobb terhelés a turbónak, a hajtásláncnak'), T('kevesebb töltőnyomás: kíméletesebb, takarékosabb, de kevesebb erő')] },
+    iq: { n: T('Befecskendezett mennyiség'), u: '%', st: 2, d: 0, lo: -30, hi: 40, rows: 8, when: function (c) { return c.pt === 'dizel'; },
+      dir: [T('több gázolaj: több nyomaték – amíg van hozzá levegő; a füstkorlát fölött korom, hő'), T('kevesebb gázolaj: kevesebb erő, kevesebb korom')] },
+    soi: { n: T('Befecskendezés kezdete (előbefecskendezés)'), u: '°', st: 0.5, d: 1, lo: -6, hi: 8, rows: 8, when: function (c) { return c.pt === 'dizel'; },
+      dir: [T('korábbi befecskendezés: jobb hatásfok egy határig, de nagyobb égési csúcshőmérséklet → több NOx, hangosabb'), T('későbbi befecskendezés: kevesebb NOx, de rosszabb hatásfok, forróbb kipufogógáz')] }
+  };
+  var PGROUPS = [USEGROUP,
+    { id: 'ecuprof', ico: '💻', n: T('Profil és üzemanyag'),
+      sum: function (c) { var p = byId(PROFILES, c.ecu.prof, true); return (p ? p.n : T('Egyedi (módosított)')) + (isPetrol(c) ? ' · ' + byId(OCTS, c.ecu.oct).n : ''); },
+      items: [
+        { k: 'ecu.prof', kind: 'opt', list: PROFILES, label: T('Térképprofil (a gyárihoz képest; a „Gyári” mindent visszaállít)') },
+        { k: 'ecu.oct', kind: 'opt', list: OCTS, label: T('Üzemanyag (oktánszám)'), when: isPetrol }],
+      info: function () {
+        return ILL4.ecu() + P(T('A motorvezérlő (ECU) egy kis számítógép. Érzékelőkből tudja a fordulatot (főtengely-jeladó), a beszívott levegő mennyiségét (MAP: szívócső-nyomás, MAF: légtömegmérő), a keverék összetételét (lambdaszonda), a kopogást (kopogásérzékelő – egy „mikrofon” a blokkon), a hőmérsékleteket és a gázpedál állását. Ebből számolja ki minden égéshez, mennyi üzemanyagot fecskendezzen be és mikor adjon szikrát, mennyire nyissa a fojtószelepet és a turbó wastegate-jét, és hogyan állítsa a vezérműtengelyt (VVT).')) +
+          ILL4.map() + P(T('A „motorprogramozás” lényege a térképek (táblázatok) beállítása: minden fordulat × terhelés cellához egy érték tartozik (előgyújtás, lambda, töltőnyomás, befecskendezett mennyiség). A gyári térkép kompromisszum: minden üzemanyag-minőségre, hőségre, magasságra, hosszú élettartamra és a kibocsátási előírásokra hangolják. Ezért van benne tartalék – ezt használja el a sportosabb térkép, cserébe kockázatért.')) +
+          ILL4.loop() + P(T('Részterhelésen a vezérlő zárt körben dolgozik: a lambdaszonda méri az oxigént, és a befecskendezést λ = 1-re javítja – csak így tud a háromutas katalizátor tisztítani. Teljes terhelésen nyitott kör: a térkép szerint dúsít (λ ≈ 0,8–0,9), mert a többlet üzemanyag párolgása hűti a hengert és a kipufogószelepet.')) +
+          P(T('Az oktánszám a benzin kopogásállósága: nagyobb oktánszámmal később kezd kopogni a keverék, így több előgyújtás és töltőnyomás fér bele. A gyári térkép 95-re készül; magasabb oktánnal a kopogásszabályozás magától is enged egy kicsit, de igazán csak a hozzáhangolt térkép használja ki.'));
+      } },
+    { id: 'terkep', ico: '🗺️', n: T('Térképek (fordulat × terhelés)'), empty: T('Villanyautónál nincs gyújtás és befecskendezés – a villanyhajtás beállításait lent, a „Villanyhajtás vezérlése” csoportban találod.'),
+      sum: function (c) { return c.pt === 'ev' ? T('villanyautó') : c.pt === 'dizel' ? T('mennyiség, kezdet, töltőnyomás') : T('előgyújtás, lambda') + (c.pt === 'turbo' ? T(', töltőnyomás') : ''); },
+      items: ['ign', 'lam', 'iq', 'soi', 'bst'].map(function (k) { return { k: 'ecu.' + k, map: k, kind: 'map', label: MAPDEF[k].n, when: MAPDEF[k].when, dir: MAPDEF[k].dir }; }),
+      info: function () {
+        return ILL4.ign() + P(T('Előgyújtás: a szikra még a felső holtpont előtt pattan, mert az égésnek idő kell. Az optimális (MBT) szöget fordulat és terhelés szerint keresik meg a fékpadon. Ha túl korán gyújt, a nyomás még a dugattyú felfelé mozgása közben nő meg: kopogás. Nagy terhelésen (és turbónál) a kopogási határ az MBT előtt van, ott a gyári térkép tartalékkal a határ alatt marad.')) +
+          ILL4.knock() + P(T('Kopogáskor a keverék egy része nem a szikrától égve, hanem magától robban fel: éles nyomáslökés, fémes „csörgés”. Tartósan dugattyút, hengerfejtömítést tör. A kopogásérzékelő ezt hallja, és hengerenként visszaveszi az előgyújtást – a motor védi magát, de a teljesítmény csökken.')) +
+          ILL4.lambda() + P(T('λ = levegő / sztöchiometrikus levegő. λ = 1 (benzinnél ~14,7 kg levegő / 1 kg benzin) kell a katalizátornak; λ ≈ 0,88 körül a legnagyobb a teljesítmény; λ ≈ 1,05 körül a legjobb a hatásfok. Teljes terhelésen szegény keveréknél a henger túlmelegszik.')) +
+          ILL4.boost() + P(T('Turbónál a töltőnyomást a wastegate szabályozza: ha nyitva van, a kipufogógáz egy része elkerüli a turbinát. Több töltőnyomás = több levegő = több nyomaték – de forróbb kipufogógáz, nagyobb kopogásveszély, nagyobb terhelés a turbónak, a dugattyúknak és a váltónak. A turbónak is van határa: a kompresszor egy nyomás fölött már csak melegíti a levegőt.')) +
+          ILL4.smoke() + P(T('Dízelnél nincs fojtószelep és szikra: a nyomatékot a befecskendezett gázolaj mennyisége adja. A vezérlő füstkorláttal védi a motort: ha kevés a levegő (pl. alacsony fordulaton, mielőtt a turbó felpörög), nem enged több gázolajat, mert kormos füst és túlmelegedés lenne. A befecskendezés kezdete a hatásfokot és a NOx-ot befolyásolja.')) +
+          P(T('Szerkesztés: kattints egy cellára (Shift + kattintás: tartomány), vagy a táblázaton a nyilakkal mozogj, Shift + nyíl: kijelölés, + / − (vagy PageUp / PageDown): érték, S: simítás, Delete: gyári érték. A piros keretes cellában kopog a motor, a pötty a módosított cellát jelöli, a kék sarok a mostani üzemállapotot 130 km/h-n, a sávozott sorok zárt körben (λ = 1) működnek.'));
+      } },
+    { id: 'hatar', ico: '🚦', n: T('Határok és vezetéstámogatás'),
+      sum: function (c) { return (c.pt === 'ev' ? '' : (c.ecu.drev >= 0 ? '+' : '') + c.ecu.drev + '/min · ') + byId(PEDALS, c.ecu.pedal).n + ' · ' + byId(TCS, c.ecu.tc).n; },
+      items: [
+        { k: 'ecu.drev', kind: 'range', min: -1000, max: 800, step: 100, unit: '/min', label: T('Fordulathatár (a gyárihoz képest)'), when: function (c) { return c.pt !== 'ev'; },
+          dir: [T('magasabb fordulathatár: tovább lehet húzni egy fokozatot (ha a motor ott még erős), de a dugattyúk, hajtókarok, szelepek terhelése a fordulat négyzetével nő'), T('alacsonyabb: kíméletesebb, takarékos – kevesebb csúcsteljesítmény, ha az a határ közelében van')] },
+        { k: 'ecu.smoke', kind: 'range', min: 1.0, max: 1.45, step: 0.05, unit: 'λ', label: T('Füstkorlát (legkisebb lambda)'), when: function (c) { return c.pt === 'dizel'; },
+          dir: [T('nagyobb λ: tisztább, kevesebb korom – de alacsony fordulaton kevesebb nyomaték'), T('kisebb λ: több nyomaték alul, de kormos füst, a részecskeszűrő hamar telítődik')] },
+        { k: 'ecu.pedal', kind: 'opt', list: PEDALS, label: T('Gázpedál-görbe') },
+        { k: 'ecu.launch', kind: 'opt', list: LAUNCHES, label: T('Rajtautomatika') },
+        { k: 'ecu.tc', kind: 'opt', list: TCS, label: T('Kipörgésgátló') }],
+      info: function () {
+        return ILL4.pedal() + P(T('A mai autóban a gázpedál nincs közvetlenül összekötve a fojtószeleppel („drive-by-wire”): a vezérlő a pedálállásból kért nyomatékot számol. A sport görbe kis pedálútra sok nyomatékot kér – élénkebbnek érződik, de a csúcsteljesítmény nem nő. A progresszív görbe az elején finom.')) +
+          P(T('A fordulathatárt a vezérlő szikra- vagy befecskendezés-elvétellel tartja. A rajtautomatika álló helyzetben egy beállított fordulaton tartja a motort (turbónál felépíti a töltőnyomást), és a kipörgésgátlóval együtt adagolja a nyomatékot. A kipörgésgátló a kerekek fordulatát figyeli, és ha a hajtott kerék kipörög, visszaveszi a nyomatékot.'));
+      } },
+    { id: 'evecu', ico: '🔌', n: T('Villanyhajtás vezérlése'), empty: T('Ez a csoport villanyautóhoz tartozik.'),
+      sum: function (c) { return c.pt === 'ev' ? c.ecu.evp + '% · ' + T('rekuperáció {r}%', { r: c.ecu.regen }) + ' · ' + c.ecu.batT + ' °C' : T('nem villanyautó'); },
+      items: [
+        { k: 'ecu.evp', kind: 'range', min: 60, max: 110, step: 5, unit: '%', label: T('Teljesítménykorlát (a motor és az inverter áramkorlátja)'), when: function (c) { return c.pt === 'ev'; },
+          dir: [T('nagyobb: gyorsabb, de több hő a motorban, az inverterben és az akkuban; pályán hamarabb visszaszabályoz'), T('kisebb: kíméli az akkut, hidegben, pályán tovább bírja')] },
+        { k: 'ecu.regen', kind: 'range', min: 0, max: 100, step: 10, unit: '%', label: T('Rekuperáció erőssége'), when: function (c) { return c.pt === 'ev'; },
+          dir: [T('erősebb: több visszatöltött energia városban, kevesebb fékbetét-kopás, „egypedálos” vezetés'), T('gyengébb: inkább gurul, finomabb – a fék több hőt kap')] },
+        { k: 'ecu.batT', kind: 'range', min: 40, max: 60, step: 1, unit: '°C', label: T('Akku hőhatár (efölött visszaveszi a teljesítményt)'), when: function (c) { return c.pt === 'ev'; },
+          dir: [T('magasabb: pályán tovább megy teljes erővel, de gyorsabban öregszik az akku'), T('alacsonyabb: kíméli az akkut, de hamarabb lassul pályán')] }],
+      info: function () { return ILL4.regen() + P(T('A villanyautó vezérlője az inverter áramát szabályozza: ebből lesz a motor nyomatéka. A teljesítménykorlátot a motor, az inverter és az akku hőterhelése szabja meg. Fékezéskor a motor generátorként működik (rekuperáció), és visszatölti az akkut. Az akku hőhatára fölött a vezérlő visszaveszi a teljesítményt, hogy a cellák ne öregedjenek túl gyorsan.')); } }
+  ];
+  var PART_GROUPS = { alap: GROUPS, aero: AGROUPS, motor: MGROUPS, hajtas: HGROUPS, ecu: PGROUPS };
   function getK(c, k) { var p = k.split('.'); return p.length > 1 ? c[p[0]][p[1]] : c[k]; }
   function setK(c, k, v) { var p = k.split('.'); if (p.length > 1) c[p[0]][p[1]] = v; else c[k] = v; }
   /* összeférhetőség: a választás javítása (pl. dobfék → öntöttvas) */
@@ -1499,7 +2184,33 @@
     c.wingAng = clamp(Math.round(+c.wingAng || 0), 0, 16);
     c.bat = clamp(Math.round((+c.bat || 60) / 5) * 5, 30, 120);
     c.dc = clamp(Math.round((+c.dc || 150) / 10) * 10, 50, 350);
-    if (!c.ecu) c.ecu = clone(DEF23.ecu);
+    if (!c.ecu || typeof c.ecu !== 'object') c.ecu = clone(DEF23.ecu);
+    /* 4–5. rész */
+    var e = c.ecu;
+    ['ign', 'lam', 'bst', 'iq', 'soi'].forEach(function (x) {
+      var n = x === 'bst' ? 8 : 64;
+      if (!Array.isArray(e[x]) || e[x].length !== n) e[x] = null;
+      else e[x] = e[x].map(function (v) { v = +v; return isFinite(v) ? v : 0; });
+    });
+    ['boost', 'lambda', 'rev'].forEach(function (x) { delete e[x]; });          /* a régi (3. részbeli) egyszerű mezők */
+    e.drev = clamp(Math.round((+e.drev || 0) / 100) * 100, -1000, 800);
+    e.smoke = clamp(+e.smoke || 1.25, 1.0, 1.45);
+    e.evp = clamp(Math.round(+e.evp || 100), 60, 110); e.regen = clamp(Math.round(e.regen != null ? +e.regen : 60), 0, 100); e.batT = clamp(Math.round(+e.batT || 50), 40, 60);
+    if (!byId(OCTS, e.oct, true)) e.oct = '95';
+    if (!byId(PEDALS, e.pedal, true)) e.pedal = 'lin';
+    if (!byId(LAUNCHES, e.launch, true)) e.launch = 'ki';
+    if (!byId(TCS, e.tc, true)) e.tc = 'be';
+    if (!byId(PROFILES, e.prof, true)) e.prof = 'egyedi';
+    if (!byId(GBOX, c.gbox, true)) c.gbox = 'kezi';
+    var GBx = byId(GBOX, c.gbox);
+    if (c.pt === 'hibrid') c.gbox = 'cvt', GBx = byId(GBOX, 'cvt');
+    if (GBx.ng) c.ng = String(clamp(+c.ng || +GBx.def, GBx.ng[0], GBx.ng[1]));
+    if (!byId(RATIOS, c.ratio, true)) c.ratio = 'kozep';
+    c.fd = Math.round(clamp(+c.fd || 3.7, 2.2, 5.5) * 20) / 20;
+    if (!byId(DRIVES, c.drv, true)) c.drv = 'fwd';
+    if (L.tr === 'nem' && c.drv === 'fwd' && c.pt !== 'ev') c.drv = 'rwd';  /* hosszában beépített motor: nincs elsőkerék-hajtás */
+    if (!byId(LDIFFS, c.ldiff, true)) c.ldiff = 'nyitott';
+    if (!byId(EVG, c.evg, true)) c.evg = 'red1';
   }
   function disabledWhy(c, k, o) {
     if ((k === 'f.mat' || k === 'r.mat') && o.id !== 'vas') {
@@ -1509,6 +2220,9 @@
     }
     if (k === 'pad' && c.f.mat !== 'vas' && c.r.mat !== 'vas') return T('karbon tárcsához saját betét jár');
     if (k === 'lay' && c.pt === 'dizel' && (o.id === 'w12' || o.id === 'b6')) return T('dízelként nem gyártják');
+    if (k === 'gbox' && c.pt === 'hibrid' && o.id !== 'cvt') return T('a hibridben bolygóműves e-CVT van');
+    if (k === 'drv' && o.id === 'fwd' && byId(LAYOUTS, c.lay).tr === 'nem') return T('hosszában beépített motorhoz nem');
+    if (k === 'ecu.oct' && o.id !== '95' && false) return '';
     return '';
   }
   function rangeFor(c, it) {
@@ -1521,6 +2235,9 @@
     if (it.k === 'f.d' || it.k === 'r.d') return v + ' mm <small>(' + S.fmtNum(v / 10, 1, 'fix') + ' cm)</small>';
     if (it.k === 'rim') return v + '"';
     if (it.k === 'disp') return S.fmtNum(v, 1, 'fix') + ' l <small>(' + S.fmtNum(Math.round(v * 1000), 0) + ' cm³)</small>';
+    if (it.k === 'fd') return S.fmtNum(v, 2, 'fix') + ' : 1';
+    if (it.k === 'ecu.drev') return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '/min';
+    if (it.k === 'ecu.smoke') return 'λ ≥ ' + S.fmtNum(v, 2, 'fix');
     return v + (it.unit === '°' ? '' : ' ') + it.unit;
   }
 
@@ -1534,9 +2251,9 @@
   function fE(k, d) { return function (m) { return num(m[k], d == null ? 1 : d) + ' ' + eUnit(m, k); }; }
   function balTxt(o) { return o > 0.035 ? T('túlkormányzott ⚠') : o < -0.09 ? T('erősen alulkormányzott') : o < -0.015 ? T('enyhén alulkormányzott (stabil)') : T('semleges'); }
   var METRICS = [
-    ['score', T('Mennyire illik a választott használatra'), '/100', 0, 1, function (m) { return Math.round(m.score) + ' / 100'; }, 'EM'],
-    ['mass', T('Tömeg (menetkész)'), 'kg', 0, -1, null, 'AEM'],
-    ['wf', T('Tömegeloszlás elöl / hátul'), '%', 0, 0, function (m) { var f = Math.round(m.wf * 100); return f + ' / ' + (100 - f); }, 'AM'],
+    ['score', T('Mennyire illik a választott használatra'), '/100', 0, 1, function (m) { return Math.round(m.score) + ' / 100'; }, 'EMHP'],
+    ['mass', T('Tömeg (menetkész)'), 'kg', 0, -1, null, 'AEMH'],
+    ['wf', T('Tömegeloszlás elöl / hátul'), '%', 0, 0, function (m) { var f = Math.round(m.wf * 100); return f + ' / ' + (100 - f); }, 'AMH'],
     ['unspr', T('Rugózatlan tömeg kerekenként'), 'kg', 1, -1, null, 'A'],
     ['stopC', T('Féktáv 100→0 hidegen'), 'm', 1, -1, null, 'A'],
     ['stopH', T('Féktáv 10 kemény fékezés után'), 'm', 1, -1, null, 'AE'],
@@ -1549,35 +2266,44 @@
     ['drag130', T('Légellenállási erő 130 km/h-n'), 'N', 0, -1, null, 'E'],
     ['vcS', T('Kanyarsebesség lassú kanyarban (R = 30 m)'), 'km/h', 0, 1, null, 'E'],
     ['vcF', T('Kanyarsebesség gyors kanyarban (R = 150 m)'), 'km/h', 0, 1, null, 'E'],
-    ['lap', T('Köridő a mintapályán'), '', 1, -1, function (m) { return lapStr(m.lap); }, 'AEM'],
-    ['kw', T('Legnagyobb teljesítmény'), 'kW', 0, 1, function (m) { return Math.round(m.kw) + ' kW (' + Math.round(m.kw * 1.36) + T(' LE') + ')'; }, 'M'],
-    ['nm', T('Legnagyobb nyomaték'), 'Nm', 0, 1, function (m) { return Math.round(m.nm) + ' Nm' + (m.E.ev ? T(' (0/min-tól)') : ' @ ' + m.E.tLo + (m.E.tHi - m.E.tLo > 200 ? '–' + m.E.tHi : '') + '/min'); }, 'M'],
+    ['lap', T('Köridő a mintapályán'), '', 1, -1, function (m) { return lapStr(m.lap); }, 'AEMHP'],
+    ['kw', T('Legnagyobb teljesítmény'), 'kW', 0, 1, function (m) { return Math.round(m.kw) + ' kW (' + Math.round(m.kw * 1.36) + T(' LE') + ')'; }, 'MP'],
+    ['nm', T('Legnagyobb nyomaték'), 'Nm', 0, 1, function (m) { return Math.round(m.nm) + ' Nm' + (m.E.ev ? T(' (0/min-tól)') : ' @ ' + m.E.tLo + (m.E.tHi - m.E.tLo > 200 ? '–' + m.E.tHi : '') + '/min'); }, 'MP'],
     ['nm15', T('Nyomaték 1500/min-nél'), 'Nm', 0, 1, null, 'M'],
     ['spec', T('Fajlagos teljesítmény'), 'kW/l', 0, 1, null, 'M'],
     ['wkw', T('Tömeg / teljesítmény'), 'kg/kW', 1, -1, null, 'M'],
-    ['acc', T('0→100 km/h'), 's', 1, -1, null, 'AM'],
-    ['vmax', T('Végsebesség'), 'km/h', 0, 1, function (m) { return num(m.vmax, 0) + ' km/h' + (m.vlim ? T(' (korlátozva)') : ''); }, 'AEM'],
-    ['fuel', T('Fogyasztás (vegyes, becslés)'), 'l/100 km', 1, -1, fE('fuel'), 'AEM'],
-    ['fuelCity', T('Fogyasztás városban'), 'l/100 km', 1, -1, fE('fuelCity'), 'M'],
+    ['acc', T('0→100 km/h'), 's', 1, -1, null, 'AMHP'],
+    ['el80', T('Rugalmasság 80→120 km/h'), 's', 1, -1, function (m) { return num(m.el80, 1) + ' s' + (m.el80kd ? T(' (visszaváltással)') : T(' (legfelső fokozatban)')); }, 'H'],
+    ['rpm130', T('Motorfordulat 130 km/h-n (legfelső fokozat)'), '1/min', 0, -1, function (m) { return S.fmtNum(Math.round(m.rpm130 / 50) * 50, 0) + '/min'; }, 'H'],
+    ['gstep', T('Legnagyobb fordulatesés felváltáskor'), '1/min', 0, -1, function (m) { return S.fmtNum(Math.round(m.gstep / 50) * 50, 0) + '/min'; }, 'H'],
+    ['etaDL', T('Hajtáslánc hatásfoka gyorsításkor'), '%', 1, 1, null, 'H'],
+    ['clutch', T('Kuplung várható élettartama'), 'km', -1, 1, function (m) { return S.fmtNum(Math.round(m.clutch / 1000) * 1000, 0) + ' km'; }, 'H', 'nod'],
+    ['svcDL', T('Váltó, kuplung, hajtás szervize / 10 000 km'), 'Ft', -1, -1, function (m) { return ft(m.svcDL); }, 'H'],
+    ['lifePct', T('Motor várható élettartama (a gyárihoz képest)'), '%', 0, 1, null, 'P'],
+    ['egt', T('Kipufogógáz-hőmérséklet teljes terhelésen'), '°C', 0, -1, function (m) { return S.fmtNum(Math.round(m.egt / 10) * 10, 0) + ' °C'; }, 'P'],
+    ['kmarg', T('Legkisebb kopogási tartalék'), '°', 1, 1, function (m) { return m.E.ecu.kn ? T('kopog ({n} cella)', { n: m.E.ecu.kn }) : num(m.kmarg, 1) + '°'; }, 'P'],
+    ['vmax', T('Végsebesség'), 'km/h', 0, 1, function (m) { return num(m.vmax, 0) + ' km/h' + (m.vlim ? T(' (korlátozva)') : ''); }, 'AEMHP'],
+    ['fuel', T('Fogyasztás (vegyes, becslés)'), 'l/100 km', 1, -1, fE('fuel'), 'AEMHP'],
+    ['fuelCity', T('Fogyasztás városban'), 'l/100 km', 1, -1, fE('fuelCity'), 'MHP'],
     ['fuel50', T('Fogyasztás 50 km/h-val (állandó)'), 'l/100 km', 1, -1, fE('fuel50'), 'E'],
     ['fuel90', T('Fogyasztás 90 km/h-val (állandó)'), 'l/100 km', 1, -1, fE('fuel90'), 'E'],
-    ['fuel130', T('Fogyasztás 130 km/h-val (állandó)'), 'l/100 km', 1, -1, fE('fuel130'), 'EM'],
-    ['co2', T('CO₂ a kipufogón'), 'g/km', 0, -1, function (m) { return m.E.ev ? T('0 g/km (áramtermeléssel ~{x})', { x: Math.round(m.co2grid) }) : Math.round(m.co2) + ' g/km'; }, 'M'],
-    ['cost', T('Energiaköltség / év (15 000 km)'), 'Ft', -1, -1, function (m) { return ft(m.cost); }, 'M'],
+    ['fuel130', T('Fogyasztás 130 km/h-val (állandó)'), 'l/100 km', 1, -1, fE('fuel130'), 'EMHP'],
+    ['co2', T('CO₂ a kipufogón'), 'g/km', 0, -1, function (m) { return m.E.ev ? T('0 g/km (áramtermeléssel ~{x})', { x: Math.round(m.co2grid) }) : Math.round(m.co2) + ' g/km'; }, 'MP'],
+    ['cost', T('Energiaköltség / év (15 000 km)'), 'Ft', -1, -1, function (m) { return ft(m.cost); }, 'MHP'],
     ['rC', T('Hatótáv városban'), 'km', 0, 1, null, 'M'],
     ['rH', T('Hatótáv autópályán (130 km/h)'), 'km', 0, 1, null, 'M'],
     ['rW', T('Hatótáv télen (−5 °C, vegyes)'), 'km', 0, 1, null, 'M'],
     ['chg', T('Gyorstöltés 10 → 80%'), T('perc'), 0, -1, null, 'M'],
     ['lapE', T('Energia egy pályakörre'), 'l', 2, -1, fE('lapE', 2), 'M'],
-    ['avail5', T('Teljesítmény 5 pályakör után'), '%', 0, 1, null, 'M'],
-    ['dbPass', T('Elhaladási zaj gyorsításkor (becslés)'), 'dB', 0, -1, null, 'M'],
+    ['avail5', T('Teljesítmény 5 pályakör után'), '%', 0, 1, null, 'MP'],
+    ['dbPass', T('Elhaladási zaj gyorsításkor (becslés)'), 'dB', 0, -1, null, 'MP'],
     ['turn', T('Fordulókör'), 'm', 1, -1, null, 'A'],
-    ['comfort', T('Kényelem'), '/10', 1, 1, null, 'AM'],
-    ['noise', T('Belső zaj 100 km/h-nál'), 'dB', 0, -1, null, 'AEM'],
+    ['comfort', T('Kényelem'), '/10', 1, 1, null, 'AMH'],
+    ['noise', T('Belső zaj 100 km/h-nál'), 'dB', 0, -1, null, 'AEMH'],
     ['stiff', T('Csavarómerevség'), 'kNm/°', 0, 1, null, 'A'],
     ['crash', T('Ütközésvédelem'), '', 0, 1, function (m) { return '★★★★★'.slice(0, Math.round(m.crash)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(m.crash)); }, 'A'],
-    ['service', T('Kopás + szerviz / 10 000 km'), 'Ft', -1, -1, function (m) { return ft(m.service); }, 'AM'],
-    ['price', T('Összár'), 'Ft', -1, -1, function (m) { return ft(m.price); }, 'AEM']
+    ['service', T('Kopás + szerviz / 10 000 km'), 'Ft', -1, -1, function (m) { return ft(m.service); }, 'AMHP'],
+    ['price', T('Összár'), 'Ft', -1, -1, function (m) { return ft(m.price); }, 'AEMH']
   ];
   function has(def, m) { return m[def[0]] != null && isFinite(m[def[0]]); }
   function mval(def, m) { if (!has(def, m)) return '—'; return def[5] ? def[5](m) : num(m[def[0]], def[3]) + (def[2] ? ' ' + def[2] : ''); }
@@ -1602,10 +2328,12 @@
     var st = S.store.get(KEY, null);
     if (!st || !st.cars) st = { act: 'kozut', cars: clone(DEFAULTS) };
     ['kozut', 'palya'].forEach(function (k) {
-      var d = DEFAULTS[k], c = st.cars[k] || clone(d);
+      var d = DEFAULTS[k], c = st.cars[k] || clone(d), oldDrv = c.drv == null;
       Object.keys(d).forEach(function (x) { if (c[x] == null) c[x] = clone(d[x]); });
       ['f', 'r', 'ecu'].forEach(function (ax) { if (!c[ax] || typeof c[ax] !== 'object') c[ax] = clone(d[ax]); Object.keys(d[ax]).forEach(function (x) { if (!(x in c[ax])) c[ax][x] = d[ax][x]; }); });
-      fixUp(c); st.cars[k] = c;
+      fixUp(c);
+      if (oldDrv) { c.drv = engine(c).drive; fixUp(c); }                        /* 4. rész előtti mentés: a hajtás a motor elhelyezéséből (ahogy eddig számoltuk) */
+      st.cars[k] = c;
     });
     if (!CARS[st.act]) st.act = 'kozut';
     return st;
@@ -1626,12 +2354,14 @@
   var HEAD = {
     alap: [T('🚗 Autótervező műhely'), T('Tervezz meg két autót: egy közúti, forgalomba helyezhetőt és egy csak pályára valót. Minden választásnál megmutatjuk, mi a különbség, mi az előnye és a hátránya – szerelésben, teljesítményben, kopásban és árban –, és azonnal látod, mi változik az autón.')],
     aero: [T('🌬️ Autótervező műhely – aerodinamika'), T('Mennyire menj rá az aerodinamikára? Szárny, splitter, diffúzor, sima has, hűtés és tükrök: mekkora leszorítóerőt adnak, mennyi légellenállással, mennyit fogyaszt tőlük az autó 50, 90 és 130 km/h-n – és mire jó mindez városban, autópályán vagy a pályán.')],
+    hajtas: [T('⚙️ Autótervező műhely – hajtáslánc és váltó'), T('Kézi, automata, duplakuplungos, CVT vagy szekvenciális? 4, 5, 6 vagy 8 fokozat, rövid vagy hosszú áttétel? Elsőkerék-, hátsókerék- vagy összkerékhajtás, nyitott vagy önzáró differenciálmű? Nézd meg a fűrészfog- és a vonóerő-diagramot, a gyorsulást, a rugalmasságot, a fordulatot 130 km/h-n, a fogyasztást és a kuplung kopását.')],
+    ecu: [T('💻 Autótervező műhely – motorprogramozás'), T('Hogyan „programozzák” a motort? Érzékelők, beavatkozók, térképek: előgyújtás, lambda, töltőnyomás, fordulathatár, gázpedál, rajtautomatika, kipörgésgátló – dízelnél a befecskendezés, villanyautónál a teljesítménykorlát és a rekuperáció. Oktatási modell kitalált motorral: látod a nyereséget és a kockázatot (kopogás, hő, élettartam, kibocsátás).')],
     motor: [T('🔥 Autótervező műhely – motor és villanyhajtás'), T('Soros, V, W vagy boxer? Szívó, turbó, dízel, hibrid vagy elektromos? Hány literes legyen? Nézd meg a nyomaték- és teljesítménygörbét, a tömeget, a fogyasztást, a CO₂-t, az éves költséget – villanyautónál a hatótávot nyáron és télen, a töltési időt és a pályás melegedést is.')]
   };
   function page(main, part) {
     part = PART_GROUPS[part] ? part : 'alap';
-    var GR = PART_GROUPS[part], TAG = { alap: 'A', aero: 'E', motor: 'M' }[part];
-    var st = load(), last = null, open = { kaszni: true, hasznalat: true, szarny: true, hajtas: true, henger: true, akku: true }, uni = S.level === 'egyetem';
+    var GR = PART_GROUPS[part], TAG = { alap: 'A', aero: 'E', motor: 'M', hajtas: 'H', ecu: 'P' }[part], curM = null;
+    var st = load(), last = null, open = { kaszni: true, hasznalat: true, szarny: true, hajtas: true, henger: true, akku: true, valto: true, hajtott: true, ecuprof: true, terkep: true, evecu: true }, uni = S.level === 'egyetem';
     function car() { return st.cars[st.act]; }
     function save() { S.store.set(KEY, st); }
     main.innerHTML = S.t('<nav class="crumbs"><a href="#/">Kezdőlap</a><span>›</span><a href="#/sport">Sport</a><span>›</span><span>Autótervező műhely</span></nav>') +
@@ -1640,7 +2370,7 @@
       '<div class="at-top"><div class="seg at-carsel" role="tablist" aria-label="' + esc(T('Melyik autót tervezed?')) + '">' + Object.keys(CARS).map(function (k) {
         return '<button type="button" role="tab" data-car="' + k + '">' + CARS[k].ico + ' ' + esc(CARS[k].n) + '</button>';
       }).join('') + '</div><div class="at-acts"><button type="button" class="btn sm" id="at-copy">' + esc(T('⇄ Másold a másik autóba')) + '</button><button type="button" class="btn sm" id="at-reset">' + esc(T('↺ Alaphelyzet (ez az autó)')) + '</button><button type="button" class="btn sm" id="at-print">' + esc(T('📄 Tervlap')) + '</button></div></div>' +
-      '<p class="muted at-note">' + esc(T('Egyszerűsített oktatási modell kitalált, átlagos autókra: az irányok és arányok a valóságot követik, a pontos számok típusonként eltérnek. Mindhárom rész ugyanazt a két autót alakítja: a karosszériát az 1., az aerodinamikát a 2., a motort a 3. részben választod. A váltó és a hajtás (4. rész) egyelőre automatikus.')) + '</p>' +
+      '<p class="muted at-note">' + esc(T('Egyszerűsített oktatási modell kitalált, átlagos autókra: az irányok és arányok a valóságot követik, a pontos számok típusonként eltérnek. Mind az öt rész ugyanazt a két autót alakítja: a karosszériát az 1., az aerodinamikát a 2., a motort a 3., a váltót és a hajtást a 4., a motorvezérlést az 5. részben választod.')) + '</p>' +
       '<div class="at-grid"><div class="at-opts" id="at-opts"></div><div class="at-out" id="at-out"></div></div>' +
       '<section class="card pad at-cmp" id="at-cmp"></section>' +
       '<section class="card pad at-quiz" id="at-quiz"></section>' +
@@ -1652,12 +2382,12 @@
     var optsEl = main.querySelector('#at-opts'), outEl = main.querySelector('#at-out');
 
     function paintOpts() {
-      var c = car(), mode = st.act;
+      var c = car(), mode = st.act; curM = null;
       optsEl.innerHTML = GR.map(function (g) {
         var body = g.items.map(function (it) { return itemHtml(it, c, mode); }).join('');
         return '<details class="card at-group" data-g="' + g.id + '"' + (open[g.id] ? ' open' : '') + '><summary><span>' + g.ico + ' ' + esc(g.n) + '</span><small class="at-gsum">' + esc(groupSummary(g, c)) + '</small></summary><div class="at-gbody">' +
           (body || '<p class="muted at-empty">' + esc(g.empty || '') + '</p>') +
-          '<details class="at-info"><summary>' + esc(T('ℹ️ Mi ez? Mi a különbség?')) + '</summary><div class="at-infob">' + g.info() + compareList(g) + '</div></details>' +
+          '<details class="at-info"><summary>' + esc(T('ℹ️ Mi ez? Mi a különbség?')) + '</summary><div class="at-infob">' + g.info(c) + compareList(g) + '</div></details>' +
           '<div class="at-gdelta" data-gd="' + g.id + '"></div></div></details>';
       }).join('');
     }
@@ -1692,11 +2422,14 @@
     function itemHtml(it, c, mode) {
       var v = getK(c, it.k);
       if (it.when && !it.when(c)) return '';
+      if (it.kind === 'map') return mapHtml(it, c);
+      if (it.kind === 'note') return '<div class="at-item">' + it.html(c) + '</div>';
       if (it.kind === 'opt') {
         var ax = it.k.charAt(1) === '.' ? it.k.charAt(0) : '';
         if ((it.k === 'f.mat' || it.k === 'r.mat') && c[ax].type === 'dob') return '';
         if (it.k === 'hb' && !(c.r.type === 'dob' || c.r.pist <= 2) && c.hb === 'integr') { /* jelezzük, hogy az integrált nem működik */ }
         var list = optList(it.list, c, it.k, mode);
+        if (it.k === 'ng') { var NB = byId(GBOX, c.gbox).ng; list = list.filter(function (o) { return +o.id >= NB[0] && +o.id <= NB[1]; }); }
         return '<div class="at-item"><div class="at-il">' + esc(it.label) + '</div><div class="at-cards' + (it.thumb ? ' thumbs' : '') + '" role="radiogroup" aria-label="' + esc(it.label) + '">' + list.map(function (o) {
           var why = disabledWhy(c, it.k, o), on = o.id === v;
           return '<button type="button" class="at-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-k="' + it.k + '" data-v="' + o.id + '"' + (why ? ' disabled title="' + esc(why) + '"' : '') + '>' +
@@ -1720,13 +2453,14 @@
     /* a kulcs választója: elsőként az aktuális rész csoportjaiban (pl. a hasmagasság az 1. és a 2. részben is ott van) */
     function findItem(k) {
       var f = null;
-      [GR, GROUPS, AGROUPS, MGROUPS].forEach(function (list) { if (f) return; list.forEach(function (g) { g.items.forEach(function (it) { if (!f && it.k === k) f = { g: g, it: it }; }); }); });
+      [GR, GROUPS, AGROUPS, MGROUPS, HGROUPS, PGROUPS].forEach(function (list) { if (f) return; list.forEach(function (g) { g.items.forEach(function (it) { if (!f && it.k === k) f = { g: g, it: it }; }); }); });
       return f;
     }
 
     function change(k, val, redraw) {
       var c = car(), before = model(c, st.act), fi = findItem(k), old = getK(c, k);
       if (k === 'disp') val = Math.round(val * 10) / 10;
+      if (k === 'fd' || k === 'ecu.smoke') val = Math.round(val * 100) / 100;
       if (String(old) === String(val)) return;
       var snap = clone(c);
       setK(c, k, val);
@@ -1736,7 +2470,11 @@
       if (k === 'r.type' && val === 'dob') c.r.d = 228;
       if (k === 'r.type' && old === 'dob') c.r.d = 260;
       if ((k === 'f.mat' || k === 'r.mat') && val !== 'vas' && getK(c, k.charAt(0) + '.type') === 'tomor') setK(c, k.charAt(0) + '.type', 'hutott');
-      fixUp(c);
+      if (k === 'gbox') { var GBn = byId(GBOX, val); if (GBn.ng) c.ng = GBn.def; }
+      if (k === 'ratio' && val === 'egyedi') c.fd = Math.round((before.GB ? before.GB.fd : 3.7) * 20) / 20;
+      if (k === 'ecu.prof') { c.ecu = profileEcu(c, val); }
+      else if (k.slice(0, 4) === 'ecu.') c.ecu.prof = 'egyedi';
+      fixUp(c); curM = null;
       last = { car: st.act, k: k, g: fi.g.id, it: fi.it, from: old, to: getK(c, k), before: before, snap: snap };
       save();
       if (redraw) paintOpts(); else syncRanges();
@@ -1747,14 +2485,114 @@
       optsEl.querySelectorAll('[data-rv]').forEach(function (b) { var fi = findItem(b.dataset.rv); b.innerHTML = fmtVal(fi.it, getK(c, fi.it.k)); });
       optsEl.querySelectorAll('input[data-rk]').forEach(function (r) { var v = getK(c, r.dataset.rk); if (+r.value !== v) r.value = v; });
     }
+    /* ---------- 5. rész: térképszerkesztő (8 × 8 rács; a töltőnyomás 1 × 8) ---------- */
+    var msel = {};
+    function selOf(name) { if (!msel[name]) msel[name] = { ar: 0, ac: 4, r0: 0, c0: 4, r1: 0, c1: 4 }; return msel[name]; }
+    function mapVals(name, c, E) {
+      var F = E.ecu.F, Z = E.ecu, dl = c.ecu[name] || [], out = [];
+      var n = MAPDEF[name].rows * 8;
+      for (var k = 0; k < n; k++) {
+        var d = +dl[k] || 0, f, v;
+        if (name === 'ign') { f = F.ign[k]; v = f + d; }
+        else if (name === 'lam') { f = F.lam[k]; v = clamp(f + d, 0.7, 1.1); }
+        else if (name === 'bst') { f = F.bst[k]; v = Z.bU[k]; }
+        else if (name === 'iq') { f = F.iq[k]; v = f * (1 + d / 100); }
+        else { f = F.soi[k]; v = f + d; }
+        out.push({ f: f, v: v, d: d });
+      }
+      return out;
+    }
+    function mapHtml(it, c) {
+      var name = it.map, D = MAPDEF[name], E = engine(c), Z = E.ecu, R = Z.R, V = mapVals(name, c, E), sl = selOf(name), rows = D.rows;
+      var lo = Infinity, hi = -Infinity; V.forEach(function (x) { lo = Math.min(lo, x.f, x.v); hi = Math.max(hi, x.f, x.v); });
+      if (hi - lo < 1e-6) hi = lo + 1;
+      /* üzemállapot 130 km/h-n (a legfelső használt fokozatban) */
+      var mm = curM || (curM = model(c, st.act)), op = mm.cruiseOp ? mm.rpm130use : 0, Pw = mm.roadF(130 / 3.6) * 130 / 3.6 / 1000, ld = op ? clamp(Pw / Math.max(1, E.kwAt(op)), 0.1, 1) : 0;
+      var oc = 0, orr = 7; R.forEach(function (r, j) { if (Math.abs(r - op) < Math.abs(R[oc] - op)) oc = j; }); LOADS.forEach(function (l, i) { if (Math.abs(l - ld) < Math.abs(LOADS[orr] - ld)) orr = i; });
+      var r0 = Math.min(sl.r0, sl.r1), r1 = Math.max(sl.r0, sl.r1), c0 = Math.min(sl.c0, sl.c1), c1 = Math.max(sl.c0, sl.c1);
+      var unit = name === 'iq' ? 'mg' : D.u, dec = name === 'iq' ? 0 : D.d;
+      var h = '<div class="at-item at-mapw" data-mapw="' + name + '"><div class="at-il">' + esc(it.label) + (unit ? ' <small>(' + esc(unit) + ')</small>' : '') + '</div>' +
+        '<div class="at-map' + (rows === 1 ? ' row1' : '') + '" role="grid" tabindex="0" data-map="' + name + '" aria-label="' + esc(T('{n} térkép: nyilak = mozgás, Shift + nyíl = kijelölés, + / − = érték, S = simítás, Delete = gyári', { n: D.n })) + '" aria-activedescendant="at-mc-' + name + '-' + sl.ar + '-' + sl.ac + '">' +
+        '<div class="at-mr hd" role="row"><span class="at-mh" role="columnheader">' + esc(rows === 1 ? '' : T('terh.')) + '</span>' + R.map(function (r) { return '<span class="at-mh" role="columnheader">' + (r >= 1000 ? S.fmtNum(r / 1000, 1, 'fix') + 'k' : r) + '</span>'; }).join('') + '</div>';
+      for (var i = 0; i < rows; i++) {
+        h += '<div class="at-mr' + (name === 'lam' && LOADS[i] <= 0.7 ? ' cl' : '') + '" role="row"><span class="at-mh" role="rowheader">' + (rows === 1 ? esc(T('bar')) : Math.round(LOADS[i] * 100) + '%') + '</span>';
+        for (var j = 0; j < 8; j++) {
+          var k = i * 8 + j, x = V[k], t = (x.v - lo) / (hi - lo), cls = 'at-mc', cell = name === 'ign' || name === 'lam' ? Z.cells[k] : null;
+          if (i >= r0 && i <= r1 && j >= c0 && j <= c1) cls += ' sel';
+          if (i === sl.ar && j === sl.ac) cls += ' act';
+          if (Math.abs(x.d) > 1e-9) cls += ' md';
+          if (name === 'ign' && cell && cell.knock) cls += ' kn';
+          if (rows > 1 && i === orr && j === oc && op) cls += ' op';
+          var tip = R[j] + '/min' + (rows > 1 ? ', ' + T('{l}% terhelés', { l: Math.round(LOADS[i] * 100) }) : '') + ': ' + num(x.v, dec) + (unit ? ' ' + unit : '') + ' (' + T('gyári {f}', { f: num(x.f, dec) }) + ')';
+          if (name === 'ign' && cell) tip += ' · ' + T('MBT {m}°, kopogási határ {k}°', { m: num(cell.mbt, 1), k: num(cell.kl, 1) }) + (cell.knock ? ' · ' + T('KOPOG – a kopogásérzékelő {e}°-ra veszi vissza', { e: num(cell.eff, 1) }) : '');
+          if (name === 'lam' && LOADS[i] <= 0.7) tip += ' · ' + T('zárt kör (a katalizátornak λ ≈ 1 kell)');
+          if (name === 'bst' && Z.bE[j][1] < x.v - 0.01) tip += ' · ' + T('ezen a fordulaton a turbó csak {b} bar-t tud', { b: num(Z.bE[j][1], 2) });
+          h += '<span class="' + cls + '" role="gridcell" id="at-mc-' + name + '-' + i + '-' + j + '" data-cell="' + i + ',' + j + '" aria-selected="' + (cls.indexOf(' sel') >= 0) + '" style="--h:' + Math.round(220 - 200 * t) + '" title="' + esc(tip) + '">' + num(x.v, dec) + '</span>';
+        }
+        h += '</div>';
+      }
+      h += '</div><div class="at-mbtn">' +
+        '<button type="button" class="btn sm" data-mop="dec" data-mname="' + name + '" aria-label="' + esc(T('a kijelölt cellák csökkentése')) + '">− ' + num(D.st, D.st < 1 ? 2 : 0) + '</button>' +
+        '<button type="button" class="btn sm" data-mop="inc" data-mname="' + name + '" aria-label="' + esc(T('a kijelölt cellák növelése')) + '">+ ' + num(D.st, D.st < 1 ? 2 : 0) + '</button>' +
+        (rows > 1 || true ? '<button type="button" class="btn sm" data-mop="smooth" data-mname="' + name + '">' + esc(T('Simítás')) + '</button>' : '') +
+        '<button type="button" class="btn sm" data-mop="fact" data-mname="' + name + '">' + esc(T('Gyári (kijelölés)')) + '</button>' +
+        '<button type="button" class="btn sm" data-mop="all" data-mname="' + name + '">' + esc(T('Mind kijelöl')) + '</button></div>' +
+        '<small class="muted">↑ ' + esc(it.dir[0]) + '<br>↓ ' + esc(it.dir[1]) + '</small>' +
+        (name === 'ign' ? '<p class="at-mleg"><span class="at-mc kn sw"></span>' + esc(T('kopog')) + ' <span class="at-mc md sw"></span>' + esc(T('módosítva')) + ' <span class="at-mc op sw"></span>' + esc(T('130 km/h')) + '</p>' : '') + '</div>';
+      return h;
+    }
+    function redrawMap(name) {
+      var w = optsEl.querySelector('[data-mapw="' + name + '"]'); if (!w) return;
+      var fi = findItem('ecu.' + name); w.outerHTML = mapHtml(fi.it, car());
+      var g = optsEl.querySelector('[data-map="' + name + '"]'); if (g) g.focus();
+    }
+    function mapOp(name, op) {
+      var c = car(), D = MAPDEF[name], sl = selOf(name), n = D.rows * 8, E = engine(c), V = mapVals(name, c, E);
+      if (op === 'all') { sl.r0 = 0; sl.c0 = 0; sl.r1 = D.rows - 1; sl.c1 = 7; redrawMap(name); return; }
+      var before = model(c, st.act), snap = clone(c), dl = (c.ecu[name] || zeros(n)).slice(), cnt = 0;
+      var r0 = Math.min(sl.r0, sl.r1), r1 = Math.max(sl.r0, sl.r1), c0 = Math.min(sl.c0, sl.c1), c1 = Math.max(sl.c0, sl.c1);
+      for (var i = r0; i <= r1; i++) for (var j = c0; j <= c1; j++) {
+        var k = i * 8 + j, nv = dl[k];
+        if (op === 'inc') nv = dl[k] + D.st; else if (op === 'dec') nv = dl[k] - D.st; else if (op === 'fact') nv = 0;
+        else if (op === 'smooth') {
+          /* a szomszédos cellák (3 × 3) átlaga – abszolút értékben, majd vissza eltérésre */
+          var sum = 0, w = 0;
+          for (var a = Math.max(0, i - 1); a <= Math.min(D.rows - 1, i + 1); a++) for (var b = Math.max(0, j - 1); b <= Math.min(7, j + 1); b++) { var kk = a * 8 + b, vv = name === 'iq' ? V[kk].f * (1 + dl[kk] / 100) : V[kk].f + dl[kk]; sum += vv; w++; }
+          var avg = sum / w; nv = name === 'iq' ? (V[k].f > 0 ? (avg / V[k].f - 1) * 100 : 0) : avg - V[k].f;
+        }
+        nv = Math.round(clamp(nv, D.lo, D.hi) / D.st * (op === 'smooth' ? 2 : 1)) * D.st / (op === 'smooth' ? 2 : 1);
+        if (Math.abs(nv - dl[k]) > 1e-9) cnt++;
+        dl[k] = Math.round(nv * 1000) / 1000;
+      }
+      if (!cnt) return;
+      c.ecu[name] = dl.some(function (x) { return Math.abs(x) > 1e-9; }) ? dl : null; c.ecu.prof = 'egyedi';
+      fixUp(c); save(); curM = null;
+      var opn = { inc: T('+{s} {u} ({n} cella)', { s: num(D.st, D.st < 1 ? 2 : 1), u: D.u, n: cnt }), dec: T('−{s} {u} ({n} cella)', { s: num(D.st, D.st < 1 ? 2 : 1), u: D.u, n: cnt }), smooth: T('simítás ({n} cella)', { n: cnt }), fact: T('gyári érték ({n} cella)', { n: cnt }) }[op];
+      last = { car: st.act, k: 'ecu.' + name, g: 'terkep', it: { kind: 'map', label: D.n + T(' térkép'), dir: D.dir }, from: '', to: opn, up: op === 'inc', before: before, snap: snap };
+      redrawMap(name); paintOut();
+      var g = optsEl.querySelector('[data-map="' + name + '"]'); if (g) g.focus();
+    }
+    optsEl.addEventListener('keydown', function (e) {
+      var g = e.target.closest && e.target.closest('[data-map]'); if (!g || e.target !== g) return;
+      var name = g.dataset.map, D = MAPDEF[name], sl = selOf(name), key = e.key, mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[key];
+      if (mv) {
+        e.preventDefault();
+        sl.ar = clamp(sl.ar + mv[0], 0, D.rows - 1); sl.ac = clamp(sl.ac + mv[1], 0, 7);
+        if (e.shiftKey) { sl.r1 = sl.ar; sl.c1 = sl.ac; } else { sl.r0 = sl.r1 = sl.ar; sl.c0 = sl.c1 = sl.ac; }
+        redrawMap(name); return;
+      }
+      var op = key === '+' || key === '=' || key === 'PageUp' ? 'inc' : key === '-' || key === 'PageDown' ? 'dec' : key === 's' || key === 'S' ? 'smooth' : key === 'Delete' || key === 'Backspace' ? 'fact' : (key === 'a' || key === 'A') && (e.ctrlKey || e.metaKey) ? 'all' : '';
+      if (op) { e.preventDefault(); mapOp(name, op); }
+    });
     function changeText(m) {
       if (!last || last.car !== st.act) return '';
       var it = last.it, name = it.label, from, to, pro = [], con = [], note = '';
-      if (it.kind === 'opt') { var a = byId(it.list, last.from), b = byId(it.list, last.to); from = a.n; to = b.n; pro = b.pro; con = b.con; }
+      if (it.kind === 'map') { name = it.label; from = ''; to = last.to; note = last.up != null ? (last.up ? it.dir[0] : last.to.indexOf(T('simítás').split(' ')[0]) === 0 ? '' : it.dir[1]) : ''; }
+      else if (it.kind === 'opt') { var a = byId(it.list, last.from, true), b = byId(it.list, last.to); from = a ? a.n : T('Egyedi (módosított)'); to = b.n; pro = b.pro; con = b.con; }
       else if (it.kind === 'pist') { from = PISTONS[last.from].n; to = PISTONS[last.to].n; pro = last.to > last.from ? [T('Merevebb nyereg, egyenletesebb betétnyomás, nagyobb betét (lassabban kopik, jobban bírja a hőt)')] : [T('Olcsóbb, egyszerűbb; a kézifék beépíthető')]; con = last.to > last.from ? [T('Drágább; a kéziféket külön kell megoldani')] : [T('Kisebb betét, hajlamosabb a melegedésre')]; }
       else { from = fmtVal(it, last.from); to = fmtVal(it, last.to); note = last.to > last.from ? it.dir[0] : it.dir[1]; }
       var parts = METRICS.map(function (d) { var x = delta(d, last.before, m); return x ? '<li>' + esc(d[1]) + ':' + x + '</li>' : ''; }).join('');
-      return '<div class="at-change"><b>' + esc(T('Mit változtattál:')) + '</b> ' + esc(name) + ': ' + (it.kind === 'range' ? from : esc(from)) + ' → ' + (it.kind === 'range' ? to : esc(to)) +
+      return '<div class="at-change"><b>' + esc(T('Mit változtattál:')) + '</b> ' + esc(name) + ': ' + (it.kind === 'map' ? esc(to) : (it.kind === 'range' ? from : esc(from)) + ' → ' + (it.kind === 'range' ? to : esc(to))) +
         (note ? '<p class="at-notel">💡 ' + esc(note) + '</p>' : '') +
         (pro.length || con.length ? '<div class="at-pc2">' + (pro.length ? '<div><b class="good">' + esc(T('✓ Előnyök')) + '</b><ul>' + pro.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
           (con.length ? '<div><b class="badt">' + esc(T('✗ Hátrányok')) + '</b><ul>' + con.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>' : '') +
@@ -1781,7 +2619,7 @@
         '<li>' + esc(T('Légellenállás: F = ½·ρ·Cd·A·v², Cd = {cd}, Cd·A = {cda} m²', { cd: num(m.cd, 3), cda: num(m.cda, 3) })) + '</li>' +
         '<li>' + esc(T('Végsebesség: P·η = (½·ρ·Cd·A·v² + Crr·m·g)·v, P = {p} kW', { p: Math.round(m.kw) })) + '</li>' +
         '<li>' + esc(T('Tömegközéppont magassága: {h} mm, nyomtáv {t} m, h/nyomtáv = {x}', { h: Math.round(m.h), t: num(m.track, 2), x: num(m.h / 1000 / m.track, 3) })) + '</li>' +
-        '<li>' + esc(T('Fordulókör: D = 2·(L / sin δ + nyomtáv/2) = {d} m', { d: num(m.turn, 1) })) + '</li>' + (part === 'aero' ? formAero(m) : part === 'motor' ? formMotor(c, m) : '') + '</ul></details>';
+        '<li>' + esc(T('Fordulókör: D = 2·(L / sin δ + nyomtáv/2) = {d} m', { d: num(m.turn, 1) })) + '</li>' + (part === 'aero' ? formAero(m) : part === 'motor' ? formMotor(c, m) : part === 'hajtas' ? formGear(m) : part === 'ecu' ? formEcu(m) : '') + '</ul></details>';
     }
     function formAero(m) {
       var q = 0.5 * RHO * sq(200 / 3.6);
@@ -1800,6 +2638,73 @@
         '<li>' + esc(T('Fogyasztás: P_üa = (P_fék + (FMEP + PMEP)·V·n/120) / η; η_ind = {e}%', { e: Math.round(E.eta * 100) })) + '</li>' +
         '<li>' + esc(T('CO₂: 1 l benzin ≈ 2,31 kg, 1 l gázolaj ≈ 2,64 kg → {c} g/km', { c: Math.round(m.co2) })) + '</li>';
     }
+    function gearPanel(c, m, prev) {
+      var E = m.E, GB = m.GB, facts = [], rows = '';
+      if (E.ev) facts.push(T('{g}: összáttétel {r}; a motor 130 km/h-n {n}/min-en forog (határ {h}/min).', { g: GB.B.n, r: GB.r.map(function (x) { return num(x, 2); }).join(' / '), n: Math.round(m.rpm130 / 100) * 100, h: E.redline }));
+      else {
+        facts.push(GB.cvt ? T('CVT: áttételi tartomány {a} … {b} (összáttétel), a motor gyorsításkor a csúcsteljesítmény fordulatán ({p}/min) „bőg”.', { a: num(GB.lo, 2), b: num(GB.hi, 2), p: E.pRpm })
+          : T('{g}, {n} fokozat; végáttétel {f}{x}. Legfelső fokozatban 130 km/h = {r}/min.', { g: GB.B.n, n: GB.n, f: num(GB.fd, 2), x: c.ratio === 'egyedi' ? '' : ', ' + byId(RATIOS, c.ratio).n.toLowerCase(), r: Math.round(m.rpm130 / 50) * 50 }));
+        if (m.vgear) facts.push(m.vlimG === 'ford' ? T('Végsebesség a(z) {g}. fokozatban – a fordulathatár korlátozza.', { g: m.vgear }) : T('Végsebesség a(z) {g}. fokozatban – ott egyenlő a vonóerő a menetellenállással.', { g: m.vgear }));
+        if (m.gstep) facts.push(T('Legnagyobb fordulatesés felváltáskor: {d}/min (fordulathatárról).', { d: Math.round(m.gstep / 50) * 50 }));
+        facts.push(T('Egy felváltás nyomatékkiesése ~{t} s; 0→100 közben {n} váltás.', { t: num(GB.tsh, 2), n: m.nShift }));
+        if (GB.tq < 1e8) facts.push(T('A váltó tartósan ~{t} Nm-t bír; a motor {n} Nm-et ad ({p}%).', { t: Math.round(GB.tq), n: Math.round(E.nm), p: Math.round(E.nm / GB.tq * 100) }));
+        if (m.clutch) facts.push(T('Kuplung várható élettartama ~{k} km{x}.', { k: S.fmtNum(Math.round(m.clutch / 1000) * 1000, 0), x: st.act === 'palya' ? T(' (pályás használatnál)') : '' }));
+        if (GB.oil) facts.push(T('Váltóolaj-csere ~{k} km-enként (~{p}).', { k: S.fmtNum(Math.round(GB.oil[0] / (st.act === 'palya' ? 5 : 1) / 1000) * 1000, 0), p: ft(GB.oil[1]) }));
+      }
+      facts.push(T('Hajtott kerék: {d}; súlyátadás gyorsításkor (0,28 g-nél) {w}% – a tengelytáv {l} cm.', { d: { fwd: T('elöl'), rwd: T('hátul'), awd: T('mind a négy (állandó)'), awdk: T('mind a négy (kapcsolható)') }[m.drive] || m.drive, w: num(m.wt * 100, 1), l: c.wb }));
+      if (!GB.cvt) GB.r.forEach(function (r, k) { var per = 1000 / (r * GB.c30) * 3.6; rows += '<tr><td>' + (k + 1) + '.</td><td>' + num(GB.g[k] || r, 2) + '</td><td>' + num(r, 2) + '</td><td>' + num(per, 1) + '</td><td>' + Math.round(per * E.redline / 1000) + '</td></tr>'; });
+      return '<div class="card at-panel"><h3>' + esc(T('⚙️ Fokozatok: fordulat és vonóerő')) + '</h3>' + gearCharts(m, prev) +
+        '<ul class="at-facts2">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        (rows ? '<details class="at-data"><summary>' + esc(T('Áttételi táblázat')) + '</summary><table class="at-table"><thead><tr><th>' + esc(T('fokozat')) + '</th><th>' + esc(T('váltó')) + '</th><th>' + esc(T('összesen')) + '</th><th>' + esc(T('km/h / 1000/min')) + '</th><th>' + esc(T('km/h a határon')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></details>' : '') + '</div>';
+    }
+    function factoryCar(c) { var f = clone(c); f.ecu = clone(DEF23.ecu); fixUp(f); return f; }
+    function riskBar(lab, v, txt) {
+      var cls = v >= 60 ? 'hi' : v >= 30 ? 'mid' : 'lo';
+      return '<div class="at-risk ' + cls + '"><span>' + esc(lab) + '</span><span class="at-fb" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(v) + '" aria-label="' + esc(lab) + '"><i style="width:' + Math.max(2, Math.round(v)) + '%"></i></span><b>' + esc(txt) + '</b></div>';
+    }
+    function ecuPanel(c, m, prev) {
+      var E = m.E, fc = factoryCar(c), mf = model(fc, st.act), Ef = mf.E, r = m.risk, lv = function (v) { return v >= 60 ? T('magas') : v >= 30 ? T('közepes') : T('alacsony'); };
+      var facts = [];
+      function dd(a, b, d, u, inv) { var x = a - b; if (Math.abs(x) < Math.pow(10, -d) / 2) return T('ugyanannyi'); return (x > 0 ? '+' : '−') + num(Math.abs(x), d) + (u ? ' ' + u : ''); }
+      facts.push(T('Legnagyobb teljesítmény: {k} kW (gyári {f} kW, {d}); nyomaték {n} Nm (gyári {g} Nm).', { k: Math.round(E.kw), f: Math.round(Ef.kw), d: dd(E.kw, Ef.kw, 0, 'kW'), n: Math.round(E.nm), g: Math.round(Ef.nm) }));
+      facts.push(T('0→100: {a} s (gyári {b} s) · köridő: {l} (gyári {k}) · fogyasztás: {f} (gyári {g}).', { a: num(m.acc, 1), b: num(mf.acc, 1), l: lapStr(m.lap), k: lapStr(mf.lap), f: num(m.fuel, 1) + ' ' + eUnit(m, 'fuel'), g: num(mf.fuel, 1) }));
+      if (!E.ev) {
+        facts.push(T('Kipufogógáz teljes terhelésen ~{t} °C (gyári ~{f} °C).', { t: Math.round(E.ecu.egtMax / 10) * 10, f: Math.round(E.ecu.egtFMax / 10) * 10 }));
+        if (!E.dz) facts.push(E.ecu.kn ? T('Kopogás {n} cellában: a kopogásérzékelő visszaveszi az előgyújtást (piros keret a térképen).', { n: E.ecu.kn }) : T('Legkisebb kopogási tartalék (≥ 55% terhelés): {k}°.', { k: num(E.ecu.kmin, 1) }));
+        if (E.boost) facts.push(T('Töltőnyomás: gyári {b} bar, legnagyobb kért {u} bar (a turbó határa ~{h} bar).', { b: num(E.boost, 2), u: num(Math.max.apply(null, E.ecu.bU), 2), h: num(E.boost + 0.7, 1) }));
+        if (m.GB && m.GB.tq < 1e8 && E.nm > m.GB.tq) facts.push(T('⚠️ A nyomaték ({n} Nm) több, mint amit a váltó tartósan bír ({t} Nm) – 4. rész.', { n: Math.round(E.nm), t: Math.round(m.GB.tq) }));
+      } else facts.push(T('Teljesítménykorlát {p}%, rekuperáció {r}%, akku hőhatár {t} °C; pályán ~{d}. körtől lassul.', { p: c.ecu.evp, r: c.ecu.regen, t: c.ecu.batT, d: m.derateLap || '10+' }));
+      /* profilok összevetése */
+      var rows = PROFILES.map(function (p) {
+        var cc = clone(c); cc.ecu = profileEcu(c, p.id); fixUp(cc); var mm = model(cc, st.act), on = c.ecu.prof === p.id;
+        var f = mm.rules.filter(function (x) { return x.lvl === 'fail'; }).length;
+        return '<tr' + (on ? ' class="on"' : '') + '><td>' + p.ico + ' ' + esc(p.n) + '</td><td>' + Math.round(mm.E.kw) + '</td><td>' + num(mm.acc, 1) + '</td><td>' + lapStr(mm.lap) + '</td><td>' + num(mm.fuel, 1) + '</td><td>' + Math.round(mm.lifePct) + '%</td><td>' + (f ? '⛔' : '✅') + '</td></tr>';
+      }).join('');
+      return '<div class="card at-panel"><h3>' + esc(T('📈 Gyári és módosított görbe')) + '</h3>' + curveCharts(E, Ef, T('gyári')) +
+        '<h3>' + esc(T('🌡️ Kockázatmérő')) + '</h3><div class="at-risks">' +
+        (E.ev ? '' : riskBar(T('Kopogás'), r.knock, E.dz ? T('nincs (dízel)') : lv(r.knock))) + riskBar(T('Hőterhelés'), r.heat, lv(r.heat)) + riskBar(T('Élettartam-csökkenés'), r.life, T('~{p}% marad', { p: Math.round(m.lifePct) })) + (E.ev ? '' : riskBar(T('Kibocsátás'), r.emis, lv(r.emis))) + '</div>' +
+        '<ul class="at-facts2">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+        '<details class="at-data" open><summary>' + esc(T('Profilok összevetése')) + '</summary><div class="at-tw"><table class="at-table"><thead><tr><th>' + esc(T('profil')) + '</th><th>kW</th><th>0→100</th><th>' + esc(T('kör')) + '</th><th>' + esc(eUnit(m, 'fuel')) + '</th><th>' + esc(T('élettartam')) + '</th><th>' + esc(T('szabály')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
+        '<p class="at-sub muted">' + esc(T('Oktatási modell kitalált motorral: megmutatja, mit miért állítanak a térképeken és milyen kockázattal. Nem tuning-útmutató – valódi autó vezérlőjének átírása szakértelmet, mérőpadot igényel, és közúton jogi következményei vannak.')) + '</p></div>';
+    }
+    function formGear(m) {
+      var GB = m.GB, E = m.E;
+      if (!GB) return '';
+      var r = GB.r[GB.n - 1] || GB.hi;
+      return '<li>' + esc(T('Sebesség és fordulat: v = n · π · r / (30 · i); r = {r} m, i(legfelső) = {i} → 130 km/h-n {n}/min', { r: num(GB.rW, 3), i: num(r, 2), n: Math.round(m.rpm130) })) + '</li>' +
+        '<li>' + esc(T('Vonóerő: F = T(n) · i · η / r; η = {e}% (váltó × hajtás)', { e: num(m.etaDL, 1) })) + '</li>' +
+        '<li>' + esc(T('Tapadási határ: F ≤ μ · m · g · (φ_hajtott ± a·h/(g·L)) = {f} kN', { f: num(m.tracS / 1000, 2) })) + '</li>' +
+        '<li>' + esc(T('Végsebesség: F_vonó(v) = ½·ρ·Cd·A·v² + Crr·m·g → {v} km/h ({g}. fokozat)', { v: Math.round(m.vmaxAero), g: m.vgear || 1 })) + '</li>' +
+        '<li>' + esc(T('Gyorsulás: a = (F − F_ellenállás) / m_eff; m_eff = {m} kg (a forgó tömegekkel)', { m: Math.round(m.meff) })) + '</li>';
+    }
+    function formEcu(m) {
+      var E = m.E;
+      if (E.ev) return '<li>' + esc(T('Villanymotor: P = min(P_max · korlát, U · I); korlát = {p}%', { p: Math.round(E.evp * 100) })) + '</li>';
+      if (E.dz) return '<li>' + esc(T('Dízel: T ∝ befecskendezett mennyiség, amíg λ ≥ λ_füst; λ = levegő / (14,5 · gázolaj); legkisebb λ = {l}', { l: num(E.ecu.lmin, 2) })) + '</li>';
+      return '<li>' + esc(T('MBT ≈ 14 + 18·x^0,7 + 14·(1 − L) °; nyomaték-szorzó f = 1 − 0,0005·(θ − MBT)²')) + '</li>' +
+        '<li>' + esc(T('Kopogási határ: KL = MBT + KM(x, L) + 0,9·(RON − 95) − 9·Δp + 25·(λ_gy − λ); legkisebb tartalék {k}°', { k: num(E.ecu.kmin, 1) })) + '</li>' +
+        '<li>' + esc(T('Töltőnyomás: T ∝ ((1 + p) / (1 + p_gyári))^0,9; élettartam ~ (T_gyári / T)³ · (n_gyári / n)² → {p}%', { p: Math.round(m.lifePct) })) + '</li>';
+    }
     function fitPanel(c, m) {
       return '<div class="card at-panel"><h3>' + esc(T('🎯 Mennyire illik a használathoz?')) + '</h3><div class="at-fit">' + USES.map(function (u) {
         var v = Math.round(m.fit[u.id]), on = u.id === c.use;
@@ -1814,7 +2719,7 @@
     }
     function motorPanel(c, m, prev) {
       var E = m.E, pe = prev && prev.E, facts = [];
-      var dr = { fwd: T('elsőkerék'), rwd: T('hátsókerék'), awd: T('összkerék') }[m.drive];
+      var dr = { fwd: T('elsőkerék'), rwd: T('hátsókerék'), awd: T('összkerék'), awdk: T('kapcsolható összkerék') }[m.drive];
       if (E.ev) {
         facts.push(T('Akku: {k} kWh ({u} kWh használható), ~{m} kg – {c}', { k: c.bat, u: Math.round(E.usable), m: Math.round(E.packM), c: E.CE.n }));
         facts.push(T('Töltés: DC 10 → 80% ~{t} perc (csúcs ~{p} kW); AC {a} kW-tal 0 → 100% ~{h} óra', { t: Math.round(E.chg), p: Math.round(E.chgPeak), a: num(E.AC.kw, 1), h: num(E.acH, 1) }));
@@ -1826,7 +2731,7 @@
         facts.push(T('Motor ~{m} kg, a teljes hajtásrendszer ~{s} kg (váltóval, kipufogóval, tankkal)', { m: Math.round(E.engM), s: Math.round(E.sys) }));
         facts.push(T('2000 m magasan: ~{x}% teljesítmény (ritkább levegő)', { x: Math.round(E.alt * 100) }));
       }
-      facts.push(T('Hajtás: {d} (most automatikus – a 4. részben választható)', { d: dr }));
+      facts.push(T('Hajtás: {d} (a 4. részben választható)', { d: dr }));
       facts.push(T('Hang: {s}', { s: E.snd }));
       var step = E.ev ? 2000 : 1000, rows = '';
       for (var r = E.ev ? 0 : 1000; r <= E.redline; r += step) rows += '<tr><td>' + r + '</td><td>' + Math.round(E.tq(r) + E.tqEM(r)) + '</td><td>' + Math.round(E.kwAt(r)) + '</td></tr>';
@@ -1841,7 +2746,7 @@
       outEl.innerHTML = '<div class="card at-view"><div class="at-vh"><b>' + CARS[mode].ico + ' ' + esc(CARS[mode].n) + '</b><small>' + esc(byId(BODIES, c.body).n) + ' · ' + esc(ts.label) + ' · ' + esc(eTxt) + '</small></div>' + carSvg(c, m, { flow: part === 'aero' }) +
         '<div class="at-legend"><span><i class="at-lg disc"></i>' + esc(T('féktárcsa')) + '</span><span><i class="at-lg cal" style="background:' + (c.f.type === 'dob' ? '#6b7280' : c.f.mat !== 'vas' ? '#eab308' : c.f.pist >= 4 ? '#dc2626' : '#6b7280') + '"></i>' + esc(T('féknyereg')) + '</span><span><i class="at-lg rimc" style="background:' + byId(WHEELS, c.wheel).col + '"></i>' + esc(byId(WHEELS, c.wheel).n) + '</span>' +
           (part === 'aero' ? '<span><i class="at-lg fl"></i>' + esc(T('áramvonal')) + '</span><span><i class="at-lg dn"></i>' + esc(T('leszorítás 200 km/h-n')) + '</span><span><i class="at-lg up"></i>' + esc(T('felhajtóerő')) + '</span>' : (m.E.ev ? '<span><i class="at-lg bat"></i>' + esc(T('akkumulátor')) + '</span><span><i class="at-lg emot"></i>' + esc(T('villanymotor')) + '</span>' : '<span><i class="at-lg eng"></i>' + esc(T('motor')) + (m.E.hyb ? ' + ' + esc(T('akkumulátor')) : '') + '</span>')) + '</div></div>' +
-        (part === 'aero' ? fitPanel(c, m) + aeroPanel(c, m, prev) : part === 'motor' ? fitPanel(c, m) + motorPanel(c, m, prev) : '') +
+        (part === 'aero' ? fitPanel(c, m) + aeroPanel(c, m, prev) : part === 'motor' ? fitPanel(c, m) + motorPanel(c, m, prev) : part === 'hajtas' ? fitPanel(c, m) + gearPanel(c, m, prev) : part === 'ecu' ? ecuPanel(c, m, prev) : '') +
         changeText(m) +
         '<div class="card at-metrics">' + METRICS.filter(function (d) { return d[6].indexOf(TAG) >= 0 && has(d, m); }).map(function (d) {
           return '<div class="at-mt" data-m="' + d[0] + '"><span>' + esc(d[1]) + '</span><b>' + mval(d, m) + delta(d, prev, m) + '</b></div>';
@@ -1853,7 +2758,7 @@
       /* csoport-szintű gyors visszajelzés */
       optsEl.querySelectorAll('[data-gd]').forEach(function (el) {
         if (!last || last.car !== mode || last.g !== el.dataset.gd) { el.innerHTML = ''; return; }
-        var keyM = { alap: ['mass', 'unspr', 'stopH', 'latG', 'lap', 'price'], aero: ['df200', 'cda', 'fuel130', 'vcF', 'lap', 'score'], motor: ['kw', 'nm', 'mass', 'fuel', 'acc', 'price'] }[part];
+        var keyM = { alap: ['mass', 'unspr', 'stopH', 'latG', 'lap', 'price'], aero: ['df200', 'cda', 'fuel130', 'vcF', 'lap', 'score'], motor: ['kw', 'nm', 'mass', 'fuel', 'acc', 'price'], hajtas: ['acc', 'el80', 'rpm130', 'fuel', 'lap', 'price'], ecu: ['kw', 'nm', 'acc', 'fuel', 'lifePct', 'lap'] }[part];
         el.innerHTML = '<small>' + esc(T('Hatás:')) + '</small> ' + METRICS.filter(function (d) { return keyM.indexOf(d[0]) >= 0; }).map(function (d) { var x = delta(d, last.before, m); return x ? '<span class="at-gdi">' + esc(d[1]) + x + '</span>' : ''; }).join('');
       });
       main.querySelectorAll('[data-car]').forEach(function (b) { var on = b.dataset.car === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -1869,6 +2774,8 @@
         '<tr><td>' + esc(T('Fék elöl / hátul')) + '</td><td>' + esc(brakeTxt(st.cars.kozut)) + '</td><td>' + esc(brakeTxt(st.cars.palya)) + '</td></tr>' +
         '<tr><td>' + esc(T('Aerodinamika')) + '</td><td>' + esc(aeroTxt(st.cars.kozut)) + '</td><td>' + esc(aeroTxt(st.cars.palya)) + '</td></tr>' +
         '<tr><td>' + esc(T('Motor / hajtás')) + '</td><td>' + esc(engTxt(st.cars.kozut, a)) + '</td><td>' + esc(engTxt(st.cars.palya, b)) + '</td></tr>' +
+        '<tr><td>' + esc(T('Váltó / hajtás')) + '</td><td>' + esc(gbTxt(st.cars.kozut, a)) + '</td><td>' + esc(gbTxt(st.cars.palya, b)) + '</td></tr>' +
+        '<tr><td>' + esc(T('Motorvezérlés')) + '</td><td>' + esc(ecuTxt(st.cars.kozut)) + '</td><td>' + esc(ecuTxt(st.cars.palya)) + '</td></tr>' +
         '<tr><td>' + esc(T('Használat')) + '</td><td>' + esc(byId(USES, st.cars.kozut.use).n) + '</td><td>' + esc(byId(USES, st.cars.palya.use).n) + '</td></tr>' +
         METRICS.filter(function (d) { return has(d, a) || has(d, b); }).map(function (d) {
           var x = a[d[0]], y = b[d[0]], wa = '', wb = '';
@@ -1891,6 +2798,16 @@
     function engTxt(c, m) {
       if (c.pt === 'ev') return T('elektromos, {k} kWh {c}, {m}, {p} kW', { k: c.bat, c: byId(CELLS, c.cell).n.split(' ')[0], m: byId(MOTS, c.mot).n.toLowerCase(), p: Math.round(m.kw) });
       return byId(PTS, c.pt).n + ', ' + byId(LAYOUTS, c.lay).n + ' ' + S.fmtNum(c.disp, 1, 'fix') + ' l, ' + Math.round(m.kw) + ' kW' + (c.exh !== 'gyari' ? ', ' + byId(EXHS, c.exh).n.toLowerCase() : '');
+    }
+    function gbTxt(c, m) {
+      var dn = { fwd: T('elsőkerék'), rwd: T('hátsókerék'), awd: T('összkerék'), awdk: T('kapcsolható összkerék') }[m.drive] || m.drive;
+      if (c.pt === 'ev') return byId(EVG, c.evg).n + ', ' + dn + ', ' + byId(LDIFFS, c.ldiff).n.toLowerCase();
+      var B = byId(GBOX, c.gbox);
+      return B.n + (B.ng ? ' ' + c.ng + T(' fok.') : '') + ', ' + (c.ratio === 'egyedi' ? T('végáttétel {f}', { f: num(c.fd, 2) }) : byId(RATIOS, c.ratio).n.toLowerCase()) + ', ' + dn + ', ' + byId(LDIFFS, c.ldiff).n.toLowerCase();
+    }
+    function ecuTxt(c) {
+      var p = byId(PROFILES, c.ecu.prof, true);
+      return (p ? p.n : T('Egyedi (módosított)')) + (isPetrol(c) ? ', ' + byId(OCTS, c.ecu.oct).n : '') + (c.ecu.launch === 'be' ? ', ' + T('rajtautomatika') : '') + (c.ecu.tc !== 'be' ? ', ' + byId(TCS, c.ecu.tc).n.toLowerCase() : '');
     }
     function brakeTxt(c) {
       function one(b) { return b.type === 'dob' ? T('dob {d} mm', { d: b.d }) : byId(BTYPES, b.type).n.toLowerCase() + ' ' + b.d + ' mm, ' + byId(BMATS, b.mat).n.toLowerCase() + ', ' + b.pist + T(' dug.'); }
@@ -1916,6 +2833,18 @@
       { q: T('Mi a turbólyuk?'), o: [T('A turbóház repedése miatti szivárgás'), T('Egy nyílás a kipufogócsőben a jobb hang miatt'), T('A töltőlevegő-hűtő másik neve'), T('Késleltetett nyomaték alacsony fordulaton')], a: 3, e: T('A turbinának idő kell, míg a kipufogógáz felpörgeti: addig a motor kevesebb levegőt kap, a nyomaték késve „jön”.') },
       { q: T('Miért kisebb télen a villanyautó hatótávja?'), o: [T('Fűtés kell, és a hideg akku kevesebbet ad le'), T('Mert hidegben összehúzódnak a kerekek, kisebb az átmérő'), T('Mert télen tilos 80%-nál jobban tölteni'), T('Mert a villanymotor hidegen lassabban forog')], a: 0, e: T('A fűtés sok áramot visz (a hőszivattyú kevesebbet), a hideg cellákból kevesebb energia vehető ki, és a gördülési ellenállás is nagyobb.') },
       { q: T('Mi az LFP akkucella előnye az NMC-hez képest?'), o: [T('Kisebb tömeg ugyanannyi kWh-hoz'), T('Több töltési ciklus, olcsóbb'), T('Jobb hidegtűrés'), T('Gyorsabb gyorstöltés')], a: 1, e: T('Az LFP olcsóbb és sokkal több ciklust bír, cserébe nehezebb, és hidegben jobban veszít, mint az NMC.') }
+    ], hajtas: [
+      { q: T('Mi történik 130 km/h-n, ha ugyanaz az autó 4 helyett 6 fokozatú váltót kap (hosszabb utolsó fokozattal)?'), o: [T('Magasabb fordulat, több fogyasztás'), T('Alacsonyabb fordulat, kevesebb fogyasztás'), T('Semmi, csak a gyorsulási idő lesz hosszabb'), T('Nagyobb lesz a gördülési ellenállás')], a: 1, e: T('A hosszabb legfelső fokozatban a motor lassabban forog: kisebb a súrlódási és szívási veszteség, csendesebb az autó.') },
+      { q: T('Mire való a differenciálmű?'), o: [T('Hogy a motor ne álljon le megálláskor'), T('Hogy hidegben gyorsabban melegedjen a váltóolaj'), T('Kanyarban eltérő kerékfordulathoz'), T('A fokozatok közti váltáshoz')], a: 2, e: T('Kanyarban a külső kerék hosszabb ívet tesz meg, ezért gyorsabban kell forognia – a differenciálmű ezt engedi.') },
+      { q: T('Melyik váltó vált a leggyorsabban, szinte nyomatékmegszakítás nélkül?'), o: [T('Kézi váltó, kuplungpedállal'), T('Hagyományos 4 fokozatú automata'), T('A régi, szinkron nélküli kézi váltó'), T('Duplakuplungos')], a: 3, e: T('A duplakuplungos váltóban a következő fokozat már be van kapcsolva a másik tengelyen, csak a két kuplung cserél – kb. 0,05 s.') },
+      { q: T('Mit tesz az önzáró (LSD) differenciálmű kanyarból kigyorsítva?'), o: [T('Mindkét hajtott kerék hajt'), T('Kikapcsolja a hátsó kerekek hajtását'), T('Csökkenti a motor teljesítményét'), T('Automatikusan visszavált egy fokozatot')], a: 0, e: T('A nyitott differenciálműnél a tehermentesült belső kerék kipörög, és „elviszi” a nyomatékot; az önzáró korlátozza ezt, így mindkét kerék húz.') },
+      { q: T('Gyorsításkor merre tolódik a súly, és melyik hajtásnak kedvez ez?'), o: [T('Előre – az elsőkerék-hajtásnak'), T('Hátra – a hátsókerék-hajtásnak'), T('Oldalra – az összkerékhajtásnak'), T('Sehova, az autó súlya állandó')], a: 1, e: T('ΔF = m·a·h / L: gyorsításkor a hátsó tengely terhelése nő, így a hátsó hajtott kerék jobban tapad, az első kevésbé.') }
+    ], ecu: [
+      { q: T('Mi a kopogás a benzinmotorban?'), o: [T('A szelepek hangja hideg motornál'), T('A keverék öngyulladása'), T('A turbó felpörgésének hangja'), T('A befecskendezők kattogása alapjáraton')], a: 1, e: T('A keverék egy része nem a szikrától, hanem a nyomás és a hő miatt magától robban fel: éles nyomáslökés, ami dugattyút, hengerfejtömítést tör.') },
+      { q: T('Mit tesz a kopogásérzékelő, ha kopogást hall?'), o: [T('Növeli a töltőnyomást'), T('Szegényebbre állítja a keveréket'), T('Leállítja a motort'), T('Visszaveszi az előgyújtást')], a: 3, e: T('A kopogásérzékelő jelére a vezérlő hengerenként későbbre teszi a gyújtást – a motort védi, de a teljesítmény csökken.') },
+      { q: T('Milyen keverék kell ahhoz, hogy a háromutas katalizátor jól tisztítson?'), o: [T('λ ≈ 1 (sztöchiometrikus)'), T('Nagyon dús, λ ≈ 0,8'), T('Nagyon szegény, λ ≈ 1,3'), T('Mindegy, a katalizátor mindig tisztít')], a: 0, e: T('A háromutas katalizátor csak λ ≈ 1 körül tudja egyszerre a CO-t, a HC-t és a NOx-ot átalakítani – ezért részterhelésen zárt körben szabályoz a vezérlő.') },
+      { q: T('Mit ad a nagyobb oktánszámú benzin?'), o: [T('Több energiát literenként'), T('Kisebb fogyasztást gyári térképpel'), T('Nagyobb kopogási határt'), T('Gyorsabb hidegindítást télen')], a: 2, e: T('Az oktánszám a kopogásállóság: nagyobb oktánnal több előgyújtás és töltőnyomás fér bele kopogás nélkül. Energiát nem ad többet.') },
+      { q: T('Mi a motorvezérlő „térképe”?'), o: [T('A navigáció útvonala'), T('A vezetékek rajza a motortérben'), T('A hibakódok listája'), T('Fordulat × terhelés táblázat')], a: 3, e: T('Minden fordulat- és terhelés-cellához egy beállítási érték tartozik (pl. előgyújtás, lambda); a vezérlő a cellák között interpolál.') }
     ] };
     var QUIZ = QUIZ_ALL[part];
     function paintQuiz() {
@@ -1944,20 +2873,28 @@
         var c = st.cars[k], m = model(c, k);
         var rows = [[T('Karosszéria'), byId(BODIES, c.body).n], [T('Alváz'), byId(CHASSIS, c.chassis).n], [T('Elemek'), byId(PANELS, c.panels).n], [T('Has'), byId(UNDER, c.under).n], [T('Ketrec'), byId(CAGES, c.cage).n],
           [T('Tengelytáv'), c.wb + ' cm'], [T('Hasmagasság'), c.ride + ' mm'], [T('Nyomtávszélesítés'), c.spacer + ' mm'], [T('Felni'), byId(WHEELS, c.wheel).n + ', ' + c.rim + '"'], [T('Gumi'), byId(TIRES, c.tire).n + ' ' + m.ts.label],
-          [T('Fék elöl / hátul'), brakeTxt(c)], [T('Rögzítőfék'), byId(HBS, c.hb).n], [T('Aerodinamika'), aeroTxt(c)], [T('Motor / hajtás'), engTxt(c, m)], [T('Használat'), byId(USES, c.use).n]];
+          [T('Fék elöl / hátul'), brakeTxt(c)], [T('Rögzítőfék'), byId(HBS, c.hb).n], [T('Aerodinamika'), aeroTxt(c)], [T('Motor / hajtás'), engTxt(c, m)], [T('Váltó / hajtás'), gbTxt(c, m)], [T('Motorvezérlés'), ecuTxt(c)], [T('Használat'), byId(USES, c.use).n]];
         return '<h2>' + CARS[k].ico + ' ' + esc(CARS[k].n) + '</h2><table>' + rows.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</table>' +
           '<h3>' + esc(T('Mutatók')) + '</h3><table>' + METRICS.filter(function (d) { return has(d, m); }).map(function (d) { return '<tr><td>' + esc(d[1]) + '</td><td>' + mval(d, m) + '</td></tr>'; }).join('') + '</table>' +
           '<h3>' + esc(T('Szabályellenőrzés')) + '</h3><ul>' + (m.rules.length ? m.rules.map(function (r) { return '<li>' + esc(r.t) + '</li>'; }).join('') : '<li>✅</li>') + '</ul>';
       }
       w.document.write('<!doctype html><html lang="' + (S.lang || 'hu') + '"><head><meta charset="utf-8"><title>' + esc(T('Tervlap')) + '</title><style>body{font-family:system-ui,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;color:#111}table{width:100%;border-collapse:collapse;margin-bottom:8px}td{border-bottom:1px solid #ccc;padding:4px 6px}td:last-child{text-align:right}h1{margin:0}h2{margin-top:28px;border-bottom:2px solid #111}@media print{button{display:none}h2{break-before:auto}}</style></head><body>' +
-        '<h1>' + esc(T('📄 Tervlap – Autótervező műhely')) + '</h1><p>' + esc(T('MiTudi Autótervező műhely, 1–3. rész (oktatási modell). Dátum:')) + ' ' + esc(S.fmtDate ? S.fmtDate(new Date()) : new Date().toLocaleDateString()) + '</p>' +
+        '<h1>' + esc(T('📄 Tervlap – Autótervező műhely')) + '</h1><p>' + esc(T('MiTudi Autótervező műhely, 1–5. rész (oktatási modell). Dátum:')) + ' ' + esc(S.fmtDate ? S.fmtDate(new Date()) : new Date().toLocaleDateString()) + '</p>' +
         sheet('kozut') + sheet('palya') + '<h3>' + esc(T('Megjegyzések')) + '</h3><div style="height:110px;border:1px solid #ccc"></div><p><button data-print="1">' + esc(T('🖨 Nyomtatás')) + '</button></p></body></html>');
       w.document.close(); if (S.printBind) S.printBind(w);
     }
 
     /* ---------- események ---------- */
     optsEl.addEventListener('click', function (e) {
+      var cell = e.target.closest('[data-cell]');
+      if (cell) {
+        var gname = cell.closest('[data-map]').dataset.map, sl = selOf(gname), ij = cell.dataset.cell.split(',');
+        sl.ar = +ij[0]; sl.ac = +ij[1];
+        if (e.shiftKey) { sl.r1 = sl.ar; sl.c1 = sl.ac; } else { sl.r0 = sl.r1 = sl.ar; sl.c0 = sl.c1 = sl.ac; }
+        redrawMap(gname); return;
+      }
       var b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.dataset.mop) { mapOp(b.dataset.mname, b.dataset.mop); return; }
       if (b.dataset.k) { var v = b.dataset.v; if (b.dataset.k.slice(-4) === 'pist') v = +v; change(b.dataset.k, v, true); var nb = optsEl.querySelector('[data-k="' + b.dataset.k + '"][data-v="' + b.dataset.v + '"]'); if (nb) nb.focus(); return; }
       var k = b.dataset.inc || b.dataset.dec;
       if (k) { var fi = findItem(k), r = rangeFor(car(), fi.it), cur = getK(car(), k); change(k, clamp(cur + (b.dataset.inc ? 1 : -1) * fi.it.step, r.min, r.max), false); }
@@ -1989,6 +2926,7 @@
     page: function (main, rest) {
       var id = rest && rest[0];
       if (!id || id === 'alap') return page(main, 'alap');
+      if (id === 'program') id = 'ecu';                                           /* régi azonosító */
       if (PART_GROUPS[id]) return page(main, id);
       var p = PARTS.filter(function (x) { return x.id === id; })[0];
       if (!p) return false;
@@ -2003,7 +2941,11 @@
     tags: 'autotervezo aerodinamika szárny spoiler splitter diffúzor leszorítóerő légellenállás cd fogyasztás' });
   (S.searchPages = S.searchPages || []).push({ icon: '🔥', title: T('Autótervező: motor és villanyhajtás'), sub: T('Soros, V, W, boxer; szívó, turbó, dízel, hibrid, elektromos – nyomatékgörbe, hatótáv'), href: '#/autotervezo/motor',
     tags: 'autotervezo motor hengerelrendezés soros v6 v8 v12 w12 boxer turbó szívó dízel hibrid elektromos villanyautó akkumulátor lfp nmc hatótáv nyomaték' });
+  (S.searchPages = S.searchPages || []).push({ icon: '⚙️', title: T('Autótervező: hajtáslánc és váltó'), sub: T('Kézi, automata, DCT, CVT, szekvenciális; áttétel, fokozatok, hajtott tengely, differenciálmű'), href: '#/autotervezo/hajtas',
+    tags: 'autotervezo váltó sebességváltó kézi automata dct duplakuplungos cvt szekvenciális fokozat áttétel végáttétel overdrive elsőkerék hátsókerék összkerék differenciálmű önzáró lsd kuplung' });
+  (S.searchPages = S.searchPages || []).push({ icon: '💻', title: T('Autótervező: motorprogramozás'), sub: T('ECU: előgyújtás, lambda, töltőnyomás, kopogás, oktánszám, rajtautomatika – oktatási modell'), href: '#/autotervezo/ecu',
+    tags: 'autotervezo motorvezérlő ecu motorprogramozás térkép előgyújtás kopogás lambda töltőnyomás turbó oktánszám fordulathatár rajtautomatika kipörgésgátló rekuperáció' });
   /* tesztekhez és a későbbi (4–5.) részekhez: a motor-modell (engine → tq(rpm), kwAt, redline, boost, ecu), a menetellenállás és az aerodinamika */
   S.autoterv = { model: model, engine: engine, cruiseRpm: cruiseRpm, iceFuelKw: iceFuelKw, aeroOf: aeroOf, DEFAULTS: DEFAULTS, PARTS: PARTS, BODIES: BODIES, WHEELS: WHEELS, TIRES: TIRES, BMATS: BMATS, PADS: PADS,
-    LAYOUTS: LAYOUTS, PTS: PTS, CELLS: CELLS, fixUp: fixUp, clone: clone };
+    LAYOUTS: LAYOUTS, PTS: PTS, CELLS: CELLS, fixUp: fixUp, clone: clone, profileEcu: profileEcu, ecuF: ecuF, gearsOf: gearsOf, load: load };
 })();

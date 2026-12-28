@@ -485,5 +485,6 @@ STUDIE.addLang('en', {
 "· helyesen:": "· correct:",
 "3. Mit teszel?": "3. What do you do?",
 "eset. Megoldva:": "cases. Solved:",
-"{n}. lépés / {m}": "Step {n} of {m}"
+"{n}. lépés / {m}": "Step {n} of {m}",
+"magas": "high"
 });

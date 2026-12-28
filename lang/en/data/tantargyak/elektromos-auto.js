@@ -5,5 +5,6 @@ STUDIE.addLang('en', {
 "munkavédelem": "occupational safety",
 "Számolj!": "Calculate!",
 "nyomaték": "torque",
-"villanyautó": "electric car"
+"villanyautó": "electric car",
+"hatásfok": "efficiency"
 });

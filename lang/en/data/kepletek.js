@@ -29,6 +29,7 @@ STUDIE.addLang('en', {
 "Összeg": "Amount",
 "sebesség": "speed",
 "felhajtóerő": "lift",
+"hatásfok": "efficiency",
 "(α radiánban)": "(α in radians)",
 "(T = állandó)": "(T = constant)",
 "(p = állandó)": "(p = constant)",

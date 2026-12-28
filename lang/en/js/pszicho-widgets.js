@@ -183,5 +183,6 @@ STUDIE.addLang('en', {
 "Milyen volt a napod?": "What was your day like?",
 "Mentve (": "Saved (",
 "✓ Igen:": "✓ Yes:",
-"Rugalmasabb gondolat:": "A more flexible thought:"
+"Rugalmasabb gondolat:": "A more flexible thought:",
+"↑": "↑"
 });

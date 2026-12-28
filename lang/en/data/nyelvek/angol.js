@@ -25,5 +25,9 @@ STUDIE.addLang('en', {
 "év": "year",
 "ma": "today",
 "tegnap": "yesterday",
-"város": "city"
+"város": "city",
+" térkép": " map",
+"magas": "high",
+"alacsony": "low",
+"szabály": "rules"
 });

@@ -4,5 +4,6 @@ STUDIE.addLang('en', {
 "szén-monoxid": "carbon monoxide",
 "munkavédelem": "occupational safety",
 "2 cm": "2 cm",
-"Nem": "No"
+"Nem": "No",
+"bar": "bar"
 });

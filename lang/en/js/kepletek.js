@@ -89,5 +89,6 @@ STUDIE.addLang('en', {
 "Hgmm": "mmHg",
 "Ft/kWh": "HUF/kWh",
 "Ha ": "If ",
-" LE": " hp"
+" LE": " hp",
+"bar": "bar"
 });

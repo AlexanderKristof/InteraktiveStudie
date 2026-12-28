@@ -507,5 +507,7 @@ STUDIE.addLang('en', {
 "{x} alapja": "Basis for {x}",
 "{s}. szakasz)</small><b": "stage {s})</small><b",
 "Magas (kockázat)": "High",
-"hiba": "error"
+"hiba": "error",
+"magas": "high",
+"alacsony": "low"
 });

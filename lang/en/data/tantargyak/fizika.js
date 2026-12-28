@@ -12,5 +12,7 @@ STUDIE.addLang('en', {
 "feszültség": "voltage",
 "Egyik sem": "All",
 "Semmi": "Nothing",
-"sebesség": "speed"
+"sebesség": "speed",
+"tehetetlenség": "inertia",
+"hatásfok": "efficiency"
 });

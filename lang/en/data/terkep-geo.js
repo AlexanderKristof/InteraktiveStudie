@@ -43,5 +43,6 @@ STUDIE.addLang('en', {
 "Kanada": "Canada",
 "Izland": "Iceland",
 "Elbrusz": "Elbrus",
-"Vas": "Iron"
+"Vas": "Iron",
+"ECU": "ECU"
 });

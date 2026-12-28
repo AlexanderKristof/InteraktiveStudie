@@ -8,7 +8,7 @@ STUDIE.addLang('en', {
 "titán": "titanium",
 "gáz": "gas",
 "öt": "five",
-"kör": "circle",
+"kör": "lap",
 "zöld": "green",
 "sárga": "yellow",
 "Olaszország": "Italy",
@@ -53,5 +53,7 @@ STUDIE.addLang('en', {
 "Pécs": "Pécs",
 "elem": "elements",
 "narancs": "orange",
-"arany": "gold"
+"arany": "gold",
+"kopog": "knocks",
+" térkép": " map"
 });

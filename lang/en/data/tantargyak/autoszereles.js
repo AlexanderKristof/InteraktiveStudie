@@ -4,5 +4,7 @@ STUDIE.addLang('en', {
 "munkavédelem": "occupational safety",
 "Égéskimaradás az 1. hengerben": "Misfire in cylinder 1",
 "féknyereg": "caliper",
-"nyomaték": "torque"
+"nyomaték": "torque",
+"ECU": "ECU",
+"lambdaszonda": "lambda sensor"
 });

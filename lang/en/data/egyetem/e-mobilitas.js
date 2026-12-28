@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "Légellenállás": "Air resistance",
 "töltés": "charge",
 "idő": "time",
-"Gyorsulás": "Acceleration"
+"Gyorsulás": "Acceleration",
+"hatásfok": "efficiency"
 });

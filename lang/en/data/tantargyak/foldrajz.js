@@ -8,5 +8,6 @@ STUDIE.addLang('en', {
 "Földgáz": "Natural gas",
 "Kékes": "Kékes",
 "Egyik sem": "All",
-"város": "city"
+"város": "city",
+" térkép": " map"
 });

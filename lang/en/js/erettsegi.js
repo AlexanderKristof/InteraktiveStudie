@@ -51,5 +51,6 @@ STUDIE.addLang('en', {
 ". feladat": ". task",
 "feladat": "tasks",
 "Még": "Still",
-"sebesség": "speed"
+"sebesség": "speed",
+"↑": "↑"
 });

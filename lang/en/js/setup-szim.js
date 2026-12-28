@@ -251,5 +251,8 @@ STUDIE.addLang('en', {
 "📘 Motorsport-szerelő és versenymérnök tantárgy": "📘 Motorsport mechanic and race engineer subject",
 "🏎️ Az F1-autó szétszedve": "🏎️ The F1 car taken apart",
 "egyensúly": "balance",
-"Légy te a versenymérnök! Guminyomás, dőlésszög, összetartás, rugók, stabilizátorok, lengéscsillapítók, szárnyak, fékek, differenciálmű – mindent állíthatsz, és minden változtatásnál látod, mit nyersz és mit veszítesz vele.": "Be the race engineer! Tyre pressure, camber, toe, springs, anti-roll bars, dampers, wings, brakes, differential – you can adjust everything, and with every change you see what you gain and what you lose."
+"Légy te a versenymérnök! Guminyomás, dőlésszög, összetartás, rugók, stabilizátorok, lengéscsillapítók, szárnyak, fékek, differenciálmű – mindent állíthatsz, és minden változtatásnál látod, mit nyersz és mit veszítesz vele.": "Be the race engineer! Tyre pressure, camber, toe, springs, anti-roll bars, dampers, wings, brakes, differential – you can adjust everything, and with every change you see what you gain and what you lose.",
+" fokozat": " gears",
+"bar": "bar",
+"fokozat": "gear"
 });

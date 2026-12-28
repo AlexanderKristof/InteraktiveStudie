@@ -55,5 +55,6 @@ STUDIE.addLang('en', {
 "Te": "You",
 "ma": "today",
 "tegnap": "yesterday",
-"Ehhez nincs jogosultságod.": "You don't have permission for this."
+"Ehhez nincs jogosultságod.": "You don't have permission for this.",
+"módosítva": "modified"
 });

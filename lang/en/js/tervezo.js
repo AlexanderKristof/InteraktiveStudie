@@ -25,5 +25,6 @@ STUDIE.addLang('en', {
 "💾 Mentés": "💾 Save",
 "Dátum": "Date",
 "Időtartam": "Duration",
-"Szakasz": "Section"
+"Szakasz": "Section",
+"↑": "↑"
 });

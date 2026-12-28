@@ -411,5 +411,6 @@ STUDIE.addLang('en', {
 "Hónap": "Month",
 "Bérlet": "Pass",
 "A szereplő, az összegek és az események kitaláltak, de a nagyságrendek egy mai magyar fiatal felnőtt költségeihez igazodnak. A hitelkártya havi 3 % kamata szemléltető (a valódi kártyák THM-je gyakran 30–45 % körüli évente).": "The character, the amounts and the events are made up, but the orders of magnitude follow the costs of a young adult in Hungary today. 🇭🇺 The credit card’s 3 % monthly interest is illustrative (the APR of real cards is often around 30–45 % a year).",
-"Sok": "A lot"
+"Sok": "A lot",
+"magas": "high"
 });

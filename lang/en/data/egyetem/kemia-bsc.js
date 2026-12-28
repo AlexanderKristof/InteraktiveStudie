@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "pozitív ion": "positive ion",
 "Hibridizáció": "Hybridisation",
 "Elektronegativitás": "Electronegativity",
-"idő": "time"
+"idő": "time",
+"bar": "bar"
 });

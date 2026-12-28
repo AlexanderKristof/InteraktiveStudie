@@ -83,7 +83,7 @@ STUDIE.addLang('en', {
 "Egymást követő prímszámok (csak 1-gyel és önmagukkal oszthatók).": "Consecutive prime numbers (divisible only by 1 and themselves).",
 "a prímszámok sorozata": "the sequence of prime numbers",
 "-tól": "from",
-"kör": "circle",
+"kör": "lap",
 "négyzet": "square",
 "háromszög": "triangle",
 "hatszög": "hexagon",

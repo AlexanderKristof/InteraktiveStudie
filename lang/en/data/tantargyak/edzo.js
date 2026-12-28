@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "motiváció": "motivation",
 "kapcsolódás": "connection",
 "Egyik sem": "All",
-"Időtartam": "Duration"
+"Időtartam": "Duration",
+"terhelés": "load"
 });

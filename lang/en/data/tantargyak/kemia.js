@@ -8,5 +8,6 @@ STUDIE.addLang('en', {
 "metán": "methane",
 "só": "salt",
 "egyensúly": "balance",
-"Semmi": "Nothing"
+"Semmi": "Nothing",
+"Lineáris": "Linear"
 });

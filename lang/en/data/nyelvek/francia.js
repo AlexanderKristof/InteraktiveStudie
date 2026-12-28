@@ -22,5 +22,6 @@ STUDIE.addLang('en', {
 "lány": "girl",
 "ma": "today",
 "tegnap": "yesterday",
-"város": "city"
+"város": "city",
+" térkép": " map"
 });

@@ -248,5 +248,6 @@ STUDIE.addLang('en', {
 "Hangszerek": "Instruments",
 "✘ Nem.": "✘ No.",
 "🎵 Zene": "🎵 Music",
-"✘ Nem talált.": "✘ That’s not it."
+"✘ Nem talált.": "✘ That’s not it.",
+"magas": "high"
 });

@@ -8041,7 +8041,7 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-body { fill: #2563eb; stroke: #93c5fd; } :root:not([data-theme="light"]) .at-win { fill: #1e3a8a; stroke: #93c5fd; } :root:not([data-theme="light"]) .at-i-fill { fill: #1d4ed8; stroke: #93c5fd; } }
 :root[data-theme="dark"] .at-body { fill: #2563eb; stroke: #93c5fd; } :root[data-theme="dark"] .at-win { fill: #1e3a8a; stroke: #93c5fd; } :root[data-theme="dark"] .at-i-fill { fill: #1d4ed8; stroke: #93c5fd; }
 /* 🚗 Autótervező 2–3. rész: aerodinamika, motor */
-.at-hero-aero { background: linear-gradient(120deg, #0e7490, #1e3a8a); } .at-hero-motor { background: linear-gradient(120deg, #9a3412, #1e3a8a); }
+.at-hero-aero { background: linear-gradient(120deg, #0e7490, #1e3a8a); } .at-hero-motor { background: linear-gradient(120deg, #9a3412, #1e3a8a); } .at-hero-hajtas { background: linear-gradient(120deg, #3f6212, #1e3a8a); } .at-hero-ecu { background: linear-gradient(120deg, #6d28d9, #1e3a8a); }
 .at-eng { fill: #f97316; fill-opacity: .85; stroke: #9a3412; stroke-width: .8; } .at-engt { fill: #fff; font: 700 7px var(--font, sans-serif); pointer-events: none; }
 .at-bat { fill: #16a34a; fill-opacity: .85; stroke: #14532d; stroke-width: .8; } .at-emot { fill: #a855f7; stroke: #581c87; stroke-width: .8; }
 .at-aero { fill: none; stroke: #111827; stroke-width: 2.2; stroke-linecap: round; } .at-aero.fill { fill: #111827; stroke-width: 1; } .at-aero.thin { stroke-width: 1.2; } .at-aero.dash { stroke-dasharray: 3 2; stroke-width: 1.2; }
@@ -8086,3 +8086,32 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-i-oil { fill: #a16207; fill-opacity: .8; } .at-i-cell { fill: #16a34a; fill-opacity: .7; stroke: #14532d; } .at-i-nmc { fill: #2563eb; } .at-i-lfp { fill: #16a34a; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-aero { stroke: #e5e7eb; } :root:not([data-theme="light"]) .at-aero.fill { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-ln.s1 { stroke: #3b82f6; } :root:not([data-theme="light"]) .at-ln.s2 { stroke: #d97706; } :root:not([data-theme="light"]) .at-li.s1 { border-color: #3b82f6; } :root:not([data-theme="light"]) .at-li.s2 { border-color: #d97706; } :root:not([data-theme="light"]) .at-i-panel2 { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root:not([data-theme="light"]) .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; } }
 :root[data-theme="dark"] .at-aero { stroke: #e5e7eb; } :root[data-theme="dark"] .at-aero.fill { fill: #e5e7eb; } :root[data-theme="dark"] .at-ln.s1 { stroke: #3b82f6; } :root[data-theme="dark"] .at-ln.s2 { stroke: #d97706; } :root[data-theme="dark"] .at-li.s1 { border-color: #3b82f6; } :root[data-theme="dark"] .at-li.s2 { border-color: #d97706; } :root[data-theme="dark"] .at-i-panel2 { fill: #e5e7eb; } :root[data-theme="dark"] .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root[data-theme="dark"] .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; }
+/* 4–5. rész: fokozatok, térképszerkesztő, kockázatmérő */
+.at-ln.g0 { stroke: #1e3a8a; } .at-ln.g1 { stroke: #1d4ed8; } .at-ln.g2 { stroke: #2563eb; } .at-ln.g3 { stroke: #0891b2; } .at-ln.g4 { stroke: #0d9488; } .at-ln.g5 { stroke: #16a34a; } .at-ln.g6 { stroke: #65a30d; } .at-ln.g7 { stroke: #a16207; }
+.at-li.g0 { border-color: #1e3a8a; } .at-li.g1 { border-color: #1d4ed8; } .at-li.g2 { border-color: #2563eb; } .at-li.g3 { border-color: #0891b2; } .at-li.g4 { border-color: #0d9488; } .at-li.g5 { border-color: #16a34a; } .at-li.g6 { border-color: #65a30d; } .at-li.g7 { border-color: #a16207; }
+.at-ln.road { stroke: #d97706; stroke-width: 2.4; } .at-li.road { border-color: #d97706; } .at-ln.trac { stroke: #dc2626; stroke-dasharray: 6 4; stroke-width: 1.6; } .at-li.trac { border-color: #dc2626; border-top-style: dashed; }
+.at-hl { stroke-width: 1.4; stroke-dasharray: 5 3; } .at-hl.red { stroke: #dc2626; }
+.at-i-gear { fill: #9ca3af; stroke: #4b5563; stroke-width: 1; } .at-i-ring2 { fill: none; stroke: #6b7280; stroke-width: 3; } .at-i-red { stroke: #dc2626; stroke-width: 2; fill: none; }
+.at-i-tire.drv { stroke: #f97316; stroke-width: 2.5; } .at-i-tube.bad { stroke: #dc2626; }
+.at-ref { margin: 0; font-size: .88rem; padding: .5rem .7rem; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); }
+.at-map { display: grid; gap: 2px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); outline: none; overflow-x: auto; touch-action: manipulation; }
+.at-map:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+.at-mr { display: grid; grid-template-columns: 2.6rem repeat(8, minmax(2.1rem, 1fr)); gap: 2px; }
+.at-mr.cl .at-mc { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(0,0,0,.08) 5px 7px); }
+.at-mh { font-size: .68rem; color: var(--muted); text-align: center; align-self: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.at-mc { --h: 200; position: relative; font-size: .72rem; font-variant-numeric: tabular-nums; text-align: center; padding: .3rem 0; border-radius: 4px; cursor: pointer; user-select: none; color: #0f172a; background-color: hsl(var(--h), 75%, 84%); border: 1.5px solid transparent; line-height: 1.1; }
+.at-mc.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.at-mc.act { outline: 2px solid var(--fg); outline-offset: -1px; z-index: 1; }
+.at-mc.kn { border-color: #dc2626; box-shadow: inset 0 0 0 2px #dc2626; }
+.at-mc.md::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: #7c3aed; }
+.at-mc.op::before { content: ''; position: absolute; left: 0; bottom: 0; border-left: 7px solid #0284c7; border-top: 7px solid transparent; }
+.at-mc.sw { display: inline-block; width: 1rem; height: .8rem; padding: 0; vertical-align: -.1rem; margin: 0 .2rem 0 .5rem; cursor: default; }
+.at-mleg { margin: 0; font-size: .8rem; color: var(--muted); }
+.at-mbtn { display: flex; flex-wrap: wrap; gap: .35rem; }
+.at-risks { display: grid; gap: .35rem; margin-bottom: .4rem; }
+.at-risk { display: grid; grid-template-columns: minmax(7rem, 10rem) 1fr minmax(5rem, auto); gap: .5rem; align-items: center; font-size: .88rem; }
+.at-risk b { font-weight: 650; text-align: right; } .at-risk.lo .at-fb i { background: #16a34a; } .at-risk.mid .at-fb i { background: #d97706; } .at-risk.hi .at-fb i { background: #dc2626; }
+.at-table tr.on td { font-weight: 750; background: var(--accent-soft); }
+@media (max-width: 420px) { .at-mr { grid-template-columns: 2.1rem repeat(8, minmax(1.95rem, 1fr)); } .at-mc { font-size: .64rem; } .at-risk { grid-template-columns: 6.5rem 1fr auto; font-size: .82rem; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-mc { color: #f8fafc; background-color: hsl(var(--h), 45%, 30%); } :root:not([data-theme="light"]) .at-mr.cl .at-mc { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255,255,255,.1) 5px 7px); } :root:not([data-theme="light"]) .at-ln.g0, :root:not([data-theme="light"]) .at-li.g0 { stroke: #93c5fd; border-color: #93c5fd; } :root:not([data-theme="light"]) .at-ln.g1, :root:not([data-theme="light"]) .at-li.g1 { stroke: #60a5fa; border-color: #60a5fa; } :root:not([data-theme="light"]) .at-i-gear { fill: #6b7280; stroke: #d1d5db; } }
+:root[data-theme="dark"] .at-mc { color: #f8fafc; background-color: hsl(var(--h), 45%, 30%); } :root[data-theme="dark"] .at-mr.cl .at-mc { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255,255,255,.1) 5px 7px); } :root[data-theme="dark"] .at-ln.g0, :root[data-theme="dark"] .at-li.g0 { stroke: #93c5fd; border-color: #93c5fd; } :root[data-theme="dark"] .at-ln.g1, :root[data-theme="dark"] .at-li.g1 { stroke: #60a5fa; border-color: #60a5fa; } :root[data-theme="dark"] .at-i-gear { fill: #6b7280; stroke: #d1d5db; }

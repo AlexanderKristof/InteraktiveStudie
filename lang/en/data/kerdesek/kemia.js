@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "Lítium": "Lithium",
 "Nátrium": "Sodium",
 "Kálium": "Potassium",
-"Semmi": "Nothing"
+"Semmi": "Nothing",
+"Lineáris": "Linear"
 });

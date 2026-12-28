@@ -188,5 +188,7 @@ STUDIE.addLang('en', {
 "Hgmm": "mmHg",
 "kb.": "about",
 " M Ft": " M HUF",
-" LE": " hp"
+" LE": " hp",
+"↑": "↑",
+"bar": "bar"
 });

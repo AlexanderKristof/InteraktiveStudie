@@ -19,5 +19,7 @@ STUDIE.addLang('en', {
 "Egyik sem": "All",
 "Semmi": "Nothing",
 "sebesség": "speed",
-"felhajtóerő": "lift"
+"felhajtóerő": "lift",
+"tehetetlenség": "inertia",
+"hatásfok": "efficiency"
 });

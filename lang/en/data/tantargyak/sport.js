@@ -9,5 +9,6 @@ STUDIE.addLang('en', {
 "Együtt": "Together",
 "motiváció": "motivation",
 "Soha": "Never",
-"légellenállás": "drag"
+"légellenállás": "drag",
+"terhelés": "load"
 });

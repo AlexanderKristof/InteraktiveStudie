@@ -8,7 +8,7 @@ STUDIE.addLang('en', {
 "könnyű": "easy",
 "nehéz": "hard",
 "öt": "five",
-"kör": "circle",
+"kör": "lap",
 "négyzet": "square",
 "háromszög": "triangle",
 "hatszög": "hexagon",
@@ -56,5 +56,7 @@ STUDIE.addLang('en', {
 "év": "year",
 "narancs": "orange",
 "arany": "gold",
-"Szaturnusz": "Saturn"
+"Szaturnusz": "Saturn",
+" térkép": " map",
+"magas": "high"
 });
