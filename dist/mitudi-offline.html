@@ -8150,7 +8150,7 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v127</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v128</span>
     </a>
     <div class="search" role="search">
       <input id="search" type="search" placeholder="Keress bármire… (pl. processzor, Ohm, honfoglalás)" autocomplete="off" aria-label="Keresés">
@@ -10331,8 +10331,8 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/penz-widgets.js":"6fc075cc",
 "js/setup-szim.js":"ff12bc4d",
 "lang/en/js/setup-szim.js":"dd96f8e7",
-"js/autotervezo.js":"433f0ae1",
-"lang/en/js/autotervezo.js":"b74a2029"};
+"js/autotervezo.js":"ea6d1690",
+"lang/en/js/autotervezo.js":"a93059da"};
 
 </script>
   <script type="text/x-lazy" data-lazy="modulok" data-src="js/university.js">/* js/university.js */
@@ -183114,32 +183114,32 @@ STUDIE.addKresz({
    * A: homlokfelület (m²); cd: légellenállási tényező (alap); h: tömegközéppont magassága (mm); wf: tömeg elöl (arány);
    * tr: nyomtáv (m); dt: gumi külső átmérője (mm); price: ár kerék/gumi/fék nélkül (Ft); cf: kényelem-alap (0–10); ov: túlnyúlás elöl/hátul (cm) */
   var BODIES = [
-    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 7200000, cf: 6, ov: [85, 65],
+    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 9000000, cf: 6, ov: [85, 65],
       pro: [T('Kis tömeg és ár, könnyű parkolni'), T('Rövid tengelytáv → kis fordulókör'), T('Nagy csomagtérajtó, praktikus')],
       con: [T('Kisebb belső tér és csomagtér'), T('Hosszú úton zajosabb, rázósabb'), T('A levágott far miatt nem a legjobb Cd')],
       out: [[-85, 34], [-87, 58], [-78, 75], [-40, 82], [5, 90], [60, 140], ['R', -30, 146], ['R', 28, 136], ['R', 56, 114], ['R', 64, 84], ['R', 63, 34]],
       win: [[12, 94], [60, 135], ['R', -30, 141], ['R', 24, 131], ['R', 42, 106]] },
-    { id: 'szedan', ico: '🚘', n: T('Szedán (lépcsőshátú)'), s: T('Csendes, kényelmes, jó Cd'), m: 1200, wb: 275, ride: 135, A: 2.20, cd: 0.27, h: 520, wf: 0.58, tr: 1.56, dt: 650, price: 9300000, cf: 7.5, ov: [90, 105],
+    { id: 'szedan', ico: '🚘', n: T('Szedán (lépcsőshátú)'), s: T('Csendes, kényelmes, jó Cd'), m: 1200, wb: 275, ride: 135, A: 2.20, cd: 0.27, h: 520, wf: 0.58, tr: 1.56, dt: 650, price: 11600000, cf: 7.5, ov: [90, 105],
       pro: [T('Áramvonalas: kis légellenállás, autópályán takarékos'), T('Merev, zárt utastér: csendes'), T('Hosszú tengelytáv: nyugodt egyenesfutás')],
       con: [T('Nehezebb és drágább, mint a ferdehátú'), T('Kisebb csomagtér-nyílás'), T('Nagyobb fordulókör')],
       out: [[-90, 36], [-92, 58], [-84, 74], [-40, 82], [20, 88], [80, 138], ['R', -30, 145], ['R', 25, 138], ['R', 60, 100], ['R', 95, 98], ['R', 105, 88], ['R', 104, 36]],
       win: [[28, 92], [80, 134], ['R', -30, 140], ['R', 22, 134], ['R', 50, 104]] },
-    { id: 'kombi', ico: '🚙', n: T('Kombi'), s: T('Nagy csomagtér, családi'), m: 1260, wb: 275, ride: 140, A: 2.25, cd: 0.29, h: 535, wf: 0.56, tr: 1.56, dt: 650, price: 9900000, cf: 7.5, ov: [90, 110],
+    { id: 'kombi', ico: '🚙', n: T('Kombi'), s: T('Nagy csomagtér, családi'), m: 1260, wb: 275, ride: 140, A: 2.25, cd: 0.29, h: 535, wf: 0.56, tr: 1.56, dt: 650, price: 12400000, cf: 7.5, ov: [90, 110],
       pro: [T('Nagy, szögletes csomagtér'), T('Jobb tömegeloszlás (több tömeg hátul)'), T('A hosszú tető a légáramlásnak sem rossz')],
       con: [T('Nehezebb a szedánnál'), T('A nagy hátsó tér zúghat (dobhatás)'), T('Hosszabb, nehezebb parkolni')],
       out: [[-90, 36], [-92, 58], [-84, 74], [-40, 82], [20, 88], [80, 139], ['R', -5, 147], ['R', 95, 144], ['R', 108, 125], ['R', 110, 85], ['R', 108, 36]],
       win: [[28, 92], [80, 135], ['R', -5, 142], ['R', 92, 139], ['R', 100, 104]] },
-    { id: 'kupe', ico: '🏎️', n: T('Kupé'), s: T('Alacsony, sportos'), m: 1160, wb: 262, ride: 120, A: 2.00, cd: 0.29, h: 480, wf: 0.55, tr: 1.56, dt: 640, price: 10800000, cf: 5.5, ov: [88, 85],
+    { id: 'kupe', ico: '🏎️', n: T('Kupé'), s: T('Alacsony, sportos'), m: 1160, wb: 262, ride: 120, A: 2.00, cd: 0.29, h: 480, wf: 0.55, tr: 1.56, dt: 640, price: 13500000, cf: 5.5, ov: [88, 85],
       pro: [T('Alacsony tömegközéppont: jobb kanyarstabilitás'), T('Kis homlokfelület'), T('Két ajtó: merevebb karosszéria')],
       con: [T('Kicsi hátsó ülés, nehéz beszállni'), T('Rosszabb kilátás hátra'), T('Drágább, a biztosítás is')],
       out: [[-88, 34], [-90, 55], [-82, 70], [-40, 78], [15, 84], [90, 130], ['R', -45, 135], ['R', 30, 118], ['R', 75, 95], ['R', 85, 82], ['R', 84, 34]],
       win: [[22, 86], [88, 126], ['R', -45, 130], ['R', 26, 115], ['R', 50, 98]] },
-    { id: 'suv', ico: '🚐', n: T('SUV (szabadidő-autó)'), s: T('Magas, tágas, nehéz'), m: 1420, wb: 268, ride: 190, A: 2.65, cd: 0.34, h: 640, wf: 0.57, tr: 1.60, dt: 720, price: 11800000, cf: 7, ov: [92, 88],
+    { id: 'suv', ico: '🚐', n: T('SUV (szabadidő-autó)'), s: T('Magas, tágas, nehéz'), m: 1420, wb: 268, ride: 190, A: 2.65, cd: 0.34, h: 640, wf: 0.57, tr: 1.60, dt: 720, price: 14800000, cf: 7, ov: [92, 88],
       pro: [T('Magas üléspozíció, könnyű beszállás'), T('Nagy hasmagasság: földút, padka, kátyú'), T('Tágas belső tér')],
       con: [T('Magas tömegközéppont: többet dől, hamarabb csúszik'), T('Nagy homlokfelület: többet fogyaszt'), T('Nehéz: hosszabb féktáv, gyorsabb fékkopás')],
       out: [[-92, 45], [-95, 70], [-88, 92], [-45, 100], [10, 106], [60, 158], ['R', -10, 165], ['R', 70, 160], ['R', 86, 140], ['R', 88, 100], ['R', 86, 45]],
       win: [[18, 110], [60, 153], ['R', -10, 160], ['R', 68, 155], ['R', 78, 118]] },
-    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 11200000, cf: 5, ov: [80, 62],
+    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 14000000, cf: 5, ov: [80, 62],
       pro: [T('Nagyon könnyű, alacsony, jó tömegeloszlás'), T('Rövid tengelytáv: fürge'), T('Nyitott tető: élmény')],
       con: [T('Tető nélkül kevésbé merev a karosszéria'), T('Nyitva nagy a légellenállás és a zaj'), T('Borulásvédelem: bukókeret kell')],
       out: [[-80, 32], [-82, 52], [-74, 66], [-35, 74], [40, 80], [70, 112], [80, 112], [72, 84], ['R', -40, 84], ['R', -30, 102], ['R', -22, 102], ['R', -16, 84], ['R', 40, 84], ['R', 60, 78], ['R', 62, 32]],
@@ -183260,7 +183260,7 @@ STUDIE.addKresz({
   ];
   var HBS = [
     { id: 'integr', ico: '🅿️', n: T('A nyeregbe / dobba építve'), s: T('Gyári megoldás'), price: 0, dm: 0,
-      pro: [T('Egyszerű, olcsó, nincs külön alkatrész')], con: [T('Csak dobféknél vagy 1–2 dugattyús úszónyeregnél működik')] },
+      pro: [T('Egyszerű, olcsó, nincs külön alkatrész')], con: [T('Általában csak dobféknél vagy 1–2 dugattyús úszónyeregnél oldható meg')] },
     { id: 'kulon', ico: '➕', n: T('Külön kézifék-egység'), s: T('Kis dob a tárcsakalapban vagy külön nyereg'), price: 180000, dm: 1.5,
       pro: [T('Nagy, fix nyereg mellett is van kézifék')], con: [T('+1,5 kg kerekenként, drágább, több szerelés')] },
     { id: 'nincs', ico: '🚫', n: T('Nincs rögzítőfék'), s: T('Csak versenyautóban'), price: 0, dm: 0, track: true,
@@ -183335,11 +183335,11 @@ STUDIE.addKresz({
     { id: 'turbo', ico: '🌀', n: T('Benzin, turbó'), s: T('Kis motorból nagy nyomaték'), bmep: 13.0, boost: 1.0, kc: 0.87, eta: 0.38, pk: 0.40, shape: 'tb', fuel: 'b',
       pro: [T('Kisebb lökettérfogatból sok nyomaték (downsizing)'), T('Széles nyomatéksáv, magasban is alig veszít'), T('Résztereléskor takarékos')], con: [T('Turbólyuk: alacsony fordulaton késve „jön” a nyomaték'), T('Nagy hőterhelés: töltőlevegő-hűtő (intercooler), jó olaj kell'), T('Bonyolultabb, drágább; a turbó kopó alkatrész')] },
     { id: 'dizel', ico: '🛢️', n: T('Dízel (turbó)'), s: T('Nagy nyomaték alul, takarékos'), bmep: 10.0, boost: 1.3, kc: 0.95, eta: 0.44, pk: 0.08, shape: 'd', fuel: 'd',
-      pro: [T('Nagy nyomaték már 1500–2000/min-nél: jó vontatásra, autópályára'), T('A legjobb hatásfok a belsőégésűek közt: kevesebb fogyasztás'), T('Hosszú utakon nagyon gazdaságos')], con: [T('Alacsony fordulathatár (kb. 4500–5000/min)'), T('Nehezebb, drágább; részecskeszűrő, AdBlue (NOx-csökkentés)'), T('Városban, rövid utakon eltömődik a részecskeszűrő!')] },
+      pro: [T('Nagy nyomaték már 1500–2000/min-nél: jó vontatásra, autópályára'), T('A legjobb hatásfok a belsőégésűek közt: kevesebb fogyasztás'), T('Hosszú utakon nagyon gazdaságos')], con: [T('Alacsony fordulathatár (kb. 4500–5000/min)'), T('Nehezebb, drágább; részecskeszűrő, AdBlue (NOx-csökkentés)'), T('Városban, rövid utakon eltömődhet a részecskeszűrő!')] },
     { id: 'hibrid', ico: '🔋', n: T('Hibrid (benzin + villany)'), s: T('Városban a legtakarékosabb benzines'), bmep: 11.5, boost: 0, kc: 1, eta: 0.41, pk: 0.20, shape: 'na', fuel: 'b',
-      pro: [T('Fékezéskor visszatölt, városban sokszor villannyal megy'), T('A benzinmotor mindig jó hatásfokú pontban jár (Atkinson-ciklus)'), T('Nincs töltőkábel: magától töltődik')], con: [T('+90–100 kg (villanymotor, kis akku, inverter)'), T('Autópályán alig takarékosabb a sima benzinesnél'), T('Bonyolultabb, drágább')] },
+      pro: [T('Fékezéskor visszatölt, városban sokszor villannyal megy'), T('A benzinmotor többnyire jó hatásfokú pontban jár (Atkinson-ciklus)'), T('Nincs töltőkábel: magától töltődik')], con: [T('+90–100 kg (villanymotor, kis akku, inverter)'), T('Autópályán alig takarékosabb a sima benzinesnél'), T('Bonyolultabb, drágább')] },
     { id: 'ev', ico: '⚡', n: T('Elektromos'), s: T('Nyomaték 0-tól, helyben nincs kibocsátás'), fuel: 'e',
-      pro: [T('Teljes nyomaték 0 fordulattól, csendes, nincs váltás'), T('Nagyon jó hatásfok (~85–90%), visszatöltés fékezéskor'), T('Kevés kopó alkatrész, olcsó szerviz')], con: [T('Nehéz akkumulátor (több száz kg)'), T('Autópályán és télen jóval kisebb a hatótáv'), T('Töltés: percek helyett tíz-húsz percek; drága akku')] }
+      pro: [T('Teljes nyomaték 0 fordulattól, csendes, nincs váltás'), T('Nagyon jó hatásfok (~85–90%), visszatöltés fékezéskor'), T('Kevés kopó alkatrész, olcsó szerviz')], con: [T('Nehéz akkumulátor (több száz kg)'), T('Autópályán és télen jóval kisebb a hatótáv'), T('Töltés: tankolás (pár perc) helyett gyorstöltőn is kb. 20–40 perc; drága akku')] }
   ];
   /* Hengerelrendezések. rng: hengerűrtartalom (l); bal: kiegyensúlyozottság 0–10; len×wid: méret (cm); ma + mb·V: alapmotor-tömeg (kg, alu blokk, szívó);
    * p0 + pl·V: ár (Ft); fk: súrlódás-szorzó; spark: gyertyacsere munkaóra; tr: keresztben beépíthető?; size: motortér-igény; fr: tömeg elöl (arány); hs: tömegközéppont a hasmagasság felett (mm) */
@@ -183347,15 +183347,15 @@ STUDIE.addKresz({
     { id: 'r3', ico: '⚪', cyl: 3, n: T('Soros 3'), s: T('Kicsi, könnyű, olcsó'), rng: [0.9, 1.5], def: 1.0, bal: 4, len: 45, wid: 60, ma: 55, mb: 30, p0: 600000, pl: 500000, fk: 0.92, spark: 0.4, tr: 'igen', size: 1, fr: 0.92, hs: 330, snd: T('berregő, kicsit rázós alapjáraton'),
       pro: [T('A legkisebb súrlódás és tömeg: városban takarékos'), T('Olcsó, rövid, könnyen elfér keresztben')], con: [T('Elsőrendű billegő nyomaték: rezeg (kiegyensúlyozó tengely segít)'), T('Nagyobb hengerenkénti térfogat: kevésbé pörgős')], sz: T('3 gyertya, könnyen hozzáférhető; kevés alkatrész.') },
     { id: 'r4', ico: '⚪', cyl: 4, n: T('Soros 4'), s: T('A leggyakoribb'), rng: [1.2, 2.5], def: 1.4, bal: 5, len: 55, wid: 60, ma: 50, mb: 32, p0: 900000, pl: 600000, fk: 1.0, spark: 0.5, tr: 'igen', size: 1.5, fr: 0.92, hs: 330, snd: T('egyszerű, zümmögő; magas fordulaton „búg”'),
-      pro: [T('Olcsó, egyszerű, mindenhol szerelik'), T('Keresztben elfér, rövid motortér')], con: [T('Másodrendű rezgés (kétszeres fordulatszámmal): 2 l fölött kiegyensúlyozó tengely kell'), T('Nagy térfogatnál érdes, ezért ritka 2,5 l fölött')], sz: T('Minden egy sorban, felülről elérhető – a legolcsóbb szerelni.') },
+      pro: [T('Olcsó, egyszerű, mindenhol szerelik'), T('Keresztben elfér, rövid motortér')], con: [T('Másodrendű rezgés (kétszeres fordulatszámmal): kb. 2 l fölött gyakran kiegyensúlyozó tengely kell'), T('Nagy térfogatnál érdes, ezért ritka 2,5 l fölött')], sz: T('Minden egy sorban, felülről elérhető – a legolcsóbb szerelni.') },
     { id: 'r5', ico: '⚪', cyl: 5, n: T('Soros 5'), s: T('Ritka, jellegzetes hang'), rng: [2.0, 2.5], def: 2.5, bal: 7, len: 65, wid: 60, ma: 70, mb: 38, p0: 2600000, pl: 800000, fk: 1.05, spark: 0.8, tr: 'szuk', size: 2, fr: 0.9, hs: 335, snd: T('jellegzetes, kissé „aszimmetrikus” hörgés'),
       pro: [T('Simább, mint a soros 4, rövidebb, mint a soros 6'), T('Nagyon jellegzetes hang')], con: [T('Keresztben csak szűkösen fér el'), T('Kis billegő nyomaték marad; ritka, drága alkatrészek')], sz: T('Felülről elérhető, de hosszú: a hátsó henger a válaszfal közelében van.') },
     { id: 'r6', ico: '⚪', cyl: 6, n: T('Soros 6'), s: T('Tökéletesen kiegyensúlyozott'), rng: [2.5, 3.5], def: 3.0, bal: 10, len: 80, wid: 60, ma: 80, mb: 35, p0: 3500000, pl: 1000000, fk: 1.08, spark: 1.0, tr: 'nem', size: 2.5, fr: 0.82, hs: 340, snd: T('selymes, egyenletes, „turbinaszerű”'),
-      pro: [T('Első- és másodrendben is kiegyensúlyozott: nincs rezgés'), T('Egy hengerfej: egyszerűbb, mint a V6')], con: [T('Hosszú: csak hosszában fér el (hátsó- vagy összkerékhajtás)'), T('Hosszú orr, a tömeg előre kerül')], sz: T('Egy sorban, felülről jól elérhető; hosszú főtengely.') },
+      pro: [T('Első- és másodrendben is kiegyensúlyozott: nincs rezgés'), T('Egy hengerfej: egyszerűbb, mint a V6')], con: [T('Hosszú: szinte mindig hosszában építik be (keresztben csak nagyon szűkösen fér el)'), T('Hosszú orr, a tömeg előre kerül')], sz: T('Egy sorban, felülről jól elérhető; hosszú főtengely.') },
     { id: 'v6', ico: '🔺', cyl: 6, n: 'V6', s: T('Rövid, 6 henger'), rng: [2.5, 4.0], def: 3.0, bal: 7, len: 55, wid: 70, ma: 70, mb: 30, p0: 2800000, pl: 1000000, fk: 1.1, spark: 2.5, tr: 'igen', size: 2, fr: 0.9, hs: 330, snd: T('mély, kicsit érdes'),
       pro: [T('Rövid: keresztben is elfér'), T('6 henger simasága kis helyen')], con: [T('Nem tökéletesen kiegyensúlyozott: gyakran kiegyensúlyozó tengely kell'), T('Két hengerfej, két vezérlés: drágább'), T('A hátsó hengersor gyertyái nehezen érhetők el')], sz: T('A hátsó (válaszfal felőli) sor gyertyáihoz keresztbe építve gyakran a szívócsövet is le kell szerelni.') },
     { id: 'v8', ico: '🔺', cyl: 8, n: 'V8', s: T('Nagy nyomaték, mély hang'), rng: [3.5, 6.5], def: 5.0, bal: 8, len: 65, wid: 75, ma: 100, mb: 25, p0: 8000000, pl: 1500000, fk: 1.15, spark: 2.0, tr: 'nem', size: 3, fr: 0.82, hs: 330, snd: T('mély, dübörgő „bugyogás”'),
-      pro: [T('Nagy teljesítmény és nyomaték, viszonylag rövid'), T('Keresztsíkú főtengellyel jól kiegyensúlyozott')], con: [T('Nehéz, sokat fogyaszt, drága'), T('Széles: hosszában kell beépíteni')], sz: T('8 gyertya, két hengerfej; a motortér zsúfolt, sok munkaóra.') },
+      pro: [T('Nagy teljesítmény és nyomaték, viszonylag rövid'), T('Keresztsíkú főtengellyel jól kiegyensúlyozott')], con: [T('Nehéz, sokat fogyaszt, drága'), T('Széles: szinte mindig hosszában építik be')], sz: T('8 gyertya, két hengerfej; a motortér zsúfolt, sok munkaóra.') },
     { id: 'v10', ico: '🔺', cyl: 10, n: 'V10', s: T('Magas fordulat, sikító hang'), rng: [4.5, 6.0], def: 5.2, bal: 8, len: 75, wid: 75, ma: 120, mb: 22, p0: 15000000, pl: 2000000, fk: 1.2, spark: 3.0, tr: 'nem', size: 3.5, fr: 0.8, hs: 330, snd: T('magas, éles, „sikoltó”'),
       pro: [T('Kis hengerek: magas fordulat, nagy teljesítmény'), T('Különleges hang')], con: [T('Hosszú, nehéz, nagyon drága'), T('Kis billegő nyomaték marad'), T('Nagy fogyasztás')], sz: T('Sportautókban; drága, szakműhelyi szerviz.') },
     { id: 'v12', ico: '🔺', cyl: 12, n: 'V12', s: T('A legsimább'), rng: [5.0, 7.0], def: 6.5, bal: 10, len: 85, wid: 75, ma: 140, mb: 22, p0: 25000000, pl: 2500000, fk: 1.25, spark: 4.0, tr: 'nem', size: 3.5, fr: 0.8, hs: 335, snd: T('nagyon sima, magas „sikoltás”'),
@@ -183363,7 +183363,7 @@ STUDIE.addKresz({
     { id: 'w12', ico: '🔻', cyl: 12, n: 'W12', s: T('12 henger rövid helyen'), rng: [5.5, 6.5], def: 6.0, bal: 9, len: 55, wid: 78, ma: 150, mb: 16, p0: 22000000, pl: 2500000, fk: 1.3, spark: 6.0, tr: 'nem', size: 3, fr: 0.85, hs: 340, snd: T('tompa, egyenletes „suhogás”'),
       pro: [T('12 henger egy V8 hosszán (két szűk V egymás mellett)'), T('Sima járás, nagy nyomaték')], con: [T('Nagyon bonyolult, nehéz, széles'), T('Sok hő egy kis helyen'), T('A szerelés gyakran a motor kiemelésével jár')], sz: T('A gyertyák, tekercsek egy része csak nagy bontással érhető el.') },
     { id: 'b4', ico: '↔️', cyl: 4, n: T('Boxer 4'), s: T('Lapos, alacsony súlypont'), rng: [1.6, 2.5], def: 2.0, bal: 8, len: 50, wid: 80, ma: 55, mb: 32, p0: 1600000, pl: 700000, fk: 1.05, spark: 2.0, tr: 'nem', size: 1.5, fr: 0.95, hs: 250, snd: T('jellegzetes, egyenetlen „brummogás”'),
-      pro: [T('Lapos: alacsony tömegközéppont'), T('Elsőrendben kiegyensúlyozott, nincs másodrendű rezgés')], con: [T('Széles: a gyertyákhoz, fékekhez nehéz hozzáférni'), T('Két hengerfej: drágább, mint a soros 4')], sz: T('A gyertyák oldalt, a hossztartók mellett vannak: szűk hely.') },
+      pro: [T('Lapos: alacsony tömegközéppont'), T('Az első- és másodrendű erők kioltják egymást (csak kis billegés marad)')], con: [T('Széles: a gyertyákhoz, fékekhez nehéz hozzáférni'), T('Két hengerfej: drágább, mint a soros 4')], sz: T('A gyertyák oldalt, a hossztartók mellett vannak: szűk hely.') },
     { id: 'b6', ico: '↔️', cyl: 6, n: T('Boxer 6'), s: T('Lapos, sima, pörgős'), rng: [2.7, 4.0], def: 3.0, bal: 10, len: 65, wid: 85, ma: 75, mb: 32, p0: 4000000, pl: 1000000, fk: 1.1, spark: 2.0, tr: 'nem', size: 2.5, fr: 0.9, hs: 250, snd: T('magas, fémes, gyorsan pörgő'),
       pro: [T('Tökéletesen kiegyensúlyozott és alacsony'), T('Rövidebb, mint a soros 6')], con: [T('Nagyon széles, drága'), T('Szerelésnél gyakran a motort le kell engedni')], sz: T('Hátul vagy középen beépítve gyakori; itt elöl, hosszában.') }
   ];
@@ -183452,7 +183452,7 @@ STUDIE.addKresz({
     { id: '5', ico: '5', n: T('5 fokozat'), s: T('Klasszikus kompromisszum'), pro: [T('Kisebb ugrások, mint a 4 fokozatnál'), T('Az 5. már takarékossági fokozat')], con: [T('130 km/h-n még elég magas a fordulat')] },
     { id: '6', ico: '6', n: T('6 fokozat'), s: T('Ma a leggyakoribb'), pro: [T('Jobb rugalmasság és fogyasztás'), T('Alacsonyabb fordulat autópályán: csendesebb')], con: [T('Kicsit drágább, többet kell váltani'), T('A 6. fokozatban gyenge a gyorsulás (rugalmasság)')] },
     { id: '7', ico: '7', n: T('7 fokozat'), s: T('Főleg duplakuplungos'), pro: [T('Kis ugrások: a motor mindig a jó tartományban'), T('Hosszú utolsó fokozat: takarékos')], con: [T('Bonyolultabb, nehezebb, drágább')] },
-    { id: '8', ico: '8', n: T('8 fokozat'), s: T('Modern automata'), pro: [T('Nagyon alacsony fordulat 130 km/h-n'), T('Nagy áttételi tartomány: erős indulás és takarékos utazás')], con: [T('Sok váltás, a vezérlés „keresgélhet”'), T('Csak automatában, drága')] }
+    { id: '8', ico: '8', n: T('8 fokozat'), s: T('Modern automata'), pro: [T('Nagyon alacsony fordulat 130 km/h-n'), T('Nagy áttételi tartomány: erős indulás és takarékos utazás')], con: [T('Sok váltás, a vezérlés „keresgélhet”'), T('Csak automatában vagy duplakuplungosban, drága')] }
   ];
   var RATIOS = [
     { id: 'rovid', ico: '⏩', n: T('Rövid áttétel'), s: T('Fürge, de pörög'), f: 1.13, pro: [T('Erősebb gyorsulás, jobb rugalmasság'), T('Pályán a motor a csúcsteljesítmény közelében marad')], con: [T('Autópályán magas fordulat: zajos, többet fogyaszt'), T('Előbb éri el a fordulathatárt: alacsonyabb végsebesség lehet'), T('Több váltás')] },
@@ -183467,7 +183467,7 @@ STUDIE.addKresz({
     { id: 'rwd', ico: '⬇️', n: T('Hátsókerék-hajtás'), s: T('Kardántengely hátra'), dm: 15, p: 200000, eta: 0.985, etaC: 0.985,
       pro: [T('Gyorsításkor a súly a hajtott kerékre kerül: jobb tapadás'), T('Tisztább kormányzás, jobb tömegeloszlás'), T('Erős motorhoz, sportautóhoz ideális')], con: [T('Csúszós úton a far kicsúszhat'), T('Kardánalagút: kevesebb hely bent'), T('Kicsit nehezebb, drágább')] },
     { id: 'awd', ico: '🔄', n: T('Összkerék – állandó'), s: T('Mindig mind a négy kerék hajt'), dm: 75, p: 1300000, eta: 0.955, etaC: 0.96, sh: 0.98,
-      pro: [T('A legjobb tapadás: erős motorral a leggyorsabb indulás'), T('Hóban, sárban, vizes úton biztos')], con: [T('+70–80 kg, drágább'), T('Több súrlódás: kb. 3–5%-kal több fogyasztás'), T('A fékezésen és a kanyarsebességen nem segít!')] },
+      pro: [T('A legjobb tapadás: erős motorral a leggyorsabb indulás'), T('Hóban, sárban, vizes úton biztos')], con: [T('+70–80 kg, drágább'), T('Több súrlódás: kb. 3–5%-kal több fogyasztás'), T('A fékezésen és a kanyar közepén nem segít (csak gyorsításkor)!')] },
     { id: 'awdk', ico: '🔀', n: T('Összkerék – kapcsolható'), s: T('Elöl hajt, csúszáskor kapcsol hátra'), dm: 58, p: 900000, eta: 0.97, etaC: 0.99, sh: 0.94,
       pro: [T('Ha nem kell, szinte elsőkerekesként fogyaszt'), T('Induláskor, csúszós úton összkerekes')], con: [T('A hátsó tengely kicsit késve kapcsol'), T('+55–60 kg, a tengelykapcsoló szervizigényes')] }
   ];
@@ -183491,7 +183491,7 @@ STUDIE.addKresz({
     { id: '95', ico: '⛽', n: T('95-ös benzin'), s: T('Erre hangolták gyárilag'), ron: 95, ft: 600, pro: [T('Olcsó, mindenhol kapható')], con: [T('A legkisebb kopogási tartalék')] },
     { id: '98', ico: '⛽', n: T('98-as benzin'), s: T('Prémium'), ron: 98, ft: 680, pro: [T('Kb. 2–3°-kal nagyobb kopogási határ'), T('A kopogásszabályozás kicsit előrébb engedi a gyújtást')], con: [T('Drágább; gyári térképpel alig érezhető a különbség')] },
     { id: '100', ico: '⛽', n: T('100-as benzin'), s: T('A legjobb közúti'), ron: 100, ft: 720, pro: [T('Kb. 4–5°-kal nagyobb kopogási határ: sportos térképhez')], con: [T('Drága, nem minden kúton kapható')] },
-    { id: 'verseny', ico: '🏁', n: T('Versenybenzin'), s: T('~102 oktán, pályára'), ron: 102, ft: 1600, track: true, pro: [T('A legnagyobb kopogási tartalék: agresszív előgyújtás és töltőnyomás')], con: [T('Nagyon drága, csak külön beszerezhető'), T('Nem közúti szabványú üzemanyag: a katalizátort, lambdaszondát károsíthatja')] }
+    { id: 'verseny', ico: '🏁', n: T('Versenybenzin'), s: T('~102 oktán, pályára'), ron: 102, ft: 2500, track: true, pro: [T('A legnagyobb kopogási tartalék: agresszív előgyújtás és töltőnyomás')], con: [T('Nagyon drága, csak külön beszerezhető'), T('Nem közúti szabványú üzemanyag; az ólmos fajta a katalizátort és a lambdaszondát is tönkreteszi')] }
   ];
   var PEDALS = [
     { id: 'lin', ico: '📏', n: T('Lineáris'), s: T('Gyári'), city: 1, road: 1, pro: [T('Kiszámítható: a pedál útjával arányos a nyomaték')], con: [T('Sem különösen finom, sem különösen „éles”')] },
@@ -183510,7 +183510,7 @@ STUDIE.addKresz({
   var PROFILES = [
     { id: 'gyari', ico: '🏭', n: T('Gyári'), s: T('Az eredeti beállítás'), pro: [T('Hosszú élettartam, garancia, kibocsátás rendben'), T('Biztonsági tartalék minden üzemanyagra és hőmérsékletre')], con: [T('Nem a legnagyobb teljesítmény')] },
     { id: 'eco', ico: '🌱', n: T('Takarékos'), s: T('Kicsit kevesebb erő'), pro: [T('Finomabb pedál, kisebb töltőnyomás / adagolás: kicsit kevesebb fogyasztás'), T('Kíméli a motort')], con: [T('Kisebb teljesítmény, a megtakarítás csak néhány %')] },
-    { id: 'sport', ico: '🔥', n: T('Sport (közúti, mérsékelt)'), s: T('98-as benzinnel'), pro: [T('Kb. 10–15% több teljesítmény, élénkebb pedál')], con: [T('Rövidebb élettartam, több hő; 98-as benzin kell'), T('Közúton a műszaki adatok módosítását be kell jelenteni')] },
+    { id: 'sport', ico: '🔥', n: T('Sport (közúti, mérsékelt)'), s: T('98-as benzinnel'), pro: [T('Turbós motornál kb. 10–15% több teljesítmény (szívónál csak néhány %), élénkebb pedál')], con: [T('Rövidebb élettartam, több hő; 98-as benzin kell'), T('Közúton a műszaki adatok módosítását általában be kell jelenteni')] },
     { id: 'palya', ico: '🏁', n: T('Pálya (agresszív)'), s: T('100-as / versenybenzinnel'), track: true, pro: [T('A legnagyobb teljesítmény, rajtautomatika, sport kipörgésgátló')], con: [T('Sokkal nagyobb hő- és mechanikai terhelés, rövid élettartam'), T('Kibocsátás és zaj: közútra nem való')] }
   ];
 
@@ -183970,6 +183970,8 @@ STUDIE.addKresz({
     var GB = gearsOf(c, E, ts.dt / 2000), DRV = E.ev ? { id: E.drive, dm: 0, p: 0, eta: 1, etaC: 1 } : byId(DRIVES, c.drv), LD = byId(LDIFFS, c.ldiff);
     m.GB = GB; m.DRV = DRV; m.LD = LD;
     var dlM = GB.dm + DRV.dm + LD.dm, dlF = GB.dm * 0.9 + DRV.dm * 0.35 + LD.dm * (DRV.id === 'fwd' ? 1 : DRV.id === 'rwd' ? 0 : 0.5);
+    /* hátsókerekesnél a váltó a kardánalagútba, a differenciálmű a hátsó tengelyre kerül (~40 kg „hátra”); hosszmotor elsőkerék-hajtással: a motor az első tengely elé kerül */
+    if (!E.ev) dlF += (DRV.id === 'rwd' ? -40 : DRV.id === 'awd' || DRV.id === 'awdk' ? -15 : 0) + (DRV.id === 'fwd' && E.L.tr === 'nem' ? 30 : 0);
     var dM = E.sys - BS.sys + AE.m + (m.rebuild ? 25 : 0) + dlM, mOld = m.mass, Ms = B.m - saveB - saveP + CG.dm + U.dm;
     m.mass = mOld + dM; mTot = m.mass + DRIVER;
     m.wf = clamp((m.wf * mOld + E.front - BS.front + AE.mf + (m.rebuild ? 20 : 0) + dlF) / m.mass, 0.35, 0.72);
@@ -184077,7 +184079,9 @@ STUDIE.addKresz({
     /* hajtott tengely: gyorsításkor a súly hátra tolódik, ΔF/(m·g) ≈ (a/g)·h/L – a tengelytáv (1. rész) is számít */
     m.drive = DRV.id;
     var wt = 0.28 * (m.h / 1000) / L; m.wt = wt;
-    var dShare = m.drive === 'awd' ? 0.98 : m.drive === 'awdk' ? 0.94 : m.drive === 'rwd' ? 1 - m.wf + wt : m.wf - wt;
+    /* a tapadási határon a súlyátadás a valódi gyorsulással nő: hátsókerekes a = μ(1−φ)/(1 − μ·h/L), elsőkerekes a = μφ/(1 + μ·h/L) */
+    var hL = (m.h / 1000) / L, aRw = muLong * (1 - m.wf) / Math.max(0.3, 1 - muLong * hL), aFw = muLong * m.wf / (1 + muLong * hL);
+    var dShare = m.drive === 'awd' ? 0.98 : m.drive === 'awdk' ? 0.94 : m.drive === 'rwd' ? Math.min(0.98, 1 - m.wf + aRw * hL) : m.wf - aFw * hL;
     var drive = mTot * G * dShare * muLong, TCx = byId(TCS, ecu.tc), awdF = m.drive === 'awd' || m.drive === 'awdk';
     var tracS = drive * LD.fS * TCx.fS, tracL = drive * (awdF ? Math.min(1, LD.fL + 0.06) : LD.fL) * TCx.fL;   /* egyenesben / kanyarból kigyorsítva (differenciálmű, kipörgésgátló) */
     m.tracLim = drive; m.tracS = tracS;
@@ -184227,7 +184231,7 @@ STUDIE.addKresz({
       else if (b.mat === 'cc') dLife = (trk ? 30000 : 200000);
       else dLife = trk ? 3000 : 6000;                                           /* szén-szén: oxidáció */
       var padP = b.mat === 'vas' ? PD.p : b.mat === 'cc' ? 180000 : 350000;
-      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 1800000 : 3500000) * sq(b.d / 350);
+      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 3000000 : 4500000) * sq(b.d / 350);
       out.padLife = life; out.discLife = dLife;
       out.cost = (padP + pc.t * LABOR) / life * 10000 + (discP + 1.4 * LABOR) / dLife * 10000;
       return out;
@@ -184268,7 +184272,7 @@ STUDIE.addKresz({
     /* --- összár --- */
     function brakePrice(b) {
       if (b.type === 'dob') return 2 * 26000 * sq(b.d / 228) + 2 * 25000;
-      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 1800000 : 3500000) * sq(b.d / 350);
+      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 3000000 : 4500000) * sq(b.d / 350);
       return discP + 2 * PISTONS[b.pist].p + (b.mat === 'vas' ? PD.p : 200000);
     }
     m.price = B.price + CH.price + PN.price + U.price + CG.price + 30000 * (c.wb - B.wb) +
@@ -184347,7 +184351,7 @@ STUDIE.addKresz({
     if (ecu.launch === 'be' && road) add('info', T('🚦 Rajtautomatika közúton: a gyakori teljes gázas rajt a kuplungot, a féltengelyeket és a gumit gyorsan koptatja.'));
     if (ecu.tc === 'ki' && road) add('warn', T('⚠️ Kikapcsolt kipörgésgátló közúton: vizes, havas úton könnyen kipörög, megcsúszik az autó.'));
     if (E.ev) {
-      if (E.evp > 1 && road) add('warn', T('📝 A villanyautó teljesítményének növelése a műszaki adatok módosítása: közúton be kell jelenteni, a garancia és a biztosítás szempontjából is számít.'));
+      if (E.evp > 1 && road) add('warn', T('📝 A villanyautó teljesítményének növelése a műszaki adatok módosítása: közúton általában be kell jelenteni, a garancia és a biztosítás szempontjából is számít.'));
       if (E.evp > 1) add('warn', T('🌡️ 100% fölötti teljesítménykorlát: a motor, az inverter és az akku jobban melegszik – pályán hamarabb visszaszabályoz.'));
       if (E.batT > 55) add('warn', T('🔋 {t} °C-os akku-hőhatár: tovább megy teljes erővel, de a magas hőmérséklet gyorsítja az akku öregedését.', { t: E.batT }));
       return;
@@ -184358,7 +184362,7 @@ STUDIE.addKresz({
     if (Z.tover > 0.01) add('warn', T('🌀 A kért töltőnyomást a turbó nem tudja előállítani (a kompresszor határán túl van): csak a hő és a fordulat nő.'));
     if (Z.smokeLim) add('info', T('💨 A füstkorlát levágja a befecskendezett mennyiséget: kevés a levegő ennyi gázolajhoz (több töltőnyomás kellene).'));
     if (E.dz && Z.soot > 0.08) add(road ? 'warn' : 'info', T('💨 Füstös beállítás (λ ≈ {l}): sok korom, a részecskeszűrő gyorsan telítődik.', { l: num(Z.lmin, 2) }));
-    if (ecu.oct === 'verseny' && road) add('warn', T('⛽ Versenybenzin közúton: nem közúti szabványú üzemanyag (a katalizátort, lambdaszondát károsíthatja), és nagyon drága.'));
+    if (ecu.oct === 'verseny' && road) add('warn', T('⛽ Versenybenzin közúton: nem közúti szabványú üzemanyag (az ólmos fajta a katalizátort, lambdaszondát is tönkreteszi), és nagyon drága.'));
     if (Z.mod) {
       if (road) {
         add('warn', T('📝 Módosított motorvezérlés: a teljesítmény (és a kibocsátás) változása a műszaki adatok módosítása – közúton általában be kell jelenteni, vizsgáltatni; a gyári garancia elveszhet, a biztosítónak is jelezni kell.'));
@@ -184383,12 +184387,12 @@ STUDIE.addKresz({
     if (m.tpeak > 650) add('warn', T('🔥 Az első tárcsa {t} °C-ra melegszik: a fékfolyadék felforrhat, a pedál „elmegy” – nagyobb, hűtött tárcsa vagy hőállóbb betét kell.', { t: Math.round(m.tpeak) }));
     if (road) {
       if (c.tire === 'slick') add('fail', T('⛔ Slick gumi: nincs mintázata és közúti jóváhagyása – közúton tilos, vizes úton életveszélyes.'));
-      if (!m.hbOk && c.hb === 'integr') add('fail', T('⛔ Nincs működő rögzítőfék (kézifék): a 4–6 dugattyús fix nyereg nem tartalmaz kézifék-mechanikát, külön egység kell.'));
+      if (!m.hbOk && c.hb === 'integr') add('fail', T('⛔ Nincs működő rögzítőfék (kézifék): a 4–6 dugattyús fix nyeregben általában nincs kézifék-mechanika, külön egység kell.'));
       if (c.hb === 'nincs') add('fail', T('⛔ Közúti autóban kötelező a működő rögzítőfék.'));
       if (c.f.mat === 'szsz' || c.r.mat === 'szsz') add('fail', T('⛔ Szén-szén fék: hidegen alig fog, közúti jóváhagyása általában nincs – utcán veszélyes.'));
       if (c.chassis === 'cso') add('fail', T('⛔ Csővázas, egyedi építésű váz: nincs gyűrődő zónája, az ütközésvédelmi követelményeket ebben a formában nem teljesíti – így forgalomba nem helyezhető.'));
-      if (c.spacer > 25) add('fail', T('⛔ Kilógó kerék: {s} mm-es nyomtávszélesítésnél a kerék kilóg a sárvédő alól (a futófelületet takarni kell).', { s: c.spacer }));
-      if (c.ride < 90) add('fail', T('⛔ Túl alacsony hasmagasság ({r} mm): fekvőrendőrön, kátyún felül, a műszaki vizsgán nem menne át.', { r: c.ride }));
+      if (c.spacer > 25) add('fail', T('⛔ Kilógó kerék: {s} mm-es nyomtávszélesítésnél a kerék valószínűleg kilóg a sárvédő alól – közúton a futófelületet a sárvédőnek takarnia kell.', { s: c.spacer }));
+      if (c.ride < 90) add('fail', T('⛔ Túl alacsony hasmagasság ({r} mm): fekvőrendőrön, kátyún felül, a műszaki vizsgán valószínűleg gond lesz. (A 90 mm itt becsült határ, nem jogszabályi szám.)', { r: c.ride }));
       else if (c.ride < B.ride - 40) add('warn', T('⬇️ Erősen ültetett autó: padkán, mélygarázs-rámpán felülhet.'));
       if (c.pad === 'verseny' && c.f.mat === 'vas') add('warn', T('🧊 Versenybetét közúton: hidegen gyengén fog (reggel az első fékezés hosszabb!), sok por, csikorgás. Sok versenybetétnek nincs közúti jóváhagyása.'));
       if (c.tire === 'felslick') add('warn', T('🌧️ Félslick közúton: szárazon kiváló, de vizes úton és hidegben gyenge.'));
@@ -184400,7 +184404,7 @@ STUDIE.addKresz({
       if (c.spacer > 0 || c.rim > 18 || c.ride < B.ride - 30) add('info', T('📝 A futómű és a kerék méretének módosítását általában be kell jegyeztetni (műszaki vizsgálat).'));
     } else {
       if (c.cage === 'nincs') add('warn', T('⛑️ Pályára bukókeret vagy ketrec ajánlott (sok versenysorozatban kötelező), főleg nyitott autónál.'));
-      if (c.cage === 'nincs' && B.id === 'roadster') add('fail', T('⛔ Nyitott autó borulásvédelem nélkül pályán: a legtöbb rendezvényen nem engedik rajthoz.'));
+      if (c.cage === 'nincs' && B.id === 'roadster') add('fail', T('⛔ Nyitott autó borulásvédelem nélkül pályán: sok rendezvényen nem engedik rajthoz.'));
       if (c.tire === 'teli') add('warn', T('🔥 Téli gumi pályán: túlmelegszik, kenődik, gyorsan elfogy, és csúszik.'));
       if (c.tire === 'nyari' || c.tire === 'negy') add('info', T('🛞 Utcai gumival is lehet pályanapozni, de hamar túlmelegszik – félslick vagy slick az igazi.'));
       if (c.pad === 'org' || c.pad === 'ker') add('warn', T('🔥 Utcai betét pályán: néhány kör után elfárad (fékhalványulás).'));
@@ -184439,11 +184443,12 @@ STUDIE.addKresz({
     /* motor */
     if (m.nofit) add('fail', T('🔧 A(z) {l} motor nem fér el ebben a karosszériában ({b}): túl hosszú / széles a motortérhez – válassz nagyobb karosszériát vagy kisebb motort.', { l: E.L.n, b: byId(BODIES, c.body).n }));
     else if (m.rebuild) add('warn', T('🔧 A(z) {l} motorhoz át kell építeni a motorteret (hosszabb orr, más tartók): +25 kg, kb. +1,5 M Ft.', { l: E.L.n }));
-    if (!E.ev && E.L.tr === 'nem') add('info', T('↕️ A(z) {l} motort hosszában kell beépíteni: hátsó- vagy összkerékhajtás jár hozzá (a hajtást a 4. részben választhatod).', { l: E.L.n }));
+    if (!E.ev && E.L.tr === 'nem' && m.drive !== 'fwd') add('info', T('↕️ A(z) {l} motort hosszában szokás beépíteni: többnyire hátsó- vagy összkerékhajtás jár hozzá, de hosszmotoros elsőkerék-hajtás is létezik (a hajtást a 4. részben választhatod).', { l: E.L.n }));
+    if (!E.ev && E.L.tr === 'nem' && m.drive === 'fwd') add('info', T('⬆️ Hosszmotor elsőkerék-hajtással: létezik ilyen megoldás (a motor az első tengely előtt, a váltó mögötte), de az orr nehéz lesz, és gyorsításkor kevés a tapadás elöl.'));
     if (!E.ev && E.L.tr === 'szuk') add('info', T('↔️ A soros 5 keresztben csak szűkösen fér el – nagyobb autóban szokás.'));
     if (m.drive === 'fwd' && E.kw > 180) add('warn', T('🛞 {k} kW elsőkerék-hajtással: gyorsításkor kipörög a kerék, a kormány „rángat” (nyomatékkormányzás). Ekkora teljesítményhez összkerékhajtás való (4. rész).', { k: Math.round(E.kw) }));
     if (E.kw / m.mass > 0.15 && c.f.d < 320) add('warn', T('🛑 Erős motor kis első fékkel: {w} W/kg teljesítménysűrűséghez nagyobb (legalább ~320 mm-es) első tárcsa ajánlott (1. rész).', { w: Math.round(E.kw / m.mass * 1000) }));
-    if (E.dz && c.use === 'varos' && road) add('warn', T('🛢️ Dízel városi, rövid utakra: a részecskeszűrő nem tud kiégni (regenerálni) – eltömődik, drága javítás. Dízel inkább sok hosszú úthoz való.'));
+    if (E.dz && c.use === 'varos' && road) add('warn', T('🛢️ Dízel városi, rövid utakra: a részecskeszűrő gyakran nem tud kiégni (regenerálni) – eltömődhet, ami drága javítás. Dízel inkább sok hosszú úthoz való.'));
     if (c.exh === 'verseny' && !E.ev) {
       if (road) add('fail', T('⛔ Versenykipufogó katalizátor és részecskeszűrő nélkül: nem teljesíti a kibocsátási előírásokat, és túl hangos – közúton tilos.'));
       else add('warn', T('📯 Nagyon hangos ({d} dB körül): sok pályán zajkorlát van (pl. csendes napok) – nem biztos, hogy beengednek.', { d: Math.round(m.dbPass) }));
@@ -184456,7 +184461,7 @@ STUDIE.addKresz({
       if (!road) add('info', T('🔋 Egy töltéssel kb. {n} kör (~{k} km) fér bele a mintapályán – utána töltés.', { n: Math.round(m.evLaps), k: Math.round(m.evLaps * 2.64) }));
       if (road && m.mass > 2000) add('info', T('⚖️ Nagyon nehéz autó (> 2 t): ellenőrizd a gumi teherbírási indexét, és számíts gyorsabb gumikopásra.'));
     }
-    if (m.vlim === 'el' && E.ev) add('info', T('⚡ A végsebességet a gyártó elektronikusan {v} km/h-ra korlátozza (az akku és a motor kímélése miatt).', { v: kmh(m.vmax) }));
+    if (m.vlim === 'el' && E.ev) add('info', T('⚡ A végsebességet a gyártó elektronikusan {v} km/h-ra korlátozza (az akku és a motor kímélése, a hatótáv miatt).', { v: kmh(m.vmax) }));
   }
 
   /* ======================================================================
@@ -184763,7 +184768,7 @@ STUDIE.addKresz({
     ats: function () {
       var parts = [T('motor'), T('kat.'), T('részecske-szűrő'), 'SCR', T('dob')], s = SV + '420 100" role="img" aria-label="' + esc(T('Kipufogógáz-utókezelés: katalizátor, részecskeszűrő, SCR (AdBlue)')) + '">';
       parts.forEach(function (p, i) { var x = 8 + i * 82; s += '<rect class="at-i-box' + (i === 0 ? ' hot' : '') + '" x="' + x + '" y="30" width="66" height="30" rx="8"/>' + svgT(x + 33, 49, p, 's', 'middle') + (i < 4 ? arr(x + 67, 45, x + 81, 45) : ''); });
-      return s + svgT(10, 18, T('kipufogógáz útja (dízel): oxidáló kat. → részecskeszűrő → SCR + AdBlue (NOx)'), 's') + svgT(10, 82, T('rövid városi úton nem melegszik fel eléggé: a szűrő nem ég ki, eltömődik'), 's') + '</svg>';
+      return s + svgT(10, 18, T('kipufogógáz útja (dízel): oxidáló kat. → részecskeszűrő → SCR + AdBlue (NOx)'), 's') + svgT(10, 82, T('rövid városi úton nem melegszik fel eléggé: a szűrő nem ég ki, eltömődhet'), 's') + '</svg>';
     },
     oil: function () {
       function sump(x, lab, tilt, dry) {
@@ -185127,7 +185132,7 @@ STUDIE.addKresz({
       info: function () {
         return ILL2.turbo() + P(T('A szívómotor annyi levegőt kap, amennyit a dugattyú légköri nyomáson beszív. A turbó a kipufogógáz energiájával egy turbinát forgat, az egy kompresszort, ami összenyomja a friss levegőt: több levegőbe több üzemanyag égethető, így kisebb motorból is nagy a nyomaték. Az összenyomott levegő felmelegszik, ezért töltőlevegő-hűtő (intercooler) kell. A turbónak idő kell, míg felpörög: ez a turbólyuk. Magasban (ritkább levegő) a szívómotor sokat veszít, a turbó a töltőnyomással nagyrészt pótolja.')) +
           ILL2.diesel() + P(T('A benzinmotorban a levegő-benzin keveréket szikra gyújtja meg. A dízelben a levegőt sokkal jobban összenyomják (kb. 16:1), ettől annyira felforrósodik, hogy a befecskendezett gázolaj magától meggyullad. A dízel ezért jobb hatásfokú és alacsony fordulaton nagy a nyomatéka, de lassabban ég, így alacsonyabb a fordulathatára, és a blokknak erősebbnek, nehezebbnek kell lennie.')) +
-          ILL2.ats() + P(T('A dízel részecskéket (kormot) és nitrogén-oxidokat (NOx) bocsát ki: a részecskeszűrő a kormot fogja meg, és időnként „kiégeti” – ehhez hosszabb, gyorsabb út kell. Városi rövid utakon nem melegszik fel, eltömődik. A NOx-ot az SCR-katalizátor alakítja át AdBlue (karbamidoldat) segítségével. A szűrő eltávolítása közúton tilos.')) +
+          ILL2.ats() + P(T('A dízel részecskéket (kormot) és nitrogén-oxidokat (NOx) bocsát ki: a részecskeszűrő a kormot fogja meg, és időnként „kiégeti” – ehhez hosszabb, gyorsabb út kell. Városi rövid utakon nem melegszik fel eléggé, és eltömődhet. A NOx-ot az SCR-katalizátor alakítja át AdBlue (karbamidoldat) segítségével. A szűrő eltávolítása közúton tilos.')) +
           ILL2.hybrid() + P(T('A (nem tölthető) hibridben egy kis akku és villanymotor segít: elinduláskor, lassú haladáskor villannyal megy, fékezéskor visszatölt, így városban sokkal kevesebbet fogyaszt. Autópályán, állandó sebességnél alig takarékosabb a sima benzinesnél.')) +
           P(T('Villanyautó: a villanymotor 0 fordulattól a legnagyobb nyomatékot adja, hatásfoka kb. 85–90% (a belsőégésűé 25–40%), és fékezéskor tölt. Cserébe az akku nehéz és drága, és autópályán, télen a hatótáv jóval kisebb.'));
       } },
@@ -185139,7 +185144,7 @@ STUDIE.addKresz({
           dir: [T('nagyobb: több nyomaték és teljesítmény, de nehezebb, többet fogyaszt (több súrlódás), drágább'), T('kisebb: könnyebb, olcsóbb, városban takarékosabb – de kevesebb erő (turbóval pótolható)')] }],
       info: function () {
         return ILL2.layouts() + P(T('Soros motorban a hengerek egy sorban állnak: egyszerű, olcsó, egy hengerfej. A V-motorban két sor áll V alakban: rövidebb, így több henger fér el, de két hengerfej kell. A W-motor négy keskeny sor – 12 henger egy V8 hosszán, de nagyon bonyolult. A boxermotorban a hengerek szemben, vízszintesen fekszenek: lapos, alacsony súlypontú, de széles.')) +
-          ILL2.balance() + P(T('Rezgés: a soros 4 hengeresben a dugattyúk mozgásából fordulatonként kétszer rezgés marad (másodrendű) – nagyobb (2 l fölötti) motorban kiegyensúlyozó tengely kell. A soros 3-as billeg. A soros 6, a V12 és a boxer 6 tökéletesen kiegyensúlyozott. A V6 a kettő között: gyakran kiegyensúlyozó tengely kell.')) +
+          ILL2.balance() + P(T('Rezgés: a soros 4 hengeresben a dugattyúk mozgásából fordulatonként kétszer rezgés marad (másodrendű) – nagyobb (kb. 2 l fölötti) motorba ezért gyakran kiegyensúlyozó tengelyt építenek. A soros 3-as billeg. A soros 6, a V12 és a boxer 6 tökéletesen kiegyensúlyozott. A V6 a kettő között: gyakran kiegyensúlyozó tengely kell.')) +
           ILL2.disp() + P(T('A hengerűrtartalom (lökettérfogat) az összes henger térfogata: egy 1,4 l-es soros 4-es egy hengere 0,35 l. Nagyobb motor több levegőt és üzemanyagot éget egy fordulat alatt → több nyomaték. Ugyanazzal a hengerszámmal a kisebb hengerek (pl. 1,2 l) gyorsabban pöröghetnek, könnyebbek és városban takarékosabbak; a nagyobbak (pl. 2,0 l) erősebbek, de több a súrlódásuk. Egy 3,0 l-es soros 6-os és egy 3,0 l-es V6 teljesítménye hasonló – a különbség a simaságban, a méretben, a hangban és a szerelhetőségben van.'));
       } },
     { id: 'kipufogo', ico: '🎺', n: T('Kipufogó és olajellátás'), empty: T('Villanyautóban nincs kipufogó és motorolaj.'),
@@ -185179,7 +185184,7 @@ STUDIE.addKresz({
       info: function () {
         return ILL4.gbox() + P(T('A belsőégésű motor csak egy fordulattartományban ad jó nyomatékot (kb. 1500–6500/min), az autónak viszont 0-tól 200 km/h fölöttig kell mennie. A váltó ezért több áttételt kínál: induláskor rövidet (nagy nyomatéksokszorozás), gyorsan hosszút (alacsony fordulat). A kézi váltónál a vezető vált kuplunggal; az automata nyomatékváltóval és bolygóművekkel; a duplakuplungos a következő fokozatot előre bekapcsolja, és csak a két kuplung cserél; a CVT fokozatmentes; a szekvenciális versenyváltó kutyakörmös, előre-hátra kapcsolt.')) +
           ILL4.ratio() + P(T('Az összáttétel a váltó fokozatának és a végáttételnek (differenciálmű) a szorzata. A kerék nyomatéka T·i·η, a fordulata n/i, a sebesség v = n · π · r / (30 · i). Rövid áttétel (nagy i): fürgébb, de 130 km/h-n magasabb fordulat → több fogyasztás és zaj; hosszú áttétel: fordítva.')) +
-          ILL4.saw() + P(T('A fűrészfog-diagram mutatja, mi történik váltáskor: felváltásnál a fordulat leesik. Kevés fokozatnál (4) nagy az esés, a motor kiesik a legjobb tartományból; sok fokozatnál (6–8) kisebb, és az utolsó fokozat lehet „takarékossági” (overdrive): abban a motor 130 km/h-n is alacsony fordulaton jár, de már nem éri el benne a csúcsteljesítményt – a végsebességet egy fokozattal lejjebb éri el.')) +
+          ILL4.saw() + P(T('A fűrészfog-diagram mutatja, mi történik váltáskor: felváltásnál a fordulat leesik. Kevés fokozatnál (4) nagy az esés, a motor kiesik a legjobb tartományból; sok fokozatnál (6–8) kisebb, és az utolsó fokozat lehet „takarékossági” (overdrive): abban a motor 130 km/h-n is alacsony fordulaton jár, de már nem éri el benne a csúcsteljesítményt – a végsebességet gyakran egy fokozattal lejjebb éri el.')) +
           P(T('Villanyautónál a motor 0-tól kb. 16 000/min-ig jól működik, ezért általában egy fix áttétel (reduktor) elég; kétfokozatú váltót főleg nagy teljesítményű autók használnak a gyorsabb indulásért és a nagyobb végsebességért.'));
       } },
     { id: 'hajtott', ico: '🛞', n: T('Hajtott tengely és differenciálmű'),
@@ -185300,7 +185305,6 @@ STUDIE.addKresz({
     if (!byId(RATIOS, c.ratio, true)) c.ratio = 'kozep';
     c.fd = Math.round(clamp(+c.fd || 3.7, 2.2, 5.5) * 20) / 20;
     if (!byId(DRIVES, c.drv, true)) c.drv = 'fwd';
-    if (L.tr === 'nem' && c.drv === 'fwd' && c.pt !== 'ev') c.drv = 'rwd';  /* hosszában beépített motor: nincs elsőkerék-hajtás */
     if (!byId(LDIFFS, c.ldiff, true)) c.ldiff = 'nyitott';
     if (!byId(EVG, c.evg, true)) c.evg = 'red1';
   }
@@ -185311,9 +185315,8 @@ STUDIE.addKresz({
       if (b.type === 'tomor') return T('tömör tárcsa csak öntöttvas');
     }
     if (k === 'pad' && c.f.mat !== 'vas' && c.r.mat !== 'vas') return T('karbon tárcsához saját betét jár');
-    if (k === 'lay' && c.pt === 'dizel' && (o.id === 'w12' || o.id === 'b6')) return T('dízelként nem gyártják');
-    if (k === 'gbox' && c.pt === 'hibrid' && o.id !== 'cvt') return T('a hibridben bolygóműves e-CVT van');
-    if (k === 'drv' && o.id === 'fwd' && byId(LAYOUTS, c.lay).tr === 'nem') return T('hosszában beépített motorhoz nem');
+    if (k === 'lay' && c.pt === 'dizel' && (o.id === 'w12' || o.id === 'b6')) return T('ilyen dízelmotor sorozatban nem készült');
+    if (k === 'gbox' && c.pt === 'hibrid' && o.id !== 'cvt') return T('itt a hibridhez bolygóműves e-CVT tartozik');
     if (k === 'ecu.oct' && o.id !== '95' && false) return '';
     return '';
   }
@@ -185505,7 +185508,7 @@ STUDIE.addKresz({
       if (k === 'tire') f = [T('élettartam: {a}', { a: o.life[0] ? S.fmtNum(o.life[0], 0) + ' km ' + T('közúton') : T('közúton nem használható') }) + ', ' + S.fmtNum(o.life[1], 0) + ' km ' + T('pályán'), T('~{p}/db 17"-ban', { p: ft(o.p17) })];
       if (k === 'pad') f = [T('hőablak {a}–{b} °C', { a: o.lo, b: o.hi }), T('élettartam ~{x} km közúton (elöl)', { x: S.fmtNum(o.life, 0) }), T('por: {x}', { x: o.dust }), T('zaj: {x}', { x: o.noise }), T('~{p}/tengely', { p: ft(o.p) })];
       if (k === 'f.mat') f = [T('üzemi határ ~{x} °C', { x: o.max }), T('sűrűség {x} g/cm³', { x: num(o.rho, 1) })];
-      if (k === 'lay') f = [T('{a}–{b} l', { a: num(o.rng[0], 1), b: num(o.rng[1], 1) }), T('kiegyensúlyozottság {x}/10', { x: o.bal }), T('~{l} × {w} cm', { l: o.len, w: o.wid }), o.tr === 'igen' ? T('keresztben is elfér') : o.tr === 'szuk' ? T('keresztben szűkösen') : T('csak hosszában'), T('hang: {x}', { x: o.snd })];
+      if (k === 'lay') f = [T('{a}–{b} l', { a: num(o.rng[0], 1), b: num(o.rng[1], 1) }), T('kiegyensúlyozottság {x}/10', { x: o.bal }), T('~{l} × {w} cm', { l: o.len, w: o.wid }), o.tr === 'igen' ? T('keresztben is elfér') : o.tr === 'szuk' ? T('keresztben szűkösen') : T('általában hosszában'), T('hang: {x}', { x: o.snd })];
       if (k === 'cell') f = [T('~{x} Wh/kg (pakk)', { x: Math.round(o.wh * 1000) }), T('~{x} töltési ciklus', { x: S.fmtNum(o.cyc, 0) }), T('télen ~{x}% kapacitás', { x: Math.round(o.cold * 100) }), T('~{p}/kWh', { p: ft(o.ft) })];
       if (k === 'mtype') f = [T('{k} kW, {n} Nm motoronként', { k: o.kw, n: o.nm }), T('hatásfok ~{x}%', { x: Math.round(o.eta * 100) }), T('~{m} kg hajtásegység', { m: o.m })];
       if (k === 'wing' || k === 'front' || k === 'diff' || k === 'mirror' || k === 'cool' || k === 'exh' || k === 'oil') f = [T('ár ~{p}', { p: ft(o.p || 0) })].concat(o.m || o.dm ? [T('{m} kg', { m: (o.m || o.dm) > 0 ? '+' + (o.m || o.dm) : (o.m || o.dm) })] : []);
@@ -185527,7 +185530,7 @@ STUDIE.addKresz({
           return '<button type="button" class="at-opt' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-k="' + it.k + '" data-v="' + o.id + '"' + (why ? ' disabled title="' + esc(why) + '"' : '') + '>' +
             (it.thumb ? (typeof it.thumb === 'function' ? it.thumb(o.id) : bodyThumb(o.id)) : '<span class="ico">' + o.ico + '</span>') + '<b>' + esc(o.n) + '</b><small>' + esc(why || o.s) + '</small>' +
             (o.track ? '<span class="at-badge">' + esc(T('🏁 csak pályára')) + '</span>' : '') + '</button>';
-        }).join('') + '</div>' + (it.k === 'hb' && !(c.r.type === 'dob' || c.r.pist <= 2) && c.hb === 'integr' ? '<p class="at-warnline">' + esc(T('⚠️ A 4–6 dugattyús fix nyeregben nincs kézifék-mechanika: válassz külön kézifék-egységet!')) + '</p>' : '') + '</div>';
+        }).join('') + '</div>' + (it.k === 'hb' && !(c.r.type === 'dob' || c.r.pist <= 2) && c.hb === 'integr' ? '<p class="at-warnline">' + esc(T('⚠️ A 4–6 dugattyús fix nyeregben általában nincs kézifék-mechanika: válassz külön kézifék-egységet!')) + '</p>' : '') + '</div>';
       }
       if (it.kind === 'pist') {
         var axl = it.k.charAt(0);
@@ -185557,7 +185560,7 @@ STUDIE.addKresz({
       var snap = clone(c);
       setK(c, k, val);
       if (k === 'body') { var B = byId(BODIES, val); c.wb = B.wb; c.ride = B.ride; }
-      if (k === 'lay') c.disp = byId(LAYOUTS, val).def;
+      if (k === 'lay') { c.disp = byId(LAYOUTS, val).def; if (byId(LAYOUTS, val).tr === 'nem' && c.drv === 'fwd' && c.pt !== 'ev') c.drv = 'rwd'; }   /* hosszmotorhoz a szokásos hátsókerék-hajtás (elsőkerék is választható) */
       if (k === 'pt' && val === 'dizel' && (c.lay === 'w12' || c.lay === 'b6')) { c.lay = 'r4'; c.disp = 2.0; }
       if (k === 'r.type' && val === 'dob') c.r.d = 228;
       if (k === 'r.type' && old === 'dob') c.r.d = 260;
