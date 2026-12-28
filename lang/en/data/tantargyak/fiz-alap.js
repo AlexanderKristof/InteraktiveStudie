@@ -8,7 +8,7 @@ STUDIE.addLang('en', {
 "forrás": "boiling",
 "Ohm-törvény": "Ohm’s law",
 "idő": "time",
-"pálya": "careers",
+"pálya": "track",
 "A teljesítmény": "The power",
 "erő": "force",
 "teljesítmény": "power",

@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "test": "body",
 "Ohm-törvény": "Ohm’s law",
 "teljesítmény": "power",
-"hatásfok": "efficiency"
+"hatásfok": "efficiency",
+"motor": "engine"
 });

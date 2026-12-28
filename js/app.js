@@ -1405,6 +1405,13 @@
   }
   if (csBtn) csBtn.addEventListener('click', function () { csNeed(function () { S.naploInbox.init(csBtn); S.naploInbox.toggle(); }); });
 
+  /* ---------- változatszám a láblécben is (keskeny kijelzőn a logó melletti .brand-ver rejtve van – lásd css „brand-ver”);
+   * egyetlen forrás: az index.html .brand-ver szövege (kiadáskor csak azt és az sw.js CACHE-t kell átírni, a tools/check.js ellenőrzi) */
+  (function () {
+    var bv = document.querySelector('.brand-ver'), fb = document.querySelector('.foot .foot-brand'), ver = bv ? (bv.textContent || '').trim() : '';
+    if (ver && fb && !fb.querySelector('.foot-ver')) fb.insertAdjacentHTML('beforeend', ' <span class="foot-ver" title="' + esc(T('A MiTudi változata')) + '">· ' + esc(T('változat')) + ' ' + esc(ver) + '</span>');
+  })();
+
   /* ---------- telepítés alkalmazásként (ha a böngésző felajánlja) ---------- */
   var installEvt = null;
   window.addEventListener('beforeinstallprompt', function (e) {

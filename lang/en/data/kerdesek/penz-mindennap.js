@@ -9,7 +9,7 @@ STUDIE.addLang('en', {
 "150 000 Ft": "150 000 HUF",
 "100 000 Ft": "100 000 HUF",
 "Nem": "No",
-"Nincs": "No",
+"Nincs": "None",
 "Semmit": "Nothing",
 "Semmi": "Nothing"
 });

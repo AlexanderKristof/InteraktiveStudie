@@ -71,7 +71,7 @@ STUDIE.addLang('en', {
 "🔎 Keresés: pl. autó, kórház, számítógép…": "🔎 Search: e.g. car, hospital, computer…",
 "Minden képzés": "All training types",
 "Nincs ilyen pálya a listában. Próbálj másik szűrőt!": "There is no such career in the list. Try another filter!",
-"pálya": "careers",
+"pálya": "track",
 "· illeszkedés szerint rendezve": "· sorted by match",
 "Kérdőív": "Questionnaire",
 "Nincs jó vagy rossz válasz. Ne azt nézd, miben vagy ügyes, hanem azt, mit csinálsz": "There are no right or wrong answers. Don’t think about what you are good at, but about what you",

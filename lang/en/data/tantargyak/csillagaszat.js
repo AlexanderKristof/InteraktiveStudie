@@ -4,7 +4,7 @@ STUDIE.addLang('en', {
 "hidrogén": "hydrogen",
 "hélium": "helium",
 "Európa": "Europe",
-"pálya": "careers",
+"pálya": "track",
 "újhold": "new moon",
 "első negyed": "first quarter",
 "utolsó negyed": "last quarter",

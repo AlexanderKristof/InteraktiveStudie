@@ -31,7 +31,7 @@ STUDIE.addLang('en', {
 "Periódusos rendszer": "Periodic table",
 ", és": ", and",
 "ólom": "lead",
-"Nehéz": "Hard",
+"Nehéz": "Heavy",
 "ezüst": "silver",
 "Szín": "Colour",
 "Számjegy": "Digit",

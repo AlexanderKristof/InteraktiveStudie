@@ -22,5 +22,6 @@ STUDIE.addLang('en', {
 "Melyik égtáj felől kel fel a Nap?": "From which direction does the Sun rise?",
 "szén-dioxid": "carbon dioxide",
 "Hány lába van egy rovarnak?": "How many legs does an insect have?",
-"Afrika": "Africa"
+"Afrika": "Africa",
+"dob": "drum"
 });

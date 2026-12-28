@@ -306,7 +306,7 @@ STUDIE.addLang('en', {
 "Összes feladattípus": "All task types",
 "💰 Pénzügy": "💰 Finance",
 "Könnyű": "Easy",
-"Nehéz": "Hard",
+"Nehéz": "Heavy",
 "Lineáris egyenlet": "Linear equation",
 "Egyismeretlenes elsőfokú egyenletek rendezése": "Solving first-degree equations in one unknown",
 "Mindkét oldalból kivonjuk a konstans tagot (": "Subtract the constant term from both sides (",

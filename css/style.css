@@ -7751,14 +7751,18 @@ mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2p
 /* ==== ■ 24. kör: minden évközi jegy egyforma, lekerekített NÉGYZET csempe (js/naplo.js gChip: .gc.gsq) ====
  * A kitöltés a jegytípus színe (témazáró piros, röpdolgozat narancs, szóbeli kék, órai munka zöld …, a sablon szerint), a
  * felirat a jegy vagy a szöveges minősítés rövid betűje (K, J, M, F, ill. kiv, jó, mgf, gyt, nfm). A 23. kör alakzatai kikerültek. */
-.nl-g.gsq { width: 2.5em; min-width: 2.5em; height: 2.35em; padding: 0; border-radius: 7px; border-width: 1.5px; }
-.nl-g.gsq:has(sup.nl-gw) { min-width: 2.5em; padding-right: 0; }
-.nl-g.gsq.gt { font-size: .9rem; font-weight: 850; letter-spacing: -.01em; }
-.nl-g.gsq.gt.gm { font-size: .82rem; }
+/* 31. kör: a méret rem-ben (a --gz szorzóval), NEM em-ben – így a kisebb betűs szöveges csempe („kiv”, „jó”) pontosan
+ * akkora, mint a számjegyes; a 3 betűs rövidítés (.g3) kisebb betűvel fér el ugyanabban a négyzetben */
+.nl-g.gsq { --gz: 1; width: calc(2.5rem * var(--gz)); min-width: calc(2.5rem * var(--gz)); max-width: calc(2.5rem * var(--gz)); height: calc(2.35rem * var(--gz)); font-size: calc(1rem * var(--gz)); padding: 0; border-radius: 7px; border-width: 1.5px; overflow: hidden; white-space: nowrap; flex: none; }
+.nl-g.gsq:has(sup.nl-gw) { padding-right: 0; }
+.nl-g.gsq.gt { font-size: calc(.9rem * var(--gz)); font-weight: 850; letter-spacing: -.01em; }
+.nl-g.gsq.gt.gm { font-size: calc(.82rem * var(--gz)); }
+.nl-g.gsq.gt.g3 { font-size: calc(.72rem * var(--gz)); letter-spacing: -.035em; }
 .nl-g.gsq sup.nl-gw { right: 1px; bottom: 1px; }
 .nl-g.gsq.gw0 { border-style: solid; }
-.nl-dense .nl-g.gsq { width: 2.2em; min-width: 2.2em; height: 2em; border-radius: 6px; }
-.nl-gold .nl-g.gsq { width: 2.15em; min-width: 2.15em; height: 2em; }
+.nl-tplchip .nl-g.gsq { --gz: 1.15; }
+.nl-dense .nl-g.gsq { --gz: .88; border-radius: 6px; }
+.nl-gold .nl-g.gsq { --gz: .86; }
 /* kis színes négyzet: jelmagyarázat, sablonlista, hiányzó dolgozatok */
 .nl-gsq:not(.nl-g) { display: inline-block; width: 1.15rem; height: 1.15rem; border-radius: 4px; background: var(--tc); flex: none; vertical-align: middle; margin-right: .3rem; }
 .nl-gsq.big:not(.nl-g) { width: 1.4rem; height: 1.4rem; }
@@ -7920,13 +7924,33 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 }
 /* 🖨 nyomtatás: csak a táblázat */
 @media print {
-  html.nl-mxprint main:has(.nl-mx) > *:not(#mx-w):not(.nl-top) { display: none !important; }
+  html.nl-mxprint main:has(.nl-mx) > *:not(#mx-w):not(.nl-top):not(.nl-mxtitle):not(.nl-mxavgn) { display: none !important; }
+  html.nl-mxprint .nl-mxpvbar, html.nl-mxprint .nl-subsw { display: none !important; }
   html.nl-mxprint .site-header, html.nl-mxprint header, html.nl-mxprint footer, html.nl-mxprint nav, html.nl-mxprint .nl-undo { display: none !important; }
   html.nl-mxprint .nl-mxwrap { overflow: visible; max-height: none; border: 0; }
   html.nl-mxprint .nl-mx { font-size: 8.5pt; color: #000; }
   html.nl-mxprint .nl-mx th, html.nl-mxprint .nl-mx td { position: static; border: 1px solid #888; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html.nl-mxprint .nl-mx td.nl-mxv { height: auto; padding: 3px; }
 }
+/* 🖨 oldalon belüli nyomtatási nézet (31. kör): a képernyőn is csak a cím, a táblázat és a magyarázat – a sávval */
+@media screen {
+  main.nl-mxpv:has(.nl-mxpvbar) > *:not(.nl-mxpvbar):not(#mx-w):not(.nl-mxtitle):not(.nl-mxavgn) { display: none !important; }
+  main.nl-mxpv .nl-mxwrap { max-height: none; overflow: auto; }
+}
+.nl-mxpvbar { margin-bottom: .8rem; border: 2px dashed var(--accent, #1565c0); }
+.nl-mxpvbar p { margin: .2rem 0; }
+.nl-mxtitle { margin: .4rem 0 .2rem; }
+.nl-mxtitle small { font-weight: 500; }
+.nl-mxkbd { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .3rem 1rem; }
+.nl-mxkbd > p { flex: 1 1 22rem; margin: 0; }
+.nl-mxdir select { min-width: 14rem; }
+.nl-mxavgn { margin-top: .4rem; }
+.nl-mx td.nl-mxfa small { font-weight: 500; color: var(--muted); }
+/* ⚠️ azonos színű jegytípusok: „szabad szín” gomb a kis színmintával */
+.nl-simfix { margin: .25rem 0 0 .3rem; display: inline-flex; align-items: center; gap: .35rem; }
+.nl-sw0b { display: inline-block; width: .95rem; height: .95rem; border-radius: 4px; background: var(--sw); box-shadow: 0 0 0 1px var(--line); }
+/* 🎤 felmondás: a kimaradó (bizonytalan / hiányos) sorok figyelmeztetése a mentőgomb mellett */
+.nl-dmiss { display: inline-block; margin: .3rem 0 0; }
 
 /* ---------- 🚗 Autótervező műhely (js/autotervezo.js) ---------- */
 .at-hero { background: linear-gradient(120deg, #1e3a8a, #0f766e); }
@@ -8115,3 +8139,82 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 @media (max-width: 420px) { .at-mr { grid-template-columns: 2.1rem repeat(8, minmax(1.95rem, 1fr)); } .at-mc { font-size: .64rem; } .at-risk { grid-template-columns: 6.5rem 1fr auto; font-size: .82rem; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-mc { color: #f8fafc; background-color: hsl(var(--h), 45%, 30%); } :root:not([data-theme="light"]) .at-mr.cl .at-mc { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255,255,255,.1) 5px 7px); } :root:not([data-theme="light"]) .at-ln.g0, :root:not([data-theme="light"]) .at-li.g0 { stroke: #93c5fd; border-color: #93c5fd; } :root:not([data-theme="light"]) .at-ln.g1, :root:not([data-theme="light"]) .at-li.g1 { stroke: #60a5fa; border-color: #60a5fa; } :root:not([data-theme="light"]) .at-i-gear { fill: #6b7280; stroke: #d1d5db; } }
 :root[data-theme="dark"] .at-mc { color: #f8fafc; background-color: hsl(var(--h), 45%, 30%); } :root[data-theme="dark"] .at-mr.cl .at-mc { background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgba(255,255,255,.1) 5px 7px); } :root[data-theme="dark"] .at-ln.g0, :root[data-theme="dark"] .at-li.g0 { stroke: #93c5fd; border-color: #93c5fd; } :root[data-theme="dark"] .at-ln.g1, :root[data-theme="dark"] .at-li.g1 { stroke: #60a5fa; border-color: #60a5fa; } :root[data-theme="dark"] .at-i-gear { fill: #6b7280; stroke: #d1d5db; }
+
+/* 🚗 Autótervező (g30): keskeny nézet – vízszintes görgetés látható jelzéssel, tördelődő összehasonlító táblázat, tervlap oldalon belül */
+.at-scrh { margin: .2rem 0 .3rem; font-size: .8rem; font-weight: 650; color: var(--accent); }
+.at-tw.scr:not(.end), .at-parts.scr:not(.end) { -webkit-mask-image: linear-gradient(to right, #000 82%, rgba(0,0,0,.25)); mask-image: linear-gradient(to right, #000 82%, rgba(0,0,0,.25)); }
+.at-tw.scr { scrollbar-width: thin; padding-bottom: .25rem; }
+@media (max-width: 480px) {
+  .at-cmp .at-table { min-width: 0; font-size: .8rem; table-layout: fixed; }
+  .at-cmp .at-table th, .at-cmp .at-table td { padding: .3rem .25rem; overflow-wrap: anywhere; hyphens: auto; }
+  .at-cmp .at-table th:first-child, .at-cmp .at-table td:first-child { width: 36%; }
+  .at-range .at-rc { gap: .3rem; } .at-range .btn.sm { min-width: 2.3rem; }
+}
+.at-range .at-il { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; } .at-range .at-il span { min-width: 0; } .at-range .at-il b { flex: none; padding-right: .15rem; }
+.at-pov { position: fixed; inset: 0; z-index: 1200; overflow: auto; background: #fff; color: #111; padding: 0 0 2rem; }
+.at-pov .at-pbar { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .6rem 1rem; background: #f1f5f9; border-bottom: 1px solid #cbd5e1; }
+.at-pov .at-pbar p { flex: 1 1 100%; margin: 0 0 .2rem; font-size: .9rem; }
+.at-pov .at-pbar .btn { color: #111; background: #fff; border-color: #94a3b8; } .at-pov .at-pbar .btn.primary { color: #fff; background: #2563eb; border-color: #2563eb; }
+.at-psheet { font-family: system-ui, sans-serif; max-width: 800px; margin: 16px auto; padding: 0 16px; color: #111; }
+.at-psheet table { width: 100%; border-collapse: collapse; margin-bottom: 8px; } .at-psheet td { border-bottom: 1px solid #ccc; padding: 4px 6px; } .at-psheet td:last-child { text-align: right; }
+.at-psheet h1 { margin: 0; font-size: 1.5rem; } .at-psheet h2 { margin-top: 28px; border-bottom: 2px solid #111; font-size: 1.25rem; }
+html.at-printing body { overflow: hidden; }
+@media print {
+  html.at-printing body { overflow: visible; }
+  html.at-printing body > *:not(.at-pov) { display: none !important; }
+  html.at-printing .at-pov { position: static; overflow: visible; padding: 0; }
+  html.at-printing .at-pbar { display: none !important; }
+}
+.foot .foot-ver { white-space: nowrap; opacity: .85; }
+
+/* 🚗 Autótervező (g30): oldalnézeti autó – sima karosszéria színátmenettel, üveg, részletek, küllős kerék */
+.at-car { --gb0: #93c5fd; --gb1: #3b82f6; --gb2: #1e3a8a; --gg0: #e0f2fe; --gg1: #7dd3fc; --cst: #1e3a8a; --cdl: rgba(15, 23, 42, .45); }
+.at-car .at-body { stroke: var(--cst); stroke-width: .9; stroke-linejoin: round; }
+.at-gb0 { stop-color: var(--gb0); } .at-gb1 { stop-color: var(--gb1); } .at-gb2 { stop-color: var(--gb2); }
+.at-gg0 { stop-color: var(--gg0); } .at-gg1 { stop-color: var(--gg1); }
+.at-car .at-win { stroke: var(--cst); stroke-width: .7; opacity: .95; }
+.at-car .at-pillar { fill: var(--gb1); }
+.at-car .at-glint { fill: #fff; opacity: .22; }
+.at-car .at-well { fill: #0b0f19; }
+.at-car .at-dl { fill: none; stroke: var(--cdl); stroke-width: .7; stroke-linecap: round; } .at-car .at-dl.soft { stroke: rgba(255, 255, 255, .25); stroke-width: .9; }
+.at-car .at-handle { fill: var(--cdl); }
+.at-car .at-hl { fill: #fef9c3; stroke: var(--cst); stroke-width: .5; } .at-car .at-tl { fill: #ef4444; stroke: #7f1d1d; stroke-width: .5; }
+.at-car .at-mirror { fill: var(--gb1); stroke: var(--cst); stroke-width: .6; }
+.at-car .at-hoop { fill: none; stroke: #4b5563; stroke-width: 2.6; stroke-linecap: round; } .at-car .at-seat { fill: #1f2937; }
+.at-car .at-shadow { fill: rgba(0, 0, 0, .28); }
+.at-car .at-tire { fill: #161616; stroke: #0a0a0a; stroke-width: .8; }
+.at-car .at-side { fill: none; stroke: #262626; } .at-car .at-bead { fill: #0d0d0d; }
+.at-car .at-hat { fill: rgba(0, 0, 0, .18); }
+.at-car .at-spk { fill: var(--rim); stroke: rgba(0, 0, 0, .45); stroke-width: .35; }
+.at-car .at-lip { fill: none; stroke: var(--rim); stroke-width: 1.5; }
+.at-car .at-rim-szen .at-spk, .at-car .at-rim-szen .at-lip { stroke: #6b7280; } .at-car .at-rim-szen .at-hub { stroke: #6b7280; stroke-width: .5; }
+.at-car .at-hub { fill: var(--rim); } .at-car .at-nut { fill: rgba(0, 0, 0, .55); }
+.at-car .at-rim-steel { fill: #4b5563; stroke: #374151; stroke-width: 1; } .at-car .at-rim-steel2 { fill: #6b7280; stroke: #374151; stroke-width: .6; } .at-car .at-rim-acel .at-lip { stroke: #6b7280; } .at-car .at-rim-acel .at-hub { fill: #4b5563; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-car { --gb0: #60a5fa; --gb1: #2563eb; --gb2: #172554; --gg0: #334155; --gg1: #0f172a; --cst: #93c5fd; --cdl: rgba(191, 219, 254, .45); } :root:not([data-theme="light"]) .at-car .at-shadow { fill: rgba(0, 0, 0, .55); } }
+:root[data-theme="dark"] .at-car { --gb0: #60a5fa; --gb1: #2563eb; --gb2: #172554; --gg0: #334155; --gg1: #0f172a; --cst: #93c5fd; --cdl: rgba(191, 219, 254, .45); } :root[data-theme="dark"] .at-car .at-shadow { fill: rgba(0, 0, 0, .55); }
+.at-car .at-pillar { fill: #0f172a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-car { --gg0: #64748b; --gg1: #1e293b; } }
+:root[data-theme="dark"] .at-car { --gg0: #64748b; --gg1: #1e293b; }
+.at-car .at-clad { fill: none; stroke: #1f2937; stroke-width: 5; } .at-car .at-cladb { fill: #1f2937; } .at-car .at-rail { fill: none; stroke: #4b5563; stroke-width: 1.8; stroke-linejoin: round; }
+/* 🔍 motorblokk felülnézetben, „röntgen” stílus (sötét és világos módban) */
+.at-xray-eng { --xb0: rgba(56, 189, 248, .22); --xb1: rgba(30, 64, 175, .30); --xs: #0284c7; --xp0: #fdba74; --xp1: #60a5fa; --xt: #0f172a; --xw: rgba(2, 132, 199, .55); }
+.at-lay.at-xray-eng { max-width: 9rem; } .at-lay.at-xray-eng.big { max-width: 22rem; }
+.at-engfig { margin: .2rem 0 .6rem; text-align: center; } .at-engfig figcaption { font-size: .8rem; color: var(--muted); }
+.at-xp0 { stop-color: var(--xp0); } .at-xp1 { stop-color: var(--xp1); } .at-xb0 { stop-color: var(--xb0); } .at-xb1 { stop-color: var(--xb1); }
+.at-xblk { fill: var(--xb0); stroke: var(--xs); stroke-width: 1.2; }
+.at-xin { stroke: var(--xw); stroke-width: .6; stroke-dasharray: 1.5 2; fill: none; }
+.at-xcyl { fill: rgba(15, 23, 42, .18); stroke: var(--xs); stroke-width: 1; }
+.at-xpis { stroke: rgba(15, 23, 42, .35); stroke-width: .5; opacity: .92; }
+.at-xrod { stroke: var(--xw); stroke-width: 1.6; stroke-linecap: round; }
+.at-xspk { fill: #fde047; } .at-xglow { fill: #f97316; }
+.at-xtim circle { fill: none; stroke: var(--xs); stroke-width: 1; } .at-xtim path { fill: none; stroke: var(--xs); stroke-width: .9; stroke-dasharray: 2 1.4; }
+.at-xfly { fill: var(--xw); stroke: var(--xs); stroke-width: .6; } .at-xgb { fill: rgba(148, 163, 184, .18); stroke: var(--xw); stroke-width: .7; stroke-dasharray: 2 2; }
+.at-xray-eng .at-crank { stroke: #f97316; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.at-xturbo { fill: none; stroke: #f59e0b; stroke-width: 1.3; } .at-xic { fill: rgba(56, 189, 248, .25); stroke: var(--xs); stroke-width: .7; }
+.at-xt { fill: var(--xt); font: 700 7px var(--font, sans-serif); } .at-xt.s { font-size: 6.5px; font-weight: 600; } .at-xt.dim { opacity: .75; }
+.at-xwheel { fill: #1f2937; } .at-xpack { fill: rgba(15, 23, 42, .12); stroke: var(--xs); stroke-width: 1; } .at-xmod { stroke: var(--xs); stroke-width: .5; opacity: .85; }
+.at-xmot { fill: rgba(167, 139, 250, .35); stroke: #8b5cf6; stroke-width: 1.2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-xray-eng { --xb0: rgba(56, 189, 248, .14); --xb1: rgba(14, 165, 233, .06); --xs: #7dd3fc; --xp0: #fdba74; --xp1: #3b82f6; --xt: #e2e8f0; --xw: rgba(125, 211, 252, .55); } }
+:root[data-theme="dark"] .at-xray-eng { --xb0: rgba(56, 189, 248, .14); --xb1: rgba(14, 165, 233, .06); --xs: #7dd3fc; --xp0: #fdba74; --xp1: #3b82f6; --xt: #e2e8f0; --xw: rgba(125, 211, 252, .55); }
+/* keskeny nézet: a csoportkártyák ne tágítsák a rácsot (a min-content szélesség ne lógjon ki) */
+.at-opts > *, .at-grid > * { min-width: 0; }

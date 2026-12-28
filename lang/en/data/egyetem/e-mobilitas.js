@@ -4,5 +4,7 @@ STUDIE.addLang('en', {
 "töltés": "charge",
 "idő": "time",
 "Gyorsulás": "Acceleration",
-"hatásfok": "efficiency"
+"hatásfok": "efficiency",
+"élettartam": "lifespan",
+"akku": "battery"
 });

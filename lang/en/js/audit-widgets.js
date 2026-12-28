@@ -492,7 +492,7 @@ STUDIE.addLang('en', {
 "Alacsony": "Low",
 "Igen": "Yes",
 "Nem": "No",
-"Nincs": "No",
+"Nincs": "None",
 "Van": "Yes",
 "Indok:": "Reason:",
 "12 havi PD": "12-month PD",

@@ -5,5 +5,6 @@ STUDIE.addLang('en', {
 "munkavédelem": "occupational safety",
 "egyensúly": "balance",
 "féktárcsa": "brake disc",
-"légellenállás": "drag"
+"légellenállás": "drag",
+"diffúzor": "diffuser"
 });

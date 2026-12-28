@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "Ellenállás": "Resistor",
 "tervezés": "planning",
-"hatásfok": "efficiency"
+"hatásfok": "efficiency",
+"szűrő": "filter"
 });

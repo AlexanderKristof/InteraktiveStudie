@@ -24,5 +24,6 @@ STUDIE.addLang('en', {
 "15 perc": "15 min",
 "45 perc": "45 min",
 "60 perc": "60 min",
-"Kanada": "Canada"
+"Kanada": "Canada",
+"motor": "engine"
 });

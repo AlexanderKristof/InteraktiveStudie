@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "féknyereg": "caliper",
 "nyomaték": "torque",
 "ECU": "ECU",
-"lambdaszonda": "lambda sensor"
+"lambdaszonda": "lambda sensor",
+"motor": "engine"
 });

@@ -4,5 +4,7 @@ STUDIE.addLang('en', {
 "propán": "propane",
 "Százalékszámítás": "Percentages",
 "Kondenzátor": "Capacitor",
-"Soha": "Never"
+"Soha": "Never",
+"szűrő": "filter",
+"kompresszor": "compressor"
 });

@@ -2,5 +2,5 @@
 STUDIE.addLang('en', {
 "Függőhíd": "Suspension bridge",
 "pillér": "pier",
-"pálya": "careers"
+"pálya": "track"
 });

@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "társasjáték": "board game",
 "nagyon jó": "great",
-"nagyon rossz": "very bad"
+"nagyon rossz": "very bad",
+"nagyon sok": "very much"
 });

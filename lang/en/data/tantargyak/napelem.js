@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "Megtérülés": "Payback",
 "munkavédelem": "occupational safety",
 "Nem tudom": "I don't know",
-"hatásfok": "efficiency"
+"hatásfok": "efficiency",
+"akku": "battery"
 });

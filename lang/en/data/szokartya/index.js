@@ -58,5 +58,7 @@ STUDIE.addLang('en', {
 "arany": "gold",
 "Szaturnusz": "Saturn",
 " térkép": " map",
-"magas": "high"
+"magas": "high",
+"dob": "drum",
+"motor": "engine"
 });

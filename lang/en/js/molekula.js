@@ -830,5 +830,6 @@ STUDIE.addLang('en', {
 "Kezdd azzal az elemmel, amelyik a legkevesebb anyagban szerepel!": "Start with the element that appears in the fewest substances!",
 "👀 Megoldás": "👀 Solution",
 "↺ Újrakezdés": "↺ Start again",
-"Bal oldal": "Left side"
+"Bal oldal": "Left side",
+"Elemek": "Panels"
 });

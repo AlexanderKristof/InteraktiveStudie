@@ -55,5 +55,7 @@ STUDIE.addLang('en', {
 "narancs": "orange",
 "arany": "gold",
 "kopog": "knocks",
-" térkép": " map"
+" térkép": " map",
+"dob": "drum",
+"akku": "battery"
 });
