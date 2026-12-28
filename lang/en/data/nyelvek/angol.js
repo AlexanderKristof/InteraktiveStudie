@@ -24,5 +24,6 @@ STUDIE.addLang('en', {
 "keres": "looking for",
 "év": "year",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"város": "city"
 });

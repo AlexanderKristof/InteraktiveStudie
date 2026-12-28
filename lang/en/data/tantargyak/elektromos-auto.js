@@ -3,5 +3,7 @@ STUDIE.addLang('en', {
 "töltés": "charge",
 "30 perc": "30 min",
 "munkavédelem": "occupational safety",
-"Számolj!": "Calculate!"
+"Számolj!": "Calculate!",
+"nyomaték": "torque",
+"villanyautó": "electric car"
 });

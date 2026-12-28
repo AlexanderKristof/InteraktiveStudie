@@ -3129,8 +3129,8 @@ tr.bad .mk-barl span, tr.bad .mk-barr span { background: var(--bad); }
 
 /* ==== penzterv – pénzügyi terv és fenntartható háztartás ==== */
 :root { --pt1: #2563eb; --pt2: #059669; --pt3: #d97706; --pt4: #c026d3; --pt-need: #2563eb; --pt-want: #d97706; --pt-save: #059669; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pt1: #7aa2ff; --pt2: #34d399; --pt3: #fbbf24; --pt4: #f0abfc; --pt-need: #7aa2ff; --pt-want: #fbbf24; --pt-save: #34d399; } }
-:root[data-theme="dark"] { --pt1: #7aa2ff; --pt2: #34d399; --pt3: #fbbf24; --pt4: #f0abfc; --pt-need: #7aa2ff; --pt-want: #fbbf24; --pt-save: #34d399; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pt1: #7aa2ff; --pt2: #34d399; --pt3: #d97706; --pt4: #f0abfc; --pt-need: #7aa2ff; --pt-want: #d97706; --pt-save: #34d399; } }
+:root[data-theme="dark"] { --pt1: #7aa2ff; --pt2: #34d399; --pt3: #d97706; --pt4: #f0abfc; --pt-need: #7aa2ff; --pt-want: #d97706; --pt-save: #34d399; }
 .pt-hero { background: linear-gradient(120deg, #047857, #1d4ed8); }
 .pt-hero-haz { background: linear-gradient(120deg, #15803d, #b45309); }
 .pt-h2 { margin: 22px 0 10px; font-size: 1.25rem; }
@@ -8027,7 +8027,7 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-qe { margin: .4rem 0 0; font-size: .9rem; }
 .at-ill { width: 100%; max-width: 30rem; height: auto; display: block; margin: .4rem auto; }
 .at-i-t { fill: var(--fg); font: 600 11px var(--font, sans-serif); } .at-i-t.s { font-size: 9.5px; font-weight: 500; }
-.at-i-fill { fill: #60a5fa; stroke: #1e3a8a; stroke-width: 1.2; } .at-i-line { stroke: var(--fg-2); stroke-width: 1.4; fill: none; }
+.at-i-fill { fill: #3b82f6; stroke: #1e3a8a; stroke-width: 1.2; } .at-i-line { stroke: var(--fg-2); stroke-width: 1.4; fill: none; }
 .at-i-tube { fill: none; stroke: #f97316; stroke-width: 2.4; stroke-linejoin: round; } .at-i-carbon { fill: #27272a; stroke: #71717a; stroke-width: 1.5; }
 .at-i-panel { stroke: #111827; stroke-width: 3; } .at-i-part { fill: #6b7280; }
 .at-i-air { fill: none; stroke: #0ea5e9; stroke-width: 1.6; } .at-i-air.turb { stroke-dasharray: 4 3; }
@@ -8040,3 +8040,49 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-i-piston { fill: #e5e7eb; stroke: #374151; } .at-i-grid { stroke: var(--line); stroke-width: 1; } .at-i-bar { opacity: .9; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-body { fill: #2563eb; stroke: #93c5fd; } :root:not([data-theme="light"]) .at-win { fill: #1e3a8a; stroke: #93c5fd; } :root:not([data-theme="light"]) .at-i-fill { fill: #1d4ed8; stroke: #93c5fd; } }
 :root[data-theme="dark"] .at-body { fill: #2563eb; stroke: #93c5fd; } :root[data-theme="dark"] .at-win { fill: #1e3a8a; stroke: #93c5fd; } :root[data-theme="dark"] .at-i-fill { fill: #1d4ed8; stroke: #93c5fd; }
+/* 🚗 Autótervező 2–3. rész: aerodinamika, motor */
+.at-hero-aero { background: linear-gradient(120deg, #0e7490, #1e3a8a); } .at-hero-motor { background: linear-gradient(120deg, #9a3412, #1e3a8a); }
+.at-eng { fill: #f97316; fill-opacity: .85; stroke: #9a3412; stroke-width: .8; } .at-engt { fill: #fff; font: 700 7px var(--font, sans-serif); pointer-events: none; }
+.at-bat { fill: #16a34a; fill-opacity: .85; stroke: #14532d; stroke-width: .8; } .at-emot { fill: #a855f7; stroke: #581c87; stroke-width: .8; }
+.at-aero { fill: none; stroke: #111827; stroke-width: 2.2; stroke-linecap: round; } .at-aero.fill { fill: #111827; stroke-width: 1; } .at-aero.thin { stroke-width: 1.2; } .at-aero.dash { stroke-dasharray: 3 2; stroke-width: 1.2; }
+.at-flow { fill: none; stroke: #0ea5e9; stroke-width: 1.4; stroke-dasharray: 10 6; opacity: .85; animation: at-flow 1.6s linear infinite; } .at-flow.turb { stroke-dasharray: 3 4; }
+@keyframes at-flow { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .at-flow { animation: none; } }
+.at-wake { fill: none; stroke: #0ea5e9; stroke-width: 1; stroke-dasharray: 2 2; opacity: .7; }
+.at-farr line, .at-farr path { stroke-width: 2.4; fill: none; stroke-linecap: round; } .at-farr text { font: 700 9px var(--font, sans-serif); fill: var(--fg); }
+.at-farr.dn line, .at-farr.dn path { stroke: #16a34a; } .at-farr.up line, .at-farr.up path { stroke: #dc2626; } .at-farr.dr line, .at-farr.dr path { stroke: #d97706; }
+.at-lg.fl { background: #0ea5e9; } .at-lg.dn { background: #16a34a; } .at-lg.up { background: #dc2626; } .at-lg.eng { background: #f97316; border-radius: 3px; } .at-lg.bat { background: #16a34a; border-radius: 3px; } .at-lg.emot { background: #a855f7; }
+.at-out { grid-template-columns: minmax(0, 1fr); } .at-metrics { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .at-mt b { white-space: normal; } .at-mt b .at-d { white-space: nowrap; } @media (max-width: 420px) { .at-metrics { grid-template-columns: minmax(0, 1fr); } } .at-pc2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } @media (max-width: 520px) { .at-pc2 { grid-template-columns: minmax(0, 1fr); } }
+.at-panel { padding: .6rem .8rem; } .at-panel h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.at-chart { width: 100%; height: auto; display: block; }
+.at-cgrid { stroke: var(--line); stroke-width: 1; } .at-zero { stroke: var(--fg-2); stroke-width: 1; }
+.at-ax { fill: var(--muted); font: 500 9.5px var(--font, sans-serif); } .at-ax.b { fill: var(--fg-2); font-weight: 650; }
+.at-ln { fill: none; stroke-width: 2; stroke-linejoin: round; } .at-ln.s1 { stroke: #2563eb; } .at-ln.s2 { stroke: #d97706; } .at-ln.dash { stroke-dasharray: 5 4; stroke-width: 1.6; } .at-ln.ghost { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1.4; opacity: .8; }
+.at-mk { fill: var(--surface); stroke: var(--fg); stroke-width: 2; } .at-mkt { fill: var(--fg); font: 700 10px var(--font, sans-serif); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.at-zone { fill: var(--surface-2); } .at-zone.lag { fill: #94a3b8; fill-opacity: .18; } .at-zone.red { fill: #ef4444; fill-opacity: .14; } .at-zone.city { fill: #94a3b8; fill-opacity: .14; } .at-zone.green { fill: #16a34a; fill-opacity: .14; }
+.at-zt { fill: var(--muted); font: 600 9px var(--font, sans-serif); }
+.at-hit { fill: transparent; } .at-hit:hover { fill: var(--accent); fill-opacity: .08; }
+.at-cleg { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .78rem; color: var(--fg-2); margin: .1rem 0 .3rem; }
+.at-li { display: inline-block; width: 1.1rem; height: 0; border-top: 2.5px solid; vertical-align: .2rem; margin-right: .3rem; } .at-li.s1 { border-color: #2563eb; } .at-li.s2 { border-color: #d97706; } .at-li.ghost { border-color: var(--muted); border-top-style: dashed; } .at-li.dash { border-top-style: dashed; }
+.at-curves .at-chart + .at-chart { margin-top: .2rem; }
+.at-facts2 { margin: .3rem 0; padding-left: 1.1rem; font-size: .85rem; } .at-facts2 li { margin: .12rem 0; }
+.at-data { font-size: .85rem; } .at-data summary { cursor: pointer; color: var(--accent); font-weight: 650; padding: .2rem 0; } .at-data .at-table { min-width: 0; }
+.at-fit { display: grid; gap: .3rem; margin-bottom: .3rem; }
+.at-fr { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr 2.2rem; gap: .5rem; align-items: center; font-size: .88rem; } .at-fr.on { font-weight: 750; } .at-fr small { color: var(--accent); font-weight: 600; }
+.at-fb { height: .7rem; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; } .at-fb i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.at-fr b { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .at-fr { grid-template-columns: 6.5rem 1fr 2rem; font-size: .82rem; } }
+.at-empty { margin: 0; font-size: .9rem; }
+.at-lay { width: 100%; max-width: 7rem; height: auto; display: block; } .at-lay.big { max-width: 9rem; margin: 0 auto; }
+.at-cyl { fill: #94a3b8; stroke: #334155; stroke-width: 1; } .at-crank { stroke: #f97316; stroke-width: 3; stroke-linecap: round; }
+.at-illrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; margin: .4rem 0; }
+.at-illrow figure { margin: 0; text-align: center; font-size: .8rem; color: var(--fg-2); }
+.at-i-t.big { font-size: 18px; font-weight: 800; }
+.at-i-down { stroke: #16a34a; stroke-width: 2.6; fill: none; } .at-i-panel2 { fill: #111827; }
+.at-i-bar2 { fill: #0ea5e9; opacity: .85; } .at-i-hole2 { fill: #1f2937; } .at-i-shut { fill: #9ca3af; }
+.at-i-wall { fill: #64748b; } .at-i-piston2 { fill: #cbd5e1; stroke: #475569; } .at-i-swept { fill: #0ea5e9; fill-opacity: .2; }
+.at-i-box { fill: var(--surface-2); stroke: var(--fg-2); stroke-width: 1.2; } .at-i-box.hot { fill: #fed7aa; stroke: #c2410c; } .at-i-box.cool { fill: #bae6fd; stroke: #0369a1; }
+.at-i-hot2 { fill: #fca5a5; fill-opacity: .6; } .at-i-mix { fill: #fde68a; fill-opacity: .7; } .at-i-spray { stroke: #a16207; stroke-width: 2; fill: none; } .at-i-spark { stroke: #eab308; stroke-width: 2; fill: none; } .at-i-flame { fill: #f97316; fill-opacity: .6; }
+.at-i-oil { fill: #a16207; fill-opacity: .8; } .at-i-cell { fill: #16a34a; fill-opacity: .7; stroke: #14532d; } .at-i-nmc { fill: #2563eb; } .at-i-lfp { fill: #16a34a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-aero { stroke: #e5e7eb; } :root:not([data-theme="light"]) .at-aero.fill { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-ln.s1 { stroke: #3b82f6; } :root:not([data-theme="light"]) .at-ln.s2 { stroke: #d97706; } :root:not([data-theme="light"]) .at-li.s1 { border-color: #3b82f6; } :root:not([data-theme="light"]) .at-li.s2 { border-color: #d97706; } :root:not([data-theme="light"]) .at-i-panel2 { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root:not([data-theme="light"]) .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; } }
+:root[data-theme="dark"] .at-aero { stroke: #e5e7eb; } :root[data-theme="dark"] .at-aero.fill { fill: #e5e7eb; } :root[data-theme="dark"] .at-ln.s1 { stroke: #3b82f6; } :root[data-theme="dark"] .at-ln.s2 { stroke: #d97706; } :root[data-theme="dark"] .at-li.s1 { border-color: #3b82f6; } :root[data-theme="dark"] .at-li.s2 { border-color: #d97706; } :root[data-theme="dark"] .at-i-panel2 { fill: #e5e7eb; } :root[data-theme="dark"] .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root[data-theme="dark"] .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; }

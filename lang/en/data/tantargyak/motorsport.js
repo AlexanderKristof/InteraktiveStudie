@@ -4,5 +4,6 @@ STUDIE.addLang('en', {
 "végsebesség": "top speed",
 "munkavédelem": "occupational safety",
 "egyensúly": "balance",
-"féktárcsa": "brake disc"
+"féktárcsa": "brake disc",
+"légellenállás": "drag"
 });

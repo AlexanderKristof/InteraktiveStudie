@@ -21,5 +21,6 @@ STUDIE.addLang('en', {
 "fiú": "boy",
 "lány": "girl",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"város": "city"
 });

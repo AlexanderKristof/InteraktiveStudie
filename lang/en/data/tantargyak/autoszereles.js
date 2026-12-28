@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "szén-monoxid": "carbon monoxide",
 "munkavédelem": "occupational safety",
 "Égéskimaradás az 1. hengerben": "Misfire in cylinder 1",
-"féknyereg": "caliper"
+"féknyereg": "caliper",
+"nyomaték": "torque"
 });

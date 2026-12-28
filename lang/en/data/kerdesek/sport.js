@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "Magas": "High",
 "Víz": "Water",
 "Időtartam": "Duration",
-"Semmit": "Nothing"
+"Semmit": "Nothing",
+"Nagyobb légellenállás": "More drag"
 });

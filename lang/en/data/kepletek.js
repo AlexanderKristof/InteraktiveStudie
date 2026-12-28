@@ -27,6 +27,8 @@ STUDIE.addLang('en', {
 "Statisztika": "Statistics",
 "Kamatos kamat": "Compound interest",
 "Összeg": "Amount",
+"sebesség": "speed",
+"felhajtóerő": "lift",
 "(α radiánban)": "(α in radians)",
 "(T = állandó)": "(T = constant)",
 "(p = állandó)": "(p = constant)",

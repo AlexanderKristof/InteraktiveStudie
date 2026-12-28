@@ -58,5 +58,6 @@ STUDIE.addLang('en', {
 "fontos elemet": "important elements",
 "keres": "looking for",
 "fontos elem": "important elements",
-"Semmi! 👏": "Nothing! 👏"
+"Semmi! 👏": "Nothing! 👏",
+"sebesség": "speed"
 });

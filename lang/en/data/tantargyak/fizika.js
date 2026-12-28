@@ -11,5 +11,6 @@ STUDIE.addLang('en', {
 "teljesítmény": "power",
 "feszültség": "voltage",
 "Egyik sem": "All",
-"Semmi": "Nothing"
+"Semmi": "Nothing",
+"sebesség": "speed"
 });

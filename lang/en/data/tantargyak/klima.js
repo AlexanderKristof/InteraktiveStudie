@@ -2,5 +2,6 @@
 STUDIE.addLang('en', {
 "szén-dioxid": "carbon dioxide",
 "metán": "methane",
-"javítás": "repairs"
+"javítás": "repairs",
+"villanyautó": "electric car"
 });

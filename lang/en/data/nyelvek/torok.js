@@ -19,5 +19,6 @@ STUDIE.addLang('en', {
 "te": "you",
 "év": "year",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"város": "city"
 });

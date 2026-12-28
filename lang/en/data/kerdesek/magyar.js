@@ -4,5 +4,6 @@ STUDIE.addLang('en', {
 "fel": "up",
 "folyó": "river",
 "az": "next to the",
-"alatt": "in"
+"alatt": "in",
+"város": "city"
 });

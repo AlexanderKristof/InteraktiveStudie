@@ -15,5 +15,6 @@ STUDIE.addLang('en', {
 "#HIV!": "#REF!",
 "#ZÉRÓOSZTÓ!": "#DIV/0!",
 "#ÉRTÉK!": "#VALUE!",
-"#NÉV?": "#NAME?"
+"#NÉV?": "#NAME?",
+"Táblázat": "Table"
 });

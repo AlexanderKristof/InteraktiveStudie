@@ -8,5 +8,6 @@ STUDIE.addLang('en', {
 "Egyformák": "They are the same",
 "Együtt": "Together",
 "motiváció": "motivation",
-"Soha": "Never"
+"Soha": "Never",
+"légellenállás": "drag"
 });

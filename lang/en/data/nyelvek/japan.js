@@ -14,5 +14,6 @@ STUDIE.addLang('en', {
 "füzet": "exercise book",
 "új": "new",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"város": "city"
 });

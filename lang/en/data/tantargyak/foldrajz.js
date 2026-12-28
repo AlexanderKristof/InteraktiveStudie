@@ -7,5 +7,6 @@ STUDIE.addLang('en', {
 "Százalékszámítás": "Percentages",
 "Földgáz": "Natural gas",
 "Kékes": "Kékes",
-"Egyik sem": "All"
+"Egyik sem": "All",
+"város": "city"
 });

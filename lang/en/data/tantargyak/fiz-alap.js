@@ -17,5 +17,7 @@ STUDIE.addLang('en', {
 "áramerősség": "current",
 "hőmérséklet": "temperature",
 "Egyik sem": "All",
-"Semmi": "Nothing"
+"Semmi": "Nothing",
+"sebesség": "speed",
+"felhajtóerő": "lift"
 });

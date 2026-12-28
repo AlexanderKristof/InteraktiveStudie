@@ -15,5 +15,6 @@ STUDIE.addLang('en', {
 "🩺 Vitális paraméter esetek": "🩺 Vital-sign cases",
 "📝 Vizsgafelkészítők": "📝 Exam preparation",
 "A helyes sorrend:": "The correct order:",
-"✅ Helyes!": "✅ Correct!"
+"✅ Helyes!": "✅ Correct!",
+"Autópálya": "Motorway"
 });
