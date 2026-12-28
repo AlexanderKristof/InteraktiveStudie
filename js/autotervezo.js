@@ -22,32 +22,32 @@
    * A: homlokfelület (m²); cd: légellenállási tényező (alap); h: tömegközéppont magassága (mm); wf: tömeg elöl (arány);
    * tr: nyomtáv (m); dt: gumi külső átmérője (mm); price: ár kerék/gumi/fék nélkül (Ft); cf: kényelem-alap (0–10); ov: túlnyúlás elöl/hátul (cm) */
   var BODIES = [
-    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 7200000, cf: 6, ov: [85, 65],
+    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 9000000, cf: 6, ov: [85, 65],
       pro: [T('Kis tömeg és ár, könnyű parkolni'), T('Rövid tengelytáv → kis fordulókör'), T('Nagy csomagtérajtó, praktikus')],
       con: [T('Kisebb belső tér és csomagtér'), T('Hosszú úton zajosabb, rázósabb'), T('A levágott far miatt nem a legjobb Cd')],
       out: [[-85, 34], [-87, 58], [-78, 75], [-40, 82], [5, 90], [60, 140], ['R', -30, 146], ['R', 28, 136], ['R', 56, 114], ['R', 64, 84], ['R', 63, 34]],
       win: [[12, 94], [60, 135], ['R', -30, 141], ['R', 24, 131], ['R', 42, 106]] },
-    { id: 'szedan', ico: '🚘', n: T('Szedán (lépcsőshátú)'), s: T('Csendes, kényelmes, jó Cd'), m: 1200, wb: 275, ride: 135, A: 2.20, cd: 0.27, h: 520, wf: 0.58, tr: 1.56, dt: 650, price: 9300000, cf: 7.5, ov: [90, 105],
+    { id: 'szedan', ico: '🚘', n: T('Szedán (lépcsőshátú)'), s: T('Csendes, kényelmes, jó Cd'), m: 1200, wb: 275, ride: 135, A: 2.20, cd: 0.27, h: 520, wf: 0.58, tr: 1.56, dt: 650, price: 11600000, cf: 7.5, ov: [90, 105],
       pro: [T('Áramvonalas: kis légellenállás, autópályán takarékos'), T('Merev, zárt utastér: csendes'), T('Hosszú tengelytáv: nyugodt egyenesfutás')],
       con: [T('Nehezebb és drágább, mint a ferdehátú'), T('Kisebb csomagtér-nyílás'), T('Nagyobb fordulókör')],
       out: [[-90, 36], [-92, 58], [-84, 74], [-40, 82], [20, 88], [80, 138], ['R', -30, 145], ['R', 25, 138], ['R', 60, 100], ['R', 95, 98], ['R', 105, 88], ['R', 104, 36]],
       win: [[28, 92], [80, 134], ['R', -30, 140], ['R', 22, 134], ['R', 50, 104]] },
-    { id: 'kombi', ico: '🚙', n: T('Kombi'), s: T('Nagy csomagtér, családi'), m: 1260, wb: 275, ride: 140, A: 2.25, cd: 0.29, h: 535, wf: 0.56, tr: 1.56, dt: 650, price: 9900000, cf: 7.5, ov: [90, 110],
+    { id: 'kombi', ico: '🚙', n: T('Kombi'), s: T('Nagy csomagtér, családi'), m: 1260, wb: 275, ride: 140, A: 2.25, cd: 0.29, h: 535, wf: 0.56, tr: 1.56, dt: 650, price: 12400000, cf: 7.5, ov: [90, 110],
       pro: [T('Nagy, szögletes csomagtér'), T('Jobb tömegeloszlás (több tömeg hátul)'), T('A hosszú tető a légáramlásnak sem rossz')],
       con: [T('Nehezebb a szedánnál'), T('A nagy hátsó tér zúghat (dobhatás)'), T('Hosszabb, nehezebb parkolni')],
       out: [[-90, 36], [-92, 58], [-84, 74], [-40, 82], [20, 88], [80, 139], ['R', -5, 147], ['R', 95, 144], ['R', 108, 125], ['R', 110, 85], ['R', 108, 36]],
       win: [[28, 92], [80, 135], ['R', -5, 142], ['R', 92, 139], ['R', 100, 104]] },
-    { id: 'kupe', ico: '🏎️', n: T('Kupé'), s: T('Alacsony, sportos'), m: 1160, wb: 262, ride: 120, A: 2.00, cd: 0.29, h: 480, wf: 0.55, tr: 1.56, dt: 640, price: 10800000, cf: 5.5, ov: [88, 85],
+    { id: 'kupe', ico: '🏎️', n: T('Kupé'), s: T('Alacsony, sportos'), m: 1160, wb: 262, ride: 120, A: 2.00, cd: 0.29, h: 480, wf: 0.55, tr: 1.56, dt: 640, price: 13500000, cf: 5.5, ov: [88, 85],
       pro: [T('Alacsony tömegközéppont: jobb kanyarstabilitás'), T('Kis homlokfelület'), T('Két ajtó: merevebb karosszéria')],
       con: [T('Kicsi hátsó ülés, nehéz beszállni'), T('Rosszabb kilátás hátra'), T('Drágább, a biztosítás is')],
       out: [[-88, 34], [-90, 55], [-82, 70], [-40, 78], [15, 84], [90, 130], ['R', -45, 135], ['R', 30, 118], ['R', 75, 95], ['R', 85, 82], ['R', 84, 34]],
       win: [[22, 86], [88, 126], ['R', -45, 130], ['R', 26, 115], ['R', 50, 98]] },
-    { id: 'suv', ico: '🚐', n: T('SUV (szabadidő-autó)'), s: T('Magas, tágas, nehéz'), m: 1420, wb: 268, ride: 190, A: 2.65, cd: 0.34, h: 640, wf: 0.57, tr: 1.60, dt: 720, price: 11800000, cf: 7, ov: [92, 88],
+    { id: 'suv', ico: '🚐', n: T('SUV (szabadidő-autó)'), s: T('Magas, tágas, nehéz'), m: 1420, wb: 268, ride: 190, A: 2.65, cd: 0.34, h: 640, wf: 0.57, tr: 1.60, dt: 720, price: 14800000, cf: 7, ov: [92, 88],
       pro: [T('Magas üléspozíció, könnyű beszállás'), T('Nagy hasmagasság: földút, padka, kátyú'), T('Tágas belső tér')],
       con: [T('Magas tömegközéppont: többet dől, hamarabb csúszik'), T('Nagy homlokfelület: többet fogyaszt'), T('Nehéz: hosszabb féktáv, gyorsabb fékkopás')],
       out: [[-92, 45], [-95, 70], [-88, 92], [-45, 100], [10, 106], [60, 158], ['R', -10, 165], ['R', 70, 160], ['R', 86, 140], ['R', 88, 100], ['R', 86, 45]],
       win: [[18, 110], [60, 153], ['R', -10, 160], ['R', 68, 155], ['R', 78, 118]] },
-    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 11200000, cf: 5, ov: [80, 62],
+    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 14000000, cf: 5, ov: [80, 62],
       pro: [T('Nagyon könnyű, alacsony, jó tömegeloszlás'), T('Rövid tengelytáv: fürge'), T('Nyitott tető: élmény')],
       con: [T('Tető nélkül kevésbé merev a karosszéria'), T('Nyitva nagy a légellenállás és a zaj'), T('Borulásvédelem: bukókeret kell')],
       out: [[-80, 32], [-82, 52], [-74, 66], [-35, 74], [40, 80], [70, 112], [80, 112], [72, 84], ['R', -40, 84], ['R', -30, 102], ['R', -22, 102], ['R', -16, 84], ['R', 40, 84], ['R', 60, 78], ['R', 62, 32]],
@@ -399,7 +399,7 @@
     { id: '95', ico: '⛽', n: T('95-ös benzin'), s: T('Erre hangolták gyárilag'), ron: 95, ft: 600, pro: [T('Olcsó, mindenhol kapható')], con: [T('A legkisebb kopogási tartalék')] },
     { id: '98', ico: '⛽', n: T('98-as benzin'), s: T('Prémium'), ron: 98, ft: 680, pro: [T('Kb. 2–3°-kal nagyobb kopogási határ'), T('A kopogásszabályozás kicsit előrébb engedi a gyújtást')], con: [T('Drágább; gyári térképpel alig érezhető a különbség')] },
     { id: '100', ico: '⛽', n: T('100-as benzin'), s: T('A legjobb közúti'), ron: 100, ft: 720, pro: [T('Kb. 4–5°-kal nagyobb kopogási határ: sportos térképhez')], con: [T('Drága, nem minden kúton kapható')] },
-    { id: 'verseny', ico: '🏁', n: T('Versenybenzin'), s: T('~102 oktán, pályára'), ron: 102, ft: 1600, track: true, pro: [T('A legnagyobb kopogási tartalék: agresszív előgyújtás és töltőnyomás')], con: [T('Nagyon drága, csak külön beszerezhető'), T('Nem közúti szabványú üzemanyag; az ólmos fajta a katalizátort és a lambdaszondát is tönkreteszi')] }
+    { id: 'verseny', ico: '🏁', n: T('Versenybenzin'), s: T('~102 oktán, pályára'), ron: 102, ft: 2500, track: true, pro: [T('A legnagyobb kopogási tartalék: agresszív előgyújtás és töltőnyomás')], con: [T('Nagyon drága, csak külön beszerezhető'), T('Nem közúti szabványú üzemanyag; az ólmos fajta a katalizátort és a lambdaszondát is tönkreteszi')] }
   ];
   var PEDALS = [
     { id: 'lin', ico: '📏', n: T('Lineáris'), s: T('Gyári'), city: 1, road: 1, pro: [T('Kiszámítható: a pedál útjával arányos a nyomaték')], con: [T('Sem különösen finom, sem különösen „éles”')] },
@@ -1139,7 +1139,7 @@
       else if (b.mat === 'cc') dLife = (trk ? 30000 : 200000);
       else dLife = trk ? 3000 : 6000;                                           /* szén-szén: oxidáció */
       var padP = b.mat === 'vas' ? PD.p : b.mat === 'cc' ? 180000 : 350000;
-      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 1800000 : 3500000) * sq(b.d / 350);
+      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 3000000 : 4500000) * sq(b.d / 350);
       out.padLife = life; out.discLife = dLife;
       out.cost = (padP + pc.t * LABOR) / life * 10000 + (discP + 1.4 * LABOR) / dLife * 10000;
       return out;
@@ -1180,7 +1180,7 @@
     /* --- összár --- */
     function brakePrice(b) {
       if (b.type === 'dob') return 2 * 26000 * sq(b.d / 228) + 2 * 25000;
-      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 1800000 : 3500000) * sq(b.d / 350);
+      var discP = b.mat === 'vas' ? 32000 * (b.type === 'tomor' ? 0.7 : b.type === 'perf' ? 1.7 : 1) * sq(b.d / 280) : (b.mat === 'cc' ? 3000000 : 4500000) * sq(b.d / 350);
       return discP + 2 * PISTONS[b.pist].p + (b.mat === 'vas' ? PD.p : 200000);
     }
     m.price = B.price + CH.price + PN.price + U.price + CG.price + 30000 * (c.wb - B.wb) +

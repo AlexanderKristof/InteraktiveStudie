@@ -1039,5 +1039,5 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/penz-widgets.js":"6fc075cc",
 "js/setup-szim.js":"ff12bc4d",
 "lang/en/js/setup-szim.js":"dd96f8e7",
-"js/autotervezo.js":"7d066808",
+"js/autotervezo.js":"ea6d1690",
 "lang/en/js/autotervezo.js":"a93059da"};
