@@ -5784,6 +5784,13 @@ a.nl-colk:hover { border-color: var(--accent); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nl-gb.gtc.on:not(.g0) { color: var(--gf, #fff); } }
 .nl-ghead { display: grid; gap: 0 12px; grid-template-columns: 170px minmax(140px, 1fr) minmax(150px, 1fr); }
 .nl-ghead .nl-wide { grid-column: 1 / -1; }
+/* 32. kör: a súly magyarázata teljes szélességben (ne törjön szét a 170 px-es első oszlopban) */
+.nl-ghead > .nl-wnote { grid-column: 1 / -1; }
+/* a ragadós Mentés-sáv ne takarja el a fókuszba / nézetbe görgetett diáksort, ill. a sablon színfigyelmeztetését */
+.nl-lform .nl-rows > li, .nl-lform .nl-edrow { scroll-margin-bottom: 96px; scroll-margin-top: 72px; }
+#nl-tplsim { scroll-margin-top: calc(var(--hdr-h, 0px) + 8rem); scroll-margin-bottom: 110px; }
+.nl-tplsimb { flex: 0 1 auto; } .nl-tplsimb .btn { border-color: var(--warn); color: var(--warn); font-weight: 700; }
+@media (max-width: 760px) { .nl-lform .nl-rows > li, .nl-lform .nl-edrow { scroll-margin-bottom: 150px; } #nl-tplsim { scroll-margin-bottom: 160px; } }
 .nl-grows { display: grid; gap: 6px; }
 .nl-grow { display: grid; grid-template-columns: minmax(150px, 1fr) auto auto; gap: 6px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); border-left: 5px solid var(--line); }
 .nl-grow.has { border-left-color: var(--accent); }
@@ -7901,6 +7908,9 @@ mark.nl-dunk { background: var(--bad-soft); color: var(--bad); border-bottom: 2p
 .nl-mx tfoot td small { color: var(--fg-2); }
 .nl-mx tr.nl-out th { opacity: .7; }
 .nl-mxin { width: 100%; height: 100%; min-height: 2.6rem; border: 0; padding: 0 .3rem; font: inherit; font-size: 1rem; background: var(--surface); color: var(--fg); position: absolute; inset: 0; }
+/* Szóköz / F2: nyitott, látható lista a cella alatt (32. kör) */
+.nl-mxin.nl-mxlist { position: fixed; inset: auto; width: auto; height: auto; min-height: 0; max-height: calc(100vh - 16px); overflow-y: auto; padding: .2rem; z-index: 60; border: 2px solid var(--accent); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.nl-mxin.nl-mxlist option { padding: .3rem .5rem; min-height: 1.6rem; line-height: 1.6rem; border-radius: 4px; }
 /* feltételes formázás: a szint színe halványan (sötét módban sötétebb árnyalat) */
 .nl-mx .mxl5, .nl-mxkv.mxl5, td.mxl5 { background: #ddf0d6; color: #1b4d12; }
 .nl-mx .mxl4, .nl-mxkv.mxl4, td.mxl4 { background: #e9f5d0; color: #33520a; }
@@ -8043,9 +8053,9 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-nofit { stroke: #ef4444 !important; stroke-width: 1.6 !important; stroke-dasharray: 3 2; }
 .at-hole { fill: #374151; }
 .at-cal { fill: #6b7280; stroke: #374151; stroke-width: .5; } .at-cal.big { fill: #dc2626; } .at-cal.cc { fill: #eab308; }
-.at-rim-steel { fill: #374151; stroke: #4b5563; stroke-width: 1.5; } .at-steelhole { fill: #111; }
+.at-rim-steel { fill: #374151; stroke: #4b5563; stroke-width: 1.5; } .at-steelhole { fill: #111; } .at-steelhole.at-shd { fill: #9ca3af; stroke: #111; stroke-width: .5; } .at-steelhole.at-shd.at-m-cc { fill: #6b6b73; } .at-steelhole.at-shd.at-m-szsz { fill: #3f3f46; } .at-steelhole.at-shd.at-m-dob { fill: #6b7280; }
 .at-ground { stroke: var(--muted); stroke-width: 1.2; }
-.at-dim line { stroke: var(--fg-2); stroke-width: .8; } .at-dim text { fill: var(--fg-2); font: 600 10px var(--font, sans-serif); }
+.at-dim line { stroke: var(--fg-2); stroke-width: .8; } .at-dim text { fill: var(--fg-2); font: 600 10px var(--font, sans-serif); } .at-dim .at-ridedim line { stroke: #f59e0b; stroke-width: 1.6; } .at-dim .at-ridedim text { fill: #d97706; }
 .at-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .78rem; color: var(--muted); }
 .at-lg { display: inline-block; width: .75rem; height: .75rem; border-radius: 50%; margin-right: .3rem; vertical-align: -.1rem; border: 1px solid var(--line); }
 .at-lg.disc { background: #9ca3af; } .at-lg.cal { background: #dc2626; border-radius: 3px; }
@@ -8095,7 +8105,7 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-hero-aero { background: linear-gradient(120deg, #0e7490, #1e3a8a); } .at-hero-motor { background: linear-gradient(120deg, #9a3412, #1e3a8a); } .at-hero-hajtas { background: linear-gradient(120deg, #3f6212, #1e3a8a); } .at-hero-ecu { background: linear-gradient(120deg, #6d28d9, #1e3a8a); }
 .at-eng { fill: #f97316; fill-opacity: .85; stroke: #9a3412; stroke-width: .8; } .at-engt { fill: #fff; font: 700 7px var(--font, sans-serif); pointer-events: none; }
 .at-bat { fill: #16a34a; fill-opacity: .85; stroke: #14532d; stroke-width: .8; } .at-emot { fill: #a855f7; stroke: #581c87; stroke-width: .8; }
-.at-aero { fill: none; stroke: #111827; stroke-width: 2.2; stroke-linecap: round; } .at-aero.fill { fill: #111827; stroke-width: 1; } .at-aero.thin { stroke-width: 1.2; } .at-aero.dash { stroke-dasharray: 3 2; stroke-width: 1.2; }
+.at-aero { fill: none; stroke: #111827; stroke-width: 2.2; stroke-linecap: round; } .at-aero.fill { fill: #111827; stroke-width: 1; } .at-aero.thin { stroke-width: 1.2; } .at-aero.dash { stroke-dasharray: 3 2; stroke-width: 1.2; } .at-wpl { fill: rgba(17, 24, 39, .1); stroke: #111827; stroke-width: 1; stroke-dasharray: 2 1.5; } .at-aero.at-wst { fill: #374151; stroke: #111827; stroke-width: .6; } .at-wfoil { stroke-width: .6; } :root[data-theme="dark"] .at-wpl { fill: rgba(229, 231, 235, .1); stroke: #e5e7eb; } :root[data-theme="dark"] .at-aero.at-wst { fill: #9ca3af; stroke: #e5e7eb; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-wpl { fill: rgba(229, 231, 235, .1); stroke: #e5e7eb; } :root:not([data-theme="light"]) .at-aero.at-wst { fill: #9ca3af; stroke: #e5e7eb; } }
 .at-flow { fill: none; stroke: #0ea5e9; stroke-width: 1.4; stroke-dasharray: 10 6; opacity: .85; animation: at-flow 1.6s linear infinite; } .at-flow.turb { stroke-dasharray: 3 4; }
 @keyframes at-flow { to { stroke-dashoffset: -32; } }
 @media (prefers-reduced-motion: reduce) { .at-flow { animation: none; } }
@@ -8110,11 +8120,11 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 .at-ax { fill: var(--muted); font: 500 9.5px var(--font, sans-serif); } .at-ax.b { fill: var(--fg-2); font-weight: 650; }
 .at-ln { fill: none; stroke-width: 2; stroke-linejoin: round; } .at-ln.s1 { stroke: #2563eb; } .at-ln.s2 { stroke: #d97706; } .at-ln.dash { stroke-dasharray: 5 4; stroke-width: 1.6; } .at-ln.ghost { stroke: var(--muted); stroke-dasharray: 3 3; stroke-width: 1.4; opacity: .8; }
 .at-mk { fill: var(--surface); stroke: var(--fg); stroke-width: 2; } .at-mkt { fill: var(--fg); font: 700 10px var(--font, sans-serif); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
-.at-zone { fill: var(--surface-2); } .at-zone.lag { fill: #94a3b8; fill-opacity: .18; } .at-zone.red { fill: #ef4444; fill-opacity: .14; } .at-zone.city { fill: #94a3b8; fill-opacity: .14; } .at-zone.green { fill: #16a34a; fill-opacity: .14; }
+.at-zone { fill: var(--surface-2); } .at-zone.plat { fill: #16a34a; fill-opacity: .13; } .at-zone.lag { fill: #94a3b8; fill-opacity: .18; } .at-zone.red { fill: #ef4444; fill-opacity: .14; } .at-zone.city { fill: #94a3b8; fill-opacity: .14; } .at-zone.green { fill: #16a34a; fill-opacity: .14; }
 .at-zt { fill: var(--muted); font: 600 9px var(--font, sans-serif); }
 .at-hit { fill: transparent; } .at-hit:hover { fill: var(--accent); fill-opacity: .08; }
 .at-cleg { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .78rem; color: var(--fg-2); margin: .1rem 0 .3rem; }
-.at-li { display: inline-block; width: 1.1rem; height: 0; border-top: 2.5px solid; vertical-align: .2rem; margin-right: .3rem; } .at-li.s1 { border-color: #2563eb; } .at-li.s2 { border-color: #d97706; } .at-li.ghost { border-color: var(--muted); border-top-style: dashed; } .at-li.dash { border-top-style: dashed; }
+.at-li { display: inline-block; width: 1.1rem; height: 0; border-top: 2.5px solid; vertical-align: .2rem; margin-right: .3rem; } .at-li.s1 { border-color: #2563eb; } .at-li.s2 { border-color: #d97706; } .at-li.ghost { border-color: var(--muted); border-top-style: dashed; } .at-li.dash { border-top-style: dashed; } .at-li.plat { height: .7rem; border: 0; background: rgba(22, 163, 74, .28); vertical-align: -.05rem; }
 .at-curves .at-chart + .at-chart { margin-top: .2rem; }
 .at-facts2 { margin: .3rem 0; padding-left: 1.1rem; font-size: .85rem; } .at-facts2 li { margin: .12rem 0; }
 .at-data { font-size: .85rem; } .at-data summary { cursor: pointer; color: var(--accent); font-weight: 650; padding: .2rem 0; } .at-data .at-table { min-width: 0; }
@@ -8138,8 +8148,8 @@ main.nl-dense .nl-mx .nl-mxh1 th { height: 2rem; } main.nl-dense .nl-mx .nl-mxh2
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .at-aero { stroke: #e5e7eb; } :root:not([data-theme="light"]) .at-aero.fill { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-ln.s1 { stroke: #3b82f6; } :root:not([data-theme="light"]) .at-ln.s2 { stroke: #d97706; } :root:not([data-theme="light"]) .at-li.s1 { border-color: #3b82f6; } :root:not([data-theme="light"]) .at-li.s2 { border-color: #d97706; } :root:not([data-theme="light"]) .at-i-panel2 { fill: #e5e7eb; } :root:not([data-theme="light"]) .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root:not([data-theme="light"]) .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; } }
 :root[data-theme="dark"] .at-aero { stroke: #e5e7eb; } :root[data-theme="dark"] .at-aero.fill { fill: #e5e7eb; } :root[data-theme="dark"] .at-ln.s1 { stroke: #3b82f6; } :root[data-theme="dark"] .at-ln.s2 { stroke: #d97706; } :root[data-theme="dark"] .at-li.s1 { border-color: #3b82f6; } :root[data-theme="dark"] .at-li.s2 { border-color: #d97706; } :root[data-theme="dark"] .at-i-panel2 { fill: #e5e7eb; } :root[data-theme="dark"] .at-i-box.hot { fill: #7c2d12; stroke: #fdba74; } :root[data-theme="dark"] .at-i-box.cool { fill: #0c4a6e; stroke: #7dd3fc; }
 /* 4–5. rész: fokozatok, térképszerkesztő, kockázatmérő */
-.at-ln.g0 { stroke: #1e3a8a; } .at-ln.g1 { stroke: #1d4ed8; } .at-ln.g2 { stroke: #2563eb; } .at-ln.g3 { stroke: #0891b2; } .at-ln.g4 { stroke: #0d9488; } .at-ln.g5 { stroke: #16a34a; } .at-ln.g6 { stroke: #65a30d; } .at-ln.g7 { stroke: #a16207; }
-.at-li.g0 { border-color: #1e3a8a; } .at-li.g1 { border-color: #1d4ed8; } .at-li.g2 { border-color: #2563eb; } .at-li.g3 { border-color: #0891b2; } .at-li.g4 { border-color: #0d9488; } .at-li.g5 { border-color: #16a34a; } .at-li.g6 { border-color: #65a30d; } .at-li.g7 { border-color: #a16207; }
+.at-ln.g0 { stroke: #1e3a8a; } .at-ln.g1 { stroke: #1d4ed8; } .at-ln.g2 { stroke: #2563eb; } .at-ln.g3 { stroke: #0891b2; } .at-ln.g4 { stroke: #0d9488; } .at-ln.g5 { stroke: #16a34a; } .at-ln.g6 { stroke: #9333ea; } .at-ln.g7 { stroke: #db2777; }
+.at-li.g0 { border-color: #1e3a8a; } .at-li.g1 { border-color: #1d4ed8; } .at-li.g2 { border-color: #2563eb; } .at-li.g3 { border-color: #0891b2; } .at-li.g4 { border-color: #0d9488; } .at-li.g5 { border-color: #16a34a; } .at-li.g6 { border-color: #9333ea; } .at-li.g7 { border-color: #db2777; }
 .at-ln.road { stroke: #d97706; stroke-width: 2.4; } .at-li.road { border-color: #d97706; } .at-ln.trac { stroke: #dc2626; stroke-dasharray: 6 4; stroke-width: 1.6; } .at-li.trac { border-color: #dc2626; border-top-style: dashed; }
 .at-hl { stroke-width: 1.4; stroke-dasharray: 5 3; } .at-hl.red { stroke: #dc2626; }
 .at-i-gear { fill: #9ca3af; stroke: #4b5563; stroke-width: 1; } .at-i-ring2 { fill: none; stroke: #6b7280; stroke-width: 3; } .at-i-red { stroke: #dc2626; stroke-width: 2; fill: none; }
@@ -8253,7 +8263,7 @@ html.at-printing body { overflow: hidden; }
   <header class="topbar">
     <a class="brand" href="#/" aria-label="MiTudi – kezdőlap">
       <svg class="brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="var(--brand-tile, #1f4fd1)"/><path d="M136 384 V196 L256 326 L376 196 V384" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="150" r="44" fill="#f2a516"/></svg>
-      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v129</span>
+      <span class="brand-name">Mi<span class="brand-tudi">Tudi</span></span><span class="brand-ver" title="A MiTudi változata" style="font-size:11px;font-weight:600;opacity:.6;margin-left:4px;align-self:flex-end;margin-bottom:3px">v130</span>
     </a>
     <div class="search" role="search">
       <input id="search" type="search" placeholder="Keress bármire… (pl. processzor, Ohm, honfoglalás)" autocomplete="off" aria-label="Keresés">
@@ -9668,7 +9678,7 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/hetikihivas.js":"906fd22d",
 "js/jogi.js":"e0e3188c",
 "lang/en/js/jogi.js":"be7fc303",
-"js/naplo.js":"7e744478",
+"js/naplo.js":"1c64d255",
 "lang/en/js/naplo.js":"21809372",
 "js/naplosugo.js":"08f2d39e",
 "lang/en/js/naplosugo.js":"4b633b16",
@@ -10443,8 +10453,8 @@ STUDIE.lazyVer = {"js/university.js":"68c07c09",
 "lang/en/js/penz-widgets.js":"6fc075cc",
 "js/setup-szim.js":"ff12bc4d",
 "lang/en/js/setup-szim.js":"ab33ca8d",
-"js/autotervezo.js":"fe600be2",
-"lang/en/js/autotervezo.js":"62345b23"};
+"js/autotervezo.js":"372f0216",
+"lang/en/js/autotervezo.js":"04722093"};
 
 </script>
   <script type="text/x-lazy" data-lazy="modulok" data-src="js/university.js">/* js/university.js */
@@ -59335,11 +59345,19 @@ STUDIE.szkIndex = {
     return m;
   }
   function topicGTxt(l) { return (l || []).map(function (g) { return g.value ? String(g.value) : TEXTGM[g.text_grade] ? tgShort(g.text_grade, tplOf(g)) : '?'; }).join(', '); }
-  function topicWhoHtml(gs, topic, students, excl) {
+  /* self: { sid } – a most szerkesztett (meglévő) jegy diákja: a jegy a mezőben álló témával mentődik, ezért ő „már kapott”
+   * (a jegye mellett „ez a jegy” jelöléssel; a régi, tárolt példányát az excl kihagyja, hogy ne számoljuk kétszer) – 32. kör */
+  function topicWhoHtml(gs, topic, students, excl, self) {
     if (!topicKey(topic)) return '';
-    var m = topicGot(gs, topic, excl), yes = students.filter(function (s) { return m[s.id]; }), no = students.filter(function (s) { return !m[s.id]; });
+    var m = topicGot(gs, topic, excl), me0 = self && self.sid;
+    function has(s) { return !!m[s.id] || s.id === me0; }
+    var yes = students.filter(has), no = students.filter(function (s) { return !has(s); });
+    if (me0 && !yes.some(function (s) { return s.id === me0; }) && self.name) yes.unshift({ id: me0, full_name: self.name });
     return '<span class="nl-tpwy"><b>' + esc(S.t('✔ Ebből a témából már kapott jegyet ({n}):', { n: yes.length })) + '</b> ' +
-      (yes.length ? yes.map(function (s) { return esc(s.full_name) + ' <b class="nl-tpg">(' + esc(topicGTxt(m[s.id])) + ')</b>'; }).join(', ') : esc(S.t('még senki'))) + '</span>' +
+      (yes.length ? yes.map(function (s) {
+        var g = m[s.id] ? topicGTxt(m[s.id]) : '';
+        return esc(s.full_name) + ' <b class="nl-tpg">(' + (s.id === me0 ? '<span class="nl-tpself">' + esc(S.t('ez a jegy')) + '</span>' + (g ? ', ' + esc(g) : '') : esc(g)) + ')</b>';
+      }).join(', ') : esc(S.t('még senki'))) + '</span>' +
       (no.length ? '<span class="nl-tpwn"><b>' + esc(S.t('⏳ Még nem ({n}):', { n: no.length })) + '</b> ' + no.map(function (s) { return esc(s.full_name); }).join(', ') + '</span>'
         : '<span class="nl-tpwn">' + esc(S.t('🎉 Mindenki kapott már jegyet ebből a témából.')) + '</span>');
   }
@@ -59354,7 +59372,7 @@ STUDIE.szkIndex = {
     src.className = 'nl-tpsrc muted'; src.setAttribute('aria-live', 'polite');
     inp.parentNode.appendChild(dl); (o.srcIn || inp.parentNode).appendChild(src);
     function upd() {
-      if (o.who) { var h = topicWhoHtml(o.gs(), inp.value, o.students(), o.excl); o.who.innerHTML = h; o.who.hidden = !h; }
+      if (o.who) { var h = topicWhoHtml(o.gs(), inp.value, o.students(), o.excl, o.self); o.who.innerHTML = h; o.who.hidden = !h; }
       if (o.onChange) o.onChange(inp.value);
     }
     inp.addEventListener('input', function () { inp.__touched = 1; src.textContent = ''; upd(); });
@@ -60063,7 +60081,7 @@ STUDIE.szkIndex = {
       tr.parentNode.insertBefore(row, tr.nextSibling);
       e.row = row; ed = e;
       /* 🏷 a téma: új jegynél előre kitöltve (futó / mai óra, ill. a legutóbbi téma), alatta, ki kapott már belőle jegyet */
-      topicBind(row.querySelector('[data-f=topic]'), { cid: c.id, sid: sid, gs: function () { return gs; }, students: function () { return stuFor(ctx, sid); }, fill: !g, excl: g ? [g.id] : null, who: row.querySelector('.nl-tpwho'), srcIn: row.querySelector('.nl-gtopic') });
+      topicBind(row.querySelector('[data-f=topic]'), { cid: c.id, sid: sid, gs: function () { return gs; }, students: function () { return stuFor(ctx, sid); }, fill: !g, excl: g ? [g.id] : null, self: g ? { sid: stuId, name: s.full_name } : null, who: row.querySelector('.nl-tpwho'), srcIn: row.querySelector('.nl-gtopic') });
       /* 🔁 azonos napi, azonos típusú jegy: azonnal látszik (és mentéskor rákérdez) */
       function dupNow() {
         var di = row.querySelector('[data-f=date]'), ci = row.querySelector('[data-f=category]');
@@ -63130,6 +63148,11 @@ STUDIE.szkIndex = {
         (fr ? ' <button type="button" class="btn sm nl-simfix" data-simfix="' + x[1] + '" data-col="' + fr + '"><span class="nl-sw0b" style="--sw:' + fr + '" aria-hidden="true"></span>' + esc(S.t('Szabad szín a(z) „{b}” típusnak: {c}', { b: d.cats[x[1]].l, c: nm })) + '</button>' : '');
     }).join('<br>') + '</p>';
   }
+  /* a ragadós Mentés-sávban is jelezzük (32. kör: görgetéskor a sáv eltakarhatta a fenti figyelmeztetés alját) */
+  function simBar(d) {
+    var n = catSimilar(d).length;
+    return '<span class="nl-tplsimb" id="nl-tplsimb"' + (n ? '' : ' hidden') + '>' + (n ? '<button type="button" class="btn sm nl-simgo">' + esc(S.t('⚠️ Hasonló / azonos színek ({n}) – megnézem', { n: n })) + '</button>' : '') + '</span>';
+  }
   function tplEdHtml(t, d, nm, isDef, st, classes) {
     var b = tplBase();
     function catRow(k) {
@@ -63254,7 +63277,7 @@ STUDIE.szkIndex = {
       '<p class="nl-tplcb"><button type="button" class="btn primary" id="nl-tplcode">' + S.t('🔗 Megosztó kód és QR-kód') + '</button> <button type="button" class="btn" id="nl-tpltxt">' + S.t('📋 Másolás szövegként') + '</button> <button type="button" class="btn" id="nl-tplfil">' + S.t('💾 Mentés fájlba') + '</button></p>' + msgBox('nl-tplsm') + '<div id="nl-tplsout"></div></details>' +
       '<section class="card pad nl-dz"><h2>' + S.t('🗑 Sablon törlése') + '</h2><p class="muted">' + S.t('Ahol ez a sablon volt hozzárendelve, ott ismét az alapértelmezett (vagy az alap) színek jelennek meg. A jegyek nem változnak.') + '</p><p><button type="button" class="btn nl-danger" id="nl-tpldel">' + S.t('🗑 Törlés') + '</button></p></section>' +
       '</div><aside class="nl-tplside"><div class="card pad nl-tplpvbox" id="nl-tplpv" aria-live="polite">' + tplPreview(d) + '</div></aside></div>' +
-      '<div class="nl-save nl-tplbar"><button type="button" class="btn primary nl-big" id="nl-tplsave">' + S.t('✔ Mentés') + '</button> <a class="btn" href="#/naplo/sablonok">' + S.t('← Sablonjaim') + '</a>' + msgBox('nl-tplem') + '</div>';
+      '<div class="nl-save nl-tplbar"><button type="button" class="btn primary nl-big" id="nl-tplsave">' + S.t('✔ Mentés') + '</button> <a class="btn" href="#/naplo/sablonok">' + S.t('← Sablonjaim') + '</a>' + simBar(d) + msgBox('nl-tplem') + '</div>';
   }
   var TPLRUB = null;
   function tplEditor(main, st, t, classes, params) {
@@ -63272,7 +63295,10 @@ STUDIE.szkIndex = {
     }
     function upd(rowPath) {
       main.querySelector('#nl-tplpv').innerHTML = tplPreview(d);
-      var sim = main.querySelector('#nl-tplsim'); if (sim) sim.innerHTML = simHtml(d);
+      var sim = main.querySelector('#nl-tplsim'), had = !!(sim && sim.textContent.trim()); if (sim) sim.innerHTML = simHtml(d);
+      var sb2 = main.querySelector('#nl-tplsimb'); if (sb2) sb2.outerHTML = simBar(d);
+      /* ha most jelent meg, és nem látszik teljesen (a ragadós sávok mögött): odagörgetünk (scroll-margin a CSS-ben) */
+      if (sim && !had && sim.textContent.trim() && sim.scrollIntoView) { var rr = sim.getBoundingClientRect(), bar = main.querySelector('.nl-tplbar'), bt = bar ? bar.getBoundingClientRect().top : (window.innerHeight || 800); if (rr.top < 120 || rr.bottom > bt - 4) sim.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
       [].forEach.call(main.querySelectorAll('.nl-tplrow'), function (li) {
         var p = li.getAttribute('data-row'), ks = p.split('.'), ch = li.querySelector('.nl-tplchip');
         if (ks[0] === 'cats') ch.innerHTML = gChip({ kind: 'evkozi', category: ks[1], value: 5, weight: d.cats[ks[1]].w, date: today() }, false, '', d);
@@ -63374,6 +63400,7 @@ STUDIE.szkIndex = {
         }, function (e) { el.disabled = false; el.checked = !el.checked; setMsg(main, 'nl-tpam', tplErr(e)); });
       }
       main.querySelector('#nl-tplsave').addEventListener('click', save);
+      main.querySelector('.nl-tplbar').addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('.nl-simgo'), sim = main.querySelector('#nl-tplsim'); if (!g || !sim) return; sim.scrollIntoView({ block: 'center' }); var fb = sim.querySelector('[data-simfix]'); if (fb) fb.focus({ preventScroll: true }); });
       var mxDel = main.querySelector('#nl-tplmxdel');
       if (mxDel) mxDel.addEventListener('click', function () {
         ask(S.t('Kiveszed a táblázat szerkezetét ebből a sablonból? (Az osztályaidban lévő táblázatok és értékeik nem változnak.)'), { ok: S.t('🗑 Igen, kiveszem') }).then(function (ok) { if (ok) { d.mx = null; dirty = true; paint(); var x = main.querySelector('#nl-tsec-mx'); if (x) x.open = true; } });
@@ -63541,7 +63568,9 @@ STUDIE.szkIndex = {
     naplo_grade_skips: { key: ['subject_id', 'student_id', 'skey'], ins: ['class_id', 'subject_id', 'student_id', 'skey'], upd: [] },
     /* 📊 értékelő táblázat (naplo-20.sql): a szerkezet (jsonb) és a cellák */
     naplo_matrix: { par: 1, ins: ['class_id', 'subject_id', 'school_year', 'name', 'structure', 'visible_to_parents'], upd: ['subject_id', 'name', 'structure', 'visible_to_parents'], casc: [['naplo_matrix_cells', 'matrix_id']] },
-    naplo_matrix_cells: { key: ['matrix_id', 'student_id', 'period', 'sub_key'], ins: ['matrix_id', 'class_id', 'student_id', 'period', 'sub_key', 'value'], upd: ['value'] }
+    naplo_matrix_cells: { key: ['matrix_id', 'student_id', 'period', 'sub_key'], ins: ['matrix_id', 'class_id', 'student_id', 'period', 'sub_key', 'value'], upd: ['value'] },
+    /* 🎨 a sablon táblázat-szerkezetének felülírása (32. kör) – nem valódi tábla: a naplo_templates sorát írjuk vissza (tplJInv) */
+    naplo_tpl: { ins: ['name', 'data'], upd: ['data'] }
   };
   var JFK = ['lesson_id', 'column_id', 'student_id', 'subject_id', 'matrix_id'];
   var JM = ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'gt', 'gte', 'lt', 'lte', 'like', 'ilike', 'is', 'in', 'contains', 'containedBy', 'match', 'not', 'or', 'filter', 'order', 'limit', 'range', 'single', 'maybeSingle', 'csv', 'abortSignal', 'returns', 'throwOnError', 'textSearch', 'overlaps'];
@@ -63552,6 +63581,21 @@ STUDIE.szkIndex = {
     /* egy kattintás / billentyű = egy új művelet (az utána induló írások egy sorba kerülnek) */
     document.addEventListener('pointerdown', function () { jGest++; }, true);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') jGest++; }, true);
+  }
+  /* 32. kör (muse.ai v129): a ragadós 💾 Mentés-sáv (.nl-save) ne takarja el azt a diáksort, amelyre a fókusz kerül
+   * (pl. gyors beírásnál a következő diák) – ha alá kerülne, annyival feljebb görgetünk */
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('focusin', function (ev) {
+      var t = ev.target, li = t && t.closest && t.closest('.nl-lform .nl-rows > li, .nl-lform .nl-edrow');
+      if (!li) return;
+      var f = li.closest('.nl-lform'), sv = f && f.querySelector('.nl-save');
+      if (!sv) return;
+      (window.requestAnimationFrame || setTimeout)(function () {
+        var lr = li.getBoundingClientRect(), sr = sv.getBoundingClientRect();
+        if (sr.top <= 0 || sr.top >= (window.innerHeight || 0) || lr.bottom <= sr.top - 4 || sv.contains(t)) return;
+        window.scrollBy(0, Math.min(lr.bottom - sr.top + 8, Math.max(0, lr.top - 72)));
+      });
+    });
   }
   function jKey(t) { return (JT[t] && JT[t].key) || ['id']; }
   function jKeep(t) { var C = JT[t]; return C.ins.concat(C.upd, jKey(t), C.nat || [], ['id', 'created_by', 'updated_by', 'class_id']); }
@@ -63807,6 +63851,7 @@ STUDIE.szkIndex = {
       if (!jEq(b.structure, a.structure)) return S.t('✏️ Értékelő táblázat szerkezete módosítva: {n}', { n: a.name || '' });
       return S.t('✏️ Értékelő táblázat módosítva: {n}', { n: a.name || '' });
     }
+    if (t === 'naplo_tpl') return S.t('🎨 Sablon táblázat-szerkezete: {t}', { t: r.name || '' });
     if (t === 'naplo_matrix_cells') {
       var sn = (JN.mx[r.matrix_id] || {})[r.sub_key] || S.t('(alkategória)');
       return o === 'd' ? S.t('🗑 📊 {s}: törölve ({v})', { s: sn, v: mxValTxt(b.value) }) : o === 'i' ? S.t('📊 {s}: {v}', { s: sn, v: mxValTxt(a.value) }) : S.t('📊 {s}: {a} → {b}', { s: sn, a: mxValTxt(b.value), b: mxValTxt(a.value) });
@@ -63815,7 +63860,7 @@ STUDIE.szkIndex = {
   }
   var JCNT = { naplo_grades: S.t('{n} jegy'), naplo_grade_columns: S.t('{n} közös jegy'), naplo_points: S.t('{n} pont'), naplo_attendance: S.t('{n} jelenlét'), naplo_notes: S.t('{n} feljegyzés'),
     naplo_evaluations: S.t('{n} szöveges értékelés'), naplo_lessons: S.t('{n} óra'), naplo_students: S.t('{n} diák'), naplo_subjects: S.t('{n} tantárgy'), naplo_subject_students: S.t('{n} csoporttagság'), naplo_grade_skips: S.t('{n} „nem kell” jelölés'),
-    naplo_matrix: S.t('{n} értékelő táblázat'), naplo_matrix_cells: S.t('{n} táblázatcella') };
+    naplo_matrix: S.t('{n} értékelő táblázat'), naplo_matrix_cells: S.t('{n} táblázatcella'), naplo_tpl: S.t('{n} sablon') };
   function jStuTxt(op) { var s = (op.st || []).map(jStuName); return s.length > 3 ? s.slice(0, 3).join(', ') + ' ' + S.t('+{n} diák', { n: s.length - 3 }) : s.join(', '); }
   function jAutoLabel(op) {
     var m = jMain(op);
@@ -63899,8 +63944,20 @@ STUDIE.szkIndex = {
     var b = it.b || {}, v = {}; JT.naplo_points.ins.forEach(function (k) { if (b[k] !== undefined) v[k] = b[k]; });
     return ptAdd(v).then(function (r) { if (r && r.id && b.id && r.id !== b.id) { J.al[b.id] = r.id; jSave(); } return true; });
   }
+  /* 🎨 sablon-felülírás visszavonása / újra: a sablon korábbi adata vissza (szerveren vagy ezen a gépen) */
+  function tplJInv(it) {
+    var b = it.b || {}, a = it.a || {}, id = b.id || a.id;
+    function done(ok) { if (ok) { tplBump(); jRec([{ t: 'naplo_tpl', o: 'u', b: a, a: b, loc: it.loc }], jCur()); } return ok; }
+    if (it.loc) {
+      var l = tplLocal(), x = l.filter(function (y) { return y.id === id; })[0];
+      if (!x) return Promise.resolve(false);
+      x.data = b.data; x.updated_at = new Date().toISOString(); tplLocalSet(l); return Promise.resolve(done(true));
+    }
+    return q(sb.from('naplo_templates').update({ data: b.data }).eq('id', id).select('id')).then(function (r) { return done(!!(r && r.length)); });
+  }
   function jInv(it) {
     var t = it.t, C = JT[t];
+    if (t === 'naplo_tpl') return tplJInv(it);
     if (t === 'naplo_points' && (it.loc || /^h/.test(String(jRow(it).id || '')))) return jInvLocalPt(it);
     if ((t === 'naplo_matrix' || t === 'naplo_matrix_cells') && it.loc) return Promise.resolve(mxInvLocal(it));
     if (it.o === 'i') return q(jFilt(sb.from(t).delete(), t, it.a).select()).then(function (r) { return !!(r && r.length); });
@@ -63932,7 +63989,7 @@ STUDIE.szkIndex = {
   /* ütközés: azóta módosította-e valaki (más tanár, vagy én egy későbbi lépésben) */
   function jCheck(op, list) {
     var by = {}, who = {}, gone = 0, mine = 0;
-    list.forEach(function (i) { var it = op.it[i]; if (it.o === 'd' || it.loc) return; (by[it.t] = by[it.t] || []).push(it); });
+    list.forEach(function (i) { var it = op.it[i]; if (it.o === 'd' || it.loc || it.t === 'naplo_tpl') return; (by[it.t] = by[it.t] || []).push(it); });
     return Promise.all(Object.keys(by).map(function (t) {
       var its = by[t].slice(0, 150), k = jKey(t);
       var pr = k.length === 1 ? q(sb.from(t).select('*').in(k[0], its.map(function (it) { return jFk(k[0], it.a[k[0]]); })))
@@ -65474,9 +65531,12 @@ STUDIE.szkIndex = {
       var x = colOf(td), v = get(td.getAttribute('data-s'), x.s.k), el;
       var pick = start == null && x.s.m !== 't';
       if (pick) {
-        el = document.createElement('select'); el.className = 'nl-mxin';
+        /* 32. kör (muse.ai v129: „a lista nem nyílt ki”): a natív legördülőt program nem tudja kinyitni, ezért a Szóköz / F2 egy
+         * azonnal LÁTHATÓ, nyitott listát ad (size = a lehetőségek száma), a cella alatt / fölött lebegve (a táblázat görgető
+         * dobozán kívül is látszik). ↑/↓ csak kijelöl, Enter / kattintás / Tab ír be, Esc mégse. */
+        el = document.createElement('select'); el.className = 'nl-mxin nl-mxlist';
         var ops = [['', S.t('– nincs –')]].concat(x.s.m === 'g' ? [5, 4, 3, 2, 1].map(function (n) { return [String(n), n + ' (' + GNAME[n] + ')']; }) : mxScale(x.s.sc).map(function (t) { return [t[0], tgLong(t[0], TD)]; }));
-        el.innerHTML = opt(ops, v);
+        el.innerHTML = opt(ops, v); el.size = ops.length;
       } else {
         el = document.createElement('input'); el.className = 'nl-mxin'; el.maxLength = x.s.m === 't' ? 200 : 6; el.autocomplete = 'off'; el.spellcheck = false;
         el.value = start != null ? start : (x.s.m === 't' ? v : v ? mxValTxt(v, TD) : '');
@@ -65484,12 +65544,24 @@ STUDIE.szkIndex = {
       el.setAttribute('aria-label', (ctx.stu[td.getAttribute('data-s')] || {}).full_name + ' – ' + x.s.n);
       td.classList.add('nl-mxedit'); td.appendChild(el);
       inl = { td: td, el: el, pick: pick };
-      el.focus();
+      if (pick) {
+        var rc = td.getBoundingClientRect(), vh = window.innerHeight || 800, lh = Math.min(vh - 16, ops.length * 30 + 8);
+        el.style.left = Math.max(4, Math.min(rc.left, (window.innerWidth || 1000) - 240)) + 'px'; el.style.minWidth = Math.max(rc.width, 180) + 'px';
+        el.style.top = (rc.bottom + lh + 4 <= vh ? rc.bottom + 2 : Math.max(4, rc.top - lh - 2)) + 'px';
+        var kAt = 0;
+        el.addEventListener('keydown', function (ev) { kAt = /^(Arrow|Page|Home|End)/.test(ev.key) ? Date.now() : 0; }, true);
+        /* egérrel, betűvel / számmal (pl. „k”, „5”) vagy programból választva rögtön beírja; nyíllal lépkedve még nem (Enter írja be) */
+        el.addEventListener('change', function () { if (Date.now() - kAt < 400) return; if (inl && inl.el === el) { closeInl(true); afterKey(); } });
+        el.addEventListener('click', function (ev) { if (ev.target && ev.target.tagName === 'OPTION' && inl && inl.el === el) { closeInl(true); afterKey(); } });
+        var away = function () { window.removeEventListener('scroll', away, true); if (inl && inl.el === el) closeInl(false); };
+        setTimeout(function () { window.addEventListener('scroll', function sc(ev) { if (ev.target === el) return; window.removeEventListener('scroll', sc, true); away(); }, true); }, 50);
+      }
+      el.focus({ preventScroll: !!pick });
       if (!pick && el.setSelectionRange) { var n = el.value.length; el.setSelectionRange(n, n); }
-      if (pick) el.addEventListener('change', function () { if (inl && inl.el === el) { closeInl(true); afterKey(); } });
       el.addEventListener('blur', function () { setTimeout(function () { if (inl && inl.el === el) closeInl(!pick); }, 0); });
       el.addEventListener('keydown', function (ev) {
         if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); closeInl(false); }
+        else if (ev.key === 'Enter' && pick) { ev.preventDefault(); ev.stopPropagation(); closeInl(true); afterKey(); }
         else if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); closeInl(true); focusCell(cur.r + 1, cur.c); }
         else if (ev.key === 'Tab') { ev.preventDefault(); ev.stopPropagation(); closeInl(true); move(ev.shiftKey ? -1 : 1); }
         else if (!pick && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) { ev.preventDefault(); ev.stopPropagation(); closeInl(true); focusCell(cur.r + (ev.key === 'ArrowDown' ? 1 : -1), cur.c); }
@@ -65515,7 +65587,7 @@ STUDIE.szkIndex = {
       else if (st.ro) return;
       else if ((ev.ctrlKey || ev.metaKey) && (k === 'z' || k === 'Z')) { ev.preventDefault(); undoLast(); }
       else if (k === 'Enter') { ev.preventDefault(); focusCell(cur.r + (ev.shiftKey ? -1 : 1), cur.c); }
-      else if (k === 'F2') { ev.preventDefault(); openInl(td, x.s.m !== 't' ? '' : null); }
+      else if (k === 'F2') { ev.preventDefault(); openInl(td, null); }
       else if (k === 'Delete' || k === 'Backspace') { ev.preventDefault(); setCell(td.getAttribute('data-s'), x.s.k, ''); }
       else if (k.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
         if (k === ' ') { ev.preventDefault(); openInl(td, null); return; }
@@ -65596,25 +65668,38 @@ STUDIE.szkIndex = {
     function perName() { return (stc.per.filter(function (p) { return p.k === per; })[0] || { n: per }).n; }
     /* 🖨 oldalon belüli nyomtatási nézet: akkor is látszik, ha a böngésző a nyomtatási ablakot nem mutatja (felugró- vagy
      * nyomtatástiltás, beágyazott nézet); innen a „🖨 Nyomtatás” gomb (vagy Ctrl+P) csak a táblázatot nyomtatja */
+    /* 32. kör (muse.ai v129): a nézet NEM indít magától nyomtatást. Régen a megnyitás után 60 ms-mal window.print() jött: a böngésző
+     * nyomtatási ablaka (ami nem mindig látszik – pl. automatizált / beágyazott böngészőben) addig „befagyasztja” a lapot, így a
+     * „✕ Vissza” kattintásai sem értek célba, a fókusz pedig a Nyomtatás gombon állt (Enter = újabb nyomtatás). Most: a nézetben a
+     * fókusz a sávon (nem a Nyomtatáson), nyomtatás csak a „🖨 Nyomtatás” gombra (vagy Ctrl+P), a „✕ Vissza” és az Esc mindig kilép. */
+    var pvKey = null;
     function printView(on) {
       var bar = main.querySelector('.nl-mxpvbar'); if (bar) bar.parentNode.removeChild(bar);
       main.classList.toggle('nl-mxpv', on); document.documentElement.classList.toggle('nl-mxprint', on);
-      if (!on) { var pb = main.querySelector('[data-mx="print"]'); if (pb) pb.focus(); return; }
-      bar = document.createElement('div'); bar.className = 'card pad nl-mxpvbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', S.t('Nyomtatási nézet'));
+      if (pvKey) { document.removeEventListener('keydown', pvKey, true); pvKey = null; }
+      /* vissza: a fókusz a táblázat kijelölt cellájára (nem a nyomtatás gombra) */
+      if (!on) { if (cellAt(cur.r, cur.c)) focusCell(cur.r, cur.c); else { var pb = main.querySelector('[data-mx="print"]'); if (pb) pb.focus({ preventScroll: true }); } return; }
+      bar = document.createElement('div'); bar.className = 'card pad nl-mxpvbar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', S.t('Nyomtatási nézet')); bar.tabIndex = -1;
       bar.innerHTML = '<p><b>' + S.t('🖨 Nyomtatási nézet') + '</b> – ' + esc(st.m.name + ' · ' + c.name + ' · ' + perName() + ' (' + st.sy + ')') + '</p>' +
-        '<p class="muted">' + S.t('Így kerül papírra (álló vagy fekvő lapra – a nyomtatási ablakban választhatod). Ha nem nyílt meg a nyomtatás, nyomd meg a gombot vagy a Ctrl+P-t.') + '</p>' +
-        '<p class="row"><button type="button" class="btn primary nl-big" data-mx="pvprint">' + S.t('🖨 Nyomtatás') + '</button><button type="button" class="btn nl-big" data-mx="pvclose">' + S.t('✕ Vissza a táblázathoz') + '</button></p>';
+        '<p class="muted">' + S.t('Így kerül papírra (álló vagy fekvő lapra – a nyomtatási ablakban választhatod). A „🖨 Nyomtatás” gomb (vagy a Ctrl+P) nyitja meg a nyomtatást; kilépés: „✕ Vissza a táblázathoz” vagy Esc.') + '</p>' +
+        '<p class="row"><button type="button" class="btn nl-big" data-mx="pvclose">' + S.t('✕ Vissza a táblázathoz') + '</button><button type="button" class="btn primary nl-big" data-mx="pvprint">' + S.t('🖨 Nyomtatás') + '</button></p>';
       main.insertBefore(bar, main.firstChild);
-      var pp = bar.querySelector('[data-mx="pvprint"]'); if (pp) pp.focus();
       window.scrollTo(0, 0);
-      setTimeout(printNow, 60);
+      bar.focus({ preventScroll: true });
+      pvKey = function (ev) {
+        if (ev.key !== 'Escape' || t0 !== tok || !main.querySelector('.nl-mxpvbar') || document.querySelector('.nl-dlgov')) return;
+        ev.preventDefault(); ev.stopPropagation(); printView(false);
+      };
+      document.addEventListener('keydown', pvKey, true);
     }
-    /* ha a nyomtatási ablak valóban megnyílt és bezárult (afterprint), a nézet magától visszaáll; ha a böngésző nem mutatta,
-     * a nézet marad (innen nyomtatható, vagy „✕ Vissza”) */
+    /* csak a gombra: ha a nyomtatási ablak megnyílt és bezárult (afterprint), a nézet visszaáll a táblázatra */
+    var pvBusy = false;
     function printNow() {
-      function after() { window.removeEventListener('afterprint', after); if (t0 === tok && main.querySelector('.nl-mxpvbar')) printView(false); }
+      if (pvBusy) return;
+      function after() { window.removeEventListener('afterprint', after); pvBusy = false; if (t0 === tok && main.querySelector('.nl-mxpvbar')) printView(false); }
       window.addEventListener('afterprint', after);
-      try { if (typeof window.print === 'function') window.print(); } catch (e) { window.removeEventListener('afterprint', after); /* a nézet így is látszik */ }
+      pvBusy = true; setTimeout(function () { pvBusy = false; }, 1500);
+      try { if (typeof window.print === 'function') window.print(); } catch (e) { window.removeEventListener('afterprint', after); pvBusy = false; /* a nézet így is látszik */ }
     }
     function paintKeep() {
       var y = window.scrollX, yy = window.scrollY, sx = main.querySelector('.nl-mxwrap'), l = sx ? sx.scrollLeft : 0;
@@ -65776,8 +65861,23 @@ STUDIE.szkIndex = {
           if (id == null) return null;
           if (id === '__new') return create();
           var t = mine.list.filter(function (x) { return x.id === id; })[0]; if (!t) return null;
-          var dd = tplNorm(t.data); dd.mx = mxd;
-          return tplSave(t, t.name, dd, !!t.is_default).then(function () { return t.name; });
+          var dd = tplNorm(t.data), old = dd.mx;
+          /* 32. kör: ha a választott sablonban már van táblázat-szerkezet, megerősítés nélkül nem írjuk felül */
+          var go = old && old.cats.length ? dlg({ kind: 'choice', title: S.t('🎨 Felülírod a sablon szerkezetét?'),
+            msg: S.t('A(z) „{t}” már tartalmaz egy szerkezetet ({k}). Felülírod?', { t: t.name, k: old.cats.map(function (cc) { return cc.n; }).join(', ') }) + '\n' +
+              S.t('Az új szerkezet: {k}. A felülírás a 🕘 Műveleteimből visszavonható.', { k: stc.cats.map(function (cc) { return cc.n; }).join(', ') }),
+            buttons: [{ r: 'over', label: S.t('✔ Felülírom'), primary: true }, { r: 'new', label: S.t('➕ Új sablon') }], cancel: S.t('Mégse') }) : Promise.resolve('over');
+          return go.then(function (r) {
+            if (r === 'new') return create();
+            if (r !== 'over') return null;
+            dd.mx = mxd;
+            var before = t.data, after = tplPack(dd);
+            return tplSave(t, t.name, dd, !!t.is_default).then(function () {
+              /* 🕘 visszavonható művelet (a sablon korábbi adatával) */
+              if (old && old.cats.length) jRec([{ t: 'naplo_tpl', o: 'u', b: { id: t.id, name: t.name, data: before }, a: { id: t.id, name: t.name, data: after }, loc: t.local ? 1 : 0 }], { g: 'tpl' + Date.now().toString(36) + JTAB, label: S.t('🎨 Sablon táblázat-szerkezete felülírva: {t}', { t: t.name }), cid: c.id });
+              return t.name;
+            });
+          });
         });
       }).then(function (nm) {
         if (nm == null) { setMsg(main, 'mx-m', S.t('Nem mentettem sablonba (mégse).')); return; }
@@ -183363,7 +183463,7 @@ STUDIE.addKresz({
    * A: homlokfelület (m²); cd: légellenállási tényező (alap); h: tömegközéppont magassága (mm); wf: tömeg elöl (arány);
    * tr: nyomtáv (m); dt: gumi külső átmérője (mm); price: ár kerék/gumi/fék nélkül (Ft); cf: kényelem-alap (0–10); ov: túlnyúlás elöl/hátul (cm) */
   var BODIES = [
-    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 9000000, cf: 6, ov: [85, 65],
+    { id: 'ferde', ico: '🚗', n: T('Városi ferdehátú'), s: T('Kicsi, fordulékony, olcsó'), m: 1030, wb: 255, ride: 140, A: 2.15, cd: 0.31, h: 540, wf: 0.61, tr: 1.52, dt: 620, price: 9000000, cf: 6, ov: [85, 55],
       pro: [T('Kis tömeg és ár, könnyű parkolni'), T('Rövid tengelytáv → kis fordulókör'), T('Nagy csomagtérajtó, praktikus')],
       con: [T('Kisebb belső tér és csomagtér'), T('Hosszú úton zajosabb, rázósabb'), T('A levágott far miatt nem a legjobb Cd')] },
     { id: 'szedan', ico: '🚘', n: T('Szedán (lépcsőshátú)'), s: T('Csendes, kényelmes, jó Cd'), m: 1200, wb: 275, ride: 135, A: 2.20, cd: 0.27, h: 520, wf: 0.58, tr: 1.56, dt: 650, price: 11600000, cf: 7.5, ov: [90, 105],
@@ -183378,7 +183478,7 @@ STUDIE.addKresz({
     { id: 'suv', ico: '🚐', n: T('SUV (szabadidő-autó)'), s: T('Magas, tágas, nehéz'), m: 1420, wb: 268, ride: 190, A: 2.65, cd: 0.34, h: 640, wf: 0.57, tr: 1.60, dt: 720, price: 14800000, cf: 7, ov: [92, 88],
       pro: [T('Magas üléspozíció, könnyű beszállás'), T('Nagy hasmagasság: földút, padka, kátyú'), T('Tágas belső tér')],
       con: [T('Magas tömegközéppont: többet dől, hamarabb csúszik'), T('Nagy homlokfelület: többet fogyaszt'), T('Nehéz: a fék jobban melegszik, gyorsabban kopik')] },
-    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 14000000, cf: 5, ov: [80, 62],
+    { id: 'roadster', ico: '🛻', n: T('Roadster (nyitott, kétüléses)'), s: T('Könnyű, élményautó'), m: 990, wb: 232, ride: 120, A: 1.90, cd: 0.35, h: 450, wf: 0.51, tr: 1.50, dt: 600, price: 14000000, cf: 5, ov: [72, 54],
       pro: [T('Nagyon könnyű, alacsony, jó tömegeloszlás'), T('Rövid tengelytáv: fürge'), T('Nyitott tető: élmény')],
       con: [T('Tető nélkül kevésbé merev a karosszéria'), T('Nyitva nagy a légellenállás és a zaj'), T('Borulásvédelem: bukókeret kell')] }
   ];
@@ -183391,7 +183491,7 @@ STUDIE.addKresz({
     { id: 'nsza', ico: '🛡️', n: T('Nagy szilárdságú acél'), s: T('Könnyebb, biztonságosabb'), biw: 0.82, st: 24, cr: 5, fix: 380000, price: 450000, cor: 2,
       pro: [T('Kb. 15–20% tömegcsökkenés a karosszérián'), T('Erős utascella, jó ütközésvédelem'), T('Merevebb: pontosabb futómű')],
       con: [T('Nem szabad melegíteni / egyengetni: a sérült elemet cserélni kell'), T('Speciális hegesztés, drágább javítás')], sz: T('Egyes elemek csak gyári eljárással (pl. adott hegesztési mód, szegecs) cserélhetők.') },
-    { id: 'alu', ico: '✈️', n: T('Alumínium'), s: T('Könnyű (a repülőgépek anyaga), nem rozsdásodik'), biw: 0.62, st: 26, cr: 5, fix: 750000, price: 2200000, cor: 4,
+    { id: 'alu', ico: '✈️', n: T('Alumínium'), s: T('Könnyű (a repülőgépek anyaga), nem rozsdásodik'), biw: 0.62, st: 26, cr: 5, fix: 750000, price: 1300000, cor: 4,
       pro: [T('Kb. 35–40% tömegcsökkenés a karosszérián'), T('Nem rozsdásodik vörös rozsdával'), T('Jó energiaelnyelés ütközéskor')],
       con: [T('Drága anyag és gyártás'), T('Javítás csak külön alumíniumműhelyben (szennyeződés, galvánkorrózió acéllal)'), T('Fáradásra érzékenyebb')], sz: T('Szegecselés, ragasztás; acélszerszám nem érhet hozzá (vasszennyeződés → korrózió).') },
     { id: 'cso', ico: '🕸️', n: T('Csővázas (pályára)'), s: T('Merev, könnyű, egyedi'), biw: 0.55, st: 32, cr: 1, fix: 220000, price: 4000000, cor: 3, track: true,
@@ -183511,7 +183611,7 @@ STUDIE.addKresz({
   /* gyári karosszéria felhajtóereje elöl / hátul (cz, negatív = emel): a legtöbb utcai autó nagy sebességnél kicsit „könnyebb” lesz */
   var BAERO = { ferde: [-0.06, -0.10], szedan: [-0.04, -0.08], kombi: [-0.05, -0.05], kupe: [-0.05, -0.11], suv: [-0.08, -0.12], roadster: [-0.05, -0.09] };
   /* a szárny / spoiler helye a karosszérián (['R', x a hátsó tengelytől cm, magasság cm]) */
-  var WANCH = { ferde: [22, 139], szedan: [92, 100], kombi: [96, 146], kupe: [76, 94], suv: [68, 160], roadster: [52, 82] };
+  var WANCH = { ferde: [-12, 140], szedan: [90, 100], kombi: [98, 147], kupe: [76, 94], suv: [68, 160], roadster: [44, 82] };
   var USES = [
     { id: 'varos', ico: '🏙️', n: T('Város'), s: T('Lassú, sok megállás, padka, fekvőrendőr'),
       pro: [T('Itt a tömeg, az ár, a kényelem és a hasmagasság számít'), T('50 km/h alatt az aerodinamika szinte semmit sem számít')], con: [T('Szárny, splitter itt csak tömeg és ár – a splitter a padkán letörhet')] },
@@ -183877,12 +183977,22 @@ STUDIE.addKresz({
     }
     return Math.max(0.05, f);
   }
+  /* 📈 a nyomatékgörbe mintavétele: UGYANAZ a rács (50/min lépés) rajzolódik ki a görbén (curveCharts) és ebből számoljuk a kiírt
+   * „@ … /min” csúcstartományt is. A csúcstartomány: ahol a nyomaték ≥ 98% × a görbe legnagyobb értéke (az első és az utolsó ilyen
+   * mintapont) – így a kiírt határokon a görbe ≥ 98%, egy lépéssel kívül már < 98%. */
+  var TQ_STEP = 50, TQ_BAND = 0.98;
+  function tqX1(E) { return E.ev ? 16000 : Math.ceil((E.redline + 600) / 1000) * 1000; }
+  function tqBand(E, a, b) {
+    var mx = 0, lo = null, hi = null, pts = [], r, y;
+    for (r = 0; r <= b + 1; r += TQ_STEP) if (r >= a - 1) { y = E.tq(r) + E.tqEM(r); pts.push([r, y]); if (y > mx) mx = y; }
+    pts.forEach(function (p) { if (p[1] >= TQ_BAND * mx) { if (lo == null) lo = p[0]; hi = p[0]; } });
+    return { lo: lo == null ? a : lo, hi: hi == null ? a : hi, max: mx };
+  }
   function peaks(E, a, b) {
     var tm = 0, pm = 0, pr = a;
     for (var r = Math.max(a, 300); r <= b; r += 25) { var t = E.tq(r) + E.tqEM(r), p = E.kwAt(r); if (t > tm) tm = t; if (p > pm) { pm = p; pr = r; } }
-    var lo = null, hi = null;
-    for (r = Math.max(a, 300); r <= b; r += 25) if (E.tq(r) + E.tqEM(r) >= tm * 0.98) { if (lo == null) lo = r; hi = r; }
-    E.nm = tm; E.kw = pm; E.pRpm = pr; E.tLo = Math.round(lo / 50) * 50; E.tHi = Math.round(hi / 50) * 50;
+    var bd = tqBand(E, a, b);
+    E.nm = tm; E.kw = pm; E.pRpm = pr; E.tLo = bd.lo; E.tHi = bd.hi;
     /* átlagos teljesítmény a váltási sávban (a fordulathatár 68–100%-a) – gyorsításnál ezzel számolunk */
     var s = 0, n = 0; for (r = 0.68 * b; r <= b; r += 50) { s += E.kwAt(r); n++; }
     E.pavg = s / n;
@@ -184508,7 +184618,7 @@ STUDIE.addKresz({
       var oilL = 1.2 + 1.5 * E.disp + (c.oil === 'szaraz' ? 3 : 0);
       svcE = (oilL * 4800 + 7000 + 0.5 * LABOR) / 15000 * 10000 * (trk ? 6 : 1) +
         (E.dz ? 0 : (E.cyl * 4500 + E.L.spark * LABOR) / 60000 * 10000 * (trk ? 3 : 1)) +
-        (E.P.boost ? 25000 * (trk ? 4 : 1) : 0) + (E.dz ? 3600 + (c.use === 'varos' && !trk ? 32000 : 8000) : 0) +
+        (E.P.boost ? 8000 * (trk ? 6 : 1) : 0) + (E.dz ? 3600 + (c.use === 'varos' && !trk ? 32000 : 8000) : 0) +
         (E.hyb ? 6000 : 0) + (c.oil === 'szaraz' ? 8000 : 0) + (c.exh !== 'gyari' ? 2000 : 0) + (trk ? E.kw * 120 : 0);
     }
     m.svcEng = svcE + AE.svc;
@@ -184738,18 +184848,22 @@ STUDIE.addKresz({
    * mérve, 'R' előtaggal a hátsó tengelytől – így a tengelytáv változásakor az utastér nyúlik, az orr és a far nem torzul.
    * Alul a küszöbvonal és a kerékívek (körív a kerék körül) zárják. */
   var SHAPES = {
-    ferde: { top: [[-80, 20, .6], [-86, 34, .8], [-87, 52, .8], [-81, 68, .5], [-45, 79], [6, 88, .35], [62, 138, .45], ['R', -70, 146], ['R', -12, 144, .6], ['R', 22, 139, .4], ['R', 50, 112, .6], ['R', 62, 88, .7], ['R', 65, 58, .8], ['R', 60, 20, .6]],
-      win: [[16, 94, .2], [60, 132, .3], ['R', -65, 139], ['R', -14, 138, .6], ['R', 16, 133, .25], ['R', 38, 106, .2]], pil: [.52], doors: 4, hl: [-84, 66], tl: ['R', 60, 100] },
-    szedan: { top: [[-85, 20, .6], [-91, 36, .8], [-92, 54, .8], [-85, 70, .5], [-40, 80], [18, 88, .35], [80, 139, .45], ['R', -55, 146], ['R', -10, 143, .6], ['R', 30, 121, .45], ['R', 55, 103, .3], ['R', 98, 99, .5], ['R', 105, 86, .6], ['R', 105, 56, .8], ['R', 99, 20, .6]],
-      win: [[30, 93, .2], [78, 134, .3], ['R', -50, 140], ['R', -14, 139, .6], ['R', 16, 126, .25], ['R', 30, 104, .2]], pil: [.52], doors: 4, hl: [-89, 68], tl: ['R', 101, 92] },
-    kombi: { top: [[-85, 20, .6], [-91, 36, .8], [-92, 54, .8], [-85, 70, .5], [-40, 80], [18, 88, .35], [80, 140, .45], ['R', -30, 148], ['R', 70, 147], ['R', 100, 143, .4], ['R', 108, 120, .6], ['R', 110, 85, .7], ['R', 110, 56, .8], ['R', 104, 20, .6]],
+    /* ferdehátú: rövid tető, a C-oszlop után meredeken eső csomagtérajtó, rövid hátsó túlnyúlás (nem kombi!) */
+    ferde: { top: [[-80, 20, .6], [-86, 34, .8], [-87, 52, .8], [-81, 68, .5], [-45, 79], [6, 88, .35], [62, 138, .45], ['R', -88, 147], ['R', -38, 145, .6], ['R', -10, 140, .3], ['R', 18, 121, .4], ['R', 40, 99, .45], ['R', 52, 82, .6], ['R', 55, 55, .8], ['R', 51, 20, .6]],
+      win: [[16, 94, .2], [60, 132, .3], ['R', -86, 140], ['R', -40, 139, .6], ['R', -20, 134, .25], ['R', -12, 108, .2]], pil: [.52], doors: 4, hl: [-84, 66], tl: ['R', 50, 92] },
+    /* szedán: külön csomagtartó-lépcső – a hátsó ablak a vízszintes csomagtartófedélre fut (éles törés), utána függőleges far */
+    szedan: { top: [[-85, 20, .6], [-91, 36, .8], [-92, 54, .8], [-85, 70, .5], [-40, 80], [18, 88, .35], [80, 139, .45], ['R', -55, 146], ['R', -14, 142, .5], ['R', 14, 122, .35], ['R', 34, 103, .12], ['R', 62, 102, .5], ['R', 94, 100, .12], ['R', 104, 92, .3], ['R', 106, 60, .8], ['R', 100, 20, .6]],
+      win: [[30, 93, .2], [78, 134, .3], ['R', -50, 140], ['R', -18, 138, .6], ['R', 2, 124, .25], ['R', 10, 104, .2]], pil: [.52], doors: 4, hl: [-89, 68], tl: ['R', 102, 90] },
+    /* kombi: egyenes, hosszú tető egészen hátra, függőleges hátfal */
+    kombi: { top: [[-85, 20, .6], [-91, 36, .8], [-92, 54, .8], [-85, 70, .5], [-40, 80], [18, 88, .35], [80, 140, .45], ['R', -30, 148], ['R', 60, 148], ['R', 100, 146, .2], ['R', 109, 136, .25], ['R', 111, 100, .6], ['R', 111, 56, .8], ['R', 105, 20, .6]],
       win: [[30, 94, .2], [78, 135, .3], ['R', -20, 142], ['R', 80, 141, .5], ['R', 97, 137, .25], ['R', 101, 106, .2]], pil: [.5, ['R', 22]], doors: 4, hl: [-89, 68], tl: ['R', 107, 104] },
     kupe: { top: [[-83, 18, .6], [-89, 32, .8], [-90, 48, .8], [-83, 62, .5], [-40, 72], [18, 82, .35], [92, 128, .5], ['R', -60, 134], ['R', -20, 128, .7], ['R', 35, 108, .6], ['R', 72, 96, .4], ['R', 84, 90, .5], ['R', 85, 56, .8], ['R', 80, 18, .6]],
       win: [[28, 87, .2], [90, 123, .3], ['R', -60, 129], ['R', -24, 123, .5], ['R', 6, 108, .25], ['R', 14, 99, .2]], pil: [], doors: 2, hl: [-87, 60], tl: ['R', 82, 86] },
     suv: { top: [[-86, 28, .6], [-93, 45, .8], [-95, 68, .8], [-88, 90, .5], [-45, 99], [10, 106, .35], [62, 158, .45], ['R', -20, 166], ['R', 55, 164, .6], ['R', 74, 160, .4], ['R', 84, 140, .6], ['R', 88, 100, .7], ['R', 88, 62, .8], ['R', 82, 28, .6]],
       win: [[22, 112, .2], [60, 152, .3], ['R', -15, 159], ['R', 58, 157, .5], ['R', 72, 152, .25], ['R', 78, 118, .2]], pil: [.5, ['R', 22]], doors: 4, hl: [-91, 86], tl: ['R', 85, 122] },
-    roadster: { top: [[-76, 18, .6], [-81, 30, .8], [-82, 46, .8], [-75, 60, .5], [-35, 72], [30, 80, .4], [60, 84, .3], ['R', -48, 85], ['R', -30, 90, .6], ['R', 25, 87], ['R', 52, 81, .5], ['R', 62, 62, .7], ['R', 62, 40, .8], ['R', 58, 18, .6]],
-      win: null, pil: [], doors: 2, hl: [-80, 58], tl: ['R', 60, 74], open: true }
+    /* roadster: rövid túlnyúlások, szoros kerékívek (a kerék ne hasson kicsinek) */
+    roadster: { top: [[-68, 18, .6], [-73, 30, .8], [-74, 46, .8], [-68, 60, .5], [-32, 72], [30, 80, .4], [60, 84, .3], ['R', -48, 85], ['R', -30, 90, .6], ['R', 22, 87], ['R', 44, 81, .5], ['R', 53, 62, .7], ['R', 54, 40, .8], ['R', 50, 18, .6]],
+      win: null, pil: [], doors: 2, hl: [-72, 58], tl: ['R', 52, 74], open: true, arch: 2 }
   };
   var CAR_GID = 0;
   /* sima görbe a pontokon át (Catmull–Rom, élesség szerint rövidített érintővel) */
@@ -184767,8 +184881,9 @@ STUDIE.addKresz({
   function bodyGeom(B, xF, xR, G0, dy) {
     var SH = SHAPES[B.id] || SHAPES.ferde;
     function P(p) { var r = p[0] === 'R'; return [r ? xR + p[1] : xF + p[0], G0 - (r ? p[2] : p[1]) - dy, r ? p[3] : p[2]]; }
-    var tr = B.dt / 20, sill = B.ride / 10 + 6;
-    return { SH: SH, top: SH.top.map(P), win: SH.win ? SH.win.map(P) : null, P: P, tr: tr, sill: sill, ra: tr + 4, sillY: G0 - sill - dy, acy: G0 - tr - dy };
+    /* méretarány: 1 egység = 1 cm (a kerék, a tengelytáv és a hasmagasság is) – a karosszéria alja pontosan a hasmagasságon */
+    var tr = B.dt / 20, sill = B.ride / 10;
+    return { SH: SH, top: SH.top.map(P), win: SH.win ? SH.win.map(P) : null, P: P, tr: tr, sill: sill, ra: tr + (SH.arch || 4), sillY: G0 - sill - dy, acy: G0 - tr - dy };
   }
   function carSvg(c, m, opt) {
     opt = opt || {};
@@ -184852,7 +184967,9 @@ STUDIE.addKresz({
       s += '<g class="at-rim at-rim-' + W.id + '"' + st + '>';
       if (W.id === 'acel') {
         s += '<circle cx="' + x + '" cy="' + cy + '" r="' + (rr * 0.94).toFixed(1) + '" class="at-rim-steel"/>';
-        for (var k = 0; k < 8; k++) { var aa = k / 8 * Math.PI * 2; s += '<ellipse cx="' + (x + Math.cos(aa) * rr * 0.64).toFixed(1) + '" cy="' + (cy + Math.sin(aa) * rr * 0.64).toFixed(1) + '" rx="' + (rr * 0.13).toFixed(1) + '" ry="' + (rr * 0.08).toFixed(1) + '" transform="rotate(' + Math.round(aa * 180 / Math.PI) + ' ' + (x + Math.cos(aa) * rr * 0.64).toFixed(1) + ' ' + (cy + Math.sin(aa) * rr * 0.64).toFixed(1) + ')" class="at-steelhole"/>'; }
+        /* a lemezfelni zárt – a fék a valóságban is alig látszik; a szellőzőréseken át mégis kivillan a tárcsa / dob */
+        var shc = 'at-steelhole' + (br >= rr * 0.56 ? ' at-shd ' + (b.type === 'dob' ? 'at-m-dob' : 'at-m-' + b.mat) : '');
+        for (var k = 0; k < 8; k++) { var aa = k / 8 * Math.PI * 2; s += '<ellipse cx="' + (x + Math.cos(aa) * rr * 0.64).toFixed(1) + '" cy="' + (cy + Math.sin(aa) * rr * 0.64).toFixed(1) + '" rx="' + (rr * 0.15).toFixed(1) + '" ry="' + (rr * 0.09).toFixed(1) + '" transform="rotate(' + Math.round(aa * 180 / Math.PI + 90) + ' ' + (x + Math.cos(aa) * rr * 0.64).toFixed(1) + ' ' + (cy + Math.sin(aa) * rr * 0.64).toFixed(1) + ')" class="' + shc + '"/>'; }
         s += '<circle cx="' + x + '" cy="' + cy + '" r="' + (rr * 0.42).toFixed(1) + '" class="at-rim-steel2"/>';
       } else if (W.id === 'ontott') s += spokes(5, 2.2, 3.4, -Math.PI / 2, 'at-spk');
       else if (W.id === 'kovacs') s += spokes(5, 0.7, 1.0, -Math.PI / 2, 'at-spk', 0.16);
@@ -184863,14 +184980,16 @@ STUDIE.addKresz({
       return s + '</g>';
     }
     var dim = opt.thumb ? '' : '<g class="at-dim"><line x1="' + xF + '" y1="' + (G0 + 7) + '" x2="' + xR + '" y2="' + (G0 + 7) + '"/><line x1="' + xF + '" y1="' + (G0 + 3) + '" x2="' + xF + '" y2="' + (G0 + 11) + '"/><line x1="' + xR + '" y1="' + (G0 + 3) + '" x2="' + xR + '" y2="' + (G0 + 11) + '"/>' +
-      '<text x="' + ((xF + xR) / 2) + '" y="' + (G0 + 21) + '" text-anchor="middle">' + esc(T('tengelytáv {x} cm', { x: wb })) + '</text></g>';
+      '<text x="' + ((xF + xR) / 2) + '" y="' + (G0 + 21) + '" text-anchor="middle">' + esc(T('tengelytáv {x} cm', { x: wb })) + '</text>' +
+      /* hasmagasság: a hézag a valós mm szerint (a kerékátmérőhöz viszonyítva méretarányos) */
+      '<g class="at-ridedim"><line x1="' + (xF - B.ov[0] * 0.45).toFixed(1) + '" y1="' + G0 + '" x2="' + (xF - B.ov[0] * 0.45).toFixed(1) + '" y2="' + sy.toFixed(1) + '"/><text x="' + (xF - B.ov[0] + 2).toFixed(1) + '" y="' + (G0 + 21) + '">' + esc(T('hasmagasság {r} mm', { r: c.ride })) + '</text></g></g>';
     var ex = opt.thumb ? { s: '', top: '' } : extrasSvg(c, m, B, xF, xR, G0, dy, opt);
     return '<svg class="at-car' + (opt.thumb ? ' thumb' : '') + (opt.flow ? ' flow' : '') + '" viewBox="0 ' + (opt.thumb ? 10 : opt.flow ? -75 : 0) + ' ' + Wd + ' ' + (opt.thumb ? 180 : opt.flow ? 285 : 210) + '" role="img" aria-label="' + esc(T('Az autó oldalnézetből: {b}, {r}" felni', { b: B.n, r: c.rim })) + '">' + defs +
       '<ellipse class="at-shadow" cx="' + ((xF + xR) / 2) + '" cy="' + G0 + '" rx="' + (len / 2 + 4) + '" ry="3.5"/><line x1="0" y1="' + G0 + '" x2="' + Wd + '" y2="' + G0 + '" class="at-ground"/>' + body + det + ex.s + wheel(xF, c.f, 'f') + wheel(xR, c.r, 'r') + '<g class="at-xray">' + ex.top + '</g>' + dim + '</svg>';
   }
   /* ---------- 2–3. rész a rajzon: szárny, splitter, diffúzor, a motor / akku helye, áramvonalak ---------- */
   function extrasSvg(c, m, B, xF, xR, G0, dy, opt) {
-    var s = '', yb = G0 - (B.ride / 10 + 6) - dy, wa = WANCH[B.id] || [40, 100], xa = xR + wa[0], ya = G0 - wa[1] - dy;
+    var s = '', yb = G0 - B.ride / 10 - dy, wa = WANCH[B.id] || [40, 100], xa = xR + wa[0], ya = G0 - wa[1] - dy;
     var xn = xF - B.ov[0], xt = xR + B.ov[1];
     /* motor / akku jelzés */
     var E = m ? m.E : engine(c), top = '';
@@ -184895,12 +185014,17 @@ STUDIE.addKresz({
       if (c.diff === 'verseny') s += '<path class="at-aero thin" d="M' + (xR + 22) + ' ' + (yb + 1) + ' L' + (xR + 22) + ' ' + (yb - 3) + ' M' + (xR + 36) + ' ' + (yb + 1) + ' L' + (xR + 36) + ' ' + (yb - 6) + '"/>';
     }
     /* hátsó elemek */
-    if (c.wing === 'ajak') s += '<path class="at-aero fill" d="M' + (xa - 10) + ' ' + ya + ' L' + (xa + 6) + ' ' + (ya - 5) + ' L' + (xa + 6) + ' ' + ya + ' Z"/>';
+    /* spoiler-ajak: a far tetején felfelé hajló kis él (oldalról jól látható ék) */
+    if (c.wing === 'ajak') s += '<path class="at-aero fill at-spoil" d="M' + (xa - 16) + ' ' + (ya + 1) + ' Q' + (xa - 2) + ' ' + (ya - 1) + ' ' + (xa + 8) + ' ' + (ya - 8) + ' L' + (xa + 9) + ' ' + (ya - 5) + ' Q' + (xa + 4) + ' ' + (ya + 1) + ' ' + (xa - 4) + ' ' + (ya + 2) + ' Z"><title>' + esc(T('spoiler-ajak')) + '</title></path>';
     if (c.wing === 'aktiv') s += '<path class="at-aero fill" d="M' + (xa - 9) + ' ' + ya + ' L' + (xa + 5) + ' ' + (ya - 3) + ' L' + (xa + 5) + ' ' + ya + ' Z"/><path class="at-aero dash" d="M' + (xa - 6) + ' ' + (ya - 2) + ' L' + (xa - 2) + ' ' + (ya - 12) + ' L' + (xa + 14) + ' ' + (ya - 16) + '"/>';
+    /* állítható hátsó szárny oldalról: két tartó (pilon) a csomagtartón, rajtuk a szárnyprofil (vastag elülső él, vékony kilépő él,
+     * Gurney-perem) és mögötte a véglemez körvonala. Méret: ~36 cm húr, ~22 cm magasan – a profil a beállított szöggel dől. */
     if (c.wing === 'allithato') {
-      var hgt = 15, cx = xa + 2, cy = ya - hgt;
-      s += '<path class="at-aero" d="M' + (xa - 3) + ' ' + ya + ' L' + (xa - 1) + ' ' + (cy + 1) + ' M' + (xa + 6) + ' ' + ya + ' L' + (xa + 6) + ' ' + (cy + 1) + '"/>' +
-        '<path class="at-aero fill" transform="translate(' + cx + ',' + cy + ') rotate(' + (-c.wingAng) + ')" d="M-15,0 Q-6,-1 15,-1.5 L15,0.6 Q-4,4 -15,0 Z"/>';
+      var hgt = 22, cx = xa + 4, cy = ya - hgt, ang = -(+c.wingAng || 0);
+      s += '<g class="at-wing"><title>' + esc(T('állítható hátsó szárny, {a}°', { a: c.wingAng })) + '</title>' +
+        '<path class="at-wpl" transform="translate(' + cx + ',' + cy + ') rotate(' + ang + ')" d="M-20,-9 L19,-11 Q22,-11 22,-8 L22,7 Q22,9 19,9 L-18,8 Q-21,8 -21,5 L-21,-6 Q-21,-9 -20,-9 Z"/>' +
+        '<path class="at-aero at-wst" d="M' + (cx - 10) + ' ' + (ya + 1) + ' L' + (cx - 7) + ' ' + (cy + 2) + ' L' + (cx - 3) + ' ' + (cy + 2) + ' L' + (cx - 4) + ' ' + (ya + 1) + ' Z M' + (cx + 6) + ' ' + (ya + 1) + ' L' + (cx + 7) + ' ' + (cy + 2) + ' L' + (cx + 11) + ' ' + (cy + 2) + ' L' + (cx + 12) + ' ' + (ya + 1) + ' Z"/>' +
+        '<path class="at-aero fill at-wfoil" transform="translate(' + cx + ',' + cy + ') rotate(' + ang + ')" d="M-18,1 C-18,-3.5 -12,-4.5 -4,-4.2 C6,-3.8 14,-2.6 18,-1.4 L18,-4.5 L19.6,-4.5 L19.6,0.8 C10,1.6 -2,2.6 -10,3.4 C-15,3.8 -18,3.2 -18,1 Z"/></g>';
     }
     if (opt.flow && m) s += flowSvg(c, m, B, xF, xR, G0, dy, yb, xn, xt);
     /* a motor „röntgenképként” a kerék fölé kerül (különben a kerék eltakarja) */
@@ -184956,7 +185080,12 @@ STUDIE.addKresz({
     s += '<text class="at-ax b" x="' + (L + pw / 2) + '" y="' + (H - 4) + '" text-anchor="middle">' + esc(o.xl) + '</text><text class="at-ax b" x="4" y="' + (Tt + 2) + '" transform="rotate(-90 4 ' + (Tt + 2) + ')" text-anchor="end" dy="8">' + esc(o.yl) + '</text>';
     /* null érték = nincs adat (pl. alapjárat alatt, fordulathatár fölött): ott megszakad a vonal */
     o.series.forEach(function (sr) { var pen = false, d = ''; xs.forEach(function (x) { var y = sr.f(x); if (y == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1) + ' '; pen = true; }); s += '<path class="at-ln ' + sr.cls + '" d="' + d + '"/>'; });
-    (o.marks || []).forEach(function (mk) { s += '<circle class="at-mk" cx="' + X(mk[0]).toFixed(1) + '" cy="' + Y(mk[1]).toFixed(1) + '" r="4"/><text class="at-mkt" x="' + (X(mk[0]) + (X(mk[0]) > W - 110 ? -6 : 6)).toFixed(1) + '" y="' + (Y(mk[1]) - 7).toFixed(1) + '"' + (X(mk[0]) > W - 110 ? ' text-anchor="end"' : '') + '>' + esc(mk[2]) + '</text>'; });
+    /* a pont felirata ne lógjon ki az ábrából: a becsült szélesség szerint jobbra, balra vagy középre igazítva */
+    (o.marks || []).forEach(function (mk) {
+      var xm = X(mk[0]), tw = String(mk[2]).length * 6.3, an = xm + 6 + tw <= W - 2 ? '' : xm - 6 - tw >= 2 ? 'end' : 'middle';
+      var tx = an === 'end' ? xm - 6 : an === 'middle' ? Math.max(tw / 2 + 2, Math.min(W - tw / 2 - 2, xm)) : xm + 6;
+      s += '<circle class="at-mk" cx="' + xm.toFixed(1) + '" cy="' + Y(mk[1]).toFixed(1) + '" r="4"/><text class="at-mkt" x="' + tx.toFixed(1) + '" y="' + (Y(mk[1]) - 7).toFixed(1) + '"' + (an ? ' text-anchor="' + an + '"' : '') + '>' + esc(mk[2]) + '</text>';
+    });
     /* rámutatás: átlátszó oszlopok, mindegyik a saját értékeivel */
     var hn = o.hn || 20;
     if (o.hov) for (i = 0; i < hn; i++) { var xa = o.x0 + (o.x1 - o.x0) * (i + 0.5) / hn; s += '<rect class="at-hit" x="' + X(o.x0 + (o.x1 - o.x0) * i / hn).toFixed(1) + '" y="' + Tt + '" width="' + (pw / hn).toFixed(1) + '" height="' + ph + '"><title>' + esc(o.hov(xa)) + '</title></rect>'; }
@@ -184975,7 +185104,7 @@ STUDIE.addKresz({
       legend([['s1', T('leszorítóerő (− = emel)')], ['s2', T('légellenállás')]].concat(prev ? [['ghost', T('előző beállítás')]] : []));
   }
   function curveCharts(E, prevE, ghostLab) {
-    var x1 = E.ev ? 16000 : Math.ceil((E.redline + 600) / 1000) * 1000, x0 = 0, xs = E.ev ? 4000 : 1000;
+    var x1 = tqX1(E), x0 = 0, xs = E.ev ? 4000 : 1000, nS = Math.round((x1 - x0) / TQ_STEP);   /* ugyanaz a mintavétel, mint a kiírt csúcstartományé (tqBand) */
     /* a görbe az alapjárattól a fordulathatárig tart (null = ott nem jár a motor) */
     function out(e, r) { return r < (e.ev ? 0 : e.idle - 1) || r > e.redline + 1; }
     function tq(e) { return function (r) { return out(e, r) ? null : e.tq(r) + e.tqEM(r); }; }
@@ -184989,13 +185118,14 @@ STUDIE.addKresz({
     if (gh) { s1.unshift({ f: tq(prevE), cls: 'ghost' }); s2.unshift({ f: kw(prevE), cls: 'ghost' }); }
     var xl = E.ev ? T('motorfordulat (1/min) – a kerékre ~{r}:1 áttétellel', { r: num(E.ratio, 1) }) : T('fordulatszám (1/min)');
     var tMid = E.ev ? 1000 : (E.tLo + E.tHi) / 2;
-    return '<div class="at-curves">' + chartSvg({ x0: x0, x1: x1, xs: xs, xl: xl, yl: T('nyomaték (Nm)'), series: s1, zones: zones, h: 160, n: 160, hn: 40, aria: T('Nyomatékgörbe a fordulatszám függvényében'),
+    var zT = E.ev ? zones : zones.concat([[E.tLo, E.tHi, 'plat', T('≥ 98% (csúcs)')]]);
+    return '<div class="at-curves">' + chartSvg({ x0: x0, x1: x1, xs: xs, xl: xl, yl: T('nyomaték (Nm)'), series: s1, zones: zT, h: 160, n: nS, hn: 40, aria: T('Nyomatékgörbe a fordulatszám függvényében'),
         marks: [[tMid, E.ev ? E.nm0 : E.tq(tMid) + E.tqEM(tMid), T('{n} Nm', { n: Math.round(E.nm) })]],
         hov: function (r) { r = Math.round(r / 100) * 100; return T('{r}/min: {t} Nm, {p} kW', { r: r, t: Math.round(tq(E)(r) || 0), p: Math.round(kw(E)(r) || 0) }); } }) +
-      chartSvg({ x0: x0, x1: x1, xs: xs, xl: xl, yl: T('teljesítmény (kW)'), series: s2, zones: zones, h: 160, n: 160, hn: 40, aria: T('Teljesítménygörbe a fordulatszám függvényében'),
+      chartSvg({ x0: x0, x1: x1, xs: xs, xl: xl, yl: T('teljesítmény (kW)'), series: s2, zones: zones, h: 160, n: nS, hn: 40, aria: T('Teljesítménygörbe a fordulatszám függvényében'),
         marks: [[E.pRpm, E.kw, T('{k} kW ({l} LE)', { k: Math.round(E.kw), l: Math.round(E.kw * 1.36) })]],
         hov: function (r) { r = Math.round(r / 100) * 100; return T('{r}/min: {t} Nm, {p} kW', { r: r, t: Math.round(tq(E)(r) || 0), p: Math.round(kw(E)(r) || 0) }); } }) +
-      legend([['s1', E.hyb ? T('nyomaték (benzin + villany)') : T('nyomaték')], ['s2', T('teljesítmény')]].concat(E.hyb ? [['s1 dash', T('csak a benzinmotor')]] : []).concat(gh ? [['ghost', ghostLab || T('előző beállítás')]] : [])) + '</div>';
+      legend([['s1', E.hyb ? T('nyomaték (benzin + villany)') : T('nyomaték')], ['s2', T('teljesítmény')]].concat(E.hyb ? [['s1 dash', T('csak a benzinmotor')]] : []).concat(gh ? [['ghost', ghostLab || T('előző beállítás')]] : []).concat(E.ev ? [] : [['plat', T('nyomatékcsúcs-tartomány: ahol a nyomaték ≥ 98% × a legnagyobb ({a}–{b}/min)', { a: E.tLo, b: E.tHi })]])) + '</div>';
   }
   /* ---------- 4. rész: fűrészfog- és vonóerő-diagram ---------- */
   function gearCharts(m, prev) {
@@ -185013,20 +185143,29 @@ STUDIE.addKresz({
     ser2.push({ f: function (vk) { return m.roadF(kmh(vk)) / 1000; }, cls: 'road' });
     ser2.push({ f: function () { return m.tracS / 1000; }, cls: 'trac' });
     if (prev && prev.fBest && prev.E.ev === E.ev) ser2.unshift({ f: function (vk) { var b = prev.fBest(kmh(vk)); return b.f > 0 ? b.f / 1000 : null; }, cls: 'ghost' });
-    var r130 = m.rpm130;
-    if (!E.ev && r130 && r130 <= E.redline) mk.push([130, r130, T('130 km/h: {r}/min', { r: Math.round(r130 / 50) * 50 })]);
+    /* 130 km/h: a pont a LEGFELSŐ fokozat vonalán van (utazás) – a felirat ezt a fokozatot is megnevezi */
+    var r130 = m.rpm130, nTop = GB.cvt || E.ev ? 0 : GB.n;
+    if (!E.ev && r130 && r130 <= E.redline) mk.push([130, r130, nTop ? T('130 km/h, {g}. (legfelső) fokozat: {r}/min', { g: nTop, r: Math.round(r130 / 50) * 50 }) : T('130 km/h: {r}/min', { r: Math.round(r130 / 50) * 50 })]);
+    /* a legfelső fokozat a fordulathatáron: ennyi km/h érhető el benne legfeljebb */
+    var vTopLim = !GB.cvt && !E.ev ? E.redline / (c30 * GB.r[GB.n - 1]) * 3.6 : 0;
     var hov = function (vk) {
-      var v = kmh(Math.round(vk / 5) * 5), b = m.fBest(v), kk = b.k;
-      /* a legjobb fokozat a fordulathatáron belül; ha egyik fokozatban sem érhető el ez a sebesség, nem írunk ki (határ fölötti) fordulatot */
-      if (!GB.cvt && v * c30 * GB.r[kk] > E.redline + 1) { kk = -1; for (var j = GB.n - 1; j >= 0; j--) if (v * c30 * GB.r[j] <= E.redline + 1) { kk = j; break; } }
-      if (kk < 0 || (GB.cvt && v * c30 * GB.hi > E.redline + 1)) return T('{v} km/h: egyik fokozatban sem érhető el (a fordulathatár fölött lenne)', { v: Math.round(vk / 5) * 5 });
+      var vv = Math.round(vk / 5) * 5, v = kmh(vv), b = m.fBest(v), kk = b.k, over = vv > m.vmax + 2;
+      /* a legjobb fokozat a fordulathatáron belül. Határ fölötti (és a határra kerekített) fordulatot SOHA nem írunk ki:
+       * ha egyik fokozatban sem marad a határ alatt, azt írjuk ki, hogy a legfelső fokozat a fordulathatáron kb. hány km/h-t ér el */
+      function ok(j) { return Math.round(v * c30 * GB.r[j] / 50) * 50 < E.redline && vv < Math.floor(E.redline / (c30 * GB.r[j]) * 3.6); }
+      if (!GB.cvt && !ok(kk)) { kk = -1; for (var j = GB.n - 1; j >= 0; j--) if (ok(j)) { kk = j; break; } }
+      if (kk < 0 && !GB.cvt) return T('{v} km/h: egyik fokozatban sem érhető el – a {g}. fokozat a fordulathatáron ({r}/min) legfeljebb kb. {x} km/h-t ér el', { v: vv, g: GB.n, r: E.redline, x: Math.floor(vTopLim) }) + (over ? ' ' + T('(végsebesség: {m} km/h)', { m: Math.round(m.vmax) }) : '');
+      if (GB.cvt && v * c30 * GB.hi > E.redline + 1) return T('{v} km/h: nem érhető el – a fordulathatár fölött lenne', { v: vv });
       b = { k: kk, f: GB.cvt || E.ev ? b.f : Math.max(0, m.fG(kk, v)) };
       var rp = GB.cvt ? clamp(E.pRpm, v * c30 * GB.hi, v * c30 * GB.lo) : v * c30 * GB.r[b.k];
-      return (v * 3.6 > m.vmax + 2 ? T('(a végsebesség fölött) ') : '') + T('{v} km/h: {g}. fokozat, {r}/min, vonóerő {f} kN, menetellenállás {w} kN', { v: Math.round(vk / 5) * 5, g: GB.cvt ? '–' : b.k + 1, r: Math.round(rp / 50) * 50, f: num(b.f / 1000, 1), w: num(m.roadF(v) / 1000, 2) });
+      if (over) return T('{v} km/h: a végsebesség fölött ({m} km/h) – nem érhető el; itt a {g}. fokozatban {r}/min lenne', { v: vv, m: Math.round(m.vmax), g: GB.cvt ? '–' : b.k + 1, r: Math.round(rp / 50) * 50 });
+      /* gyorsításkor a legerősebb fokozat; ha az nem a legfelső, a legfelső fokozat (utazás) fordulata is */
+      var top = !GB.cvt && !E.ev && b.k !== GB.n - 1 && v * c30 * GB.r[GB.n - 1] >= E.idle ? T(' · a {n}. (legfelső) fokozatban {r}/min', { n: GB.n, r: Math.round(v * c30 * GB.r[GB.n - 1] / 50) * 50 }) : '';
+      return T('{v} km/h: {g}. fokozat, {r}/min, vonóerő {f} kN, menetellenállás {w} kN', { v: vv, g: GB.cvt ? '–' : b.k + 1, r: Math.round(rp / 50) * 50, f: num(b.f / 1000, 1), w: num(m.roadF(v) / 1000, 2) }) + (GB.cvt || E.ev ? '' : T(' (gyorsításkor)')) + top;
     };
     var leg = (GB.cvt ? [['g0 dash', T('legrövidebb áttétel')], ['g3 dash', T('leghosszabb áttétel')], ['g1', T('gyorsításkor')]] : GB.r.map(function (r, k) { return ['g' + Math.min(k, 7), (k + 1) + '.']; }));
     return '<div class="at-curves">' + chartSvg({ x0: 0, x1: vx, xs: 50, n: 240, xl: T('sebesség (km/h)'), yl: T('motorfordulat (1/min)'), series: ser, h: 170, aria: T('Fűrészfog-diagram: motorfordulat a sebesség függvényében, fokozatonként'),
-        hl: E.ev ? [] : [[E.redline, 'red', T('fordulathatár')]], marks: mk, hov: hov }) + legend(leg) +
+        hl: E.ev ? [] : [[E.redline, 'red', T('fordulathatár {r}/min', { r: E.redline })]], marks: mk, hov: hov }) + legend(leg) +
       chartSvg({ x0: 0, x1: vx, xs: 50, n: 240, xl: T('sebesség (km/h)'), yl: T('vonóerő (kN)'), series: ser2, h: 170, dec: 1, aria: T('Vonóerő fokozatonként és a menetellenállás a sebesség függvényében'),
         marks: [[m.vmax, m.roadF(m.vmax / 3.6) / 1000, T('végsebesség {v} km/h', { v: Math.round(m.vmax) })]], hov: hov }) +
       legend([['road', T('menetellenállás (lég + gördülés)')], ['trac', T('tapadási határ (hajtott kerék)')]].concat(prev ? [['ghost', T('előző beállítás')]] : [])) + '</div>';
@@ -185836,7 +185975,7 @@ STUDIE.addKresz({
     ['noise', T('Belső zaj 100 km/h-nál'), 'dB', 0, -1, null, 'AEMH'],
     ['stiff', T('Csavarómerevség'), 'kNm/°', 0, 1, null, 'A'],
     ['crash', T('Ütközésvédelem'), '', 0, 1, function (m) { return '★★★★★'.slice(0, Math.round(m.crash)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(m.crash)); }, 'A'],
-    ['service', T('Kopás + szerviz / 10 000 km'), 'Ft', -1, -1, function (m) { return ft(m.service) + (m.trk ? T(' (≈ {p} / pályanap)', { p: ft(m.perDay) }) : ''); }, 'AMHP'],
+    ['service', T('Kopás + szerviz / 10 000 km'), 'Ft', -1, -1, function (m) { return ft(m.service) + (m.trk ? T(' (≈ {p} / pályanap, ~250 km)', { p: ft(m.perDay) }) : ''); }, 'AMHP'],
     ['price', T('Összár'), 'Ft', -1, -1, function (m) { return ft(m.price); }, 'AEMH']
   ];
   var BRKEYS = { stopC: 1, stopH: 1, tpeak: 1 };                                /* ha a fék nem fér be a felnibe, ezek nem értelmezhetők */
@@ -186268,6 +186407,7 @@ STUDIE.addKresz({
         facts.push(T('Pályán egy töltéssel ~{n} kör; az akku ~{d}. körtől melegszik túl ({p}% teljesítmény az 5. körben).', { n: Math.round(m.evLaps), d: m.derateLap || '10+', p: Math.round(m.avail5) }));
       } else {
         facts.push(T('Fordulathatár {r}/min, alapjárat {i}/min; hengerenként {v} cm³', { r: E.redline, i: E.idle, v: Math.round(E.vcyl * 1000) }));
+        facts.push(T('Nyomatékcsúcs-tartomány (a kiírt „@ … /min”): ahol a nyomaték legalább a legnagyobb érték 98%-a – {n} Nm × 0,98 ≈ {m} Nm fölött, {a}–{b}/min. A görbén a halvány sáv jelöli; a határokat a kirajzolt görbe 50/min-es pontjaiból számoljuk.', { n: Math.round(E.nm), m: Math.round(E.nm * 0.98), a: E.tLo, b: E.tHi }));
         facts.push(T('Középnyomás (BMEP) {b} bar', { b: num(E.bmep, 1) }) + (E.boost ? T(' · töltőnyomás {p} bar túlnyomás', { p: num(E.boost, 1) }) : ''));
         facts.push(T('Motor ~{m} kg, a teljes hajtásrendszer ~{s} kg (váltóval, kipufogóval, tankkal)', { m: Math.round(E.engM), s: Math.round(E.sys) }));
         facts.push(T('2000 m magasan: ~{x}% teljesítmény (ritkább levegő)', { x: Math.round(E.alt * 100) }));
@@ -186387,9 +186527,9 @@ STUDIE.addKresz({
       { q: T('Mit csökkent leginkább a könnyebb (kovácsolt vagy magnézium) felni?'), o: [T('A rugózatlan tömeget'), T('A légellenállási tényezőt'), T('Az autó fordulókörét'), T('A gumi beszerzési árát')], a: 0, e: T('A felni a rugó alatt van: könnyebb felnivel a kerék jobban követi az utat, és a forgó tömeg is kisebb.') },
       { q: T('Mi történik, ha hosszabb a tengelytáv?'), o: [T('Kisebb fordulókör, idegesebb egyenesfutás'), T('Nagyobb fordulókör, stabilabb egyenes'), T('Csak a belső tér nő, semmi más nem változik'), T('Minden sebességnél rövidebb lesz a féktáv')], a: 1, e: T('D ≈ 2·L / sin δ: a tengelytávval nő a fordulókör, cserébe nyugodtabb az egyenesfutás.') },
       { q: T('Miért nem lehet slick gumival közúton járni?'), o: [T('Mert a slick gumi mindig nehezebb a nyárinál'), T('Mert nincs rajta mintázat, vízen felúszik'), T('Mert csak 14 colos felnire gyártják'), T('Mert közúton gyorsabban melegszik a kelleténél')], a: 1, e: T('A mintázat (barázdák) vezeti el a vizet; sima gumi vizes úton felúszik (aquaplaning), és közúti jóváhagyása sincs.') },
-      { q: T('Hol van tipikusan dobfék egy mai kisautón?'), o: [T('Elöl, mert ott nagyobb a fékerő-igény'), T('Hátul, mert ott kisebb a fékerő-igény'), T('Mindkét tengelyen, a jobb hűtés miatt'), T('Sehol, dobféket ma már egyáltalán nem gyártanak')], a: 1, e: T('Fékezéskor a súly előre kerül, ezért elöl kell az erősebb, jobban hűlő tárcsafék; hátra az olcsó dobfék is elég.') }
+      { q: T('Hol van tipikusan dobfék egy mai kisautón?'), o: [T('Elöl, mert ott nagyobb a fékerő-igény'), T('Hátul, ott kisebb a fékerő-igény'), T('Mindkét tengelyen, a jobb hűtés miatt'), T('Sehol, dobféket ma már egyáltalán nem gyártanak')], a: 1, e: T('Fékezéskor a súly előre kerül, ezért elöl kell az erősebb, jobban hűlő tárcsafék; hátra az olcsó dobfék is elég.') }
     ], aero: [
-      { q: T('Hányszorosára nő a leszorítóerő, ha a sebesség a kétszeresére nő?'), o: [T('A kétszeresére'), T('A négyszeresére'), T('Ugyanannyi marad'), T('A nyolcszorosára')], a: 1, e: T('F = cz · ½ρv²: a sebesség négyzetével nő, tehát kétszer akkora sebességnél négyszer akkora.') },
+      { q: T('Hányszorosára nő a leszorítóerő, ha a sebesség a kétszeresére nő?'), o: [T('Pontosan a kétszeresére'), T('A négyszeresére'), T('Ugyanannyi marad'), T('A nyolcszorosára (köbösen)')], a: 1, e: T('F = cz · ½ρv²: a sebesség négyzetével nő, tehát kétszer akkora sebességnél négyszer akkora.') },
       { q: T('Mit okoz egy nagy hátsó szárny autópályán, 130 km/h-val?'), o: [T('Kisebb fogyasztást, mert simábban áramlik a levegő'), T('Több fogyasztást (több légellenállás)'), T('Semmit, a szárny csak 200 km/h fölött hat'), T('Kisebb gördülési ellenállást, mert leszorít')], a: 1, e: T('A leszorítóerő ára a légellenállás: autópályán a szárny többletfogyasztás, a stabilitáson kívül kevés haszonnal.') },
       { q: T('Miért kell egy nagy hátsó szárny mellé első splitter is?'), o: [T('Mert a szárny egyedül nem rögzíthető'), T('Hogy kisebb legyen a légellenállás'), T('Az elöl-hátul egyensúly miatt'), T('Mert a vizsgán mindkettő kötelező')], a: 2, e: T('Ha csak hátul van leszorítás, gyors kanyarban az autó alulkormányzott („tolja az orrát”); ha csak elöl, a far kicsúszik. Mindkét tengelyre kell.') },
       { q: T('Mitől működik igazán a diffúzor?'), o: [T('Magas hasmagasságtól, nyitott alváztól'), T('A nagy, nyitott hűtőnyílástól'), T('A széles, tapadós gumiktól'), T('Sima hastól, kis hasmagasságtól')], a: 3, e: T('Az autó alatt felgyorsuló levegő ad leszorítást (talajhatás) – sima has és alacsony hasmagasság mellett a legerősebb.') },
@@ -186397,15 +186537,15 @@ STUDIE.addKresz({
     ], motor: [
       { q: T('Melyik motor tökéletesen kiegyensúlyozott (szinte rezgésmentes)?'), o: [T('Soros 4'), T('Soros 3'), T('Soros 6'), T('V6 (90°-os hengerszöggel)')], a: 2, e: T('A soros 6-osban az első- és másodrendű erők és nyomatékok kioltják egymást (ahogy a V12-ben és a boxer 6-osban is).') },
       { q: T('Miért nagy a dízel nyomatéka már alacsony fordulaton?'), o: [T('Mert a gázolaj gyorsabban párolog a benzinnél'), T('Turbó és nagy sűrítés miatt'), T('Mert magasabb a fordulathatára'), T('Mert erősebb szikra gyújtja')], a: 1, e: T('A mai dízel mindig turbós, nagy sűrítéssel, öngyulladással működik: nagy középnyomás már 1500–2000/min-nél. A fordulathatára viszont alacsony.') },
-      { q: T('Mi a turbólyuk?'), o: [T('A turbóház repedése miatti szivárgás'), T('Egy nyílás a kipufogócsőben a jobb hang miatt'), T('A töltőlevegő-hűtő másik neve'), T('Késleltetett nyomaték alacsony fordulaton')], a: 3, e: T('A turbinának idő kell, míg a kipufogógáz felpörgeti: addig a motor kevesebb levegőt kap, a nyomaték késve „jön”.') },
-      { q: T('Miért kisebb télen a villanyautó hatótávja?'), o: [T('Fűtés kell, és a hideg akku kevesebbet ad le'), T('Mert hidegben összehúzódnak a kerekek, kisebb az átmérő'), T('Mert télen tilos 80%-nál jobban tölteni'), T('Mert a villanymotor hidegen lassabban forog')], a: 0, e: T('A fűtés sok áramot visz (a hőszivattyú kevesebbet), a hideg cellákból kevesebb energia vehető ki, és a gördülési ellenállás is nagyobb.') },
+      { q: T('Mi a turbólyuk?'), o: [T('A turbóház repedése miatti szivárgás'), T('Egy nyílás a kipufogócsőben a jobb hang miatt'), T('A töltőlevegő-hűtő másik neve'), T('Késve jövő nyomaték kis fordulaton')], a: 3, e: T('A turbinának idő kell, míg a kipufogógáz felpörgeti: addig a motor kevesebb levegőt kap, a nyomaték késve „jön”.') },
+      { q: T('Miért kisebb télen a villanyautó hatótávja?'), o: [T('A fűtés és a hideg akku miatt'), T('Mert hidegben összehúzódnak a kerekek, kisebb az átmérő'), T('Mert télen tilos 80%-nál jobban tölteni'), T('Mert a villanymotor hidegen lassabban forog')], a: 0, e: T('A fűtés sok áramot visz (a hőszivattyú kevesebbet), a hideg cellákból kevesebb energia vehető ki, és a gördülési ellenállás is nagyobb.') },
       { q: T('Mi az LFP akkucella előnye az NMC-hez képest?'), o: [T('Kisebb tömeg ugyanannyi kWh-hoz'), T('Több töltési ciklus, olcsóbb'), T('Jobb hidegtűrés, télen is'), T('Gyorsabb gyorstöltés bármikor')], a: 1, e: T('Az LFP olcsóbb és sokkal több ciklust bír, cserébe nehezebb, és hidegben jobban veszít, mint az NMC.') }
     ], hajtas: [
       { q: T('Mi történik 130 km/h-n, ha ugyanaz az autó 4 helyett 6 fokozatú váltót kap (hosszabb utolsó fokozattal)?'), o: [T('Magasabb fordulat, több fogyasztás'), T('Kisebb fordulat, kevesebb fogyasztás'), T('Semmi, csak a gyorsulási idő lesz hosszabb'), T('Nagyobb lesz a gördülési ellenállás')], a: 1, e: T('A hosszabb legfelső fokozatban a motor lassabban forog: kisebb a súrlódási és szívási veszteség, csendesebb az autó.') },
       { q: T('Mire való a differenciálmű?'), o: [T('Hogy a motor ne álljon le megálláskor'), T('Hogy hidegben gyorsabban melegedjen a váltóolaj'), T('Kanyarban eltérő kerékfordulathoz'), T('A fokozatok közti váltáshoz')], a: 2, e: T('Kanyarban a külső kerék hosszabb ívet tesz meg, ezért gyorsabban kell forognia – a differenciálmű ezt engedi.') },
       { q: T('Melyik váltó vált a leggyorsabban, szinte nyomatékmegszakítás nélkül?'), o: [T('Kézi váltó, kuplungpedállal'), T('Hagyományos 4 fokozatú automata'), T('A régi, szinkron nélküli kézi váltó'), T('Duplakuplungos')], a: 3, e: T('A duplakuplungos váltóban a következő fokozat már be van kapcsolva a másik tengelyen, csak a két kuplung cserél – kb. 0,05 s.') },
       { q: T('Mit tesz az önzáró (LSD) differenciálmű kanyarból kigyorsítva?'), o: [T('Mindkét hajtott kerék hajt'), T('Kikapcsolja a hátsó kerekek hajtását'), T('Csökkenti a motor teljesítményét'), T('Automatikusan visszavált egy fokozatot')], a: 0, e: T('A nyitott differenciálműnél a tehermentesült belső kerék kipörög, és „elviszi” a nyomatékot; az önzáró korlátozza ezt, így mindkét kerék húz.') },
-      { q: T('Gyorsításkor merre tolódik a súly, és melyik hajtásnak kedvez ez?'), o: [T('Előre – az elsőkerék-hajtásnak'), T('Hátra – a hátsókerék-hajtásnak'), T('Oldalra – az összkerékhajtásnak'), T('Sehova, az autó súlya állandó')], a: 1, e: T('ΔF = m·a·h / L: gyorsításkor a hátsó tengely terhelése nő, így a hátsó hajtott kerék jobban tapad, az első kevésbé.') }
+      { q: T('Gyorsításkor merre tolódik a súly, és melyik hajtásnak kedvez ez?'), o: [T('Előre – az elsőkerék-hajtásnak'), T('Hátra – a hátsókerék-hajtásnak'), T('Oldalra, a külső kerekekre – az összkerékhajtásnak'), T('Sehova, az autó súlya menet közben is állandó')], a: 1, e: T('ΔF = m·a·h / L: gyorsításkor a hátsó tengely terhelése nő, így a hátsó hajtott kerék jobban tapad, az első kevésbé.') }
     ], ecu: [
       { q: T('Mi a kopogás a benzinmotorban?'), o: [T('A szelepek hangja hideg motornál'), T('A keverék öngyulladása'), T('A turbó felpörgésének hangja'), T('A befecskendezők kattogása alapjáraton')], a: 1, e: T('A keverék egy része nem a szikrától, hanem a nyomás és a hő miatt magától robban fel: éles nyomáslökés, ami dugattyút, hengerfejtömítést tör.') },
       { q: T('Mit tesz a kopogásérzékelő, ha kopogást hall?'), o: [T('Növeli a töltőnyomást'), T('Szegényebbre állítja a keveréket'), T('Leállítja a motort'), T('Visszaveszi az előgyújtást')], a: 3, e: T('A kopogásérzékelő jelére a vezérlő hengerenként későbbre teszi a gyújtást – a motort védi, de a teljesítmény csökken.') },
@@ -186454,12 +186594,22 @@ STUDIE.addKresz({
       try { w = window.open('', '_blank'); } catch (e) { w = null; }
       if (w && w.document) {
         try {
-          w.document.write(doc + '<p><button data-print="1">' + esc(T('🖨 Nyomtatás')) + '</button></p></body></html>');
+          /* az új lapon is: 🖨 Nyomtatás és ⬇ Letöltés (HTML) – a letöltött fájlban már nincsenek gombok */
+          w.document.write(doc + '<p class="at-pbtns"><button data-print="1">' + esc(T('🖨 Nyomtatás')) + '</button> <button data-dl="1">' + esc(T('⬇ Letöltés (HTML)')) + '</button></p></body></html>');
           w.document.close(); if (S.printBind) S.printBind(w);
+          var dlb = w.document.querySelector('[data-dl]');
+          if (dlb) dlb.addEventListener('click', function () { sheetDownload(doc + '</body></html>', w.document); });
           return;
         } catch (e2) { /* a böngésző nem engedte írni – oldalon belül mutatjuk */ }
       }
       sheetOverlay(inner, doc + '</body></html>');
+    }
+    /* a tervlap mentése HTML-fájlként (az oldalon belüli nézetből és az új lapról is) */
+    function sheetDownload(html, d) {
+      d = d || document;
+      var url = URL.createObjectURL(new Blob([html], { type: 'text/html' })), a = d.createElement('a');
+      a.href = url; a.download = T('tervlap') + '.html'; d.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     }
     function sheetOverlay(inner, doc) {
       var old = document.getElementById('at-pov'); if (old) old.remove();
@@ -186477,11 +186627,7 @@ STUDIE.addKresz({
         var b = e.target.closest('[data-pact]'); if (!b) return;
         if (b.dataset.pact === 'close') close();
         else if (b.dataset.pact === 'print') { try { window.print(); } catch (er) { /* nincs nyomtatás */ } }
-        else {
-          var url = URL.createObjectURL(new Blob([doc], { type: 'text/html' })), a = document.createElement('a');
-          a.href = url; a.download = T('tervlap') + '.html'; document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        }
+        else sheetDownload(doc);
       });
       window.addEventListener('hashchange', close, { once: true });
       var fb = ov.querySelector('[data-pact="print"]'); if (fb) fb.focus();
