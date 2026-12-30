@@ -1329,6 +1329,7 @@
       '<a class="fk-tool" href="#/szokartyak/sajat"><b>📸</b><span>' + T('Saját kártyáim') + '</span></a>' +
       '<a class="fk-tool" href="#/szokartyak"><b>🖼️</b><span>' + T('Képes szókártyák') + '</span></a>' +
       '<a class="fk-tool" href="#/tervezo"><b>🧩</b><span>' + T('Tanári tervező') + '</span></a>' +
+      '<a class="fk-tool" href="#/zene/lapkeszito"><b>🎼</b><span>' + T('Szolmizációs lapkészítő') + '</span></a>' +
       '<a class="fk-tool" href="#/naplo"><b>📒</b><span>' + T('Tanári napló') + '</span></a>' +
       '<a class="fk-tool" href="#/naplo/sablonok"><b>🎨</b><span>' + T('Saját szerkesztés – sablonok') + '</span></a></div></div>' : '';
     var write = '<a class="btn fk-write" href="#/naplo/uzenet?honnan=' + encodeURIComponent((location.hash || '#/').slice(0, 120)) + '">' + T('💬 Írj nekünk – ötlet, hiba, vélemény') + '</a>';

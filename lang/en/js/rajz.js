@@ -203,5 +203,6 @@ STUDIE.addLang('en', {
 "🎨 Rajz": "🎨 Drawing",
 "✏️ Rajzolj velem!": "✏️ Draw with me!",
 "lépés": "steps",
-"narancs": "orange"
+"narancs": "orange",
+"lila": "purple"
 });

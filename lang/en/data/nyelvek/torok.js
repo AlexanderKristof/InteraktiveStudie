@@ -20,5 +20,6 @@ STUDIE.addLang('en', {
 "év": "year",
 "ma": "today",
 "tegnap": "yesterday",
-"város": "city"
+"város": "city",
+"lila": "purple"
 });

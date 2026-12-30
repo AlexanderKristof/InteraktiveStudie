@@ -60,5 +60,6 @@ STUDIE.addLang('en', {
 " térkép": " map",
 "magas": "high",
 "dob": "drum",
-"motor": "engine"
+"motor": "engine",
+"lila": "purple"
 });

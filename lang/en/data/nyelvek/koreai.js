@@ -13,5 +13,6 @@ STUDIE.addLang('en', {
 "idő": "time",
 "fénykép": "photo",
 "ma": "today",
-"tegnap": "yesterday"
+"tegnap": "yesterday",
+"Mi a neve?": "What's its name?"
 });

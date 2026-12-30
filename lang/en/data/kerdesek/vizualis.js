@@ -6,5 +6,6 @@ STUDIE.addLang('en', {
 "Párizs": "Paris",
 "fehér": "white",
 "Pécs": "Pécs",
-"narancs": "orange"
+"narancs": "orange",
+"lila": "purple"
 });

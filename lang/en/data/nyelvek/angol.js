@@ -29,5 +29,6 @@ STUDIE.addLang('en', {
 " térkép": " map",
 "magas": "high",
 "alacsony": "low",
-"szabály": "rules"
+"szabály": "rules",
+"Mi a neve?": "What's its name?"
 });

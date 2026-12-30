@@ -3,5 +3,6 @@ STUDIE.addLang('en', {
 "fluor": "fluorine",
 "vas": "iron",
 "cink": "zinc",
-"jód": "iodine"
+"jód": "iodine",
+"lila": "purple"
 });

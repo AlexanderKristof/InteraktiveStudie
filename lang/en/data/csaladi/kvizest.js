@@ -23,5 +23,6 @@ STUDIE.addLang('en', {
 "szén-dioxid": "carbon dioxide",
 "Hány lába van egy rovarnak?": "How many legs does an insect have?",
 "Afrika": "Africa",
-"dob": "drum"
+"dob": "drum",
+"lila": "purple"
 });

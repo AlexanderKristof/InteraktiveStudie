@@ -17,5 +17,6 @@ STUDIE.addLang('en', {
 "új": "new",
 "ma": "today",
 "tegnap": "yesterday",
-"város": "city"
+"város": "city",
+"Mi a neve?": "What's its name?"
 });

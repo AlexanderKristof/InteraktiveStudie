@@ -9,5 +9,6 @@ STUDIE.addLang('en', {
 "Fekete": "Black",
 "Pirosat": "Red",
 "narancs": "orange",
-"ibolya": "violet"
+"ibolya": "violet",
+"türkiz": "turquoise"
 });

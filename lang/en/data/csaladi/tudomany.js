@@ -29,5 +29,6 @@ STUDIE.addLang('en', {
 "narancs": "orange",
 "Szaturnusz": "Saturn",
 "Neptunusz": "Neptune",
-"a horizont alatt": "below the horizon"
+"a horizont alatt": "below the horizon",
+"lila": "purple"
 });

@@ -7,5 +7,6 @@ STUDIE.addLang('en', {
 "Víz": "Water",
 "Időtartam": "Duration",
 "Semmit": "Nothing",
-"Nagyobb légellenállás": "More drag"
+"Nagyobb légellenállás": "More drag",
+"Tempó": "Tempo"
 });

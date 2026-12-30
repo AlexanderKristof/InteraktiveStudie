@@ -20,6 +20,7 @@
       tile('#/naplosugo', '📘', 'Súgó: Tanári napló', 'Lépésről lépésre: regisztráció, osztály, órák, jegyek, szülői és diák meghívókód, gyakori kérdések.') +
       tile('#/tanuloszoba', '👥', 'Tanulószoba', 'Hozz létre tanulószobát, oszd meg a kódot vagy a QR-kódot: a diákok becenévvel lépnek be, és mindenki látja az eredményeket tantárgyanként, témánként, hetente.') +
       tile('#/szokartyak', '🖼️', 'Képes szókártyák – angol', 'Angol szavak saját rajzzal és kiejtéssel (amerikai vagy brit női hang), 1–8. évfolyam, sok témában. Gyűjtsd össze a kártyákat egy órára (♥), vetítsd ki, nyomtasd ki, vagy játsszatok hallás utáni kvízt.') +
+      tile('#/zene/lapkeszito', '🎼', 'Szolmizációs lapkészítő', 'Pontok, hangjegyek és akkordok 3 vagy 5 vonalas kottára – ahogy te szeretnéd. Színezés, szolmizációs szótagok, kézjelek, ritmusnevek; letöltés PNG-, SVG- vagy PDF-fájlként.') +
       tile('#/tervezo', '🧩', 'Tanári tervező', 'Nyomtatható feladatlapok a képes szókártyákból (összekötés, betűrejtvény, keresztrejtvény, színező, bingó, memória), óratervek, névkártyák, ültetési rend, oklevél, piros pont gyűjtő, órarend és szempontsoros értékelőlapok.') +
       tile('#/osszeallito', '🧩', 'Dolgozat-összeállító', 'Keress kulcsszóra kb. ' + Math.round(S.testGroups().reduce(function (a, g) { return a + g.topics.reduce(function (b, t) { return b + t.questions.length; }, 0); }, 0) / 100) * 100 + ' kérdés között, válogass, és nyomtass dolgozatot megoldókulccsal.') +
       tile('#/sajat', '✏️', 'Saját kérdéssor', 'Írj saját kérdéseket, nyomtasd ki, vagy oszd meg linkként/fájlként a diákokkal.') +
@@ -34,6 +35,7 @@
       tile('#/tanulas/igazhamis', '⚡', 'Igaz vagy hamis? – osztályverseny', 'Két csapat, felváltva döntenek 60 másodpercig. A végén közösen nézzétek át a rossz válaszokat.') +
       tile('#/tanulas/fogalom', '🔤', 'Fogalomkitaláló – csapatjáték', 'Felolvasod a meghatározást, a csapatok tippelnek. Iskolai nézetben egyszerű, hétköznapi magyarázatok jelennek meg.') +
       tile('#/tanulas/terkep', '🗺️', 'Gondolattérkép az óra végén', 'Vetítsd ki a lecke gondolattérképét, és kérd meg a diákokat, hogy fejből mondják el az ágakat.') +
+      tile('#/zene/tablajatek', '🧑‍🏫', 'Zenei táblajáték', 'Interaktív táblára: Mi a neve? Tedd a helyére! Melyik a jó? Színezd ki! – a gyerekek kijönnek és bejelölik a jó választ, csapatokkal, pontokkal.') +
       tile('#/tudtad', '💡', '„Tudtad?” óraindítónak', 'Egy meglepő tény az óra elején felkelti a figyelmet – minden leckéhez tartozik legalább egy.') +
       tile('#/egyetem', '🎒', 'Szintváltás 🎒/🎓', 'A fejléc gombjával ugyanaz a tartalom egyszerű vagy szakmai szinten jelenik meg – differenciáláshoz.') +
       '</div>' +

@@ -10,5 +10,6 @@ STUDIE.addLang('en', {
 "Oroszország": "Russia",
 "narancssárga": "orange",
 "ólom": "lead",
-"szén-dioxid": "carbon dioxide"
+"szén-dioxid": "carbon dioxide",
+"lila": "purple"
 });

@@ -315,5 +315,6 @@ STUDIE.addLang('en', {
 "Ki hol lakik? (": "Who lives where? (",
 "🏆 Legjobb:": "🏆 Best:",
 "napos napi sorozat": "-day daily streak",
-"Vas": "Iron"
+"Vas": "Iron",
+"lila": "purple"
 });

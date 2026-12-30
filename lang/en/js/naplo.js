@@ -57,5 +57,10 @@ STUDIE.addLang('en', {
 "tegnap": "yesterday",
 "Ehhez nincs jogosultságod.": "You don't have permission for this.",
 "módosítva": "modified",
-"normál": "normal"
+"normál": "normal",
+"Sablon": "Template",
+"📥 Betöltés": "📥 Load",
+"Nyomtatási nézet": "Print view",
+"türkiz": "turquoise",
+"lila": "purple"
 });

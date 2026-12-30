@@ -8,5 +8,6 @@ STUDIE.addLang('en', {
 "Ritmus": "Rhythm",
 "egyensúly": "balance",
 "narancs": "orange",
-"ibolya": "violet"
+"ibolya": "violet",
+"lila": "purple"
 });

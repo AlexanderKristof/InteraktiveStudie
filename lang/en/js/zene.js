@@ -249,5 +249,6 @@ STUDIE.addLang('en', {
 "✘ Nem.": "✘ No.",
 "🎵 Zene": "🎵 Music",
 "✘ Nem talált.": "✘ That’s not it.",
-"magas": "high"
+"magas": "high",
+"Boci, boci tarka": "Boci, boci tarka (Hungarian children's song)"
 });

@@ -19,5 +19,6 @@ STUDIE.addLang('en', {
 "alatt": "in",
 "ma": "today",
 "tegnap": "yesterday",
-"hamarosan": "coming soon"
+"hamarosan": "coming soon",
+"Mi a neve?": "What's its name?"
 });
